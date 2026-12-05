@@ -69,3 +69,21 @@ entre as versões ainda está aberta. A licença indicada refere-se à edição
 catalogada. O SATEPSI permanece com consulta pendente. A aplicação está
 bloqueada e a ficha não inclui itens, método de pontuação ou normas.
 [Publicação da OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01) · [Estudo de de Souza e Hidalgo](https://doi.org/10.1007/s00406-011-0255-x)
+
+## Ingestão local do DPE
+
+A migração 0002 acrescenta `digital_sources` sem alterar os dados das
+execuções anteriores. A exportação 1.1.0 acrescenta a coleção
+`digital_sources`, preservando consentimentos e execuções existentes.
+No servidor, a importação exige aceite separado por UUID e versão.
+A enumeração de contexto e o motivo fixo de ausência evitam metadados
+livres. As colunas são opcionais para distinguir ausência, observação
+de zero e remoção por revogação.
+
+| Rota | Efeito |
+| --- | --- |
+| `POST /api/dpe/import` | Aceita o consentimento da fonte e registra somente observáveis |
+| `GET /api/dpe/sources` | Lista metadados, contagens e estado de revogação |
+| `POST /api/dpe/sources/{id}/revoke` | Revoga e remove derivados da fonte |
+| `DELETE /api/dpe/sources/{id}` | Exclui todo o registro da fonte |
+| `GET /api/research/estimated-state-demo` | Experimento sintético com parâmetros dinâmicos estimados |

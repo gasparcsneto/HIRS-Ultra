@@ -1,5 +1,6 @@
 export interface Foundation {
   protocol: { version: string; text: string }
+  digital_consent: { version: string; text: string; max_bytes: number }
   registry: {
     instruments: CatalogEntry[]
     development_fixtures: CatalogEntry[]
@@ -10,6 +11,7 @@ export interface Foundation {
   }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string }[]
+  reading: { title: string; url: string; purpose: string }[]
 }
 
 export interface CatalogEntry {
@@ -23,7 +25,7 @@ export interface CatalogEntry {
   administration: { status: string; restrictions: string }
   brazilian_validation: { evidence: string[] }
   satepsi: { status: string }
-  scoring: { uncertainty: string }
+  scoring: { method: string | null; uncertainty: string }
 }
 
 export interface Questionnaire {

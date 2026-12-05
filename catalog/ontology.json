@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.2.0",
+  "release": "0.3.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -463,6 +463,92 @@
       "source_ids": [
         "oms-who5-2024"
       ]
+    },
+    {
+      "id": "marcadores-cinco-grandes",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Marcadores lexicais dos Cinco Grandes",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "bffm-extroversao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Extroversão",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "bffm-amabilidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Amabilidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "bffm-conscienciosidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Conscienciosidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "bffm-estabilidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Estabilidade emocional",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "bffm-intelecto",
+      "version": 1,
+      "kind": "construto",
+      "label": "Intelecto e imaginação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ]
+    },
+    {
+      "id": "preparacao-rotinas",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Preparação para atividades",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [],
+      "definition": "Agrupamento editorial do HIRS para orientar curadoria e revisão de evidência."
+    },
+    {
+      "id": "organizar-materiais",
+      "version": 1,
+      "kind": "nuance",
+      "label": "Organização antecipada de materiais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [],
+      "definition": "Agrupamento editorial do HIRS para orientar curadoria e revisão de evidência."
     }
   ],
   "relations": [
@@ -477,6 +563,102 @@
       },
       "predicate": "parte_de",
       "source_ids": []
+    },
+    {
+      "from": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-extroversao",
+        "version": 1
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-amabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-conscienciosidade",
+        "version": 1
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-estabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "preparacao-rotinas",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "organizar-materiais",
+        "version": 1
+      },
+      "to": {
+        "id": "preparacao-rotinas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
     }
   ],
   "sources": [
@@ -484,6 +666,12 @@
       "id": "oms-who5-2024",
       "citation": "Organização Mundial da Saúde. Índice de bem-estar OMS (cinco), publicação de 2024.",
       "locator": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "ipip-bffm",
+      "citation": "International Personality Item Pool. Marcadores fatoriais dos Cinco Grandes, amostra de 50 itens e chave.",
+      "locator": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
       "accessed_on": "2026-12-05"
     }
   ]

@@ -58,7 +58,6 @@ class CatalogTest(unittest.TestCase):
         self.assertGreaterEqual(len(registry["instruments"]), 1)
         for entry in registry["instruments"]:
             self.assertEqual(entry["administration"]["status"], "bloqueado")
-            self.assertIsNone(entry["scoring"]["method"])
             self.assertIsNone(entry["scoring"]["version"])
             self.assertTrue(entry["source"].startswith("https://"))
             self.assertLessEqual(set(entry["construct_ids"]), constructs)
@@ -90,3 +89,6 @@ class CatalogTest(unittest.TestCase):
         """.split()
         self.assertEqual(sorted(actual), sorted(expected))
         self.assertEqual(len(read("catalog/curriculum.json")), 7)
+        library = read("catalog/reading.json")
+        self.assertEqual(len({entry["url"] for entry in library}), len(library))
+        self.assertTrue(all(entry["url"].startswith("https://") for entry in library))

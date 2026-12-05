@@ -8,6 +8,9 @@ pub const CONSENT_TEXT: &str = "Autorizo o armazenamento local das respostas des
 pub static MODULES: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/modules.json")).expect("módulos inválidos")
 });
+pub static READING: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/reading.json")).expect("biblioteca inválida")
+});
 pub static CURRICULUM: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/curriculum.json")).expect("currículo inválido")
 });

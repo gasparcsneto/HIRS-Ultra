@@ -47,3 +47,52 @@ Adicione uma regra ativa só para `main`, exija PR e os checks
 e confirme a regra com uma leitura autenticada. Depois que a extensão entrar
 na branch base, acrescente **Resultado da verificação**. Preserve regras
 existentes e mantenha o merge sob decisão humana.
+
+## Histórico persistente de incidentes
+
+O supervisor grava incidentes e reservas em SQLite no diretório Git comum
+do clone. Worktrees compartilham esse histórico. A base contém PR, SHA
+inicial, último SHA com falha, SHA de resolução, categoria e horário de cada
+tentativa. O supervisor não grava trechos de logs, credenciais ou dados do
+laboratório. Preserve o arquivo ao retomar em outro clone, ou aponte
+`--ledger` para a mesma base em um diretório persistente privado. Bases
+diferentes não compartilham a contagem.
+
+```sh
+python3 scripts/verify_ci.py --pr NUMERO --history
+python3 scripts/verify_ci.py --pr NUMERO --sha SHA_COM_FALHA --remediation correcao
+```
+
+Reserve antes da intervenção. Uma reserva conta mesmo se a intervenção
+for interrompida. A operação confirma que o PR aberto ainda aponta para
+o SHA e que há falha terminal antes de reservar. Uma transação serializa
+reservas concorrentes e impede a quarta tentativa. Um novo SHA com falha
+atualiza o mesmo incidente. Aprovação de ambos os eventos encerra o
+incidente. O registro é local à instalação e permanece disponível após
+reiniciar o agente.
+
+## Diagnóstico administrativo confirmado
+
+Em 5 de dezembro de 2026, a integração conseguiu ler o repositório, PRs,
+execuções e referências. O endpoint
+`GET /repos/gasparcsneto/HIRS-Ultra/branches/main/protection` respondeu
+HTTP 403 com a mensagem `Resource not accessible by integration` e
+o cabeçalho `X-Accepted-Github-Permissions: administration=read`.
+Os endpoints públicos de regras da branch e rulesets retornaram listas
+vazias. A leitura pública de regras não comprova acesso administrativo.
+A permissão do titular e a permissão concedida à integração são distintas.
+[Permissões do endpoint do GitHub](https://docs.github.com/en/rest/branches/branch-protection#get-branch-protection)
+
+Um administrador do repositório pode aplicar a proteção manualmente:
+
+1. Em **Settings → Rules → Rulesets**, crie uma regra ativa de branch
+   com alvo exato `main` e sem bypass rotineiro.
+2. Ative **Require a pull request before merging** e
+   **Require status checks to pass**. Use **Testes sintéticos** e
+   **Varredura de segredos** com origem GitHub Actions. Após incorporar o
+   workflow do PR #6 à base, acrescente **Resultado da verificação**.
+3. Preserve bloqueios de force push e exclusão, assim como regras existentes.
+   Confira a lista de checks num PR de teste e valide a regra com a conta
+   administrativa. O merge depende da revisão humana.
+
+[Regras de status do GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)

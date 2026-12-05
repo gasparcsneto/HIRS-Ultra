@@ -8,16 +8,19 @@ com uma tarefa sintética de contagem de figuras.
 
 A demonstração registra consentimento, calcula uma contagem descritiva,
 persiste a execução em SQLite com SQLCipher e apresenta a proveniência no
-relatório. O catálogo científico inclui a ficha bibliográfica do WHO-5,
-com aplicação bloqueada enquanto edição, evidência e autorização são
-revisadas. [Publicação da OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01)
+relatório. O catálogo científico inclui fichas bibliográficas do WHO-5
+e do IPIP de 50 itens, com aplicação bloqueada enquanto edição, evidência
+e autorização são revisadas. [Publicação da OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01)
 
 A página **Comparação de modelos** integra os núcleos DPE e DCHIM. A partir de
 uma série digital sintética independente, compara baselines gaussianos de
 nível médio, contexto e defasagem temporal, com incerteza, proveniência e
 janelas de estabilidade. Um segundo experimento sintético usa espaço de
 estados com parâmetros conhecidos. O Atlas permite consultar recortes
-temporais de um grafo de anotações sintéticas.
+temporais de um grafo de anotações sintéticas. A extensão bayesiana estima
+a dinâmica em um experimento independente. A página **Observações digitais**
+aceita fontes locais com consentimento individual e guarda contagens, contexto
+declarado e proveniência.
 [Arquitetura DPE e DCHIM](docs/dpe-dchim.md)
 
 ## Executar localmente
@@ -76,6 +79,7 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Pontuação descritiva, baselines e famílias candidatas. [Modelos matemáticos](docs/modelos-matematicos.md)
 - Verificação da extensão de psicologia digital. [Resultados DPE e DCHIM](docs/verificacao-dpe-dchim.md)
 - Papéis, permissões e revisão. [Arquitetura multiagente](docs/arquitetura-ia.md)
+- Auditoria da cadeia de PRs, ingestão digital e curadoria. [Consolidação](docs/consolidacao.md)
 - Inventário de implementação, lacunas e riscos da Fase 0. [Auditoria](docs/auditoria-fase-0.md)
 - Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)

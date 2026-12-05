@@ -1,3 +1,5 @@
+pub mod digital;
+
 use std::{
     error::Error,
     fs::{DirBuilder, File},
@@ -76,6 +78,7 @@ pub struct Export {
     schema_version: &'static str,
     consent_events: Vec<ConsentEvent>,
     runs: Vec<Report>,
+    digital_sources: Vec<digital::Observation>,
 }
 
 #[derive(Debug)]
@@ -160,13 +163,16 @@ impl Store {
              PRAGMA secure_delete = ON;",
         )?;
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-        match tx.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))? {
-            0 if create => {
-                tx.execute_batch(include_str!("../migrations/0001_foundation.sql"))?;
-                tx.pragma_update(None, "user_version", 1)?;
-            }
-            1 => (),
-            _ => return Err("versão de banco incompatível".into()),
+        let version = tx.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
+        if !(matches!(version, 1 | 2) || create && version == 0) {
+            return Err("versão de banco incompatível".into());
+        }
+        if create && version < 1 {
+            tx.execute_batch(include_str!("../migrations/0001_foundation.sql"))?;
+        }
+        if create && version < 2 {
+            tx.execute_batch(include_str!("../migrations/0002_digital_sources.sql"))?;
+            tx.pragma_update(None, "user_version", 2)?;
         }
         tx.commit()?;
         Ok(Self {
@@ -282,11 +288,13 @@ impl Store {
             .query_map([], read_consent)?
             .collect::<rusqlite::Result<_>>()?;
         let runs = all_runs(&tx)?;
+        let digital_sources = digital::all(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.0.0",
+            schema_version: "1.1.0",
             consent_events,
             runs,
+            digital_sources,
         })
     }
 
@@ -294,7 +302,9 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        tx.execute_batch("DELETE FROM runs; DELETE FROM consent_events;")?;
+        tx.execute_batch(
+            "DELETE FROM runs; DELETE FROM consent_events; DELETE FROM digital_sources;",
+        )?;
         tx.commit()
     }
 }

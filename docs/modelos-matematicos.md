@@ -143,3 +143,45 @@ a escala e os desvios de processo e medida. O teste confronta previsão e
 estado simulado e verifica propagação em lacunas e invariância a medidas
 futuras. Em dados reais, identifique ou ancore esses componentes por desenho,
 instrumento e informação externa, e abstenha-se quando forem indistinguíveis.
+
+## Estimação bayesiana da dinâmica em grade
+
+A primeira extensão com parâmetros desconhecidos estima a persistência
+`phi`, o desvio de processo `sqrt(Q)` e o desvio de medida `sqrt(R)`.
+Mantém fixados a escala de observação, o intercepto e o efeito binário do
+contexto do gerador. Os estados latentes são integrados pelo filtro de
+Kalman. A priori é discreta uniforme sobre a grade cartesiana declarada.
+A posterior de cada ponto é proporcional ao produto das densidades das
+inovações observadas no treino. Instantes ausentes propagam o estado sem
+entrar no produto. As médias e quantis da grade são aproximações e dependem
+de sua resolução e limites. A grade restringe o modelo à dinâmica positiva
+e estacionária.
+
+Com estado estacionário, escreva `V = Q/(1-phi²)` e retire o contexto
+conhecido da série. As covariâncias teóricas são `gamma_0=V+R`,
+`gamma_1=phi V` e `gamma_2=phi² V`. A distinção entre processo e erro exige
+um primeiro atraso informativo. Quando `phi=0`, a série identifica apenas
+`Q+R`. A demonstração exige 200 medidas de treino, 150 pares adjacentes e
+50 medidas no trecho retido. Abstenha-se se o quantil posterior inferior de
+`phi` for menor ou igual a 0,05, ou se o intervalo central de 90% de
+`phi` tiver largura superior a 0,45. Esses limites são critérios do ensaio,
+sem significado clínico.
+
+A avaliação usa 900 instantes de treino e 300 posteriores. Pesos de
+parâmetros ficam congelados após o treino. Cada ponto da grade propaga e
+atualiza seu estado conforme as medidas chegam. A densidade preditiva é a
+mistura ponderada. A cobertura usa a aproximação normal por dois momentos
+da mistura, incluindo a variância entre pontos da grade. A referência usa
+os mesmos pesos, contexto e variâncias marginais, sem memória. Relate RMSE,
+log densidade e cobertura nos mesmos alvos. Os testes repetem a recuperação
+em sementes distintas e verificam que medidas futuras não alteram os pesos.
+
+Antes de expandir o número de estados, compare com esse baseline e avalie
+separação de métodos, estabilidade espectral da transição, posto de
+observabilidade e recuperação das matrizes `Q` e `R`. Um modelo
+multidimensional candidato usa `z_t=A z_(t-1)+B c_t+eta_t` e
+`y_t=Lambda z_t+Gamma c_t+e_t`, com matrizes de covariância
+semidefinidas positivas. Cargas precisam de âncoras para escala e rotação.
+Interações de contexto devem usar redução de posto ou penalização e ser
+comparadas com efeitos aditivos em janelas independentes. Essas famílias
+continuam condicionadas a resultados estáveis e dados suficientes.

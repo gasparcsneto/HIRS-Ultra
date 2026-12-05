@@ -33,6 +33,43 @@
         "version": null,
         "uncertainty": "A equivalência entre a edição consultada e a versão estudada no Brasil permanece em revisão."
       }
+    },
+    {
+      "id": "ipip-bffm-50-en",
+      "version": "1.0.0",
+      "edition": "Representação IPIP de 50 itens dos marcadores de Goldberg, conjunto em inglês",
+      "name": "IPIP Big-Five Factor Markers (50 itens)",
+      "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "language": "en",
+      "population": null,
+      "license": "Domínio público segundo o IPIP. https://ipip.ori.org/newPermission.htm",
+      "brazilian_validation": {
+        "status": "em_revisao",
+        "evidence": [
+          "O IPIP lista traduções brasileiras. A equivalência e a evidência da versão escolhida para este projeto ainda precisam ser verificadas. https://ipip.ori.org/newtranslations.htm"
+        ]
+      },
+      "satepsi": {
+        "status": "nao_consultado",
+        "checked_on": null,
+        "source": null
+      },
+      "administration": {
+        "status": "bloqueado",
+        "restrictions": "Ficha bibliográfica. Aplicação bloqueada até confirmar edição, evidência para o uso pretendido e requisitos profissionais."
+      },
+      "scoring": {
+        "method": "Soma por escala das respostas de 1 a 5, com inversão dos itens negativos conforme a chave publicada. https://ipip.ori.org/newScoringInstructions.htm",
+        "version": null,
+        "uncertainty": "A regra publicada descreve a versão de referência. Equivalência, normas e incerteza no público brasileiro ainda precisam de revisão."
+      }
     }
   ],
   "development_fixtures": [

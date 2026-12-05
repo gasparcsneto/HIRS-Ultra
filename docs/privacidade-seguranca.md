@@ -1,7 +1,7 @@
 # Privacidade e segurança
 
-A Fase 0 oferece um único laboratório por processo, sem contas de usuário e
-com dados exclusivamente sintéticos. O navegador recebe a interface e a API
+A Fase 0 oferece um único laboratório por processo, sem contas de usuário.
+Os testes e experimentos de pesquisa usam somente dados sintéticos. O navegador recebe a interface e a API
 pela mesma origem. SQLCipher cifra o banco em repouso. A chave precisa ter
 32 bytes aleatórios, representados por 64 dígitos hexadecimais. Guarde-a
 fora do repositório e separada dos backups. Use `HIRS_DB_KEY_FILE` com caminho
@@ -12,8 +12,9 @@ expor a chave ao ambiente de processos. A cópia Rust usada na abertura é zerad
 ao sair de escopo. A cifragem precisa da chave em memória enquanto o banco
 está aberto. O processo verifica o suporte a
 SQLCipher, as permissões do diretório e do arquivo, e falha se não puder abrir
-o banco. Não há serviços externos, telemetria, logs de requisições ou coleta de
-textos livres.
+o banco. A importação voluntária processa o texto em memória e persiste somente
+contagens e metadados. A aplicação opera sem serviços externos, telemetria
+ou logs do corpo de requisições.
 
 | Ameaça | Proteção nesta fase | Limite operacional |
 | --- | --- | --- |
@@ -40,7 +41,7 @@ iPhone 13 no Linux.
 
 ## Exportação, exclusão e recuperação
 
-A exportação JSON contém as execuções e os eventos locais em claro. Transfira
+A exportação JSON contém execuções, eventos e observações digitais locais em claro. Transfira
 ou armazene esse arquivo apenas em local privado. Use a exclusão no painel
 para remover registros do banco ativo. Apague separadamente exportações,
 cópias, instantâneos e backups. A opção `secure_delete` do SQLite atua no
@@ -81,8 +82,8 @@ registros sintéticos. Guarde o banco anterior até a verificação terminar.
 
 A comparação DCHIM lê apenas um gerador sintético versionado. O consentimento
 da tarefa de contagem tem escopo próprio. Ele não autoriza captura digital nem
-reuso de respostas para ajustar modelos. O DPE precisará de autorização
-explícita separada antes de habilitar uma fonte real. Documente quais
+reuso de respostas para ajustar modelos. O DPE exige autorização explícita por fonte para texto local. Outros
+canais continuam sujeitos a consentimento e revisão próprios. Documente quais
 derivados, previsões, ajustes, caches e backups podem conter vestígios da
 fonte. Projete a exclusão em cadeia e a expiração a partir dessa dependência.
 [Escopo e fronteira do DPE](dpe-dchim.md)

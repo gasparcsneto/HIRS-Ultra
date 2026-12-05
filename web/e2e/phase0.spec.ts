@@ -16,7 +16,7 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Laboratório de\s*identidade humana/)
   await visit(page, 'Registro de instrumentos')
   await expect(page.getByRole('heading', { name: 'Índice de Bem-Estar da OMS (WHO-5)' })).toBeVisible()
-  await expect(page.getByText('Aplicação bloqueada', { exact: false })).toBeVisible()
+  await expect(page.getByText('Aplicação bloqueada', { exact: false })).toHaveCount(2)
   await visit(page, 'Human Identity Atlas')
   await expect(page.getByText('50 de 50 macrodomínios', { exact: false })).toBeVisible()
   await page.getByRole('searchbox').fill('atencao')
@@ -77,6 +77,8 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   await page.getByRole('button', { name: 'Consultar experimento de estados' }).click()
   await expect(page.getByText('Filtro de estados', { exact: true })).toBeVisible()
   await expect(page.getByText('Erro do estado simulado')).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar ajuste bayesiano' }).click()
+  await expect(page.getByText('Modelo com dinâmica estimada')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
   )
@@ -94,4 +96,30 @@ test('consulta as revisões temporais das anotações do Atlas', async ({ page }
   await page.getByLabel('Conhecido até o instante').fill('170')
   await page.getByRole('button', { name: 'Consultar recorte' }).click()
   await expect(page.getByText('Sono e repouso ↔ Bem-estar mental')).toBeVisible()
+})
+
+test('importa somente com consentimento por fonte e permite revogar', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Observações digitais')
+  await page.getByLabel('Origem').selectOption('arquivo_txt')
+  const text = 'Lua azul, lua serena.'
+  await page.getByLabel('Arquivo TXT em UTF-8').setInputFiles({
+    name: 'sintetico.txt', mimeType: 'text/plain', buffer: Buffer.from(text),
+  })
+  await page.getByLabel('Contexto declarado').selectOption('estudo')
+  const submit = page.getByRole('button', { name: 'Registrar observação' })
+  await expect(submit).toBeDisabled()
+  await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
+  await submit.click()
+  await expect(page.getByText('Contexto Estudo.')).toBeVisible()
+  await expect(page.getByText(text, { exact: true })).toHaveCount(0)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Revogar fonte' }).click()
+  await expect(page.getByText('Consentimento revogado em', { exact: false })).toBeVisible()
+  await expect(page.getByText('Contexto Estudo.')).toHaveCount(0)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir fonte' }).click()
+  await expect(page.getByText('Nenhuma fonte registrada.')).toBeVisible()
 })

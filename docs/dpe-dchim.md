@@ -120,3 +120,10 @@ As arestas exibem origem e revisão. Elas descrevem anotações simuladas,
 sem pesos empíricos ou interpretação psicológica. A demonstração aceita
 somente instantes da própria série de teste e permite consultar cortes pelo
 Atlas. Modelos de previsão ainda não consomem arestas nesta etapa.
+
+A consolidação acrescentou uma rota separada de ingestão local por fonte
+para texto. O consentimento, a descrição do arquivo ou colagem e as
+contagens têm ciclo independente do experimento sintético. Nenhum
+indicador de texto alimenta os modelos DCHIM. O experimento bayesiano
+também usa um gerador separado e estima dinâmica escalar sob âncoras
+conhecidas. [Implementação e limites](consolidacao.md)
