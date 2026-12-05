@@ -66,3 +66,51 @@ menos de 90% das amostras tiverem variância total positiva, o
 laboratório se abstém de mostrar o intervalo. Esse cálculo estima
 a variabilidade amostral no simulador. A cobertura intervalar
 em outros desenhos e populações ainda precisa de avaliação.
+
+### Ensaios da versão 1.2
+
+O ensaio 2PL simula seis itens binários com discriminações positivas.
+As habilidades seguem normal padrão. Essa distribuição fixa a origem
+e a escala, e a parametrização exponencial fixa o sinal das cargas.
+A verossimilhança marginal usa 51 pontos igualmente espaçados com
+pesos normais e penalizações gaussianas no intercepto e no log da
+discriminação. A calibração aplica BFGS com busca linear e se abstém
+sob suporte reduzido, gradiente persistente ou falha de convergência.
+A análise de itens mostra proporção positiva e correlação com a soma
+dos itens restantes. O Brier usa respostas de novas pessoas e integra
+a habilidade pelos demais itens, preservando Rasch como referência.
+A sensibilidade aumenta o raio da grade de 5 para 6.
+
+O ômega é estimado separadamente em cinco itens contínuos de um
+desenho congenericamente unidimensional. O procedimento de eixos
+principais começa com comunalidades iniciais obtidas da matriz de
+correlações e usa cargas positivas orientadas pelo primeiro item.
+Há abstenção para matriz singular, cargas inadmissíveis, resíduo
+fora do limite do ensaio ou falta de convergência. O coeficiente
+é calculado para a soma dos itens padronizados.
+
+Nas quatro sementes do 2PL, o RMSE ficou entre 0,040 e 0,074 para
+dificuldades e entre 0,058 e 0,106 para discriminações. O Brier
+fora da amostra foi inferior ao de Rasch nas quatro sementes.
+O ômega variou de 0,828 a 0,839 no ensaio contínuo. As verificações
+sintéticas cobrem gradientes, estabilidade da grade, recuperação
+e abstenção. O Graded Response Model, Partial Credit Model,
+análise fatorial confirmatória, MIRT, DIF com invariância e
+calibração bayesiana mais ampla permanecem etapas posteriores.
+
+Para comparar o relatório sintético de `GET /api/research/hpcl-demo`
+com SciPy e NumPy em uma instalação com esses pacotes, salve o
+JSON do ensaio e execute:
+
+```sh
+python3 scripts/compare_hpcl.py /pasta/privada/hpcl-demo.json
+```
+
+A implementação independente usa diferenças centrais no BFGS
+e a decomposição espectral do SciPy. A equivalência numérica
+verifica os cálculos para esses desenhos e conjuntos sintéticos.
+
+A execução com NumPy 2.3.5 e SciPy 1.17.0 observou diferenças
+máximas de 2,34 × 10⁻⁶ nos interceptos e log-discriminações
+e 1,11 × 10⁻¹⁵ no ômega. As tolerâncias do comparador são
+10⁻⁴ e 10⁻⁸, respectivamente.

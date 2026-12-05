@@ -1,6 +1,6 @@
 # Avaliações modulares do HIRS Ultra
 
-O HMAA 1.1 organiza a investigação individual em profundidades cumulativas.
+O HMAA 1.2 organiza a investigação individual em profundidades cumulativas.
 Quem participa pode ajustar separadamente profundidade, áreas cobertas,
 métodos, tempo e temporalidade. O perfil muda a profundidade padrão.
 **Usar configuração sugerida** aplica explicitamente os demais padrões
@@ -33,7 +33,7 @@ continuam como metas do programa científico.
 | Assessment Composition Engine | Seleção por escopo, finalidade, lacunas de registro, profundidade, redundância e custo. Compartilha as regras de orçamento do ASIE |
 | Progressive Assessment Engine | Preferências persistidas, revisão otimista, recusa, pausa, retomada, conclusão e interrupção no servidor |
 | Evidence Reuse Engine | Conclusões compatíveis com escopo e revisão, edição do protocolo, objetivo, finalidade, consentimento, contexto e prazo |
-| Assessment Burden Engine | Limites de minutos por sessão e por dia em UTC. Iniciar atividade debita a estimativa de minutos e esforço. A fadiga reduz o saldo diário de esforço |
+| Assessment Burden Engine | Limites de minutos por sessão e por dia no deslocamento UTC escolhido. Iniciar atividade debita a estimativa de minutos e esforço. A fadiga reduz o saldo diário de esforço |
 | Coverage Engine | Características candidatas ativas com vínculos HIIE da revisão atual e do consentimento vigente, por escopo do HIO |
 | Stopping Criteria Engine | Uma atividade em andamento, suspensão por pausa, interrupção, fadiga alta, orçamento insuficiente ou falta de opções |
 | Report Depth Engine | Cinco relatórios descritivos cumulativos. Contagem de protocolos concluídos e contagem de características com vínculos têm denominadores diferentes |
@@ -58,7 +58,7 @@ A importação de resultados profissionais continua no fluxo próprio.
 Seus metadados podem aparecer em relatórios, mas o HMAA se abstém de
 reutilizar seus escores sem modelo de medida e equivalência revisados.
 
-A conclusão contextual e sua fonte têm janela de 30 dias. Os demais
+A conclusão contextual e sua fonte têm janela operacional de 30 dias. Os demais
 protocolos têm janela de 90 dias para reaproveitar sua conclusão como
 atividade. Essas janelas são parâmetros operacionais desta versão.
 A troca do objetivo ou da finalidade inicia nova revisão do objetivo
@@ -80,7 +80,7 @@ A API local usa `GET /api/personal/hmaa?scope=<id>`, `POST /api/personal/hmaa`
 e `POST /api/personal/hmaa/operate`. Alterações carregam a revisão exibida
 e produzem uma nova revisão em transação. A migração SQLCipher
 0008 acrescentou plano e histórico. A 0009 acrescenta as aberturas
-de sessão. A exportação 1.8.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
+de sessão. A 0010 registra minutos declarados. A exportação 1.9.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
 exige que a configuração seja confirmada após novo consentimento.
 Com a revogação ou exclusão de um vínculo de origem, a referência
 é apagada no HMAA e a conclusão deixa de contar como reutilizável.
@@ -99,8 +99,8 @@ móvel. O uso físico em MacBook e iPhone permanece a verificar.
 Os limites por sessão e por dia se aplicam juntos. O plano mostra
 a soma das estimativas das atividades oferecidas. Uma sessão
 nova repõe o limite da sessão quando a sessão anterior consumiu
-tempo e existe saldo diário. O esforço é acumulado por dia em
-UTC, inclusive ao abrir nova sessão. Planos da versão anterior
+tempo e existe saldo diário. O esforço é acumulado por dia no fuso de orçamento escolhido,
+inclusive ao abrir nova sessão. Planos da versão anterior
 continuam usando seu limite diário até a configuração de um limite
 por sessão.
 
@@ -145,3 +145,32 @@ edição, evidência psicométrica, licenças e exigências regulatórias.
 A aplicação permanece bloqueada no HMAA. O TPAE registra o
 andamento da tradução em pasta privada e não transfere os textos
 para o relatório. [SIRE](sire.md) · [TPAE](tpae.md)
+
+
+## Fuso, duração e cobertura
+
+O orçamento diário aceita deslocamentos fixos de UTC−12:00 a
+UTC+14:00 em passos de 15 minutos. A configuração anterior equivale
+a UTC. O deslocamento não se ajusta automaticamente ao horário
+de verão. O cálculo diário atribui a duração ao dia da abertura
+da atividade nesse fuso. A sessão reserva a duração estimada
+quando uma atividade começa. Ao concluir, o participante pode
+informar minutos realizados. Esse valor substitui a reserva
+no orçamento. Atividades sem declaração mantêm a estimativa.
+A comparação entre estimado e realizado usa somente as
+atividades que têm ambas as durações.
+
+A cobertura por macrodomínio é filtrável pelo nível efetivo.
+Cada linha conta características com vínculos vigentes e
+evidências separadamente. Sobreposição entre macrodomínios
+pode contar a mesma característica em linhas diferentes.
+O tamanho dessa cobertura não estabelece precisão de medida.
+
+O modo transcontextual procura nova observação da mesma
+característica, pelo mesmo método e em contexto diferente.
+O multimétodo procura nova observação da mesma característica
+e contexto por outra fonte admitida, como diário e observação
+digital. Os vínculos permanecem separados, e cada um conserva
+sua proveniência. Um vínculo já usado nessa investigação
+não é sugerido novamente para um contraste. Não há combinação
+de medidas ou atribuição de efeitos a partir desses registros.

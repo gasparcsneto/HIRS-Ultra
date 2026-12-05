@@ -58,3 +58,20 @@ no Atlas. O primeiro ensaio de navegador falhou porque o seletor
 por rótulo exato não encontrou o campo nativo já selecionado. O
 ensaio passou a localizar o campo pelo papel e nome acessíveis e
 continua exigindo o mesmo identificador após a navegação.
+
+No ensaio transcontextual, o diário respondeu corretamente com HTTP 200,
+conforme seu contrato de gravação idempotente. A primeira asserção
+esperava 201. O teste passou a conferir o contrato vigente e preservou
+as verificações dos vínculos e da composição.
+
+A expansão bibliográfica alterou de 150 para 190 o tamanho do
+manifesto SKAE. O primeiro preflight reteve a contagem antiga.
+A verificação agora exige a contagem publicada, os 40 novos
+locadores distintos, os tipos de versão e família e os direitos
+ainda pendentes.
+
+O primeiro ensaio do navegador encontrou a discordância do
+dossiê, mas o novo relatório abreviava a frase usada para
+identificar a atribuição. A interface recuperou a marcação
+explícita como interpretação registrada e o teste confere
+também a justificativa do ASIE.

@@ -44,3 +44,14 @@ construtos de ameaça do RDoC já cadastrados e preservou seus
 identificadores. O vínculo do Atlas define a navegação de pesquisa.
 A mensuração dos construtos requer métodos e evidência próprios.
 [NIMH · definições dos domínios e construtos do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs#regulatory)
+
+A edição 0.11.0 adiciona 45 nós candidatos em percepção, comunicação
+social, memória, processamento, motivação, sono, participação social,
+atividade física, alimentação e suporte interpessoal. O lote inclui
+nove subdomínios, 34 construtos e facetas e dois indicadores. A cobertura
+publicada chega a **50 macrodomínios, 54 subdomínios, 302 características
+e 12 indicadores candidatos**. As três modalidades restantes da
+rubrica perceptiva do RDoC foram detalhadas como candidatas. Esse
+desdobramento não demonstra independência psicométrica. A janela do
+indicador de comparação visual pertence à edição citada no manual.
+[RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [HealthMeasures](https://healthmeasures.net/promis-basics/promis-domains/) · [PhenX](https://phenxtoolkit.org/protocols)

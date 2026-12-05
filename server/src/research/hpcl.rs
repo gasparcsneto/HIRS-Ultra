@@ -5,6 +5,9 @@ use serde::Serialize;
 
 use super::dpe::SyntheticRandom;
 
+mod measurement;
+mod reliability;
+
 const ITEMS: usize = 6;
 const TRAIN: usize = 1_400;
 const EVAL: usize = 450;
@@ -256,11 +259,13 @@ pub struct Report {
     alpha_resamples: usize,
     true_difficulties: [f64; ITEMS],
     trials: Vec<Trial>,
+    two_parameter: measurement::Experiment,
+    omega_standardized: Vec<reliability::OmegaTrial>,
     unsupported_bank: &'static str,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.1.0",
+    version: "1.2.0",
     evidence: "simulacao_exclusiva",
     items: ITEMS,
     train: TRAIN,
@@ -301,6 +306,8 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
             }
         })
         .collect(),
+    two_parameter: measurement::experiment(),
+    omega_standardized: reliability::trials(),
     unsupported_bank: fit(&[[1; ITEMS]; 120]).err().expect("controle sem suporte"),
 });
 

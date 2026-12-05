@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 150)
+        self.assertEqual(len(catalog["plans"]), 190)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -25,6 +25,14 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(len({row["source"] for row in ota}), 100)
         self.assertTrue(all(row["kind"] == "instrumento" for row in ota))
         self.assertEqual(catalog["plans"]["ota-22435"]["construct_ids"], ["erq-regulacao-emocional"])
+        official = {key: plan for key, plan in catalog["plans"].items()
+                    if key.startswith(("nih-toolbox-", "phenx-"))}
+        self.assertEqual(len(official), 40)
+        self.assertEqual(len({plan["source"] for plan in official.values()}), len(official))
+        self.assertTrue(all(urlsplit(plan["source"]).hostname in {"nihtoolbox.org", "phenxtoolkit.org"}
+                            and plan["rights"] == "pendente" for plan in official.values()))
+        self.assertEqual(official["phenx-590101"]["kind"], "familia")
+        self.assertEqual(official["phenx-661901"]["kind"], "versao")
 
     def test_review_priority_does_not_authorize_any_candidate(self):
         plans = skae.catalog()["plans"]

@@ -76,6 +76,7 @@ pub struct Report {
     pub source: String,
     pub uncertainty: String,
     pub evidence_type: &'static str,
+    pub item_results: Option<Vec<catalog::ItemResult>>,
 }
 
 #[derive(Serialize)]
@@ -233,6 +234,9 @@ impl Store {
         }
         if create && version < 9 {
             tx.execute_batch(include_str!("../migrations/0009_assessment_sessions.sql"))?;
+        }
+        if create && version < 10 {
+            tx.execute_batch(include_str!("../migrations/0010_assessment_time.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -348,7 +352,7 @@ impl Store {
         let assessment = assessment::export(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.8.0",
+            schema_version: "1.9.0",
             consent_events,
             runs,
             digital_sources,
@@ -370,7 +374,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 9;
+const SCHEMA_VERSION: i64 = 10;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
@@ -488,16 +492,26 @@ fn find_run(conn: &Connection, id: &str) -> rusqlite::Result<Option<Report>> {
 
 fn read_report(row: &rusqlite::Row<'_>) -> rusqlite::Result<Report> {
     let answers_json: String = row.get(8)?;
-    let answers = serde_json::from_str(&answers_json).map_err(|error| {
+    let answers: Vec<Answer> = serde_json::from_str(&answers_json).map_err(|error| {
         rusqlite::Error::FromSqlConversionFailure(8, rusqlite::types::Type::Text, Box::new(error))
     })?;
+    let fixture_id: String = row.get(3)?;
+    let fixture_version: String = row.get(4)?;
+    let scoring_version: String = row.get(5)?;
+    let item_results = catalog::fixture()
+        .filter(|fixture| {
+            fixture.id == fixture_id
+                && fixture.version == fixture_version
+                && fixture.scoring.version == scoring_version
+        })
+        .and_then(|_| catalog::item_results(&answers));
     Ok(Report {
         id: row.get(0)?,
         consent_event_id: row.get(1)?,
         protocol_version: row.get(2)?,
-        fixture_id: row.get(3)?,
-        fixture_version: row.get(4)?,
-        scoring_version: row.get(5)?,
+        fixture_id,
+        fixture_version,
+        scoring_version,
         recorded_at: row.get(6)?,
         context: row.get(7)?,
         answers,
@@ -506,5 +520,6 @@ fn read_report(row: &rusqlite::Row<'_>) -> rusqlite::Result<Report> {
         source: row.get(11)?,
         uncertainty: row.get(12)?,
         evidence_type: "observacao",
+        item_results,
     })
 }

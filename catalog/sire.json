@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
@@ -313,13 +313,18 @@
           "title": "Construção e validação inicial do Mini-IPIP",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16768595/",
           "doi": "10.1037/1040-3590.18.2.192"
+        },
+        {
+          "title": "Baldasaro, Shanahan e Bauer. Avaliação da forma de 20 itens em jovens adultos dos Estados Unidos.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22808913/",
+          "doi": "10.1080/00223891.2012.700466"
         }
       ],
       "fields": {
         "pt_br": {
           "status": "pendente",
-          "detail": "Versão brasileira adequada ao uso pretendido ainda por verificar.",
-          "source": null
+          "detail": "O diretório do IPIP registra uma tradução brasileira dos 50 itens do marcador Big Five. Falta confirmar a correspondência item a item, o formato, a regra e a evidência brasileira específica da forma curta de 20 itens.",
+          "source": "https://ipip.ori.org/newItemTranslations.htm"
         },
         "reproduction": {
           "status": "confirmado",
@@ -333,8 +338,8 @@
         },
         "validity": {
           "status": "pendente",
-          "detail": "O estudo original examina a forma curta. A generalização brasileira continua em revisão.",
-          "source": "https://pubmed.ncbi.nlm.nih.gov/16768595/"
+          "detail": "Os estudos de Donnellan e Baldasaro examinam a forma curta em inglês. Falta revisão da equivalência e da evidência brasileira para a edição e o uso pretendidos.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22808913/"
         },
         "reliability": {
           "status": "confirmado",
@@ -354,7 +359,7 @@
         "brazilian_regulation": {
           "status": "pendente",
           "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
-          "source": "https://satepsi.cfp.org.br/faq.cfm"
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
         },
         "digital_equivalence": {
           "status": "pendente",

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -141,6 +141,486 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "estudo_primario_portugues"
+    },
+    {
+      "id": "nih-toolbox-dccs",
+      "title": "NIH Toolbox · Dimensional Change Card Sort Test",
+      "source": "https://nihtoolbox.org/test/dimensional-change-card-sort-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-19"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-fname",
+      "title": "NIH Toolbox · Face Name Associative Memory Exam Test",
+      "source": "https://nihtoolbox.org/test/face-name-associative-memory-exam-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-memoria-associacao-rosto-nome"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-flanker",
+      "title": "NIH Toolbox · Flanker Inhibitory Control and Attention Test",
+      "source": "https://nihtoolbox.org/test/flanker-inhibitory-control-and-attention-test-age-12/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-list-sorting",
+      "title": "NIH Toolbox · List Sorting Working Memory Test",
+      "source": "https://nihtoolbox.org/test/test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-17"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-oral-reading",
+      "title": "NIH Toolbox · Oral Reading Recognition Test",
+      "source": "https://nihtoolbox.org/test/a-dummy-iq-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-24"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-oral-symbol-digit",
+      "title": "NIH Toolbox · Oral Symbol Digit Test",
+      "source": "https://nihtoolbox.org/test/oral-symbol-digit-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-velocidade-associacao-simbolo-digito"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-pattern-comparison",
+      "title": "NIH Toolbox · Pattern Comparison Processing Speed Test",
+      "source": "https://nihtoolbox.org/test/pattern-comparison-processing-speed/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-velocidade-comparacao-visual"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-picture-sequence",
+      "title": "NIH Toolbox · Picture Sequence Memory Test",
+      "source": "https://nihtoolbox.org/test/picture-sequence-memory-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-memoria-sequencia-figuras"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-picture-vocabulary",
+      "title": "NIH Toolbox · Picture Vocabulary Test",
+      "source": "https://nihtoolbox.org/test/picture-vocabulary-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-24"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-ravlt",
+      "title": "NIH Toolbox · Rey Auditory Verbal Learning Test",
+      "source": "https://nihtoolbox.org/test/rey-auditory-verbal-learning-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-aprendizagem-lista-verbal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "phenx-51202",
+      "title": "ASA24 · Automated Self-Administered 24-Hour Dietary Assessment Tool",
+      "source": "https://phenxtoolkit.org/protocols/view/51202",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-ingestao-alimentar"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-231201",
+      "title": "Dietary Screener Questionnaire (NHANES 2009–2010)",
+      "source": "https://phenxtoolkit.org/protocols/view/231201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-ocorrencias-consumo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-230401",
+      "title": "Three-Factor Eating Questionnaire (TFEQ-18)",
+      "source": "https://phenxtoolkit.org/protocols/view/230401",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-650301",
+      "title": "Child Eating Behavior Questionnaire (CEBQ)",
+      "source": "https://phenxtoolkit.org/protocols/view/650301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-230601",
+      "title": "Night Eating Questionnaire (NEQ)",
+      "source": "https://phenxtoolkit.org/protocols/view/230601",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-661901",
+      "title": "International Physical Activity Questionnaire, forma curta (IPAQ-7)",
+      "source": "https://phenxtoolkit.org/protocols/view/661901",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150402",
+      "title": "Physical Activity Readiness Questionnaire for Everyone (PAR-Q+)",
+      "source": "https://phenxtoolkit.org/protocols/view/150402",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150702",
+      "title": "Seven-Day Physical Activity Recall (7 Day PAR)",
+      "source": "https://phenxtoolkit.org/protocols/view/150702",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150703",
+      "title": "CHAMPS Activities Questionnaire for Older Adults",
+      "source": "https://phenxtoolkit.org/protocols/view/150703",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150901",
+      "title": "Stanford Brief Activity Survey",
+      "source": "https://phenxtoolkit.org/protocols/view/150901",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-291201",
+      "title": "Physical Activity Neighborhood Environment Survey (PANES)",
+      "source": "https://phenxtoolkit.org/protocols/view/291201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-49"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-291001",
+      "title": "Microscale Audit of Pedestrian Streetscapes (MAPS-Mini)",
+      "source": "https://phenxtoolkit.org/protocols/view/291001",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-49"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-590101",
+      "title": "NIH Toolbox Adult Relationship Scales",
+      "source": "https://phenxtoolkit.org/protocols/view/590101",
+      "language": "en",
+      "kind": "familia",
+      "construct_ids": [
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-630501",
+      "title": "Medical Outcomes Study Social Support Survey",
+      "source": "https://phenxtoolkit.org/protocols/view/630501",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-suporte-interpessoal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-181001",
+      "title": "UCLA Loneliness Scale",
+      "source": "https://phenxtoolkit.org/protocols/view/181001",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-32"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-180606",
+      "title": "NIH Toolbox Self-Efficacy Item Bank / Fixed Form, adultos v2.0",
+      "source": "https://phenxtoolkit.org/protocols/view/180606",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-13"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-180801",
+      "title": "Perceived Stress Scale (PSS)",
+      "source": "https://phenxtoolkit.org/protocols/view/180801",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-181301",
+      "title": "Chronic Stress Scale",
+      "source": "https://phenxtoolkit.org/protocols/view/181301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-91501",
+      "title": "Berlin Questionnaire",
+      "source": "https://phenxtoolkit.org/protocols/view/91501",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-121002",
+      "title": "Sleep Disturbance Scale for Children (SDSC)",
+      "source": "https://phenxtoolkit.org/protocols/view/121002",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-91502",
+      "title": "Pediatric Sleep Questionnaire (PSQ) · 070424",
+      "source": "https://phenxtoolkit.org/protocols/view/91502",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-660401",
+      "title": "Auditory Continuous Performance Test (ACPT) Battery",
+      "source": "https://phenxtoolkit.org/protocols/view/660401",
+      "language": "en",
+      "kind": "familia",
+      "construct_ids": [
+        "macro-15"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-201701",
+      "title": "Consensus Auditory-Perceptual Evaluation of Voice (CAPE-V)",
+      "source": "https://phenxtoolkit.org/protocols/view/201701",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-25"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-650401",
+      "title": "Brain-Body Center Sensory Scales (BBCSS)",
+      "source": "https://phenxtoolkit.org/protocols/view/650401",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-16"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-131501",
+      "title": "Behavior Rating Inventory of Executive Function, Adult Version (BRIEF-A)",
+      "source": "https://phenxtoolkit.org/protocols/view/131501",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-19"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-121301",
+      "title": "Kessler Psychological Distress Scale (K6)",
+      "source": "https://phenxtoolkit.org/protocols/view/121301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-510201",
+      "title": "Alcohol Use Disorders Identification Test (AUDIT)",
+      "source": "https://phenxtoolkit.org/protocols/view/510201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-38"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-520501",
+      "title": "Drinking Motives Questionnaire Revised (DMQ-R)",
+      "source": "https://phenxtoolkit.org/protocols/view/520501",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-710502",
+      "title": "Reasons for Quitting (RFQ) Questionnaire",
+      "source": "https://phenxtoolkit.org/protocols/view/710502",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-330901",
+      "title": "Partner Interaction Questionnaire (PIQ-20)",
+      "source": "https://phenxtoolkit.org/protocols/view/330901",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
     }
   ]
 }

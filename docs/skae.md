@@ -76,3 +76,13 @@ O verificador reproduz o cruzamento com uma cópia guardada das seis páginas.
 Execute `python3 scripts/skae_ota.py PAGINA1.json PAGINA2.json PAGINA3.json PAGINA4.json PAGINA5.json PAGINA6.json`.
 Nesta captura, o verificador encontrou 100 correspondências e nenhuma
 ausência. SHA256 da seleção `bbdd65aa17e48ee013cd48d46b5425219d704f66436f8709c3aad0be66128ca4`.
+
+A expansão 1.2.0 acrescenta 40 registros de NIH Toolbox e PhenX.
+Os índices de descoberta têm 177 registros, dos quais 144 são
+classificados como instrumentos, 17 como versões e 16 como famílias.
+Somados aos 13 dossiês SIRE, o planejador carrega 190 registros.
+Esses números contam registros em seu índice. A contagem de
+instrumentos únicos ainda depende da reconciliação entre edições
+e catálogos. Os registros novos são bibliográficos e seguem
+para revisão de edição, direitos e adequação à finalidade.
+[NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [PhenX](https://phenxtoolkit.org/protocols)

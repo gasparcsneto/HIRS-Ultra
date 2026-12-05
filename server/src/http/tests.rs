@@ -770,7 +770,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 9);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 10);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -778,7 +778,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 9);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 10);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -1051,7 +1051,7 @@ fn recovery_rotates_only_the_access_secret_with_database_lock() {
     Store::recover_access(&dir, &key(), &access).unwrap();
     let current = crate::auth::load_access(&access, &key()).unwrap();
     assert_ne!(*current, *previous);
-    assert_eq!(Store::check(&dir, &key()).unwrap(), 9);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 10);
 }
 
 #[tokio::test]
@@ -1580,7 +1580,7 @@ async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion
     assert_eq!(revoked["report"]["observed_nodes"], 0);
     assert_eq!(revoked["report"]["reused"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
-    assert_eq!(export["schema_version"], "1.8.0");
+    assert_eq!(export["schema_version"], "1.9.0");
     assert!(
         !export["assessment"]
             .to_string()
@@ -1640,6 +1640,12 @@ async fn hmaa_keeps_methods_and_session_time_independent_from_depth_across_resta
     assert_eq!(settings["temporality"]["mode"], "pontual");
     settings["methods"] = json!(["estudo"]);
     settings["session_minutes"] = json!(12);
+    settings["utc_offset_minutes"] = json!(841);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["utc_offset_minutes"] = json!(-180);
     assert_eq!(
         hmaa_config(&router, 1, settings.clone()).await,
         StatusCode::NO_CONTENT
@@ -1668,12 +1674,22 @@ async fn hmaa_keeps_methods_and_session_time_independent_from_depth_across_resta
         StatusCode::CONFLICT
     );
     assert_eq!(
-        hmaa_action(&router, 4, "concluir", None).await,
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"actual_minutes":14})
+        )
+        .await
+        .0,
         StatusCode::NO_CONTENT
     );
     let spent = hmaa_get(&router).await;
-    assert_eq!(spent["budget"]["remaining_session_minutes"], 2);
-    assert_eq!(spent["budget"]["remaining_daily_minutes"], 30);
+    assert_eq!(spent["budget"]["measured_activities"], 1);
+    assert_eq!(spent["budget"]["measured_estimate_minutes"], 10);
+    assert_eq!(spent["budget"]["measured_actual_minutes"], 14);
+    assert_eq!(spent["budget"]["remaining_session_minutes"], 0);
+    assert_eq!(spent["budget"]["remaining_daily_minutes"], 26);
     assert_eq!(spent["budget"]["remaining_effort"], 7);
     assert_eq!(spent["stop_reason"], "orcamento_insuficiente");
     assert_eq!(
@@ -1689,7 +1705,7 @@ async fn hmaa_keeps_methods_and_session_time_independent_from_depth_across_resta
     assert_eq!(restored["settings"], settings);
     assert_eq!(restored["session"]["revision"], 6);
     assert_eq!(restored["budget"]["remaining_session_minutes"], 12);
-    assert_eq!(restored["budget"]["remaining_daily_minutes"], 30);
+    assert_eq!(restored["budget"]["remaining_daily_minutes"], 26);
     assert_eq!(restored["budget"]["remaining_effort"], 7);
     assert_eq!(restored["estimated_minutes"], 12);
     assert_eq!(
@@ -1825,4 +1841,117 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
         StatusCode::NO_CONTENT
     );
     assert_eq!(hmaa_get(&router).await["report"]["follow_up_wait_days"], 7);
+}
+
+#[tokio::test]
+async fn hmaa_only_allows_different_context_or_method_with_separate_live_links() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let study = hmaa_link_digital(&router, "e85f7484-c143-4bc3-82de-ea2563687776", "estudo").await;
+    let work = hmaa_link_digital(&router, "39824873-d697-4b1d-bbbb-ce64f367eb45", "trabalho").await;
+    let diary_id = "9d7caaeb-fdf8-4b88-aed3-164b9167e4f0";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":diary_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"trabalho",
+               "narrative":"Contexto de trabalho inteiramente sintético."})).await.0, StatusCode::OK);
+    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+        json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":diary_id,
+               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/rdoc-inibicao-resposta",
+        Value::Null,
+    )
+    .await;
+    let diary = dossier["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] == diary_id)
+        .unwrap()["id"]
+        .clone();
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(4);
+    settings["methods"] = json!(["observacao"]);
+    settings["focus"] = json!(HMAA_SCOPE);
+    settings["minutes"] = json!(60);
+    settings["effort"] = json!(10);
+    settings["temporality"] = json!({"mode":"transcontextual"});
+    settings["context"] = json!("estudo");
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["context"] = Value::Null;
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":2,"evidence_id":study})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let options = hmaa_get(&router).await["running"]["evidence_options"].clone();
+    assert_eq!(options.as_array().unwrap().len(), 1);
+    assert_eq!(options[0]["id"], work);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"evidence_id":work})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
+
+    settings["temporality"] = json!({"mode":"multimetodo"});
+    assert_eq!(
+        hmaa_config(&router, 5, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 6, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let options = hmaa_get(&router).await["running"]["evidence_options"].clone();
+    assert_eq!(options.as_array().unwrap().len(), 1);
+    assert_eq!(options[0]["id"], diary);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":7,"evidence_id":diary})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let report = hmaa_get(&router).await["report"].clone();
+    assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
+    assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
+    assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
+    assert!(report.get("score").is_none());
 }

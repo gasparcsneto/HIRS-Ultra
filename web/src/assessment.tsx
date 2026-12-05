@@ -4,7 +4,7 @@ import { api, send } from './api'
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
 type Method = 'reflexao' | 'observacao' | 'estudo'
 type ObservationContext = 'estudo' | 'trabalho' | 'cotidiano'
-type Temporality = { mode: 'pontual' } | { mode: 'longitudinal'; interval_days: number }
+type Temporality = { mode: 'pontual' | 'transcontextual' | 'multimetodo' } | { mode: 'longitudinal'; interval_days: number }
 type Settings = {
   level: number
   overrides: Record<string, number>
@@ -18,6 +18,7 @@ type Settings = {
   temporality: Temporality
   context: ObservationContext | null
   session_minutes: number | null
+  utc_offset_minutes: number
 }
 type Scope = {
   id: string; label: string; kind: string; parents: string[]
@@ -29,6 +30,7 @@ type Activity = {
   id: string; title: string; level: number; minutes: number; effort: number; route: string
   instruction: string; edition: string; needs_observation: boolean
   method: Method
+  reuse_days: number
 }
 type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
 type Running = {
@@ -43,7 +45,10 @@ type Snapshot = {
   scopes: Scope[]
   status: string
   stop_reason: string
-  budget: { remaining_minutes: number; remaining_effort: number; remaining_daily_minutes: number; remaining_session_minutes: number | null; can_open_session: boolean }
+  budget: {
+    remaining_minutes: number; remaining_effort: number; remaining_daily_minutes: number; remaining_session_minutes: number | null
+    can_open_session: boolean; measured_activities: number; measured_actual_minutes: number; measured_estimate_minutes: number
+  }
   candidates: Candidate[]
   estimated_minutes: number
   running: Running | null
@@ -84,11 +89,20 @@ const reasons: Record<string, string> = {
   observacao_contextual_disponivel: 'Observação contextual disponível',
   discordancia_a_investigar: 'Há uma discordância declarada',
   retorno_longitudinal: 'Retorno com nova observação compatível',
+  comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
+  comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
 }
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
 const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
+
+const utcOffsets = Array.from({ length: 105 }, (_, index) => -720 + index * 15)
+function utcLabel(minutes: number) {
+  if (!minutes) return 'UTC'
+  const absolute = Math.abs(minutes)
+  return `UTC${minutes < 0 ? '−' : '+'}${String(Math.floor(absolute / 60)).padStart(2, '0')}:${String(absolute % 60).padStart(2, '0')}`
+}
 
 function dateLabel(value: string) {
   return value.slice(0, 10).split('-').reverse().join('/')
@@ -169,7 +183,7 @@ export function ModularAssessment() {
     })
   }
 
-  function operate(action: string, fields: { scope?: string; activity?: string; evidence_id?: string } = {}) {
+  function operate(action: string, fields: { scope?: string; activity?: string; evidence_id?: string; actual_minutes?: number } = {}) {
     if (!snapshot) return
     void perform(async () => {
       await send('/personal/hmaa/operate', { action, revision: snapshot.revision, ...fields })
@@ -208,6 +222,10 @@ export function ModularAssessment() {
                 onChange={(event) => update({ objective: event.target.value })} /></label>
               <label>Tempo diário em minutos<input type="number" min={1} max={120} required value={draft.minutes}
                 onChange={(event) => update({ minutes: event.currentTarget.valueAsNumber })} /></label>
+              <label>Fuso do orçamento diário<select value={draft.utc_offset_minutes}
+                onChange={(event) => update({ utc_offset_minutes: Number(event.target.value) })}>
+                {utcOffsets.map((value) => <option key={value} value={value}>{utcLabel(value)}</option>)}
+              </select></label>
               <label>Tempo por sessão em minutos<input type="number" min={1} max={120} value={draft.session_minutes ?? ''}
                 onChange={(event) => update({ session_minutes: event.currentTarget.value ? event.currentTarget.valueAsNumber : null })} />
                 <small>Deixe em branco para usar o saldo diário.</small></label>
@@ -221,12 +239,17 @@ export function ModularAssessment() {
                 <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
               </select></label>
               <label>Temporalidade<select value={draft.temporality.mode}
-                onChange={(event) => update({ temporality: event.target.value === 'pontual' ? { mode: 'pontual' } : { mode: 'longitudinal', interval_days: 7 } })}>
+                onChange={(event) => {
+                  const mode = event.target.value as Temporality['mode']
+                  update({ temporality: mode === 'longitudinal' ? { mode, interval_days: 7 } : { mode },
+                    context: mode === 'transcontextual' ? null : draft.context })
+                }}>
                 <option value="pontual">Investigação pontual</option><option value="longitudinal">Acompanhamento longitudinal</option>
+                <option value="transcontextual">Investigação transcontextual</option><option value="multimetodo">Investigação multimétodo</option>
               </select></label>
               {draft.temporality.mode === 'longitudinal' && <label>Intervalo mínimo em dias<input type="number" min={1} max={90} required
                 value={draft.temporality.interval_days} onChange={(event) => update({ temporality: { mode: 'longitudinal', interval_days: event.currentTarget.valueAsNumber } })} /></label>}
-              <label>Contexto da observação<select value={draft.context ?? ''}
+              <label>Contexto da observação<select value={draft.context ?? ''} disabled={draft.temporality.mode === 'transcontextual'}
                 onChange={(event) => update({ context: (event.target.value || null) as ObservationContext | null })}>
                 <option value="">Qualquer contexto declarado</option><option value="estudo">Estudo</option>
                 <option value="trabalho">Trabalho</option><option value="cotidiano">Cotidiano</option>
@@ -268,8 +291,9 @@ export function ModularAssessment() {
       </section>
       <section className="card panel" aria-labelledby="hmaa-plan">
         <h2 id="hmaa-plan">Plano de atividades</h2>
-        <p>Saldo diário em UTC de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
+        <p>Saldo diário em {utcLabel(snapshot.settings.utc_offset_minutes)} de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
           {snapshot.budget.remaining_session_minutes !== null && ` Restam ${snapshot.budget.remaining_session_minutes} min na sessão.`}</p>
+        {snapshot.budget.measured_activities > 0 && <p>{snapshot.budget.measured_activities} atividades com tempo declarado · {snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min realizados.</p>}
         {snapshot.candidates.length > 0 && <p>Duração estimada do plano atual de {snapshot.estimated_minutes} min.</p>}
         {stopReasons[snapshot.stop_reason] && <p>{stopReasons[snapshot.stop_reason]}</p>}
         <div className="actions">
@@ -283,7 +307,7 @@ export function ModularAssessment() {
         </div>
         {snapshot.running && <RunningActivity running={snapshot.running} scopes={snapshot.scopes}
           active={snapshot.status === 'ativo'} busy={busy} evidence={evidence} selectEvidence={setEvidence}
-          complete={() => operate('concluir', evidence ? { evidence_id: evidence } : {})} />}
+          complete={(minutes) => operate('concluir', { evidence_id: evidence || undefined, actual_minutes: minutes })} />}
         {snapshot.candidates.length > 0 && <ul className="hmaa-activities">
           {snapshot.candidates.map(({ activity, scope, scope_label, reasons: explanation }) => (
             <li key={scope + activity.id}>
@@ -307,6 +331,7 @@ export function ModularAssessment() {
           {scopeOptions(snapshot.scopes)}
         </select></label>
         <AssessmentReport data={snapshot} />
+        <CoverageByLevel levels={snapshot.levels} scopes={snapshot.scopes} />
       </section>
     </>}
   </>
@@ -314,8 +339,11 @@ export function ModularAssessment() {
 
 function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete }: {
   running: Running; scopes: Scope[]; active: boolean; busy: boolean
-  evidence: string; selectEvidence: (id: string) => void; complete: () => void
+  evidence: string; selectEvidence: (id: string) => void; complete: (minutes?: number) => void
 }) {
+  const [duration, setDuration] = useState('')
+  const minutes = duration === '' ? undefined : Number(duration)
+  const validDuration = minutes === undefined || (Number.isInteger(minutes) && minutes >= 0 && minutes <= 1440)
   return <div className="hmaa-running">
     <h3>Em andamento · {running.activity.title}</h3>
     <p>{scopes.find((scope) => scope.id === running.scope)?.label}</p>
@@ -328,9 +356,27 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
         {methods[item.method] ?? item.method} · {item.context} · {dateLabel(item.observed_at)}
       </option>)}
     </select></label>}
-    <button className="button" disabled={busy || !active || (running.activity.needs_observation && !evidence)}
-      onClick={complete}>Concluir atividade</button>
+    <label>Tempo utilizado em minutos<input type="number" min={0} max={1440} value={duration}
+      disabled={busy || !active} onChange={(event) => setDuration(event.target.value)} />
+      <small>Opcional. Estimativa do protocolo de {running.activity.minutes} min.</small></label>
+    <button className="button" disabled={busy || !active || !validDuration || (running.activity.needs_observation && !evidence)}
+      onClick={() => complete(minutes)}>Concluir atividade</button>
   </div>
+}
+
+function CoverageByLevel({ levels, scopes }: { levels: Level[]; scopes: Scope[] }) {
+  const macros = scopes.filter((scope) => scope.kind === 'macrodominio')
+  const [filter, setFilter] = useState('all')
+  const rows = macros.filter((scope) => filter === 'all' || scope.level === Number(filter))
+  return <details className="hmaa-coverage">
+    <summary>Cobertura por nível e macrodomínio</summary>
+    <label>Nível da cobertura<select value={filter} onChange={(event) => setFilter(event.target.value)}>
+      <option value="all">Todos os níveis</option><option value={0}>Áreas desativadas</option>
+      {levels.map((level) => <option key={level.id} value={level.id}>{level.name}</option>)}
+    </select></label>
+    <p>{rows.length} macrodomínios. Áreas sobrepostas podem compartilhar características.</p>
+    <ul>{rows.map((scope) => <li key={scope.id}><strong>{scope.label}</strong> · {levels[scope.level - 1]?.name ?? 'Desativado'} · {scope.covered} de {scope.candidate_nodes} características com vínculos · {scope.links} vínculos</li>)}</ul>
+  </details>
 }
 
 function AssessmentReport({ data }: { data: Snapshot }) {
@@ -358,7 +404,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
           <li key={source.link_id}><a href={atlasLink(source.node)}>{source.node}</a> · Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
         ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
-          <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)}{record.evidence_id ? ' · observação vinculada' : ''}</li>
+          <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)} · janela operacional de {record.activity.reuse_days} dias{record.evidence_id ? ' · observação vinculada' : ''}</li>
         ))}</ul>}
       </>}
       {report.timing && <>

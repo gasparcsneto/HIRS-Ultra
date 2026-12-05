@@ -77,3 +77,10 @@ baseadas em população continuam dependentes das normas correspondentes.
 
 As oito fichas continuam bloqueadas para aplicação. A seleção de artigos
 e o registro de evidências servem à revisão humana.
+
+A consulta versionada da forma curta do Mini-IPIP retornou oito
+resultados no Crossref e um no Europe PMC. Os dois DOIs do
+dossiê tinham redirecionamento registrado e metadados
+correspondentes no Crossref. A consulta é uma triagem e a
+equivalência brasileira permanece em avaliação por edição.
+[Plano versionado do SIRE](../catalog/sire-search.json)

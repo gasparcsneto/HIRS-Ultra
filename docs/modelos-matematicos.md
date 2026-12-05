@@ -428,3 +428,21 @@ evidências de que tarefas e métodos representam situações reais.
 O simulador mede sensibilidade a pressupostos neste desenho.
 Cargas livres em múltiplos estados e métodos, intervenção e dados
 reais continuam na agenda. [Resultados](verificacao-psicometria.md)
+
+### Intervalos observados e uniformes no HC3LM
+
+O comparador preserva o mesmo filtro de traço e estado, os dois métodos,
+as observações ausentes e as taxas contextuais desconhecidas. O
+referencial substitui cada intervalo pela média calculada no treino
+e reestima as taxas também no treino. A avaliação mantém o mesmo
+corte temporal e mede a diferença de log-densidade preditiva por
+observação. Um controle uniforme confirma ganho zero. Em cada
+um dos desenhos contextual e constante, quatro sementes tiveram
+ganho acima de 0,002 e duas ficaram em abstenção. O ganho no
+desenho constante evidencia o efeito dos intervalos sob o simulador
+e não indica que o contexto modula a transição.
+
+Os parâmetros de erro e as cargas do ensaio de intervalos permanecem
+ancorados. O ensaio de carga desconhecida continua separado.
+Novas dimensões latentes e resultados de diferentes métodos
+requerem identificação e comparabilidade próprias.
