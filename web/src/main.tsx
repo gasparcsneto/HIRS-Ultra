@@ -1,4 +1,5 @@
 import { EvidenceIntegration } from './evidence-integration'
+import { ModularAssessment } from './assessment'
 import { Adaptation } from './adaptation'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -20,6 +21,7 @@ const navigation = [
   { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
   { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
   { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
+  { id: 'avaliacoes-modulares', label: 'Avaliações modulares', icon: ClipboardList },
   { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
   { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
   { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
@@ -130,6 +132,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
               {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
+              {page === 'avaliacoes-modulares' && <ModularAssessment />}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DchimComparison />}
               {page === 'planejamento' && <AdaptivePlanning />}

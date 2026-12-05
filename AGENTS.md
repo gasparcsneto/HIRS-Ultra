@@ -69,6 +69,9 @@ real não tiverem revisão e autorização específicas.
 Mantenha itens, traduções, dados de estudos e pareceres privados fora
 do checkout. O HIIE integra referências após consentimento e se abstém
 de pontuar observações heterogêneas sem modelo validado.
+O HMAA compõe atividades autorizadas por profundidade e reaproveita
+conclusões apenas quando revisão, finalidade, consentimento e prazo são
+compatíveis. Preserve o direito de recusar, pausar e desativar áreas.
 
 [Operação da CI](docs/engenharia-ci.md) · [Memória de engenharia](docs/efm.md)
 

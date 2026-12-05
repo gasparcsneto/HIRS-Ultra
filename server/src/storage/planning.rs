@@ -58,9 +58,22 @@ pub struct Report {
     focus: Option<evidence::Focus>,
 }
 
+pub(super) fn valid_budget(minutes: u16, effort: u16) -> bool {
+    (1..=120).contains(&minutes) && (1..=10).contains(&effort)
+}
+
+pub(super) fn fits_budget(
+    minutes: u16,
+    effort: u16,
+    available_minutes: u16,
+    available_effort: u16,
+) -> bool {
+    minutes <= available_minutes && effort <= available_effort
+}
+
 impl Store {
     pub fn plan_from_history(&mut self, preferences: Preferences) -> Result<Report, StoreError> {
-        if !(1..=120).contains(&preferences.minutes) || !(1..=10).contains(&preferences.effort) {
+        if !valid_budget(preferences.minutes, preferences.effort) {
             return Err(StoreError::InvalidSubmission);
         }
         let tx = self
@@ -114,7 +127,7 @@ impl Store {
                 stopped,
                 notebook_entries,
             });
-            if time > preferences.minutes || effort > preferences.effort || planned > 0 {
+            if !fits_budget(time, effort, preferences.minutes, preferences.effort) || planned > 0 {
                 continue;
             }
             let preferred = preferences.priority == Some(kind);

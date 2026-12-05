@@ -770,7 +770,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 7);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 8);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -778,7 +778,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 7);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 8);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -1051,7 +1051,7 @@ fn recovery_rotates_only_the_access_secret_with_database_lock() {
     Store::recover_access(&dir, &key(), &access).unwrap();
     let current = crate::auth::load_access(&access, &key()).unwrap();
     assert_ne!(*current, *previous);
-    assert_eq!(Store::check(&dir, &key()).unwrap(), 7);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 8);
 }
 
 #[tokio::test]
@@ -1285,4 +1285,332 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(export["evidence_links"], json!([]));
     assert!(export["digital_sources"][0]["mattr20"].is_null());
+}
+
+async fn hmaa_profile(router: &Router) {
+    assert_eq!(
+        local(
+            router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+}
+
+const HMAA: &str = "/api/personal/hmaa";
+const HMAA_ACTION: &str = "/api/personal/hmaa/operate";
+const HMAA_SCOPE: &str = "rdoc-controle-cognitivo";
+
+async fn hmaa_get(router: &Router) -> Value {
+    let (status, body) = local(
+        router,
+        Method::GET,
+        &format!("{HMAA}?scope={HMAA_SCOPE}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    body
+}
+
+async fn hmaa_config(router: &Router, revision: u64, settings: Value) -> StatusCode {
+    local(
+        router,
+        Method::POST,
+        HMAA,
+        json!({"revision":revision,"settings":settings}),
+    )
+    .await
+    .0
+}
+
+async fn hmaa_action(
+    router: &Router,
+    revision: u64,
+    action: &str,
+    task: Option<&str>,
+) -> StatusCode {
+    let mut body = json!({"revision":revision,"action":action});
+    if let Some(task) = task {
+        body["activity"] = json!(task);
+        body["scope"] = json!(HMAA_SCOPE);
+    }
+    local(router, Method::POST, HMAA_ACTION, body).await.0
+}
+
+#[tokio::test]
+async fn hmaa_composes_a_budgeted_plan_with_inheritance_progression_and_participant_control() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    hmaa_profile(&router).await;
+    let initial = hmaa_get(&router).await;
+    assert_eq!(initial["levels"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        initial["scopes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|item| item["kind"] == "macrodominio")
+            .count(),
+        50
+    );
+    assert_eq!(initial["stop_reason"], "salve_configuracao");
+    let mut settings = initial["settings"].clone();
+    settings["overrides"] = json!({"macro-19":0,(HMAA_SCOPE):5});
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["report"]["level"], 0);
+    settings["focus"] = json!(HMAA_SCOPE);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["overrides"] = json!({});
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        hmaa_action(&router, 2, "iniciar", Some("hexaco-pi-r")).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        hmaa_action(&router, 2, "iniciar", Some("delimitar_objetivo")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "pausar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 4, "concluir", None).await,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        hmaa_action(&router, 4, "retomar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 5, "concluir", None).await,
+        StatusCode::NO_CONTENT
+    );
+    settings["level"] = json!(5);
+    settings["minutes"] = json!(65);
+    settings["effort"] = json!(9);
+    assert_eq!(
+        hmaa_config(&router, 6, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let upgraded = hmaa_get(&router).await;
+    assert_eq!(upgraded["report"]["sections"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        upgraded["report"]["reused"][0]["activity"]["id"],
+        "delimitar_objetivo"
+    );
+    let activities = upgraded["candidates"].as_array().unwrap();
+    assert!(
+        activities
+            .iter()
+            .any(|item| item["activity"]["id"] == "auditar_elegibilidade")
+    );
+    assert!(
+        activities
+            .iter()
+            .all(|item| item["activity"]["id"] != "delimitar_objetivo")
+    );
+    for (field, remaining) in [
+        ("minutes", "remaining_minutes"),
+        ("effort", "remaining_effort"),
+    ] {
+        assert!(
+            activities
+                .iter()
+                .map(|item| item["activity"][field].as_u64().unwrap())
+                .sum::<u64>()
+                <= upgraded["budget"][remaining].as_u64().unwrap()
+        );
+    }
+    assert_eq!(upgraded["eligibility"]["instruments_allowed"], 0);
+    assert!(upgraded["eligibility"]["expected_information_gain"].is_null());
+    assert_eq!(
+        hmaa_action(&router, 7, "recusar", Some("estudar_precisao")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(
+        hmaa_get(&router).await["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|item| item["activity"]["id"] != "estudar_precisao")
+    );
+    assert_eq!(
+        hmaa_action(&router, 8, "interromper", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
+    assert_eq!(
+        hmaa_action(&router, 9, "retomar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    settings["objective"] = json!("Objetivo alternativo sintético");
+    settings["fatigue"] = json!(3);
+    assert_eq!(
+        hmaa_config(&router, 10, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let revised = hmaa_get(&router).await;
+    assert_eq!(revised["stop_reason"], "fadiga_alta");
+    assert_eq!(revised["report"]["reused"], json!([]));
+    settings["fatigue"] = json!(0);
+    settings["minutes"] = json!(5);
+    assert_eq!(
+        hmaa_config(&router, 11, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_get(&router).await["stop_reason"],
+        "orcamento_insuficiente"
+    );
+}
+
+#[tokio::test]
+async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion() {
+    let root = private_test_root();
+    let db = Arc::new(Mutex::new(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+    ));
+    let router = router(
+        db.clone(),
+        Origin::parse(None, 3000).unwrap(),
+        root.path().join("web"),
+        Access::fixture(false),
+    );
+    hmaa_profile(&router).await;
+    let id = "ea51d1cf-d4ed-4fa4-bf1a-dff695599733";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Contexto sintético exclusivo do teste."}});
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", digital)
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    let body = json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"source_id":id,
+        "method":"dpe","direction":"contraria","accepted":true});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", body)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["focus"] = json!(HMAA_SCOPE);
+    settings["level"] = json!(4);
+    settings["purpose"] = json!("acompanhar");
+    settings["minutes"] = json!(60);
+    settings["effort"] = json!(9);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let running = hmaa_get(&router).await;
+    let link_id = running["running"]["evidence_options"][0]["id"].clone();
+    assert!(link_id.is_string());
+    assert_eq!(
+        hmaa_action(&router, 2, "concluir", None).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":2,"evidence_id":link_id})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let report = hmaa_get(&router).await["report"].clone();
+    assert_eq!(report["observed_nodes"], 1);
+    assert_eq!(report["timing"]["contrary"], 1);
+    assert_eq!(report["provenance"][0]["link_id"], link_id);
+    assert_eq!(report["reused"][0]["evidence_id"], link_id);
+    assert!(!report.to_string().contains("Contexto sintético"));
+    db.lock().unwrap().set_completed_assessment_age(31);
+    assert_eq!(hmaa_get(&router).await["report"]["reused"], json!([]));
+    db.lock().unwrap().set_completed_assessment_age(0);
+    assert_eq!(
+        hmaa_get(&router).await["report"]["reused"][0]["evidence_id"],
+        link_id
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{id}/revoke"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let revoked = hmaa_get(&router).await;
+    assert_eq!(revoked["report"]["observed_nodes"], 0);
+    assert_eq!(revoked["report"]["reused"], json!([]));
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["schema_version"], "1.7.0");
+    assert!(
+        !export["assessment"]
+            .to_string()
+            .contains(link_id.as_str().unwrap())
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    hmaa_profile(&router).await;
+    assert_eq!(
+        hmaa_get(&router).await["status"],
+        "consentimento_atualizado"
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "pausar", None).await,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["assessment"], json!({"plan":null,"events":[]}));
 }
