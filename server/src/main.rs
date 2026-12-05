@@ -1,5 +1,6 @@
 mod catalog;
 mod http;
+mod research;
 mod storage;
 
 use std::{env, net::Ipv4Addr, path::PathBuf, sync::Arc};

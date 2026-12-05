@@ -2,14 +2,16 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, ChevronRight, CircleCheck, ClipboardList,
-  Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
+  ChartNoAxesCombined, Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import { DchimComparison } from './dchim'
 import './style.css'
 
 const navigation = [
   { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
   { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
+  { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
   { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
   { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
   { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
@@ -115,6 +117,7 @@ function App() {
               {page === 'painel' && <Dashboard foundation={foundation} session={session} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
+              {page === 'modelos' && <DchimComparison />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}
               {page === 'academy' && <Academy foundation={foundation} />}

@@ -21,3 +21,6 @@
 - Ao editar contrato, protocolo ou pontuação, atualize o versionamento, a
   proveniência e os testes pertinentes. Execute a verificação descrita no README
   e registre resultados observados e limitações no PR.
+- Preserve a fronteira de consentimento do DPE e o contrato de comparação
+  do DCHIM. Declare escala, identificabilidade, incerteza, validação temporal
+  e critérios de abstenção antes de promover uma nova família de modelos.

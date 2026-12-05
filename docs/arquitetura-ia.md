@@ -21,3 +21,13 @@ de comprovação científica, pontuação, acesso, exportação ou exclusão pas
 controle de autorização. Revisão humana resolve divergências e aprova
 interpretações. Nesta fase, a aplicação opera sem agentes em execução e sem
 chamadas a provedores de IA.
+
+## Integração prevista com DPE e DCHIM
+
+O DPE produz observações autorizadas com método, proveniência e escopo de uso.
+O DCHIM executa ajustes reproduzíveis e retorna evidências, diagnósticos,
+intervalos, comparação e abstenção. Agentes de métodos e evidência podem
+propor desenhos, revisar efeitos de método e explicar limitações do relatório.
+O acesso a entradas digitais, a promoção de uma família e a autorização de
+inferência permanecem sujeitos à revisão humana. Uma saída de agente não
+altera os resultados calculados nem habilita fontes. [Arquitetura científica](dpe-dchim.md)

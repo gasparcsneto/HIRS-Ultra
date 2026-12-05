@@ -265,3 +265,36 @@ async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() 
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn dchim_comparison_only_reads_synthetic_data() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let (_, before) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let path = "/api/research/dchim-demo";
+    let (status, report) = local(&router, Method::GET, path, Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(report["evidence_type"], "simulacao");
+    assert_eq!(report["models"].as_array().unwrap().len(), 3);
+    assert_eq!(report["models"][2]["status"], "avaliado");
+    assert_eq!(
+        report["models"][2]["fit"]["diagnostics"]["kind"],
+        "gaussian_linear"
+    );
+    assert_eq!(
+        report["holdout"]["start"],
+        report["training"]["end_exclusive"]
+    );
+    assert_eq!(report["provenance"]["fixture_version"], "1.0.0");
+    assert_eq!(
+        local(&router, Method::POST, path, json!({"signal": 123}))
+            .await
+            .0,
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+    let (_, after) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(before, after);
+}

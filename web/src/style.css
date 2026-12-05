@@ -209,3 +209,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .atlas-list { grid-template-columns: 1fr; }
 }
+
+.comparison-note { max-width: 46rem; margin-bottom: .85rem; color: var(--muted); }
+.model-coefficients { padding-left: 1.2rem; }
+.model-coefficients li + li { margin-top: .45rem; }

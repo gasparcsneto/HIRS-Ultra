@@ -31,5 +31,73 @@ estimativa de erro de medida.
   residuais, quando viável e eticamente aceitável. Análises observacionais são
   adequadas para descrever associação e orientar hipóteses.
 
-Nenhum modelo latente, contextual, normativo, preditivo ou causal está habilitado
-na demonstração.
+A tarefa de contagem permanece uma observação descritiva. O laboratório
+DCHIM usa uma segunda demonstração, com dados simulados independentes.
+
+## DCHIM · comparação sintética de baselines gaussianos
+
+A versão 1.0.0 do protocolo usa uma série de um gerador conhecido. O alvo
+contínuo é simulado em unidades arbitrárias, com contexto binário sorteado pelo
+gerador, dependência de primeira ordem e ruído normal com desvio 0,6. O método
+digital é constante. A observação é marcada ausente em ticks previstos pelo
+gerador. Um valor ausente e o primeiro tick depois de uma lacuna ficam fora da
+comparação pareada, inclusive para os baselines que dispensariam a defasagem.
+Essa regra cria alvos iguais entre famílias. Nenhum ajuste usa a parte retida.
+
+| Modelo | Vetor de desenho |
+| --- | --- |
+| Média gaussiana | `[1]` |
+| Contexto gaussiano | `[1, c_t]` |
+| Contexto e defasagem | `[1, c_t, (y_(t-1) - m) / s]` |
+
+`m` e `s` são média e desvio populacional das defasagens elegíveis de treino.
+O primeiro componente é uma constante regressiva. Sua evidência não sustenta
+um traço psicológico. Cada modelo usa a hierarquia simples
+`y | beta ~ Normal(X beta, sigma² I)`, com precisão diagonal da prior
+`P = diag(0,25; 1; …)` e média zero. O desvio de medição é fixado ao valor
+conhecido do gerador. A posterior tem
+`V = (X'X/sigma² + P)^(-1)` e `mu = V X'y/sigma²`.
+A previsão é normal com média `x'mu` e variância
+`sigma² + x'Vx`. O intervalo central de 90% usa o quantil normal
+`1,6448536269514722`. Os intervalos marginais dos coeficientes usam `V` e
+o mesmo nível. A escala fixa favorece a recuperação do modelo gerador. Nos
+baselines simplificados, variação omitida pode aparecer como subcobertura.
+
+O corte principal separa 260 ticks de treino e 100 posteriores de avaliação.
+A previsão é de um passo. O contexto corrente é conhecido antes da previsão.
+A observação anterior, quando disponível, pode alimentar a previsão mesmo
+depois do corte, sem reajustar o modelo. As métricas são RMSE, log densidade
+preditiva média (maior é melhor) e cobertura empírica de 90%. As verificações
+preditivas posteriores comparam somas de resíduos quadráticos padronizados do
+treino observado e de réplicas gaussianas, condicionadas ao desenho de treino
+e a 256 sorteios conjuntos de coeficientes. Esse diagnóstico condicional
+não testa a trajetória temporal inteira. Cobertura e discrepância são
+diagnósticos, sem aprovação clínica ou seleção automática.
+
+A demonstração exige 24 pares de treino e 12 pares fora da amostra. Nos
+modelos com contexto, exige seis pares de treino por nível. Com defasagem,
+exige variância positiva para escalá-la. Após a escala, o menor valor singular
+do desenho precisa atingir 5% do maior. Verifique o posto antes de adicionar
+a precisão da prior. Uma prior própria pode tornar o cálculo possível mesmo
+com parâmetros indistinguíveis no desenho. Por isso, insuficiência de dados,
+posto inadequado e falhas numéricas geram abstenção e motivo explícito.
+
+## Famílias candidatas e condições de comparação
+
+| Família | Especificação candidata e condição de identificação |
+| --- | --- |
+| Mensuração hierárquica | `y_itm = alpha_m + lambda_m z_it + erro_itm`. Fixar escala, direção e referência de método. Repetir ou cruzar métodos para separar variância de método e do componente comum |
+| Espaço de estados e dinâmica estocástica | `z_t = A z_(t-1) + B c_t + eta_t`, com equação de observação própria. Fixar unidade, condição inicial e observabilidade. Recuperar ruído de processo e medida em simulação antes de estimar ambos |
+| MIRT | `logit P(Y_jt=1) = a_j' theta_t - b_j`. Usar calibração externa conferida, escala e rotação ancoradas, versão, invariância e evidência adequada para a população. Sem ajuste exploratório de itens em uma pessoa |
+| MTMM | Cargas de traço e método em observações repetidas e cruzadas, com escalas e estrutura residual definidas. Evitar confundir contexto, instrumento e método |
+| SEM dinâmica | Estrutura longitudinal de mensuração com relações defasadas e erro explícito. Testar invariância, efeitos de método e recuperação com a frequência e a duração propostas |
+| Interações traço–contexto | Interações esparsas ou produto de baixo posto, com escala e orientação definidas e penalização explícita. Uma pessoa com traço constante não identifica o termo traço–contexto separadamente do efeito contextual |
+| Redes bayesianas dinâmicas | Dependências condicionais com defasagem e ordem, regularização de arestas e suporte temporal. Diferenciar equivalência observacional de hipóteses causais |
+| Processos gaussianos | Kernel temporal e contextual com parâmetros regularizados. Separar escala temporal, variação de medida e tendência a partir da densidade amostral e da janela |
+| Redes multicamadas | Camadas de métodos ou contextos, pesos, regras de agregação e arestas com vigência. Relatar sensibilidade a amostragem, densidade e agregação |
+| Modelos de regimes | Estados discretos e transições com restrições de identificação e revisão da persistência. Estimar regimes apenas com transições suficientes e estabilidade sob permutação |
+
+Todo avanço requer simulação com recuperação de parâmetros, comparação temporal
+com referência simples, análise de ausências e efeitos de método, quantificação
+de incerteza e registro dos casos de abstenção. Repetir verificações entre
+janelas e cenários antes de atribuir estabilidade ou usar o modelo em dados reais.
