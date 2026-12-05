@@ -278,6 +278,16 @@ struct Trial {
     decision: &'static str,
     diagnosis: Option<ForecastDiagnostic>,
     hierarchical: Vec<HierarchicalRateFit>,
+    interval_comparison: Option<IntervalComparison>,
+}
+
+#[derive(Serialize)]
+struct IntervalComparison {
+    mean_training_interval: f64,
+    constant_interval_rates: [f64; 2],
+    constant_interval_log_score: f64,
+    time_aware_gain: f64,
+    decision: &'static str,
 }
 
 fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) -> Trial {
@@ -291,6 +301,7 @@ fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) ->
         decision: "abstencao_sem_suporte",
         diagnosis: None,
         hierarchical: Vec::new(),
+        interval_comparison: None,
     };
     for row in training {
         for (method, available) in row.observations.iter().map(Option::is_some).enumerate() {
@@ -367,6 +378,36 @@ fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) ->
     trial.hierarchical = [0.35, 0.75]
         .map(|dispersion| hierarchical_rates(training, holdout, dispersion))
         .into();
+    let mean_interval = training.iter().map(|row| row.elapsed).sum::<f64>() / training.len() as f64;
+    let to_uniform = |rows: &[Row]| {
+        rows.iter()
+            .map(|row| Row {
+                elapsed: mean_interval,
+                ..*row
+            })
+            .collect::<Vec<_>>()
+    };
+    let uniform_train = to_uniform(training);
+    let uniform_holdout = to_uniform(holdout);
+    let design = estimate_rates(&uniform_train, ANCHORED.loading);
+    let reference = fit(
+        "intervalos_uniformes",
+        design,
+        &uniform_train,
+        &uniform_holdout,
+    );
+    let gain = trial.fits[3].predictive_log_score - reference.predictive_log_score;
+    trial.interval_comparison = Some(IntervalComparison {
+        mean_training_interval: mean_interval,
+        constant_interval_rates: design.rates,
+        constant_interval_log_score: reference.predictive_log_score,
+        time_aware_gain: gain,
+        decision: if gain > 0.002 {
+            "apoio_condicional"
+        } else {
+            "abstencao_ganho_insuficiente"
+        },
+    });
     trial
 }
 
@@ -399,7 +440,7 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
     })
     .collect();
     Report {
-        version: "1.1.0",
+        version: "1.2.0",
         train_end: TRAIN,
         holdout_end: TOTAL,
         evidence_type: "simulacao",
@@ -523,6 +564,42 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn interval_ablation_uses_only_training_time_scale_and_abstains_on_uniform_time() {
+        let rows = simulate(84, RATE, true, 0.4);
+        let base = evaluate("contextual", 84, 0.4, &rows)
+            .interval_comparison
+            .unwrap();
+        let mut future_modified = rows.clone();
+        future_modified[TRAIN..]
+            .iter_mut()
+            .for_each(|row| row.elapsed *= 9.0);
+        let modified = evaluate("contextual", 84, 0.4, &future_modified)
+            .interval_comparison
+            .unwrap();
+        assert_eq!(base.mean_training_interval, modified.mean_training_interval);
+        assert_eq!(
+            base.constant_interval_rates,
+            modified.constant_interval_rates
+        );
+        assert_eq!(
+            base.constant_interval_log_score,
+            modified.constant_interval_log_score
+        );
+        let uniform: Vec<_> = rows
+            .into_iter()
+            .map(|row| Row {
+                elapsed: 2.0,
+                ..row
+            })
+            .collect();
+        let control = evaluate("constante", 84, 0.4, &uniform)
+            .interval_comparison
+            .unwrap();
+        assert!(control.time_aware_gain.abs() < 1e-12);
+        assert_eq!(control.decision, "abstencao_ganho_insuficiente");
+    }
 
     #[test]
     fn estimates_second_loading_without_using_future_values_and_abstains_without_overlap() {

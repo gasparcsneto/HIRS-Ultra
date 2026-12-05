@@ -47,6 +47,7 @@ struct Proposal {
     effort: u16,
     declared_priority: bool,
     utility: f64,
+    rationale: &'static str,
 }
 
 #[derive(Serialize)]
@@ -56,6 +57,7 @@ pub struct Report {
     coverage: Vec<Coverage>,
     proposal: Option<Proposal>,
     focus: Option<evidence::Focus>,
+    expected_information_gain: Option<f64>,
 }
 
 pub(super) fn valid_budget(minutes: u16, effort: u16) -> bool {
@@ -79,15 +81,25 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Deferred)?;
-        personal::profile(&tx)?
+        let profile = personal::profile(&tx)?
             .filter(|p| p.active)
             .ok_or(StoreError::ConsentRequired)?;
         let focus = preferences
             .node_id
-            .map(|id| evidence::focus(&tx, id))
+            .map(|id| evidence::focus(&tx, id, &profile))
             .transpose()?;
-        let needs_observation = focus.as_ref().is_some_and(|selected| {
-            selected.links == 0 || selected.contrary > 0 || selected.methods < 2
+        let observation_rationale = focus.as_ref().and_then(|selected| {
+            if selected.links == 0 {
+                Some("lacuna_de_evidencia")
+            } else if selected.contrary > 0 || selected.inconclusive > 0 {
+                Some("interpretacao_em_aberto")
+            } else if selected.methods < 2 {
+                Some("baixa_diversidade_de_metodos")
+            } else if selected.contexts < 2 {
+                Some("baixa_diversidade_de_contextos")
+            } else {
+                None
+            }
         });
         let recorded = tx.query_row(
             "SELECT count(*) FROM personal_entries WHERE profile_id=1",
@@ -131,15 +143,15 @@ impl Store {
                 continue;
             }
             let preferred = preferences.priority == Some(kind);
-            let weight = if preferred {
-                2.0
-            } else if preferences.priority.is_none()
-                && needs_observation
-                && kind == Kind::Observacao
-            {
-                1.4
+            let focused_observation = (preferences.priority.is_none() && kind == Kind::Observacao)
+                .then_some(observation_rationale)
+                .flatten();
+            let (weight, rationale) = if preferred {
+                (2.0, "prioridade_declarada")
+            } else if let Some(reason) = focused_observation {
+                (1.4, reason)
             } else {
-                1.0
+                (1.0, "historico_e_orcamento")
             };
             let utility = weight
                 / (1.0 + f64::from(completed) + f64::from(notebook_entries) + f64::from(stopped))
@@ -152,12 +164,13 @@ impl Store {
                     effort,
                     declared_priority: preferred,
                     utility,
+                    rationale,
                 });
             }
         }
         tx.commit()?;
         Ok(Report {
-            version: "1.1.0",
+            version: "1.2.0",
             planning_basis: if focus.is_some() {
                 "cobertura_operacional_e_lacunas_declaradas"
             } else {
@@ -166,6 +179,7 @@ impl Store {
             coverage,
             proposal,
             focus,
+            expected_information_gain: None,
         })
     }
 }

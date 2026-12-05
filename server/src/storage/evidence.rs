@@ -173,16 +173,22 @@ pub struct Focus {
     pub methods: u32,
     pub contexts: u32,
     pub contrary: u32,
+    pub inconclusive: u32,
 }
 
-pub fn focus(conn: &Connection, id: String) -> Result<Focus, StoreError> {
+pub(super) fn focus(
+    conn: &Connection,
+    id: String,
+    grant: &personal::Profile,
+) -> Result<Focus, StoreError> {
     let selected = node(&id, None).ok_or(StoreError::InvalidSubmission)?;
     Ok(conn.query_row(
         "SELECT count(*), count(DISTINCT s.method), count(DISTINCT s.context),
-                count(*) FILTER (WHERE e.direction='contraria')
+                count(*) FILTER (WHERE e.direction='contraria'),
+                count(*) FILTER (WHERE e.direction='inconclusiva')
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
-         WHERE e.node_id=? AND e.node_version=?",
-        params![id, selected["version"].as_i64()],
+         WHERE e.node_id=? AND e.node_version=? AND e.consent_version=? AND e.consent_accepted_at=?",
+        params![id, selected["version"].as_i64(), grant.consent_version, grant.accepted_at],
         |row| {
             Ok(Focus {
                 node_id: id.clone(),
@@ -190,6 +196,7 @@ pub fn focus(conn: &Connection, id: String) -> Result<Focus, StoreError> {
                 methods: row.get(1)?,
                 contexts: row.get(2)?,
                 contrary: row.get(3)?,
+                inconclusive: row.get(4)?,
             })
         },
     )?)

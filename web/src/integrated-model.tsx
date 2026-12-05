@@ -7,6 +7,7 @@ interface Report {
   trials: { scenario: string; seed: number; decision: string
     diagnosis: { oracle_gain: number; estimated_gain: number; alternate_method_gain: number; reason: string } | null
     hierarchical: { prior_dispersion: number; rate_difference_interval90: [number, number]; predictive_log_score: number }[]
+    interval_comparison: { mean_training_interval: number; time_aware_gain: number; decision: string } | null
     fits: {
     model: string; rates: [number, number]; trait_mean: number; trait_interval90: [number, number]; state_rmse: number; predictive_log_score: number
   }[] }[]
@@ -50,6 +51,7 @@ export function IntegratedModel() {
           {trial.hierarchical.map((fit) => <p key={fit.prior_dispersion}>HC3LM · Dispersão a priori {fmt.format(fit.prior_dispersion)}
             {' · Diferença de taxas, intervalo de 90% '}{fit.rate_difference_interval90.map(fmt.format).join(' a ')}
             {' · Log-densidade '}{fmt.format(fit.predictive_log_score)}</p>)}
+          {trial.interval_comparison && <p>Intervalos observados frente à média do treino de {fmt.format(trial.interval_comparison.mean_training_interval)} · Diferença de log-densidade {fmt.format(trial.interval_comparison.time_aware_gain)} · {trial.interval_comparison.decision === 'apoio_condicional' ? 'Apoio condicional' : 'Abstenção'}</p>}
           {trial.fits.map((fit) => <dl key={fit.model}>
             <dt>{models[fit.model]}</dt><dd>Traço {fmt.format(fit.trait_mean)} [{fit.trait_interval90.map(fmt.format).join(' a ')}]</dd>
             {fit.model !== 'traco_estavel' && <><dt>Taxas de decaimento</dt><dd>{fit.rates.map(fmt.format).join(' e ')}</dd></>}

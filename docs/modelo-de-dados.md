@@ -156,3 +156,9 @@ os eventos da migração 0008 e usa exclusão em cascata ao apagar o
 plano. A exportação 1.8.0 inclui o histórico de sessões e as
 preferências de métodos, contexto, temporalidade e minutos por sessão.
 [Configuração do HMAA](hmaa.md)
+
+A migração 0010 acrescenta os minutos realizados declarados à
+abertura da atividade HMAA e preserva os minutos estimados.
+A exportação 1.9.0 também inclui o deslocamento UTC configurado
+e a conferência por item da demonstração de formas para a edição
+cuja regra ainda estiver disponível.

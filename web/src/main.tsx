@@ -309,6 +309,12 @@ function Lab({ session, foundation, busy, updateConsent, perform, refreshSession
                 <dt>Respostas</dt><dd>{report.answers.map(({ value }, index) => `Sequência ${index + 1}: ${value}`).join(' · ')}</dd>
                 <dt>Incerteza</dt><dd>{report.uncertainty}</dd>
               </dl>
+              {report.item_results && <details>
+                <summary>Conferir a pontuação por sequência</summary>
+                <ol>{report.item_results.map((item) => <li key={item.item_id}>
+                  Resposta {item.submitted} · Esperado {item.expected} · {item.correct ? 'Exata' : 'Divergente'}
+                </li>)}</ol>
+              </details>}
             </div>
           </details>
         )) : <p className="empty">As execuções concluídas aparecerão aqui.</p>}

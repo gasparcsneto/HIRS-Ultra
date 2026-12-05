@@ -7,6 +7,13 @@ interface Report {
   holdout: number
   alpha_resamples: number
   true_difficulties: number[]
+  omega_standardized: { seed: number; estimate: { coefficient: number; off_diagonal_rms: number } | null }[]
+  two_parameter: {
+    train: number; holdout: number
+    trials: { seed: number; items: { proportion_positive: number; corrected_item_total: number | null }[]
+      calibration: { slopes: number[]; difficulties: number[]; iterations: number; grid_max_parameter_shift: number | null
+        slope_rmse: number; difficulty_rmse: number; heldout_brier: number; rasch_heldout_brier: number | null } | null }[]
+  }
   trials: {
     seed: number
     alpha: number | null
@@ -55,6 +62,28 @@ export function PsychometricLab() {
         </dl>
       </details>)}
       <p>O banco sintético sem variação gerou abstenção por falta de suporte.</p>
+      <details>
+        <summary>Ômega padronizado em itens contínuos sintéticos</summary>
+        <p>Modelo de um fator em um banco contínuo separado. O resíduo compara as correlações observadas às reproduzidas pelo modelo.</p>
+        <ul>{report.omega_standardized.map(({ seed, estimate }) => <li key={seed}>
+          Semente {seed} · {estimate ? `Ômega ${show(estimate.coefficient)} · Resíduo ${show(estimate.off_diagonal_rms)}` : 'Abstenção do modelo'}
+        </li>)}</ul>
+      </details>
+      <details>
+        <summary>IRT de dois parâmetros e análise de itens</summary>
+        <p>{report.two_parameter.train} vetores de treino e {report.two_parameter.holdout} de avaliação por semente. A habilidade do simulador tem média zero e variância um.</p>
+        {report.two_parameter.trials.map(({ seed, calibration, items }) => <details key={seed}>
+          <summary>Calibração 2PL · Semente {seed}</summary>
+          {calibration ? <dl>
+            <dt>Dificuldades</dt><dd>{calibration.difficulties.map(show).join(' · ')}</dd>
+            <dt>Discriminações</dt><dd>{calibration.slopes.map(show).join(' · ')}</dd>
+            <dt>Erro de recuperação · dificuldade e discriminação</dt><dd>{show(calibration.difficulty_rmse)} e {show(calibration.slope_rmse)}</dd>
+            <dt>Brier fora da amostra · 2PL e Rasch</dt><dd>{show(calibration.heldout_brier)} e {show(calibration.rasch_heldout_brier)}</dd>
+            <dt>Iterações e sensibilidade à grade</dt><dd>{calibration.iterations} · {show(calibration.grid_max_parameter_shift)}</dd>
+          </dl> : <p>Abstenção da calibração.</p>}
+          <ol>{items.map((item, i) => <li key={i}>Proporção positiva {show(item.proportion_positive)} · Correlação item-restante {show(item.corrected_item_total)}</li>)}</ol>
+        </details>)}
+      </details>
     </div>}
   </section>
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.10.0",
+  "release": "0.11.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -4324,6 +4324,548 @@
       "status": "candidato",
       "source_ids": [
         "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-modalidades",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Modalidades perceptivas (RDoC)",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Processamento de sinais sensoriais e integração da informação recebida por diferentes modalidades.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-visual",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção visual (RDoC)",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Organização de informação visual para representar aspectos do ambiente.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-auditiva",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção auditiva (RDoC)",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Organização de informação sonora para representar aspectos do ambiente.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-olfativa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção olfativa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Processamento perceptivo de estímulos relacionados ao olfato.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-somatossensorial",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção somatossensorial",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Processamento de sinais sensoriais provenientes do corpo, incluindo o contato com superfícies.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-multimodal",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção multimodal",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Integração de informação de diferentes sentidos na representação de um acontecimento.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-comunicacao-social",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Comunicação social (RDoC)",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Troca de informação social que envolve perceber e produzir sinais em diferentes modalidades.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-recepcao-expressao-facial",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Recepção de expressão facial",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Identificação de informação afetiva ou social em expressões faciais de outras pessoas.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-producao-expressao-facial",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Produção de expressão facial",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Expressão de informação afetiva ou social por movimentos do rosto.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-recepcao-sinais-nao-faciais",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Recepção de sinais sociais não faciais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Percepção de informação social em gestos, vocalizações e prosódia afetiva.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-producao-sinais-nao-faciais",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Produção de sinais sociais não faciais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Expressão de informação social por gestos, vocalizações e prosódia.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-respostas-iniciais-recompensa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Resposta inicial à recompensa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Resposta observada na primeira apresentação de um reforçador positivo.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-saciedade-recompensa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Saciedade da recompensa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Mudança do valor de incentivo durante o consumo ou repetição da experiência recompensadora.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-erro-predicao-recompensa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Erro de previsão de recompensa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Diferença entre o resultado recompensador antecipado e o que ocorreu.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-reforco-probabilistico",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Aprendizagem com reforço probabilístico",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Aprendizagem de associações entre ação, estímulo e retorno quando o reforço não ocorre em todas as tentativas.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-atraso",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Valoração de recompensas com atraso",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Influência do intervalo até a entrega de uma recompensa na avaliação de seu valor.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-esforco",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Valoração de recompensas pelo esforço",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Influência do esforço físico ou cognitivo estimado na avaliação de uma recompensa.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-risco",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Valoração de recompensas sob risco",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Avaliação de um incentivo que considera magnitude, valência e previsibilidade do resultado.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-animacidade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Percepção de animacidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Identificação de sinais de que outra entidade é um agente, como movimento biológico ou resposta contingente.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-acoes",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Percepção da finalidade da ação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Reconhecimento da finalidade aparente de uma ação feita por outro agente.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-compreensao-estados-mentais",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Compreensão de estados mentais de outros",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Atribuição de intenções, crenças ou estados afetivos ao interpretar ou prever comportamentos alheios.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-autoconhecimento-estados",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Conhecimento dos próprios estados",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Julgamento sobre estados cognitivos ou afetivos, capacidades e características da própria pessoa.",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "nih-memoria-eventos-associacoes",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Memória de eventos e associações",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Tarefas de aprendizagem e recuperação de episódios, sequências, pares associados e listas.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-memoria-associacao-rosto-nome",
+      "version": 1,
+      "kind": "construto",
+      "label": "Memória associativa de rostos e nomes",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Aprendizagem e recuperação de associações entre rostos apresentados e nomes correspondentes.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-memoria-sequencia-figuras",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Memória da ordem de figuras",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Recuperação da ordem em que figuras de uma sequência foram apresentadas.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-aprendizagem-lista-verbal",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Aprendizagem de listas verbais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Aquisição e recuperação de palavras apresentadas em lista verbal em tentativas sucessivas.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-processamento-rapido",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Velocidade de processamento em tarefas",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Rapidez na comparação ou associação de estímulos em tarefas com instruções e formato definidos.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-velocidade-comparacao-visual",
+      "version": 1,
+      "kind": "construto",
+      "label": "Velocidade de comparação visual",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Rapidez para indicar se dois estímulos apresentados correspondem ou são diferentes.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-velocidade-associacao-simbolo-digito",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Velocidade de associação símbolo e dígito",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Rapidez para responder a correspondências de símbolos com dígitos sob regras constantes.",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "id": "nih-comparacao-correta-indicador",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Comparações visuais corretas no tempo da tarefa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Número de julgamentos de igualdade ou diferença corretos na janela cronometrada da comparação de padrões.",
+      "source_ids": [
+        "nih-toolbox-v2-scores"
+      ],
+      "operationalization": "Contagem de comparações corretas em 85 segundos de resposta na edição iPad descrita no manual v1.7."
+    },
+    {
+      "id": "promis-experiencia-sono",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Qualidade e regularidade percebidas do sono",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Relatos sobre sono e recuperação subjetiva ao longo do período perguntado.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-sono-qualidade-percebida",
+      "version": 1,
+      "kind": "construto",
+      "label": "Qualidade do sono percebida",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Avaliação subjetiva de quão satisfatório e reparador foi o sono no período de referência.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-sono-inicio-manutencao",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Dificuldade percebida de iniciar ou manter o sono",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Experiência relatada de dificuldades para adormecer ou continuar dormindo.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-participacao-papeis",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Participação em papéis e atividades sociais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Conjunto de relatos sobre capacidade percebida de desempenhar papéis sociais e participar de atividades habituais.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-capacidade-papeis-sociais",
+      "version": 1,
+      "kind": "construto",
+      "label": "Capacidade percebida para papéis sociais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Capacidade relatada para cumprir atividades esperadas nos próprios papéis sociais.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-funcionamento-fisico",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Funcionamento físico em atividades",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Capacidade autorrelatada de executar ações físicas ou atividades diárias.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-mobilidade-funcional",
+      "version": 1,
+      "kind": "construto",
+      "label": "Mobilidade funcional percebida",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Capacidade relatada de se deslocar para realizar atividades do cotidiano.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-destreza-funcional",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Destreza funcional percebida",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Capacidade relatada de realizar ações cotidianas que dependem de mãos e braços.",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "phenx-padroes-ingestao",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Padrões observáveis de ingestão",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Instrumentos de relato de alimentos, bebidas, porções e ocasiões de consumo.",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "id": "phenx-ingestao-alimentar",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ingestão alimentar relatada",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Relato dos alimentos e bebidas consumidos em período de referência definido.",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "id": "phenx-ocorrencias-consumo",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Frequência de consumo do grupo alimentar",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Frequência registrada de consumo de alimentos de um grupo no intervalo explicitado pela pergunta.",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Frequência registrada de consumo de alimentos de um grupo no intervalo explicitado pela pergunta."
+    },
+    {
+      "id": "phenx-suporte-interpessoal",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Disponibilidade de suporte interpessoal",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Apoio percebido para atividades, decisões, conforto e convivência.",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "id": "phenx-suporte-material",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Suporte material percebido",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Disponibilidade relatada de ajuda prática para atender a necessidades cotidianas.",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "id": "phenx-suporte-emocional-informacional",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Suporte emocional e informacional percebido",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Disponibilidade relatada de escuta, orientação ou informação quando se precisa de apoio.",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "id": "phenx-interacao-positiva",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Disponibilidade de interação social positiva",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Disponibilidade percebida de alguém com quem compartilhar momentos agradáveis.",
+      "source_ids": [
+        "phenx-protocols"
       ]
     }
   ],
@@ -9219,6 +9761,636 @@
       "source_ids": [
         "nimh-rdoc-definitions"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-olfativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-somatossensorial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-multimodal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-modalidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-comunicacao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-recepcao-expressao-facial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-comunicacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-producao-expressao-facial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-comunicacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-recepcao-sinais-nao-faciais",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-comunicacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-producao-sinais-nao-faciais",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-comunicacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-respostas-iniciais-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-saciedade-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-erro-predicao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-reforco-probabilistico",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-atraso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-esforco",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-risco",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-animacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-compreensao-estados-mentais",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-autoconhecimento-estados",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-self",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-memoria-eventos-associacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-memoria-associacao-rosto-nome",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-eventos-associacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-memoria-sequencia-figuras",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-eventos-associacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-aprendizagem-lista-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-eventos-associacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-processamento-rapido",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-velocidade-comparacao-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-processamento-rapido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-velocidade-associacao-simbolo-digito",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-processamento-rapido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-comparacao-correta-indicador",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-velocidade-comparacao-visual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-v2-scores"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-experiencia-sono",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-41",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-sono-qualidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-sono-inicio-manutencao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-participacao-papeis",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-capacidade-papeis-sociais",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-participacao-papeis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-funcionamento-fisico",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-mobilidade-funcional",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-funcionamento-fisico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-destreza-funcional",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-funcionamento-fisico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-padroes-ingestao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-43",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-ingestao-alimentar",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-padroes-ingestao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-ocorrencias-consumo",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-ingestao-alimentar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-suporte-interpessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-suporte-material",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-suporte-emocional-informacional",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "phenx-interacao-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "phenx-protocols"
+      ]
     }
   ],
   "sources": [
@@ -9358,6 +10530,36 @@
       "id": "wiggins-agency-communion-1991",
       "citation": "Wiggins (1991), Agency and communion as conceptual coordinates for the understanding and measurement of interpersonal behavior",
       "locator": "https://doi.org/10.5749/9780816683567-006",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-toolbox-cognition",
+      "citation": "NIH Toolbox. Cognition Assessments, catálogo dos responsáveis.",
+      "locator": "https://nihtoolbox.org/domain/cognition/",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "promis-adult-core-domains",
+      "citation": "HealthMeasures. PROMIS Domains for Adults, definições dos domínios principais.",
+      "locator": "https://healthmeasures.net/promis-basics/promis-domains/",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "phenx-protocols",
+      "citation": "PhenX Toolkit. Protocolos de fenotipagem com identificação dos instrumentos e formas.",
+      "locator": "https://phenxtoolkit.org/protocols",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-pattern-comparison",
+      "citation": "NIH Toolbox. Pattern Comparison Processing Speed Test.",
+      "locator": "https://nihtoolbox.org/test/pattern-comparison-processing-speed/",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-toolbox-v2-scores",
+      "citation": "NIH Toolbox. Scoring and Interpretation Guide for iPad v1.7, p. 11.",
+      "locator": "https://resources.nihtoolbox.org/wp-content/uploads/2022/05/Toolbox_Scoring_and_Interpretation_Guide_for_iPad_v1.7-5.25.21.pdf#page=16",
       "accessed_on": "2026-12-05"
     }
   ]

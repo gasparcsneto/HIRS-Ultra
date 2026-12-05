@@ -112,6 +112,14 @@ pub struct Answer {
     pub value: u8,
 }
 
+#[derive(Debug, Serialize, PartialEq)]
+pub struct ItemResult {
+    pub item_id: &'static str,
+    pub submitted: u8,
+    pub expected: u8,
+    pub correct: bool,
+}
+
 pub fn fixture() -> Option<&'static Fixture> {
     REGISTRY.development_fixtures.iter().find(|entry| {
         entry.id == QUESTIONNAIRE.id
@@ -123,23 +131,41 @@ pub fn fixture() -> Option<&'static Fixture> {
 
 // Canonicalize by item ID before saving so retries are order-independent.
 pub fn score(answers: &mut [Answer]) -> Option<(usize, usize)> {
+    answers.sort_unstable_by(|left, right| left.item_id.cmp(&right.item_id));
+    let items = item_results(answers)?;
+    Some((
+        items.iter().filter(|item| item.correct).count(),
+        items.len(),
+    ))
+}
+
+pub fn item_results(answers: &[Answer]) -> Option<Vec<ItemResult>> {
     if answers.len() != QUESTIONNAIRE.items.len() {
         return None;
     }
-    answers.sort_unstable_by(|left, right| left.item_id.cmp(&right.item_id));
-    let mut exact_count = 0;
-    for (item, answer) in QUESTIONNAIRE.items.iter().zip(answers) {
-        if item.id != answer.item_id || !item.options.contains(&answer.value) {
-            return None;
-        }
-        let circles = item
-            .shapes
-            .iter()
-            .filter(|shape| **shape == Shape::Circulo)
-            .count();
-        exact_count += usize::from(circles == usize::from(answer.value));
-    }
-    Some((exact_count, QUESTIONNAIRE.items.len()))
+    QUESTIONNAIRE
+        .items
+        .iter()
+        .zip(answers)
+        .map(|(item, answer)| {
+            if item.id != answer.item_id || !item.options.contains(&answer.value) {
+                return None;
+            }
+            let expected = u8::try_from(
+                item.shapes
+                    .iter()
+                    .filter(|shape| **shape == Shape::Circulo)
+                    .count(),
+            )
+            .ok()?;
+            Some(ItemResult {
+                item_id: &item.id,
+                submitted: answer.value,
+                expected,
+                correct: expected == answer.value,
+            })
+        })
+        .collect()
 }
 
 #[cfg(test)]

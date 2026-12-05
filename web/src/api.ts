@@ -75,6 +75,7 @@ export interface Report {
   recorded_at: string
   context: string
   answers: { item_id: string; value: number }[]
+  item_results: { item_id: string; submitted: number; expected: number; correct: boolean }[] | null
   exact_count: number
   item_count: number
   source: string

@@ -90,3 +90,33 @@ O controle local confere Host e Origin, e a CI inclui WebKit móvel
 emulado. MacBook e iPhone físicos e uma tailnet real exigem verificação
 no ambiente do operador. A alpha continua restrita à operação privada
 e não ativa escalas psicométricas. [Modelo de ameaças](privacidade-seguranca.md)
+
+## Revisão consolidada até o PR #16
+
+A etapa de maturidade parte do SHA verificado
+`a70d8de7842b3ece3f0db59874e6d713710a76a4`. O ancestral #14 contém
+a atualização isolada de nalgebra e simba, o #15 migra para o
+esquema 8 e o #16 acrescenta o esquema 9. A migração 0010 é
+aditiva. O PR de maturidade tem base no #16 para revisar o delta.
+A revisão acumulada fica disponível na comparação com a main.
+Um mantenedor decide a ordem de integração depois dos checks.
+[PR #16](https://github.com/gasparcsneto/HIRS-Ultra/pull/16) · [Comparação acumulada](https://github.com/gasparcsneto/HIRS-Ultra/compare/main...feat/scientific-content-operational-maturity)
+
+### Instalação privada e teste físico pelo operador
+
+Use a revisão aprovada no checkout. Em uma instalação nova,
+execute `bash scripts/hirs install && "$HOME/.hirs-ultra/hirs" init`.
+Para uma instalação existente, siga **Atualizar, copiar e restaurar**.
+Depois de iniciar no MacBook, complete os passos abaixo com um
+perfil sintético e encerre a sessão no fim.
+
+- [ ] Abra o laboratório em loopback no MacBook. Entre com a chave de acesso, teste uma chave incorreta uma vez e confira que sair bloqueia a API de exportação.
+- [ ] Registre o consentimento sintético, faça a atividade de formas e confira a pontuação por sequência. Em Avaliações modulares, salve fuso, nível, métodos e tempo por sessão. Conclua uma atividade com duração declarada. Recarregue a página e confira o Atlas e os saldos.
+- [ ] Confira que o acesso pelo iPhone usa o endereço HTTPS de **Serve** em rede privada autenticada. Consulte `tailscale serve status` e `tailscale funnel status`. Teste a indisponibilidade do serviço de um aparelho fora da rede autorizada. Pelo Safari no iPhone, confira teclado, rolagem, orientação retrato e a exportação do perfil sintético.
+- [ ] Pare o servidor. Execute `doctor`, crie um backup cifrado e restaure em uma pasta privada separada. Inicie com `HIRS_DATA_DIR` apontando para a cópia e confira login e conteúdo. Pare o serviço, teste a recuperação de acesso e confira que a nova chave abre o laboratório com o mesmo banco.
+- [ ] Exclua os registros sintéticos, desligue o proxy e documente versão do macOS, versão do iOS, Safari, SHA e resultado de cada verificação. Mantenha as chaves e exportações privadas.
+
+A verificação desta entrega em Linux cobre migração, autenticação,
+exportação, backup, restauração e rotação de acesso. O preflight
+usa Chromium e um perfil móvel em WebKit. Os itens da lista física
+dependem de acesso aos aparelhos do operador.
