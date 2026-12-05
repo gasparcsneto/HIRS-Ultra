@@ -50,3 +50,14 @@ fora dos fluxos autorizados. Testes restritos exigem profissional habilitado.
 - Separe avaliação técnica, validação científica, revisão profissional e
   autorização institucional. Sempre defina critérios de aceitação e de
   suspensão para a finalidade específica.
+
+## Validação de modelos digitais
+
+Antes de atribuir significado psicológico a um sinal digital, defina a
+operacionalização e teste efeitos de método, diferenças entre contextos,
+viés de seleção e mecanismos de ausência. Mantenha a validação de mensuração
+separada da generalização de previsões. A demonstração DCHIM usa um gerador
+conhecido, desenho pequeno, corte temporal e abstenção explícita. Ela exercita
+a validade do procedimento computacional em condições simuladas. Protocolos
+para novas condições e fontes precisam justificar coleta, identificabilidade,
+critérios de aceitação e limites da inferência. [Protocolo DPE e DCHIM](dpe-dchim.md)

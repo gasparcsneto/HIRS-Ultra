@@ -61,3 +61,13 @@ reabra o banco original com a chave antes de copiar.
 - **Tecnológicas.** Isolamento para usuários distintos, revisão independente de
   segurança, gerenciamento de chaves com rotação, retenção operacional,
   restauração no ambiente real e verificação de Safari em dispositivo físico.
+
+## Sinais digitais e derivados
+
+A comparação DCHIM lê apenas um gerador sintético versionado. O consentimento
+da tarefa de contagem tem escopo próprio. Ele não autoriza captura digital nem
+reuso de respostas para ajustar modelos. O DPE precisará de autorização
+explícita separada antes de habilitar uma fonte real. Documente quais
+derivados, previsões, ajustes, caches e backups podem conter vestígios da
+fonte. Projete a exclusão em cadeia e a expiração a partir dessa dependência.
+[Escopo e fronteira do DPE](dpe-dchim.md)

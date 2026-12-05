@@ -11,6 +11,11 @@ persiste a execução em SQLite com SQLCipher e apresenta a proveniência no
 relatório. O catálogo de instrumentos psicológicos começa vazio, à espera de
 fontes verificadas, revisão científica e autorização de uso.
 
+A página **Comparação de modelos** integra os núcleos DPE e DCHIM. A partir de
+uma série digital sintética independente, compara baselines gaussianos de
+nível médio, contexto e defasagem temporal, com incerteza e proveniência.
+[Arquitetura DPE e DCHIM](docs/dpe-dchim.md)
+
 ## Executar localmente
 
 Use Linux ou macOS com Rust (versão fixada em `rust-toolchain.toml`), Node.js
@@ -62,7 +67,8 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Escopo, módulos e roteiro. [Plano diretor](docs/plano-diretor.md)
 - Decisões sobre coleta, evidência e critérios de avanço. [Protocolo científico e validação](docs/protocolo-cientifico.md)
 - Ontologia, registro de instrumentos e contratos da API. [Modelo de dados](docs/modelo-de-dados.md)
-- Pontuação descritiva e modelos de pesquisa previstos. [Modelos matemáticos](docs/modelos-matematicos.md)
+- Pontuação descritiva, baselines e famílias candidatas. [Modelos matemáticos](docs/modelos-matematicos.md)
+- Verificação da extensão de psicologia digital. [Resultados DPE e DCHIM](docs/verificacao-dpe-dchim.md)
 - Papéis, permissões e revisão. [Arquitetura multiagente](docs/arquitetura-ia.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)
 - Trilha acadêmica e critérios de conclusão. [HIRS Academy](docs/academy.md)

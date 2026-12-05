@@ -18,6 +18,16 @@ conter sobreposições, relações muitos-para-muitos, conceitos rivais e lacuna
 A dimensionalidade de um modelo específico depende de dados, identificação,
 amostragem e evidência adequada ao uso.
 
+## Núcleos transversais da arquitetura
+
+A psicologia digital orienta a definição de contexto, canal, método e qualidade
+nas observações. O DPE é a fronteira de preparação e validação de dados digitais.
+O DCHIM organiza a comparação entre modelos e separa traços, estados, contexto,
+histórico, grafo dinâmico e incerteza. A relação entre esses núcleos e os 24
+módulos está no [protocolo DPE e DCHIM](dpe-dchim.md). O tensor indexa os dados,
+com máscara de ausência e metadados. Cada modelo declara seu próprio mecanismo
+estatístico e os limites de interpretação.
+
 ## Fronteiras dos módulos
 
 O manifesto [modules.json](../catalog/modules.json) atribui responsabilidades e
@@ -36,9 +46,10 @@ protocolo reproduzível que os justifiquem.
 | Fase | Entrega incremental | Critério de passagem |
 | --- | --- | --- |
 | 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
+| 0 · Extensão DPE/DCHIM | Fronteira digital sintética, arquitetura de comparação e baselines gaussianos de nível, contexto e defasagem | Recuperação de parâmetros, validação temporal, diagnóstico preditivo, abstenção e preservação do fluxo da Issue #1 |
 | 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
 | 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
-| 3 · Modelos | Séries contextuais e longitudinais, estimativa probabilística, atrasos, autocorrelação e erro de medida | Simulação, recuperação de parâmetros, validação temporal e relatório de incerteza |
+| 3 · Modelos | Mensuração hierárquica e espaço de estados de baixa dimensão. Famílias temporais e relacionais adicionais conforme desenho e evidência | Identificabilidade, recuperação, calibração, métricas temporais e ganho demonstrado frente aos baselines |
 | 4 · Integração | Multiagente supervisionado, Atlas em grafo e trilhas ampliadas da Academy | Revisões de privacidade, direitos, segurança, validade e supervisão |
 
 A ingestão de dados reais e a habilitação de itens dependem dos critérios de

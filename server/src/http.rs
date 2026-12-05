@@ -51,6 +51,7 @@ impl Origin {
 pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
     let api = Router::new()
         .route("/foundation", get(foundation))
+        .route("/research/dchim-demo", get(dchim_demo))
         .route("/session", get(session))
         .route("/consent", post(consent))
         .route("/questionnaire", get(questionnaire))
@@ -164,6 +165,10 @@ async fn foundation() -> Json<Value> {
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM
     }))
+}
+
+async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {
+    Json(&crate::research::DEMO)
 }
 
 async fn session(State(db): State<Database>) -> Result<Json<Session>, ApiError> {

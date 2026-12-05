@@ -56,3 +56,18 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
   await visit(page, 'Laboratório')
   await expect(page.getByText('As execuções concluídas aparecerão aqui.')).toBeVisible()
 })
+
+test('compara baselines do DCHIM em uma série sintética', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Comparação de modelos')
+  await expect(page.getByRole('heading', { name: 'Série sintética' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Média gaussiana' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Contexto gaussiano' })).toBeVisible()
+  const lag = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Contexto e defasagem' }) })
+  await expect(lag.getByText('Log densidade média')).toBeVisible()
+  await lag.getByText('Parâmetros e diagnóstico').click()
+  await expect(lag.getByText('Defasagem padronizada')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})

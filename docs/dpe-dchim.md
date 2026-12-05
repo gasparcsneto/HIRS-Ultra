@@ -1,0 +1,99 @@
+# Psicologia digital, DPE e DCHIM
+
+A psicologia digital trata o meio digital como contexto de comportamento,
+interação e produção de medida. O Digital Psychometrics Engine (DPE) organiza a
+aquisição autorizada, a qualidade, a proveniência e a validação dos sinais.
+O Dynamic Contextual Human Identity Model (DCHIM) é o núcleo de especificação e
+comparação dos modelos que usam observações autorizadas. Ambos atravessam os
+24 módulos já definidos. Os fluxos de consentimento, instrumentos, relatório e
+ontologia da Fase 0 continuam disponíveis.
+
+## Digital Psychometrics Engine
+
+| Submódulo | Responsabilidade | Dependências principais |
+| --- | --- | --- |
+| Psicometria digital | Operacionalização, unidade, precisão, efeitos de dispositivo e equivalência de medida | PSYCHOMETRICS, DIGITAL |
+| Personalidade digital | Hipóteses sobre manifestações de traços por canal e situação, com validade incremental | NUANCES, PSYCHOMETRICS |
+| Fenotipagem digital | Eventos e agregações observáveis, cobertura e mecanismos de ausência | DIGITAL, COGNITION |
+| Linguístico | Características justificadas para idioma e tarefa. Texto bruto sujeito a autorização própria | LANGUAGE |
+| Contextual | Definição prospectiva de situação, ambiente, dispositivo e método de medida | CONTEXT |
+| Temporal | Ordem, janelas, lacunas, fuso, agregação e alinhamento temporal | DYNAMICS, LONGITUDINAL |
+| Identidade | Proveniência de relações e hipóteses no Atlas, com versões e revisão | IDENTITY, ONTOLOGY, GRAPH |
+| Comportamental | Observações e protocolos experimentais, incluindo condições de medida | BEHAVIOR, EXPERIMENTS |
+| Validação | Avaliação de qualidade, estabilidade, calibração e validade para o uso | VALIDATION, EVIDENCE |
+| Privacidade | Consentimento por finalidade, mínimo de dados, retenção e exclusão em cadeia | PRIVACY, AUDIT |
+
+### Fronteira de processamento
+
+Na demonstração, o DPE admite somente uma série contínua sintética criada pelo
+servidor, com ticks regulares, contexto binário, método fixo, ausências explícitas
+e fonte versionada. A API oferece leitura do relatório em memória e independe do
+banco do laboratório. A rota não recebe sinais, narrativas, identificadores ou
+dados do questionário. Segue a mesma política de origem do restante da aplicação.
+
+Uma futura entrada digital exige adesão específica para cada finalidade, fonte,
+periodicidade e retenção. A coleta deve ser visível e cancelável, com processamento
+local, redução na origem, exportação e exclusão de dados, derivados e modelos
+dependentes. Registre versão da transformação, método ou dispositivo, unidades,
+janela, horário observado e ingerido, motivo de ausência e escopo de autorização.
+Versione cada mudança no consentimento e bloqueie o processamento após revogação.
+As políticas de validade devem cobrir população, canal, idioma, contexto e método.
+Inferências sobre personalidade e saúde exigem evidência específica. Coleta
+oculta, diagnóstico autônomo e normas inventadas ficam fora do escopo autorizado.
+
+## Dynamic Contextual Human Identity Model
+
+Na arquitetura conceitual, o **traço** é um componente estável sob uma escala e
+janela justificadas. O **estado** é um componente transitório. O **contexto**
+registra as condições da medição. O **histórico** preserva informação disponível
+até cada instante, inclusive lacunas e mudanças de método. O **grafo dinâmico**
+registra relações tipadas, com origem, vigência, direção quando definida e
+incerteza. Incerteza de medida e de estimação acompanha toda previsão ou hipótese.
+
+Um tensor pode indexar pessoa, tempo, contexto, canal, método e indicador,
+com máscara de ausência e chaves para metadados. Seu preenchimento e seus
+fatores descrevem a representação escolhida. Os pressupostos, a
+verossimilhança e o desenho de validação pertencem aos modelos que a consomem.
+Relações registradas no grafo também precisam de evidência independente para
+sustentar uma interpretação.
+
+A arquitetura permite famílias com contrato comum de ajuste, previsão,
+abstenção e relatório. Cada família especifica a janela de treino, covariáveis
+disponíveis no instante de previsão, escala e âncoras, regularização, estrutura
+de erro, teste de identificabilidade, métricas e metadados de reprodução.
+Um modelo futuro pode consumir relações versionadas do grafo depois que forem
+definidas suas implicações para previsão e identificabilidade. Na primeira
+fatia, a interface comum compara modelos observáveis de pequena dimensão.
+
+## Critérios de aceitação por etapa
+
+1. **Baseline sintético.** Validar a ordem, a escala, as ausências e a fonte.
+   Comparar modelos no mesmo alvo e corte temporal, sem usar resultados
+   futuros na padronização. Exigir suporte dos contextos e posto do desenho
+   antes de aplicar regularização. Recuperar parâmetros conhecidos em séries
+   sintéticas. Verificar log-verossimilhança preditiva, RMSE, cobertura empírica
+   e verificações preditivas posteriores. Emitir motivo de abstenção quando
+   faltar informação. Números e limiares desta demonstração são decisões de
+   engenharia experimentais.
+2. **Mensuração e estados.** Definir identificabilidade estrutural, escala e
+   âncoras antes de ajustar. Simular variações de tamanho, ruído, deriva,
+   efeitos de método, irregularidade e mecanismos de ausência. Avaliar
+   recuperação, sensibilidade a priors e pré-processamento, calibração e
+   qualidade temporal. Revisar externamente os parâmetros de mensuração quando
+   exigido. Evitar assinar conclusões de traço e estado quando os componentes
+   forem confundíveis.
+3. **Ampliação.** Justificar cada família pelo desenho e pela pergunta.
+   Comparar com os baselines em janelas futuras, com métricas e critérios de
+   ganho definidos previamente. Verificar calibração e desempenho por método
+   e contexto quando houver suporte. Exigir estabilidade, reprodutibilidade
+   e ganho útil com custo aceitável. Reter o baseline ou abster-se quando os
+   critérios não forem atendidos.
+4. **Causalidade.** Registrar intervenções e hipóteses de identificação,
+   inclusive temporalidade, confundimento, condições de positividade e
+   interferência. Confirmar que o desenho permite estimar o efeito e testar
+   explicações concorrentes. Arestas e coeficientes observacionais permanecem
+   descritivos ou preditivos.
+
+Para o laboratório individual, use modelos pequenos ou parâmetros externos
+verificados para a população e a finalidade. As metas de catalogação não
+definem quantos parâmetros latentes podem ser estimados com uma pessoa.

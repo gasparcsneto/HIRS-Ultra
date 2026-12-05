@@ -39,6 +39,7 @@ e limitação. A série de execuções é um histórico de desenvolvimento.
 | --- | --- |
 | `GET /api/foundation` | Protocolo, registro, ontologia, módulos e currículo |
 | `GET /api/session` | Estado de consentimento e histórico local |
+| `GET /api/research/dchim-demo` | Relatório somente leitura da comparação de baselines sobre uma série sintética versionada |
 | `POST /api/consent` | Aceita ou revoga a versão vigente |
 | `GET /api/questionnaire` | Entrega a tarefa sintética com consentimento ativo |
 | `POST /api/runs` | Valida e grava uma execução completa; a repetição do mesmo UUID com o mesmo conteúdo retorna o registro existente |
@@ -48,3 +49,12 @@ e limitação. A série de execuções é um histórico de desenvolvimento.
 O relógio do servidor registra instantes UTC. O navegador converte a
 apresentação para a zona local. Em futuros laboratórios, mantenha separadas a
 hora observada, a hora ingerida, a situação de medida e o motivo de ausência.
+
+O relatório DCHIM explicita classificação de simulação, protocolo, gerador,
+fonte, método, semente, desvio conhecido e ausências. As janelas usam
+limite superior exclusivo. Cada modelo fornece versão, estado de avaliação
+ou motivo de abstenção. Um ajuste inclui parâmetros regularizados, escala
+da defasagem, diagnóstico de posto, métricas, última previsão elegível com
+intervalo, valor sintético observado e diagnóstico preditivo posterior.
+A geração e a comparação ocorrem em memória, sem gravar ou ler o banco
+do laboratório. [Protocolo DPE e DCHIM](dpe-dchim.md)
