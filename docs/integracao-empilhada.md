@@ -1,11 +1,21 @@
 # Estratégia de integração consolidada
 
 A inspeção das referências remotas em 5 de dezembro de 2026 confirmou a
-ordem `main (a95afff) → #3 (79f19de) → #5 (4c57ed1) → #6 (e803a0e) → #7 (9f1df0e)`.
-Todos os quatro PRs estavam abertos e sem conflitos em suas bases
+ordem `main (a95afff) → #3 (79f19de) → #5 (4c57ed1) → #6 (e803a0e) → #7 (9f1df0e) → #8 (56fdc6f)`.
+Todos os cinco PRs estavam abertos e sem conflitos em suas bases
 publicadas. `git merge-base --is-ancestor` confirmou a relação entre
-cada par e `git diff --check` aprovou os quatro deltas. A branch desta
-etapa parte do #7.
+cada par e `git diff --check` aprovou os cinco deltas. A branch da alpha
+parte do #8 e acrescenta a migração 0004 depois das três publicadas.
+
+| PR | SHA | Push | Pull request |
+|---|---|---|---|
+| #3 | `79f19de` | [47482169202](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47482169202) | [47482172682](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47482172682) |
+| #5 | `4c57ed1` | [47483304137](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47483304137) | [47483311149](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47483311149) |
+| #6 | `e803a0e` | [47485266952](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47485266952) | [47485269777](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47485269777) |
+| #7 | `9f1df0e` | [47488481230](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47488481230) | [47488484930](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47488484930) |
+| #8 | `56fdc6f` | [47490235744](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47490235744) | [47490266863](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47490266863) |
+
+As dez execuções foram conferidas pelo SHA completo e concluíram com sucesso.
 
 A integração recomendada é por merge commits revisados, na mesma ordem.
 Revise o delta de cada PR, incorpore-o à `main` por decisão humana e

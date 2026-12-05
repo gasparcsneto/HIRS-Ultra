@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.4.0",
+  "release": "0.5.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -657,6 +657,78 @@
       "source_ids": [
         "hexaco-descricoes"
       ]
+    },
+    {
+      "id": "whoqol-qualidade-vida",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Qualidade de vida percebida",
+      "definition": "Quadro multidimensional da avaliação subjetiva da qualidade de vida descrito no WHOQOL.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "id": "whoqol-fisico",
+      "version": 1,
+      "kind": "construto",
+      "label": "Domínio físico do WHOQOL",
+      "definition": "Qualidade de vida relacionada à mobilidade, energia, repouso e atividades cotidianas.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "id": "whoqol-psicologico",
+      "version": 1,
+      "kind": "construto",
+      "label": "Domínio psicológico do WHOQOL",
+      "definition": "Qualidade de vida relacionada à experiência afetiva, autoestima, cognição e crenças pessoais.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "id": "whoqol-relacoes",
+      "version": 1,
+      "kind": "construto",
+      "label": "Relações sociais no WHOQOL",
+      "definition": "Qualidade de vida relacionada às relações pessoais e ao suporte social.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "id": "whoqol-ambiente",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ambiente no WHOQOL",
+      "definition": "Qualidade de vida relacionada às condições materiais, segurança e acesso a recursos.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "id": "whoqol-transporte",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Disponibilidade de transporte",
+      "definition": "Faceta do domínio ambiental na taxonomia do WHOQOL.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
     }
   ],
   "relations": [
@@ -893,6 +965,90 @@
       "source_ids": [
         "hexaco-descricoes"
       ]
+    },
+    {
+      "from": {
+        "id": "whoqol-qualidade-vida",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "whoqol-fisico",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-qualidade-vida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "whoqol-psicologico",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-qualidade-vida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "whoqol-relacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-qualidade-vida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "whoqol-ambiente",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-qualidade-vida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "whoqol-transporte",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-ambiente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
     }
   ],
   "sources": [
@@ -912,6 +1068,12 @@
       "id": "hexaco-descricoes",
       "citation": "Lee e Ashton. Descrições das escalas HEXACO-PI-R.",
       "locator": "https://hexaco.org/scaledescriptions",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "whoqol-dominios",
+      "citation": "Organização Mundial da Saúde. WHOQOL user manual, estrutura da versão abreviada e suas facetas.",
+      "locator": "https://iris.who.int/bitstream/handle/10665/66584/WHO_MSD_MSB_00.2b.pdf",
       "accessed_on": "2026-12-05"
     }
   ]

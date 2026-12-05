@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -80,6 +80,50 @@
       "construct_ids": [
         "bem-estar-mental"
       ]
+    },
+    {
+      "id": "mini-ipip-20-en",
+      "name": "Mini-IPIP · 20 itens",
+      "source": "https://www.ipip.ori.org/MiniIPIPKey.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A edição curta em inglês tem chave pública. A evidência brasileira da edição pretendida ainda precisa de revisão.",
+      "construct_ids": []
+    },
+    {
+      "id": "whoqol-bref-ptbr",
+      "name": "WHOQOL-BREF · português brasileiro",
+      "source": "https://www.who.int/toolkits/whoqol/whoqol-bref",
+      "rights_source": "https://www.who.int/publications/i/item/WHO-HIS-HSI-Rev.2012.03",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A OMS publica um formulário brasileiro e sintaxe. A incorporação digital exige revisão dos termos e confronto com a edição do estudo brasileiro.",
+      "construct_ids": [
+        "whoqol-fisico",
+        "whoqol-psicologico",
+        "whoqol-relacoes",
+        "whoqol-ambiente"
+      ]
+    },
+    {
+      "id": "promis-global-health",
+      "name": "PROMIS Global Health",
+      "source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures",
+      "rights_source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro é uma fonte para curadoria. A edição e as permissões de administração eletrônica ainda precisam ser confirmadas.",
+      "construct_ids": []
     }
   ]
 }

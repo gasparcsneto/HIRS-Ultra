@@ -2,32 +2,32 @@
   {
     "name": "Psicometria multidimensional",
     "practice": "Distinguir construto, indicador e instrumento. Verificar pressupostos de modelos fatoriais e de resposta ao item.",
-    "exercise": "Escolha uma ficha pública e desenhe o caminho de um construto até um indicador. Identifique a edição do instrumento e a permissão de uso.",
+    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS no SIRE. Desenhe o caminho de um construto até um indicador e examine licença, normas e equivalência digital por edição.",
     "deliverable": "Entregue uma matriz de evidências e explicite uma inferência que ela não sustenta."
   },
   {
     "name": "Psicologia diferencial",
     "practice": "Comparar variação intraindividual e interindividual. Examinar a pertinência da população de referência.",
-    "exercise": "Separe a variação de uma pessoa em três ocasiões sintéticas das diferenças entre três pessoas.",
-    "deliverable": "Explique por que as duas comparações podem levar a conclusões diferentes."
+    "exercise": "Separe a variação de uma pessoa em três ocasiões sintéticas das diferenças entre três pessoas. No DCHIM, compare os dois efeitos contextuais e a distribuição preditiva conjunta.",
+    "deliverable": "Justifique quando o compartilhamento de informação modifica as estimativas e a que população o exercício se refere."
   },
   {
     "name": "Neuropsicologia",
     "practice": "Reconhecer ameaças à interpretação de tarefas cognitivas, incluindo prática, fadiga, dispositivos e condições de aplicação.",
-    "exercise": "Desenhe uma tarefa de resposta com prática, fadiga e mudança de dispositivo. Defina um critério de exclusão antes da coleta.",
+    "exercise": "Planeje uma sessão experimental para uma tarefa de resposta com prática, fadiga e mudança de dispositivo. Defina um critério de exclusão antes da coleta.",
     "deliverable": "Liste uma medida observável, dois confundidores e um teste de equivalência."
   },
   {
     "name": "Psicologia da personalidade",
     "practice": "Separar traços, estados, facetas e comportamentos observáveis. Identificar sobreposições entre taxonomias.",
-    "exercise": "Compare os domínios do IPIP e do HEXACO. Localize um rótulo parecido e confira as facetas associadas.",
+    "exercise": "Compare os domínios do IPIP e do HEXACO. Leia o estudo original da Mini-IPIP e identifique o que precisaria ser verificado para uma forma brasileira.",
     "deliverable": "Descreva o que verificaria antes de tratar as duas medidas como equivalentes."
   },
   {
     "name": "Ciência comportamental computacional",
     "practice": "Operacionalizar eventos e contexto. Auditar inferências obtidas de registros e simulações.",
-    "exercise": "Registre um texto sintético em dois contextos e simule uma terceira fonte indisponível. Remova uma fonte por revogação.",
-    "deliverable": "Compare o histórico por contexto e justifique por que ausência não vale zero."
+    "exercise": "Importe unidades sintéticas em JSON e CSV em datas e contextos distintos. Anote um tema comum, simule uma fonte indisponível e revogue um dos registros.",
+    "deliverable": "Reconstrua a série de temas declarados, explique o efeito da revogação e indique o que exigiria validação para inferir interesses."
   },
   {
     "name": "Estatística",

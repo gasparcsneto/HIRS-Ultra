@@ -53,6 +53,7 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
         .route("/foundation", get(foundation))
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
+        .route("/research/multilevel-demo", get(multilevel_demo))
         .route("/research/curation-review", get(curation_review))
         .route("/research/identity-graph", get(identity_graph))
         .route("/research/state-space-demo", get(state_space_demo))
@@ -60,6 +61,9 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
         .route("/session", get(session))
         .route("/personal", get(notebook).delete(delete_personal))
         .route("/personal/profile", post(register_personal))
+        .route("/personal/sessions", post(schedule))
+        .route("/personal/sessions/{id}/close", post(close_session))
+        .route("/personal/sessions/{id}", delete(delete_session_plan))
         .route("/personal/revoke", post(revoke_personal))
         .route(
             "/personal/entries",
@@ -179,6 +183,7 @@ fn payload<T>(body: Result<Json<T>, JsonRejection>) -> Result<T, ApiError> {
 
 async fn foundation() -> Json<Value> {
     Json(json!({
+        "app_version": env!("CARGO_PKG_VERSION"),
         "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
         "registry": &*catalog::REGISTRY,
         "ontology": &*catalog::ONTOLOGY,
@@ -215,6 +220,45 @@ async fn add_personal_entry(
         Ok(Json(
             store.add_personal_entry(request).map_err(personal_error)?,
         ))
+    })
+    .await
+}
+
+async fn schedule(
+    State(db): State<Database>,
+    body: Result<Json<personal::Schedule>, JsonRejection>,
+) -> Result<Json<personal::SessionPlan>, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        Ok(Json(store.schedule(request).map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn close_session(
+    State(db): State<Database>,
+    Path(id): Path<uuid::Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.close_session(id).map_err(|error| match error {
+            StoreError::Conflict => ApiError(
+                StatusCode::CONFLICT,
+                "Sessão ausente ou aguardando autorização.",
+            ),
+            other => personal_error(other),
+        })?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn delete_session_plan(
+    State(db): State<Database>,
+    Path(id): Path<uuid::Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.delete_session_plan(id)?;
+        Ok(StatusCode::NO_CONTENT)
     })
     .await
 }
@@ -308,6 +352,10 @@ async fn delete_source(
         Ok(StatusCode::NO_CONTENT)
     })
     .await
+}
+
+async fn multilevel_demo() -> Json<&'static crate::research::multilevel::Report> {
+    Json(&crate::research::multilevel::DEMO)
 }
 
 async fn multivariate_demo()

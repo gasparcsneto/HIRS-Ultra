@@ -1,0 +1,498 @@
+{
+  "version": "1.0.0",
+  "reviewed_on": "2026-12-05",
+  "dossiers": [
+    {
+      "id": "ipip-bffm-50-en",
+      "edition": "IPIP de 50 itens em inglês",
+      "references": [],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A tradução brasileira listada no IPIP ainda precisa de revisão para o uso pretendido.",
+          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "Domínio público e regra oficial. O registro em inglês não estabelece validade de uma tradução brasileira para o uso pretendido.",
+          "source": "https://ipip.ori.org/newPermission.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Chave ou instruções publicadas pelos responsáveis.",
+          "source": "https://ipip.ori.org/newScoringInstructions.htm"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
+          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
+          "source": null
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Ficha de curadoria. Aplicação bloqueada nesta versão.",
+          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "hexaco-60-ptbr",
+      "edition": "HEXACO-PI-R de 60 itens em português brasileiro",
+      "references": [
+        {
+          "title": "Validação brasileira de outra edição (100 itens)",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0191886919302740",
+          "doi": null
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Os autores listam formulário brasileiro de 60 itens.",
+          "source": "https://hexaco.org/hexaco-inventory"
+        },
+        "reproduction": {
+          "status": "restrito",
+          "detail": "A página dos autores oferece a versão brasileira de 60 itens e chaves. O acesso gratuito é limitado a pesquisa acadêmica sem fins lucrativos. O estudo brasileiro localizado trata da versão de 100 itens.",
+          "source": "https://hexaco.org/nonacademicuse.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Chave ou instruções publicadas pelos responsáveis.",
+          "source": "https://hexaco.org/hexaco-inventory"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0191886919302740"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
+          "source": null
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Ficha de curadoria. Aplicação bloqueada nesta versão.",
+          "source": "https://hexaco.org/hexaco-inventory"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "icar",
+      "edition": "ICAR: recurso e tipos de itens iniciais, edição operacional pendente",
+      "references": [
+        {
+          "title": "Desenvolvimento e validação inicial do ICAR",
+          "url": "https://doi.org/10.1016/j.intell.2014.01.004",
+          "doi": "10.1016/j.intell.2014.01.004"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Seleção de edição brasileira pendente.",
+          "source": "https://doi.org/10.1016/j.intell.2014.01.004"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "A publicação inicial estuda quatro tipos de itens. A edição, a chave permitida, o formato de aplicação e a evidência brasileira precisam ser revisados em conjunto.",
+          "source": "https://revelle.net/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Chave da edição operacional ainda pendente.",
+          "source": null
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
+          "source": "https://doi.org/10.1016/j.intell.2014.01.004"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
+          "source": null
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Ficha de curadoria. Aplicação bloqueada nesta versão.",
+          "source": "https://doi.org/10.1016/j.intell.2014.01.004"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "psytoolkit",
+      "edition": "Biblioteca de tarefas, seleção de tarefa e edição pendente",
+      "references": [],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Verificação dependente da tarefa e instrução escolhidas.",
+          "source": "https://www.psytoolkit.org/experiment-library/"
+        },
+        "reproduction": {
+          "status": "restrito",
+          "detail": "A biblioteca contém tarefas de origens diversas. Direitos, equivalência no navegador e evidências precisam ser examinados tarefa a tarefa.",
+          "source": "https://us.psytoolkit.org/copyright.html"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Chave da edição operacional ainda pendente.",
+          "source": null
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
+          "source": "https://www.psytoolkit.org/experiment-library/"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
+          "source": null
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Ficha de curadoria. Aplicação bloqueada nesta versão.",
+          "source": "https://www.psytoolkit.org/experiment-library/"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "who-5-oms-2024-pt",
+      "edition": "WHO-5, edição em língua portuguesa da OMS de 2024",
+      "references": [
+        {
+          "title": "Validação brasileira do WHO-5",
+          "url": "https://doi.org/10.1007/s00406-011-0255-x",
+          "doi": "10.1007/s00406-011-0255-x"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Correspondência com a edição brasileira ainda em revisão.",
+          "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+        },
+        "reproduction": {
+          "status": "restrito",
+          "detail": "A ficha da OMS indica CC BY-NC-SA 3.0. A correspondência entre a publicação em português e a versão validada no Brasil segue em revisão.",
+          "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Chave da edição operacional ainda pendente.",
+          "source": null
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
+          "source": "https://doi.org/10.1007/s00406-011-0255-x"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
+          "source": null
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Ficha de curadoria. Aplicação bloqueada nesta versão.",
+          "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "mini-ipip-20-en",
+      "edition": "Mini-IPIP de 20 itens em inglês",
+      "references": [
+        {
+          "title": "Construção e validação inicial do Mini-IPIP",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16768595/",
+          "doi": "10.1037/1040-3590.18.2.192"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Versão brasileira adequada ao uso pretendido ainda por verificar.",
+          "source": null
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "Domínio público declarado pelo IPIP.",
+          "source": "https://ipip.ori.org/newPermission.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Chave oficial, com codificação de itens e distinção em relação à forma longa.",
+          "source": "https://www.ipip.ori.org/MiniIPIPKey.htm"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo original examina a forma curta. A generalização brasileira continua em revisão.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/16768595/"
+        },
+        "reliability": {
+          "status": "confirmado",
+          "detail": "O estudo original relata consistência interna e estabilidade temporal em suas amostras.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/16768595/"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Candidato prioritário por direitos de reprodução em inglês. Aplicação local depende dos demais requisitos.",
+          "source": "https://www.ipip.ori.org/MiniIPIPKey.htm"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "whoqol-bref-ptbr",
+      "edition": "WHOQOL-BREF, pacote português brasileiro da OMS",
+      "references": [
+        {
+          "title": "Estudo da versão brasileira abreviada",
+          "url": "https://doi.org/10.1590/S0034-89102000000200012",
+          "doi": "10.1590/S0034-89102000000200012"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A OMS lista separadamente o pacote brasileiro e o de Portugal.",
+          "source": "https://www.who.int/toolkits/whoqol/whoqol-bref"
+        },
+        "reproduction": {
+          "status": "restrito",
+          "detail": "A OMS orienta a solicitar permissão para usar os materiais WHOQOL. Permissão do HIRS não confirmada.",
+          "source": "https://www.who.int/publications/i/item/WHO-HIS-HSI-Rev.2012.03"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Sintaxe oficial disponível; implementar somente após revisão e autorização.",
+          "source": "https://www.who.int/tools/whoqol/whoqol-bref/docs/default-source/publishing-policies/spss-syntax/whoqol-bref-syntax-files"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Fleck et al. estudaram a versão em português no Brasil. Equivalência com o pacote e o modo de uso precisa ser revisada.",
+          "source": "https://doi.org/10.1590/S0034-89102000000200012"
+        },
+        "reliability": {
+          "status": "confirmado",
+          "detail": "O estudo de campo relata consistência interna e teste-reteste para a amostra estudada.",
+          "source": "https://doi.org/10.1590/S0034-89102000000200012"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada até confirmar permissão, edição e modo digital.",
+          "source": "https://www.who.int/toolkits/whoqol/whoqol-bref"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "promis-global-health",
+      "edition": "PROMIS Global Health, edição operacional brasileira pendente",
+      "references": [
+        {
+          "title": "Adaptação transcultural brasileira da escala de Saúde Global",
+          "url": "https://doi.org/10.1590/0102-311X00107616",
+          "doi": "10.1590/0102-311X00107616"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O estudo documenta adaptação em português brasileiro. A edição a incorporar continua pendente.",
+          "source": "https://doi.org/10.1590/0102-311X00107616"
+        },
+        "reproduction": {
+          "status": "restrito",
+          "detail": "HealthMeasures distingue acesso de permissão para administração eletrônica.",
+          "source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Há manual oficial. Seleção e revisão das tabelas da edição ainda pendentes.",
+          "source": "https://healthmeasures.net/implement/scoring/manual-scoring-resources/promis-scoring-manuals/"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo brasileiro relata validação da adaptação. Extrapolação para outra edição ou administração depende de evidência.",
+          "source": "https://doi.org/10.1590/0102-311X00107616"
+        },
+        "reliability": {
+          "status": "confirmado",
+          "detail": "O estudo brasileiro avaliou propriedades psicométricas na amostra estudada.",
+          "source": "https://doi.org/10.1590/0102-311X00107616"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas aplicáveis ao público e à edição pretendidos ainda precisam de verificação.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação local bloqueada aguardando confirmação da edição e dos termos digitais.",
+          "source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Correspondência regulatória da edição e do uso pretendido pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar ao profissional habilitado a revisão das exigências da finalidade antes de liberar aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    }
+  ]
+}

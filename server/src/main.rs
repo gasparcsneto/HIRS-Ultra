@@ -12,6 +12,10 @@ use tokio::net::TcpListener;
 #[tokio::main]
 async fn main() -> StartupResult<()> {
     let arguments: Vec<_> = env::args_os().skip(1).collect();
+    if matches!(arguments.as_slice(), [command] if command == "--version") {
+        println!("HIRS Ultra {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     let directory = PathBuf::from(env::var_os("HIRS_DATA_DIR").ok_or("defina HIRS_DATA_DIR")?);
     let key = maintenance::configuration_key()?;
     match arguments.as_slice() {
@@ -22,7 +26,13 @@ async fn main() -> StartupResult<()> {
             println!("Backup cifrado criado.");
             return Ok(());
         }
-        _ => return Err("uso: hirs-server [backup /caminho/privado/novo.sqlite3]".into()),
+        [command, path] if command == "restore" => {
+            Store::restore(&directory, &key, &PathBuf::from(path))
+                .map_err(|_| "restauração recusada; verifique a cópia, a chave e o destino privado sem banco existente")?;
+            println!("Cópia cifrada validada e restaurada.");
+            return Ok(());
+        }
+        _ => return Err("uso: hirs-server [backup|restore caminho]".into()),
     }
     let port: u16 = env::var("HIRS_PORT")
         .unwrap_or_else(|_| "3000".into())

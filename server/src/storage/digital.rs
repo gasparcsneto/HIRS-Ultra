@@ -8,7 +8,7 @@ use zeroize::Zeroizing;
 use super::{Store, StoreError};
 
 pub const CONSENT_VERSION: &str = "1.0.0";
-const EXTRACTOR_VERSION: &str = "1.1.0";
+const EXTRACTOR_VERSION: &str = "1.2.0";
 const MAX_TEXT_BYTES: usize = 16_384;
 
 pub static CONSENT: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -23,6 +23,8 @@ pub static CONSENT: LazyLock<serde_json::Value> = LazyLock::new(|| {
 #[serde(rename_all = "snake_case")]
 pub enum Channel {
     ArquivoTxt,
+    ArquivoJson,
+    ArquivoCsv,
     TextoColado,
 }
 
@@ -30,6 +32,8 @@ impl Channel {
     fn as_str(&self) -> &'static str {
         match self {
             Self::ArquivoTxt => "arquivo_txt",
+            Self::ArquivoJson => "arquivo_json",
+            Self::ArquivoCsv => "arquivo_csv",
             Self::TextoColado => "texto_colado",
         }
     }
@@ -54,6 +58,26 @@ impl Context {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Theme {
+    Aprendizagem,
+    Projeto,
+    Rotina,
+    Comunicacao,
+}
+
+impl Theme {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Aprendizagem => "aprendizagem",
+            Self::Projeto => "projeto",
+            Self::Rotina => "rotina",
+            Self::Comunicacao => "comunicacao",
+        }
+    }
+}
+
+#[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Content {
     Texto { text: String },
@@ -66,6 +90,7 @@ pub struct Import {
     id: Uuid,
     channel: Channel,
     context: Option<Context>,
+    theme: Option<Theme>,
     accepted: bool,
     consent_version: String,
     content: Content,
@@ -85,11 +110,13 @@ pub struct Observation {
     words: Option<usize>,
     distinct_words: Option<usize>,
     nonempty_lines: Option<usize>,
+    document_units: Option<usize>,
+    theme: Option<String>,
     evidence_type: &'static str,
 }
 
 const SELECT: &str = "SELECT id, channel, context, consent_version, extractor_version,
-                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines
+                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme
                        FROM digital_sources";
 
 fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
@@ -106,6 +133,8 @@ fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
         words: row.get(9)?,
         distinct_words: row.get(10)?,
         nonempty_lines: row.get(11)?,
+        document_units: row.get(12)?,
+        theme: row.get(13)?,
         evidence_type: "observacao",
     })
 }
@@ -128,31 +157,43 @@ impl Store {
         if import.id.get_version_num() != 4 {
             return Err(StoreError::InvalidSubmission);
         }
-        let (missing, characters, words, distinct_words, nonempty_lines) = match import.content {
-            Content::Indisponivel => (Some("indisponivel"), None, None, None, None),
-            Content::Texto { text } => {
-                let text = Zeroizing::new(text);
-                if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() {
-                    return Err(StoreError::InvalidSubmission);
+        let (missing, characters, words, distinct_words, nonempty_lines, document_units) =
+            match import.content {
+                Content::Indisponivel => (Some("indisponivel"), None, None, None, None, None),
+                Content::Texto { text } => {
+                    let text = Zeroizing::new(text);
+                    if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() || text.contains('\0')
+                    {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                    let normalized = parse_text(&import.channel, &text)?;
+                    let (document, units) = normalized
+                        .as_ref()
+                        .map_or((&text[..], 1), |(value, units)| (&value[..], *units));
+                    let (words, distinct) = count_words(document);
+                    (
+                        None,
+                        Some(document.chars().count()),
+                        Some(words),
+                        Some(distinct),
+                        Some(
+                            document
+                                .lines()
+                                .filter(|line| !line.trim().is_empty())
+                                .count(),
+                        ),
+                        Some(units),
+                    )
                 }
-                let (words, distinct) = count_words(&text);
-                (
-                    None,
-                    Some(text.chars().count()),
-                    Some(words),
-                    Some(distinct),
-                    Some(text.lines().filter(|line| !line.trim().is_empty()).count()),
-                )
-            }
-        };
+            };
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let id = import.id.to_string();
         let changed = tx.execute(
             "INSERT INTO digital_sources(id, channel, context, consent_version, extractor_version,
-              missing_reason, characters, words, distinct_words, nonempty_lines)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+              missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
             params![
                 id,
                 import.channel.as_str(),
@@ -163,7 +204,9 @@ impl Store {
                 characters,
                 words,
                 distinct_words,
-                nonempty_lines
+                nonempty_lines,
+                document_units,
+                import.theme.as_ref().map(Theme::as_str)
             ],
         )?;
         if changed != 1 {
@@ -177,7 +220,7 @@ impl Store {
     pub fn revoke_source(&mut self, id: Uuid) -> rusqlite::Result<bool> {
         let changed = self.conn.execute(
             "UPDATE digital_sources SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
-             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL
+             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL, document_units=NULL, theme=NULL
              WHERE id=? AND revoked_at IS NULL",
             [id.to_string()],
         )?;
@@ -198,6 +241,59 @@ impl Store {
             .execute("DELETE FROM digital_sources WHERE id=?", [id.to_string()])?;
         Ok(())
     }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TextRow {
+    texto: String,
+}
+
+type Document = Option<(Zeroizing<String>, usize)>;
+
+fn parse_text(channel: &Channel, input: &str) -> Result<Document, StoreError> {
+    let mut normalized = Zeroizing::new(String::new());
+    let mut units = 0;
+    let mut append = |value: &str| {
+        let value = value.trim();
+        if value.is_empty() || value.contains('\0') {
+            return Err(StoreError::InvalidSubmission);
+        }
+        if units > 0 {
+            normalized.push('\n');
+        }
+        normalized.push_str(value);
+        units += 1;
+        Ok(())
+    };
+    let input = input.strip_prefix('\u{feff}').unwrap_or(input);
+    match channel {
+        Channel::ArquivoTxt | Channel::TextoColado => return Ok(None),
+        Channel::ArquivoJson => {
+            let rows: Vec<TextRow> =
+                serde_json::from_str(input).map_err(|_| StoreError::InvalidSubmission)?;
+            for row in rows {
+                append(&Zeroizing::new(row.texto))?;
+            }
+        }
+        Channel::ArquivoCsv => {
+            let mut reader = csv::Reader::from_reader(input.as_bytes());
+            let header = reader
+                .headers()
+                .map_err(|_| StoreError::InvalidSubmission)?;
+            if header.len() != 1 || header.get(0) != Some("texto") {
+                return Err(StoreError::InvalidSubmission);
+            }
+            for row in reader.records() {
+                let row = row.map_err(|_| StoreError::InvalidSubmission)?;
+                append(row.get(0).ok_or(StoreError::InvalidSubmission)?)?;
+            }
+        }
+    }
+    if units == 0 {
+        return Err(StoreError::InvalidSubmission);
+    }
+    Ok(Some((normalized, units)))
 }
 
 fn count_words(input: &str) -> (usize, usize) {

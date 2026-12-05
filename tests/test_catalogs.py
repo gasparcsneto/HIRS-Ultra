@@ -90,6 +90,22 @@ class CatalogTest(unittest.TestCase):
             self.assertTrue(entry["rights_source"].startswith("https://"))
             self.assertIn(entry["regulatory"], {"confirmado", "pendente", "restrito"})
 
+    def test_sire_has_one_documented_review_per_candidate(self):
+        records = read("catalog/curation.json")["candidates"]
+        dossiers = read("catalog/sire.json")["dossiers"]
+        self.assertEqual(len(dossiers), len({item["id"] for item in dossiers}))
+        self.assertEqual({item["id"] for item in records}, {item["id"] for item in dossiers})
+        required = {
+            "pt_br", "reproduction", "scoring", "validity", "reliability", "population_norms",
+            "application", "brazilian_regulation", "digital_equivalence", "psychologist",
+        }
+        for item in dossiers:
+            self.assertEqual(set(item["fields"]), required)
+            self.assertTrue(all(ref["url"].startswith("https://") for ref in item["references"]))
+            for field in item["fields"].values():
+                if field["status"] == "confirmado":
+                    self.assertTrue(field["source"].startswith("https://"))
+
     def test_all_issue_modules_and_curriculum_are_preserved(self):
         actual = [module["id"] for module in read("catalog/modules.json")]
         expected = """

@@ -23,6 +23,7 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
   await expect(page.getByRole('listitem')).toHaveText('Atenção')
   await visit(page, 'HIRS Academy')
   await expect(page.getByRole('heading', { name: 'Ética em pesquisa' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'WHOQOL-BREF · estudo de campo brasileiro' })).toBeVisible()
   await page.getByRole('radio', { name: 'Os pares elegíveis do treino' }).check()
   await page.getByRole('button', { name: 'Conferir resposta' }).click()
   await expect(page.getByText('Correto. A escala calculada no treino', { exact: false })).toBeVisible()
@@ -134,6 +135,11 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   await expect(consent).toBeDisabled()
   await page.getByRole('checkbox', { name: 'Aceito o registro local da pesquisa pessoal' }).check()
   await consent.click()
+  await page.getByLabel('Título da sessão').fill('Avaliação planejada de teste')
+  await page.getByRole('combobox', { name: 'Tipo de sessão' }).selectOption('avaliacao')
+  await page.getByRole('button', { name: 'Planejar sessão' }).click()
+  await expect(page.getByText('Aguarda autorização de aplicação', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Encerrar sessão' })).toHaveCount(0)
   await page.getByLabel('Atividade').selectOption('trajetoria')
   await page.getByRole('combobox', { name: 'Contexto', exact: true }).selectOption('estudo')
   await page.getByLabel('Meu registro').fill('Narrativa sintética para testar o diário.')
@@ -150,6 +156,7 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   const download = await waitForDownload
   const data = JSON.parse(await readFile(await download.path(), 'utf8'))
   expect(data.personal_research.entries).toHaveLength(1)
+  expect(data.personal_research.sessions[0].status).toBe('aguarda_autorizacao')
   expect(data.personal_research.profile.active).toBe(false)
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Excluir pesquisa pessoal' }).click()
@@ -165,6 +172,11 @@ test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
   await hexaco.click()
   await expect(record.getByRole('heading', { name: 'Aplicação bloqueada' })).toBeVisible()
   await expect(record.getByText('Revisão crítica v1.0.0', { exact: false })).toBeVisible()
+  const whoqol = page.getByText('WHOQOL-BREF · português brasileiro', { exact: true })
+  const dossier = page.locator('details').filter({ has: whoqol })
+  await whoqol.click()
+  await expect(dossier.getByText('10.1590/S0034-89102000000200012', { exact: false })).toBeVisible()
+  await expect(dossier.getByText('Equivalência digital', { exact: true })).toBeVisible()
 })
 
 test('expõe sensibilidade e intervalos completos do ensaio multivariado', async ({ page }) => {
@@ -178,4 +190,28 @@ test('expõe sensibilidade e intervalos completos do ensaio multivariado', async
   await alternative.click()
   const fit = page.locator('details').filter({ has: alternative })
   await expect(fit.getByText('Intervalos marginais de 90% no último vetor')).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar experimento multinível' }).click()
+  await expect(page.getByText('Compartilhamento com prior mais amplo')).toBeVisible()
+})
+
+test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Observações digitais')
+  await page.getByRole('combobox', { name: 'Origem' }).selectOption('arquivo_json')
+  await page.getByLabel('Arquivo JSON em UTF-8').setInputFiles({
+    name: 'sintetico.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify([{ texto: 'Marca sintética isolada' }, { texto: 'isolada' }])),
+  })
+  await page.getByRole('combobox', { name: 'Tema declarado' }).selectOption('aprendizagem')
+  await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
+  await page.getByRole('button', { name: 'Registrar observação' }).click()
+  await expect(page.getByRole('heading', { name: 'Recorrência de temas declarados' })).toBeVisible()
+  await expect(page.getByText('Aprendizagem · 1 dia(s)', { exact: false })).toBeVisible()
+  await expect(page.getByText('Formas por palavra')).toBeVisible()
+  const exported = await request.get('/api/export')
+  const data = await exported.json()
+  expect(data.digital_sources[0].document_units).toBe(2)
+  expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
 })

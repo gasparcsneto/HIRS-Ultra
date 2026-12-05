@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 
-type Channel = 'arquivo_txt' | 'texto_colado'
+type Channel = 'arquivo_txt' | 'arquivo_json' | 'arquivo_csv' | 'texto_colado'
 type Observation = {
   id: string
   channel: Channel
@@ -15,8 +15,13 @@ type Observation = {
   words: number | null
   distinct_words: number | null
   nonempty_lines: number | null
+  document_units: number | null
+  theme: keyof typeof themes | null
 }
-const names = { arquivo_txt: 'Arquivo TXT', texto_colado: 'Texto colado' }
+const names = { arquivo_txt: 'Arquivo TXT', arquivo_json: 'Arquivo JSON', arquivo_csv: 'Arquivo CSV', texto_colado: 'Texto colado' }
+const themes = { aprendizagem: 'Aprendizagem', projeto: 'Projeto', rotina: 'Rotina', comunicacao: 'Comunicação' }
+const accepts = { arquivo_txt: '.txt,text/plain', arquivo_json: '.json,application/json', arquivo_csv: '.csv,text/csv' }
+const ratio = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 })
 const contexts = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
@@ -51,10 +56,10 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     const values = new FormData(form)
     void perform(async () => {
       let text = String(values.get('text') ?? '')
-      if (!missing && channel === 'arquivo_txt') {
+      if (!missing && channel !== 'texto_colado') {
         const file = values.get('file')
         if (!(file instanceof File) || file.size < 1 || file.size > protocol.max_bytes) {
-          throw new Error('Escolha um arquivo TXT dentro do limite.')
+          throw new Error('Escolha um arquivo UTF-8 dentro do limite.')
         }
         text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
       }
@@ -64,7 +69,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
       const id = retryId ?? crypto.randomUUID()
       setRetryId(id)
       await send('/dpe/import', {
-        id, channel, accepted, consent_version: protocol.version, context: values.get('context') || null,
+        id, channel, accepted, consent_version: protocol.version, context: values.get('context') || null, theme: values.get('theme') || null,
         content: missing ? { kind: 'indisponivel' } : { kind: 'texto', text },
       })
       form.reset()
@@ -86,6 +91,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
   }
 
   const days = new Map<string, { available: number; missing: number }>()
+  const topicDays = new Map<string, Set<string>>()
   for (const source of sources ?? []) {
     if (source.revoked_at) continue
     const day = source.recorded_at.slice(0, 10)
@@ -94,6 +100,12 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     if (source.missing_reason) counts.missing += 1
     else counts.available += 1
     days.set(label, counts)
+    if (source.theme && !source.missing_reason) {
+      const topic = themes[source.theme]
+      const dated = topicDays.get(topic) ?? new Set<string>()
+      dated.add(day)
+      topicDays.set(topic, dated)
+    }
   }
 
   return <>
@@ -111,7 +123,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         <legend>Dados da fonte</legend>
         <label>Origem
           <select value={channel} onChange={(event) => setChannel(event.target.value as Channel)}>
-            <option value="texto_colado">Texto colado</option><option value="arquivo_txt">Arquivo TXT</option>
+            {Object.entries(names).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
         <label>Contexto declarado
@@ -120,13 +132,19 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
             {Object.entries(contexts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
+        <label>Tema declarado<select name="theme">
+          <option value="">Sem tema informado</option>
+          {Object.entries(themes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
         <label className="checkbox">
           <input type="checkbox" checked={missing} onChange={(event) => setMissing(event.target.checked)} />
           Fonte indisponível
         </label>
-        {!missing && (channel === 'arquivo_txt'
-          ? <label>Arquivo TXT em UTF-8<input type="file" name="file" accept=".txt,text/plain" required /></label>
+        {!missing && (channel !== 'texto_colado'
+          ? <label>{names[channel]} em UTF-8<input type="file" key={channel} name="file" accept={accepts[channel]} required /></label>
           : <label>Texto<textarea name="text" rows={4} autoComplete="off" spellCheck={false} required /></label>)}
+        {channel === 'arquivo_json' && <p>Use uma lista de objetos, cada um com um único campo de texto chamado <code>texto</code>.</p>}
+        {channel === 'arquivo_csv' && <p>Use um CSV com cabeçalho <code>texto</code> e uma única coluna.</p>}
         <p>Limite de {protocol.max_bytes / 1024} KiB por fonte. {protocol.text}</p>
         <label className="checkbox">
           <input type="checkbox" name="accepted" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
@@ -142,6 +160,11 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         {label} · Disponíveis {counts.available} · Ausentes {counts.missing}
       </li>)}</ul>
     </section>}
+    {topicDays.size > 0 && <section className="history">
+      <h2>Recorrência de temas declarados</h2>
+      <p>Dias com pelo menos uma fonte disponível marcada com o tema.</p>
+      <ul>{[...topicDays].map(([theme, dated]) => <li key={theme}>{theme} · {dated.size} dia(s) · {[...dated].join(', ')}</li>)}</ul>
+    </section>}
     <section className="history">
       <h2>Fontes registradas</h2>
       {sources?.length === 0 && <p>Nenhuma fonte registrada.</p>}
@@ -153,10 +176,13 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
           ? <p>Consentimento revogado em {date.format(new Date(source.revoked_at))}.</p>
           : <>
             <p>Contexto {source.context ? contexts[source.context] : 'não informado'}.</p>
+            {source.theme && <p>Tema {themes[source.theme]}.</p>}
             {source.missing_reason ? <p>Texto indisponível. Contagens ausentes.</p> : <dl>
               <dt>Caracteres</dt><dd>{source.characters}</dd>
               <dt>Palavras</dt><dd>{source.words}</dd>
               <dt>Formas distintas</dt><dd>{source.distinct_words}</dd>
+              <dt>Formas por palavra</dt><dd>{source.words && source.distinct_words !== null ? ratio.format(source.distinct_words / source.words) : 'Indisponível'}</dd>
+              <dt>Unidades importadas</dt><dd>{source.document_units ?? 'Não medido nesta versão'}</dd>
               <dt>Linhas não vazias</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
             </dl>}
           </>}

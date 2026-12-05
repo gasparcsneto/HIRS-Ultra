@@ -111,6 +111,41 @@ impl Store {
         store.backup_to(destination, parent)
     }
 
+    pub fn restore(directory: &Path, key: &str, backup: &Path) -> StartupResult<()> {
+        validate_key(key)?;
+        check_private_directory(directory)?;
+        check_private_directory(
+            backup
+                .parent()
+                .ok_or("indique uma cópia em pasta privada")?,
+        )?;
+        let _process_lock = lock_directory(directory)?;
+        let destination = directory.join("hirs.sqlite3");
+        if destination.symlink_metadata().is_ok() {
+            return Err("o banco de destino já existe".into());
+        }
+        let mut source = private_open_options().read(true).open(backup)?;
+        check_private_file(&source)?;
+        let mut temporary = tempfile::NamedTempFile::new_in(directory)?;
+        io::copy(&mut source, &mut temporary)?;
+        temporary.as_file().sync_all()?;
+        let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
+        let conn = Connection::open_with_flags(temporary.path(), flags)?;
+        conn.pragma_update(None, "key", key)?;
+        verify_integrity(&conn)?;
+        let version = conn.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
+        if !(1..=SCHEMA_VERSION).contains(&version) {
+            return Err("versão de banco incompatível".into());
+        }
+        conn.query_row("SELECT count(*) FROM consent_events", [], |_| Ok(()))?;
+        drop(conn);
+        temporary
+            .persist_noclobber(destination)
+            .map_err(|error| error.error)?;
+        File::open(directory)?.sync_all()?;
+        Ok(())
+    }
+
     fn open_internal(directory: &Path, key: &str, create: bool) -> StartupResult<Self> {
         validate_key(key)?;
         if !directory.is_absolute() {
@@ -124,15 +159,7 @@ impl Store {
             }
         }
         check_private_directory(directory)?;
-        let process_lock = private_open_options()
-            .read(true)
-            .write(true)
-            .create(true)
-            .open(directory.join("hirs.lock"))?;
-        check_private_file(&process_lock)?;
-        process_lock
-            .try_lock()
-            .map_err(|_| "outro processo HIRS usa este banco ou o bloqueio está indisponível")?;
+        let process_lock = lock_directory(directory)?;
         let path = directory.join("hirs.sqlite3");
         if create {
             match private_open_options()
@@ -166,7 +193,7 @@ impl Store {
         )?;
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let version = tx.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
-        if !(matches!(version, 1..=3) || create && version == 0) {
+        if !((1..=SCHEMA_VERSION).contains(&version) || create && version == 0) {
             return Err("versão de banco incompatível".into());
         }
         if create && version < 1 {
@@ -177,7 +204,10 @@ impl Store {
         }
         if create && version < 3 {
             tx.execute_batch(include_str!("../migrations/0003_personal_research.sql"))?;
-            tx.pragma_update(None, "user_version", 3)?;
+        }
+        if create && version < 4 {
+            tx.execute_batch(include_str!("../migrations/0004_operations.sql"))?;
+            tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
         Ok(Self {
@@ -188,16 +218,7 @@ impl Store {
     }
 
     fn backup_to(&self, destination: &Path, parent: &Path) -> StartupResult<()> {
-        let mut cipher_check = self.conn.prepare("PRAGMA cipher_integrity_check")?;
-        if cipher_check.query([])?.next()?.is_some() {
-            return Err("verificação de integridade do SQLCipher falhou".into());
-        }
-        let result: String = self
-            .conn
-            .query_row("PRAGMA integrity_check", [], |row| row.get(0))?;
-        if result != "ok" {
-            return Err("verificação de integridade do SQLite falhou".into());
-        }
+        verify_integrity(&self.conn)?;
         let mut source = private_open_options().read(true).open(&self.path)?;
         let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
         io::copy(&mut source, &mut temporary)?;
@@ -297,7 +318,7 @@ impl Store {
         let personal_research = personal::notebook(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.2.0",
+            schema_version: "1.3.0",
             consent_events,
             runs,
             digital_sources,
@@ -314,6 +335,32 @@ impl Store {
         )?;
         tx.commit()
     }
+}
+
+const SCHEMA_VERSION: i64 = 4;
+
+fn lock_directory(directory: &Path) -> StartupResult<File> {
+    let lock = private_open_options()
+        .read(true)
+        .write(true)
+        .create(true)
+        .open(directory.join("hirs.lock"))?;
+    check_private_file(&lock)?;
+    lock.try_lock()
+        .map_err(|_| "outro processo HIRS usa este banco ou o bloqueio está indisponível")?;
+    Ok(lock)
+}
+
+fn verify_integrity(conn: &Connection) -> StartupResult<()> {
+    let mut cipher_check = conn.prepare("PRAGMA cipher_integrity_check")?;
+    if cipher_check.query([])?.next()?.is_some() {
+        return Err("verificação de integridade do SQLCipher falhou".into());
+    }
+    let result: String = conn.query_row("PRAGMA integrity_check", [], |row| row.get(0))?;
+    if result != "ok" {
+        return Err("verificação de integridade do SQLite falhou".into());
+    }
+    Ok(())
 }
 
 fn read_consent(row: &rusqlite::Row<'_>) -> rusqlite::Result<ConsentEvent> {

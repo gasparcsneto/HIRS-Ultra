@@ -19,8 +19,9 @@ IA externa depende de consentimento específico e avaliação jurídica e técni
 Trate fontes e saídas de modelo como conteúdo a ser verificado. Alterações
 de comprovação científica, pontuação, acesso, exportação ou exclusão passam por
 controle de autorização. Revisão humana resolve divergências e aprova
-interpretações. Nesta fase, a aplicação opera sem agentes em execução e sem
-chamadas a provedores de IA.
+interpretações. A alpha executa regras determinísticas de curadoria em memória.
+O processo de curadoria carece de conectores externos e opera sobre fontes
+públicas incorporadas à compilação.
 
 ## Integração prevista com DPE e DCHIM
 
@@ -32,7 +33,9 @@ O acesso a entradas digitais, a promoção de uma família e a autorização de
 inferência permanecem sujeitos à revisão humana. Uma saída de agente não
 altera os resultados calculados nem habilita fontes. [Arquitetura científica](dpe-dchim.md)
 
-O primeiro fluxo operacional executa três agentes de curadoria com regras
-versionadas e entrada pública. O agente crítico emite abstenção ou encaminha
-para decisão humana. Os agentes não recebem fontes DPE ou narrativas.
-[Contratos e limites](curadoria-cientifica.md)
+O SIRE encadeia quatro agentes de curadoria com regras versionadas e entradas
+públicas. Proveniência examina fontes e direitos. Metodologia examina edição,
+pontuação, validade e situação regulatória. Conformidade verifica os campos e
+referências do dossiê. Revisão crítica consolida os achados e emite abstenção ou
+encaminha para decisão humana. A API publica a versão das regras e os códigos de
+pendência. Os contratos recebem apenas registros públicos tipados. [SIRE](sire.md)

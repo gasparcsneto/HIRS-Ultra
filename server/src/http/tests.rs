@@ -586,7 +586,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 5);
+    assert_eq!(review["records"].as_array().unwrap().len(), 8);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -615,6 +615,253 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         local(&router, Method::GET, "/api/personal", Value::Null)
             .await
             .1,
-        json!({"profile":null,"entries":[]})
+        json!({"profile":null,"entries":[],"sessions":[]})
+    );
+}
+
+#[tokio::test]
+async fn structured_sources_keep_only_counts_and_declared_theme() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    for (id, format, text) in [
+        (
+            "5fe33d47-201f-4b49-8386-29e51419c991",
+            "arquivo_csv",
+            "texto\n\"azul, mar\"\nazul",
+        ),
+        (
+            "5fe33d47-201f-4b49-8386-29e51419c992",
+            "arquivo_json",
+            r#"[{"texto":"azul, mar"},{"texto":"azul"}]"#,
+        ),
+    ] {
+        let (status, observation) = local(&router, Method::POST, "/api/dpe/import", json!({
+            "id":id, "channel":format,"context":"estudo","accepted":true,"consent_version":"1.0.0",
+            "content":{"kind":"texto","text":text},"theme":"aprendizagem"
+        })).await;
+        assert_eq!(status, StatusCode::CREATED);
+        assert_eq!(observation["words"], 3);
+        assert_eq!(observation["distinct_words"], 2);
+        assert_eq!(observation["document_units"], 2);
+        assert_eq!(observation["theme"], "aprendizagem");
+        assert!(observation.get("text").is_none());
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                &format!("/api/dpe/sources/{id}/revoke"),
+                json!({})
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, data) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert!(!data.to_string().contains("azul"));
+    for source in data["digital_sources"].as_array().unwrap() {
+        assert!(source["theme"].is_null() && source["document_units"].is_null());
+    }
+    let (status, _) = local(&router, Method::POST, "/api/dpe/import", json!({
+        "id":"5fe33d47-201f-4b49-8386-29e51419c993","channel":"arquivo_json","accepted":true,"consent_version":"1.0.0",
+        "content":{"kind":"texto","text":"[{\"texto\":\"simulado\",\"outro\":true}]"}
+    })).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+#[tokio::test]
+async fn investigation_plans_keep_authorization_and_consent_separate() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let mut plan = json!({
+        "id":"b92244e5-d5a2-4edf-82f0-d896db16c06b","kind":"avaliacao",
+        "title":"Plano sintético","planned_for":"2026-12-06"
+    });
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/sessions",
+            plan.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({
+            "alias":"Participante sintético","accepted":true,"consent_version":"1.0.0"
+        }),
+    )
+    .await;
+    let (status, approval) = local(
+        &router,
+        Method::POST,
+        "/api/personal/sessions",
+        plan.clone(),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(approval["status"], "aguarda_autorizacao");
+    let approval_close = "/api/personal/sessions/b92244e5-d5a2-4edf-82f0-d896db16c06b/close";
+    assert_eq!(
+        local(&router, Method::POST, approval_close, json!({}))
+            .await
+            .0,
+        StatusCode::CONFLICT
+    );
+    plan["id"] = json!("b92244e5-d5a2-4edf-82f0-d896db16c06c");
+    plan["kind"] = json!("observacao");
+    let (status, _) = local(&router, Method::POST, "/api/personal/sessions", plan).await;
+    assert_eq!(status, StatusCode::OK);
+    let observation_close = "/api/personal/sessions/b92244e5-d5a2-4edf-82f0-d896db16c06c/close";
+    assert_eq!(
+        local(&router, Method::POST, observation_close, json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, data) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(
+        data["personal_research"]["sessions"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/personal", Value::Null)
+            .await
+            .1["sessions"],
+        json!([])
+    );
+}
+
+#[test]
+fn restore_preserves_existing_destination_and_rejects_wrong_key() {
+    let root = TempDir::new().unwrap();
+    let source = root.path().join("data");
+    let target = root.path().join("restore");
+    let copies = root.path().join("copies");
+    for dir in [&target, &copies] {
+        fs::DirBuilder::new().mode(0o700).create(dir).unwrap();
+    }
+    let mut store = Store::open(&source, &key()).unwrap();
+    store.consent(true).unwrap();
+    assert!(store.session().unwrap().consent_active);
+    drop(store);
+    let backup = copies.join("verified.sqlite3");
+    Store::backup(&source, &key(), &backup).unwrap();
+    assert!(Store::restore(&target, &"f1".repeat(32), &backup).is_err());
+    assert!(!target.join("hirs.sqlite3").exists());
+    Store::restore(&target, &key(), &backup).unwrap();
+    assert!(Store::restore(&target, &key(), &backup).is_err());
+    let store = Store::open(&target, &key()).unwrap();
+    assert!(store.session().unwrap().consent_active);
+}
+
+#[test]
+fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let root = TempDir::new().unwrap();
+    let directory = root.path().join("v3");
+    fs::DirBuilder::new()
+        .mode(0o700)
+        .create(&directory)
+        .unwrap();
+    let path = directory.join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let old = rusqlite::Connection::open(&path).unwrap();
+    old.pragma_update(None, "key", key()).unwrap();
+    for migration in [
+        include_str!("../../migrations/0001_foundation.sql"),
+        include_str!("../../migrations/0002_digital_sources.sql"),
+        include_str!("../../migrations/0003_personal_research.sql"),
+    ] {
+        old.execute_batch(migration).unwrap();
+    }
+    old.execute(
+        "INSERT INTO digital_sources(id,channel,consent_version,extractor_version,characters,words,distinct_words,nonempty_lines)
+        VALUES ('sintetico','arquivo_txt','1.0.0','1.1.0',9,2,2,1)", [],
+    ).unwrap();
+    old.pragma_update(None, "user_version", 3).unwrap();
+    drop(old);
+
+    let store = Store::open(&directory, &key()).unwrap();
+    let entries = serde_json::to_value(store.digital_sources().unwrap()).unwrap();
+    assert_eq!(entries[0]["id"], "sintetico");
+    assert_eq!(entries[0]["extractor_version"], "1.1.0");
+    assert_eq!(entries[0]["nonempty_lines"], 1);
+    assert!(entries[0]["document_units"].is_null() && entries[0]["theme"].is_null());
+}
+
+#[tokio::test]
+async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes() {
+    let root = TempDir::new().unwrap();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let router = router(
+        Arc::new(store.into()),
+        Origin::parse(Some("https://laboratorio.example"), 3000).unwrap(),
+        root.path().join("web"),
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::GET,
+            "/api/foundation",
+            "laboratorio.example",
+            None,
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::DELETE,
+            "/api/data",
+            "laboratorio.example",
+            Some(ORIGIN),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::DELETE,
+            "/api/data",
+            "laboratorio.example",
+            Some("https://laboratorio.example"),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
     );
 }

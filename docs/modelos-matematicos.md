@@ -227,3 +227,46 @@ atribuir acoplamento. Testes em sementes distintas incluem um
 gerador com acoplamento, outro sem acoplamento, lacunas e treino sem
 variação contextual. São verificações de engenharia científica sob
 âncoras explícitas, sem validação do modelo em dados humanos.
+
+## Primeiro modelo multinível de espaço de estados
+
+O ensaio de dois canais compartilha informação sobre efeitos contextuais
+desconhecidos. Para cada canal, `s[j,t] = 0,62 s[j,t-1] + η[j,t]` e
+`y[j,t] = s[j,t] + β[j] c[t] + ε[j,t]`. A carga de observação é unitária e
+as variâncias de processo e medida são conhecidas pelo simulador
+(desvios 0,24 e 0,48). Fixá-las identifica a escala neste ensaio.
+`β[j] = μ + δ[j]`, com `μ ~ N(0, 0,7²)` e desvios independentes
+`δ[j] ~ N(0, 0,25²)`. A sensibilidade usa desvio 0,55.
+A referência elimina a covariância a priori entre canais, preservando
+suas variâncias marginais do prior-base.
+
+Condicionalmente a cada `β[j]`, a média de inovação de Kalman é afim.
+O filtro mantém intercepto e inclinação, propaga ausência por canal e
+acumula `w w'/S` e `w(y-a)/S` no treino. A posterior gaussiana é obtida
+por Cholesky, sem otimização iterativa ou cadeias de Monte Carlo. A
+convergência de iterações não se aplica a esse cálculo. Os testes
+conferem recuperação, simetria, positividade e estabilidade das
+recursões. Na avaliação, a posterior dos coeficientes fica congelada
+e os estados condicionais são atualizados após cada previsão. A
+distribuição preditiva integra a incerteza de coeficientes de forma
+analítica. A avaliação usa log-densidade conjunta nas duas coordenadas
+observadas ou marginal quando uma está ausente. O intervalo marginal
+é central de 90%.
+
+Exige pelo menos 20 medidas em cada nível contextual por canal no treino
+e 50 instantes com alguma medida no trecho retido. A conclusão sobre
+compartilhamento exige que as duas escolhas de prior hierárquico
+superem a referência em log-densidade fora do treino. Caso contrário
+há abstenção. Os experimentos anteriores continuam disponíveis.
+
+### Famílias hierárquicas e critérios de avanço
+
+| Família | Dependência para próximo experimento verificável |
+| --- | --- |
+| Fatores dinâmicos hierárquicos e esparsos | Definir âncoras de carga e de rotação por nível, com recuperação e regularização de cargas antes de aumentar a dimensão. |
+| Espaço de estados multinível bayesiano | O ensaio de compartilhamento parcial acima é a primeira fatia. Estimar persistência e variâncias em conjunto exige suporte e comparação com as versões escalares e de dois estados já disponíveis. |
+| Transições dependentes do contexto e regimes | Verificar suporte por condição e transição, estabilidade espectral local e global, separação de regimes e identificação de seus rótulos. |
+| MTMM dinâmico | Incluir medidas cruzadas entre métodos e características para distinguir método, contexto e traço no tempo. |
+| SEM em tempo contínuo | Verificar marcas temporais, janela, estabilidade do processo e equivalência sob intervalos irregulares. |
+| Fatoração bayesiana de tensores | Declarar unidade e máscara de observação, restrições de identificação e teste preditivo. A estrutura de armazenamento não define o modelo. |
+| Modelos gráficos dinâmicos | Separar vigência de uma relação e tempo de disponibilidade ao ajuste. Comparar contribuição de arestas com um baseline sem grafo. |
