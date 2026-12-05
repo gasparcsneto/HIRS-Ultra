@@ -1,4 +1,5 @@
 export interface Foundation {
+  app_version: string
   protocol: { version: string; text: string }
   personal_research: {
     version: string; text: string; max_bytes: number

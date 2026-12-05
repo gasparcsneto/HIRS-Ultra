@@ -92,6 +92,64 @@ pub struct Entry {
 pub struct Notebook {
     profile: Option<Profile>,
     entries: Vec<Entry>,
+    sessions: Vec<SessionPlan>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum PlanKind {
+    Autorreflexao,
+    Observacao,
+    Experimento,
+    Avaliacao,
+    Hipotese,
+}
+
+impl PlanKind {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Autorreflexao => "autorreflexao",
+            Self::Observacao => "observacao",
+            Self::Experimento => "experimento",
+            Self::Avaliacao => "avaliacao",
+            Self::Hipotese => "hipotese",
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Schedule {
+    id: Uuid,
+    kind: PlanKind,
+    title: String,
+    planned_for: Option<String>,
+}
+
+#[derive(Serialize, PartialEq)]
+pub struct SessionPlan {
+    id: String,
+    kind: String,
+    title: String,
+    planned_for: Option<String>,
+    status: String,
+    created_at: String,
+    closed_at: Option<String>,
+}
+
+const PLAN_SELECT: &str =
+    "SELECT id,kind,title,planned_for,status,created_at,closed_at FROM research_sessions";
+
+fn read_plan(row: &rusqlite::Row<'_>) -> rusqlite::Result<SessionPlan> {
+    Ok(SessionPlan {
+        id: row.get(0)?,
+        kind: row.get(1)?,
+        title: row.get(2)?,
+        planned_for: row.get(3)?,
+        status: row.get(4)?,
+        created_at: row.get(5)?,
+        closed_at: row.get(6)?,
+    })
 }
 
 const SELECT: &str = "SELECT id,activity_id,activity_version,consent_version,consent_accepted_at,
@@ -135,9 +193,16 @@ pub fn notebook(conn: &Connection) -> rusqlite::Result<Notebook> {
         .prepare(&format!("{SELECT} ORDER BY recorded_at DESC, rowid DESC"))?
         .query_map([], read_entry)?
         .collect::<rusqlite::Result<_>>()?;
+    let sessions = conn
+        .prepare(&format!(
+            "{PLAN_SELECT} ORDER BY created_at DESC, rowid DESC"
+        ))?
+        .query_map([], read_plan)?
+        .collect::<rusqlite::Result<_>>()?;
     Ok(Notebook {
         profile: profile(conn)?,
         entries,
+        sessions,
     })
 }
 
@@ -210,6 +275,85 @@ impl Store {
         }
         tx.commit()?;
         Ok(entry)
+    }
+
+    pub fn schedule(&mut self, request: Schedule) -> Result<SessionPlan, StoreError> {
+        let title = request.title.trim();
+        if request.id.get_version_num() != 4
+            || title.is_empty()
+            || title.chars().count() > 120
+            || title.chars().any(char::is_control)
+        {
+            return Err(StoreError::InvalidSubmission);
+        }
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        profile(&tx)?
+            .filter(|entry| entry.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        if let Some(date) = request.planned_for.as_deref() {
+            let valid: bool =
+                tx.query_row("SELECT length(?1)=10 AND date(?1) IS ?1", [date], |row| {
+                    row.get(0)
+                })?;
+            if !valid {
+                return Err(StoreError::InvalidSubmission);
+            }
+        }
+        let status = if matches!(request.kind, PlanKind::Avaliacao) {
+            "aguarda_autorizacao"
+        } else {
+            "planejada"
+        };
+        let kind = request.kind.as_str();
+        let id = request.id.to_string();
+        tx.execute(
+            "INSERT INTO research_sessions(id,profile_id,kind,title,planned_for,status)
+             VALUES (?,1,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+            params![id, kind, title, request.planned_for, status],
+        )?;
+        let plan = tx.query_row(&format!("{PLAN_SELECT} WHERE id=?"), [id], read_plan)?;
+        if plan.kind != kind || plan.title != title || plan.planned_for != request.planned_for {
+            return Err(StoreError::Conflict);
+        }
+        tx.commit()?;
+        Ok(plan)
+    }
+
+    pub fn close_session(&mut self, id: Uuid) -> Result<(), StoreError> {
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        profile(&tx)?
+            .filter(|entry| entry.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let id = id.to_string();
+        let state = tx
+            .query_row(
+                "SELECT status FROM research_sessions WHERE id=?",
+                [&id],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()?;
+        match state.as_deref() {
+            Some("planejada") => {
+                tx.execute(
+                    "UPDATE research_sessions SET status='encerrada',closed_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
+                    [id],
+                )?;
+            }
+            Some("encerrada") => (),
+            _ => return Err(StoreError::Conflict),
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn delete_session_plan(&mut self, id: Uuid) -> rusqlite::Result<()> {
+        self.conn
+            .execute("DELETE FROM research_sessions WHERE id=?", [id.to_string()])?;
+        Ok(())
     }
 
     pub fn revoke_personal(&mut self) -> rusqlite::Result<()> {

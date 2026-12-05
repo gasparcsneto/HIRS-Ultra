@@ -4,15 +4,22 @@ import { api, type Foundation } from './api'
 interface Review {
   version: string
   input: string
+  sire_version: string
+  reviewed_on: string
   records: {
     candidate: { id: string; name: string; source: string; rights_source: string; note: string; construct_ids: string[] }
     steps: { role: string; rule_version: string; findings: string[] }[]
     decision: 'bloqueado' | 'aguarda_revisao_humana'
+    dossier: {
+      edition: string
+      references: { title: string; url: string; doi: string | null }[]
+      fields: Record<string, { status: string; detail: string; source: string | null }>
+    } | null
   }[]
 }
 
 const roles: Record<string, string> = {
-  proveniencia: 'Proveniência', metodologia: 'Metodologia', revisao_critica: 'Revisão crítica',
+  proveniencia: 'Proveniência', metodologia: 'Metodologia', conformidade: 'Conformidade', revisao_critica: 'Revisão crítica',
 }
 const findings: Record<string, string> = {
   fonte_invalida: 'Fonte inválida',
@@ -23,6 +30,20 @@ const findings: Record<string, string> = {
   revisao_regulatoria_pendente: 'Revisão regulatória pendente',
   abster_se_de_aplicacao: 'Aplicação bloqueada',
   decisao_humana_obrigatoria: 'Decisão humana obrigatória',
+  dossie_ausente: 'Dossiê ausente', artigo_primario_pendente: 'Artigo primário pendente',
+  referencia_documental_invalida: 'Referência documental inválida',
+  reproducao_pendente: 'Direitos de reprodução pendentes', aplicacao_pendente: 'Aplicação pendente',
+  equivalencia_digital_pendente: 'Equivalência digital pendente', escopo_profissional_pendente: 'Escopo profissional pendente',
+  edicao_brasileira_pendente: 'Edição brasileira pendente', validade_documental_pendente: 'Evidências de validade pendentes',
+  confiabilidade_pendente: 'Confiabilidade pendente', normas_ou_justificativa_pendente: 'Normas ou justificativa pendentes',
+  regra_documental_de_pontuacao_pendente: 'Regra documentada de pontuação pendente', situacao_regulatoria_pendente: 'Situação regulatória pendente',
+}
+
+const fieldLabels: Record<string, string> = {
+  pt_br: 'Edição em português brasileiro', reproduction: 'Licença e reprodução', scoring: 'Pontuação',
+  validity: 'Validade', reliability: 'Confiabilidade', population_norms: 'Normas populacionais',
+  application: 'Restrições de aplicação', brazilian_regulation: 'Situação regulatória',
+  digital_equivalence: 'Equivalência digital', psychologist: 'Participação profissional',
 }
 
 export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes'] }) {
@@ -37,18 +58,28 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     finally { setBusy(false) }
   }
   return <section className="history">
-    <h2>Curadoria de instrumentos</h2>
-    <p>Três agentes locais aplicam critérios de proveniência, método e revisão crítica às fichas públicas.</p>
+    <h2>Curadoria de instrumentos · SIRE</h2>
+    <p>Agentes locais aplicam critérios de proveniência, método, conformidade e revisão crítica às fichas públicas.</p>
     {!report && <button className="button secondary" disabled={busy} onClick={review}>Consultar revisão de curadoria</button>}
     {error && <p role="alert" className="alert">{error}</p>}
     {report && <>
-      <p>{report.input} · Versão {report.version}</p>
-      {report.records.map(({ candidate, steps, decision }) => <details className="card panel" key={candidate.id}>
+      <p>SIRE {report.sire_version} · Catálogo {report.version} · Revisão {report.reviewed_on}</p>
+      {report.records.map(({ candidate, steps, decision, dossier }) => <details className="card panel" key={candidate.id}>
         <summary>{candidate.name}</summary>
         <p>{candidate.note}</p>
         {candidate.construct_ids.length > 0 && <p>Construtos candidatos no Atlas. {candidate.construct_ids.map((id) =>
           nodes.find((node) => node.id === id)?.label ?? id).join(' · ')}</p>}
         <p><a href={candidate.source}>Fonte científica</a> · <a href={candidate.rights_source}>Condições de uso</a></p>
+        {dossier && <>
+          <h3>{dossier.edition}</h3>
+          <dl>{Object.entries(dossier.fields).map(([key, field]) => <div className="parameter-row" key={key}>
+            <dt>{fieldLabels[key] ?? key}</dt>
+            <dd>{({ confirmado: 'Documentado', pendente: 'Pendente', restrito: 'Restrito' } as Record<string, string>)[field.status]} · {field.detail} {field.source?.startsWith('https://') && <a href={field.source}>Fonte</a>}</dd>
+          </div>)}</dl>
+          {dossier.references.length > 0 && <ul>{dossier.references.map((article) => <li key={article.url}>
+            <a href={article.url}>{article.title}</a>{article.doi && ' · DOI ' + article.doi}
+          </li>)}</ul>}
+        </>}
         <h3>{decision === 'bloqueado' ? 'Aplicação bloqueada' : 'Aguarda revisão humana'}</h3>
         <ul>{steps.map((step) => <li key={step.role}>
           {roles[step.role] ?? step.role} v{step.rule_version} · {step.findings.map((code) => findings[code] ?? code).join(' · ') || 'Sem pendências neste passo'}

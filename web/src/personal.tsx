@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
+import { ResearchSessions, type SessionPlan } from './research-sessions'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
+  sessions: SessionPlan[]
   profile: { alias: string; active: boolean; revoked_at: string | null } | null
   entries: {
     id: string; activity_id: string; activity_version: string; context: Context | null
@@ -115,6 +117,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
       </fieldset>
     </form>}
     {notebook?.profile && <>
+      <ResearchSessions plans={notebook.sessions} canWrite={notebook.profile.active} refresh={load} />
       <section className="history">
         <h2>Relatório descritivo</h2>
         <p>{notebook.entries.length} {notebook.entries.length === 1 ? "registro local" : "registros locais"}. As contagens descrevem sua atividade neste laboratório.</p>

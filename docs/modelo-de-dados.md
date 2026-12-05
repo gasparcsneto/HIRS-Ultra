@@ -104,3 +104,11 @@ declarado, instante de registro e a versão e o instante do aceite.
 | `DELETE /api/personal` | Exclusão em cascata do cadastro e do caderno |
 | `GET /api/research/multivariate-demo` | Previsões e análise de sensibilidade com dados sintéticos |
 | `GET /api/research/curation-review` | Relatório versionado dos agentes sobre fichas públicas |
+
+A migração 0004 preserva fontes e contagens da versão anterior. Adiciona
+JSON/CSV, unidades e tema declarado, e sessões de pesquisa vinculadas ao
+caderno. O JSON de exportação passa à versão 1.3.0. A revogação da fonte
+apaga contagens, tema e contexto. Sessões têm estados de planejamento e
+encerramento. Avaliações planejadas permanecem em estado de autorização
+pendente, com encerramento bloqueado. Revogação do caderno impede
+novas sessões e encerramentos. Exclusão do caderno apaga as sessões.

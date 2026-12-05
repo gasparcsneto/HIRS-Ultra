@@ -17,3 +17,5 @@
 /exports/
 /backups/
 __pycache__/
+
+.ontology-review.lock

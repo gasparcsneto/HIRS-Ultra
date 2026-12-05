@@ -1,11 +1,15 @@
-use std::sync::LazyLock;
+use std::{collections::BTreeMap, sync::LazyLock};
 
 use serde::{Deserialize, Serialize};
+
+use super::sire;
 
 pub static REVIEW: LazyLock<Report> = LazyLock::new(|| {
     let manifest = serde_json::from_str(include_str!("../../../catalog/curation.json"))
         .expect("manifesto de curadoria inválido");
-    review(manifest)
+    let evidence = serde_json::from_str(include_str!("../../../catalog/sire.json"))
+        .expect("manifesto SIRE inválido");
+    review(manifest, evidence)
 });
 
 #[derive(Deserialize)]
@@ -42,12 +46,15 @@ pub struct Report {
     version: String,
     input: &'static str,
     records: Vec<Review>,
+    sire_version: String,
+    reviewed_on: String,
 }
 
 #[derive(Serialize)]
 struct Review {
     candidate: Candidate,
-    steps: [AgentRecord; 3],
+    steps: [AgentRecord; 4],
+    dossier: Option<sire::Dossier>,
     decision: &'static str,
 }
 
@@ -98,8 +105,8 @@ fn methods_agent(candidate: &Candidate) -> AgentRecord {
     }
 }
 
-fn critical_agent(source: &AgentRecord, methods: &AgentRecord) -> AgentRecord {
-    let findings = if source.findings.is_empty() && methods.findings.is_empty() {
+fn critical_agent(ready: bool) -> AgentRecord {
+    let findings = if ready {
         vec!["decisao_humana_obrigatoria"]
     } else {
         vec!["abster_se_de_aplicacao"]
@@ -111,22 +118,37 @@ fn critical_agent(source: &AgentRecord, methods: &AgentRecord) -> AgentRecord {
     }
 }
 
-fn review(manifest: Manifest) -> Report {
+fn review(manifest: Manifest, evidence: sire::Catalog) -> Report {
+    let mut dossiers: BTreeMap<_, _> = evidence
+        .dossiers
+        .into_iter()
+        .map(|dossier| (dossier.id.clone(), dossier))
+        .collect();
     let records = manifest
         .candidates
         .into_iter()
         .map(|candidate| {
             let source = source_agent(&candidate);
             let methods = methods_agent(&candidate);
-            let critical = critical_agent(&source, &methods);
-            let decision = if source.findings.is_empty() && methods.findings.is_empty() {
+            let dossier = dossiers.remove(&candidate.id);
+            let compliance = AgentRecord {
+                role: "conformidade",
+                rule_version: "1.0.0",
+                findings: sire::findings(dossier.as_ref()),
+            };
+            let ready = [&source, &methods, &compliance]
+                .iter()
+                .all(|stage| stage.findings.is_empty());
+            let critical = critical_agent(ready);
+            let decision = if ready {
                 "aguarda_revisao_humana"
             } else {
                 "bloqueado"
             };
             Review {
                 candidate,
-                steps: [source, methods, critical],
+                steps: [source, methods, compliance, critical],
+                dossier,
                 decision,
             }
         })
@@ -135,6 +157,8 @@ fn review(manifest: Manifest) -> Report {
         version: manifest.version,
         input: "catalog/curation.json",
         records,
+        sire_version: evidence.version,
+        reviewed_on: evidence.reviewed_on,
     }
 }
 
@@ -144,7 +168,8 @@ mod tests {
 
     #[test]
     fn every_public_candidate_requires_review_and_no_agent_enables_application() {
-        assert_eq!(REVIEW.records.len(), 5);
+        assert_eq!(REVIEW.records.len(), 8);
+        assert!(REVIEW.records.iter().all(|item| item.dossier.is_some()));
         assert!(
             REVIEW
                 .records
@@ -155,9 +180,13 @@ mod tests {
             {"id":"x","name":"sintético","source":"https://example.org/source","rights_source":"https://example.org/rights","construct_ids":[],
             "rights":"confirmado","edition_match":"confirmado","scoring":"confirmado","validation":"confirmado",
             "regulatory":"confirmado","note":"registro de teste"}]}"#).unwrap();
+        let evidence =
+            serde_json::from_str(r#"{"version":"1","reviewed_on":"2026-12-05","dossiers":[]}"#)
+                .unwrap();
+        assert_eq!(review(fixture, evidence).records[0].decision, "bloqueado");
         assert_eq!(
-            review(fixture).records[0].decision,
-            "aguarda_revisao_humana"
+            critical_agent(true).findings,
+            vec!["decisao_humana_obrigatoria"]
         );
     }
 }

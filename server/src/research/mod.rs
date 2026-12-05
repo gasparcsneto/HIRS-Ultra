@@ -3,7 +3,9 @@ mod dpe;
 pub mod estimated;
 mod gaussian;
 pub mod graph;
+pub mod multilevel;
 pub mod multivariate;
+mod sire;
 pub mod state_space;
 
 use std::sync::LazyLock;

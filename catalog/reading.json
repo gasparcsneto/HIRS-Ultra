@@ -38,5 +38,20 @@
     "title": "PsyToolkit · tarefas experimentais",
     "url": "https://www.psytoolkit.org/experiment-library/",
     "purpose": "Compare desenho experimental, instruções, modo de resposta e dependência do dispositivo."
+  },
+  {
+    "title": "Mini-IPIP · artigo de desenvolvimento",
+    "url": "https://doi.org/10.1037/1040-3590.18.2.192",
+    "purpose": "Examine o que os estudos originais investigaram ao reduzir o comprimento das escalas."
+  },
+  {
+    "title": "WHOQOL-BREF · estudo de campo brasileiro",
+    "url": "https://doi.org/10.1590/S0034-89102000000200012",
+    "purpose": "Localize a amostra brasileira, as estimativas de confiabilidade e os limites do estudo para a revisão da edição digital."
+  },
+  {
+    "title": "PROMIS Global Health · versão brasileira",
+    "url": "https://doi.org/10.1590/0102-311X00107616",
+    "purpose": "Diferencie tradução, adaptação transcultural e evidências de medida obtidas na amostra estudada."
   }
 ]

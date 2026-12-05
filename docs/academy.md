@@ -34,3 +34,12 @@ avaliar cobertura, log-densidade, identificabilidade, sensibilidade
 à grade e abstenção. A trilha experimental examina efeitos de dispositivo
 em tarefas cognitivas. A biblioteca vincula fontes primárias à revisão
 de versões, métodos, permissões e evidência.
+
+Na alpha, a trilha de psicometria confere a diferença entre direitos de
+reprodução, normas e validação usando o SIRE. A psicologia diferencial
+compara efeitos independentes e compartilhados no ensaio multinível.
+A neuropsicologia revisa precisão por dispositivo e equivalência de
+tarefas. A personalidade confronta edições curtas e longas do IPIP e
+as categorias do Atlas. A ciência comportamental computacional pratica
+importação de TXT, JSON e CSV sintéticos e examina a recorrência de
+temas declarados sem atribuir traços a partir do texto.

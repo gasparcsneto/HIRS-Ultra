@@ -34,3 +34,9 @@ informações identificáveis de terceiros. A revogação ou exclusão do
 banco ativo não apaga backups ou JSONs emitidos anteriormente.
 O projeto continua sem contas compartilhadas, publicação de relatos,
 análise semântica ou transferência de textos a serviços externos.
+
+A alpha aceita planos de sessão e mantém contagens de planejadas,
+encerradas e aguardando autorização. A classificação inicial é feita
+pelo participante. Encerrar um plano registra uma decisão operacional.
+A avaliação psicométrica planejada permanece bloqueada para execução
+e encerramento até existir autorização na aplicação.

@@ -1,4 +1,4 @@
-# HIRS Ultra
+# HIRS Ultra v0.1.0-alpha
 
 O Human Identity Research System é um laboratório local de investigação individual
 voluntária, longitudinal, psicológica, psicométrica, neurocognitiva e
@@ -28,7 +28,14 @@ guiada e autorreflexão. A edição do Atlas, a curadoria de instrumentos
 e o experimento de dois estados permanecem acessíveis nas respectivas
 páginas.
 
-## Executar localmente
+## Instalar a alpha
+
+Em um checkout desta revisão, execute `bash scripts/hirs install`,
+`"$HOME/.hirs-ultra/hirs" init` e `"$HOME/.hirs-ultra/hirs" start`.
+A operação de backup, atualização, restauração e acesso privado pelo
+iPhone está no [manual da alpha](docs/alpha-operacao.md).
+
+## Executar em desenvolvimento
 
 Use Linux ou macOS com Rust (versão fixada em `rust-toolchain.toml`), Node.js
 22.12 ou superior, compilador C, `make`, Perl e OpenSSL CLI para gerar a chave.
@@ -88,7 +95,10 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Cadastro, diário, consentimento e controle dos dados. [Pesquisa pessoal](docs/pesquisa-pessoal.md)
 - Fontes, licença, validade e bloqueios de aplicação. [Curadoria científica](docs/curadoria-cientifica.md)
 - Ensaios e comparação de sensibilidade. [Verificação de prontidão](docs/verificacao-prontidao.md)
+- Ensaio de operação local e resultados do modelo multinível. [Verificação da alpha](docs/verificacao-alpha.md)
 - Sequência de revisão e preservação de histórico. [Integração dos PRs](docs/integracao-empilhada.md)
+- Dossiês de instrumentos e revisão por agentes locais. [SIRE](docs/sire.md)
+- Revisão versionada e adoção de novas edições do Atlas. [Fluxo da ontologia](docs/revisao-ontologia.md)
 - Inventário de implementação, lacunas e riscos da Fase 0. [Auditoria](docs/auditoria-fase-0.md)
 - Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)

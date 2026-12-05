@@ -1,11 +1,12 @@
 [package]
 name = "hirs-server"
-version = "0.1.0"
+version = "0.1.0-alpha"
 edition = "2024"
 publish = false
 
 [dependencies]
 axum = "0.8"
+csv = "1.4"
 libc = "0.2"
 libm = "0.2"
 nalgebra = { version = "0.34", default-features = false, features = ["std"] }

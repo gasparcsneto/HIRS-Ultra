@@ -1,11 +1,11 @@
 [
   {"id":"CORE","name":"Núcleo","stage":"inicial","scope":"Execução local, consentimento e coordenação dos serviços."},
   {"id":"ONTOLOGY","name":"Ontologia","stage":"inicial","scope":"Taxonomia versionada, relações tipadas e proveniência."},
-  {"id":"PSYCHOMETRICS","name":"Psicometria","stage":"inicial","scope":"Registro de instrumentos e condições de uso. A tarefa sintética exercita a pontuação descritiva."},
+  {"id":"PSYCHOMETRICS","name":"Psicometria","stage":"inicial","scope":"SIRE, condições de uso por edição e tarefa sintética de pontuação descritiva."},
   {"id":"NUANCES","name":"Nuances","stage":"previsto","scope":"Representação de facetas estreitas e distinções operacionais."},
   {"id":"COGNITION","name":"Cognição","stage":"previsto","scope":"Laboratório cognitivo com controle de tarefa, dispositivo e latência."},
-  {"id":"DIGITAL","name":"Comportamento digital","stage":"inicial","scope":"Fronteira do DPE para método, qualidade e proveniência de observações digitais autorizadas."},
-  {"id":"LANGUAGE","name":"Linguagem","stage":"inicial","scope":"Indicadores textuais observáveis, agregação contextual e controle de ausências."},
+  {"id":"DIGITAL","name":"Comportamento digital","stage":"inicial","scope":"DPE com importação local de TXT, JSON e CSV, consentimento por fonte e proveniência."},
+  {"id":"LANGUAGE","name":"Linguagem","stage":"inicial","scope":"Indicadores textuais observáveis, recorrência de temas declarados, agregação contextual e controle de ausências."},
   {"id":"BEHAVIOR","name":"Comportamento","stage":"previsto","scope":"Laboratório comportamental com registros e protocolos observacionais."},
   {"id":"IDENTITY","name":"Identidade","stage":"inicial","scope":"Organização da ontologia, fontes e primeiras relações experimentais do Human Identity Atlas."},
   {"id":"EXPERIMENTS","name":"Experimentos","stage":"previsto","scope":"Desenhos e atribuição de condições em experimentos individuais."},
@@ -22,5 +22,5 @@
   {"id":"PRIVACY","name":"Privacidade","stage":"inicial","scope":"Armazenamento cifrado, consentimento, exportação e exclusão."},
   {"id":"AUDIT","name":"Auditoria","stage":"inicial","scope":"Registro local de decisões de consentimento e vínculo com a execução."},
   {"id":"REPORT","name":"Relatórios","stage":"inicial","scope":"Apresentação de observações e respectivas limitações."},
-  {"id":"DASHBOARD","name":"Painel","stage":"inicial","scope":"Navegação responsiva e acesso à demonstração."}
+  {"id":"DASHBOARD","name":"Painel","stage":"inicial","scope":"Navegação responsiva, pesquisa pessoal, planejamento de sessões e histórico descritivo."}
 ]

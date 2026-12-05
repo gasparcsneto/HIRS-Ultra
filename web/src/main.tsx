@@ -113,7 +113,7 @@ function App() {
       <div className="workspace">
         <header className="topbar">
           <span>Fundamentação científica</span>
-          <span className="phase">Fase 0</span>
+          <span className="phase">{foundation ? `v${foundation.app_version}` : "Fase 0"}</span>
         </header>
         <main id="principal" tabIndex={-1}>
           {error && <div className="alert" role="alert">{error}</div>}
