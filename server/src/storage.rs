@@ -352,7 +352,7 @@ impl Store {
         let assessment = assessment::export(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.9.0",
+            schema_version: "1.10.0",
             consent_events,
             runs,
             digital_sources,

@@ -1,6 +1,11 @@
 //! Local HMAA plans, activity receipts, and descriptive evidence reuse.
 use std::collections::{BTreeMap, BTreeSet};
 
+use jiff::{
+    Timestamp,
+    civil::DateTime,
+    tz::{self, TimeZone},
+};
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -8,7 +13,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, digital, evidence, personal, planning};
 use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
 
-const VERSION: &str = "1.2.0";
+const VERSION: &str = "1.3.0";
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -66,6 +71,8 @@ pub struct Settings {
     session_minutes: Option<u16>,
     #[serde(default)]
     utc_offset_minutes: i16,
+    #[serde(default)]
+    time_zone: Option<String>,
 }
 
 impl Default for Settings {
@@ -84,6 +91,7 @@ impl Default for Settings {
             context: None,
             session_minutes: None,
             utc_offset_minutes: 0,
+            time_zone: None,
         }
     }
 }
@@ -99,6 +107,10 @@ impl Settings {
             || self.fatigue > 3
             || !(-720..=840).contains(&self.utc_offset_minutes)
             || self.utc_offset_minutes % 15 != 0
+            || self
+                .time_zone
+                .as_ref()
+                .is_some_and(|zone| tz::db().get(zone).is_err())
             || (self.temporality == Temporality::Transcontextual && self.context.is_some())
             || self
                 .session_minutes
@@ -274,7 +286,23 @@ fn plan(conn: &Connection) -> rusqlite::Result<Option<Plan>> {
     .optional()
 }
 
-fn events(conn: &Connection, offset: i16) -> rusqlite::Result<Vec<Event>> {
+fn same_iana_day(value: &str, now: Timestamp, zone: &TimeZone) -> bool {
+    let recorded = value.parse::<Timestamp>().or_else(|_| {
+        value
+            .parse::<DateTime>()
+            .and_then(|time| TimeZone::UTC.to_timestamp(time))
+    });
+    recorded.is_ok_and(|time| zone.to_datetime(time).date() == zone.to_datetime(now).date())
+}
+
+fn events(conn: &Connection, settings: Option<&Settings>) -> rusqlite::Result<Vec<Event>> {
+    let offset = settings.map_or(0, |settings| settings.utc_offset_minutes);
+    let zone = settings
+        .and_then(|settings| settings.time_zone.as_deref())
+        .map(|name| tz::db().get(name))
+        .transpose()
+        .map_err(|error| rusqlite::Error::ToSqlConversionFailure(Box::new(error)))?;
+    let now = Timestamp::now();
     conn.prepare(
         "SELECT id,event,revision,scope_id,scope_revision,activity_id,activity_edition,purpose,
                 consent_version,consent_accepted_at,evidence_id,minutes,effort,happened_at,
@@ -283,6 +311,8 @@ fn events(conn: &Connection, offset: i16) -> rusqlite::Result<Vec<Event>> {
          FROM hmaa_events WHERE profile_id=1 ORDER BY id DESC",
     )?
     .query_map([format!("{offset:+} minutes")], |row| {
+        let happened_at: String = row.get(13)?;
+        let in_budget_day = if let Some(zone) = &zone { same_iana_day(&happened_at, now, zone) } else { row.get(17)? };
         Ok(Event {
             id: row.get(0)?,
             event: row.get(1)?,
@@ -297,11 +327,11 @@ fn events(conn: &Connection, offset: i16) -> rusqlite::Result<Vec<Event>> {
             evidence_id: row.get(10)?,
             minutes: row.get(11)?,
             effort: row.get(12)?,
-            happened_at: row.get(13)?,
+            happened_at,
             age_days: row.get(14)?,
             objective_revision: row.get(15)?,
             actual_minutes: row.get(16)?,
-            in_budget_day: row.get(17)?,
+            in_budget_day,
         })
     })?
     .collect()
@@ -310,7 +340,7 @@ fn events(conn: &Connection, offset: i16) -> rusqlite::Result<Vec<Event>> {
 pub fn export(conn: &Connection) -> rusqlite::Result<Export> {
     Ok(Export {
         plan: plan(conn)?,
-        events: events(conn, 0)?,
+        events: events(conn, None)?,
         sessions: sessions(conn)?,
     })
 }
@@ -382,9 +412,7 @@ impl Context {
     fn load(conn: &Connection) -> Result<Self, StoreError> {
         let profile = active_profile(conn)?;
         let plan = plan(conn)?;
-        let offset = plan
-            .as_ref()
-            .map_or(0, |plan| plan.settings.utc_offset_minutes);
+        let events = events(conn, plan.as_ref().map(|plan| &plan.settings))?;
         let (earliest_observation, today) =
             conn.query_row("SELECT date('now','-30 days'),date('now')", [], |row| {
                 Ok((row.get(0)?, row.get(1)?))
@@ -392,7 +420,7 @@ impl Context {
         Ok(Self {
             profile,
             plan,
-            events: events(conn, offset)?,
+            events,
             evidence: evidence::links(conn, None)?,
             session: conn.query_row(
                 "SELECT revision,opened_at FROM hmaa_sessions WHERE profile_id=1 ORDER BY revision DESC LIMIT 1",
@@ -1317,5 +1345,36 @@ impl Store {
         )?;
         tx.commit()?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod time_zone_tests {
+    use super::*;
+
+    #[test]
+    fn iana_budget_tracks_civil_midnight_with_seasonal_offsets() {
+        let zone = tz::db().get("America/New_York").unwrap();
+        let instant = |value: &str| value.parse().unwrap();
+        assert!(!same_iana_day(
+            "2026-01-02T04:30:00Z",
+            instant("2026-01-02T12:00:00Z"),
+            &zone
+        ));
+        assert!(same_iana_day(
+            "2026-07-02T04:30:00Z",
+            instant("2026-07-02T12:00:00Z"),
+            &zone
+        ));
+        assert!(same_iana_day(
+            "2026-07-02 04:30:00",
+            instant("2026-07-02T12:00:00Z"),
+            &zone
+        ));
+        assert!(!same_iana_day(
+            "2026-11-02T04:30:00Z",
+            instant("2026-11-02T12:00:00Z"),
+            &zone
+        ));
     }
 }

@@ -97,3 +97,32 @@ class TranslationWorkbenchTest(unittest.TestCase):
             "ready_for_specialist_review": False, "application_authorized": False,
         })
         self.assertEqual(data["artifacts"]["direta_a"]["document"]["items"]["ex"], "Rascunho sintético.")
+
+    def test_handoff_keeps_two_translations_blind_and_stops_at_external_pilot(self):
+        data = self.add_step(self.initialize(), "direta_a", "a", "Não conte dois pontos azuis.")
+        self.assertEqual(set(workbench.handoff(data, self.allowed)["inputs"]), {"original"})
+        self.assertNotIn("Não conte", str(workbench.handoff(data, self.allowed)))
+        data = self.add_step(data, "direta_b", "b", "Não some dois pontos azuis.")
+        self.assertEqual(set(workbench.handoff(data, self.allowed)["inputs"]), {"direta_a", "direta_b"})
+        data = self.add_step(data, "reconciliacao", "c", "Não conte dois pontos azuis.", "humano_habilitado")
+        self.assertEqual(set(workbench.handoff(data, self.allowed)["inputs"]), {"reconciliacao"})
+        data = self.add_step(data, "retrotraducao", "d", "Do not count two blue dots.")
+        self.assertEqual(set(workbench.handoff(data, self.allowed)["inputs"]), {"original", "reconciliacao", "retrotraducao"})
+        decisions = {key: {"decision": "preservada", "reason": "Revisão estritamente sintética."}
+                     for key in ("items.ex", "labels.no", "labels.yes")}
+        evidence = {"location": "https://example.org/pilot", "method_families": {
+            "validade": {"artifact": "a" * 64, "finding": "inconclusivo"},
+        }, "semantic": True, "conceptual": True, "cultural": True,
+           "response": True, "scoring": True, "outcome": "simulacao"}
+        proposal = {"actor": "e", "role": "ia", "document": {"decisions": decisions, "evidence": evidence},
+                    "response": self.manifest["source"]["response"], "scoring": self.manifest["source"]["scoring"]}
+        with self.assertRaisesRegex(ValueError, "independência"):
+            workbench.record(data, "equivalencia", proposal, self.allowed)
+        proposal["role"] = "humano_habilitado"
+        before = tpae.digest(data)
+        revised = workbench.record(data, "equivalencia", proposal, self.allowed)
+        self.assertEqual(tpae.digest(data), before)
+        self.assertEqual(workbench.status(revised, self.allowed)["stage"], "piloto")
+        self.assertFalse(workbench.status(revised, self.allowed)["application_authorized"])
+        with self.assertRaisesRegex(ValueError, "protocolo humano externo"):
+            workbench.handoff(revised, self.allowed)

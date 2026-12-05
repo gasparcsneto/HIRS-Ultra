@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -621,6 +621,54 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "psytoolkit-stroop",
+      "title": "Stroop de cores · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/stroop.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-flanker",
+      "title": "Eriksen Flanker · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/flanker.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-simon",
+      "title": "Simon · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/simon.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-stopsignal",
+      "title": "Stop Signal · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/stopsignal.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-respostas-interrompidas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
     }
   ]
 }

@@ -17,15 +17,20 @@ const name = {
 }
 const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 
+type OffsetTrial = { seed: number; simulated_offset: number; paired_support: number; estimated_offset: number | null; holdout_gain: number | null; decision: string }
+
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
+  const [offsets, setOffsets] = useState<OffsetTrial[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      setTrials((await api<{ trials: Trial[] }>('/research/context-loading-demo')).trials)
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[] }>('/research/context-loading-demo')
+      setTrials(report.trials)
+      setOffsets(report.method_offset_trials)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -44,5 +49,13 @@ export function LoadingComparison() {
       </p>)}
       <p>{trial.decision === 'ganho_condicional' ? 'Ganho sob as duas dispersões' : 'Abstenção'}</p>
     </details>)}
+    {offsets.length > 0 && <details className="card panel">
+      <summary>Diferença de intercepto entre métodos</summary>
+      <ul>{offsets.map((trial) => <li key={trial.simulated_offset + ':' + trial.seed}>
+        Semente {trial.seed} · Intercepto simulado {number.format(trial.simulated_offset)} · {trial.paired_support} pares de treino ·{' '}
+        {trial.estimated_offset === null ? 'Abstenção sem suporte pareado' :
+          `Intercepto estimado ${number.format(trial.estimated_offset)} · Ganho temporal ${number.format(trial.holdout_gain!)} · ${trial.decision === 'ganho_condicional' ? 'Apoio condicional' : 'Abstenção'}`}
+      </li>)}</ul>
+    </details>}
   </section>
 }

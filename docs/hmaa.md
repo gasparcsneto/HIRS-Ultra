@@ -80,7 +80,7 @@ A API local usa `GET /api/personal/hmaa?scope=<id>`, `POST /api/personal/hmaa`
 e `POST /api/personal/hmaa/operate`. Alterações carregam a revisão exibida
 e produzem uma nova revisão em transação. A migração SQLCipher
 0008 acrescentou plano e histórico. A 0009 acrescenta as aberturas
-de sessão. A 0010 registra minutos declarados. A exportação 1.9.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
+de sessão. A 0010 registra minutos declarados. A exportação 1.10.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
 exige que a configuração seja confirmada após novo consentimento.
 Com a revogação ou exclusão de um vínculo de origem, a referência
 é apagada no HMAA e a conclusão deixa de contar como reutilizável.
@@ -149,11 +149,14 @@ para o relatório. [SIRE](sire.md) · [TPAE](tpae.md)
 
 ## Fuso, duração e cobertura
 
-O orçamento diário aceita deslocamentos fixos de UTC−12:00 a
-UTC+14:00 em passos de 15 minutos. A configuração anterior equivale
-a UTC. O deslocamento não se ajusta automaticamente ao horário
-de verão. O cálculo diário atribui a duração ao dia da abertura
-da atividade nesse fuso. A sessão reserva a duração estimada
+O orçamento diário aceita um fuso IANA escolhido pelo participante.
+O servidor usa a regra do fuso no instante da abertura da atividade,
+incluindo horário de verão. O deslocamento salvo é preservado e
+volta a valer se o nome IANA for removido. Para configurações antigas
+sem fuso IANA, o deslocamento fixo continua em vigor. A interface
+aceita UTC−12:00 a UTC+14:00 em passos de 15 minutos. A escolha do
+fuso altera a atribuição dos registros aos dias de orçamento,
+sem modificar seus horários de abertura. A sessão reserva a duração estimada
 quando uma atividade começa. Ao concluir, o participante pode
 informar minutos realizados. Esse valor substitui a reserva
 no orçamento. Atividades sem declaração mantêm a estimativa.

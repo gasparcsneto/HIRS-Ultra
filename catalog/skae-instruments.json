@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
   "accessed_on": "2026-12-05",
   "candidates": [
@@ -65,9 +65,16 @@
       "id": "ipip-neo-120-johnson",
       "title": "IPIP-NEO-120 de Johnson (2014)",
       "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm",
-      "construct_ids": [],
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
       "status": "triagem_bibliografica",
-      "kind": "versao"
+      "kind": "versao",
+      "language": "en"
     },
     {
       "id": "ipip-neo-120-maples",

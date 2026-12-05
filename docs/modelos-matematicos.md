@@ -446,3 +446,28 @@ Os parâmetros de erro e as cargas do ensaio de intervalos permanecem
 ancorados. O ensaio de carga desconhecida continua separado.
 Novas dimensões latentes e resultados de diferentes métodos
 requerem identificação e comparabilidade próprias.
+
+### Intercepto estimado para o segundo método
+
+O relatório de cargas do HC3LM acrescenta seis ensaios com a mesma
+estrutura de dois estados, traço e estado, e com intervalos irregulares.
+O segundo método tem intercepto desconhecido no modelo de observação.
+A grade estima esse intercepto conjuntamente com as taxas contextuais,
+com prior normal de média 0,30 e desvio-padrão 0,50 para o intercepto.
+A origem do primeiro método, as cargas e as variâncias de referência
+permanecem ancoradas. O treino exige pelo menos 25 pares de métodos
+em cada contexto. A comparação temporal testa densidade preditiva na
+janela reservada contra a referência com intercepto fixo. Ganho
+médio até 0,002 ou falta de suporte leva à abstenção. O ensaio
+investiga separação de método e dinâmica nesse simulador. Os
+parâmetros e a comparabilidade entre métodos reais exigem desenho
+e dados próprios.
+
+Com intercepto simulado de 0,80, duas sementes com pares de métodos
+apresentaram ganhos de 0,0089 e 0,0056 na log-densidade média fora da
+amostra. Os interceptos estimados foram 0,50 e 0,80, respectivamente.
+Os dois ensaios pareados com intercepto igual ao da referência
+tiveram ganhos de 0,0008 e −0,0010 e se abstiveram. As outras duas
+configurações não tinham pares e se abstiveram antes do ajuste.
+Os seis ensaios sustentam preservar a referência: mesmo um ganho
+preditivo pode coexistir com erro relevante de recuperação.

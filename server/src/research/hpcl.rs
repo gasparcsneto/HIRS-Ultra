@@ -6,6 +6,7 @@ use serde::Serialize;
 use super::dpe::SyntheticRandom;
 
 mod measurement;
+pub mod polytomous;
 mod reliability;
 
 const ITEMS: usize = 6;

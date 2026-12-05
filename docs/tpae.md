@@ -125,3 +125,24 @@ sujeita à revisão e à evidência pertinentes.
 ```sh
 python3 scripts/tpae_workbench.py status /pasta/privada/caso /pasta/privada/estado.json
 ```
+
+`handoff` seleciona a próxima etapa do caso e gera um pacote privado
+com as entradas estritamente necessárias. `record` recebe a proposta
+assinada para a etapa. Depois da primeira tradução, a segunda recebe
+somente o original. A reconciliação recebe o original e as duas
+traduções. A retrotradução recebe somente o reconciliado. A revisão
+especializada pode confrontar os artefatos anteriores mantendo a
+escala e a chave registradas. A etapa seguinte é o protocolo de
+piloto e exige trabalho humano e recibos externos à bancada.
+
+```sh
+python3 scripts/tpae_workbench.py handoff /pasta/privada/caso /pasta/privada/proxima-etapa.json
+```
+
+O ensaio automatizado usa um formulário criado para teste e verifica
+as entradas visíveis por etapa, a separação dos papéis, a preservação
+do original e a barreira para o piloto. O rascunho privado existente
+do Mini-IPIP foi preservado. A segunda tradução humana e a revisão
+especializada continuam pendentes. A frente paralela de edições
+brasileiras identificadas segue no registro de prontidão.
+[Prontidão instrumental](prontidao-instrumental.md)

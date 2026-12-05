@@ -74,7 +74,12 @@ def catalog():
     for candidate in registry["candidates"] + ota["candidates"] + expansion["candidates"]:
         key = candidate["id"]
         if key in plans:
-            raise ValueError("identificador candidato repetido")
+            plan = plans[key]
+            if (not plan["dossier"] or "kind" in plan or plan["source"] != candidate["source"]
+                    or set(plan["construct_ids"]) != set(candidate["construct_ids"])):
+                raise ValueError("identificador candidato repetido com origem divergente")
+            plan["kind"] = candidate["kind"]
+            continue
         query = candidate["title"] + " IPIP" if key.startswith("ipip-") else candidate["title"]
         plans[key] = {"edition": candidate["title"], "query": query,
                       "source": candidate["source"], "construct_ids": candidate["construct_ids"],

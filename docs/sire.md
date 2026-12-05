@@ -48,3 +48,10 @@ por item e revisão local da resposta. Um instrumento de pesquisa
 tem edição, validação e finalidade documentadas. O uso profissional
 de testes psicológicos exige a avaliação das regras pertinentes da
 profissão e do SATEPSI. [TPAE](tpae.md) · [Orientação do CFP sobre aplicação digital](https://site.cfp.org.br/cfp-orienta-psicologas-sobre-o-uso-de-testes-psicologicos-nas-modalidades-informatizada-e-online/)
+
+A comparação de prontidão mantém quatro frentes IPIP independentes.
+O IPIP de 50 itens é o primeiro candidato para uma devolutiva descritiva
+por domínio. A edição de 120 itens de Johnson é candidata à investigação
+por facetas. Mini-IPIP e IPIP-NEO-300 continuam em curadoria. Os
+impedimentos e as responsabilidades para as quatro formas e os demais
+candidatos estão documentados por edição. [Prontidão instrumental](prontidao-instrumental.md)

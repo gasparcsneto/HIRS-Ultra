@@ -19,6 +19,7 @@ type Settings = {
   context: ObservationContext | null
   session_minutes: number | null
   utc_offset_minutes: number
+  time_zone: string | null
 }
 type Scope = {
   id: string; label: string; kind: string; parents: string[]
@@ -97,6 +98,8 @@ const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', ob
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
 
+const ianaZones = ['America/Sao_Paulo', 'America/Manaus', 'America/Rio_Branco', 'America/Cuiaba',
+  'America/Recife', 'Atlantic/Noronha', 'Europe/Lisbon', 'America/New_York', 'UTC']
 const utcOffsets = Array.from({ length: 105 }, (_, index) => -720 + index * 15)
 function utcLabel(minutes: number) {
   if (!minutes) return 'UTC'
@@ -222,6 +225,10 @@ export function ModularAssessment() {
                 onChange={(event) => update({ objective: event.target.value })} /></label>
               <label>Tempo diário em minutos<input type="number" min={1} max={120} required value={draft.minutes}
                 onChange={(event) => update({ minutes: event.currentTarget.valueAsNumber })} /></label>
+              <label>Fuso horário IANA<input list="hmaa-zones" spellCheck={false} autoCapitalize="none" value={draft.time_zone ?? ''}
+                onChange={(event) => update({ time_zone: event.target.value || null })} />
+                <small>Deixe em branco para manter o deslocamento fixo.</small></label>
+              <datalist id="hmaa-zones">{ianaZones.map((zone) => <option key={zone} value={zone} />)}</datalist>
               <label>Fuso do orçamento diário<select value={draft.utc_offset_minutes}
                 onChange={(event) => update({ utc_offset_minutes: Number(event.target.value) })}>
                 {utcOffsets.map((value) => <option key={value} value={value}>{utcLabel(value)}</option>)}
@@ -291,7 +298,7 @@ export function ModularAssessment() {
       </section>
       <section className="card panel" aria-labelledby="hmaa-plan">
         <h2 id="hmaa-plan">Plano de atividades</h2>
-        <p>Saldo diário em {utcLabel(snapshot.settings.utc_offset_minutes)} de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
+        <p>Saldo diário em {snapshot.settings.time_zone ?? utcLabel(snapshot.settings.utc_offset_minutes)} de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
           {snapshot.budget.remaining_session_minutes !== null && ` Restam ${snapshot.budget.remaining_session_minutes} min na sessão.`}</p>
         {snapshot.budget.measured_activities > 0 && <p>{snapshot.budget.measured_activities} atividades com tempo declarado · {snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min realizados.</p>}
         {snapshot.candidates.length > 0 && <p>Duração estimada do plano atual de {snapshot.estimated_minutes} min.</p>}
@@ -323,7 +330,7 @@ export function ModularAssessment() {
             </li>
           ))}
         </ul>}
-        <p><a href="#planejamento">Consultar o experimento sintético de ganho de informação do ASIE</a></p>
+        <p><a href="#planejamento">Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
       </section>
       <section className="card panel" aria-labelledby="hmaa-report">
         <label className="hmaa-report-select">Área do relatório<select value={reportScope} disabled={busy}
