@@ -35,8 +35,10 @@
 
 ## Verificação obrigatória após cada push
 
-1. Antes do push, rode a suíte local do README e Gitleaks. Registre o SHA
-   completo publicado e o PR aberto que aponta para ele.
+1. Antes de cada push, execute `bash scripts/preflight` com todas as dependências
+   instaladas. O comando inclui Rust, SQLCipher, catálogos, Chromium, WebKit,
+   Gitleaks e a matriz de permissões. Compare o ambiente exibido com a CI.
+   Registre o SHA completo publicado e o PR aberto que aponta para ele.
 2. Execute `python3 scripts/verify_ci.py --sha <SHA> --pr <PR>`. Confirme os
    eventos `push` e `pull_request`, a última tentativa e os três jobs
    obrigatórios. Verifique o SHA novamente após qualquer mudança. Abra o PR
@@ -57,7 +59,10 @@
    sessão, o GitHub Actions continua registrando o resultado e notifica quem
    habilitou suas notificações. A correção de código exige uma sessão ativa.
 
-[Operação da CI](docs/engenharia-ci.md)
+Ao diagnosticar uma falha, atualize a causa no Engineering Failure Memory
+e vincule a correção a uma verificação que detecte a reincidência. Preserve
+apenas metadados operacionais sanitizados na base de conhecimento.
+[Operação da CI](docs/engenharia-ci.md) · [Memória de engenharia](docs/efm.md)
 
 ### Histórico de remediação
 

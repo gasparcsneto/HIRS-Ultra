@@ -1,12 +1,12 @@
 pub mod digital;
 pub mod personal;
+pub mod planning;
 pub mod professional;
 
 use std::{
     error::Error,
-    fs::{DirBuilder, File},
+    fs::File,
     io::{self, ErrorKind},
-    os::unix::fs::DirBuilderExt,
     path::{Path, PathBuf},
 };
 
@@ -17,7 +17,8 @@ use uuid::Uuid;
 use crate::{
     catalog::{self, Answer, PROTOCOL_VERSION},
     maintenance::{
-        check_private_directory, check_private_file, private_open_options, validate_key,
+        check_private_directory, check_private_file, create_private_directory,
+        private_open_options, validate_key,
     },
 };
 
@@ -161,13 +162,10 @@ impl Store {
             return Err("HIRS_DATA_DIR deve ser um caminho absoluto".into());
         }
         if create {
-            match DirBuilder::new().mode(0o700).create(directory) {
-                Ok(()) => (),
-                Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
-                Err(error) => return Err(error.into()),
-            }
+            create_private_directory(directory)?;
+        } else {
+            check_private_directory(directory)?;
         }
-        check_private_directory(directory)?;
         let process_lock = lock_directory(directory)?;
         let path = directory.join("hirs.sqlite3");
         if create {
@@ -219,6 +217,9 @@ impl Store {
         }
         if create && version < 5 {
             tx.execute_batch(include_str!("../migrations/0005_external_results.sql"))?;
+        }
+        if create && version < 6 {
+            tx.execute_batch(include_str!("../migrations/0006_planning_and_text.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -332,7 +333,7 @@ impl Store {
         let professional_results = professional::all(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.4.0",
+            schema_version: "1.5.0",
             consent_events,
             runs,
             digital_sources,
@@ -352,7 +353,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 5;
+const SCHEMA_VERSION: i64 = 6;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
@@ -392,6 +393,8 @@ fn verify_schema(conn: &Connection) -> StartupResult<i64> {
             "SELECT id, reported_value, professional_reference FROM professional_results WHERE 0",
         ),
         (5, "SELECT punctuation_marks FROM digital_sources WHERE 0"),
+        (6, "SELECT paragraph_blocks FROM digital_sources WHERE 0"),
+        (6, "SELECT stopped FROM research_sessions WHERE 0"),
     ] {
         if version >= since {
             conn.prepare(query)?;

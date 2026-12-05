@@ -1,0 +1,40 @@
+# Engineering Failure Memory
+
+A revisão do histórico do GitHub Actions abrangeu as 26 execuções
+disponíveis antes desta entrega. Vinte foram aprovadas. Seis falharam,
+em três SHAs, com um evento `push` e um `pull_request` por SHA. A revisão
+dos logs identificou duas causas e uma reincidência entre os PRs #7 e #11.
+
+| PR | Causa confirmada | Correção observada | Eventos |
+| --- | --- | --- | --- |
+| #3 | Verificação Gitleaks sem linha de checksum reconhecida | Formatação explícita com `printf` em `79f19de`, com o mesmo digest | [push](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47482076953) · [pull_request](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47482095948) |
+| #7 | Pasta temporária da migração no teste sem modo privado explícito | Criação com modo 0700 em `9f1df0e` | [push](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47488151737) · [pull_request](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47488179110) |
+| #11 | Pasta de chaves do teste de recuperação sem modo privado explícito | Criação com modo 0700 em `4bef653` | [push](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47497929685) · [pull_request](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47497949931) |
+
+O supervisor registra falhas terminais por evento, tentativa, job e etapa.
+O agrupamento usa SHAs distintos e preserva as observações individuais.
+Casos conhecidos são incorporados do catálogo versionado. Ocorrências novas
+recebem classificação indeterminada até revisão do diagnóstico. Ao observar
+aprovação nos dois eventos, o supervisor vincula o SHA de resolução.
+O histórico separado de tentativas mantém o limite de três por incidente.
+
+```sh
+python3 scripts/engineering_failure_memory.py
+python3 scripts/engineering_failure_memory.py --classify-run ID --cause fixture_diretorio_privado
+python3 scripts/verify_ci.py --pr NUMERO --history
+```
+
+A base SQLite contém metadados de engenharia e fica sob o diretório Git
+comum. Use o mesmo `--ledger` ao retomar em outro clone. Mantenha os logs
+brutos no ambiente de investigação. O registro roda quando o supervisor
+observa a execução. As conclusões remotas continuam no GitHub Actions.
+
+O preflight registra arquitetura, sistema, umask e versões. A CI fixa
+Ubuntu 24.04 e Node 22. O ambiente local desta revisão usou Linux x86_64,
+Node 24.22.3, Rust 1.94.1 e Python 3.12.14. A mesma versão fixada do
+Rust e os mesmos lockfiles valem nos dois ambientes. O teste usa
+umasks 0000, 0022 e 0077 e caminhos com espaços e Unicode. Exercita
+migração, rotação de acesso, rejeição de chave ou pasta inválida e
+portabilidade da criação privada. A verificação Gitleaks compara
+diretamente o SHA256 dos bytes ao digest fixado. A etapa de varredura
+continua obrigatória em ambos os eventos.

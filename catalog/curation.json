@@ -124,6 +124,22 @@
       "regulatory": "pendente",
       "note": "O estudo brasileiro é uma fonte para curadoria. A edição e as permissões de administração eletrônica ainda precisam ser confirmadas.",
       "construct_ids": []
+    },
+    {
+      "id": "erq-ptbr",
+      "name": "Emotion Regulation Questionnaire (ERQ) · versão brasileira",
+      "source": "https://doi.org/10.47626/2237-6089-2020-0015",
+      "rights_source": "https://spl.stanford.edu/resources",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O laboratório dos autores lista uma versão brasileira para pesquisa acadêmica. A edição e a reprodução em software, a equivalência digital e o uso pretendido no HIRS continuam em revisão.",
+      "construct_ids": [
+        "erq-reavaliacao",
+        "erq-supressao"
+      ]
     }
   ]
 }

@@ -33,3 +33,23 @@ interromper o ensaio. O participante pode parar a qualquer momento. O plano
 expõe os limites de tempo, esforço e elegibilidade como critérios de
 interrupção. As decisões desta tela
 duram apenas durante a demonstração.
+
+## Planejamento pelo histórico local
+
+Com sessão autenticada e consentimento pessoal ativo, o participante
+pode propor uma etapa de autorreflexão, observação ou experimento.
+O planejador consulta apenas contagens por tipo e a quantidade de
+registros no caderno. Usa prioridade declarada, tempo de 1 a 120 minutos
+e esforço de 1 a 10. Uma alternativa planejada do mesmo tipo, orçamento
+insuficiente ou utilidade não positiva leva à exclusão da alternativa.
+
+A utilidade divide o peso de prioridade (2 se escolhida, 1 nos demais casos)
+por 1 mais as contagens de sessões concluídas e interrompidas/recusadas.
+Para autorreflexão, o denominador inclui registros do caderno. Em seguida,
+subtrai 0,025 por minuto e 0,035 por unidade de esforço. A interface mostra
+cobertura, custos e coincidência com a prioridade. Esses pesos são
+parâmetros operacionais. A proposta exige confirmação e pode ser recusada
+na tela. Uma sessão já planejada pode ser interrompida e uma avaliação que
+aguarda autorização pode ser recusada com registro no histórico local.
+Instrumentos e escores ficam fora da seleção. Nenhum registro pessoal
+alimenta o ensaio sintético do ASIE ou os ajustes do DCHIM.

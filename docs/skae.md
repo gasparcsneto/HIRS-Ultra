@@ -3,10 +3,12 @@
 O SKAE consulta fontes para triagem e mantém um cache bibliográfico separado
 do laboratório. Esta edição lê planos versionados do SIRE e 26 registros
 adicionais de inventários, versões ou famílias de escalas identificados no
-índice público do IPIP. São 34 registros de descoberta incluindo os oito
-dossiês anteriores. Essa contagem inclui edições distintas e famílias.
-A prioridade é chegar a pelo menos 100 candidatos documentados antes do
-marco de 400+. [Índice IPIP](https://www.ipip.ori.org/newMultipleconstructs.htm)
+índice público do IPIP. A base anterior tinha 34 registros de descoberta.
+A edição atual acrescenta 100 candidatos do Open Test Archive e um dossiê
+ERQ, chegando a 135 registros de descoberta. O total inclui famílias,
+versões e sobreposições entre índices. Dentro da seleção Open Test Archive,
+os 100 títulos normalizados e DOIs são distintos. A seleção tem 88 entradas
+em alemão, 11 em inglês e uma em espanhol. O marco de 400+ permanece no plano. [Índice IPIP](https://www.ipip.ori.org/newMultipleconstructs.htm)
 
 ## Operação
 
@@ -57,3 +59,20 @@ O Atlas 0.6.0 acrescenta os dez aspectos candidatos do BFAS sob um
 subdomínio com fonte identificada. As traduções são rótulos de curadoria.
 A equipe revisa sobreposições com a taxonomia anterior e conserva os 50
 macrodomínios e as metas de expansão. [Tabela BFAS](https://www.ipip.ori.org/BFASTable.htm)
+
+## Seleção Open Test Archive
+
+Foram consultadas seis páginas públicas do DataCite, 563 registros da
+consulta `prefix:10.23668 AND types.resourceType:test` vinculados a
+`gesis.psycharc`. A triagem manual excluiu anexos, variantes explícitas
+e títulos ambíguos. O recorte divulgável guarda título, DOI, ano, idioma
+e origem. Os metadados DataCite são CC0. Cada instrumento e seus anexos
+têm condições próprias, ainda sob revisão. A edição portuguesa ou
+brasileira, a evidência primária e a elegibilidade permanecem em aberto
+para os registros em triagem.
+[Arquivo PsychArchives](https://www.psycharchives.org/en/browse/) · [Licença dos metadados](https://support.datacite.org/docs/harvesting-datacite-doi-metadata)
+
+O verificador reproduz o cruzamento com uma cópia guardada das seis páginas.
+Execute `python3 scripts/skae_ota.py PAGINA1.json PAGINA2.json PAGINA3.json PAGINA4.json PAGINA5.json PAGINA6.json`.
+Nesta captura, o verificador encontrou 100 correspondências e nenhuma
+ausência. SHA256 da seleção `bbdd65aa17e48ee013cd48d46b5425219d704f66436f8709c3aad0be66128ca4`.

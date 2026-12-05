@@ -335,3 +335,39 @@ tempo contínuo, processos gaussianos, MTMM dinâmico e redes bayesianas
 esparsas continuam condicionados a evidência incremental. Os ensaios
 anteriores de SBC, BMA, stacking, previsões e recuperação continuam
 disponíveis.
+
+## Traço, estado e método com intervalos irregulares
+
+O ensaio do DCHIM usa um vetor `z(t) = [a, x(t)]`. O intercepto estável
+`a` recebe prior normal de média zero e desvio 0,8. O estado transitório
+`x(t)` tem transição de Ornstein–Uhlenbeck condicional ao contexto
+observado. Em um intervalo de comprimento `d`, o coeficiente é
+`φ = exp(-λ[c] d)` e a inovação tem variância `0,7 (1 - φ²)`.
+A transição do traço permanece igual a 1. O estado transitório é estável
+para taxas positivas. Os dois métodos têm cargas 1 e −0,65 para o estado,
+carga 1 para o traço e interceptos 0 e 0,3, com erros independentes.
+Cargas distintas e fixadas ancoram a escala e a separação das duas
+componentes.
+
+O filtro gaussiano atualiza média e covariância conjuntamente e ignora
+métodos ausentes. O intervalo de 90% do traço usa o posterior do treino
+com as primeiras 160 ocasiões. A previsão de cada ocasião posterior é
+avaliada antes da atualização correspondente. A soma das densidades
+condicionais dos métodos disponíveis na ocasião avalia a distribuição
+conjunta. O ensaio compara intercepto estável, dinâmica constante e
+duas dinâmicas contextuais. Uma usa taxas conhecidas como referência
+sintética e a outra estima as duas taxas conjuntamente por máxima
+verossimilhança penalizada. A busca examina uma grade de seis valores
+por contexto no treino, com penalidade quadrática de peso 0,5 na escala
+logarítmica, centrada em 0,43. A análise de sensibilidade repete a
+estimação com a segunda carga em −0,78. A decisão exige pelo menos 25 observações por método e contexto
+no treino, 40 observações no teste e ganho de log-densidade média acima
+de 0,002 com as duas cargas. A falta de suporte ou o ganho instável gera
+abstenção.
+
+O gerador usa as taxas `[0.16, 0.93]`. Variâncias e cargas são ancoradas.
+O intervalo do traço é condicional às taxas selecionadas, por isso não
+incorpora a incerteza na escolha da grade. Modelos
+hierárquicos e bayesianos anteriores continuam disponíveis. Estimação
+conjunta de parâmetros livres, MTMM com múltiplos traços, fusão de fontes
+reais e redes dinâmicas seguem na agenda de pesquisa.

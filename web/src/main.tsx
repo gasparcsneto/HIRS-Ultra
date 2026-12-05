@@ -313,6 +313,10 @@ function Lab({ session, foundation, busy, updateConsent, perform, refreshSession
 }
 
 function Registry({ foundation }: { foundation: Foundation }) {
+  const [discoverySearch, setDiscoverySearch] = useState('')
+  const [limit, setLimit] = useState(20)
+  const discovery = [...foundation.skae.candidates, ...foundation.skae_ota.candidates]
+    .filter((row) => row.title.toLocaleLowerCase().includes(discoverySearch.trim().toLocaleLowerCase()))
   return (
     <>
       <Heading title="Registro de instrumentos">Catálogo de fontes, licenças e condições de uso.</Heading>
@@ -337,13 +341,20 @@ function Registry({ foundation }: { foundation: Foundation }) {
       </section>
       <CurationReview nodes={foundation.ontology.nodes} />
       <details className="card panel">
-        <summary>SKAE · {foundation.skae.candidates.length} candidatos em triagem bibliográfica</summary>
-        <p>Inventários, versões e famílias de escalas identificadas no índice público do IPIP. A aplicação depende de revisão da edição e da finalidade.</p>
-        <ul>{foundation.skae.candidates.map((candidate) => <li key={candidate.id}>
+        <summary>SKAE · {foundation.skae_ota.candidates.length} instrumentos candidatos do Open Test Archive</summary>
+        <p>Metadados por DOI do Open Test Archive e registros do índice IPIP. A aplicação depende de revisão da edição e da finalidade.</p>
+        <label>Buscar no SKAE <input type="search" value={discoverySearch} onChange={(event) => {
+          setDiscoverySearch(event.target.value)
+          setLimit(20)
+        }} /></label>
+        <ul>{discovery.slice(0, limit).map((candidate) => <li key={candidate.id}>
           <a href={candidate.source}>{candidate.title}</a>
+          {' · '}{candidate.kind === 'versao' ? 'Versão' : candidate.kind === 'familia' ? 'Família' : 'Instrumento'}
           {candidate.construct_ids.length > 0 && <span> · Atlas {candidate.construct_ids.map((id) =>
             foundation.ontology.nodes.find((node) => node.id === id)?.label ?? id).join(', ')}</span>}
         </li>)}</ul>
+        {discovery.length === 0 && <p>Nenhum registro correspondente.</p>}
+        {discovery.length > limit && <button className="button secondary" onClick={() => setLimit(limit + 20)}>Mostrar mais registros</button>}
       </details>
       <section className="history">
         <h2>Tarefas de desenvolvimento</h2>

@@ -17,6 +17,7 @@ type Observation = {
   nonempty_lines: number | null
   document_units: number | null
   punctuation_marks: number | null
+  paragraph_blocks: number | null
   theme: keyof typeof themes | null
 }
 const names = { arquivo_txt: 'Arquivo TXT', arquivo_json: 'Arquivo JSON', arquivo_csv: 'Arquivo CSV', texto_colado: 'Texto colado' }
@@ -207,6 +208,8 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
               <dt>Formas por palavra</dt><dd>{source.words && source.distinct_words !== null ? ratio.format(source.distinct_words / source.words) : 'Indisponível'}</dd>
               <dt>Unidades importadas</dt><dd>{source.document_units ?? 'Não medido nesta versão'}</dd>
               <dt>Marcas de pontuação</dt><dd>{source.punctuation_marks ?? 'Não medido nesta versão'}</dd>
+              <dt>Blocos separados por linhas vazias</dt><dd>{source.paragraph_blocks ?? 'Não medido nesta versão'}</dd>
+              <dt>Palavras por bloco</dt><dd>{source.paragraph_blocks && source.words !== null ? ratio.format(source.words / source.paragraph_blocks) : 'Indisponível'}</dd>
               <dt>Linhas não vazias</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
             </dl>}
           </>}

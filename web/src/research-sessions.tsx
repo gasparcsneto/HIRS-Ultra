@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { api, send } from './api'
+import { PersonalPlanner } from './personal-planner'
 
 const types = {
   autorreflexao: 'Autorreflexão',
@@ -16,6 +17,7 @@ export interface SessionPlan {
   planned_for: string | null
   status: 'planejada' | 'encerrada' | 'aguarda_autorizacao'
   created_at: string
+  stopped: 'recusada' | 'interrompida' | null
 }
 const status = { planejada: 'Planejada', encerrada: 'Encerrada', aguarda_autorizacao: 'Aguarda autorização de aplicação' }
 
@@ -26,6 +28,7 @@ export function ResearchSessions({ plans, canWrite, refresh }: {
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [kind, setKind] = useState<SessionPlan['kind']>('autorreflexao')
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -49,17 +52,22 @@ export function ResearchSessions({ plans, canWrite, refresh }: {
         planned_for: values.get('planned_for') || null,
       })
       form.reset()
+      setKind('autorreflexao')
     })
   }
   return <section className="history">
     <h2>Sessões e progresso</h2>
-    <p>{plans.filter((plan) => plan.status === 'encerrada').length} encerradas · {plans.filter((plan) => plan.status === 'planejada').length} planejadas · {plans.filter((plan) => plan.status === 'aguarda_autorizacao').length} aguardando autorização</p>
+    <p>{plans.filter((plan) => plan.status === 'encerrada').length} encerradas · {plans.filter((plan) => plan.status === 'planejada' && !plan.stopped).length} planejadas · {plans.filter((plan) => plan.status === 'aguarda_autorizacao' && !plan.stopped).length} aguardando autorização</p>
     {error && <p role="alert" className="alert">{error}</p>}
+    {canWrite && <PersonalPlanner key={JSON.stringify(plans.map((plan) => [plan.id, plan.status, plan.stopped]))} propose={(proposal) => {
+      setKind(proposal)
+      document.getElementById('research-session-title')?.focus()
+    }} />}
     {canWrite && <form className="card panel" onSubmit={schedule}>
       <fieldset className="digital-fields" disabled={busy}>
         <legend>Planejar investigação</legend>
-        <label>Título da sessão<input name="title" maxLength={120} required /></label>
-        <label>Tipo de sessão<select name="kind">{Object.entries(types).map(([key, label]) =>
+        <label>Título da sessão<input id="research-session-title" name="title" maxLength={120} required /></label>
+        <label>Tipo de sessão<select name="kind" value={kind} onChange={(event) => setKind(event.target.value as SessionPlan['kind'])}>{Object.entries(types).map(([key, label]) =>
           <option value={key} key={key}>{label}</option>
         )}</select></label>
         <label>Data planejada<input name="planned_for" type="date" /></label>
@@ -69,10 +77,14 @@ export function ResearchSessions({ plans, canWrite, refresh }: {
     </form>}
     {plans.map((plan) => <article className="card panel" key={plan.id}>
       <h3>{plan.title}</h3>
-      <p>{types[plan.kind]} · {status[plan.status]}{plan.planned_for && ' · ' + plan.planned_for}</p>
+      <p>{types[plan.kind]} · {plan.stopped === 'recusada' ? 'Recusada' : plan.stopped === 'interrompida' ? 'Interrompida' : status[plan.status]}{plan.planned_for && ' · ' + plan.planned_for}</p>
       <div className="actions">
-        {canWrite && plan.status === 'planejada' && <button className="button secondary" disabled={busy}
+        {canWrite && !plan.stopped && plan.status === 'planejada' && <button className="button secondary" disabled={busy}
           onClick={() => void run(async () => { await send('/personal/sessions/' + plan.id + '/close', {}) })}>Encerrar sessão</button>}
+        {canWrite && !plan.stopped && plan.status !== 'encerrada' && <button className="button secondary" disabled={busy}
+          onClick={() => void run(async () => {
+            await send('/personal/sessions/' + plan.id + '/stop', plan.status === 'planejada' ? 'interrompida' : 'recusada')
+          })}>{plan.status === 'planejada' ? 'Interromper sessão' : 'Recusar avaliação'}</button>}
         <button className="button secondary" disabled={busy} onClick={() => {
           if (window.confirm('Excluir esta sessão do histórico?')) {
             void run(async () => { await api('/personal/sessions/' + plan.id, { method: 'DELETE' }) })

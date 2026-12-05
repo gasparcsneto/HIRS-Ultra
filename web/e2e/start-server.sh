@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -eu
 
-test_dir=$(mktemp -d)
+source ../scripts/private_dirs.sh
+test_dir=$(hirs_private_temp)
 export HIRS_DATA_DIR="$test_dir"
 unset HIRS_DB_KEY_FILE
 export HIRS_DB_KEY

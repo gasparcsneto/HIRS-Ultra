@@ -12,7 +12,8 @@ Codex ou merge nesse fluxo.
 
 ## Operação na sessão ativa
 
-Use a suíte local do README e a varredura com Gitleaks. Publique apenas a
+Execute `bash scripts/preflight` antes de cada push. A prevenção e a
+classificação persistente estão no [guia do EFM](efm.md). Publique apenas a
 branch de desenvolvimento e abra o PR. Use `git rev-parse HEAD` para obter
 o SHA completo e um GitHub CLI com leitura de Actions e PRs.
 

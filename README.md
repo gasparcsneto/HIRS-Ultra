@@ -81,6 +81,13 @@ python3 -m venv /tmp/hirs-catalog-venv
 npm --prefix web test
 ```
 
+Antes de cada push, rode `bash scripts/preflight` com Gitleaks, os
+navegadores e as dependências de teste instalados. Use `HIRS_PYTHON` para
+apontar para o Python do ambiente virtual, se necessário. O comando exibe
+as versões locais, verifica permissões com três valores de umask e inclui
+varredura do histórico e dos arquivos no índice Git.
+[Memória de engenharia](docs/efm.md)
+
 O teste de navegador usa o binário e a interface compilados, inicia um servidor
 de teste na porta 3419 e cria um banco temporário com chave aleatória. Em um
 Linux sem as bibliotecas dos navegadores, instale-as com
@@ -112,6 +119,8 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Revisão versionada e adoção de novas edições do Atlas. [Fluxo da ontologia](docs/revisao-ontologia.md)
 - Inventário de implementação, lacunas e riscos da Fase 0. [Auditoria](docs/auditoria-fase-0.md)
 - Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
+- Resultados sintéticos, cobertura de catálogo e limites. [Verificação desta etapa](docs/verificacao-modelagem-integrada.md)
+- Inventário do PR consolidado e verificação da revisão. [Auditoria do PR #11](docs/auditoria-pr11.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)
 - Trilha acadêmica e critérios de conclusão. [HIRS Academy](docs/academy.md)
 - Regras para contribuidores e agentes. [AGENTS.md](AGENTS.md)
