@@ -1,0 +1,243 @@
+use std::{
+    path::PathBuf,
+    sync::{Arc, Mutex},
+};
+
+use axum::{
+    Json, Router,
+    extract::{DefaultBodyLimit, Request, State, rejection::JsonRejection},
+    http::{HeaderValue, Method, StatusCode, header},
+    middleware::{self, Next},
+    response::{IntoResponse, Response},
+    routing::{delete, get, post},
+};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use tower_http::services::ServeDir;
+use url::Url;
+
+use crate::{
+    catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
+    storage::{Report, Session, StartupResult, Store, StoreError, Submission},
+};
+
+type Database = Arc<Mutex<Store>>;
+
+#[derive(Clone)]
+pub struct Origin {
+    pub url: String,
+    authority: String,
+}
+
+impl Origin {
+    pub fn parse(configured: Option<&str>, port: u16) -> StartupResult<Self> {
+        let local = format!("http://127.0.0.1:{port}");
+        let candidate = configured.unwrap_or(&local);
+        let url = Url::parse(candidate)?;
+        if (candidate != local && url.scheme() != "https")
+            || url.host().is_none()
+            || candidate != url.origin().ascii_serialization()
+        {
+            return Err("HIRS_ORIGIN deve ser a origem canônica HTTPS, sem caminho, ou a origem local padrão".into());
+        }
+        let (_, authority) = candidate.split_once("://").ok_or("origem inválida")?;
+        Ok(Self {
+            url: candidate.into(),
+            authority: authority.into(),
+        })
+    }
+}
+
+pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
+    let api = Router::new()
+        .route("/foundation", get(foundation))
+        .route("/session", get(session))
+        .route("/consent", post(consent))
+        .route("/questionnaire", get(questionnaire))
+        .route("/runs", post(submit))
+        .route("/export", get(export))
+        .route("/data", delete(delete_data))
+        .fallback(|| async { ApiError(StatusCode::NOT_FOUND, "Recurso indisponível.") })
+        .layer(DefaultBodyLimit::max(4096))
+        .with_state(db);
+    Router::new()
+        .nest("/api", api)
+        .fallback_service(ServeDir::new(web_dir))
+        .layer(middleware::from_fn_with_state(origin, enforce_origin))
+}
+
+async fn enforce_origin(State(origin): State<Origin>, request: Request, next: Next) -> Response {
+    let headers = request.headers();
+    let host_matches = headers
+        .get(header::HOST)
+        .is_some_and(|host| host == origin.authority.as_str());
+    let origin_matches = headers
+        .get(header::ORIGIN)
+        .is_some_and(|value| value == origin.url.as_str());
+    let cross_site = headers
+        .get("sec-fetch-site")
+        .is_some_and(|value| value == "cross-site");
+    let read = matches!(*request.method(), Method::GET | Method::HEAD);
+    let mut response = if !host_matches || cross_site || (!read && !origin_matches) {
+        ApiError(StatusCode::FORBIDDEN, "Origem da solicitação recusada.").into_response()
+    } else {
+        next.run(request).await
+    };
+    let headers = response.headers_mut();
+    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static(
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    ));
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    headers.insert(
+        header::REFERRER_POLICY,
+        HeaderValue::from_static("no-referrer"),
+    );
+    headers.insert(
+        "cross-origin-resource-policy",
+        HeaderValue::from_static("same-origin"),
+    );
+    response
+}
+
+struct ApiError(StatusCode, &'static str);
+
+impl IntoResponse for ApiError {
+    fn into_response(self) -> Response {
+        (self.0, Json(json!({ "error": self.1 }))).into_response()
+    }
+}
+
+impl From<StoreError> for ApiError {
+    fn from(error: StoreError) -> Self {
+        match error {
+            StoreError::Database => Self(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Falha no armazenamento local.",
+            ),
+            StoreError::ConsentRequired => {
+                Self(StatusCode::FORBIDDEN, "É necessário consentimento ativo.")
+            }
+            StoreError::InvalidSubmission => Self(
+                StatusCode::UNPROCESSABLE_ENTITY,
+                "Respostas ou versão da tarefa inválidas.",
+            ),
+            StoreError::Conflict => Self(
+                StatusCode::CONFLICT,
+                "Este envio foi registrado com outras respostas.",
+            ),
+        }
+    }
+}
+
+impl From<rusqlite::Error> for ApiError {
+    fn from(_: rusqlite::Error) -> Self {
+        StoreError::Database.into()
+    }
+}
+
+async fn database<T: Send + 'static>(
+    db: Database,
+    operation: impl FnOnce(&mut Store) -> Result<T, ApiError> + Send + 'static,
+) -> Result<T, ApiError> {
+    tokio::task::spawn_blocking(move || {
+        let mut store = db.lock().map_err(|_| StoreError::Database)?;
+        operation(&mut store)
+    })
+    .await
+    .map_err(|_| StoreError::Database)?
+}
+
+fn payload<T>(body: Result<Json<T>, JsonRejection>) -> Result<T, ApiError> {
+    body.map(|Json(value)| value)
+        .map_err(|error| ApiError(error.status(), "O corpo da solicitação é inválido."))
+}
+
+async fn foundation() -> Json<Value> {
+    Json(json!({
+        "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
+        "registry": &*catalog::REGISTRY,
+        "ontology": &*catalog::ONTOLOGY,
+        "modules": &*catalog::MODULES,
+        "curriculum": &*catalog::CURRICULUM
+    }))
+}
+
+async fn session(State(db): State<Database>) -> Result<Json<Session>, ApiError> {
+    database(db, |store| Ok(Json(store.session()?))).await
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Consent {
+    accepted: bool,
+    protocol_version: String,
+}
+
+async fn consent(
+    State(db): State<Database>,
+    body: Result<Json<Consent>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let consent = payload(body)?;
+    if consent.protocol_version != PROTOCOL_VERSION {
+        return Err(ApiError(
+            StatusCode::CONFLICT,
+            "Versão do consentimento desatualizada.",
+        ));
+    }
+    database(db, move |store| {
+        store.consent(consent.accepted)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn questionnaire(
+    State(db): State<Database>,
+) -> Result<Json<&'static catalog::Questionnaire>, ApiError> {
+    if catalog::fixture().is_none() {
+        return Err(ApiError(StatusCode::NOT_FOUND, "Tarefa indisponível."));
+    }
+    database(db, |store| {
+        if !store.questionnaire_allowed()? {
+            return Err(StoreError::ConsentRequired.into());
+        }
+        Ok(Json(&*QUESTIONNAIRE))
+    })
+    .await
+}
+
+async fn submit(
+    State(db): State<Database>,
+    body: Result<Json<Submission>, JsonRejection>,
+) -> Result<Json<Report>, ApiError> {
+    let submission = payload(body)?;
+    database(db, move |store| Ok(Json(store.submit(submission)?))).await
+}
+
+async fn export(State(db): State<Database>) -> Result<impl IntoResponse, ApiError> {
+    database(db, |store| {
+        Ok((
+            [(
+                header::CONTENT_DISPOSITION,
+                "attachment; filename=hirs-export.json",
+            )],
+            Json(store.export()?),
+        ))
+    })
+    .await
+}
+
+async fn delete_data(State(db): State<Database>) -> Result<StatusCode, ApiError> {
+    database(db, |store| {
+        store.delete_all()?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+#[cfg(test)]
+mod tests;

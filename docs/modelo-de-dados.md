@@ -1,0 +1,50 @@
+# Modelo de dados
+
+## Ontologia e registro
+
+A [ontologia inicial](../catalog/ontology.json) usa IDs estáveis com revisão
+inteira por nó. Relações referenciam pares de ID e revisão. Registre as
+fontes verificadas da afirmação no campo `source_ids`. Alterar o significado
+exige nova revisão, preservação da anterior e justificativa. Relações
+`parte_de` indicam organização, `sobrepoe` registra áreas comuns e
+`operacionaliza` vincula indicadores ao que procuram observar. As relações
+podem ser múltiplas. O esquema permite nós candidatos sem fonte enquanto a
+curadoria estiver pendente. O estado `revisado` depende do registro dessa
+revisão, e o estado da ontologia descreve a classificação, não uma conclusão
+sobre a validade da medida.
+
+Uma futura entrada no registro precisa identificar a fonte e a versão do
+instrumento, os IDs dos construtos, o idioma, a população, a licença, a
+evidência brasileira, a situação SATEPSI com data e fonte quando consultada,
+as restrições de aplicação, o método de pontuação e a incerteza. Os campos
+aceitam a ausência explícita de informação quando aplicável. Inicialmente,
+nenhum instrumento psicológico está habilitado. O exercício sintético
+permanece em `development_fixtures`, com autorização limitada à demonstração.
+A situação `nao_aplicavel` do exercício indica sua natureza de artefato de
+engenharia. [Registro](../catalog/registry.json) · [Contratos JSON Schema](../schemas/)
+
+O banco de itens científico será versionado por instrumento, idioma, especificação
+e direitos. Para material restrito, o repositório público só poderá conter
+metadados de referência autorizados. Um armazenamento de itens separado exigirá
+controle de acesso e revisão de permissões.
+
+## Dados locais e API
+
+A migração inicial usa duas tabelas estritas. Eventos de consentimento registram
+decisão, versão do protocolo e horário UTC. Execuções apontam para o aceite e
+guardam respostas, versões de tarefa e escore, fonte, contexto sintético, total
+e limitação. A série de execuções é um histórico de desenvolvimento.
+
+| Rota local | Efeito |
+| --- | --- |
+| `GET /api/foundation` | Protocolo, registro, ontologia, módulos e currículo |
+| `GET /api/session` | Estado de consentimento e histórico local |
+| `POST /api/consent` | Aceita ou revoga a versão vigente |
+| `GET /api/questionnaire` | Entrega a tarefa sintética com consentimento ativo |
+| `POST /api/runs` | Valida e grava uma execução completa; a repetição do mesmo UUID com o mesmo conteúdo retorna o registro existente |
+| `GET /api/export` | Exporta eventos e execuções em JSON versionado |
+| `DELETE /api/data` | Exclui eventos e execuções na mesma transação |
+
+O relógio do servidor registra instantes UTC. O navegador converte a
+apresentação para a zona local. Em futuros laboratórios, mantenha separadas a
+hora observada, a hora ingerida, a situação de medida e o motivo de ausência.

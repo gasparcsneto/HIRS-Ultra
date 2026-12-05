@@ -1,0 +1,63 @@
+# Privacidade e segurança
+
+A Fase 0 oferece um único laboratório por processo, sem contas de usuário e
+com dados exclusivamente sintéticos. O navegador recebe a interface e a API
+pela mesma origem. SQLCipher cifra o banco em repouso. A chave precisa ter
+32 bytes aleatórios, representados por 64 dígitos hexadecimais. Guarde-a
+fora do repositório e separada dos backups. O processo verifica o suporte a
+SQLCipher, as permissões do diretório e do arquivo, e falha se não puder abrir
+o banco. Não há serviços externos, telemetria, logs de requisições ou coleta de
+textos livres.
+
+| Ameaça | Proteção nesta fase | Limite operacional |
+| --- | --- | --- |
+| Roubo do banco ou de backup | SQLCipher e diretório privado, chave separada | Proteja a conta do sistema, a chave e a mídia de backup |
+| Origem de navegador hostil | Bind em loopback, Host restrito, Origin para mutações, política de mesma origem e CSP | Um processo local com acesso ao serviço pode se passar pelo navegador |
+| Exposição por cache ou logs | `Cache-Control: no-store`, sem logs de respostas ou telemetria | Downloads e arquivos externos continuam sob responsabilidade do operador |
+| Coleta fora do consentimento | Verificação na mesma transação da gravação, versão e evento auditáveis | A revogação bloqueia novas coletas. A exclusão elimina também o histórico de consentimento local |
+| Vazamento pelo repositório | Regras de exclusão, dados sintéticos e varredura Gitleaks | Arquivos renomeados e conteúdo privado em texto exigem revisão humana |
+| Perda ou comprometimento do dispositivo | Cópia cifrada e dependência de chave separada | Um dispositivo sob controle de terceiros também pode expor a memória e a sessão |
+
+## Acesso no iPhone
+
+Use um computador controlado para executar o servidor. Para acesso a partir
+do Safari do iPhone, instale nesse computador um proxy reverso restrito a uma
+rede privada autenticada, como uma VPN com controle por dispositivo. Termine
+TLS no proxy com um certificado confiável no iPhone. Configure
+`HIRS_ORIGIN` com a origem HTTPS exata, por exemplo
+`https://laboratorio.example` com o nome que você controla. Preserve o
+cabeçalho `Host` externo e encaminhe a origem inteira a
+`127.0.0.1:3000`. Mantenha o proxy fora de exposição pública e desligue logs
+com dados de requisições. A autenticação para tráfego remoto é
+responsabilidade da rede privada e do proxy. O teste WebKit emula o perfil
+iPhone 13 no Linux.
+
+## Exportação, exclusão e recuperação
+
+A exportação JSON contém as execuções e os eventos locais em claro. Transfira
+ou armazene esse arquivo apenas em local privado. Use a exclusão no painel
+para remover registros do banco ativo. Apague separadamente exportações,
+cópias, instantâneos e backups. A opção `secure_delete` do SQLite atua no
+arquivo ativo. Mídia flash, snapshots e réplicas podem reter páginas antigas.
+
+Para gerar backup, pare o servidor normalmente, confirme que não há outro
+processo usando o banco e que o diretório não contém um journal pendente.
+Copie `hirs.sqlite3` para uma pasta privada com modo 0700 e mantenha o
+arquivo em modo 0600. Preserve a chave em outro local. Para restaurar, use
+uma pasta privada distinta, copie o arquivo cifrado mantendo as permissões
+e inicie o servidor com a chave original e `HIRS_DATA_DIR` apontando para a
+cópia. Confira a recuperação com dados sintéticos antes de confiar no
+backup. Trate um journal pendente como sinal de encerramento incompleto e
+reabra o banco original com a chave antes de copiar.
+
+## Pendências antes de coletar dados reais
+
+- **Científicas.** Curadoria da ontologia, verificação documental de instrumentos,
+  evidência brasileira, desenho registrado, precisão e critérios de interpretação.
+- **Jurídicas e éticas.** Avalie finalidade, base legal e tratamento de dados
+  sensíveis sob a LGPD, direitos sobre instrumentos, condições de aplicação,
+  requisitos de pesquisa aplicáveis e eventual avaliação profissional ou
+  institucional. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) · [SATEPSI](https://satepsi.cfp.org.br/)
+- **Tecnológicas.** Isolamento para usuários distintos, revisão independente de
+  segurança, gerenciamento de chaves com rotação, retenção operacional,
+  restauração no ambiente real e verificação de Safari em dispositivo físico.

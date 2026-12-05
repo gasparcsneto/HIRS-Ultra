@@ -1,0 +1,387 @@
+import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  ArrowDownToLine, ArrowRight, BookOpen, ChevronRight, CircleCheck, ClipboardList,
+  Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
+} from 'lucide-react'
+import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import './style.css'
+
+const navigation = [
+  { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
+  { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
+  { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
+  { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
+  { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
+  { id: 'privacidade', label: 'Privacidade', icon: ShieldCheck },
+] as const
+
+type Page = typeof navigation[number]['id']
+const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+function currentPage(): Page {
+  return navigation.find(({ id }) => location.hash === '#' + id)?.id ?? 'painel'
+}
+
+function App() {
+  const [page, setPage] = useState(currentPage)
+  const [foundation, setFoundation] = useState<Foundation>()
+  const [session, setSession] = useState<Session>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  async function load() {
+    const [data, state] = await Promise.all([
+      api<Foundation>('/foundation'), api<Session>('/session'),
+    ])
+    setFoundation(data)
+    setSession(state)
+  }
+
+  async function perform(action: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      await action()
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : 'Não foi possível concluir a ação.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    void perform(load)
+    function navigate() {
+      setPage(currentPage())
+      setNotice('')
+      setError('')
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
+
+  async function refreshSession() {
+    setSession(await api<Session>('/session'))
+  }
+
+  function updateConsent(accepted: boolean) {
+    if (!foundation) return
+    void perform(async () => {
+      await send('/consent', { accepted, protocol_version: foundation.protocol.version })
+      await refreshSession()
+      setNotice(accepted ? 'Consentimento registrado.' : 'Consentimento revogado.')
+    })
+  }
+
+  function eraseData() {
+    if (!window.confirm('Excluir todas as execuções e os registros de consentimento deste banco?')) return
+    void perform(async () => {
+      await api('/data', { method: 'DELETE' })
+      await refreshSession()
+      setNotice('Registros locais excluídos.')
+    })
+  }
+
+  return (
+    <div className="shell">
+      <a className="skip" href="#principal" onClick={(event) => { event.preventDefault(); document.getElementById('principal')?.focus() }}>Pular para o conteúdo</a>
+      <aside className="sidebar">
+        <a className="brand" href="#painel" aria-label="HIRS Ultra · Visão geral">
+          <span className="brand-icon"><Network aria-hidden="true" size={22} /></span>
+          <span>HIRS <strong>Ultra</strong><small>Laboratório individual</small></span>
+        </a>
+        <nav aria-label="Navegação principal">
+          {navigation.map(({ id, label, icon: Icon }) => (
+            <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
+              <Icon aria-hidden="true" size={19} /><span>{label}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="sidebar-footer"><Database size={16} aria-hidden="true" /> Ambiente local</div>
+      </aside>
+      <div className="workspace">
+        <header className="topbar">
+          <span>Fundamentação científica</span>
+          <span className="phase">Fase 0</span>
+        </header>
+        <main id="principal" tabIndex={-1}>
+          {error && <div className="alert" role="alert">{error}</div>}
+          {notice && <div className="notice" role="status">{notice}</div>}
+          {foundation && session ? (
+            <>
+              {page === 'painel' && <Dashboard foundation={foundation} session={session} />}
+              {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
+                updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
+              {page === 'catalogo' && <Registry foundation={foundation} />}
+              {page === 'atlas' && <Atlas foundation={foundation} />}
+              {page === 'academy' && <Academy foundation={foundation} />}
+              {page === 'privacidade' && <Privacy session={session} busy={busy}
+                updateConsent={updateConsent} eraseData={eraseData} />}
+            </>
+          ) : busy ? <p role="status">Carregando o laboratório…</p>
+            : <button className="button" onClick={() => void perform(load)}>Tentar novamente</button>}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+function Dashboard({ foundation, session }: { foundation: Foundation; session: Session }) {
+  const counts = [
+    { label: 'Macrodomínios candidatos', value: foundation.ontology.nodes.filter((node) => node.kind === 'macrodominio').length, icon: Network, href: '#atlas' },
+    { label: 'Módulos no plano', value: foundation.modules.length, icon: Layers3, href: '#academy' },
+    { label: 'Execuções sintéticas', value: session.runs.length, icon: ClipboardList, href: '#laboratorio' },
+  ]
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-content">
+          <p className="eyebrow">Pesquisa longitudinal individual</p>
+          <h1>Laboratório de<br />identidade humana</h1>
+          <p>Explore a estrutura científica do HIRS Ultra e percorra um fluxo de pesquisa com dados sintéticos.</p>
+          <a className="button hero-button" href="#laboratorio">Abrir laboratório <ArrowRight size={18} aria-hidden="true" /></a>
+        </div>
+        <div className="rings" aria-hidden="true"><i /><i /><i /><i /><span /><span /></div>
+      </section>
+      <div className="metrics">
+        {counts.map(({ label, value, icon: Icon, href }) => (
+          <a className="metric card" href={href} key={label}>
+            <span className="tile-icon"><Icon size={21} aria-hidden="true" /></span>
+            <span><strong>{value}</strong><span>{label}</span></span>
+            <ChevronRight className="metric-arrow" size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+      <section>
+        <h2>Explore a fundação</h2>
+        <div className="feature-grid">
+          <a className="card feature" href="#catalogo">
+            <ClipboardList size={23} aria-hidden="true" />
+            <h3>Registro de instrumentos</h3>
+            <p>Consulte a origem, a licença e as condições de aplicação da tarefa de desenvolvimento.</p>
+            <span>Consultar registro <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
+          <a className="card feature" href="#atlas">
+            <Network size={23} aria-hidden="true" />
+            <h3>Human Identity Atlas</h3>
+            <p>Navegue pelos macrodomínios candidatos da ontologia inicial.</p>
+            <span>Explorar a ontologia <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
+          <a className="card feature" href="#privacidade">
+            <ShieldCheck size={23} aria-hidden="true" />
+            <h3>Controle dos dados</h3>
+            <p>Gerencie o consentimento e os registros da demonstração.</p>
+            <span>Gerenciar privacidade <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Heading({ title, children }: { title: string; children: string }) {
+  return <div className="heading"><h1>{title}</h1><p>{children}</p></div>
+}
+
+interface LabProps {
+  session: Session
+  foundation: Foundation
+  busy: boolean
+  updateConsent: (accepted: boolean) => void
+  perform: (action: () => Promise<void>) => Promise<void>
+  refreshSession: () => Promise<void>
+}
+
+function Lab({ session, foundation, busy, updateConsent, perform, refreshSession }: LabProps) {
+  const [agree, setAgree] = useState(false)
+  const [task, setTask] = useState<Questionnaire>()
+  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [submissionId, setSubmissionId] = useState<string>()
+
+  function start() {
+    void perform(async () => {
+      const questionnaire = await api<Questionnaire>('/questionnaire')
+      setTask(questionnaire)
+      setAnswers({})
+      setSubmissionId(undefined)
+    })
+  }
+
+  function submit() {
+    if (!task) return
+    void perform(async () => {
+      const id = submissionId ?? crypto.randomUUID()
+      setSubmissionId(id)
+      await send<Report>('/runs', {
+        id, fixture_version: task.version,
+        answers: task.items.map(({ id: item_id }) => ({ item_id, value: answers[item_id] })),
+      })
+      await refreshSession()
+      setTask(undefined)
+      document.getElementById('historico')?.focus()
+    })
+  }
+
+  return (
+    <>
+      <Heading title="Laboratório">Demonstração sintética de consentimento, coleta e relatório.</Heading>
+      {!session.consent_active ? (
+        <section className="card panel">
+          <h2>Consentimento voluntário</h2>
+          <p>{foundation.protocol.text}</p>
+          <label className="checkbox">
+            <input type="checkbox" checked={agree} onChange={(event) => setAgree(event.target.checked)} />
+            Li e aceito o protocolo {foundation.protocol.version}.
+          </label>
+          <button className="button" disabled={!agree || busy} onClick={() => updateConsent(true)}>Registrar consentimento</button>
+        </section>
+      ) : task ? (
+        <form className="card panel" onSubmit={(event) => { event.preventDefault(); submit() }}>
+          <h2>Contagem de figuras</h2>
+          <p>{task.instruction}</p>
+          {task.items.map((item, index) => (
+            <fieldset key={item.id} disabled={busy}>
+              <legend>Sequência {index + 1}</legend>
+              <p className="shapes" role="img" aria-label={item.shapes.map((shape) => shape === 'circulo' ? 'círculo' : 'triângulo').join(', ')}>
+                {item.shapes.map((shape, shapeIndex) => <span aria-hidden="true" key={shapeIndex}>{shape === 'circulo' ? '●' : '▲'}</span>)}
+              </p>
+              <div className="choices">
+                {item.options.map((option) => (
+                  <label key={option}>
+                    <input type="radio" name={item.id} value={option} required checked={answers[item.id] === option}
+                      onChange={() => { setAnswers({ ...answers, [item.id]: option }); setSubmissionId(undefined) }} />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div className="actions">
+            <button className="button" disabled={busy || Object.keys(answers).length !== task.items.length}>Registrar respostas</button>
+            <button className="button secondary" disabled={busy} type="button" onClick={() => setTask(undefined)}>Cancelar tarefa</button>
+          </div>
+        </form>
+      ) : (
+        <section className="card panel">
+          <p className="status"><CircleCheck size={18} aria-hidden="true" /> Consentimento ativo</p>
+          <h2>Contagem de figuras</h2>
+          <p>Conte círculos em quatro sequências. O relatório apresenta a contagem de respostas exatas e as condições da execução.</p>
+          <button className="button" disabled={busy} onClick={start}>Iniciar tarefa <ArrowRight size={17} aria-hidden="true" /></button>
+        </section>
+      )}
+      <section className="history">
+        <h2 id="historico" tabIndex={-1}>Histórico local</h2>
+        {session.runs.length ? session.runs.map((report) => (
+          <details className="card report" key={report.id}>
+            <summary>
+              <strong>{report.exact_count} de {report.item_count} respostas exatas</strong>
+              <time dateTime={report.recorded_at}>{dateFormat.format(new Date(report.recorded_at))}</time>
+            </summary>
+            <div className="report-body">
+              <dl>
+                <dt>Evidência</dt><dd>Observação descritiva em demonstração sintética</dd>
+                <dt>Proveniência</dt><dd>{report.source}</dd>
+                <dt>Versões</dt><dd>Tarefa {report.fixture_version} · Regra {report.scoring_version} · Consentimento {report.protocol_version}</dd>
+                <dt>Respostas</dt><dd>{report.answers.map(({ value }, index) => `Sequência ${index + 1}: ${value}`).join(' · ')}</dd>
+                <dt>Incerteza</dt><dd>{report.uncertainty}</dd>
+              </dl>
+            </div>
+          </details>
+        )) : <p className="empty">As execuções concluídas aparecerão aqui.</p>}
+      </section>
+    </>
+  )
+}
+
+function Registry({ foundation }: { foundation: Foundation }) {
+  return (
+    <>
+      <Heading title="Registro de instrumentos">Catálogo de fontes, licenças e condições de uso.</Heading>
+      <section className="card panel">
+        <h2>Instrumentos de pesquisa</h2>
+        <p>{foundation.registry.instruments.length} instrumentos psicológicos cadastrados.</p>
+      </section>
+      <section className="history">
+        <h2>Tarefas de desenvolvimento</h2>
+        {foundation.registry.development_fixtures.map((entry) => (
+          <article className="card panel" key={entry.id}>
+            <h3>{entry.name}</h3>
+            <p>{entry.administration.restrictions}</p>
+            <dl><dt>Versão</dt><dd>{entry.version}</dd><dt>Idioma</dt><dd>{entry.language}</dd>
+              <dt>Fonte</dt><dd>{entry.source}</dd><dt>Licença</dt><dd>{entry.license}</dd></dl>
+            <a className="button secondary" href="#laboratorio">Ir ao laboratório <ArrowRight size={17} aria-hidden="true" /></a>
+          </article>
+        ))}
+      </section>
+    </>
+  )
+}
+
+function Atlas({ foundation }: { foundation: Foundation }) {
+  const [query, setQuery] = useState('')
+  const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
+  const nodes = foundation.ontology.nodes.filter(({ label }) => search(label).includes(search(query.trim())))
+  return (
+    <>
+      <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
+      <label className="search">
+        <Search size={20} aria-hidden="true" />
+        <input type="search" aria-label="Buscar macrodomínios" placeholder="Buscar macrodomínios" value={query}
+          onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      <p className="muted" role="status">{nodes.length} de {foundation.ontology.nodes.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
+      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}>{label}</li>)}</ul>
+    </>
+  )
+}
+
+function Academy({ foundation }: { foundation: Foundation }) {
+  return (
+    <>
+      <Heading title="HIRS Academy">Currículo de estudo para planejar e avaliar pesquisas individuais.</Heading>
+      <div className="curriculum">
+        {foundation.curriculum.map(({ name, practice }) => (
+          <article className="card feature" key={name}><BookOpen size={22} aria-hidden="true" /><h2>{name}</h2><p>{practice}</p></article>
+        ))}
+      </div>
+      <section className="history">
+        <h2>Módulos tecnológicos</h2>
+        <ul className="module-list">
+          {foundation.modules.map(({ id, name, stage, scope }) => (
+            <li className="card" key={id}><strong>{name}</strong><span>{stage === 'inicial' ? 'Fundação iniciada' : 'Previsto'}</span><p>{scope}</p></li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )
+}
+
+function Privacy({ session, busy, updateConsent, eraseData }: {
+  session: Session; busy: boolean; updateConsent: (accepted: boolean) => void; eraseData: () => void
+}) {
+  return (
+    <>
+      <Heading title="Privacidade">Gerencie os dados sintéticos gravados neste laboratório.</Heading>
+      <section className="card panel">
+        <h2>Consentimento</h2>
+        <p>{session.consent_active ? 'Consentimento ativo. Revogue para impedir novas coletas.' : 'Sem consentimento ativo.'}</p>
+        {session.consent_active
+          ? <button className="button secondary" disabled={busy} onClick={() => updateConsent(false)}>Revogar consentimento</button>
+          : <a className="button secondary" href="#laboratorio">Abrir consentimento</a>}
+      </section>
+      <section className="card panel">
+        <h2>Exportação e exclusão</h2>
+        <p>O banco usa SQLCipher. A exportação JSON pode ser lida fora do aplicativo. A exclusão remove os registros deste banco. Apague separadamente as cópias que você guardou.</p>
+        <div className="actions">
+          <a href="/api/export" download className="button secondary"><ArrowDownToLine size={17} aria-hidden="true" /> Exportar JSON</a>
+          <button className="button danger" disabled={busy} onClick={eraseData}>Excluir registros locais</button>
+        </div>
+      </section>
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<App />)

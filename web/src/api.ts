@@ -1,0 +1,70 @@
+export interface Foundation {
+  protocol: { version: string; text: string }
+  registry: {
+    instruments: CatalogEntry[]
+    development_fixtures: CatalogEntry[]
+  }
+  ontology: {
+    release: string
+    nodes: { id: string; kind: string; label: string; status: string }[]
+  }
+  modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
+  curriculum: { name: string; practice: string }[]
+}
+
+export interface CatalogEntry {
+  id: string
+  name: string
+  version: string
+  source: string
+  license: string
+  language: string
+  administration: { status: string; restrictions: string }
+}
+
+export interface Questionnaire {
+  id: string
+  version: string
+  instruction: string
+  items: {
+    id: string
+    shapes: ('circulo' | 'triangulo')[]
+    options: number[]
+  }[]
+}
+
+export interface Report {
+  id: string
+  fixture_version: string
+  scoring_version: string
+  protocol_version: string
+  recorded_at: string
+  context: string
+  answers: { item_id: string; value: number }[]
+  exact_count: number
+  item_count: number
+  source: string
+  uncertainty: string
+}
+
+export interface Session {
+  consent_active: boolean
+  runs: Report[]
+}
+
+export async function api<T>(path: string, options?: RequestInit): Promise<T> {
+  const response = await fetch('/api' + path, options)
+  if (!response.ok) {
+    const details: { error?: string } = await response.json().catch(() => ({}))
+    throw new Error(details.error ?? 'Falha ao acessar o laboratório local.')
+  }
+  return response.status === 204 ? undefined as T : response.json()
+}
+
+export function send<T>(path: string, body: object): Promise<T> {
+  return api(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+}

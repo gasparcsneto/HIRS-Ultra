@@ -1,0 +1,57 @@
+name: Verificação da Fase 0
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/**']
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic:
+    name: Testes sintéticos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Rust e SQLCipher
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+      - name: Contratos dos catálogos
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hirs-venv"
+          "$RUNNER_TEMP/hirs-venv/bin/pip" install -r tests/requirements.txt
+          "$RUNNER_TEMP/hirs-venv/bin/python" -m unittest discover -s tests -v
+      - name: Interface e navegadores
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+          (cd web && npx playwright install --with-deps chromium webkit)
+          npm --prefix web test
+
+  secrets:
+    name: Varredura de segredos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          asset=gitleaks_8.30.0_linux_x64.tar.gz
+          curl -fsSLo "$asset" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/$asset"
+          echo "79a3ab579b53f71efd634f3aaf7e04a0cf206b7ed434638d1547a2470a66e  $asset" | sha256sum --check
+          tar -xzf "$asset" gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" git --redact .

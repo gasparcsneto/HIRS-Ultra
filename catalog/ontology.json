@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0.0",
+  "release": "0.1.0",
+  "nodes": [
+    {
+      "id": "macro-01",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Personalidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-02",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Temperamento",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-03",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Afetividade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-04",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Regulação emocional",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-05",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Humor",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-06",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Motivação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-07",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Interesses",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-08",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Valores",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-09",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Metas e planejamento",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-10",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Identidade pessoal",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-11",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Identidade social",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-12",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Autoconceito",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-13",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Autoeficácia",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-14",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Metacognição",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-15",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Atenção",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-16",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Percepção",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-17",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Memória",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-18",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Aprendizagem",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-19",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Funções executivas",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-20",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Raciocínio",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-21",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Resolução de problemas",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-22",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Tomada de decisão",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-23",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Julgamento sob incerteza",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-24",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Linguagem",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-25",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Comunicação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-26",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Cognição social",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-27",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Interação social",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-28",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Vínculos interpessoais",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-29",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Cooperação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-30",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Conflito interpessoal",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-31",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Experiência cultural",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-32",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Pertencimento",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-33",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Criatividade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-34",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Imaginação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-35",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Experiência estética",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-36",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Construção de sentido",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-37",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Habilidades psicomotoras",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-38",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Comportamento cotidiano",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-39",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Hábitos e rotinas",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-40",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Uso do tempo",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-41",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Sono e repouso",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-42",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Atividade física",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-43",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Alimentação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-44",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Estresse e enfrentamento",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-45",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Bem-estar subjetivo",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-46",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Experiência de trabalho",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-47",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Experiência educacional",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-48",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Comportamento digital",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-49",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Ambiente físico",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    },
+    {
+      "id": "macro-50",
+      "version": 1,
+      "kind": "macrodominio",
+      "label": "Transições de vida",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": []
+    }
+  ],
+  "relations": [],
+  "sources": []
+}
