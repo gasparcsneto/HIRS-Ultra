@@ -87,3 +87,17 @@ canais continuam sujeitos a consentimento e revisão próprios. Documente quais
 derivados, previsões, ajustes, caches e backups podem conter vestígios da
 fonte. Projete a exclusão em cadeia e a expiração a partir dessa dependência.
 [Escopo e fronteira do DPE](dpe-dchim.md)
+
+## Caderno e agentes locais
+
+O caderno conserva narrativas digitadas com consentimento separado,
+dentro do banco SQLCipher. O controle de acesso permanece a cargo
+do ambiente local e de um eventual proxy privado autenticado.
+A exclusão global inclui o caderno. A revogação do caderno impede
+novas escritas e preserva leitura, exclusão e exportação do histórico.
+JSON exportado, backups e dispositivos precisam de proteção própria.
+
+A API de curadoria recebe apenas o manifesto público incorporado ao
+binário. Não aceita texto privado como entrada. Os modelos de
+demonstração operam em simulações. Consulte a separação de dados e
+finalidades no [fluxo de pesquisa pessoal](pesquisa-pessoal.md).

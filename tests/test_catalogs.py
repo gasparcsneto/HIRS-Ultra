@@ -80,6 +80,16 @@ class CatalogTest(unittest.TestCase):
                 self.assertLess(edge["valid_from"], edge["valid_until"])
                 self.assertLessEqual(edge["valid_until"], graph["max_tick"] + 1)
 
+    def test_curation_references_have_unique_ids_and_resolved_constructs(self):
+        records = read("catalog/curation.json")["candidates"]
+        constructs = {entry["id"] for entry in read("catalog/ontology.json")["nodes"] if entry["kind"] == "construto"}
+        self.assertEqual(len(records), len({item["id"] for item in records}))
+        for entry in records:
+            self.assertLessEqual(set(entry["construct_ids"]), constructs)
+            self.assertTrue(entry["source"].startswith("https://"))
+            self.assertTrue(entry["rights_source"].startswith("https://"))
+            self.assertIn(entry["regulatory"], {"confirmado", "pendente", "restrito"})
+
     def test_all_issue_modules_and_curriculum_are_preserved(self):
         actual = [module["id"] for module in read("catalog/modules.json")]
         expected = """

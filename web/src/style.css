@@ -226,3 +226,4 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .digital-fields textarea { resize: vertical; font: inherit; }
 .digital-fields input[type=file] { max-width: 100%; }
 .parameter-row { display: contents; }
+.narrative { white-space: pre-wrap; overflow-wrap: anywhere; }

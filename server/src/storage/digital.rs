@@ -8,7 +8,7 @@ use zeroize::Zeroizing;
 use super::{Store, StoreError};
 
 pub const CONSENT_VERSION: &str = "1.0.0";
-const EXTRACTOR_VERSION: &str = "1.0.0";
+const EXTRACTOR_VERSION: &str = "1.1.0";
 const MAX_TEXT_BYTES: usize = 16_384;
 
 pub static CONSENT: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -44,7 +44,7 @@ pub enum Context {
 }
 
 impl Context {
-    fn as_str(&self) -> &'static str {
+    pub(super) fn as_str(&self) -> &'static str {
         match self {
             Self::Estudo => "estudo",
             Self::Trabalho => "trabalho",
@@ -84,11 +84,12 @@ pub struct Observation {
     characters: Option<usize>,
     words: Option<usize>,
     distinct_words: Option<usize>,
+    nonempty_lines: Option<usize>,
     evidence_type: &'static str,
 }
 
 const SELECT: &str = "SELECT id, channel, context, consent_version, extractor_version,
-                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words
+                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines
                        FROM digital_sources";
 
 fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
@@ -104,6 +105,7 @@ fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
         characters: row.get(8)?,
         words: row.get(9)?,
         distinct_words: row.get(10)?,
+        nonempty_lines: row.get(11)?,
         evidence_type: "observacao",
     })
 }
@@ -126,8 +128,8 @@ impl Store {
         if import.id.get_version_num() != 4 {
             return Err(StoreError::InvalidSubmission);
         }
-        let (missing, characters, words, distinct_words) = match import.content {
-            Content::Indisponivel => (Some("indisponivel"), None, None, None),
+        let (missing, characters, words, distinct_words, nonempty_lines) = match import.content {
+            Content::Indisponivel => (Some("indisponivel"), None, None, None, None),
             Content::Texto { text } => {
                 let text = Zeroizing::new(text);
                 if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() {
@@ -139,6 +141,7 @@ impl Store {
                     Some(text.chars().count()),
                     Some(words),
                     Some(distinct),
+                    Some(text.lines().filter(|line| !line.trim().is_empty()).count()),
                 )
             }
         };
@@ -148,8 +151,8 @@ impl Store {
         let id = import.id.to_string();
         let changed = tx.execute(
             "INSERT INTO digital_sources(id, channel, context, consent_version, extractor_version,
-              missing_reason, characters, words, distinct_words)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+              missing_reason, characters, words, distinct_words, nonempty_lines)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
             params![
                 id,
                 import.channel.as_str(),
@@ -159,7 +162,8 @@ impl Store {
                 missing,
                 characters,
                 words,
-                distinct_words
+                distinct_words,
+                nonempty_lines
             ],
         )?;
         if changed != 1 {
@@ -173,7 +177,7 @@ impl Store {
     pub fn revoke_source(&mut self, id: Uuid) -> rusqlite::Result<bool> {
         let changed = self.conn.execute(
             "UPDATE digital_sources SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
-             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL
+             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL
              WHERE id=? AND revoked_at IS NULL",
             [id.to_string()],
         )?;

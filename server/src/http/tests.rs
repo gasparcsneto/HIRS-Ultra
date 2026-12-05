@@ -381,6 +381,7 @@ async fn dpe_requires_source_consent_and_never_exports_raw_text() {
     assert_eq!(entry["characters"], raw.chars().count());
     assert_eq!(entry["words"], 4);
     assert_eq!(entry["distinct_words"], 4);
+    assert_eq!(entry["nonempty_lines"], 1);
     assert_eq!(entry["evidence_type"], "observacao");
     assert!(entry["recorded_at"].as_str().unwrap().ends_with('Z'));
     assert_eq!(
@@ -500,4 +501,120 @@ async fn database_upgrade_preserves_original_consent() {
     let (status, sources) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(sources, json!([]));
+}
+
+#[tokio::test]
+async fn personal_records_require_separate_consent_and_are_locally_erasable() {
+    let root = TempDir::new().unwrap();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let reflection = json!({
+        "id": "32543c15-0634-47c7-bd8d-85fa896ac699", "activity_id":"trajetoria",
+        "activity_version":"1.0.0", "context":"estudo",
+        "narrative":"Registro sintético de uma transição fictícia."
+    });
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            reflection.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let consent =
+        json!({"accepted":true,"consent_version":"1.0.0","alias":"Participante fictício"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", consent)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, entry) = local(
+        &router,
+        Method::POST,
+        "/api/personal/entries",
+        reflection.clone(),
+    )
+    .await;
+    assert_eq!(entry["narrative"], reflection["narrative"]);
+    assert_eq!(entry["activity_version"], "1.0.0");
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            reflection.clone()
+        )
+        .await
+        .1,
+        entry
+    );
+    let mut invalid = reflection.clone();
+    invalid["activity_id"] = json!("instrumento-nao-habilitado");
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/entries", invalid)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let (_, diary) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(diary["entries"].as_array().unwrap().len(), 1);
+
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/entries", reflection)
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["personal_research"]["entries"][0], entry);
+    assert_eq!(export["personal_research"]["profile"]["active"], false);
+    let (_, review) = local(
+        &router,
+        Method::GET,
+        "/api/research/curation-review",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(review["records"].as_array().unwrap().len(), 5);
+    assert!(!review.to_string().contains("Participante fictício"));
+    assert!(!review.to_string().contains("transição fictícia"));
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/research/curation-review",
+            json!({"private":true})
+        )
+        .await
+        .0,
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+
+    drop(router);
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let (_, restored) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(restored["entries"][0], entry);
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/personal", Value::Null)
+            .await
+            .1,
+        json!({"profile":null,"entries":[]})
+    );
 }

@@ -1,4 +1,5 @@
 pub mod digital;
+pub mod personal;
 
 use std::{
     error::Error,
@@ -79,6 +80,7 @@ pub struct Export {
     consent_events: Vec<ConsentEvent>,
     runs: Vec<Report>,
     digital_sources: Vec<digital::Observation>,
+    personal_research: personal::Notebook,
 }
 
 #[derive(Debug)]
@@ -164,7 +166,7 @@ impl Store {
         )?;
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let version = tx.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
-        if !(matches!(version, 1 | 2) || create && version == 0) {
+        if !(matches!(version, 1..=3) || create && version == 0) {
             return Err("versão de banco incompatível".into());
         }
         if create && version < 1 {
@@ -172,7 +174,10 @@ impl Store {
         }
         if create && version < 2 {
             tx.execute_batch(include_str!("../migrations/0002_digital_sources.sql"))?;
-            tx.pragma_update(None, "user_version", 2)?;
+        }
+        if create && version < 3 {
+            tx.execute_batch(include_str!("../migrations/0003_personal_research.sql"))?;
+            tx.pragma_update(None, "user_version", 3)?;
         }
         tx.commit()?;
         Ok(Self {
@@ -289,12 +294,14 @@ impl Store {
             .collect::<rusqlite::Result<_>>()?;
         let runs = all_runs(&tx)?;
         let digital_sources = digital::all(&tx)?;
+        let personal_research = personal::notebook(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.1.0",
+            schema_version: "1.2.0",
             consent_events,
             runs,
             digital_sources,
+            personal_research,
         })
     }
 
@@ -303,7 +310,7 @@ impl Store {
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         tx.execute_batch(
-            "DELETE FROM runs; DELETE FROM consent_events; DELETE FROM digital_sources;",
+            "DELETE FROM runs; DELETE FROM consent_events; DELETE FROM digital_sources; DELETE FROM personal_profile;",
         )?;
         tx.commit()
     }

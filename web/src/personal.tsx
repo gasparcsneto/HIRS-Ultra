@@ -1,0 +1,153 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, send, type Foundation } from './api'
+
+type Context = 'estudo' | 'trabalho' | 'cotidiano'
+interface Notebook {
+  profile: { alias: string; active: boolean; revoked_at: string | null } | null
+  entries: {
+    id: string; activity_id: string; activity_version: string; context: Context | null
+    recorded_at: string; narrative: string
+  }[]
+}
+const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+export function PersonalResearch({ protocol }: { protocol: Foundation['personal_research'] }) {
+  const [notebook, setNotebook] = useState<Notebook>()
+  const [activityId, setActivityId] = useState(protocol.activities[0]?.id)
+  const [consent, setConsent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [entryId, setEntryId] = useState<string>()
+  const activity = protocol.activities.find(({ id }) => id === activityId)
+
+  async function load() {
+    setNotebook(await api<Notebook>('/personal'))
+  }
+  async function perform(action: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    try {
+      await action()
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Falha na pesquisa pessoal.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  useEffect(() => { void perform(load) }, [])
+
+  function register(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const values = new FormData(event.currentTarget)
+    void perform(async () => {
+      await send('/personal/profile', {
+        alias: values.get('alias'), consent_version: protocol.version, accepted: consent,
+      })
+      setConsent(false)
+      await load()
+    })
+  }
+  function record(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!activity) return
+    const form = event.currentTarget
+    const values = new FormData(form)
+    const narrative = String(values.get('narrative') ?? '').trim()
+    void perform(async () => {
+      if (!narrative || new TextEncoder().encode(narrative).length > protocol.max_bytes) {
+        throw new Error('Escreva um registro dentro do limite de 4 KiB.')
+      }
+      const id = entryId ?? crypto.randomUUID()
+      setEntryId(id)
+      await send('/personal/entries', {
+        id, activity_id: activity.id, activity_version: activity.version, context: values.get('context') || null, narrative,
+      })
+      form.reset()
+      setEntryId(undefined)
+      await load()
+    })
+  }
+  function remove(path: string, message: string, revoke = false) {
+    if (!window.confirm(message)) return
+    void perform(async () => {
+      if (revoke) await send(path, {})
+      else await api(path, { method: 'DELETE' })
+      await load()
+    })
+  }
+
+  return <>
+    <div className="heading">
+      <h1>Pesquisa pessoal</h1>
+      <p>Faça registros voluntários e acompanhe sua investigação neste dispositivo.</p>
+    </div>
+    {error && <p role="alert" className="alert">{error}</p>}
+    {!notebook && busy && <p role="status">Carregando registros…</p>}
+    {notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
+      <h2>{notebook.profile ? 'Renovar consentimento' : 'Cadastro local'}</h2>
+      <p>{protocol.text}</p>
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Consentimento {protocol.version}</legend>
+        <label>Apelido<input name="alias" defaultValue={notebook.profile?.alias} maxLength={60} autoComplete="off" required /></label>
+        <label className="checkbox">
+          <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+          Aceito o registro local da pesquisa pessoal
+        </label>
+        <button className="button" disabled={!consent}>Confirmar cadastro e consentimento</button>
+      </fieldset>
+    </form>}
+    {notebook?.profile?.active && activity && <form className="card panel" onSubmit={record} onChange={() => setEntryId(undefined)}>
+      <h2>Novo registro</h2>
+      <p>Atividades originais de autorrelato e autorreflexão, sem pontuação ou diagnóstico.</p>
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Atividade e contexto</legend>
+        <label>Atividade<select value={activity.id} onChange={(event) => setActivityId(event.target.value)}>
+          {protocol.activities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select></label>
+        <p>{activity.prompt}</p>
+        <label>Contexto<select name="context">
+          <option value="">Sem contexto informado</option>
+          {Object.entries(contexts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
+        <label>Meu registro<textarea name="narrative" rows={5} autoComplete="off" spellCheck={false} required /></label>
+        <button className="button">Salvar registro</button>
+      </fieldset>
+    </form>}
+    {notebook?.profile && <>
+      <section className="history">
+        <h2>Relatório descritivo</h2>
+        <p>{notebook.entries.length} {notebook.entries.length === 1 ? "registro local" : "registros locais"}. As contagens descrevem sua atividade neste laboratório.</p>
+        <ul>
+          {protocol.activities.map((item) => <li key={item.id}>
+            {item.name} · {notebook.entries.filter((entry) => entry.activity_id === item.id).length}
+          </li>)}
+        </ul>
+        <div className="actions">
+          <a className="button secondary" href="/api/export" download>Exportar dados locais</a>
+          {notebook.profile.active && <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal/revoke', 'Revogar o consentimento para novos registros de pesquisa?', true)}>Revogar pesquisa pessoal</button>}
+          <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal', 'Excluir o cadastro e todos os registros da pesquisa pessoal?')}>Excluir pesquisa pessoal</button>
+        </div>
+      </section>
+      <section className="history">
+        <h2>Histórico pessoal</h2>
+        {notebook.entries.map((entry) => <details className="card panel" key={entry.id}>
+          <summary>{protocol.activities.find(({ id }) => id === entry.activity_id)?.name ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
+          <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}</p>
+          <p className="narrative">{entry.narrative}</p>
+          <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal/entries/' + entry.id, 'Excluir este registro de pesquisa?')}>Excluir registro</button>
+        </details>)}
+      </section>
+    </>}
+    <section className="history">
+      <h2>Outras formas de observar</h2>
+      <div className="actions">
+        <a className="button secondary" href="#dados-digitais">Importar texto voluntariamente</a>
+        <a className="button secondary" href="#academy">Estudar na HIRS Academy</a>
+      </div>
+    </section>
+  </>
+}
