@@ -5,6 +5,8 @@ import {
   ChartNoAxesCombined, Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import { CurationReview } from './curation'
+import { PersonalResearch } from './personal'
 import { DigitalSources } from './digital'
 import { DchimComparison } from './dchim'
 import { IdentityGraph } from './identity-graph'
@@ -13,6 +15,7 @@ import './style.css'
 const navigation = [
   { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
   { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
+  { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
   { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
   { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
   { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
@@ -82,7 +85,7 @@ function App() {
   }
 
   function eraseData() {
-    if (!window.confirm('Excluir execuções, fontes digitais e registros de consentimento deste banco?')) return
+    if (!window.confirm('Excluir todo o conteúdo local, incluindo fontes digitais, diário e registros de consentimento?')) return
     void perform(async () => {
       await api('/data', { method: 'DELETE' })
       await refreshSession()
@@ -120,6 +123,7 @@ function App() {
               {page === 'painel' && <Dashboard foundation={foundation} session={session} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
+              {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DchimComparison />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
@@ -326,6 +330,7 @@ function Registry({ foundation }: { foundation: Foundation }) {
           </article>
         ))}
       </section>
+      <CurationReview nodes={foundation.ontology.nodes} />
       <section className="history">
         <h2>Tarefas de desenvolvimento</h2>
         {foundation.registry.development_fixtures.map((entry) => (
@@ -399,11 +404,23 @@ function Academy({ foundation }: { foundation: Foundation }) {
     <>
       <Heading title="HIRS Academy">Currículo de estudo para planejar e avaliar pesquisas individuais.</Heading>
       <div className="curriculum">
-        {foundation.curriculum.map(({ name, practice }) => (
-          <article className="card feature" key={name}><BookOpen size={22} aria-hidden="true" /><h2>{name}</h2><p>{practice}</p></article>
+        {foundation.curriculum.map(({ name, practice, exercise, deliverable }) => (
+          <article className="card feature" key={name}>
+            <BookOpen size={22} aria-hidden="true" /><h2>{name}</h2><p>{practice}</p>
+            {exercise && <details><summary>Exercício de estudo</summary><p>{exercise}</p><p>{deliverable}</p></details>}
+          </article>
         ))}
       </div>
       <ValidationExercise />
+      <section className="history">
+        <h2>Estudo quantitativo e computacional</h2>
+        <p>Compare modelos de estados, leia intervalos preditivos e investigue sensibilidade a pressupostos.</p>
+        <div className="actions">
+          <a className="button secondary" href="#modelos">Estudar modelos bayesianos</a>
+          <a className="button secondary" href="#catalogo">Estudar revisão científica</a>
+          <a className="button secondary" href="#dados-digitais">Estudar observações digitais</a>
+        </div>
+      </section>
       <section className="history">
         <h2>Biblioteca científica</h2>
         <ul className="module-list">{foundation.reading.map((entry) => <li className="card" key={entry.url}>

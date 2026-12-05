@@ -1,6 +1,42 @@
 [
-  {"title":"WHO-5 · edição em português","url":"https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01","purpose":"Examine a edição, a licença e o que a publicação declara medir."},
-  {"title":"WHO-5 · estudo brasileiro","url":"https://doi.org/10.1007/s00406-011-0255-x","purpose":"Localize a população estudada e compare a versão do estudo com a edição catalogada."},
-  {"title":"IPIP · regra de pontuação","url":"https://ipip.ori.org/newScoringInstructions.htm","purpose":"Estude a codificação de itens diretos e invertidos. Consulte a chave da edição antes de usar qualquer soma."},
-  {"title":"IPIP · permissão de uso","url":"https://ipip.ori.org/newPermission.htm","purpose":"Distinga permissão sobre o material de evidência de validade para uma população."}
+  {
+    "title": "WHO-5 · edição em português",
+    "url": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+    "purpose": "Examine a edição, a licença e o que a publicação declara medir."
+  },
+  {
+    "title": "WHO-5 · estudo brasileiro",
+    "url": "https://doi.org/10.1007/s00406-011-0255-x",
+    "purpose": "Localize a população estudada e compare a versão do estudo com a edição catalogada."
+  },
+  {
+    "title": "IPIP · regra de pontuação",
+    "url": "https://ipip.ori.org/newScoringInstructions.htm",
+    "purpose": "Estude a codificação de itens diretos e invertidos. Consulte a chave da edição antes de usar qualquer soma."
+  },
+  {
+    "title": "IPIP · permissão de uso",
+    "url": "https://ipip.ori.org/newPermission.htm",
+    "purpose": "Distinga permissão sobre o material de evidência de validade para uma população."
+  },
+  {
+    "title": "HEXACO · domínios e facetas",
+    "url": "https://hexaco.org/scaledescriptions",
+    "purpose": "Compare domínios e facetas com a taxonomia lexical anterior e examine a diferença entre rótulo e mensuração."
+  },
+  {
+    "title": "ICAR · desenvolvimento inicial",
+    "url": "https://doi.org/10.1016/j.intell.2014.01.004",
+    "purpose": "Examine as tarefas de raciocínio estudadas e os limites ao transportar os resultados para uma versão brasileira."
+  },
+  {
+    "title": "CFP · avaliação psicológica",
+    "url": "https://satepsi.cfp.org.br/faq.cfm",
+    "purpose": "Distinga avaliação profissional, uso em pesquisa, equivalência digital e documentação da edição."
+  },
+  {
+    "title": "PsyToolkit · tarefas experimentais",
+    "url": "https://www.psytoolkit.org/experiment-library/",
+    "purpose": "Compare desenho experimental, instruções, modo de resposta e dependência do dispositivo."
+  }
 ]

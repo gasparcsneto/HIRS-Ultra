@@ -87,3 +87,20 @@ de zero e remoção por revogação.
 | `POST /api/dpe/sources/{id}/revoke` | Revoga e remove derivados da fonte |
 | `DELETE /api/dpe/sources/{id}` | Exclui todo o registro da fonte |
 | `GET /api/research/estimated-state-demo` | Experimento sintético com parâmetros dinâmicos estimados |
+
+A migração 0003 inclui cadastro e registros da pesquisa pessoal e
+acrescenta a contagem opcional de linhas não vazias nas fontes DPE.
+A exportação 1.2.0 acrescenta `personal_research`. O perfil registra
+aceite e revogação, e cada atividade guarda UUID, versão, contexto
+declarado, instante de registro e a versão e o instante do aceite.
+
+| Rota | Contrato |
+| --- | --- |
+| `GET /api/personal` | Cadastro vigente e registros locais |
+| `POST /api/personal/profile` | Consentimento versionado e cadastro por apelido |
+| `POST /api/personal/entries` | Nova narrativa de atividade original, com autorização e proveniência |
+| `POST /api/personal/revoke` | Impede novas escritas |
+| `DELETE /api/personal/entries/{id}` | Exclusão individual |
+| `DELETE /api/personal` | Exclusão em cascata do cadastro e do caderno |
+| `GET /api/research/multivariate-demo` | Previsões e análise de sensibilidade com dados sintéticos |
+| `GET /api/research/curation-review` | Relatório versionado dos agentes sobre fichas públicas |

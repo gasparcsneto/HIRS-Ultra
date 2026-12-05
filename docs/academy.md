@@ -27,3 +27,10 @@ A interface oferece uma prática de validação temporal com resposta comentada.
 O exercício liga o cálculo da escala de uma defasagem ao trecho de treino
 correto e encaminha à comparação sintética de modelos. A resposta existe
 apenas enquanto a página está aberta.
+
+Cada disciplina tem um exercício aplicado e um produto esperado. O
+estudo quantitativo usa a comparação escalar e multidimensional para
+avaliar cobertura, log-densidade, identificabilidade, sensibilidade
+à grade e abstenção. A trilha experimental examina efeitos de dispositivo
+em tarefas cognitivas. A biblioteca vincula fontes primárias à revisão
+de versões, métodos, permissões e evidência.

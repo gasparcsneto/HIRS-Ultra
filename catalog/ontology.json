@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.3.0",
+  "release": "0.4.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -549,6 +549,114 @@
       "status": "candidato",
       "source_ids": [],
       "definition": "Agrupamento editorial do HIRS para orientar curadoria e revisão de evidência."
+    },
+    {
+      "id": "hexaco-taxonomia",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Taxonomia HEXACO",
+      "definition": "Modelo de personalidade com seis domínios definidos pelos autores do HEXACO-PI-R.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-honestidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Honestidade–Humildade",
+      "definition": "Domínio sobre equidade, sinceridade, relação com ganhos materiais e ausência de pretensão social.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-emocionalidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Emocionalidade",
+      "definition": "Domínio sobre reações ao perigo, preocupação, apoio emocional e vínculos sentimentais.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-extroversao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Extroversão no HEXACO",
+      "definition": "Domínio sobre confiança em situações sociais, sociabilidade e disposição positiva.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-amabilidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Amabilidade versus raiva",
+      "definition": "Domínio sobre perdão, flexibilidade e regulação da raiva em desacordos.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-conscienciosidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Conscienciosidade no HEXACO",
+      "definition": "Domínio sobre organização, esforço, atenção à precisão e deliberação.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-abertura",
+      "version": 1,
+      "kind": "construto",
+      "label": "Abertura à experiência",
+      "definition": "Domínio sobre curiosidade, apreço estético, imaginação e receptividade ao incomum.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-modestia",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Modéstia",
+      "definition": "Faceta de Honestidade–Humildade relacionada a pretensão de superioridade e tratamento especial.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "id": "hexaco-pretensao",
+      "version": 1,
+      "kind": "nuance",
+      "label": "Pretensão a tratamento especial",
+      "definition": "Aspecto descritivo da modéstia. Seu registro é uma hipótese de catalogação, sem escala separada.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
     }
   ],
   "relations": [
@@ -659,6 +767,132 @@
       },
       "predicate": "parte_de",
       "source_ids": []
+    },
+    {
+      "from": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-honestidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-emocionalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-extroversao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-amabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-conscienciosidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-abertura",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-modestia",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-honestidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-pretensao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-modestia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
     }
   ],
   "sources": [
@@ -672,6 +906,12 @@
       "id": "ipip-bffm",
       "citation": "International Personality Item Pool. Marcadores fatoriais dos Cinco Grandes, amostra de 50 itens e chave.",
       "locator": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "hexaco-descricoes",
+      "citation": "Lee e Ashton. Descrições das escalas HEXACO-PI-R.",
+      "locator": "https://hexaco.org/scaledescriptions",
       "accessed_on": "2026-12-05"
     }
   ]

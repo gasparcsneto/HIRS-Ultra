@@ -1,7 +1,9 @@
+pub mod curation;
 mod dpe;
 pub mod estimated;
 mod gaussian;
 pub mod graph;
+pub mod multivariate;
 pub mod state_space;
 
 use std::sync::LazyLock;

@@ -1,0 +1,234 @@
+use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
+
+use super::{Store, StoreError, digital::Context};
+
+const CONSENT_VERSION: &str = "1.0.0";
+const MAX_BYTES: usize = 4096;
+
+#[derive(Serialize)]
+struct Activity {
+    id: &'static str,
+    version: &'static str,
+    category: &'static str,
+    name: &'static str,
+    prompt: &'static str,
+}
+
+const ACTIVITIES: [Activity; 3] = [
+    Activity {
+        id: "diario",
+        version: "1.0.0",
+        category: "autorrelato",
+        name: "Diário de pesquisa",
+        prompt: "Descreva um episódio que você observou hoje. Onde aconteceu e o que você fez?",
+    },
+    Activity {
+        id: "trajetoria",
+        version: "1.0.0",
+        category: "autorrelato",
+        name: "Entrevista autobiográfica",
+        prompt: "Escolha uma transição de sua trajetória. O que mudou na rotina e quais recursos estavam disponíveis?",
+    },
+    Activity {
+        id: "contextos",
+        version: "1.0.0",
+        category: "autorreflexao",
+        name: "Autorreflexão sobre contextos",
+        prompt: "Compare duas situações em que você fez a mesma atividade. Quais diferenças concretas você percebeu?",
+    },
+];
+
+pub fn protocol() -> serde_json::Value {
+    serde_json::json!({
+        "version": CONSENT_VERSION,
+        "max_bytes": MAX_BYTES,
+        "text": "Autorizo o armazenamento local cifrado do meu apelido e dos registros que eu decidir escrever. Posso parar, revogar, exportar ou excluir. As atividades são de autorrelato e autorreflexão, sem escore psicométrico ou diagnóstico.",
+        "activities": ACTIVITIES
+    })
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Register {
+    pub alias: String,
+    pub consent_version: String,
+    pub accepted: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CreateEntry {
+    pub id: Uuid,
+    pub activity_id: String,
+    pub activity_version: String,
+    pub context: Option<Context>,
+    pub narrative: String,
+}
+
+#[derive(Serialize)]
+pub struct Profile {
+    alias: String,
+    consent_version: String,
+    accepted_at: String,
+    revoked_at: Option<String>,
+    active: bool,
+}
+
+#[derive(Serialize, PartialEq)]
+pub struct Entry {
+    id: String,
+    activity_id: String,
+    activity_version: String,
+    consent_version: String,
+    consent_accepted_at: String,
+    context: Option<String>,
+    narrative: String,
+    recorded_at: String,
+}
+
+#[derive(Serialize)]
+pub struct Notebook {
+    profile: Option<Profile>,
+    entries: Vec<Entry>,
+}
+
+const SELECT: &str = "SELECT id,activity_id,activity_version,consent_version,consent_accepted_at,
+                       context,narrative,recorded_at FROM personal_entries";
+
+fn read_entry(row: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
+    Ok(Entry {
+        id: row.get(0)?,
+        activity_id: row.get(1)?,
+        activity_version: row.get(2)?,
+        consent_version: row.get(3)?,
+        consent_accepted_at: row.get(4)?,
+        context: row.get(5)?,
+        narrative: row.get(6)?,
+        recorded_at: row.get(7)?,
+    })
+}
+
+fn profile(conn: &Connection) -> rusqlite::Result<Option<Profile>> {
+    conn.query_row(
+        "SELECT alias,consent_version,accepted_at,revoked_at FROM personal_profile WHERE id=1",
+        [],
+        |row| {
+            let consent_version: String = row.get(1)?;
+            let revoked_at: Option<String> = row.get(3)?;
+            let active = consent_version == CONSENT_VERSION && revoked_at.is_none();
+            Ok(Profile {
+                alias: row.get(0)?,
+                consent_version,
+                accepted_at: row.get(2)?,
+                revoked_at,
+                active,
+            })
+        },
+    )
+    .optional()
+}
+
+pub fn notebook(conn: &Connection) -> rusqlite::Result<Notebook> {
+    let entries = conn
+        .prepare(&format!("{SELECT} ORDER BY recorded_at DESC, rowid DESC"))?
+        .query_map([], read_entry)?
+        .collect::<rusqlite::Result<_>>()?;
+    Ok(Notebook {
+        profile: profile(conn)?,
+        entries,
+    })
+}
+
+impl Store {
+    pub fn notebook(&self) -> rusqlite::Result<Notebook> {
+        notebook(&self.conn)
+    }
+
+    pub fn register_personal(&mut self, request: Register) -> Result<(), StoreError> {
+        if !request.accepted || request.consent_version != CONSENT_VERSION {
+            return Err(StoreError::ConsentRequired);
+        }
+        let alias = request.alias.trim();
+        if alias.is_empty() || alias.chars().count() > 60 || alias.chars().any(char::is_control) {
+            return Err(StoreError::InvalidSubmission);
+        }
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if let Some(existing) = profile(&tx)?.filter(|profile| profile.active) {
+            if existing.alias != alias {
+                return Err(StoreError::Conflict);
+            }
+        } else {
+            tx.execute(
+                "INSERT INTO personal_profile(id,alias,consent_version,accepted_at)
+                 VALUES (1,?,?,strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+                 ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,
+                    consent_version=excluded.consent_version,accepted_at=excluded.accepted_at,revoked_at=NULL",
+                params![alias, CONSENT_VERSION],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn add_personal_entry(&mut self, request: CreateEntry) -> Result<Entry, StoreError> {
+        let narrative = request.narrative.trim();
+        if request.id.get_version_num() != 4
+            || narrative.is_empty()
+            || narrative.contains('\0')
+            || narrative.len() > MAX_BYTES
+            || !ACTIVITIES.iter().any(|item| {
+                item.id == request.activity_id && item.version == request.activity_version
+            })
+        {
+            return Err(StoreError::InvalidSubmission);
+        }
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let active = profile(&tx)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let id = request.id.to_string();
+        let context = request.context.as_ref().map(Context::as_str);
+        tx.execute(
+            "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,consent_version,
+                consent_accepted_at,context,narrative) VALUES (?,1,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+            params![id, request.activity_id, request.activity_version, active.consent_version, active.accepted_at,
+                context, narrative],
+        )?;
+        let entry = tx.query_row(&format!("{SELECT} WHERE id=?"), [id], read_entry)?;
+        if entry.narrative != narrative
+            || entry.activity_id != request.activity_id
+            || entry.activity_version != request.activity_version
+            || entry.context.as_deref() != context
+        {
+            return Err(StoreError::Conflict);
+        }
+        tx.commit()?;
+        Ok(entry)
+    }
+
+    pub fn revoke_personal(&mut self) -> rusqlite::Result<()> {
+        self.conn.execute(
+            "UPDATE personal_profile SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=1 AND revoked_at IS NULL",
+            [],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_personal(&mut self) -> rusqlite::Result<()> {
+        self.conn
+            .execute("DELETE FROM personal_profile WHERE id=1", [])?;
+        Ok(())
+    }
+
+    pub fn delete_personal_entry(&mut self, id: Uuid) -> rusqlite::Result<()> {
+        self.conn
+            .execute("DELETE FROM personal_entries WHERE id=?", [id.to_string()])?;
+        Ok(())
+    }
+}

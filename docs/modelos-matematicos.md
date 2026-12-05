@@ -185,3 +185,45 @@ semidefinidas positivas. Cargas precisam de âncoras para escala e rotação.
 Interações de contexto devem usar redução de posto ou penalização e ser
 comparadas com efeitos aditivos em janelas independentes. Essas famílias
 continuam condicionadas a resultados estáveis e dados suficientes.
+
+## Experimento de dois estados ancorados
+
+O primeiro modelo multidimensional usa `z_t ∈ R²`, `y_t = z_t + beta c_t + e_t`
+e `z_t = A z_(t-1) + eta_t`. As duas cargas de observação são fixadas em
+`H=I` e a origem de observação em zero. A escala e a ordem dos canais vêm
+do desenho do simulador. Essa âncora evita que rotação e escala latentes
+fiquem livres. Cada canal é apenas um indicador sintético.
+
+`A=[[a,c],[c,a]]` tem autovalores `a±c`. A grade conserva somente
+`max(|a+c|,|a-c|)<0,95`. `Q=q²[[1,rho],[rho,1]]` e `R=r²I` são
+positivas definidas no suporte adotado. Priors em grade para `a,c,q,r,rho`
+e os dois componentes desconhecidos de `beta` são inteiramente
+especificadas no código. O prior-base penaliza acoplamento e covariância
+pelo log-peso `−(c/0,18)²/2 − (rho/0,30)²/2`; a análise de sensibilidade
+estreita a escala do prior de `c` para 0,08, reduz a resolução de
+`a,beta` mantendo referência aos seus extremos e fixa `rho=0` em
+uma configuração alternativa. Essa última adaptação testa uma hipótese
+estrutural de identificação, não uma mudança de unidade. Os dois
+autovalores também dão a covariância inicial estacionária em modos
+ortogonais. O filtro usa a forma de Joseph na atualização. Uma
+ausência conjunta propaga o estado sem atualização. Máscaras parciais
+e cargas de observação estimadas continuam fora deste ensaio.
+
+Os pesos posteriores são obtidos conjuntamente pelas inovações no
+treino. Congele os pesos antes da avaliação. Com os mesmos instantes
+e valores observados, compare com estados independentes e contexto
+estimável, fixando `c=rho=0`. Calcule log-densidade preditiva bivariada
+por log-soma-exponencial da mistura. Cada intervalo preditivo marginal
+de 90% inverte a CDF completa da mistura normal por bisseção. As duas
+margens não constituem uma região conjunta de 90%. A cobertura reporta
+a fração de coordenadas observadas entre seus quantis marginais.
+
+Exija observações em ambos os níveis de contexto durante treino,
+ao menos 100 vetores de treino e 30 no trecho retido. A conclusão
+de acoplamento exige massa posterior acima de 80% para o mesmo sinal
+em todas as configurações e ganho de log-densidade sobre a referência
+em cada comparação. Em caso contrário, o relatório se abstém de
+atribuir acoplamento. Testes em sementes distintas incluem um
+gerador com acoplamento, outro sem acoplamento, lacunas e treino sem
+variação contextual. São verificações de engenharia científica sob
+âncoras explícitas, sem validação do modelo em dados humanos.

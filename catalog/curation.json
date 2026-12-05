@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "candidates": [
+    {
+      "id": "ipip-bffm-50-en",
+      "name": "IPIP Big-Five Factor Markers",
+      "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Domínio público e regra oficial. O registro em inglês não estabelece validade de uma tradução brasileira para o uso pretendido.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "hexaco-60-ptbr",
+      "name": "HEXACO-PI-R · 60 itens",
+      "source": "https://hexaco.org/hexaco-inventory",
+      "rights_source": "https://hexaco.org/nonacademicuse.htm",
+      "rights": "restrito",
+      "edition_match": "confirmado",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A página dos autores oferece a versão brasileira de 60 itens e chaves. O acesso gratuito é limitado a pesquisa acadêmica sem fins lucrativos. O estudo brasileiro localizado trata da versão de 100 itens.",
+      "construct_ids": [
+        "hexaco-honestidade",
+        "hexaco-emocionalidade",
+        "hexaco-extroversao",
+        "hexaco-amabilidade",
+        "hexaco-conscienciosidade",
+        "hexaco-abertura"
+      ]
+    },
+    {
+      "id": "icar",
+      "name": "International Cognitive Ability Resource",
+      "source": "https://doi.org/10.1016/j.intell.2014.01.004",
+      "rights_source": "https://revelle.net/",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A publicação inicial estuda quatro tipos de itens. A edição, a chave permitida, o formato de aplicação e a evidência brasileira precisam ser revisados em conjunto.",
+      "construct_ids": []
+    },
+    {
+      "id": "psytoolkit",
+      "name": "Biblioteca de experiências PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/",
+      "rights_source": "https://us.psytoolkit.org/copyright.html",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A biblioteca contém tarefas de origens diversas. Direitos, equivalência no navegador e evidências precisam ser examinados tarefa a tarefa.",
+      "construct_ids": []
+    },
+    {
+      "id": "who-5-oms-2024-pt",
+      "name": "WHO-5",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "rights_source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A ficha da OMS indica CC BY-NC-SA 3.0. A correspondência entre a publicação em português e a versão validada no Brasil segue em revisão.",
+      "construct_ids": [
+        "bem-estar-mental"
+      ]
+    }
+  ]
+}

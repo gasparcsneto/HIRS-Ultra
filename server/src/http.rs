@@ -18,7 +18,7 @@ use url::Url;
 
 use crate::{
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
-    storage::{Report, Session, StartupResult, Store, StoreError, Submission, digital},
+    storage::{Report, Session, StartupResult, Store, StoreError, Submission, digital, personal},
 };
 
 type Database = Arc<Mutex<Store>>;
@@ -52,10 +52,20 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
     let api = Router::new()
         .route("/foundation", get(foundation))
         .route("/research/dchim-demo", get(dchim_demo))
+        .route("/research/multivariate-demo", get(multivariate_demo))
+        .route("/research/curation-review", get(curation_review))
         .route("/research/identity-graph", get(identity_graph))
         .route("/research/state-space-demo", get(state_space_demo))
         .route("/research/estimated-state-demo", get(estimated_state_demo))
         .route("/session", get(session))
+        .route("/personal", get(notebook).delete(delete_personal))
+        .route("/personal/profile", post(register_personal))
+        .route("/personal/revoke", post(revoke_personal))
+        .route(
+            "/personal/entries",
+            post(add_personal_entry).layer(DefaultBodyLimit::max(28 * 1024)),
+        )
+        .route("/personal/entries/{id}", delete(delete_personal_entry))
         .route("/dpe/sources", get(digital_sources))
         .route("/dpe/sources/{id}", delete(delete_source))
         .route("/dpe/sources/{id}/revoke", post(revoke_source))
@@ -175,8 +185,79 @@ async fn foundation() -> Json<Value> {
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM,
         "reading": &*catalog::READING,
-        "digital_consent": &*digital::CONSENT
+        "digital_consent": &*digital::CONSENT,
+        "personal_research": personal::protocol()
     }))
+}
+
+async fn notebook(State(db): State<Database>) -> Result<Json<personal::Notebook>, ApiError> {
+    database(db, |store| Ok(Json(store.notebook()?))).await
+}
+
+async fn register_personal(
+    State(db): State<Database>,
+    body: Result<Json<personal::Register>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        store.register_personal(request).map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn add_personal_entry(
+    State(db): State<Database>,
+    body: Result<Json<personal::CreateEntry>, JsonRejection>,
+) -> Result<Json<personal::Entry>, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        Ok(Json(
+            store.add_personal_entry(request).map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+fn personal_error(error: StoreError) -> ApiError {
+    match error {
+        StoreError::InvalidSubmission => ApiError(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Dados de pesquisa inválidos ou acima do limite.",
+        ),
+        StoreError::Conflict => ApiError(
+            StatusCode::CONFLICT,
+            "Os dados divergem do registro anterior.",
+        ),
+        other => other.into(),
+    }
+}
+
+async fn revoke_personal(State(db): State<Database>) -> Result<StatusCode, ApiError> {
+    database(db, |store| {
+        store.revoke_personal()?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn delete_personal(State(db): State<Database>) -> Result<StatusCode, ApiError> {
+    database(db, |store| {
+        store.delete_personal()?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn delete_personal_entry(
+    State(db): State<Database>,
+    Path(id): Path<uuid::Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.delete_personal_entry(id)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
 }
 
 async fn digital_sources(
@@ -227,6 +308,22 @@ async fn delete_source(
         Ok(StatusCode::NO_CONTENT)
     })
     .await
+}
+
+async fn multivariate_demo()
+-> Result<Json<&'static crate::research::multivariate::Report>, ApiError> {
+    tokio::task::spawn_blocking(|| Json(&*crate::research::multivariate::DEMO))
+        .await
+        .map_err(|_| {
+            ApiError(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Falha no experimento sintético.",
+            )
+        })
+}
+
+async fn curation_review() -> Json<&'static crate::research::curation::Report> {
+    Json(&crate::research::curation::REVIEW)
 }
 
 async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {

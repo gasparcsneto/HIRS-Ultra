@@ -23,6 +23,11 @@ aceita fontes locais com consentimento individual e guarda contagens, contexto
 declarado e proveniência.
 [Arquitetura DPE e DCHIM](docs/dpe-dchim.md)
 
+A página **Pesquisa pessoal** oferece cadastro local, diário, entrevista
+guiada e autorreflexão. A edição do Atlas, a curadoria de instrumentos
+e o experimento de dois estados permanecem acessíveis nas respectivas
+páginas.
+
 ## Executar localmente
 
 Use Linux ou macOS com Rust (versão fixada em `rust-toolchain.toml`), Node.js
@@ -80,6 +85,10 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Verificação da extensão de psicologia digital. [Resultados DPE e DCHIM](docs/verificacao-dpe-dchim.md)
 - Papéis, permissões e revisão. [Arquitetura multiagente](docs/arquitetura-ia.md)
 - Auditoria da cadeia de PRs, ingestão digital e curadoria. [Consolidação](docs/consolidacao.md)
+- Cadastro, diário, consentimento e controle dos dados. [Pesquisa pessoal](docs/pesquisa-pessoal.md)
+- Fontes, licença, validade e bloqueios de aplicação. [Curadoria científica](docs/curadoria-cientifica.md)
+- Ensaios e comparação de sensibilidade. [Verificação de prontidão](docs/verificacao-prontidao.md)
+- Sequência de revisão e preservação de histórico. [Integração dos PRs](docs/integracao-empilhada.md)
 - Inventário de implementação, lacunas e riscos da Fase 0. [Auditoria](docs/auditoria-fase-0.md)
 - Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)

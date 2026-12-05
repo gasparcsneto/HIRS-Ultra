@@ -1,5 +1,9 @@
 export interface Foundation {
   protocol: { version: string; text: string }
+  personal_research: {
+    version: string; text: string; max_bytes: number
+    activities: { id: string; version: string; category: string; name: string; prompt: string }[]
+  }
   digital_consent: { version: string; text: string; max_bytes: number }
   registry: {
     instruments: CatalogEntry[]
@@ -10,7 +14,7 @@ export interface Foundation {
     nodes: { id: string; version: number; kind: string; label: string; status: string }[]
   }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
-  curriculum: { name: string; practice: string }[]
+  curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
   reading: { title: string; url: string; purpose: string }[]
 }
 

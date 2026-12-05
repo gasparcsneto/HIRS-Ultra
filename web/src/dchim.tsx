@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
+import { MultivariateExperiment } from './multivariate'
 
 interface Window {
   start: number
@@ -299,6 +300,7 @@ export function DchimComparison() {
       </>}
       <StateSpaceComparison />
       <EstimatedStates />
+      <MultivariateExperiment />
     </>
   )
 }

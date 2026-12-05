@@ -14,6 +14,7 @@ type Observation = {
   characters: number | null
   words: number | null
   distinct_words: number | null
+  nonempty_lines: number | null
 }
 const names = { arquivo_txt: 'Arquivo TXT', texto_colado: 'Texto colado' }
 const contexts = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
@@ -84,6 +85,17 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     })
   }
 
+  const days = new Map<string, { available: number; missing: number }>()
+  for (const source of sources ?? []) {
+    if (source.revoked_at) continue
+    const day = source.recorded_at.slice(0, 10)
+    const label = day + ' · ' + (source.context ? contexts[source.context] : 'Sem contexto')
+    const counts = days.get(label) ?? { available: 0, missing: 0 }
+    if (source.missing_reason) counts.missing += 1
+    else counts.available += 1
+    days.set(label, counts)
+  }
+
   return <>
     <div className="heading">
       <h1>Observações digitais</h1>
@@ -123,6 +135,13 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         <button className="button" disabled={!accepted || busy}>Registrar observação</button>
       </fieldset>
     </form>
+    {days.size > 0 && <section className="history">
+      <h2>Histórico diário por contexto</h2>
+      <p>Dia da ingestão em UTC. Fontes revogadas saem do resumo.</p>
+      <ul>{[...days].map(([label, counts]) => <li key={label}>
+        {label} · Disponíveis {counts.available} · Ausentes {counts.missing}
+      </li>)}</ul>
+    </section>}
     <section className="history">
       <h2>Fontes registradas</h2>
       {sources?.length === 0 && <p>Nenhuma fonte registrada.</p>}
@@ -138,6 +157,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
               <dt>Caracteres</dt><dd>{source.characters}</dd>
               <dt>Palavras</dt><dd>{source.words}</dd>
               <dt>Formas distintas</dt><dd>{source.distinct_words}</dd>
+              <dt>Linhas não vazias</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
             </dl>}
           </>}
         <div className="actions">
