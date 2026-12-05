@@ -21,8 +21,8 @@ use crate::{
     auth::{self, Access},
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
     storage::{
-        Report, Session, StartupResult, Store, StoreError, Submission, digital, evidence, personal,
-        planning, professional,
+        Report, Session, StartupResult, Store, StoreError, Submission, assessment, digital,
+        evidence, personal, planning, professional,
     },
 };
 
@@ -79,6 +79,13 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/personal/sessions/{id}/close", post(close_session))
         .route("/personal/sessions/{id}/stop", post(stop_session))
         .route("/personal/planning", post(individual_planning))
+        .route(
+            "/personal/hmaa",
+            get(assessment_snapshot)
+                .post(assessment_configure)
+                .layer(DefaultBodyLimit::max(16 * 1024)),
+        )
+        .route("/personal/hmaa/operate", post(assessment_operate))
         .route("/personal/evidence/coverage", get(evidence_coverage))
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
@@ -297,6 +304,47 @@ async fn individual_planning(
                 .plan_from_history(preferences)
                 .map_err(personal_error)?,
         ))
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct AssessmentQuery {
+    scope: Option<String>,
+}
+
+async fn assessment_snapshot(
+    State(db): State<Database>,
+    Query(query): Query<AssessmentQuery>,
+) -> Result<Json<Value>, ApiError> {
+    database(db, move |store| {
+        Ok(Json(store.assessment(query.scope).map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn assessment_configure(
+    State(db): State<Database>,
+    body: Result<Json<assessment::Configure>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        store
+            .configure_assessment(request)
+            .map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn assessment_operate(
+    State(db): State<Database>,
+    body: Result<Json<assessment::Operation>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        store.operate_assessment(request).map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
     })
     .await
 }

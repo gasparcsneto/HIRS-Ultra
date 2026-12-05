@@ -121,6 +121,7 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
 - Resultados sintéticos, cobertura de catálogo e limites. [Verificação desta etapa](docs/verificacao-modelagem-integrada.md)
 - Curadoria da ontologia, ASIE e dossiês de evidência. [Integração de identidade](docs/integracao-identidade.md)
+- Profundidades cumulativas, composição de atividades e relatórios por área. [HMAA](docs/hmaa.md)
 - Tradução, adaptação e evidência por edição. [TPAE](docs/tpae.md)
 - Consistência interna, calibração Rasch e contraste de DIF. [HPCL](docs/psicometria-computacional.md)
 - Resultados da auditoria e do ensaio computacional. [Verificação](docs/verificacao-psicometria.md)

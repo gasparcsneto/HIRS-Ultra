@@ -1,0 +1,1036 @@
+//! Local HMAA plans, activity receipts, and descriptive evidence reuse.
+use std::collections::{BTreeMap, BTreeSet};
+
+use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
+
+use super::{Store, StoreError, evidence, personal, planning};
+use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
+
+const VERSION: &str = "1.0.0";
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Purpose {
+    Explorar,
+    Acompanhar,
+    Estudar,
+}
+
+impl Purpose {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Explorar => "explorar",
+            Self::Acompanhar => "acompanhar",
+            Self::Estudar => "estudar",
+        }
+    }
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Settings {
+    level: u8,
+    overrides: BTreeMap<String, u8>,
+    minutes: u16,
+    effort: u16,
+    fatigue: u8,
+    purpose: Purpose,
+    #[serde(default)]
+    objective: String,
+    focus: Option<String>,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            level: 1,
+            overrides: BTreeMap::new(),
+            minutes: LEVELS[0].minutes,
+            effort: LEVELS[0].effort,
+            fatigue: 0,
+            purpose: Purpose::Explorar,
+            objective: String::new(),
+            focus: None,
+        }
+    }
+}
+
+impl Settings {
+    fn level(&self, id: &str) -> u8 {
+        INDEX.level(id, self.level, &self.overrides)
+    }
+
+    fn validate(&self) -> Result<(), StoreError> {
+        if !planning::valid_budget(self.minutes, self.effort)
+            || !(1..=5).contains(&self.level)
+            || self.fatigue > 3
+            || self.objective.chars().count() > 180
+            || self.objective.chars().any(char::is_control)
+            || self
+                .overrides
+                .iter()
+                .any(|(scope, level)| *level > 5 || INDEX.scope(scope).is_none())
+            || self
+                .focus
+                .as_ref()
+                .is_some_and(|id| INDEX.scope(id).is_none() || self.level(id) == 0)
+        {
+            return Err(StoreError::InvalidSubmission);
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Serialize)]
+struct Plan {
+    revision: i64,
+    status: String,
+    settings: Settings,
+    objective_revision: i64,
+    consent_version: String,
+    consent_accepted_at: String,
+}
+
+impl Plan {
+    fn is_current(&self, profile: &personal::Profile) -> bool {
+        self.consent_version == profile.consent_version
+            && self.consent_accepted_at == profile.accepted_at
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Configure {
+    revision: i64,
+    settings: Settings,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields, tag = "action", rename_all = "snake_case")]
+pub enum Operation {
+    Pausar {
+        revision: i64,
+    },
+    Retomar {
+        revision: i64,
+    },
+    Interromper {
+        revision: i64,
+    },
+    Iniciar {
+        revision: i64,
+        scope: String,
+        activity: String,
+    },
+    Recusar {
+        revision: i64,
+        scope: String,
+        activity: String,
+    },
+    Concluir {
+        revision: i64,
+        evidence_id: Option<Uuid>,
+    },
+}
+
+impl Operation {
+    fn revision(&self) -> i64 {
+        match self {
+            Self::Pausar { revision }
+            | Self::Retomar { revision }
+            | Self::Interromper { revision }
+            | Self::Iniciar { revision, .. }
+            | Self::Recusar { revision, .. }
+            | Self::Concluir { revision, .. } => *revision,
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct Event {
+    id: i64,
+    event: String,
+    revision: i64,
+    scope: Option<String>,
+    scope_revision: Option<i64>,
+    activity: Option<String>,
+    activity_edition: Option<String>,
+    purpose: String,
+    consent_version: String,
+    consent_accepted_at: String,
+    evidence_id: Option<String>,
+    minutes: u16,
+    effort: u16,
+    happened_at: String,
+    objective_revision: i64,
+    #[serde(skip)]
+    age_days: i64,
+}
+
+impl Event {
+    fn refers_to(&self, scope: &str, activity: &Activity) -> bool {
+        self.scope.as_deref() == Some(scope) && self.activity.as_deref() == Some(activity.id)
+    }
+}
+
+#[derive(Serialize)]
+pub struct Export {
+    plan: Option<Plan>,
+    events: Vec<Event>,
+}
+
+fn plan(conn: &Connection) -> rusqlite::Result<Option<Plan>> {
+    conn.query_row(
+        "SELECT revision,status,settings_json,consent_version,consent_accepted_at,objective_revision
+         FROM hmaa_plan WHERE profile_id=1",
+        [],
+        |row| {
+            let json: String = row.get(2)?;
+            let settings = serde_json::from_str(&json).map_err(|error| {
+                rusqlite::Error::FromSqlConversionFailure(
+                    2,
+                    rusqlite::types::Type::Text,
+                    Box::new(error),
+                )
+            })?;
+            Ok(Plan {
+                revision: row.get(0)?,
+                status: row.get(1)?,
+                settings,
+                consent_version: row.get(3)?,
+                consent_accepted_at: row.get(4)?,
+                objective_revision: row.get(5)?,
+            })
+        },
+    )
+    .optional()
+}
+
+fn events(conn: &Connection) -> rusqlite::Result<Vec<Event>> {
+    conn.prepare(
+        "SELECT id,event,revision,scope_id,scope_revision,activity_id,activity_edition,purpose,
+                consent_version,consent_accepted_at,evidence_id,minutes,effort,happened_at,
+                CAST(julianday(date('now'))-julianday(date(happened_at)) AS INTEGER),objective_revision
+         FROM hmaa_events WHERE profile_id=1 ORDER BY id DESC",
+    )?
+    .query_map([], |row| {
+        Ok(Event {
+            id: row.get(0)?,
+            event: row.get(1)?,
+            revision: row.get(2)?,
+            scope: row.get(3)?,
+            scope_revision: row.get(4)?,
+            activity: row.get(5)?,
+            activity_edition: row.get(6)?,
+            purpose: row.get(7)?,
+            consent_version: row.get(8)?,
+            consent_accepted_at: row.get(9)?,
+            evidence_id: row.get(10)?,
+            minutes: row.get(11)?,
+            effort: row.get(12)?,
+            happened_at: row.get(13)?,
+            age_days: row.get(14)?,
+            objective_revision: row.get(15)?,
+        })
+    })?
+    .collect()
+}
+
+pub fn export(conn: &Connection) -> rusqlite::Result<Export> {
+    Ok(Export {
+        plan: plan(conn)?,
+        events: events(conn)?,
+    })
+}
+
+fn active_profile(conn: &Connection) -> Result<personal::Profile, StoreError> {
+    personal::profile(conn)?
+        .filter(|profile| profile.active)
+        .ok_or(StoreError::ConsentRequired)
+}
+
+fn has_grant(event: &Event, profile: &personal::Profile) -> bool {
+    event.consent_version == profile.consent_version
+        && event.consent_accepted_at == profile.accepted_at
+}
+
+fn note(
+    conn: &Connection,
+    plan: &Plan,
+    event: &str,
+    subject: Option<(&str, &Activity)>,
+    evidence_id: Option<String>,
+) -> rusqlite::Result<()> {
+    let (scope, scope_revision, task, edition, minutes, effort) =
+        subject.map_or((None, None, None, None, 0, 0), |(id, a)| {
+            let charge = event == "iniciada";
+            (
+                Some(id),
+                INDEX.revision(id),
+                Some(a.id),
+                Some(a.edition),
+                if charge { a.minutes } else { 0 },
+                if charge { a.effort } else { 0 },
+            )
+        });
+    conn.execute(
+        "INSERT INTO hmaa_events(profile_id,event,revision,scope_id,scope_revision,activity_id,
+            activity_edition,purpose,consent_version,consent_accepted_at,evidence_id,minutes,effort,objective_revision)
+         VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        params![
+            event,
+            plan.revision,
+            scope,
+            scope_revision,
+            task,
+            edition,
+            plan.settings.purpose.name(),
+            plan.consent_version,
+            plan.consent_accepted_at,
+            evidence_id,
+            minutes,
+            effort,
+            plan.objective_revision
+        ],
+    )?;
+    Ok(())
+}
+
+struct Context {
+    profile: personal::Profile,
+    plan: Option<Plan>,
+    events: Vec<Event>,
+    evidence: Vec<evidence::Link>,
+    earliest_observation: String,
+    today: String,
+}
+
+impl Context {
+    fn load(conn: &Connection) -> Result<Self, StoreError> {
+        let profile = active_profile(conn)?;
+        let (earliest_observation, today) =
+            conn.query_row("SELECT date('now','-30 days'),date('now')", [], |row| {
+                Ok((row.get(0)?, row.get(1)?))
+            })?;
+        Ok(Self {
+            profile,
+            plan: plan(conn)?,
+            events: events(conn)?,
+            evidence: evidence::links(conn, None)?,
+            earliest_observation,
+            today,
+        })
+    }
+
+    fn settings(&self) -> Settings {
+        self.plan
+            .as_ref()
+            .map(|plan| plan.settings.clone())
+            .unwrap_or_default()
+    }
+
+    fn running(&self) -> Option<&Event> {
+        let plan = self.plan.as_ref()?;
+        let mut seen = BTreeSet::new();
+        self.events
+            .iter()
+            .filter(|event| {
+                event.scope.is_some()
+                    && event.objective_revision == plan.objective_revision
+                    && has_grant(event, &self.profile)
+            })
+            .find(|event| seen.insert((&event.scope, &event.activity)) && event.event == "iniciada")
+    }
+
+    fn descriptive(
+        &self,
+        scope: &str,
+        settings: &Settings,
+    ) -> impl Iterator<Item = &evidence::Link> {
+        self.evidence.iter().filter(move |link| {
+            INDEX.belongs(&link.node_id, scope)
+                && INDEX.revision(&link.node_id) == Some(link.node_version)
+                && settings.level(&link.node_id) > 0
+                && link.consent_version == self.profile.consent_version
+                && link.consent_accepted_at == self.profile.accepted_at
+        })
+    }
+
+    fn usable_observation(&self, link: &evidence::Link) -> bool {
+        matches!(link.observation.method.as_str(), "dpe" | "caderno")
+            && link.observation.context.is_some()
+            && link.observation.observed_at.get(..10).is_some_and(|date| {
+                date >= self.earliest_observation.as_str() && date <= self.today.as_str()
+            })
+    }
+
+    fn options(&self, scope: &str, settings: &Settings) -> Vec<EvidenceOption> {
+        self.descriptive(scope, settings)
+            .filter(|link| self.usable_observation(link))
+            .map(|link| EvidenceOption {
+                id: link.id.clone(),
+                node: link.node_id.clone(),
+                method: link.observation.method.clone(),
+                context: link.observation.context.clone().unwrap_or_default(),
+                observed_at: link.observation.observed_at.clone(),
+            })
+            .collect()
+    }
+
+    fn refused(&self, scope: &str, task: &Activity, settings: &Settings) -> bool {
+        self.events.iter().any(|event| {
+            event.event == "recusada"
+                && event.refers_to(scope, task)
+                && event.purpose == settings.purpose.name()
+        })
+    }
+
+    fn reused(&self, scope: &str, task: &Activity, settings: &Settings) -> Option<&Event> {
+        let plan = self.plan.as_ref()?;
+        self.events.iter().find(|event| {
+            event.event == "concluida"
+                && event.activity.as_deref() == Some(task.id)
+                && (event.scope.as_deref() == Some(scope) || task.common_study)
+                && event.activity_edition.as_deref() == Some(task.edition)
+                && event.purpose == settings.purpose.name()
+                && event.objective_revision == plan.objective_revision
+                && has_grant(event, &self.profile)
+                && (0..=i64::from(task.reuse_days)).contains(&event.age_days)
+                && event.scope.as_deref().and_then(|id| INDEX.revision(id)) == event.scope_revision
+                && (!task.needs_observation
+                    || event.evidence_id.as_ref().is_some_and(|id| {
+                        self.descriptive(scope, settings)
+                            .any(|link| &link.id == id && self.usable_observation(link))
+                    }))
+        })
+    }
+}
+
+#[derive(Serialize)]
+struct EvidenceOption {
+    id: String,
+    node: String,
+    method: String,
+    context: String,
+    observed_at: String,
+}
+
+#[derive(Serialize)]
+struct ScopeReport {
+    id: &'static str,
+    label: &'static str,
+    kind: &'static str,
+    parents: &'static [&'static str],
+    level: u8,
+    inherited: bool,
+    links: usize,
+    covered: usize,
+    candidate_nodes: usize,
+    protocol_count: usize,
+    reused: usize,
+    refused: usize,
+}
+
+#[derive(Serialize)]
+struct Candidate {
+    scope: &'static str,
+    scope_label: &'static str,
+    activity: &'static Activity,
+    reasons: Vec<&'static str>,
+    #[serde(skip)]
+    priority: i64,
+}
+
+#[derive(Serialize)]
+struct Budget {
+    total_minutes: u16,
+    total_effort: u16,
+    remaining_minutes: u16,
+    remaining_effort: u16,
+}
+
+#[derive(Serialize)]
+struct Timeline {
+    first: Option<String>,
+    last: Option<String>,
+    methods: Vec<String>,
+    contexts: Vec<String>,
+    contrary: usize,
+    inconclusive: usize,
+}
+
+#[derive(Serialize)]
+struct Reuse<'a> {
+    activity: &'static Activity,
+    scope: Option<&'a str>,
+    happened_at: &'a str,
+    evidence_id: Option<&'a str>,
+}
+
+#[derive(Serialize)]
+struct ReportDetail<'a> {
+    scope: &'static str,
+    level: u8,
+    sections: Vec<&'static str>,
+    timing: Option<Timeline>,
+    reused: Vec<Reuse<'a>>,
+    observed_nodes: usize,
+    characteristics: Vec<Characteristic<'a>>,
+    provenance: Vec<Source<'a>>,
+}
+
+#[derive(Serialize)]
+struct Characteristic<'a> {
+    id: &'a str,
+    label: &'static str,
+}
+
+#[derive(Serialize)]
+struct Source<'a> {
+    link_id: &'a str,
+    node: &'a str,
+    method: &'a str,
+    observed_at: &'a str,
+    direction: &'a str,
+}
+
+#[derive(Serialize)]
+struct Running<'a> {
+    scope: &'a str,
+    activity: &'static Activity,
+    evidence_options: Vec<EvidenceOption>,
+}
+
+#[derive(Serialize)]
+struct Eligibility {
+    registered_instruments: usize,
+    instruments_allowed: u16,
+    expected_information_gain: Option<f64>,
+    criterion: &'static str,
+}
+
+#[derive(Serialize)]
+struct Snapshot<'a> {
+    version: &'static str,
+    revision: i64,
+    settings: Settings,
+    levels: [Level; 5],
+    scopes: Vec<ScopeReport>,
+    status: &'a str,
+    stop_reason: &'static str,
+    budget: Budget,
+    candidates: Vec<Candidate>,
+    running: Option<Running<'a>>,
+    report: ReportDetail<'a>,
+    events: Vec<&'a Event>,
+    eligibility: Eligibility,
+}
+
+fn scope_reports(ctx: &Context, settings: &Settings) -> Vec<ScopeReport> {
+    INDEX
+        .scopes
+        .iter()
+        .map(|scope| {
+            let level = settings.level(scope.id);
+            let links: Vec<_> = ctx.descriptive(scope.id, settings).collect();
+            let covered = links
+                .iter()
+                .filter(|link| INDEX.is_characteristic(&link.node_id))
+                .map(|link| &link.node_id)
+                .collect::<BTreeSet<_>>()
+                .len();
+            let eligible: Vec<_> = ACTIVITIES
+                .iter()
+                .filter(|task| task.level <= level)
+                .collect();
+            ScopeReport {
+                id: scope.id,
+                label: scope.label,
+                kind: scope.kind,
+                parents: &scope.parents,
+                level,
+                inherited: !settings.overrides.contains_key(scope.id),
+                links: links.len(),
+                covered,
+                candidate_nodes: INDEX
+                    .characteristics(scope.id)
+                    .filter(|id| settings.level(id) > 0)
+                    .count(),
+                protocol_count: eligible.len(),
+                reused: eligible
+                    .iter()
+                    .filter(|task| ctx.reused(scope.id, task, settings).is_some())
+                    .count(),
+                refused: eligible
+                    .iter()
+                    .filter(|task| ctx.refused(scope.id, task, settings))
+                    .count(),
+            }
+        })
+        .collect()
+}
+
+fn budget(ctx: &Context, settings: &Settings) -> Budget {
+    let (spent_minutes, spent_effort) = ctx.events.iter().filter(|event| event.age_days == 0).fold(
+        (0_u16, 0_u16),
+        |(m, e), event| {
+            (
+                m.saturating_add(event.minutes),
+                e.saturating_add(event.effort),
+            )
+        },
+    );
+    Budget {
+        total_minutes: settings.minutes,
+        total_effort: settings.effort,
+        remaining_minutes: settings.minutes.saturating_sub(spent_minutes),
+        remaining_effort: settings
+            .effort
+            .saturating_sub(spent_effort)
+            .saturating_sub(u16::from(settings.fatigue)),
+    }
+}
+
+fn propose(
+    ctx: &Context,
+    settings: &Settings,
+    scopes: &[ScopeReport],
+    budget: &Budget,
+) -> (Vec<Candidate>, bool) {
+    let mut candidates = Vec::new();
+    let mut blocked_by_budget = false;
+    for scope in scopes.iter().filter(|scope| {
+        scope.level > 0 && settings.focus.as_deref().is_none_or(|id| id == scope.id)
+    }) {
+        for task in ACTIVITIES.iter().filter(|task| task.level <= scope.level) {
+            if ctx.reused(scope.id, task, settings).is_some()
+                || ctx.refused(scope.id, task, settings)
+            {
+                continue;
+            }
+            if task.needs_observation && ctx.options(scope.id, settings).is_empty() {
+                continue;
+            }
+            if !planning::fits_budget(
+                task.minutes,
+                task.effort,
+                budget.remaining_minutes,
+                budget.remaining_effort,
+            ) {
+                blocked_by_budget = true;
+                continue;
+            }
+            let preference = match settings.purpose {
+                Purpose::Explorar => Method::Reflexao,
+                Purpose::Acompanhar => Method::Observacao,
+                Purpose::Estudar => Method::Estudo,
+            };
+            let mut reasons = vec!["dentro_do_orcamento", "atividade_autorizada"];
+            if task.method == preference {
+                reasons.push("finalidade_declarada");
+            }
+            if scope.links == 0 {
+                reasons.push("lacuna_de_registro");
+            }
+            if scope.reused > 0 {
+                reasons.push("evita_repeticao");
+            }
+            if task.needs_observation {
+                reasons.push("observacao_contextual_disponivel");
+            }
+            // Coverage priority is operational. It does not estimate instrument information.
+            let priority = 30 * i64::from(scope.links == 0)
+                + 20 * i64::from(task.method == preference)
+                + 4 * i64::from(scope.level)
+                - i64::from(task.minutes)
+                - 2 * i64::from(task.effort)
+                - i64::try_from(scope.covered).unwrap_or(i64::MAX).min(10);
+            candidates.push(Candidate {
+                scope: scope.id,
+                scope_label: scope.label,
+                activity: task,
+                reasons,
+                priority,
+            });
+        }
+    }
+    candidates.sort_by(|a, b| {
+        b.priority
+            .cmp(&a.priority)
+            .then(a.scope.cmp(b.scope))
+            .then(a.activity.level.cmp(&b.activity.level))
+    });
+    // Review one option per protocol before offering the same task in another area.
+    let mut distinct = BTreeSet::new();
+    let (first, repeated): (Vec<_>, Vec<_>) = candidates
+        .into_iter()
+        .partition(|entry| distinct.insert(entry.activity.id));
+    let mut seen = BTreeSet::new();
+    let mut minutes = budget.remaining_minutes;
+    let mut effort = budget.remaining_effort;
+    let mut batch = Vec::new();
+    for entry in first.into_iter().chain(repeated) {
+        let task = entry.activity;
+        if !planning::fits_budget(task.minutes, task.effort, minutes, effort)
+            || (task.common_study && !seen.insert(task.id))
+        {
+            continue;
+        }
+        minutes -= task.minutes;
+        effort -= task.effort;
+        batch.push(entry);
+        if batch.len() == 8 {
+            break;
+        }
+    }
+    (batch, blocked_by_budget)
+}
+
+fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> ReportDetail<'a> {
+    let level = settings.level(selected);
+    let links: Vec<_> = ctx.descriptive(selected, settings).collect();
+    let observed: BTreeSet<_> = links
+        .iter()
+        .filter(|link| INDEX.is_characteristic(&link.node_id))
+        .map(|link| link.node_id.as_str())
+        .collect();
+    let sections = [
+        "objetivo_e_progresso",
+        "cobertura_descritiva",
+        "proveniencia_e_reutilizacao",
+        "temporalidade_e_discordancias",
+        "elegibilidade_e_lacunas",
+    ][..usize::from(level)]
+        .to_vec();
+    let reused = if level < 3 {
+        vec![]
+    } else {
+        ACTIVITIES
+            .iter()
+            .filter(|task| task.level <= level)
+            .filter_map(|task| {
+                ctx.reused(selected, task, settings).map(|event| Reuse {
+                    activity: task,
+                    scope: event.scope.as_deref(),
+                    happened_at: &event.happened_at,
+                    evidence_id: event.evidence_id.as_deref(),
+                })
+            })
+            .collect()
+    };
+    let timing = (level >= 4).then(|| Timeline {
+        first: links
+            .iter()
+            .map(|link| &link.observation.observed_at)
+            .min()
+            .cloned(),
+        last: links
+            .iter()
+            .map(|link| &link.observation.observed_at)
+            .max()
+            .cloned(),
+        methods: links
+            .iter()
+            .map(|link| link.observation.method.clone())
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect(),
+        contexts: links
+            .iter()
+            .filter_map(|link| link.observation.context.clone())
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect(),
+        contrary: links
+            .iter()
+            .filter(|link| link.direction == "contraria")
+            .count(),
+        inconclusive: links
+            .iter()
+            .filter(|link| link.direction == "inconclusiva")
+            .count(),
+    });
+    ReportDetail {
+        scope: selected,
+        level,
+        sections,
+        timing,
+        reused,
+        observed_nodes: observed.len(),
+        characteristics: if level >= 2 {
+            observed
+                .into_iter()
+                .filter_map(|id| {
+                    Some(Characteristic {
+                        id,
+                        label: INDEX.label(id)?,
+                    })
+                })
+                .collect()
+        } else {
+            vec![]
+        },
+        provenance: if level >= 3 {
+            links
+                .iter()
+                .map(|link| Source {
+                    link_id: &link.id,
+                    node: &link.node_id,
+                    method: &link.observation.method,
+                    observed_at: &link.observation.observed_at,
+                    direction: &link.direction,
+                })
+                .collect()
+        } else {
+            vec![]
+        },
+    }
+}
+
+fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'a>, StoreError> {
+    let settings = ctx.settings();
+    let scopes = scope_reports(ctx, &settings);
+    let selected = selected.or_else(|| settings.focus.clone());
+    let selected = match selected {
+        Some(id) => INDEX.scope(&id).ok_or(StoreError::InvalidSubmission)?.id,
+        None => {
+            scopes
+                .iter()
+                .find(|scope| scope.level > 0)
+                .unwrap_or(&scopes[0])
+                .id
+        }
+    };
+    let budget = budget(ctx, &settings);
+    let status = match &ctx.plan {
+        None => "sem_configuracao",
+        Some(plan) if !plan.is_current(&ctx.profile) => "consentimento_atualizado",
+        Some(plan) => &plan.status,
+    };
+    let running = ctx.running().and_then(|row| {
+        let scope = row.scope.as_deref()?;
+        let activity = activity(row.activity.as_deref()?)?;
+        Some(Running {
+            scope,
+            activity,
+            evidence_options: if activity.needs_observation {
+                ctx.options(scope, &settings)
+            } else {
+                vec![]
+            },
+        })
+    });
+    let (mut candidates, blocked_by_budget) = propose(ctx, &settings, &scopes, &budget);
+    let stop_reason = match status {
+        "sem_configuracao" => "salve_configuracao",
+        "consentimento_atualizado" => "confirme_configuracao",
+        "pausado" => "em_pausa",
+        "interrompido" => "investigacao_interrompida",
+        _ if running.is_some() => "atividade_em_andamento",
+        _ if settings.fatigue >= 3 => "fadiga_alta",
+        _ if !candidates.is_empty() => "disponivel",
+        _ if blocked_by_budget => "orcamento_insuficiente",
+        _ => "sem_atividade_compativel",
+    };
+    if stop_reason != "disponivel" {
+        candidates.clear();
+    }
+    Ok(Snapshot {
+        version: VERSION,
+        revision: ctx.plan.as_ref().map_or(0, |plan| plan.revision),
+        levels: LEVELS,
+        scopes,
+        status,
+        stop_reason,
+        budget,
+        candidates,
+        running,
+        report: depth(ctx, &settings, selected),
+        events: ctx
+            .events
+            .iter()
+            .filter(|event| event.scope.as_deref() == Some(selected) || event.scope.is_none())
+            .take(30)
+            .collect(),
+        eligibility: Eligibility {
+            registered_instruments: crate::catalog::REGISTRY.instruments.len(),
+            instruments_allowed: 0,
+            expected_information_gain: None,
+            criterion: "Lista fechada de protocolos educacionais e descritivos. A aplicação de instrumentos exige revisão SIRE da edição, finalidade, direitos e situação regulatória.",
+        },
+        settings,
+    })
+}
+
+impl Store {
+    #[cfg(test)]
+    pub(crate) fn set_completed_assessment_age(&self, days: u16) {
+        self.conn
+            .execute(
+                "UPDATE hmaa_events SET happened_at=datetime('now',?1) WHERE event='concluida'",
+                [format!("-{days} days")],
+            )
+            .unwrap();
+    }
+
+    pub fn assessment(&self, selected: Option<String>) -> Result<serde_json::Value, StoreError> {
+        let ctx = Context::load(&self.conn)?;
+        serde_json::to_value(snapshot(&ctx, selected)?).map_err(|_| StoreError::Database)
+    }
+
+    pub fn configure_assessment(&mut self, mut request: Configure) -> Result<(), StoreError> {
+        request.settings.objective = request.settings.objective.trim().to_owned();
+        request.settings.validate()?;
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let ctx = Context::load(&tx)?;
+        let previous = ctx.plan.as_ref();
+        if previous.map_or(0, |plan| plan.revision) != request.revision {
+            return Err(StoreError::Conflict);
+        }
+        let revision = request.revision + 1;
+        let objective_revision = previous
+            .filter(|old| {
+                old.settings.purpose.name() == request.settings.purpose.name()
+                    && old.settings.objective == request.settings.objective
+            })
+            .map_or(revision, |old| old.objective_revision);
+        let plan = Plan {
+            revision,
+            status: previous.map_or("ativo".to_owned(), |plan| plan.status.clone()),
+            settings: request.settings,
+            objective_revision,
+            consent_version: ctx.profile.consent_version.clone(),
+            consent_accepted_at: ctx.profile.accepted_at.clone(),
+        };
+        if let Some(old) = previous.filter(|old| old.is_current(&ctx.profile))
+            && let Some(running) = ctx.running()
+            && let Some(scope) = running.scope.as_deref()
+            && let Some(task) = running.activity.as_deref().and_then(activity)
+            && (plan.objective_revision != old.objective_revision
+                || plan.settings.level(scope) < task.level
+                || plan.settings.focus.as_deref().is_some_and(|id| id != scope))
+        {
+            // Close the old purpose's event without relabeling the receipt as the new purpose.
+            let closed = Plan {
+                revision: plan.revision,
+                settings: old.settings.clone(),
+                objective_revision: old.objective_revision,
+                status: old.status.clone(),
+                consent_version: old.consent_version.clone(),
+                consent_accepted_at: old.consent_accepted_at.clone(),
+            };
+            note(
+                &tx,
+                &closed,
+                "atividade_interrompida",
+                Some((scope, task)),
+                None,
+            )?;
+        }
+        let settings = serde_json::to_string(&plan.settings).map_err(|_| StoreError::Database)?;
+        tx.execute(
+            "INSERT INTO hmaa_plan(profile_id,revision,status,settings_json,consent_version,consent_accepted_at,objective_revision)
+             VALUES (1,?,?,?,?,?,?) ON CONFLICT(profile_id) DO UPDATE SET revision=excluded.revision,
+             status=excluded.status,settings_json=excluded.settings_json,consent_version=excluded.consent_version,
+             consent_accepted_at=excluded.consent_accepted_at,objective_revision=excluded.objective_revision",
+            params![plan.revision, plan.status, settings, plan.consent_version, plan.consent_accepted_at,plan.objective_revision],
+        )?;
+        note(&tx, &plan, "configurada", None, None)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn operate_assessment(&mut self, operation: Operation) -> Result<(), StoreError> {
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let ctx = Context::load(&tx)?;
+        let mut plan = ctx.plan.clone().ok_or(StoreError::Conflict)?;
+        if operation.revision() != plan.revision {
+            return Err(StoreError::Conflict);
+        }
+        if !plan.is_current(&ctx.profile) {
+            return Err(StoreError::ConsentRequired);
+        }
+        // The composition uses the exact previous revision and the current spending/consent.
+        let running = ctx.running().and_then(|event| {
+            Some((
+                event.scope.as_deref()?,
+                activity(event.activity.as_deref()?)?,
+            ))
+        });
+        plan.revision += 1;
+        let (event, subject, evidence_id) = match operation {
+            Operation::Pausar { .. } if plan.status == "ativo" => {
+                plan.status = "pausado".into();
+                ("pausada", None, None)
+            }
+            Operation::Retomar { .. } if plan.status != "ativo" => {
+                plan.status = "ativo".into();
+                ("retomada", None, None)
+            }
+            Operation::Interromper { .. } if plan.status != "interrompido" => {
+                if let Some(task) = running {
+                    note(&tx, &plan, "atividade_interrompida", Some(task), None)?;
+                }
+                plan.status = "interrompido".into();
+                ("interrompida", None, None)
+            }
+            Operation::Iniciar {
+                ref scope,
+                ref activity,
+                ..
+            }
+            | Operation::Recusar {
+                ref scope,
+                ref activity,
+                ..
+            } if plan.status == "ativo" && running.is_none() && plan.settings.fatigue < 3 => {
+                let (available, _) = propose(
+                    &ctx,
+                    &plan.settings,
+                    &scope_reports(&ctx, &plan.settings),
+                    &budget(&ctx, &plan.settings),
+                );
+                let selected = available
+                    .into_iter()
+                    .find(|item| item.scope == scope && item.activity.id == activity)
+                    .ok_or(StoreError::InvalidSubmission)?;
+                let event = if matches!(operation, Operation::Iniciar { .. }) {
+                    "iniciada"
+                } else {
+                    "recusada"
+                };
+                (event, Some((selected.scope, selected.activity)), None)
+            }
+            Operation::Concluir { evidence_id, .. } if plan.status == "ativo" => {
+                let (scope, task) = running.ok_or(StoreError::Conflict)?;
+                let evidence_id = evidence_id.map(|id| id.to_string());
+                if task.needs_observation {
+                    let options = ctx.options(scope, &plan.settings);
+                    if !evidence_id
+                        .as_ref()
+                        .is_some_and(|id| options.iter().any(|option| &option.id == id))
+                    {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                } else if evidence_id.is_some() {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                ("concluida", Some((scope, task)), evidence_id)
+            }
+            _ => return Err(StoreError::Conflict),
+        };
+        note(&tx, &plan, event, subject, evidence_id)?;
+        tx.execute(
+            "UPDATE hmaa_plan SET revision=?,status=? WHERE profile_id=1",
+            params![plan.revision, plan.status],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+}

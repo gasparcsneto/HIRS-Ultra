@@ -57,24 +57,24 @@ pub struct LinkRequest {
 }
 
 #[derive(Serialize)]
-struct Observation {
-    method: String,
+pub(super) struct Observation {
+    pub(super) method: String,
     id: String,
-    context: Option<String>,
-    observed_at: String,
+    pub(super) context: Option<String>,
+    pub(super) observed_at: String,
     evidence: String,
 }
 
 #[derive(Serialize)]
 pub struct Link {
-    id: String,
-    node_id: String,
-    node_version: i64,
-    direction: String,
+    pub(super) id: String,
+    pub(super) node_id: String,
+    pub(super) node_version: i64,
+    pub(super) direction: String,
     linked_at: String,
-    consent_version: String,
-    consent_accepted_at: String,
-    observation: Observation,
+    pub(super) consent_version: String,
+    pub(super) consent_accepted_at: String,
+    pub(super) observation: Observation,
 }
 
 #[derive(Serialize)]

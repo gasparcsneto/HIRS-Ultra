@@ -332,3 +332,40 @@ test('importa um resultado externo com origem declarada e permite exclusão', as
   await page.getByRole('button', { name: 'Excluir resultado' }).click()
   await expect(page.getByRole('heading', { name: 'Instrumento sintético · teste' })).toHaveCount(0)
 })
+
+test('personaliza profundidade e retoma uma avaliação modular', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await expect(page.getByRole('link', { name: 'Abrir pesquisa pessoal e consentimento' })).toBeVisible()
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.reload()
+  const scope = 'rdoc-controle-cognitivo'
+  await page.getByLabel('Foco do planejamento').selectOption(scope)
+  await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório HIRS Essential' })).toBeVisible()
+  await page.getByRole('button', { name: /Iniciar Delimitar objetivo/ }).click()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Concluir atividade' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await page.getByRole('button', { name: 'Concluir atividade' }).click()
+  await expect(page.getByText(/1 de 1 protocolos/)).toBeVisible()
+  await page.getByLabel('Área para personalizar').selectOption(scope)
+  await page.getByLabel('Profundidade da área').selectOption('4')
+  await page.getByLabel('Tempo diário em minutos').fill('50')
+  await page.getByLabel('Orçamento diário de esforço').fill('8')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Temporalidade e discordâncias' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Iniciar Delimitar objetivo/ })).toHaveCount(0)
+  await page.getByLabel('Profundidade da área').selectOption('0')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório de área desativada' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})

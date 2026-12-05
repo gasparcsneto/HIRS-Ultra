@@ -38,3 +38,11 @@ migração, rotação de acesso, rejeição de chave ou pasta inválida e
 portabilidade da criação privada. A verificação Gitleaks compara
 diretamente o SHA256 dos bytes ao digest fixado. A etapa de varredura
 continua obrigatória em ambos os eventos.
+
+## Verificação local da migração 0008
+
+O primeiro preflight do HMAA detectou uma asserção desatualizada na
+etapa de recuperação. O banco reportou corretamente o esquema 8 e o
+teste ainda esperava 7. As verificações de backup, restauração e
+recuperação foram atualizadas para exigir o esquema 8. A matriz de
+permissões continua exercitando a rotação de acesso sob os três umasks.

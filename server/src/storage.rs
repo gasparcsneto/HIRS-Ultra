@@ -1,3 +1,4 @@
+pub mod assessment;
 pub mod digital;
 pub mod evidence;
 pub mod personal;
@@ -86,6 +87,7 @@ pub struct Export {
     personal_research: personal::Notebook,
     professional_results: Vec<professional::ExternalResult>,
     evidence_links: Vec<evidence::Link>,
+    assessment: assessment::Export,
 }
 
 #[derive(Debug)]
@@ -225,6 +227,9 @@ impl Store {
         }
         if create && version < 7 {
             tx.execute_batch(include_str!("../migrations/0007_evidence_and_text.sql"))?;
+        }
+        if create && version < 8 {
+            tx.execute_batch(include_str!("../migrations/0008_hmaa.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -337,15 +342,17 @@ impl Store {
         let personal_research = personal::notebook(&tx)?;
         let professional_results = professional::all(&tx)?;
         let evidence_links = evidence::links(&tx, None)?;
+        let assessment = assessment::export(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.6.0",
+            schema_version: "1.7.0",
             consent_events,
             runs,
             digital_sources,
             personal_research,
             professional_results,
             evidence_links,
+            assessment,
         })
     }
 
@@ -360,7 +367,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 7;
+const SCHEMA_VERSION: i64 = 8;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;

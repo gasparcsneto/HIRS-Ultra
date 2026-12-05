@@ -233,3 +233,9 @@ dd { margin: 0; overflow-wrap: anywhere; }
   width: min(28rem, calc(100% - 2rem));
   margin: clamp(2rem, 10vh, 7rem) auto;
 }
+
+.hmaa-activities { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.hmaa-activities li, .hmaa-running { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1rem; }
+.hmaa-running { margin-block: 1rem; }
+.hmaa-running label, .hmaa-report-select { display: grid; gap: 0.4rem; max-width: 34rem; margin-bottom: 1rem; }
+.hmaa-running select, .hmaa-report-select select { min-width: 0; }

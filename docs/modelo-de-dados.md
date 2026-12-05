@@ -143,3 +143,9 @@ exclusão. A exportação 1.6.0 inclui os vínculos e seus metadados
 descritivos. A consulta HIIE requer sessão e consentimento pessoal
 vigente. Planos e exportações conservam os limites de acesso dos
 registros de origem. [Integração de identidade](integracao-identidade.md)
+
+A migração 0008 acrescenta `hmaa_plan` e `hmaa_events` para configuração,
+progresso e desfechos dos protocolos modulares. A referência a um vínculo
+HIIE usa exclusão com `SET NULL`. A exclusão do perfil remove plano e
+histórico em cascata. A exportação 1.7.0 inclui a chave `assessment`.
+[Contratos e critérios do HMAA](hmaa.md)

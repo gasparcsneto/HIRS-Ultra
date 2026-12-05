@@ -1,0 +1,333 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, send } from './api'
+
+type Purpose = 'explorar' | 'acompanhar' | 'estudar'
+type Settings = {
+  level: number
+  overrides: Record<string, number>
+  minutes: number
+  effort: number
+  fatigue: number
+  purpose: Purpose
+  objective: string
+  focus: string | null
+}
+type Scope = {
+  id: string; label: string; kind: string; parents: string[]
+  level: number; links: number; covered: number; candidate_nodes: number
+  protocol_count: number; reused: number; refused: number
+}
+type Level = { id: number; name: string; description: string; minutes: number; effort: number }
+type Activity = {
+  id: string; title: string; level: number; minutes: number; effort: number; route: string
+  instruction: string; edition: string; needs_observation: boolean
+}
+type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
+type Running = {
+  scope: string
+  activity: Activity
+  evidence_options: { id: string; node: string; method: string; context: string; observed_at: string }[]
+}
+type Snapshot = {
+  revision: number
+  settings: Settings
+  levels: Level[]
+  scopes: Scope[]
+  status: string
+  stop_reason: string
+  budget: { remaining_minutes: number; remaining_effort: number }
+  candidates: Candidate[]
+  running: Running | null
+  report: {
+    scope: string
+    level: number
+    observed_nodes: number
+    characteristics: { id: string; label: string }[]
+    provenance: { link_id: string; node: string; method: string; observed_at: string; direction: string }[]
+    timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
+    reused: { activity: Activity; scope: string; happened_at: string; evidence_id: string | null }[]
+  }
+  eligibility: { registered_instruments: number; instruments_allowed: number; criterion: string }
+}
+
+const stopReasons: Record<string, string> = {
+  salve_configuracao: 'Salve a configuração para gerar atividades.',
+  confirme_configuracao: 'Confirme a configuração com o consentimento atual.',
+  em_pausa: 'A investigação está em pausa.',
+  investigacao_interrompida: 'A investigação foi interrompida.',
+  atividade_em_andamento: 'Conclua a atividade atual para receber novas sugestões.',
+  fadiga_alta: 'Sugestões suspensas devido à fadiga alta declarada.',
+  orcamento_insuficiente: 'O saldo do dia é insuficiente para as atividades disponíveis.',
+  sem_atividade_compativel: 'O plano não tem atividades compatíveis neste momento. Você pode mudar o foco ou vincular uma observação contextual no Atlas.',
+}
+
+const reasons: Record<string, string> = {
+  dentro_do_orcamento: 'Cabe no orçamento',
+  atividade_autorizada: 'Atividade autorizada',
+  finalidade_declarada: 'Compatível com a finalidade',
+  lacuna_de_registro: 'Escopo sem vínculos de evidência',
+  evita_repeticao: 'Preserva atividades concluídas',
+  observacao_contextual_disponivel: 'Observação contextual disponível',
+}
+const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', profissional: 'Avaliação externa' }
+
+function dateLabel(value: string) {
+  return value.slice(0, 10).split('-').reverse().join('/')
+}
+
+function scopeOptions(scopes: Scope[], isDisabled?: (id: string) => boolean) {
+  return scopes.map((scope) => (
+    <option key={scope.id} value={scope.id} disabled={isDisabled?.(scope.id)}>
+      {scope.label}{scope.parents.length ? ' · subdomínio' : ''}
+    </option>
+  ))
+}
+
+function disabledScope(id: string, scopes: Scope[], overrides: Settings['overrides']) {
+  const pending = [id]
+  const visited = new Set<string>()
+  for (const entry of pending) {
+    if (visited.has(entry)) continue
+    if (overrides[entry] === 0) return true
+    visited.add(entry)
+    pending.push(...(scopes.find((scope) => scope.id === entry)?.parents ?? []))
+  }
+  return false
+}
+
+export function ModularAssessment() {
+  const [snapshot, setSnapshot] = useState<Snapshot>()
+  const [draft, setDraft] = useState<Settings>()
+  const [editScope, setEditScope] = useState('')
+  const [reportScope, setReportScope] = useState('')
+  const [evidence, setEvidence] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+
+  async function perform(task: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      await task()
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : 'Falha ao acessar as avaliações modulares.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function reload(scope = reportScope, resetDraft = false) {
+    const result = await api<Snapshot>('/personal/hmaa' + (scope ? '?scope=' + encodeURIComponent(scope) : ''))
+    setSnapshot(result)
+    setReportScope(result.report.scope)
+    setEditScope((current) => current || result.report.scope)
+    if (resetDraft) {
+      setDraft(result.settings)
+      setEvidence('')
+    }
+  }
+
+  useEffect(() => { void perform(() => reload('', true)) }, [])
+
+  function update(patch: Partial<Settings>) {
+    setDraft((current) => current && { ...current, ...patch })
+  }
+
+  function preset(level: Level) {
+    update({ level: level.id, minutes: level.minutes, effort: level.effort })
+  }
+
+  function save(event: FormEvent) {
+    event.preventDefault()
+    if (!snapshot || !draft) return
+    void perform(async () => {
+      await send('/personal/hmaa', { revision: snapshot.revision, settings: draft })
+      await reload(draft.focus ?? reportScope, true)
+      setNotice('Configuração salva.')
+    })
+  }
+
+  function operate(action: string, fields: { scope?: string; activity?: string; evidence_id?: string } = {}) {
+    if (!snapshot) return
+    void perform(async () => {
+      await send('/personal/hmaa/operate', { action, revision: snapshot.revision, ...fields })
+      await reload()
+      setEvidence('')
+      setNotice('Progresso atualizado.')
+    })
+  }
+
+  return <>
+    <div className="page-heading">
+      <h1>Avaliações modulares</h1>
+      <p>Escolha a profundidade da sua investigação e acompanhe as atividades autorizadas.</p>
+    </div>
+    {error && <p className="alert" role="alert">{error}</p>}
+    {notice && <p className="notice" role="status">{notice}</p>}
+    {!snapshot || !draft ? (
+      busy ? <p role="status">Carregando avaliações modulares…</p> :
+        <a className="button secondary" href="#pesquisa-pessoal">Abrir pesquisa pessoal e consentimento</a>
+    ) : <>
+      <section className="card panel" aria-labelledby="hmaa-config">
+        <h2 id="hmaa-config">Configuração da investigação</h2>
+        <form onSubmit={save}>
+          <fieldset disabled={busy}>
+            <div className="digital-fields">
+              <label>Perfil de profundidade<select value={draft.level}
+                onChange={(event) => {
+                  const level = snapshot.levels.find((entry) => entry.id === Number(event.target.value))
+                  if (level) preset(level)
+                }}>
+                {snapshot.levels.map((level) => <option key={level.id} value={level.id}>{level.name}</option>)}
+              </select></label>
+              <label>Finalidade<select value={draft.purpose} onChange={(event) => update({ purpose: event.target.value as Purpose })}>
+                <option value="explorar">Explorar uma pergunta</option>
+                <option value="acompanhar">Acompanhar observações</option>
+                <option value="estudar">Estudar métodos e fontes</option>
+              </select></label>
+              <label>Objetivo da investigação<input type="text" maxLength={180} value={draft.objective}
+                onChange={(event) => update({ objective: event.target.value })} /></label>
+              <label>Tempo diário em minutos<input type="number" min={1} max={120} required value={draft.minutes}
+                onChange={(event) => update({ minutes: event.currentTarget.valueAsNumber })} /></label>
+              <label>Orçamento diário de esforço<input type="number" min={1} max={10} required value={draft.effort}
+                onChange={(event) => update({ effort: event.currentTarget.valueAsNumber })} /></label>
+              <label>Fadiga declarada<select value={draft.fatigue} onChange={(event) => update({ fatigue: Number(event.target.value) })}>
+                <option value={0}>Nenhuma</option><option value={1}>Baixa</option>
+                <option value={2}>Moderada</option><option value={3}>Alta</option>
+              </select></label>
+              <label>Foco do planejamento<select value={draft.focus ?? ''} onChange={(event) => update({ focus: event.target.value || null })}>
+                <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
+              </select></label>
+            </div>
+            <p>{snapshot.levels.find((level) => level.id === draft.level)?.description} As preferências por domínio são mantidas ao trocar o perfil.</p>
+            <h3>Profundidade por domínio</h3>
+            <div className="digital-fields">
+              <label>Área para personalizar<select value={editScope} onChange={(event) => setEditScope(event.target.value)}>
+                {scopeOptions(snapshot.scopes)}
+              </select></label>
+              <label>Profundidade da área<select value={draft.overrides[editScope] ?? ''} onChange={(event) => {
+                const overrides = { ...draft.overrides }
+                if (event.target.value === '') delete overrides[editScope]
+                else overrides[editScope] = Number(event.target.value)
+                const focus = draft.focus && disabledScope(draft.focus, snapshot.scopes, overrides) ? null : draft.focus
+                update({ overrides, focus })
+              }}>
+                <option value="">Herdar profundidade</option><option value={0}>Desativar área</option>
+                {snapshot.levels.map((level) => <option key={level.id} value={level.id}>{level.name}</option>)}
+              </select></label>
+            </div>
+            <p>Ao desativar um domínio, seus subdomínios também ficam desativados.</p>
+            <div className="actions">
+              <button className="button" type="submit">Salvar configuração</button>
+              {snapshot.levels[draft.level] && <button className="button secondary" type="button"
+                onClick={() => preset(snapshot.levels[draft.level])}>Selecionar próximo nível</button>}
+            </div>
+          </fieldset>
+        </form>
+      </section>
+      <section className="card panel" aria-labelledby="hmaa-plan">
+        <h2 id="hmaa-plan">Plano de atividades</h2>
+        <p>Saldo de hoje em UTC: {snapshot.budget.remaining_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.</p>
+        {stopReasons[snapshot.stop_reason] && <p>{stopReasons[snapshot.stop_reason]}</p>}
+        <div className="actions">
+          {snapshot.status === 'ativo' && <button className="button secondary" disabled={busy} onClick={() => operate('pausar')}>Pausar investigação</button>}
+          {['pausado', 'interrompido'].includes(snapshot.status) &&
+            <button className="button secondary" disabled={busy} onClick={() => operate('retomar')}>Retomar investigação</button>}
+          {['ativo', 'pausado'].includes(snapshot.status) && <button className="button secondary" disabled={busy}
+            onClick={() => operate('interromper')}>Interromper investigação</button>}
+        </div>
+        {snapshot.running && <RunningActivity running={snapshot.running} scopes={snapshot.scopes}
+          active={snapshot.status === 'ativo'} busy={busy} evidence={evidence} selectEvidence={setEvidence}
+          complete={() => operate('concluir', evidence ? { evidence_id: evidence } : {})} />}
+        {snapshot.candidates.length > 0 && <ul className="hmaa-activities">
+          {snapshot.candidates.map(({ activity, scope, scope_label, reasons: explanation }) => (
+            <li key={scope + activity.id}>
+              <h3>{activity.title}</h3>
+              <p>{scope_label} · {activity.minutes} min · Esforço {activity.effort}</p>
+              <p>{explanation.map((item) => reasons[item]).filter(Boolean).join(' · ')}</p>
+              <div className="actions">
+                <button className="button" disabled={busy} aria-label={`Iniciar ${activity.title} em ${scope_label}`}
+                  onClick={() => operate('iniciar', { scope, activity: activity.id })}>Iniciar</button>
+                <button className="button secondary" disabled={busy} aria-label={`Recusar ${activity.title} em ${scope_label}`}
+                  onClick={() => operate('recusar', { scope, activity: activity.id })}>Recusar</button>
+              </div>
+            </li>
+          ))}
+        </ul>}
+        <p><a href="#planejamento">Consultar o experimento sintético de ganho de informação do ASIE</a></p>
+      </section>
+      <section className="card panel" aria-labelledby="hmaa-report">
+        <label className="hmaa-report-select">Área do relatório<select value={reportScope} disabled={busy}
+          onChange={(event) => { const scope = event.target.value; void perform(() => reload(scope)) }}>
+          {scopeOptions(snapshot.scopes)}
+        </select></label>
+        <AssessmentReport data={snapshot} />
+      </section>
+    </>}
+  </>
+}
+
+function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete }: {
+  running: Running; scopes: Scope[]; active: boolean; busy: boolean
+  evidence: string; selectEvidence: (id: string) => void; complete: () => void
+}) {
+  return <div className="hmaa-running">
+    <h3>Em andamento · {running.activity.title}</h3>
+    <p>{scopes.find((scope) => scope.id === running.scope)?.label}</p>
+    <p>{running.activity.instruction}</p>
+    <p><a href={running.activity.route}>Abrir ambiente da atividade</a></p>
+    {running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
+      onChange={(event) => selectEvidence(event.target.value)}>
+      <option value="">Selecionar observação</option>
+      {running.evidence_options.map((item) => <option key={item.id} value={item.id}>
+        {methods[item.method] ?? item.method} · {item.context} · {dateLabel(item.observed_at)}
+      </option>)}
+    </select></label>}
+    <button className="button" disabled={busy || !active || (running.activity.needs_observation && !evidence)}
+      onClick={complete}>Concluir atividade</button>
+  </div>
+}
+
+function AssessmentReport({ data }: { data: Snapshot }) {
+  const { report, eligibility, levels } = data
+  const scope = data.scopes.find((entry) => entry.id === report.scope)
+  const level = levels.find((entry) => entry.id === report.level)
+  return <>
+    <h2 id="hmaa-report">{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
+    {level && scope ? <>
+      <h3>Objetivo e progresso</h3>
+      {data.settings.objective && <p>{data.settings.objective}</p>}
+      <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
+      <p>O progresso registra atividades. A incerteza psicométrica permanece indeterminada enquanto faltarem medidas validadas.</p>
+      {report.level >= 2 && <>
+        <h3>Cobertura descritiva</h3>
+        <p>{report.observed_nodes} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} vínculos de evidência no escopo.</p>
+        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => <li key={node.id}>{node.label}</li>)}</ul>}
+      </>}
+      {report.level >= 3 && <>
+        <h3>Proveniência e reutilização</h3>
+        {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
+          <li key={source.link_id}>{source.node} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
+        ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
+        {report.reused.length > 0 && <ul>{report.reused.map((record) => (
+          <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)}{record.evidence_id ? ' · observação vinculada' : ''}</li>
+        ))}</ul>}
+      </>}
+      {report.timing && <>
+        <h3>Temporalidade e discordâncias</h3>
+        <p>{report.timing.first && report.timing.last
+          ? `${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}`
+          : 'Sem período observado.'} · {report.timing.contrary} vínculos contrários · {report.timing.inconclusive} inconclusivos.</p>
+        <p>Métodos {report.timing.methods.map((method) => methods[method] ?? method).join(', ') || 'indisponíveis'}. Contextos {report.timing.contexts.join(', ') || 'indisponíveis'}.</p>
+      </>}
+      {report.level === 5 && <>
+        <h3>Elegibilidade e lacunas</h3>
+        <p>{eligibility.instruments_allowed} instrumentos liberados pelo plano de {eligibility.registered_instruments} entradas do registro SIRE.</p>
+        <p>{Math.max(0, scope.candidate_nodes - report.observed_nodes)} características candidatas sem vínculos ativos. {eligibility.criterion}</p>
+        <a href="#catalogo">Consultar o registro de instrumentos</a>
+      </>}
+    </> : <p>Reative a área na configuração para incluí-la na investigação.</p>}
+  </>
+}

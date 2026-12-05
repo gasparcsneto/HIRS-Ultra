@@ -1,0 +1,90 @@
+# Avaliações modulares do HIRS Ultra
+
+O HMAA 1.0 organiza a investigação individual em profundidades cumulativas.
+Cada perfil seleciona um nível inicial e um orçamento diário editável.
+Os 50 macrodomínios e seus subdomínios ativos no Atlas podem herdar
+essa profundidade, receber outra ou ser desativados.
+
+| Nível | Perfil | Atividade incremental disponível | Seção incremental do relatório |
+| --- | --- | --- | --- |
+| 1 | HIRS Essential | Delimitar um objetivo de autorreflexão | Objetivo e progresso |
+| 2 | HIRS Standard | Revisar um vínculo contextual recente do diário ou do DPE | Cobertura descritiva e características com vínculos |
+| 3 | HIRS Advanced | Estudar precisão e identificação no ensaio sintético do HPCL | Proveniência e conclusões reutilizadas |
+| 4 | HIRS Deep | Revisar temporalidade e contexto com o ensaio sintético do DCHIM | Datas, métodos, contextos e discordâncias declaradas |
+| 5 | HIRS Ultra | Auditar fontes e condições de uso no catálogo, SIRE, SKAE e TPAE | Elegibilidade e lacunas |
+
+A tabela descreve os protocolos disponíveis nesta versão. Os níveis
+ampliam o conjunto de opções e as seções dos relatórios. A aplicação
+psicométrica, a estimação de traços e a testagem adaptativa de itens
+dependem de autorização, evidências e calibração apropriadas. As metas
+de instrumentos, itens, características e indicadores do plano diretor
+continuam como metas do programa científico.
+
+## Componentes e dependências
+
+| Motor | Função nesta versão |
+| --- | --- |
+| Assessment Level Engine | Cinco perfis e limites cumulativos no catálogo de protocolos |
+| Modular Domain Engine | Escopos e revisões do HIO. Desativação em qualquer ancestral tem precedência. A opção explícita mais próxima é herdada e empates usam a menor profundidade |
+| Assessment Composition Engine | Seleção por escopo, finalidade, lacunas de registro, profundidade, redundância e custo. Compartilha as regras de orçamento do ASIE |
+| Progressive Assessment Engine | Preferências persistidas, revisão otimista, recusa, pausa, retomada, conclusão e interrupção no servidor |
+| Evidence Reuse Engine | Conclusões compatíveis com escopo e revisão, edição do protocolo, objetivo, finalidade, consentimento e prazo |
+| Assessment Burden Engine | Controle diário em UTC. Iniciar atividade debita a estimativa de minutos e esforço. A declaração de fadiga reduz o saldo de esforço |
+| Coverage Engine | Características candidatas ativas com vínculos HIIE da revisão atual e do consentimento vigente, por escopo do HIO |
+| Stopping Criteria Engine | Uma atividade em andamento, suspensão por pausa, interrupção, fadiga alta, orçamento insuficiente ou falta de opções |
+| Report Depth Engine | Cinco relatórios descritivos cumulativos. Contagem de protocolos concluídos e contagem de características com vínculos têm denominadores diferentes |
+| Scientific Eligibility Engine | Lista fechada de protocolos educacionais, reflexivos e descritivos. A edição de um instrumento requer revisão científica, ética e regulatória própria |
+
+O HMAA lê metadados locais já consentidos do HIIE e suas fontes do
+DPE e do diário. O planejamento usa a finalidade declarada para
+priorizar métodos. A lista apresentada contém até oito opções e sua
+soma cabe no saldo diário. Há preferência por uma opção de cada
+protocolo antes de repetir o mesmo tipo noutra área. A reordenação é
+determinística. A qualidade científica e a elegibilidade são condições
+de inclusão de cada protocolo. O ganho de informação esperado do
+participante permanece indefinido. A demonstração sintética no ASIE
+ilustra seu cálculo com parâmetros conhecidos.
+
+Os ensaios HPCL e DCHIM e os materiais SIRE, SKAE e TPAE abrem nos
+módulos de origem. A conclusão desses estudos é declarada pelo
+participante. Os estudos metodológicos não recebem escores e suas
+conclusões pedagógicas podem aparecer em vários escopos. A revisão
+contextual exige um vínculo HIIE ativo selecionado explicitamente.
+A importação de resultados profissionais continua no fluxo próprio.
+Seus metadados podem aparecer em relatórios, mas o HMAA se abstém de
+reutilizar seus escores sem modelo de medida e equivalência revisados.
+
+A conclusão contextual e sua fonte têm janela de 30 dias. Os demais
+protocolos têm janela de 90 dias para reaproveitar sua conclusão como
+atividade. Essas janelas são parâmetros operacionais desta versão.
+A troca do objetivo ou da finalidade inicia nova revisão de finalidade
+e encerra qualquer atividade aberta. Mudança de foco incompatível ou
+redução de nível também encerra a atividade aberta. A pausa conserva
+essa atividade e a interrupção a encerra. A recusa evita recomendar a
+mesma atividade na mesma área e finalidade. A troca de perfil preserva
+as preferências por área e verifica a elegibilidade de cada conclusão.
+
+## Consentimento e operação
+
+Em **Pesquisa pessoal**, registre o consentimento local. Em
+**Avaliações modulares**, configure o perfil, o foco opcional, as
+profundidades específicas e o orçamento. Salve para obter o plano e inicie
+uma atividade quando desejar. Selecione uma área no relatório para ver
+sua cobertura e as seções que correspondem ao nível escolhido.
+
+A API local usa `GET /api/personal/hmaa?scope=<id>`, `POST /api/personal/hmaa`
+e `POST /api/personal/hmaa/operate`. Alterações carregam a revisão exibida
+e produzem uma nova revisão em transação. A migração SQLCipher
+0008 acrescenta plano e histórico. A exportação local 1.7.0
+inclui a chave `assessment`. A revogação pessoal bloqueia o acesso e
+exige que a configuração seja confirmada após novo consentimento.
+Com a revogação ou exclusão de um vínculo de origem, a referência
+é apagada no HMAA e a conclusão deixa de contar como reutilizável.
+A exclusão do perfil remove o plano e seu histórico.
+
+As verificações HMAA usam uma base sintética e incluem composição
+dentro de orçamento, herança dos 50 macrodomínios, recusa, pausa e
+retomada, conflito de revisões, progressão, alteração de objetivos,
+fadiga, janela temporal, exclusão e restrições de instrumento.
+O teste de interface roda em Chromium desktop e WebKit com perfil
+móvel. O uso físico em MacBook e iPhone permanece a verificar.
