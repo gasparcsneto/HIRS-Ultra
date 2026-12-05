@@ -5,6 +5,7 @@ import {
   ChartNoAxesCombined, Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import { DigitalSources } from './digital'
 import { DchimComparison } from './dchim'
 import { IdentityGraph } from './identity-graph'
 import './style.css'
@@ -12,6 +13,7 @@ import './style.css'
 const navigation = [
   { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
   { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
+  { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
   { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
   { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
   { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
@@ -80,7 +82,7 @@ function App() {
   }
 
   function eraseData() {
-    if (!window.confirm('Excluir todas as execuções e os registros de consentimento deste banco?')) return
+    if (!window.confirm('Excluir execuções, fontes digitais e registros de consentimento deste banco?')) return
     void perform(async () => {
       await api('/data', { method: 'DELETE' })
       await refreshSession()
@@ -118,6 +120,7 @@ function App() {
               {page === 'painel' && <Dashboard foundation={foundation} session={session} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
+              {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DchimComparison />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}
@@ -317,6 +320,7 @@ function Registry({ foundation }: { foundation: Foundation }) {
               <dt>Licença</dt><dd>{entry.license}</dd>
               <dt>SATEPSI</dt><dd>{entry.satepsi.status === 'nao_consultado' ? 'Consulta pendente' : entry.satepsi.status}</dd>
               <dt>Evidência brasileira</dt><dd>{entry.brazilian_validation.evidence.join(' · ')}</dd>
+              {entry.scoring.method && <><dt>Regra publicada</dt><dd>{entry.scoring.method}</dd></>}
               <dt>Incerteza</dt><dd>{entry.scoring.uncertainty}</dd>
             </dl>
           </article>
@@ -353,6 +357,12 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
       <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}>{label}</li>)}</ul>
+      <details className="card panel">
+        <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
+        <ul>{foundation.ontology.nodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
+          <li key={node.id}>{node.label} · {node.kind}</li>
+        )}</ul>
+      </details>
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )
@@ -395,6 +405,12 @@ function Academy({ foundation }: { foundation: Foundation }) {
       </div>
       <ValidationExercise />
       <section className="history">
+        <h2>Biblioteca científica</h2>
+        <ul className="module-list">{foundation.reading.map((entry) => <li className="card" key={entry.url}>
+          <a href={entry.url}>{entry.title}</a><p>{entry.purpose}</p>
+        </li>)}</ul>
+      </section>
+      <section className="history">
         <h2>Módulos tecnológicos</h2>
         <ul className="module-list">
           {foundation.modules.map(({ id, name, stage, scope }) => (
@@ -411,7 +427,7 @@ function Privacy({ session, busy, updateConsent, eraseData }: {
 }) {
   return (
     <>
-      <Heading title="Privacidade">Gerencie os dados sintéticos gravados neste laboratório.</Heading>
+      <Heading title="Privacidade">Gerencie a demonstração sintética e as observações locais autorizadas.</Heading>
       <section className="card panel">
         <h2>Consentimento</h2>
         <p>{session.consent_active ? 'Consentimento ativo. Revogue para impedir novas coletas.' : 'Sem consentimento ativo.'}</p>

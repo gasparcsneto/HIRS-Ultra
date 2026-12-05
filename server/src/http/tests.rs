@@ -343,3 +343,156 @@ async fn atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows() {
         StatusCode::UNPROCESSABLE_ENTITY
     );
 }
+
+#[tokio::test]
+async fn dpe_requires_source_consent_and_never_exports_raw_text() {
+    let root = TempDir::new().unwrap();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let id = "32543c15-0634-47c7-bd8d-85fa896ac661";
+    let raw = "Café café, estrela-azul.";
+    let mut request = json!({
+        "id": id, "channel": "arquivo_txt", "context": "estudo",
+        "consent_version": "1.0.0", "accepted": false,
+        "content": {"kind":"texto","text":raw}
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    request["accepted"] = json!(true);
+    assert_eq!(
+        call(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            HOST,
+            Some("https://fora.example"),
+            request.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    let (status, entry) = local(&router, Method::POST, "/api/dpe/import", request.clone()).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(entry["characters"], raw.chars().count());
+    assert_eq!(entry["words"], 4);
+    assert_eq!(entry["distinct_words"], 4);
+    assert_eq!(entry["evidence_type"], "observacao");
+    assert!(entry["recorded_at"].as_str().unwrap().ends_with('Z'));
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request)
+            .await
+            .0,
+        StatusCode::CONFLICT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["digital_sources"][0]["id"], id);
+    assert!(!export.to_string().contains(raw));
+    drop(router);
+
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let base = format!("/api/dpe/sources/{id}");
+    assert_eq!(
+        local(&router, Method::POST, &format!("{base}/revoke"), json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, after) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;
+    assert!(!after[0]["revoked_at"].is_null());
+    assert!(after[0]["context"].is_null() && after[0]["words"].is_null());
+    assert_eq!(
+        local(&router, Method::DELETE, &base, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/dpe/sources", Value::Null)
+            .await
+            .1,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn digital_import_preserves_absence_without_treating_it_as_zero() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let mut request = json!({
+        "id": "32543c15-0634-47c7-bd8d-85fa896ac661",
+        "channel": "texto_colado", "context":null,
+        "consent_version": "1.0.0", "accepted": true,
+        "content": {"kind":"texto","text":"abc ".repeat(1500)}
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    request["id"] = json!("32543c15-0634-47c7-bd8d-85fa896ac662");
+    request["content"] = json!({"kind":"texto","text":"é".repeat(8193)});
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    request["content"] = json!({"kind":"indisponivel"});
+    let (status, missing) = local(&router, Method::POST, "/api/dpe/import", request).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(missing["missing_reason"], "indisponivel");
+    assert!(missing["characters"].is_null() && missing["words"].is_null());
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/data", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/dpe/sources", Value::Null)
+            .await
+            .1,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn database_upgrade_preserves_original_consent() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let directory = TempDir::new().unwrap();
+    let path = directory.path().join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let connection = rusqlite::Connection::open(&path).unwrap();
+    connection.pragma_update(None, "key", key()).unwrap();
+    connection
+        .execute_batch(include_str!("../../migrations/0001_foundation.sql"))
+        .unwrap();
+    connection
+        .execute(
+            "INSERT INTO consent_events(protocol_version, action) VALUES (?1, 'aceito')",
+            [PROTOCOL_VERSION],
+        )
+        .unwrap();
+    connection.pragma_update(None, "user_version", 1).unwrap();
+    drop(connection);
+
+    let router = app(Store::open(directory.path(), &key()).unwrap(), &directory);
+    let (_, session) = local(&router, Method::GET, "/api/session", Value::Null).await;
+    assert_eq!(session["consent_active"], true);
+    let (status, sources) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(sources, json!([]));
+}

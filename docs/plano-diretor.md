@@ -10,7 +10,7 @@ intraindividual, conforme a pergunta, o contexto e as condições de medida.
 | Subdomínios | Mais de 300 candidatos | Esquema disponível, curadoria pendente |
 | Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema e primeiro construto candidato, curadoria em andamento |
 | Indicadores | Mais de 10.000 potenciais | Esquema disponível, operacionalização pendente |
-| Instrumentos | Mais de 400 registros | Contrato disponível, uma ficha bibliográfica bloqueada para aplicação |
+| Instrumentos | Mais de 400 registros | Contrato disponível, duas fichas bibliográficas bloqueadas para aplicação |
 | Itens | Banco potencial de 30.000 | Desenho de armazenamento pendente de licenças e curadoria |
 
 Essas quantidades descrevem o tamanho planejado dos catálogos. Os catálogos podem
@@ -48,6 +48,7 @@ protocolo reproduzível que os justifiquem.
 | 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
 | 0 · Extensão DPE/DCHIM | Fronteira digital sintética, arquitetura de comparação e baselines gaussianos de nível, contexto e defasagem | Recuperação de parâmetros, validação temporal, diagnóstico preditivo, abstenção e preservação do fluxo da Issue #1 |
 | 0 · Auditoria cumulativa | Verificação de CI por SHA, chave por arquivo privado, backup cifrado, ficha WHO-5, grafo sintético no Atlas, prática na Academy e filtro de estados | Regredir o fluxo original, testar restauração, checar cortes temporais e documentar limites de aplicação |
+| 0 · Consolidação | Histórico de remediação, texto voluntário, curadoria IPIP e estimação da dinâmica escalar | Garantir consentimento por fonte, migração, recuperação sintética e abstenção |
 | 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
 | 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
 | 3 · Modelos | Mensuração hierárquica e espaço de estados de baixa dimensão. Famílias temporais e relacionais adicionais conforme desenho e evidência | Identificabilidade, recuperação, calibração, métricas temporais e ganho demonstrado frente aos baselines |

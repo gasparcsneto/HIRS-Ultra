@@ -1,0 +1,150 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, send, type Foundation } from './api'
+
+type Channel = 'arquivo_txt' | 'texto_colado'
+type Observation = {
+  id: string
+  channel: Channel
+  context: 'estudo' | 'trabalho' | 'cotidiano' | null
+  consent_version: string
+  extractor_version: string
+  recorded_at: string
+  revoked_at: string | null
+  missing_reason: 'indisponivel' | null
+  characters: number | null
+  words: number | null
+  distinct_words: number | null
+}
+const names = { arquivo_txt: 'Arquivo TXT', texto_colado: 'Texto colado' }
+const contexts = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+export function DigitalSources({ protocol }: { protocol: Foundation['digital_consent'] }) {
+  const [channel, setChannel] = useState<Channel>('texto_colado')
+  const [missing, setMissing] = useState(false)
+  const [accepted, setAccepted] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [sources, setSources] = useState<Observation[]>()
+  const [retryId, setRetryId] = useState<string>()
+
+  async function load() {
+    setSources(await api<Observation[]>('/dpe/sources'))
+  }
+  async function perform(action: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    try {
+      await action()
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Falha ao processar a fonte.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  useEffect(() => { void perform(load) }, [])
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const values = new FormData(form)
+    void perform(async () => {
+      let text = String(values.get('text') ?? '')
+      if (!missing && channel === 'arquivo_txt') {
+        const file = values.get('file')
+        if (!(file instanceof File) || file.size < 1 || file.size > protocol.max_bytes) {
+          throw new Error('Escolha um arquivo TXT dentro do limite.')
+        }
+        text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
+      }
+      if (!missing && (text.trim() === '' || new TextEncoder().encode(text).length > protocol.max_bytes)) {
+        throw new Error('Informe um texto não vazio dentro do limite.')
+      }
+      const id = retryId ?? crypto.randomUUID()
+      setRetryId(id)
+      await send('/dpe/import', {
+        id, channel, accepted, consent_version: protocol.version, context: values.get('context') || null,
+        content: missing ? { kind: 'indisponivel' } : { kind: 'texto', text },
+      })
+      form.reset()
+      setAccepted(false)
+      setMissing(false)
+      setRetryId(undefined)
+      await load()
+    })
+  }
+
+  function remove(source: Observation, revoke: boolean) {
+    const action = revoke ? 'Revogar o consentimento e remover as contagens desta fonte?' : 'Excluir o registro desta fonte?'
+    if (!window.confirm(action)) return
+    void perform(async () => {
+      const route = '/dpe/sources/' + source.id
+      await (revoke ? send(route + '/revoke', {}) : api(route, { method: 'DELETE' }))
+      await load()
+    })
+  }
+
+  return <>
+    <div className="heading">
+      <h1>Observações digitais</h1>
+      <p>Importe voluntariamente um texto para observar contagens, contexto declarado e histórico local.</p>
+    </div>
+    {error && <div className="alert" role="alert">{error}</div>}
+    <form className="card panel" onSubmit={submit} onChange={(event) => {
+      setRetryId(undefined)
+      if (!event.target.matches('[name=accepted]')) setAccepted(false)
+    }}>
+      <h2>Registrar fonte</h2>
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Dados da fonte</legend>
+        <label>Origem
+          <select value={channel} onChange={(event) => setChannel(event.target.value as Channel)}>
+            <option value="texto_colado">Texto colado</option><option value="arquivo_txt">Arquivo TXT</option>
+          </select>
+        </label>
+        <label>Contexto declarado
+          <select name="context">
+            <option value="">Sem contexto informado</option>
+            {Object.entries(contexts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label className="checkbox">
+          <input type="checkbox" checked={missing} onChange={(event) => setMissing(event.target.checked)} />
+          Fonte indisponível
+        </label>
+        {!missing && (channel === 'arquivo_txt'
+          ? <label>Arquivo TXT em UTF-8<input type="file" name="file" accept=".txt,text/plain" required /></label>
+          : <label>Texto<textarea name="text" rows={4} autoComplete="off" spellCheck={false} required /></label>)}
+        <p>Limite de {protocol.max_bytes / 1024} KiB por fonte. {protocol.text}</p>
+        <label className="checkbox">
+          <input type="checkbox" name="accepted" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
+          Consentir com o processamento desta fonte
+        </label>
+        <button className="button" disabled={!accepted || busy}>Registrar observação</button>
+      </fieldset>
+    </form>
+    <section className="history">
+      <h2>Fontes registradas</h2>
+      {sources?.length === 0 && <p>Nenhuma fonte registrada.</p>}
+      {sources?.map((source) => <article className="card panel" key={source.id}>
+        <h3>{names[source.channel]}</h3>
+        <p>{date.format(new Date(source.recorded_at))} · Consentimento {source.consent_version} · Método {source.extractor_version}</p>
+        <p className="muted">Fonte {source.id}</p>
+        {source.revoked_at
+          ? <p>Consentimento revogado em {date.format(new Date(source.revoked_at))}.</p>
+          : <>
+            <p>Contexto {source.context ? contexts[source.context] : 'não informado'}.</p>
+            {source.missing_reason ? <p>Texto indisponível. Contagens ausentes.</p> : <dl>
+              <dt>Caracteres</dt><dd>{source.characters}</dd>
+              <dt>Palavras</dt><dd>{source.words}</dd>
+              <dt>Formas distintas</dt><dd>{source.distinct_words}</dd>
+            </dl>}
+          </>}
+        <div className="actions">
+          {!source.revoked_at && <button className="button secondary" disabled={busy} onClick={() => remove(source, true)}>Revogar fonte</button>}
+          <button className="button secondary" disabled={busy} onClick={() => remove(source, false)}>Excluir fonte</button>
+        </div>
+      </article>)}
+    </section>
+  </>
+}

@@ -11,7 +11,7 @@ const SEED: u64 = 831;
 const START_HOLDOUT: usize = 200;
 const TOTAL: usize = 400;
 const Z90: f64 = 1.644_853_626_951_472_2;
-const PARAMETERS: Parameters = Parameters {
+pub(super) const PARAMETERS: Parameters = Parameters {
     reference: 0.4,
     context_effect: 0.75,
     persistence: 0.72,
@@ -38,20 +38,20 @@ pub static DEMO: LazyLock<Report> = LazyLock::new(|| {
 });
 
 #[derive(Clone, Copy, Serialize)]
-struct Parameters {
-    reference: f64,
-    context_effect: f64,
-    persistence: f64,
-    process_sd: f64,
-    measurement_sd: f64,
+pub(super) struct Parameters {
+    pub(super) reference: f64,
+    pub(super) context_effect: f64,
+    pub(super) persistence: f64,
+    pub(super) process_sd: f64,
+    pub(super) measurement_sd: f64,
 }
 
 impl Parameters {
-    fn stationary_variance(self) -> f64 {
+    pub(super) fn stationary_variance(self) -> f64 {
         self.process_sd.powi(2) / (1.0 - self.persistence.powi(2))
     }
 
-    fn contextual_reference(self, context: u8) -> f64 {
+    pub(super) fn contextual_reference(self, context: u8) -> f64 {
         self.reference + self.context_effect * f64::from(context)
     }
 }
@@ -71,22 +71,26 @@ pub struct Report {
     state_rmse: f64,
 }
 
-struct Simulation {
-    signals: Vec<Observation>,
+pub(super) struct Simulation {
+    pub(super) signals: Vec<Observation>,
     true_states: Vec<f64>,
 }
 
 fn simulate(seed: u64) -> Simulation {
+    simulate_with(seed, PARAMETERS, TOTAL)
+}
+
+pub(super) fn simulate_with(seed: u64, parameters: Parameters, total: usize) -> Simulation {
     let mut random = SyntheticRandom(seed);
-    let mut state = PARAMETERS.stationary_variance().sqrt() * random.normal();
-    let mut signals = Vec::with_capacity(TOTAL);
-    let mut true_states = Vec::with_capacity(TOTAL);
-    for tick in 0..TOTAL {
-        state = PARAMETERS.persistence * state + PARAMETERS.process_sd * random.normal();
+    let mut state = parameters.stationary_variance().sqrt() * random.normal();
+    let mut signals = Vec::with_capacity(total);
+    let mut true_states = Vec::with_capacity(total);
+    for tick in 0..total {
+        state = parameters.persistence * state + parameters.process_sd * random.normal();
         let context = u8::from(random.uniform() >= 0.5);
-        let value = PARAMETERS.contextual_reference(context)
+        let value = parameters.contextual_reference(context)
             + state
-            + PARAMETERS.measurement_sd * random.normal();
+            + parameters.measurement_sd * random.normal();
         let signal = if tick % 17 == 5 {
             Signal::SimulatedMissing
         } else {
@@ -105,25 +109,27 @@ fn simulate(seed: u64) -> Simulation {
     }
 }
 
-struct Filter {
+pub(super) struct Filter {
+    parameters: Parameters,
     mean: f64,
     variance: f64,
 }
 
 impl Filter {
-    fn new() -> Self {
+    pub(super) fn new(parameters: Parameters) -> Self {
         Self {
+            parameters,
             mean: 0.0,
-            variance: PARAMETERS.stationary_variance(),
+            variance: parameters.stationary_variance(),
         }
     }
 
-    fn one_step(&mut self, signal: Observation) -> (f64, f64) {
-        self.mean *= PARAMETERS.persistence;
-        self.variance =
-            PARAMETERS.persistence.powi(2) * self.variance + PARAMETERS.process_sd.powi(2);
-        let mean = PARAMETERS.contextual_reference(signal.context) + self.mean;
-        let variance = self.variance + PARAMETERS.measurement_sd.powi(2);
+    pub(super) fn one_step(&mut self, signal: Observation) -> (f64, f64) {
+        self.mean *= self.parameters.persistence;
+        self.variance = self.parameters.persistence.powi(2) * self.variance
+            + self.parameters.process_sd.powi(2);
+        let mean = self.parameters.contextual_reference(signal.context) + self.mean;
+        let variance = self.variance + self.parameters.measurement_sd.powi(2);
         if let Signal::Observed(value) = signal.signal {
             let gain = self.variance / variance;
             self.mean += gain * (value - mean);
@@ -160,7 +166,7 @@ impl Errors {
 }
 
 fn compare(simulation: &Simulation) -> (Metrics, Metrics, usize, f64) {
-    let mut filter = Filter::new();
+    let mut filter = Filter::new(PARAMETERS);
     let mut reference_errors = Errors::default();
     let mut filter_errors = Errors::default();
     let mut observed = 0;
@@ -199,7 +205,7 @@ mod tests {
 
     #[test]
     fn recursion_preserves_predictive_uncertainty_at_a_gap() {
-        let mut filter = Filter::new();
+        let mut filter = Filter::new(PARAMETERS);
         let first = Observation {
             tick: 0,
             context: 0,
@@ -231,8 +237,8 @@ mod tests {
 
     #[test]
     fn prediction_precedes_the_observation_used_for_update() {
-        let mut normal = Filter::new();
-        let mut changed = Filter::new();
+        let mut normal = Filter::new(PARAMETERS);
+        let mut changed = Filter::new(PARAMETERS);
         let observation = Observation {
             tick: 0,
             context: 1,

@@ -140,6 +140,73 @@ function StateSpaceComparison() {
   )
 }
 
+type EstimateInterval = { mean: number; lower: number; upper: number }
+interface EstimatedReport {
+  seed: number
+  train_end_exclusive: number
+  holdout_end_exclusive: number
+  result: { status: 'abstencao'; reason: string }
+    | { status: 'avaliado'; estimate: {
+        persistence: EstimateInterval
+        process_sd: EstimateInterval
+        measurement_sd: EstimateInterval
+        observed: number
+        reference: Metrics
+        dynamic: Metrics
+      } }
+}
+
+function EstimatedStates() {
+  const [report, setReport] = useState<EstimatedReport>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function load() {
+    setBusy(true)
+    setError('')
+    try {
+      setReport(await api<EstimatedReport>('/research/estimated-state-demo'))
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Experimento indisponível.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  const result = report?.result
+  const labels = {
+    persistence: 'Persistência temporal',
+    process_sd: 'Desvio do processo',
+    measurement_sd: 'Desvio da medida',
+  } as const
+
+  return <section className="history">
+    <h2>Estimação da dinâmica</h2>
+    <p className="comparison-note">O experimento estima persistência e separa as duas fontes de ruído usando uma série sintética. O efeito contextual continua fixado.</p>
+    {!report && <button className="button secondary" disabled={busy} onClick={load}>Consultar ajuste bayesiano</button>}
+    {error && <p className="alert" role="alert">{error}</p>}
+    {report && <div className="card panel">
+      <p>Avaliação entre {report.train_end_exclusive} e {report.holdout_end_exclusive - 1} · Semente {report.seed}</p>
+      {result?.status === 'abstencao' && <p role="status">Abstenção. {result.reason === 'dinamica_nao_identificavel'
+        ? 'A série não distingue adequadamente a dinâmica e o erro.'
+        : 'O suporte temporal é insuficiente.'}</p>}
+      {result?.status === 'avaliado' && <>
+        <h3>Parâmetros estimados e intervalos de 90%</h3>
+        <dl>{Object.entries(labels).map(([key, label]) => {
+          const interval = result.estimate[key as keyof typeof labels]
+          return <div className="parameter-row" key={key}><dt>{label}</dt>
+            <dd>{numeric.format(interval.mean)} [{numeric.format(interval.lower)}, {numeric.format(interval.upper)}]</dd></div>
+        })}</dl>
+        <h3>Previsão fora da amostra</h3>
+        <p>{result.estimate.observed} medidas avaliadas. A cobertura usa um intervalo aproximado de 90%.</p>
+        <dl>
+          <dt>Referência sem memória</dt><dd><MetricLine metrics={result.estimate.reference} /></dd>
+          <dt>Modelo com dinâmica estimada</dt><dd><MetricLine metrics={result.estimate.dynamic} /></dd>
+        </dl>
+      </>}
+    </div>}
+  </section>
+}
+
 function MetricLine({ metrics }: { metrics: Metrics }) {
   return <>RMSE {numeric.format(metrics.rmse)} · Log densidade {numeric.format(metrics.mean_log_predictive_density)} · Cobertura {percent.format(metrics.coverage)}</>
 }
@@ -231,6 +298,7 @@ export function DchimComparison() {
         </section>
       </>}
       <StateSpaceComparison />
+      <EstimatedStates />
     </>
   )
 }

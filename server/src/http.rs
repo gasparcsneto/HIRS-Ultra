@@ -5,7 +5,7 @@ use std::{
 
 use axum::{
     Json, Router,
-    extract::{DefaultBodyLimit, Query, Request, State, rejection::JsonRejection},
+    extract::{DefaultBodyLimit, Path, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -18,7 +18,7 @@ use url::Url;
 
 use crate::{
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
-    storage::{Report, Session, StartupResult, Store, StoreError, Submission},
+    storage::{Report, Session, StartupResult, Store, StoreError, Submission, digital},
 };
 
 type Database = Arc<Mutex<Store>>;
@@ -54,7 +54,15 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/identity-graph", get(identity_graph))
         .route("/research/state-space-demo", get(state_space_demo))
+        .route("/research/estimated-state-demo", get(estimated_state_demo))
         .route("/session", get(session))
+        .route("/dpe/sources", get(digital_sources))
+        .route("/dpe/sources/{id}", delete(delete_source))
+        .route("/dpe/sources/{id}/revoke", post(revoke_source))
+        .route(
+            "/dpe/import",
+            post(import_text).layer(DefaultBodyLimit::max(100 * 1024)),
+        )
         .route("/consent", post(consent))
         .route("/questionnaire", get(questionnaire))
         .route("/runs", post(submit))
@@ -165,12 +173,68 @@ async fn foundation() -> Json<Value> {
         "registry": &*catalog::REGISTRY,
         "ontology": &*catalog::ONTOLOGY,
         "modules": &*catalog::MODULES,
-        "curriculum": &*catalog::CURRICULUM
+        "curriculum": &*catalog::CURRICULUM,
+        "reading": &*catalog::READING,
+        "digital_consent": &*digital::CONSENT
     }))
+}
+
+async fn digital_sources(
+    State(db): State<Database>,
+) -> Result<Json<Vec<digital::Observation>>, ApiError> {
+    database(db, |store| Ok(Json(store.digital_sources()?))).await
+}
+
+async fn import_text(
+    State(db): State<Database>,
+    body: Result<Json<digital::Import>, JsonRejection>,
+) -> Result<(StatusCode, Json<digital::Observation>), ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| match store.import_text(request) {
+        Ok(observation) => Ok((StatusCode::CREATED, Json(observation))),
+        Err(StoreError::InvalidSubmission) => Err(ApiError(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Fonte ou tamanho do texto inválido.",
+        )),
+        Err(StoreError::Conflict) => Err(ApiError(
+            StatusCode::CONFLICT,
+            "A fonte já foi registrada. Consulte o histórico.",
+        )),
+        Err(other) => Err(other.into()),
+    })
+    .await
+}
+
+async fn revoke_source(
+    State(db): State<Database>,
+    Path(id): Path<uuid::Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        if !store.revoke_source(id)? {
+            return Err(ApiError(StatusCode::NOT_FOUND, "Fonte não encontrada."));
+        }
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn delete_source(
+    State(db): State<Database>,
+    Path(id): Path<uuid::Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.delete_source(id)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
 }
 
 async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {
     Json(&crate::research::DEMO)
+}
+
+async fn estimated_state_demo() -> Json<&'static crate::research::estimated::Report> {
+    Json(&crate::research::estimated::DEMO)
 }
 
 async fn state_space_demo() -> Json<&'static crate::research::state_space::Report> {
