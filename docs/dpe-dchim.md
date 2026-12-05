@@ -61,9 +61,15 @@ A arquitetura permite famílias com contrato comum de ajuste, previsão,
 abstenção e relatório. Cada família especifica a janela de treino, covariáveis
 disponíveis no instante de previsão, escala e âncoras, regularização, estrutura
 de erro, teste de identificabilidade, métricas e metadados de reprodução.
-Um modelo futuro pode consumir relações versionadas do grafo depois que forem
-definidas suas implicações para previsão e identificabilidade. Na primeira
-fatia, a interface comum compara modelos observáveis de pequena dimensão.
+O contrato executável compartilha métricas, previsão e abstenção
+entre famílias. Um campo tipado carrega os diagnósticos específicos de cada
+família. Coeficientes gaussianos, transformação da defasagem e posto do desenho
+ficam nesse campo. Um modelo futuro pode consumir relações versionadas do
+grafo depois que forem definidas suas implicações para previsão e
+identificabilidade. A resolução temporal desse grafo deverá conferir
+simultaneamente a vigência da relação e quando a informação se tornou disponível
+ao modelo. Na primeira fatia, a interface comum compara modelos observáveis
+de pequena dimensão.
 
 ## Critérios de aceitação por etapa
 

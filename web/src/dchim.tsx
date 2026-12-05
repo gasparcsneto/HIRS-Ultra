@@ -28,15 +28,18 @@ type ModelResult = { id: string; version: string } & (
   | {
     status: 'avaliado'
     fit: {
-      coefficients: { id: string; mean: number; lower: number; upper: number; prior_precision: number }[]
-      lag_scaling: { mean: number; sd: number } | null
-      design_singular_ratio: number
       metrics: { rmse: number; mean_log_predictive_density: number; coverage: number }
       last_forecast: { tick: number; observed: number; mean: number; lower: number; upper: number }
-      posterior_predictive_check: {
-        draws: number
-        seed: number
-        fraction_replicated_at_least_observed: number
+      diagnostics: {
+        kind: 'gaussian_linear'
+        coefficients: { id: string; mean: number; lower: number; upper: number; prior_precision: number }[]
+        lag_scaling: { mean: number; sd: number } | null
+        design_singular_ratio: number
+        posterior_predictive_check: {
+          draws: number
+          seed: number
+          fraction_replicated_at_least_observed: number
+        }
       }
     }
   }
@@ -70,6 +73,7 @@ function ModelCard({ model, level }: { model: ModelResult; level: number }) {
   }
   const { fit } = model
   const forecast = fit.last_forecast
+  const diagnostics = fit.diagnostics
   return (
     <article className="card panel">
       <h3>{name}</h3>
@@ -80,18 +84,18 @@ function ModelCard({ model, level }: { model: ModelResult; level: number }) {
       </dl>
       <details>
         <summary>Parâmetros e diagnóstico</summary>
-        <p>Versão {model.version} · Razão entre os valores singulares extremos {numeric.format(fit.design_singular_ratio)}</p>
-        <ul className="model-coefficients">{fit.coefficients.map((coefficient) => (
+        <p>Versão {model.version} · Razão entre os valores singulares extremos {numeric.format(diagnostics.design_singular_ratio)}</p>
+        <ul className="model-coefficients">{diagnostics.coefficients.map((coefficient) => (
           <li key={coefficient.id}>
             <strong>{coefficients[coefficient.id] ?? coefficient.id}</strong>{' '}
             {numeric.format(coefficient.mean)}, intervalo de {percent.format(level)} [{numeric.format(coefficient.lower)}, {numeric.format(coefficient.upper)}].
             {' '}Precisão da prior {numeric.format(coefficient.prior_precision)}.
           </li>
         ))}</ul>
-        {fit.lag_scaling && <p>Escala da defasagem no treino. Média {numeric.format(fit.lag_scaling.mean)} · Desvio {numeric.format(fit.lag_scaling.sd)}</p>}
+        {diagnostics.lag_scaling && <p>Escala da defasagem no treino. Média {numeric.format(diagnostics.lag_scaling.mean)} · Desvio {numeric.format(diagnostics.lag_scaling.sd)}</p>}
         <p>No instante {forecast.tick}, o valor observado foi {numeric.format(forecast.observed)}. A previsão foi {numeric.format(forecast.mean)}, com intervalo preditivo de {percent.format(level)} [{numeric.format(forecast.lower)}, {numeric.format(forecast.upper)}].</p>
-        <p>Em {percent.format(fit.posterior_predictive_check.fraction_replicated_at_least_observed)} das réplicas, a discrepância de resíduos no treino atingiu ou superou a observada.
-          {' '}{fit.posterior_predictive_check.draws} sorteios, semente {fit.posterior_predictive_check.seed}.</p>
+        <p>Em {percent.format(diagnostics.posterior_predictive_check.fraction_replicated_at_least_observed)} das réplicas, a discrepância de resíduos no treino atingiu ou superou a observada.
+          {' '}{diagnostics.posterior_predictive_check.draws} sorteios, semente {diagnostics.posterior_predictive_check.seed}.</p>
       </details>
     </article>
   )

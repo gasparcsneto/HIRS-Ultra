@@ -1,8 +1,8 @@
 use nalgebra::{DMatrix, DVector};
+use serde::Serialize;
 
 use super::{
-    Abstention, Coefficient, Fit, Forecast, LagScaling, MIN_CONTEXT_GROUP, Metrics, Model,
-    PredictiveCheck,
+    Abstention, Fit, Forecast, MIN_CONTEXT_GROUP, Metrics, Model, ModelDiagnostics,
     dpe::{NOISE_SD, Row, Split, SyntheticRandom},
 };
 
@@ -101,14 +101,47 @@ impl Model for Gaussian {
             return Err(Abstention::FalhaNumerica);
         }
         Ok(Fit {
-            coefficients,
-            lag_scaling: design.lag,
-            design_singular_ratio: ratio,
             metrics,
             last_forecast,
-            posterior_predictive_check: posterior.check(&x, &target)?,
+            diagnostics: ModelDiagnostics::GaussianLinear(Diagnostics {
+                coefficients,
+                lag_scaling: design.lag,
+                design_singular_ratio: ratio,
+                posterior_predictive_check: posterior.check(&x, &target)?,
+            }),
         })
     }
+}
+
+#[derive(Debug, Serialize)]
+pub(super) struct Diagnostics {
+    pub(super) coefficients: Vec<Coefficient>,
+    pub(super) lag_scaling: Option<LagScaling>,
+    design_singular_ratio: f64,
+    pub(super) posterior_predictive_check: PredictiveCheck,
+}
+
+#[derive(Debug, Serialize)]
+pub(super) struct Coefficient {
+    id: &'static str,
+    pub(super) mean: f64,
+    pub(super) lower: f64,
+    pub(super) upper: f64,
+    prior_precision: f64,
+}
+
+#[derive(Clone, Copy, Debug, Serialize)]
+pub(super) struct LagScaling {
+    pub(super) mean: f64,
+    pub(super) sd: f64,
+}
+
+#[derive(Debug, Serialize)]
+pub(super) struct PredictiveCheck {
+    pub(super) draws: usize,
+    seed: u64,
+    discrepancy: &'static str,
+    pub(super) fraction_replicated_at_least_observed: f64,
 }
 
 struct Design {

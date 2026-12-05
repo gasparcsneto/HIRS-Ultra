@@ -14,6 +14,11 @@ fn series_with(len: usize, value: impl Fn(usize) -> f64) -> Vec<Observation> {
         .collect()
 }
 
+fn gaussian_diagnostics(fit: &Fit) -> &gaussian::Diagnostics {
+    let ModelDiagnostics::GaussianLinear(details) = &fit.diagnostics;
+    details
+}
+
 fn reason(model: Gaussian, split: &Split) -> Abstention {
     match model.compare(split).outcome {
         Outcome::Abstencao { reason } => reason,
@@ -92,25 +97,26 @@ fn fit_and_scaling_are_invariant_to_future_targets() {
         .evaluate(&dpe::split(&series, TRAINING_END).unwrap())
         .unwrap();
     let intervals = |fit: &Fit| {
-        fit.coefficients
+        gaussian_diagnostics(fit)
+            .coefficients
             .iter()
             .map(|c| (c.mean, c.lower, c.upper))
             .collect::<Vec<_>>()
     };
     assert_eq!(intervals(&before), intervals(&after));
     assert_eq!(
-        before.lag_scaling.unwrap().mean,
-        after.lag_scaling.unwrap().mean
+        gaussian_diagnostics(&before).lag_scaling.unwrap().mean,
+        gaussian_diagnostics(&after).lag_scaling.unwrap().mean
     );
     assert_eq!(
-        before.lag_scaling.unwrap().sd,
-        after.lag_scaling.unwrap().sd
+        gaussian_diagnostics(&before).lag_scaling.unwrap().sd,
+        gaussian_diagnostics(&after).lag_scaling.unwrap().sd
     );
     assert_eq!(
-        before
+        gaussian_diagnostics(&before)
             .posterior_predictive_check
             .fraction_replicated_at_least_observed,
-        after
+        gaussian_diagnostics(&after)
             .posterior_predictive_check
             .fraction_replicated_at_least_observed
     );
@@ -126,9 +132,10 @@ fn recovers_context_and_lag_and_predicts_on_unseen_ticks() {
         let mean = Gaussian::Mean.evaluate(&split).unwrap();
         let context = Gaussian::Context.evaluate(&split).unwrap();
         let lag = Gaussian::ContextLag.evaluate(&split).unwrap();
-        let scale = lag.lag_scaling.unwrap();
-        let context_estimate = lag.coefficients[1].mean;
-        let lag_estimate = lag.coefficients[2].mean / scale.sd;
+        let diagnostics = gaussian_diagnostics(&lag);
+        let scale = diagnostics.lag_scaling.unwrap();
+        let context_estimate = diagnostics.coefficients[1].mean;
+        let lag_estimate = diagnostics.coefficients[2].mean / scale.sd;
         assert!(
             (context_estimate - dpe::CONTEXT_EFFECT).abs() < 0.25,
             "{seed}: {context_estimate}"
@@ -154,10 +161,10 @@ fn recovers_context_and_lag_and_predicts_on_unseen_ticks() {
             assert!(forecast.lower < forecast.mean && forecast.mean < forecast.upper);
         }
         average_coverage += lag.metrics.coverage / seeds.len() as f64;
-        for coefficient in lag.coefficients {
+        for coefficient in &diagnostics.coefficients {
             assert!(coefficient.lower < coefficient.mean && coefficient.mean < coefficient.upper);
         }
-        let ppc = lag.posterior_predictive_check;
+        let ppc = &diagnostics.posterior_predictive_check;
         assert!(ppc.draws > 0);
         assert!((0.0..=1.0).contains(&ppc.fraction_replicated_at_least_observed));
     }
@@ -174,7 +181,7 @@ fn mean_posterior_and_predictive_interval_match_closed_form() {
     let information = split.training.len() as f64 / dpe::NOISE_SD.powi(2);
     let posterior_variance = 1.0 / (information + 0.25);
     let posterior_mean = 2.0 * information * posterior_variance;
-    let coefficient = &fit.coefficients[0];
+    let coefficient = &gaussian_diagnostics(&fit).coefficients[0];
     let z90 = 1.644_853_626_951_472_2;
     assert!((coefficient.mean - posterior_mean).abs() < 1e-12);
     assert!((coefficient.upper - posterior_mean - z90 * posterior_variance.sqrt()).abs() < 1e-12);

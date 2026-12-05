@@ -281,6 +281,10 @@ async fn dchim_comparison_only_reads_synthetic_data() {
     assert_eq!(report["models"].as_array().unwrap().len(), 3);
     assert_eq!(report["models"][2]["status"], "avaliado");
     assert_eq!(
+        report["models"][2]["fit"]["diagnostics"]["kind"],
+        "gaussian_linear"
+    );
+    assert_eq!(
         report["holdout"]["start"],
         report["training"]["end_exclusive"]
     );

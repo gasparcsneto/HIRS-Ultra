@@ -116,27 +116,16 @@ enum Abstention {
 
 #[derive(Debug, Serialize)]
 struct Fit {
-    coefficients: Vec<Coefficient>,
-    lag_scaling: Option<LagScaling>,
-    design_singular_ratio: f64,
     metrics: Metrics,
     last_forecast: Forecast,
-    posterior_predictive_check: PredictiveCheck,
+    diagnostics: ModelDiagnostics,
 }
 
+// Diagnostic payloads can evolve independently of the shared comparison envelope.
 #[derive(Debug, Serialize)]
-struct Coefficient {
-    id: &'static str,
-    mean: f64,
-    lower: f64,
-    upper: f64,
-    prior_precision: f64,
-}
-
-#[derive(Clone, Copy, Debug, Serialize)]
-struct LagScaling {
-    mean: f64,
-    sd: f64,
+#[serde(tag = "kind", rename_all = "snake_case")]
+enum ModelDiagnostics {
+    GaussianLinear(gaussian::Diagnostics),
 }
 
 #[derive(Debug, Serialize)]
@@ -153,14 +142,6 @@ struct Forecast {
     mean: f64,
     lower: f64,
     upper: f64,
-}
-
-#[derive(Debug, Serialize)]
-struct PredictiveCheck {
-    draws: usize,
-    seed: u64,
-    discrepancy: &'static str,
-    fraction_replicated_at_least_observed: f64,
 }
 
 #[cfg(test)]
