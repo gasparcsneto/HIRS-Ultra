@@ -307,3 +307,31 @@ de variação contextual. A calibração corresponde ao modelo e aos parâmetros
 simulados. A transferência para dinâmicas, ruídos, dados ausentes ou
 contextos diferentes exige ensaios próprios, além dos experimentos de
 espaço de estados já preservados nesta revisão.
+
+## Transição dependente do contexto
+
+O primeiro ensaio de coeficiente variante usa
+`y[t+1] = φ[c[t]] y[t] + ε[t]`, com `ε ~ N(0,1)`. O estado é observado
+em escala conhecida e o contexto é binário e exógeno no simulador.
+A referência usa um único `φ`, e a alternativa um por contexto.
+A grade `[-0,95, 0,95]` em passos de 0,05 garante estabilidade em cada
+passo e sob alternância. Os priors gaussianos truncados na grade,
+com desvio 0,45 e 0,75, regularizam a persistência.
+
+Observações ausentes suspendem a avaliação dos pares que cruzam a lacuna.
+Treino usa os instantes anteriores a 280. O teste usa o período posterior
+e pontua cada previsão antes de atualizar o ajuste. A log-densidade integra
+os pesos completos da grade. Estimativas e intervalos são congelados
+no fim do treino. Exigem-se 30 pares válidos por contexto com energia
+`Σ y[t]² ≥ 10` em cada grupo e 30 pares no teste. Para favorecer a
+transição contextual, o ganho médio precisa superar 0,01 nats nos dois
+priors. Se faltar suporte ou consistência, o ensaio se abstém.
+
+O desenho usa um coeficiente bilinear escalar na interação entre estado
+e contexto. A extensão para matrizes depende de âncoras de medida e
+identificação, estabilidade sob sequências de contextos, recuperação e
+projeções dimensionais. Dynamic Factor Models, regimes latentes, modelos em
+tempo contínuo, processos gaussianos, MTMM dinâmico e redes bayesianas
+esparsas continuam condicionados a evidência incremental. Os ensaios
+anteriores de SBC, BMA, stacking, previsões e recuperação continuam
+disponíveis.

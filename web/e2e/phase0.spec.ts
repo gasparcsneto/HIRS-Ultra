@@ -1,5 +1,28 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test as anonymous, type Page } from '@playwright/test'
+
+const test = anonymous.extend({
+  request: async ({ page }, use) => { await use(page.request) },
+})
+
+test.beforeEach(async ({ request, baseURL }) => {
+  const response = await request.post('/api/auth/login', {
+    headers: { Origin: baseURL! }, data: { secret: process.env.HIRS_E2E_ACCESS },
+  })
+  expect(response.status()).toBe(204)
+})
+
+anonymous('protege leituras e encerra a sessão local', async ({ page }) => {
+  expect((await page.request.get('/api/export')).status()).toBe(401)
+  await page.goto('/')
+  await page.getByLabel('Chave de acesso local').fill(process.env.HIRS_E2E_ACCESS!)
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await expect(page.getByRole('navigation')).toBeVisible()
+  expect((await page.request.get('/api/export')).status()).toBe(200)
+  await page.getByRole('button', { name: 'Sair', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Acesso ao HIRS Ultra' })).toBeVisible()
+  expect((await page.request.get('/api/export')).status()).toBe(401)
+})
 
 async function visit(page: Page, link: string) {
   await page.getByRole('navigation').getByRole('link', { name: link, exact: true }).click()
@@ -202,7 +225,7 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   await page.getByRole('combobox', { name: 'Origem' }).selectOption('arquivo_json')
   await page.getByLabel('Arquivo JSON em UTF-8').setInputFiles({
     name: 'sintetico.json', mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify([{ texto: 'Marca sintética isolada' }, { texto: 'isolada' }])),
+    buffer: Buffer.from(JSON.stringify([{ texto: 'Marca sintética isolada' }, { texto: 'isolada!' }])),
   })
   await page.getByRole('combobox', { name: 'Tema declarado' }).selectOption('aprendizagem')
   await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
@@ -216,6 +239,7 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   const exported = await request.get('/api/export')
   const data = await exported.json()
   expect(data.digital_sources[0].document_units).toBe(2)
+  expect(data.digital_sources[0].punctuation_marks).toBe(1)
   expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
 })
 
@@ -223,8 +247,13 @@ test('compara escolhas de planejamento e abstenção na calibração', async ({ 
   await page.goto('/')
   await visit(page, 'Planejamento adaptativo')
   await expect(page.getByText('Observação repetida', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Recusar plano' }).click()
+  await expect(page.getByText('Plano sintético recusado.')).toBeVisible()
   await page.getByRole('combobox', { name: 'Preferência e orçamento' }).selectOption('preferencia_b')
   await expect(page.getByText('Experimento de alternância', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Aceitar plano sintético' }).click()
+  await page.getByRole('button', { name: 'Interromper ensaio' }).click()
+  await expect(page.getByText('Ensaio interrompido a pedido do participante.')).toBeVisible()
   await page.getByRole('combobox', { name: 'Preferência e orçamento' }).selectOption('tempo_insuficiente')
   await expect(page.getByText('Nenhuma atividade elegível', { exact: false })).toBeVisible()
   await visit(page, 'Comparação de modelos')
@@ -232,4 +261,29 @@ test('compara escolhas de planejamento e abstenção na calibração', async ({ 
   await expect(page.getByText('Postos da calibração em cinco classes', { exact: false })).toBeVisible()
   await page.getByText('Sem variação contextual', { exact: true }).click()
   await expect(page.getByText('Abstenção por falta de variação contextual', { exact: false })).toHaveCount(8)
+  await page.getByRole('button', { name: 'Consultar transições contextuais' }).click()
+  await page.getByText('Contexto sem suporte', { exact: true }).click()
+  await expect(page.getByText('Abstenção por suporte insuficiente', { exact: false })).toHaveCount(6)
+})
+
+test('importa um resultado externo com origem declarada e permite exclusão', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByLabel('Arquivo de resultado JSON').setInputFiles({
+    name: 'resultado-sintetico.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+      instrument: 'Instrumento sintético', edition: 'teste', measure: 'Contagem', reported_value: 3,
+      unit: 'unidades', assessed_on: '2026-02-02', professional_reference: 'Referência sintética',
+    })),
+  })
+  await page.getByRole('checkbox', { name: 'Autorizo o armazenamento local cifrado deste resultado' }).check()
+  await page.getByRole('button', { name: 'Importar resultado', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Instrumento sintético · teste' })).toBeVisible()
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir resultado' }).click()
+  await expect(page.getByRole('heading', { name: 'Instrumento sintético · teste' })).toHaveCount(0)
 })

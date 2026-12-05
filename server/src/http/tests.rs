@@ -25,6 +25,7 @@ fn app(store: Store, dir: &TempDir) -> Router {
         Arc::new(store.into()),
         Origin::parse(None, 3000).unwrap(),
         dir.path().join("web"),
+        Access::fixture(false),
     )
 }
 
@@ -39,7 +40,15 @@ async fn call(
     let mut request = Request::builder()
         .method(method)
         .uri(path)
-        .header(header::HOST, host);
+        .header(header::HOST, host)
+        .header(
+            header::COOKIE,
+            format!(
+                "{}hirs_session={}",
+                if host == HOST { "" } else { "__Host-" },
+                auth::test_token()
+            ),
+        );
     if let Some(origin) = origin {
         request = request.header(header::ORIGIN, origin);
     }
@@ -766,7 +775,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 4);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 5);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -774,7 +783,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 4);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 5);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -828,6 +837,7 @@ async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes(
         Arc::new(store.into()),
         Origin::parse(Some("https://laboratorio.example"), 3000).unwrap(),
         root.path().join("web"),
+        Access::fixture(true),
     );
     assert_eq!(
         call(
@@ -868,4 +878,184 @@ async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes(
         .0,
         StatusCode::NO_CONTENT
     );
+}
+
+#[tokio::test]
+async fn owner_login_requires_origin_and_clears_server_session_on_logout() {
+    let root = TempDir::new().unwrap();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let origin = "https://laboratorio.example";
+    let app = router(
+        Arc::new(store.into()),
+        Origin::parse(Some(origin), 3000).unwrap(),
+        root.path().join("web"),
+        Access::new(zeroize::Zeroizing::new("23".repeat(32)), true),
+    );
+    let request = |method: Method,
+                   path: &'static str,
+                   body: Value,
+                   site: &'static str,
+                   cookie: Option<String>| {
+        let mut request = Request::builder()
+            .method(method)
+            .uri(path)
+            .header(header::HOST, "laboratorio.example")
+            .header(header::ORIGIN, site)
+            .header(header::CONTENT_TYPE, "application/json");
+        if let Some(cookie) = cookie {
+            request = request.header(header::COOKIE, cookie);
+        }
+        app.clone()
+            .oneshot(request.body(Body::from(body.to_string())).unwrap())
+    };
+    assert_eq!(
+        request(Method::GET, "/api/export", Value::Null, origin, None)
+            .await
+            .unwrap()
+            .status(),
+        StatusCode::UNAUTHORIZED
+    );
+    let credentials = json!({"secret": "23".repeat(32)});
+    assert_eq!(
+        request(
+            Method::POST,
+            "/api/auth/login",
+            credentials.clone(),
+            "https://outro.example",
+            None
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::FORBIDDEN
+    );
+    let logged = request(Method::POST, "/api/auth/login", credentials, origin, None)
+        .await
+        .unwrap();
+    assert_eq!(logged.status(), StatusCode::NO_CONTENT);
+    let set_cookie = logged.headers()[header::SET_COOKIE].to_str().unwrap();
+    assert!(set_cookie.starts_with("__Host-hirs_session="));
+    for attribute in ["; Secure", "; HttpOnly", "; SameSite=Strict", "; Path=/"] {
+        assert!(set_cookie.contains(attribute));
+    }
+    let cookie = Some(set_cookie.split(';').next().unwrap().to_string());
+    assert_eq!(
+        request(
+            Method::GET,
+            "/api/export",
+            Value::Null,
+            origin,
+            cookie.clone()
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::OK
+    );
+    assert_eq!(
+        request(
+            Method::POST,
+            "/api/auth/logout",
+            json!({}),
+            origin,
+            cookie.clone()
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        request(Method::DELETE, "/api/data", Value::Null, origin, cookie)
+            .await
+            .unwrap()
+            .status(),
+        StatusCode::UNAUTHORIZED
+    );
+}
+
+#[tokio::test]
+async fn external_scores_require_personal_and_source_consent_and_follow_export_and_deletion() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let endpoint = "/api/personal/assessments";
+    let result = json!({"id":"43cab411-1872-4b58-a2a2-c72559a91f98","accepted":true,"consent_version":"1.0.0",
+        "result":{"instrument":"Instrumento sintético","edition":"teste","measure":"Contagem",
+        "reported_value":3.0,"unit":"unidades","assessed_on":"2026-01-30",
+        "professional_reference":"referência sintética"}});
+    assert_eq!(
+        local(&router, Method::POST, endpoint, result.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let mut no_permission = result.clone();
+    no_permission["accepted"] = json!(false);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, no_permission)
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let mut restricted_fields = result.clone();
+    restricted_fields["result"]["items"] = json!(["sintético"]);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, restricted_fields)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let (status, imported) = local(&router, Method::POST, endpoint, result.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(imported["provenance"], "resultado_externo_declarado");
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["professional_results"], json!([imported]));
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, result).await.0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, endpoint, Value::Null).await.1,
+        json!([])
+    );
+}
+
+#[test]
+fn recovery_rotates_only_the_access_secret_with_database_lock() {
+    let root = TempDir::new().unwrap();
+    let dir = root.path().join("data");
+    let access = root.path().join("access.key");
+    let store = Store::open(&dir, &key()).unwrap();
+    assert!(Store::recover_access(&dir, &key(), &access).is_err());
+    drop(store);
+    assert!(Store::recover_access(&dir, &"f2".repeat(32), &access).is_err());
+    assert!(Store::recover_access(&dir, &key(), &dir.join("hirs.sqlite3")).is_err());
+    Store::recover_access(&dir, &key(), &access).unwrap();
+    let previous = crate::auth::load_access(&access, &key()).unwrap();
+    Store::recover_access(&dir, &key(), &access).unwrap();
+    let current = crate::auth::load_access(&access, &key()).unwrap();
+    assert_ne!(*current, *previous);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 5);
 }

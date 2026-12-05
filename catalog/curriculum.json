@@ -20,7 +20,7 @@
   {
     "name": "Psicologia da personalidade",
     "practice": "Separar traços, estados, facetas e comportamentos observáveis. Identificar sobreposições entre taxonomias.",
-    "exercise": "Compare os domínios do IPIP e do HEXACO. Leia o estudo original da Mini-IPIP e identifique o que precisaria ser verificado para uma forma brasileira.",
+    "exercise": "Compare o BFAS adquirido pelo SKAE com a taxonomia HEXACO. Identifique um aspecto ligado ao Atlas e uma possível sobreposição para revisão.",
     "deliverable": "Descreva o que verificaria antes de tratar as duas medidas como equivalentes."
   },
   {
@@ -32,7 +32,7 @@
   {
     "name": "Estatística",
     "practice": "Explorar incerteza, autocorrelação, dados ausentes e sensibilidade com séries sintéticas reproduzíveis.",
-    "exercise": "Compare os postos da calibração, as checagens preditivas e os pesos de BMA e stacking. Verifique quais instantes entram em cada etapa.",
+    "exercise": "Compare os postos da calibração e os escores de previsão. No ensaio de transição contextual, examine quando os dois priors apoiam a mesma decisão.",
     "deliverable": "Explique como diferenças de prior, informação compartilhada e abstenção afetam as decisões em efeitos fracos."
   },
   {

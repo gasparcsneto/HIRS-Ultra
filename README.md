@@ -34,6 +34,8 @@ Em um checkout desta revisão, execute `bash scripts/hirs install`,
 `"$HOME/.hirs-ultra/hirs" init` e `"$HOME/.hirs-ultra/hirs" start`.
 A operação de backup, atualização, restauração e acesso privado pelo
 iPhone está no [manual da alpha](docs/alpha-operacao.md).
+A tela de entrada usa a chave local `access.key`, separada da chave
+SQLCipher. [Autenticação e recuperação](docs/acesso-local.md)
 
 ## Executar em desenvolvimento
 
@@ -55,7 +57,9 @@ cópias para reabri-lo mais tarde.
 export HIRS_DATA_DIR="$(mktemp -d)"
 hirs_key_dir="$(mktemp -d)"
 (umask 077 && openssl rand -hex 32 > "$hirs_key_dir/hirs.key")
+(umask 077 && openssl rand -hex 32 > "$hirs_key_dir/access.key")
 export HIRS_DB_KEY_FILE="$hirs_key_dir/hirs.key"
+export HIRS_ACCESS_KEY_FILE="$hirs_key_dir/access.key"
 ./target/debug/hirs-server
 ```
 
@@ -99,6 +103,9 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Sequência de revisão e preservação de histórico. [Integração dos PRs](docs/integracao-empilhada.md)
 - Dossiês de instrumentos e revisão por agentes locais. [SIRE](docs/sire.md)
 - Busca bibliográfica pública, verificação documental e carga de revisões. [Pipeline SIRE](docs/sire-pipeline.md)
+- Aquisição paginada, cache e fila de revisão científica. [SKAE](docs/skae.md)
+- Procedência e importação local de resultados agregados. [Avaliações externas](docs/resultados-externos.md)
+- Cobertura do catálogo, ensaios e verificação da revisão consolidada. [Resultados de conhecimento e contexto](docs/verificacao-conhecimento-contexto.md)
 - Utilidade e ganho esperado em um planejamento sintético. [ASIE](docs/investigacao-adaptativa.md)
 - Revisão da fronteira de acesso, criptografia e recuperação. [Auditoria operacional](docs/auditoria-operacional-alpha.md)
 - Resultados de calibração, planejamento e pesquisa bibliográfica. [Verificação da aceleração](docs/verificacao-aceleracao.md)

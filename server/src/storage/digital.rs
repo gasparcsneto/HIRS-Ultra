@@ -8,7 +8,7 @@ use zeroize::Zeroizing;
 use super::{Store, StoreError};
 
 pub const CONSENT_VERSION: &str = "1.0.0";
-const EXTRACTOR_VERSION: &str = "1.2.0";
+const EXTRACTOR_VERSION: &str = "1.3.0";
 const MAX_TEXT_BYTES: usize = 16_384;
 
 pub static CONSENT: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -112,11 +112,12 @@ pub struct Observation {
     nonempty_lines: Option<u32>,
     document_units: Option<u32>,
     theme: Option<String>,
+    punctuation_marks: Option<u32>,
     evidence_type: &'static str,
 }
 
 const SELECT: &str = "SELECT id, channel, context, consent_version, extractor_version,
-                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme
+                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks
                        FROM digital_sources";
 
 fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
@@ -135,6 +136,7 @@ fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
         nonempty_lines: row.get(11)?,
         document_units: row.get(12)?,
         theme: row.get(13)?,
+        punctuation_marks: row.get(14)?,
         evidence_type: "observacao",
     })
 }
@@ -157,43 +159,50 @@ impl Store {
         if import.id.get_version_num() != 4 {
             return Err(StoreError::InvalidSubmission);
         }
-        let (missing, characters, words, distinct_words, nonempty_lines, document_units) =
-            match import.content {
-                Content::Indisponivel => (Some("indisponivel"), None, None, None, None, None),
-                Content::Texto { text } => {
-                    let text = Zeroizing::new(text);
-                    if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() || text.contains('\0')
-                    {
-                        return Err(StoreError::InvalidSubmission);
-                    }
-                    let normalized = parse_text(&import.channel, &text)?;
-                    let (document, units) = normalized
-                        .as_ref()
-                        .map_or((&text[..], 1), |(value, units)| (&value[..], *units));
-                    let (words, distinct) = count_words(document);
-                    (
-                        None,
-                        Some(document.chars().count() as u32),
-                        Some(words as u32),
-                        Some(distinct as u32),
-                        Some(
-                            document
-                                .lines()
-                                .filter(|line| !line.trim().is_empty())
-                                .count() as u32,
-                        ),
-                        Some(units as u32),
-                    )
+        let (
+            missing,
+            characters,
+            words,
+            distinct_words,
+            nonempty_lines,
+            document_units,
+            punctuation_marks,
+        ) = match import.content {
+            Content::Indisponivel => (Some("indisponivel"), None, None, None, None, None, None),
+            Content::Texto { text } => {
+                let text = Zeroizing::new(text);
+                if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() || text.contains('\0') {
+                    return Err(StoreError::InvalidSubmission);
                 }
-            };
+                let normalized = parse_text(&import.channel, &text)?;
+                let (document, units) = normalized
+                    .as_ref()
+                    .map_or((&text[..], 1), |(value, units)| (&value[..], *units));
+                let (words, distinct) = count_words(document);
+                (
+                    None,
+                    Some(document.chars().count() as u32),
+                    Some(words as u32),
+                    Some(distinct as u32),
+                    Some(
+                        document
+                            .lines()
+                            .filter(|line| !line.trim().is_empty())
+                            .count() as u32,
+                    ),
+                    Some(units as u32),
+                    Some(document.chars().filter(|c| ".,:;!?…".contains(*c)).count() as u32),
+                )
+            }
+        };
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let id = import.id.to_string();
         let changed = tx.execute(
             "INSERT INTO digital_sources(id, channel, context, consent_version, extractor_version,
-              missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+              missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
             params![
                 id,
                 import.channel.as_str(),
@@ -206,7 +215,8 @@ impl Store {
                 distinct_words,
                 nonempty_lines,
                 document_units,
-                import.theme.as_ref().map(Theme::as_str)
+                import.theme.as_ref().map(Theme::as_str),
+                punctuation_marks,
             ],
         )?;
         if changed != 1 {
@@ -220,7 +230,7 @@ impl Store {
     pub fn revoke_source(&mut self, id: Uuid) -> rusqlite::Result<bool> {
         let changed = self.conn.execute(
             "UPDATE digital_sources SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
-             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL, document_units=NULL, theme=NULL
+             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL, document_units=NULL, theme=NULL, punctuation_marks=NULL
              WHERE id=? AND revoked_at IS NULL",
             [id.to_string()],
         )?;

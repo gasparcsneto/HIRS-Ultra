@@ -24,3 +24,12 @@ atribuída às atividades carece de calibração empírica. A demonstração
 oferece desenho experimental e planejamento de sessões sem selecionar itens
 de uma escala. Ela dispensa cadastro e registros do participante.
 [Bayesian Experimental Design](https://doi.org/10.1214/ss/1177009939)
+
+A revisão 1.1 acrescenta um segundo planejamento que recebe a variância
+posterior da primeira observação sintética e retira a atividade já
+executada da lista de opções. A tela mostra variância de entrada e saída,
+ganho, utilidade e consumo do orçamento. É possível aceitar, recusar ou
+interromper o ensaio. O participante pode parar a qualquer momento. O plano
+expõe os limites de tempo, esforço e elegibilidade como critérios de
+interrupção. As decisões desta tela
+duram apenas durante a demonstração.

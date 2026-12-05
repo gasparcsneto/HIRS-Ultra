@@ -7,6 +7,9 @@ unset HIRS_DB_KEY_FILE
 export HIRS_DB_KEY
 HIRS_DB_KEY=$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')
 export HIRS_PORT=3419
+umask 077
+export HIRS_ACCESS_KEY_FILE="$test_dir/access.key"
+printf '%s\n' "$HIRS_E2E_ACCESS" > "$HIRS_ACCESS_KEY_FILE"
 unset HIRS_ORIGIN HIRS_WEB_DIR
 
 cd ..

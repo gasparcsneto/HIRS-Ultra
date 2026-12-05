@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
+import { randomBytes } from 'node:crypto'
 
 const host = 'http://127.0.0.1:3419'
+process.env.HIRS_E2E_ACCESS ??= randomBytes(32).toString('hex')
 
 export default defineConfig({
   testDir: './e2e',
@@ -13,7 +15,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'bash e2e/start-server.sh',
-    url: host + '/api/foundation',
+    url: host + '/api/health',
     reuseExistingServer: false,
     gracefulShutdown: { signal: 'SIGTERM', timeout: 4000 },
   },

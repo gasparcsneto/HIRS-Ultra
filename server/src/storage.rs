@@ -1,5 +1,6 @@
 pub mod digital;
 pub mod personal;
+pub mod professional;
 
 use std::{
     error::Error,
@@ -81,6 +82,7 @@ pub struct Export {
     runs: Vec<Report>,
     digital_sources: Vec<digital::Observation>,
     personal_research: personal::Notebook,
+    professional_results: Vec<professional::ExternalResult>,
 }
 
 #[derive(Debug)]
@@ -109,6 +111,13 @@ impl Store {
         let path = directory.join("hirs.sqlite3");
         check_private_file(&private_open_options().read(true).open(&path)?)?;
         inspect_database(&path, key)
+    }
+
+    pub fn recover_access(directory: &Path, key: &str, access_path: &Path) -> StartupResult<()> {
+        let store = Self::open_internal(directory, key, false)?;
+        verify_integrity(&store.conn)?;
+        verify_schema(&store.conn)?;
+        crate::auth::replace_access(access_path, key)
     }
 
     pub fn backup(directory: &Path, key: &str, destination: &Path) -> StartupResult<()> {
@@ -207,6 +216,9 @@ impl Store {
         }
         if create && version < 4 {
             tx.execute_batch(include_str!("../migrations/0004_operations.sql"))?;
+        }
+        if create && version < 5 {
+            tx.execute_batch(include_str!("../migrations/0005_external_results.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -317,13 +329,15 @@ impl Store {
         let runs = all_runs(&tx)?;
         let digital_sources = digital::all(&tx)?;
         let personal_research = personal::notebook(&tx)?;
+        let professional_results = professional::all(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.3.0",
+            schema_version: "1.4.0",
             consent_events,
             runs,
             digital_sources,
             personal_research,
+            professional_results,
         })
     }
 
@@ -338,7 +352,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 4;
+const SCHEMA_VERSION: i64 = 5;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
@@ -373,6 +387,11 @@ fn verify_schema(conn: &Connection) -> StartupResult<i64> {
             4,
             "SELECT id, profile_id, status FROM research_sessions WHERE 0",
         ),
+        (
+            5,
+            "SELECT id, reported_value, professional_reference FROM professional_results WHERE 0",
+        ),
+        (5, "SELECT punctuation_marks FROM digital_sources WHERE 0"),
     ] {
         if version >= since {
             conn.prepare(query)?;

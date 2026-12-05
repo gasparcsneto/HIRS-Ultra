@@ -28,6 +28,10 @@
   planos versionados. Registre disponibilidade e correspondência de DOI
   separadamente da verificação do conteúdo e da autorização de aplicação.
   Use a revisão humana vinculada à edição para evidências e licenças.
+- Proteja APIs do laboratório com a sessão local além da verificação de
+  origem e dos consentimentos por operação. Mantenha chaves de acesso
+  separadas da chave SQLCipher. Preserve a separação entre o cache SKAE
+  de metadados públicos e os registros de avaliações externas.
 
 ## Verificação obrigatória após cada push
 

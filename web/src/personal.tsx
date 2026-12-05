@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
+import { ProfessionalResults } from './professional-results'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -118,6 +119,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
     </form>}
     {notebook?.profile && <>
       <ResearchSessions plans={notebook.sessions} canWrite={notebook.profile.active} refresh={load} />
+      <ProfessionalResults canWrite={notebook.profile.active} consentVersion={protocol.assessment_import_consent_version} />
       <section className="history">
         <h2>Relatório descritivo</h2>
         <p>{notebook.entries.length} {notebook.entries.length === 1 ? "registro local" : "registros locais"}. As contagens descrevem sua atividade neste laboratório.</p>

@@ -16,6 +16,7 @@ type Observation = {
   distinct_words: number | null
   nonempty_lines: number | null
   document_units: number | null
+  punctuation_marks: number | null
   theme: keyof typeof themes | null
 }
 const names = { arquivo_txt: 'Arquivo TXT', arquivo_json: 'Arquivo JSON', arquivo_csv: 'Arquivo CSV', texto_colado: 'Texto colado' }
@@ -91,14 +92,14 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     })
   }
 
-  const days = new Map<string, { available: number; missing: number; words: number; lines: number; measuredLines: number }>()
+  const days = new Map<string, { available: number; missing: number; words: number; lines: number; measuredLines: number; marks: number; measuredMarks: number }>()
   const topicDays = new Map<string, Set<string>>()
   for (const source of sources ?? []) {
     if (source.revoked_at) continue
     if (contextFilter !== 'todos' && contextFilter !== (source.context ?? 'sem_contexto')) continue
     const day = source.recorded_at.slice(0, 10)
     const label = day + ' · ' + (source.context ? contexts[source.context] : 'Sem contexto')
-    const counts = days.get(label) ?? { available: 0, missing: 0, words: 0, lines: 0, measuredLines: 0 }
+    const counts = days.get(label) ?? { available: 0, missing: 0, words: 0, lines: 0, measuredLines: 0, marks: 0, measuredMarks: 0 }
     if (source.missing_reason) counts.missing += 1
     else {
       counts.available += 1
@@ -106,6 +107,10 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
       if (source.nonempty_lines !== null) {
         counts.lines += source.nonempty_lines
         counts.measuredLines += 1
+      }
+      if (source.punctuation_marks !== null) {
+        counts.marks += source.punctuation_marks
+        counts.measuredMarks += 1
       }
     }
     days.set(label, counts)
@@ -175,6 +180,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         {label} · Disponíveis {counts.available} · Ausentes {counts.missing}
         {counts.available > 0 && ` · ${counts.words} palavras nas fontes disponíveis`}
         {counts.measuredLines > 0 && ` · ${counts.lines} linhas não vazias em ${counts.measuredLines} fonte(s)`}
+        {counts.measuredMarks > 0 && ` · ${counts.marks} sinais de pontuação em ${counts.measuredMarks} fonte(s)`}
       </li>)}</ul>
     </section>}
     {topicDays.size > 0 && <section className="history">
@@ -200,6 +206,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
               <dt>Formas distintas</dt><dd>{source.distinct_words}</dd>
               <dt>Formas por palavra</dt><dd>{source.words && source.distinct_words !== null ? ratio.format(source.distinct_words / source.words) : 'Indisponível'}</dd>
               <dt>Unidades importadas</dt><dd>{source.document_units ?? 'Não medido nesta versão'}</dd>
+              <dt>Marcas de pontuação</dt><dd>{source.punctuation_marks ?? 'Não medido nesta versão'}</dd>
               <dt>Linhas não vazias</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
             </dl>}
           </>}

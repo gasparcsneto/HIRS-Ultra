@@ -13,7 +13,8 @@ class ReviewTest(unittest.TestCase):
     def setUp(self):
         self.base = json.loads((ROOT / "catalog/ontology.json").read_text())
         self.proposal = copy.deepcopy(self.base)
-        self.proposal["release"] = "0.5.1"
+        major, minor, patch = map(int, self.base["release"].split("."))
+        self.proposal["release"] = f"{major}.{minor}.{patch + 1}"
         self.proposal["nodes"].append({
             "id": "teste-sintetico", "version": 1, "kind": "subdominio",
             "label": "Subdomínio de teste", "language": "pt-BR",

@@ -19,6 +19,17 @@ if not stat.S_ISDIR(mode) or (mode & 0o077):
 PY
 }
 
+new_key_if_missing() (
+  path=$1
+  private_dir "$(dirname "$path")"
+  if [[ ! -e "$path" && ! -L "$path" ]]; then
+    temp_key=$(mktemp "$(dirname "$path")/.new.XXXXXXXX")
+    trap 'rm -f -- "$temp_key"' EXIT
+    openssl rand -hex 32 > "$temp_key"
+    ln "$temp_key" "$path"
+  fi
+)
+
 if [[ "$command" == version ]]; then
   printf '%s\n' "$version"
   exit
@@ -61,7 +72,7 @@ if [[ "$command" == install && $# == 1 ]]; then
 fi
 
 if [[ "$command" == help ]]; then
-  printf 'Uso: hirs install | update CAMINHO | init | start | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
+  printf 'Uso: hirs install | update CAMINHO | init | start | recover-access | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
   exit
 fi
 
@@ -75,22 +86,24 @@ bundle="$root/releases/$active"
 export HIRS_WEB_DIR="$bundle/web"
 export HIRS_DATA_DIR=${HIRS_DATA_DIR:-"$root/data"}
 export HIRS_DB_KEY_FILE=${HIRS_DB_KEY_FILE:-"$root/keys/lab.key"}
+export HIRS_ACCESS_KEY_FILE=${HIRS_ACCESS_KEY_FILE:-"$root/keys/access.key"}
 
 case "$command:$#" in
   init:1)
     private_dir "$HIRS_DATA_DIR"
-    private_dir "$(dirname "$HIRS_DB_KEY_FILE")"
     if [[ ! -e "$HIRS_DB_KEY_FILE" && ! -L "$HIRS_DB_KEY_FILE" ]]; then
       [[ ! -e "$HIRS_DATA_DIR/hirs.sqlite3" ]] || { echo "Banco existente sem chave. Recupere a chave original." >&2; exit 2; }
-      temp_key=$(mktemp "$(dirname "$HIRS_DB_KEY_FILE")/.new.XXXXXXXX")
-      trap 'rm -f -- "$temp_key"' EXIT
-      openssl rand -hex 32 > "$temp_key"
-      ln "$temp_key" "$HIRS_DB_KEY_FILE"
     fi
-    echo "Diretórios preparados. Guarde a chave separada do banco e de suas cópias."
+    new_key_if_missing "$HIRS_DB_KEY_FILE"
+    new_key_if_missing "$HIRS_ACCESS_KEY_FILE"
+    echo "Diretórios preparados. Guarde a chave SQLCipher separada do banco e de suas cópias."
     ;;
   start:1)
+    new_key_if_missing "$HIRS_ACCESS_KEY_FILE"
     exec "$bundle/hirs-server"
+    ;;
+  recover-access:1)
+    exec "$bundle/hirs-server" recover-access
     ;;
   doctor:1)
     exec "$bundle/hirs-server" doctor

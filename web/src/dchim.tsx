@@ -3,6 +3,7 @@ import { api } from './api'
 import { MultivariateExperiment } from './multivariate'
 import { MultilevelExperiment } from './multilevel'
 import { CalibrationExperiment } from './calibration'
+import { ContextTransitionExperiment } from './context-transition'
 
 interface Window {
   start: number
@@ -305,6 +306,7 @@ export function DchimComparison() {
       <MultivariateExperiment />
       <MultilevelExperiment />
       <CalibrationExperiment />
+      <ContextTransitionExperiment />
     </>
   )
 }

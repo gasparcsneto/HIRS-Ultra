@@ -36,8 +36,9 @@ TLS no proxy com um certificado confiável no iPhone. Configure
 cabeçalho `Host` externo e encaminhe a origem inteira a
 `127.0.0.1:3000`. Mantenha o proxy fora de exposição pública e desligue logs
 com dados de requisições. A autenticação para tráfego remoto é
-responsabilidade da rede privada e do proxy. O teste WebKit emula o perfil
-iPhone 13 no Linux.
+responsabilidade da rede privada e do proxy, com sessão adicional de
+proprietário exigida pelo HIRS. O teste WebKit emula o perfil iPhone 13 no
+Linux. [Autenticação](acesso-local.md)
 
 ## Exportação, exclusão e recuperação
 

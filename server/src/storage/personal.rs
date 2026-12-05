@@ -43,6 +43,7 @@ const ACTIVITIES: [Activity; 3] = [
 pub fn protocol() -> serde_json::Value {
     serde_json::json!({
         "version": CONSENT_VERSION,
+        "assessment_import_consent_version": super::professional::IMPORT_CONSENT,
         "max_bytes": MAX_BYTES,
         "text": "Autorizo o armazenamento local cifrado do meu apelido e dos registros que eu decidir escrever. Posso parar, revogar, exportar ou excluir. As atividades são de autorrelato e autorreflexão, sem escore psicométrico ou diagnóstico.",
         "activities": ACTIVITIES
@@ -70,10 +71,10 @@ pub struct CreateEntry {
 #[derive(Serialize)]
 pub struct Profile {
     alias: String,
-    consent_version: String,
-    accepted_at: String,
+    pub(super) consent_version: String,
+    pub(super) accepted_at: String,
     revoked_at: Option<String>,
-    active: bool,
+    pub(super) active: bool,
 }
 
 #[derive(Serialize, PartialEq)]
@@ -168,7 +169,7 @@ fn read_entry(row: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
     })
 }
 
-fn profile(conn: &Connection) -> rusqlite::Result<Option<Profile>> {
+pub(super) fn profile(conn: &Connection) -> rusqlite::Result<Option<Profile>> {
     conn.query_row(
         "SELECT alias,consent_version,accepted_at,revoked_at FROM personal_profile WHERE id=1",
         [],

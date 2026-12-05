@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.5.0",
+  "release": "0.6.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -729,6 +729,138 @@
       "source_ids": [
         "whoqol-dominios"
       ]
+    },
+    {
+      "id": "bfas-aspectos",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Aspectos dos Cinco Grandes (BFAS)",
+      "language": "pt-BR",
+      "definition": "Taxonomia descritiva dos dez aspectos intermediários do modelo BFAS.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-volatilidade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Volatilidade",
+      "language": "pt-BR",
+      "definition": "Variação e intensidade de reações afetivas.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-retraimento",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Retraimento",
+      "language": "pt-BR",
+      "definition": "Retraimento diante de estímulos ameaçadores ou desagradáveis.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-compaixao",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Compaixão",
+      "language": "pt-BR",
+      "definition": "Preocupação com as experiências e necessidades de outras pessoas.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-polidez",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Polidez",
+      "language": "pt-BR",
+      "definition": "Contenção de condutas interpessoais antagônicas e respeito a limites.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-diligencia",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Diligência",
+      "language": "pt-BR",
+      "definition": "Persistência e empenho em tarefas dirigidas a objetivos.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-ordem",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Apreço por ordem",
+      "language": "pt-BR",
+      "definition": "Preferência pela organização e regularidade do ambiente.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-entusiasmo",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Entusiasmo",
+      "language": "pt-BR",
+      "definition": "Expressão de afeto positivo e interesse pela convivência.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-assertividade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Assertividade",
+      "language": "pt-BR",
+      "definition": "Disposição para tomar a iniciativa e expressar-se em grupos.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-intelecto",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Intelecto no BFAS",
+      "language": "pt-BR",
+      "definition": "Interesse por ideias e atividades de raciocínio.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "id": "bfas-abertura",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Abertura no BFAS",
+      "language": "pt-BR",
+      "definition": "Receptividade a experiências perceptivas, estéticas e imaginativas.",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ]
     }
   ],
   "relations": [
@@ -1049,6 +1181,300 @@
       "source_ids": [
         "whoqol-dominios"
       ]
+    },
+    {
+      "from": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-volatilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-retraimento",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-compaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-polidez",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-entusiasmo",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-abertura",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-aspectos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-volatilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-retraimento",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-compaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-polidez",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-entusiasmo",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-abertura",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
     }
   ],
   "sources": [
@@ -1074,6 +1500,12 @@
       "id": "whoqol-dominios",
       "citation": "Organização Mundial da Saúde. WHOQOL user manual, estrutura da versão abreviada e suas facetas.",
       "locator": "https://iris.who.int/bitstream/handle/10665/66584/WHO_MSD_MSB_00.2b.pdf",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "ipip-bfas",
+      "citation": "DeYoung, Quilty e Peterson (2007). Between facets and domains: 10 aspects of the Big Five. Tabela BFAS do IPIP.",
+      "locator": "https://www.ipip.ori.org/BFASTable.htm",
       "accessed_on": "2026-12-05"
     }
   ]

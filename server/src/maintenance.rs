@@ -30,7 +30,7 @@ pub fn validate_key(key: &str) -> StartupResult<()> {
     }
 }
 
-fn read_key_file(path: &Path) -> StartupResult<Zeroizing<String>> {
+pub(crate) fn read_key_file(path: &Path) -> StartupResult<Zeroizing<String>> {
     if !path.is_absolute() {
         return Err("HIRS_DB_KEY_FILE deve ser um caminho absoluto".into());
     }

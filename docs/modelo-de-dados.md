@@ -112,3 +112,17 @@ apaga contagens, tema e contexto. Sessões têm estados de planejamento e
 encerramento. Avaliações planejadas permanecem em estado de autorização
 pendente, com encerramento bloqueado. Revogação do caderno impede
 novas sessões e encerramentos. Exclusão do caderno apaga as sessões.
+
+## Esquema 5 e exportação 1.4
+
+A migração 0005 acrescenta registros cifrados de resultados externos
+ligados ao perfil local e ao consentimento de importação versionado.
+A exclusão de perfil remove os resultados associados. A API de
+exportação os inclui em `professional_results`.
+
+O DPE 1.3 mede quantas ocorrências de ponto, vírgula, dois-pontos,
+ponto e vírgula, interrogação, exclamação e reticências Unicode
+existem nas unidades de texto normalizadas. O indicador é NULL em
+fontes antigas ou indisponíveis e é eliminado na revogação. A série
+por contexto apresenta o total junto do número de fontes medidas.
+[Procedência de resultados](resultados-externos.md)

@@ -3,6 +3,7 @@ export interface Foundation {
   protocol: { version: string; text: string }
   personal_research: {
     version: string; text: string; max_bytes: number
+    assessment_import_consent_version: string
     activities: { id: string; version: string; category: string; name: string; prompt: string }[]
   }
   digital_consent: { version: string; text: string; max_bytes: number }
@@ -13,6 +14,10 @@ export interface Foundation {
   ontology: {
     release: string
     nodes: { id: string; version: number; kind: string; label: string; status: string }[]
+  }
+  skae: {
+    version: string
+    candidates: { id: string; title: string; source: string; construct_ids: string[] }[]
   }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
@@ -66,6 +71,7 @@ export interface Session {
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch('/api' + path, options)
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('hirs-session-ended'))
     const details: { error?: string } = await response.json().catch(() => ({}))
     throw new Error(details.error ?? 'Falha ao acessar o laboratório local.')
   }

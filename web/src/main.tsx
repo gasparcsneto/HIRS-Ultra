@@ -11,6 +11,7 @@ import { DigitalSources } from './digital'
 import { DchimComparison } from './dchim'
 import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
+import { OwnerAccess } from './access'
 import './style.css'
 
 const navigation = [
@@ -33,7 +34,7 @@ function currentPage(): Page {
   return navigation.find(({ id }) => location.hash === '#' + id)?.id ?? 'painel'
 }
 
-function App() {
+function App({ logout }: { logout: () => Promise<void> }) {
   const [page, setPage] = useState(currentPage)
   const [foundation, setFoundation] = useState<Foundation>()
   const [session, setSession] = useState<Session>()
@@ -116,6 +117,7 @@ function App() {
         <header className="topbar">
           <span>Fundamentação científica</span>
           <span className="phase">{foundation ? `v${foundation.app_version}` : "Fase 0"}</span>
+          <button className="button secondary" disabled={busy} onClick={() => void perform(logout)}>Sair</button>
         </header>
         <main id="principal" tabIndex={-1}>
           {error && <div className="alert" role="alert">{error}</div>}
@@ -334,6 +336,15 @@ function Registry({ foundation }: { foundation: Foundation }) {
         ))}
       </section>
       <CurationReview nodes={foundation.ontology.nodes} />
+      <details className="card panel">
+        <summary>SKAE · {foundation.skae.candidates.length} candidatos em triagem bibliográfica</summary>
+        <p>Inventários, versões e famílias de escalas identificadas no índice público do IPIP. A aplicação depende de revisão da edição e da finalidade.</p>
+        <ul>{foundation.skae.candidates.map((candidate) => <li key={candidate.id}>
+          <a href={candidate.source}>{candidate.title}</a>
+          {candidate.construct_ids.length > 0 && <span> · Atlas {candidate.construct_ids.map((id) =>
+            foundation.ontology.nodes.find((node) => node.id === id)?.label ?? id).join(', ')}</span>}
+        </li>)}</ul>
+      </details>
       <section className="history">
         <h2>Tarefas de desenvolvimento</h2>
         {foundation.registry.development_fixtures.map((entry) => (
@@ -467,4 +478,4 @@ function Privacy({ session, busy, updateConsent, eraseData }: {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<OwnerAccess>{(logout) => <App logout={logout} />}</OwnerAccess>)

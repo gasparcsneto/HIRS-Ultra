@@ -17,6 +17,10 @@ pub static CURRICULUM: LazyLock<Value> = LazyLock::new(|| {
 pub static ONTOLOGY: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/ontology.json")).expect("ontologia inválida")
 });
+pub static SKAE: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/skae-instruments.json"))
+        .expect("catálogo SKAE inválido")
+});
 pub static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/registry.json")).expect("registro inválido")
 });

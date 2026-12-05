@@ -15,10 +15,15 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use tower_http::services::ServeDir;
 use url::Url;
+use uuid::Uuid;
 
 use crate::{
+    auth::{self, Access},
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
-    storage::{Report, Session, StartupResult, Store, StoreError, Submission, digital, personal},
+    storage::{
+        Report, Session, StartupResult, Store, StoreError, Submission, digital, personal,
+        professional,
+    },
 };
 
 type Database = Arc<Mutex<Store>>;
@@ -48,11 +53,15 @@ impl Origin {
     }
 }
 
-pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
+pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) -> Router {
     let api = Router::new()
         .route("/foundation", get(foundation))
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/calibration-demo", get(calibration_demo))
+        .route(
+            "/research/context-transition-demo",
+            get(context_transition_demo),
+        )
         .route("/research/asie-demo", get(asie_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
         .route("/research/multilevel-demo", get(multilevel_demo))
@@ -66,6 +75,11 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
         .route("/personal/sessions", post(schedule))
         .route("/personal/sessions/{id}/close", post(close_session))
         .route("/personal/sessions/{id}", delete(delete_session_plan))
+        .route(
+            "/personal/assessments",
+            get(professional_results).post(import_assessment),
+        )
+        .route("/personal/assessments/{id}", delete(delete_assessment))
         .route("/personal/revoke", post(revoke_personal))
         .route(
             "/personal/entries",
@@ -86,7 +100,12 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
         .route("/data", delete(delete_data))
         .fallback(|| async { ApiError(StatusCode::NOT_FOUND, "Recurso indisponível.") })
         .layer(DefaultBodyLimit::max(4096))
-        .with_state(db);
+        .layer(middleware::from_fn_with_state(
+            access.clone(),
+            auth::require,
+        ))
+        .with_state(db)
+        .merge(auth::routes(access));
     Router::new()
         .nest("/api", api)
         .fallback_service(ServeDir::new(web_dir))
@@ -189,6 +208,7 @@ async fn foundation() -> Json<Value> {
         "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
         "registry": &*catalog::REGISTRY,
         "ontology": &*catalog::ONTOLOGY,
+        "skae": &*catalog::SKAE,
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM,
         "reading": &*catalog::READING,
@@ -199,6 +219,36 @@ async fn foundation() -> Json<Value> {
 
 async fn notebook(State(db): State<Database>) -> Result<Json<personal::Notebook>, ApiError> {
     database(db, |store| Ok(Json(store.notebook()?))).await
+}
+
+async fn professional_results(
+    State(db): State<Database>,
+) -> Result<Json<Vec<professional::ExternalResult>>, ApiError> {
+    database(db, |store| Ok(Json(store.professional_results()?))).await
+}
+
+async fn import_assessment(
+    State(db): State<Database>,
+    body: Result<Json<professional::Import>, JsonRejection>,
+) -> Result<Json<professional::ExternalResult>, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        Ok(Json(
+            store.import_professional(request).map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn delete_assessment(
+    State(db): State<Database>,
+    Path(id): Path<Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.delete_professional(id)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
 }
 
 async fn register_personal(
@@ -382,6 +432,10 @@ async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {
 
 async fn calibration_demo() -> Json<&'static crate::research::calibration::Report> {
     Json(&crate::research::calibration::REPORT)
+}
+
+async fn context_transition_demo() -> Json<&'static crate::research::context_transition::Report> {
+    Json(&crate::research::context_transition::REPORT)
 }
 
 async fn asie_demo() -> Json<&'static crate::research::asie::Report> {

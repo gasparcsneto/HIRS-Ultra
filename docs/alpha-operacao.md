@@ -27,6 +27,11 @@ guardada em local de confiança separado das cópias. O inicializador
 preserva chaves existentes e recusa criar outra quando há um banco
 sem a chave original.
 
+Entre com a chave de acesso do arquivo `keys/access.key` da instalação.
+Mantenha `keys/lab.key` reservado para o SQLCipher. Em atualizações, o
+primeiro `start` cria a chave de acesso caso ela ainda não exista.
+[Autenticação e recuperação](acesso-local.md)
+
 ## Atualizar, copiar e restaurar
 
 Crie uma pasta de cópias privada com modo 0700 fora do checkout. Pare o

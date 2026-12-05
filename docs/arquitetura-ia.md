@@ -49,3 +49,11 @@ ou avaliação qualificada. Os experimentos de estatística e modelagem
 geram diagnósticos rastreáveis em Rust e a decisão sintética de abstenção.
 Cada contrato preserva o acesso público ou sintético da entrada.
 [Pipeline](sire-pipeline.md)
+
+No SKAE, o coletor recebe só planos bibliográficos versionados e conserva
+metadados e hashes de páginas em base separada. O estágio de resolução
+preserva identificadores e alerta para coincidências de títulos. O
+estágio de revisão valida a vinculação ao lote, à edição e aos trechos
+citados. A associação de características usa mapeamentos públicos do
+Atlas. Nenhuma dessas etapas tem acesso ao banco do laboratório.
+[SKAE](skae.md)

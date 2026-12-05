@@ -221,9 +221,15 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .graph-query input { width: 7rem; min-height: 44px; padding: .4rem; border: 1px solid var(--line); border-radius: .4rem; }
 .catalog-entry { margin-top: .9rem; }
 
-.digital-fields > label:not(.checkbox) { display: grid; gap: .35rem; margin: .7rem 0; }
+.digital-fields > label:not(.checkbox) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin: .7rem 0; }
 .digital-fields textarea, .digital-fields select { width: 100%; padding: .55rem; }
 .digital-fields textarea { resize: vertical; font: inherit; }
-.digital-fields input[type=file] { max-width: 100%; }
+.digital-fields input:not([type=checkbox]) { min-width: 0; max-width: 100%; }
+.digital-fields input[type=file] { width: 100%; }
 .parameter-row { display: contents; }
 .narrative { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.access-panel {
+  width: min(28rem, calc(100% - 2rem));
+  margin: clamp(2rem, 10vh, 7rem) auto;
+}
