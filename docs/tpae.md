@@ -146,3 +146,15 @@ do Mini-IPIP foi preservado. A segunda tradução humana e a revisão
 especializada continuam pendentes. A frente paralela de edições
 brasileiras identificadas segue no registro de prontidão.
 [Prontidão instrumental](prontidao-instrumental.md)
+
+Para a próxima rodada do Mini-IPIP, mantenha a tradução independente
+cega e o formulário original identificado por hash. A reconciliação e
+a retrotradução podem ser preparadas com os pacotes da bancada, sob
+aprovação dos responsáveis. Em estudo futuro, associe os resultados
+HPCL ao manifesto pelo identificador da edição, a finalidade, a
+população, o protocolo e a versão do método. Registre plano de
+amostragem, grupos, escala das âncoras e hipóteses de invariância
+antes da coleta. Os ensaios sintéticos de duas dimensões verificam
+cálculos e recuperação sob as hipóteses declaradas. A validade da
+tradução exige o estudo aplicável.
+[Revisão humana do IPIP](revisao-humana-ipip.md) · [HPCL](psicometria-computacional.md)

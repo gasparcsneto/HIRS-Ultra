@@ -558,6 +558,17 @@ struct OffsetTrial {
     rates: Option<[f64; 2]>,
     holdout_gain: Option<f64>,
     decision: &'static str,
+    paired_mean_difference: Option<f64>,
+    paired_state_mean: Option<f64>,
+    sensitivity: Vec<OffsetSensitivity>,
+}
+
+#[derive(Serialize)]
+struct OffsetSensitivity {
+    prior_sd: f64,
+    loading: f64,
+    estimated_offset: f64,
+    holdout_gain: f64,
 }
 
 fn compare_offset(seed: u64, simulated_offset: f64, rows: &[Row]) -> OffsetTrial {
@@ -574,6 +585,9 @@ fn compare_offset(seed: u64, simulated_offset: f64, rows: &[Row]) -> OffsetTrial
         rates: None,
         holdout_gain: None,
         decision: "abstencao_sem_metodos_pareados",
+        paired_mean_difference: None,
+        paired_state_mean: None,
+        sensitivity: Vec::new(),
     };
     let paired_per_context = |context| {
         training
@@ -584,23 +598,57 @@ fn compare_offset(seed: u64, simulated_offset: f64, rows: &[Row]) -> OffsetTrial
     if (0..2).any(|context| paired_per_context(context) < 25) {
         return trial;
     }
-    let (_, fitted) = (0..=8)
-        .map(|i| {
-            let offset = -0.1 + 0.15 * f64::from(i);
-            let (score, design) = estimate_rates_for(
-                training,
-                Design {
-                    offsets: [0.0, offset],
-                    ..ANCHORED
-                },
-            );
-            (score - 0.5 * ((offset - OFFSET[1]) / 0.5).powi(2), design)
-        })
-        .max_by(|a, b| a.0.total_cmp(&b.0))
-        .expect("grade de viés de método");
-    let reference = estimate_rates(training, ANCHORED.loading);
-    let gain = fit("intercepto_estimado", fitted, training, holdout).predictive_log_score
-        - fit("intercepto_ancorado", reference, training, holdout).predictive_log_score;
+    let mut differences = 0.0;
+    let mut mean_state = 0.0;
+    for row in training {
+        if let [Some(first), Some(second)] = row.observations {
+            differences += second - first;
+            mean_state += row.state;
+        }
+    }
+    trial.paired_mean_difference = Some(differences / paired_support as f64);
+    trial.paired_state_mean = Some(mean_state / paired_support as f64);
+    let compare = |prior_sd: f64, loading| {
+        let (_, fitted) = (0..=8)
+            .map(|i| {
+                let offset = -0.1 + 0.15 * f64::from(i);
+                let (score, design) = estimate_rates_for(
+                    training,
+                    Design {
+                        offsets: [0.0, offset],
+                        loading,
+                        ..ANCHORED
+                    },
+                );
+                (
+                    score - 0.5 * ((offset - OFFSET[1]) / prior_sd).powi(2),
+                    design,
+                )
+            })
+            .max_by(|a, b| a.0.total_cmp(&b.0))
+            .expect("grade de viés de método");
+        let reference = estimate_rates(training, loading);
+        let gain = fit("intercepto_estimado", fitted, training, holdout).predictive_log_score
+            - fit("intercepto_ancorado", reference, training, holdout).predictive_log_score;
+        (fitted, gain)
+    };
+    let (fitted, gain) = compare(0.5, LOADING);
+    trial.sensitivity = [
+        (0.15, LOADING),
+        (1.0, LOADING),
+        (0.5, [1.0, -0.35]),
+        (0.5, [1.0, -0.95]),
+    ]
+    .map(|(prior_sd, loading)| {
+        let (fitted, holdout_gain) = compare(prior_sd, loading);
+        OffsetSensitivity {
+            prior_sd,
+            loading: loading[1],
+            estimated_offset: fitted.offsets[1],
+            holdout_gain,
+        }
+    })
+    .into();
     trial.estimated_offset = Some(fitted.offsets[1]);
     trial.rates = Some(fitted.rates);
     trial.holdout_gain = Some(gain);
@@ -631,7 +679,7 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.1.0",
+        version: "1.2.0",
         evidence: "simulacao",
         trials,
         method_offset_trials: [0.3, 0.8]
@@ -671,6 +719,17 @@ mod tests {
         let changed = compare_offset(84, 0.8, &rows);
         assert_eq!(first.estimated_offset, changed.estimated_offset);
         assert_eq!(first.rates, changed.rates);
+        assert_eq!(first.sensitivity.len(), 4);
+        assert_eq!(first.paired_mean_difference, changed.paired_mean_difference);
+        assert_eq!(first.paired_state_mean, changed.paired_state_mean);
+        assert!(
+            first
+                .sensitivity
+                .iter()
+                .zip(changed.sensitivity)
+                .all(|(train, changed)| { train.estimated_offset == changed.estimated_offset })
+        );
+
         assert_ne!(first.holdout_gain, changed.holdout_gain);
         for row in &mut rows {
             row.observations[1] = None;

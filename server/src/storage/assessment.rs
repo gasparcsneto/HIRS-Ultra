@@ -13,7 +13,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, digital, evidence, personal, planning};
 use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
 
-const VERSION: &str = "1.3.0";
+const VERSION: &str = "1.4.0";
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -73,6 +73,10 @@ pub struct Settings {
     utc_offset_minutes: i16,
     #[serde(default)]
     time_zone: Option<String>,
+    #[serde(default)]
+    target_standard_error: Option<f64>,
+    #[serde(default)]
+    max_questions: Option<u16>,
 }
 
 impl Default for Settings {
@@ -92,6 +96,8 @@ impl Default for Settings {
             session_minutes: None,
             utc_offset_minutes: 0,
             time_zone: None,
+            target_standard_error: None,
+            max_questions: None,
         }
     }
 }
@@ -105,6 +111,12 @@ impl Settings {
         if !planning::valid_budget(self.minutes, self.effort)
             || !(1..=5).contains(&self.level)
             || self.fatigue > 3
+            || self
+                .target_standard_error
+                .is_some_and(|target| !(0.1..=1.0).contains(&target))
+            || self
+                .max_questions
+                .is_some_and(|limit| !(1..=300).contains(&limit))
             || !(-720..=840).contains(&self.utc_offset_minutes)
             || self.utc_offset_minutes % 15 != 0
             || self
@@ -704,6 +716,7 @@ struct Eligibility {
     registered_instruments: usize,
     instruments_allowed: u16,
     expected_information_gain: Option<f64>,
+    psychometric_stopping: &'static str,
     criterion: &'static str,
     instrument_reviews: Vec<crate::research::curation::InstrumentPlanning>,
 }
@@ -1120,6 +1133,7 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
             registered_instruments: crate::catalog::REGISTRY.instruments.len(),
             instruments_allowed: 0,
             expected_information_gain: None,
+            psychometric_stopping: "indisponivel_sem_banco_calibrado_e_autorizado",
             criterion: "Lista fechada de protocolos educacionais e descritivos. A aplicação de instrumentos exige revisão SIRE da edição, finalidade, direitos e situação regulatória.",
             instrument_reviews: if settings.level(selected) == 5 {
                 crate::research::curation::assessment_planning()

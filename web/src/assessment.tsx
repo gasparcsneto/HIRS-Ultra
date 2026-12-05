@@ -20,6 +20,8 @@ type Settings = {
   session_minutes: number | null
   utc_offset_minutes: number
   time_zone: string | null
+  target_standard_error: number | null
+  max_questions: number | null
 }
 type Scope = {
   id: string; label: string; kind: string; parents: string[]
@@ -223,6 +225,12 @@ export function ModularAssessment() {
               </select></label>
               <label>Objetivo da investigação<input type="text" maxLength={180} value={draft.objective}
                 onChange={(event) => update({ objective: event.target.value })} /></label>
+              <label>Meta futura de erro-padrão<input type="number" min={0.1} max={1} step="any"
+                value={draft.target_standard_error ?? ''} onChange={(event) => update({ target_standard_error: event.currentTarget.value ? event.currentTarget.valueAsNumber : null })} />
+                <small>Em escala latente padronizada, por dimensão.</small></label>
+              <label>Limite futuro de questões<input type="number" min={1} max={300} step={1}
+                value={draft.max_questions ?? ''} onChange={(event) => update({ max_questions: event.currentTarget.value ? event.currentTarget.valueAsNumber : null })} /></label>
+              <p>As preferências ficam registradas no plano. A parada por precisão, cobertura de itens ou limite de questões depende de um banco calibrado e autorizado.</p>
               <label>Tempo diário em minutos<input type="number" min={1} max={120} required value={draft.minutes}
                 onChange={(event) => update({ minutes: event.currentTarget.valueAsNumber })} /></label>
               <label>Fuso horário IANA<input list="hmaa-zones" spellCheck={false} autoCapitalize="none" value={draft.time_zone ?? ''}

@@ -379,6 +379,8 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await page.getByLabel('Tempo por sessão em minutos').fill('12')
   await page.getByLabel('Fuso do orçamento diário').selectOption('-180')
   await page.getByLabel('Fuso horário IANA').fill('America/Sao_Paulo')
+  await page.getByLabel('Meta futura de erro-padrão').fill('0.4')
+  await page.getByLabel('Limite futuro de questões').fill('24')
   await page.getByRole('checkbox', { name: 'Observação descritiva' }).uncheck()
   await page.getByLabel('Temporalidade').selectOption('longitudinal')
   await page.getByLabel('Intervalo mínimo em dias').fill('14')
@@ -415,6 +417,8 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   expect(settings.temporality).toEqual({ mode: 'longitudinal', interval_days: 14 })
   expect(settings.time_zone).toBe('America/Sao_Paulo')
   expect(settings.utc_offset_minutes).toBe(-180)
+  expect(settings.target_standard_error).toBe(0.4)
+  expect(settings.max_questions).toBe(24)
   await page.getByRole('link', { name: 'Inibição de resposta (RDoC)', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
   await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue('rdoc-inibicao-resposta')
@@ -427,4 +431,30 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
   )
+})
+
+test('mantém o laboratório multidimensional utilizável em três larguras', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Comparação de modelos')
+  await page.getByRole('button', { name: 'Executar ensaios multidimensionais' }).click()
+  const calibration = page.getByText('Calibração MIRT · semente 37', { exact: true })
+  await expect(calibration).toBeVisible({ timeout: 20_000 })
+  await calibration.click()
+  const table = page.getByRole('table', { name: 'Interceptos e cargas estimadas' })
+  await expect(table).toBeVisible()
+  const viewport = page.viewportSize()!
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: viewport.height })
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
+      document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+  }
+  await page.setViewportSize(viewport)
+  const label = page.getByText('Normal correlacionada · banco distribuído · semente 80015 · 19 pontos por eixo', { exact: true })
+  const scenario = page.locator('details').filter({ has: label })
+  await label.click()
+  const policy = page.getByText('Ganho esperado de informação', { exact: true })
+  const results = scenario.locator('details').filter({ has: policy })
+  await results.getByText('Ganho esperado de informação', { exact: true }).click()
+  await expect(results.getByText('Extremidades', { exact: true })).toBeVisible()
 })

@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 15);
+    assert_eq!(review["records"].as_array().unwrap().len(), 16);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -1580,7 +1580,7 @@ async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion
     assert_eq!(revoked["report"]["observed_nodes"], 0);
     assert_eq!(revoked["report"]["reused"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
-    assert_eq!(export["schema_version"], "1.10.0");
+    assert_eq!(export["schema_version"], "1.11.0");
     assert!(
         !export["assessment"]
             .to_string()
@@ -1653,11 +1653,32 @@ async fn hmaa_keeps_methods_and_session_time_independent_from_depth_across_resta
         StatusCode::UNPROCESSABLE_ENTITY
     );
     settings["time_zone"] = json!("America/Sao_Paulo");
+    assert!(settings["target_standard_error"].is_null());
+    assert!(settings["max_questions"].is_null());
+    settings["max_questions"] = json!(301);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["max_questions"] = json!(24);
+    settings["target_standard_error"] = json!(0.08);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["target_standard_error"] = json!(0.4);
     assert_eq!(
         hmaa_config(&router, 1, settings.clone()).await,
         StatusCode::NO_CONTENT
     );
-    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
+    let saved = hmaa_get(&router).await;
+    assert_eq!(saved["settings"]["target_standard_error"], json!(0.4));
+    assert_eq!(saved["settings"]["max_questions"], json!(24));
+    assert_eq!(
+        saved["eligibility"]["psychometric_stopping"],
+        "indisponivel_sem_banco_calibrado_e_autorizado"
+    );
+    assert_eq!(saved["candidates"], json!([]));
     assert_eq!(
         hmaa_action(&router, 2, "iniciar", Some("delimitar_objetivo")).await,
         StatusCode::UNPROCESSABLE_ENTITY

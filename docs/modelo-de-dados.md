@@ -167,3 +167,9 @@ A exportação 1.10.0 acrescenta `assessment.plan.settings.time_zone`.
 O campo opcional guarda um nome IANA. Planos anteriores são lidos
 com `null` e mantêm `utc_offset_minutes`. O esquema SQLCipher
 permanece em 10 e o JSON existente é compatível.
+
+A exportação 1.11.0 acrescenta `target_standard_error` e
+`max_questions` ao plano HMAA. Campos ausentes em configurações
+anteriores são lidos como `null`. O esquema SQLCipher permanece
+em 10. As preferências não alteram os recibos existentes nem
+habilitam instrumentos.

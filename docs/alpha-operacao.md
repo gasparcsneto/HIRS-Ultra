@@ -93,15 +93,24 @@ e não ativa escalas psicométricas. [Modelo de ameaças](privacidade-seguranca.
 
 ## Revisão consolidada após o PR #14
 
-A revisão parte do SHA aprovado `e62fec860db38ef8dc6982b96bcba8d25e55af96` do PR #17.
-O PR #14 contém a atualização isolada de nalgebra e simba. Os PRs #15, #16
-e #17 preservam o histórico e aplicam as migrações 0008, 0009 e 0010 em ordem.
-Esta revisão mantém o esquema 10 e lê os planos anteriores com o
-deslocamento UTC registrado. O PR usa a branch de #17 como base para
-revisão do delta. Para a revisão acumulada, compare a branch com a main.
-Se a base mudar após integração humana, confira o delta e execute
-novamente os checks do SHA de destino.
-[PR #17](https://github.com/gasparcsneto/HIRS-Ultra/pull/17) · [Comparação acumulada](https://github.com/gasparcsneto/HIRS-Ultra/compare/main...feat/polytomous-instrument-readiness)
+A revisão consolidada parte do SHA aprovado
+`621476bff4bf304bf0942b2cf54665413542066a` do PR #18.
+Os PRs #15, #16 e #17 introduziram, em ordem, as migrações
+0008, 0009 e 0010. O PR #18 preservou o esquema 10 e esta etapa
+lê as configurações anteriores com as novas preferências opcionais.
+O PR desta etapa usa #18 como base para mostrar o delta isolado.
+Para conferir as entregas cumulativas, use a comparação acumulada.
+A base de uma integração por revisão humana deverá passar novamente
+pelos checks do SHA em que for consolidada.
+[PR #18](https://github.com/gasparcsneto/HIRS-Ultra/pull/18) · [Comparação acumulada](https://github.com/gasparcsneto/HIRS-Ultra/compare/main...feat/multidimensional-adaptive-precision)
+
+A atualização de uma cópia sintética da instalação do PR #18 foi
+exercitada em Linux. O banco preservou SQLCipher no esquema 10 e
+o perfil e plano legados. Foram verificados autenticação,
+gravação das preferências, exportação 1.11.0, restauração das
+cópias anterior e posterior, e recuperação de acesso. A operação
+pode prosseguir à revisão privada. A decisão de etiquetar a
+v0.2.0-alpha aguarda verificação física e revisão humana.
 
 ### Instalação privada e teste físico pelo operador
 
@@ -109,11 +118,14 @@ Para revisar a instalação, obtenha a branch do PR em um checkout limpo
 e compare o SHA exibido em `git rev-parse HEAD` com o SHA verificado
 no PR. Em uma instalação nova, execute `bash scripts/hirs install && "$HOME/.hirs-ultra/hirs" init`.
 Para uma instalação existente, siga **Atualizar, copiar e restaurar**.
+Depois de instalar, use o mesmo lançador para `start`, `doctor` e
+`recover-access`. O operador pode registrar a lista abaixo em uma
+cópia privada junto do SHA exibido no checkout.
 Depois de iniciar no MacBook, complete os passos abaixo com um
 perfil sintético e encerre a sessão no fim.
 
 - [ ] Abra o laboratório em loopback no MacBook. Entre com a chave de acesso, teste uma chave incorreta uma vez e confira que sair bloqueia a API de exportação.
-- [ ] Registre o consentimento sintético, faça a atividade de formas e confira a pontuação por sequência. Em Avaliações modulares, salve um fuso IANA, nível, métodos e tempo por sessão. Conclua uma atividade com duração declarada. Recarregue a página e confira o Atlas e os saldos.
+- [ ] Registre o consentimento sintético, faça a atividade de formas e confira a pontuação por sequência. Em Avaliações modulares, salve um fuso IANA, nível, métodos e tempo por sessão. Conclua uma atividade com duração declarada. Recarregue a página e confira preferências, Atlas e saldos. Abra o laboratório multidimensional e confira a tabela em retrato e paisagem.
 - [ ] Confira que o acesso pelo iPhone usa o endereço HTTPS de **Serve** em rede privada autenticada. Consulte `tailscale serve status` e `tailscale funnel status`. Teste a indisponibilidade do serviço de um aparelho fora da rede autorizada. Pelo Safari no iPhone, confira teclado, rolagem, orientação retrato e a exportação do perfil sintético.
 - [ ] Pare o servidor. Execute `doctor`, crie um backup cifrado e restaure em uma pasta privada separada. Inicie com `HIRS_DATA_DIR` apontando para a cópia e confira login e conteúdo. Pare o serviço, teste a recuperação de acesso e confira que a nova chave abre o laboratório com o mesmo banco.
 - [ ] Exclua os registros sintéticos, desligue o proxy e documente versão do macOS, versão do iOS, Safari, SHA e resultado de cada verificação. Mantenha as chaves e exportações privadas.

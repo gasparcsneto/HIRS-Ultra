@@ -65,6 +65,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/research/asie-demo", get(asie_demo))
         .route("/research/integrated-demo", get(integrated_demo))
         .route("/research/hpcl-demo", get(hpcl_demo))
+        .route(
+            "/research/multidimensional-psychometrics-demo",
+            get(multidimensional_psychometrics_demo),
+        )
         .route("/research/polytomous-demo", get(polytomous_demo))
         .route("/research/context-loading-demo", get(context_loading_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
@@ -710,3 +714,8 @@ async fn delete_data(State(db): State<Database>) -> Result<StatusCode, ApiError>
 
 #[cfg(test)]
 mod tests;
+
+async fn multidimensional_psychometrics_demo()
+-> Json<&'static crate::research::hpcl::multidimensional::Report> {
+    Json(&crate::research::hpcl::multidimensional::REPORT)
+}

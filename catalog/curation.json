@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.1",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -242,6 +242,25 @@
       "validation": "pendente",
       "regulatory": "pendente",
       "note": "Chave e edição original rastreáveis. A tradução brasileira e a aplicação na finalidade pretendida requerem revisão.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "ipip-neo-120-maples",
+      "name": "IPIP-NEO-120 · Maples e colaboradores",
+      "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A forma de Maples tem chave própria. A população brasileira e a equivalência na modalidade pretendida ainda precisam ser investigadas.",
       "construct_ids": [
         "bffm-extroversao",
         "bffm-amabilidade",

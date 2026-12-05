@@ -17,7 +17,8 @@ const name = {
 }
 const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 
-type OffsetTrial = { seed: number; simulated_offset: number; paired_support: number; estimated_offset: number | null; holdout_gain: number | null; decision: string }
+type OffsetSensitivity = { prior_sd: number; loading: number; estimated_offset: number; holdout_gain: number }
+type OffsetTrial = { paired_mean_difference: number | null; paired_state_mean: number | null; sensitivity: OffsetSensitivity[]; seed: number; simulated_offset: number; paired_support: number; estimated_offset: number | null; holdout_gain: number | null; decision: string }
 
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
@@ -55,6 +56,13 @@ export function LoadingComparison() {
         Semente {trial.seed} · Intercepto simulado {number.format(trial.simulated_offset)} · {trial.paired_support} pares de treino ·{' '}
         {trial.estimated_offset === null ? 'Abstenção sem suporte pareado' :
           `Intercepto estimado ${number.format(trial.estimated_offset)} · Ganho temporal ${number.format(trial.holdout_gain!)} · ${trial.decision === 'ganho_condicional' ? 'Apoio condicional' : 'Abstenção'}`}
+        {trial.paired_mean_difference !== null && trial.paired_state_mean !== null && <details>
+          <summary>Sensibilidade ao prior e à carga</summary>
+          <p>Diferença média nas observações pareadas {number.format(trial.paired_mean_difference)} · Estado médio conhecido no simulador {number.format(trial.paired_state_mean)}</p>
+          <ul>{trial.sensitivity.map((fit) => <li key={fit.prior_sd + ':' + fit.loading}>
+            Dispersão a priori {number.format(fit.prior_sd)} · Carga {number.format(fit.loading)} · Intercepto {number.format(fit.estimated_offset)} · Ganho temporal {number.format(fit.holdout_gain)}
+          </li>)}</ul>
+        </details>}
       </li>)}</ul>
     </details>}
   </section>

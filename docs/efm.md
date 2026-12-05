@@ -88,3 +88,9 @@ página caiba na janela e confere a tabela em uma largura de 320 px.
 O incidente foi classificado como regressão com uma tentativa de
 remediação reservada.
 [Push original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47578205192) · [PR original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47578222071)
+
+No ensaio multidimensional, o preflight local encontrou o rótulo
+de extremidades repetido nas combinações de cenário e estratégia.
+O teste localiza o cenário e a estratégia antes de verificar a
+seção de extremidades. As checagens da largura da página e da
+tabela permanecem nas três resoluções.
