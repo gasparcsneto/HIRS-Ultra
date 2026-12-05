@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
@@ -563,6 +563,142 @@
         "psychologist": {
           "status": "pendente",
           "detail": "Registro e condições da aplicação dependem do enquadramento profissional.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "scs-sf-ptbr",
+      "edition": "SCS-SF de 12 itens, versão brasileira do estudo de 2022",
+      "references": [
+        {
+          "title": "Estudo primário da versão brasileira",
+          "doi": "10.34019/1982-1247.2022.v16.31549",
+          "url": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        {
+          "title": "Publicação da versão original",
+          "doi": "10.1002/cpp.702",
+          "url": "https://doi.org/10.1002/cpp.702"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A referência primária identifica uma versão brasileira.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Direitos para tradução, redistribuição e reprodução no HIRS dependem de confirmação por edição e finalidade.",
+          "source": "https://self-compassion.org/self-compassion-scales-for-researchers/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "A versão curta exige conferir a chave de pontuação e o uso do total ou das subescalas com o estudo brasileiro e o manual.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir precisão, população e restrições para acompanhamento individual.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Documentar a eventual dispensa de normas para uma finalidade estritamente descritiva.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação está bloqueada durante a revisão.",
+          "source": null
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir a situação da edição e da finalidade com profissional habilitado.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar equivalência para os dispositivos e a administração implementada.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada dos limites de uso e exigências de habilitação pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "cfs-ptbr",
+      "edition": "CFS de Martin e Rubin, versão estudada com gestores no Sul do Brasil",
+      "references": [
+        {
+          "title": "Estudo primário da versão brasileira",
+          "doi": "10.21500/20112084.7717",
+          "url": "https://doi.org/10.21500/20112084.7717"
+        },
+        {
+          "title": "Publicação da versão original",
+          "doi": "10.2466/pr0.1995.76.2.623",
+          "url": "https://doi.org/10.2466/pr0.1995.76.2.623"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A referência primária identifica uma versão brasileira.",
+          "source": "https://doi.org/10.21500/20112084.7717"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Direitos para tradução, redistribuição e reprodução no HIRS dependem de confirmação por edição e finalidade.",
+          "source": "https://doi.org/10.2466/pr0.1995.76.2.623"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "A pontuação precisa ser vinculada à versão brasileira e aos usos autorizados.",
+          "source": "https://doi.org/10.21500/20112084.7717"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo brasileiro examina gestores do Sul do Brasil. A população e o objetivo de pesquisa delimitam a interpretação. A CFS é distinta do CFI de Dennis e Vander Wal.",
+          "source": "https://doi.org/10.21500/20112084.7717"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir precisão, população e restrições para acompanhamento individual.",
+          "source": "https://doi.org/10.21500/20112084.7717"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Documentar a eventual dispensa de normas para uma finalidade estritamente descritiva.",
+          "source": "https://doi.org/10.21500/20112084.7717"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação está bloqueada durante a revisão.",
+          "source": null
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir a situação da edição e da finalidade com profissional habilitado.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar equivalência para os dispositivos e a administração implementada.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada dos limites de uso e exigências de habilitação pendente.",
           "source": "https://satepsi.cfp.org.br/faq.cfm"
         }
       }

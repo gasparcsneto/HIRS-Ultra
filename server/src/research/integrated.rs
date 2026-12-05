@@ -173,6 +173,92 @@ fn fit(model: &'static str, design: Design, training: &[Row], holdout: &[Row]) -
 }
 
 #[derive(Serialize)]
+struct HierarchicalRateFit {
+    prior_dispersion: f64,
+    rate_difference_interval90: [f64; 2],
+    probability_ordered: f64,
+    predictive_log_score: f64,
+}
+
+fn log_sum_exp(values: impl Iterator<Item = f64> + Clone) -> f64 {
+    let max = values.clone().fold(f64::NEG_INFINITY, f64::max);
+    max + values.map(|item| (item - max).exp()).sum::<f64>().ln()
+}
+
+// The two context-specific rates share a population of possible log-rate centres.
+fn hierarchical_rates(training: &[Row], holdout: &[Row], dispersion: f64) -> HierarchicalRateFit {
+    let log_kernel = |rate: f64, centre: f64| -0.5 * ((rate.ln() - centre) / dispersion).powi(2);
+    let centre_priors = [0.22_f64, 0.43, 0.8].map(|rate| {
+        let centre = rate.ln();
+        (
+            centre,
+            log_sum_exp(RATE_GRID.map(|rate| log_kernel(rate, centre)).into_iter()),
+        )
+    });
+    let mut components = Vec::new();
+    for first in RATE_GRID {
+        for second in RATE_GRID {
+            let rates = [first, second];
+            let design = Design { rates, ..ANCHORED };
+            let mut filter = Filter::new(design);
+            let prior = log_sum_exp(centre_priors.into_iter().map(|(centre, normalizer)| {
+                log_kernel(first, centre) + log_kernel(second, centre) - 2.0 * normalizer
+            }));
+            let likelihood: f64 = training.iter().map(|row| filter.observe(row).0).sum();
+            components.push((second - first, prior + likelihood, filter));
+        }
+    }
+    let base = log_sum_exp(components.iter().map(|component| component.1));
+    for component in &mut components {
+        component.1 -= base;
+    }
+    components.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mass = components.iter().map(|item| (item.0, item.1.exp()));
+    let probability_ordered = mass
+        .clone()
+        .filter(|(diff, _)| *diff > 0.0)
+        .map(|(_, weight)| weight)
+        .sum();
+    let quantile = |q: f64| {
+        let mut total = 0.0;
+        mass.clone()
+            .find_map(|(diff, weight)| {
+                total += weight;
+                (total >= q).then_some(diff)
+            })
+            .expect("grade posterior normalizada")
+    };
+    let rate_difference_interval90 = [quantile(0.05), quantile(0.95)];
+    let mut score = 0.0;
+    let mut observations = 0;
+    for row in holdout {
+        for component in &mut components {
+            component.1 += component.2.observe(row).0;
+        }
+        let normalizer = log_sum_exp(components.iter().map(|component| component.1));
+        score += normalizer;
+        for component in &mut components {
+            component.1 -= normalizer;
+        }
+        observations += row.observations.iter().flatten().count();
+    }
+    HierarchicalRateFit {
+        prior_dispersion: dispersion,
+        rate_difference_interval90,
+        probability_ordered,
+        predictive_log_score: score / observations as f64,
+    }
+}
+
+#[derive(Serialize)]
+struct ForecastDiagnostic {
+    oracle_gain: f64,
+    estimated_gain: f64,
+    alternate_method_gain: f64,
+    reason: &'static str,
+}
+
+#[derive(Serialize)]
 struct Trial {
     scenario: &'static str,
     seed: u64,
@@ -180,6 +266,8 @@ struct Trial {
     support: [[usize; 2]; 2],
     fits: Vec<Fit>,
     decision: &'static str,
+    diagnosis: Option<ForecastDiagnostic>,
+    hierarchical: Vec<HierarchicalRateFit>,
 }
 
 fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) -> Trial {
@@ -191,6 +279,8 @@ fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) ->
         support: [[0; 2]; 2],
         fits: Vec::new(),
         decision: "abstencao_sem_suporte",
+        diagnosis: None,
+        hierarchical: Vec::new(),
     };
     for row in training {
         for (method, available) in row.observations.iter().map(Option::is_some).enumerate() {
@@ -247,6 +337,26 @@ fn evaluate(scenario: &'static str, seed: u64, true_trait: f64, rows: &[Row]) ->
     } else {
         "abstencao_ganho_instavel"
     };
+    let [oracle, estimated, alternate] =
+        [2, 3, 4].map(|i| trial.fits[i].predictive_log_score - reference);
+    let reason = if trial.decision == "apoio_condicional" {
+        "ganho_em_ambas_as_configuracoes"
+    } else if oracle <= 0.002 {
+        "referencia_competitiva_mesmo_com_taxas_do_simulador"
+    } else if estimated <= 0.002 {
+        "ganho_reduzido_com_taxas_estimadas"
+    } else {
+        "ganho_sensivel_a_carga_do_metodo"
+    };
+    trial.diagnosis = Some(ForecastDiagnostic {
+        oracle_gain: oracle,
+        estimated_gain: estimated,
+        alternate_method_gain: alternate,
+        reason,
+    });
+    trial.hierarchical = [0.35, 0.75]
+        .map(|dispersion| hierarchical_rates(training, holdout, dispersion))
+        .into();
     trial
 }
 
@@ -279,7 +389,7 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
     })
     .collect();
     Report {
-        version: "1.0.0",
+        version: "1.1.0",
         train_end: TRAIN,
         holdout_end: TOTAL,
         evidence_type: "simulacao",
@@ -334,6 +444,16 @@ mod tests {
         }
         let after = evaluate("teste", 56, -0.6, &data);
         assert_eq!(before.fits[3].rates, after.fits[3].rates);
+        for (left, right) in before.hierarchical.iter().zip(&after.hierarchical) {
+            assert_eq!(
+                left.rate_difference_interval90,
+                right.rate_difference_interval90
+            );
+            assert_eq!(left.probability_ordered, right.probability_ordered);
+            assert!((0.0..=1.0).contains(&left.probability_ordered));
+            assert!(left.predictive_log_score.is_finite());
+            assert_ne!(left.predictive_log_score, right.predictive_log_score);
+        }
         assert_eq!(
             before.fits[3].trait_interval90,
             after.fits[3].trait_interval90

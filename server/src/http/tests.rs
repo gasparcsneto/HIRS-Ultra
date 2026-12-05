@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 9);
+    assert_eq!(review["records"].as_array().unwrap().len(), 11);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -770,7 +770,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 6);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 7);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -778,7 +778,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 6);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 7);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -1051,7 +1051,7 @@ fn recovery_rotates_only_the_access_secret_with_database_lock() {
     Store::recover_access(&dir, &key(), &access).unwrap();
     let current = crate::auth::load_access(&access, &key()).unwrap();
     assert_ne!(*current, *previous);
-    assert_eq!(Store::check(&dir, &key()).unwrap(), 6);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 7);
 }
 
 #[tokio::test]
@@ -1185,4 +1185,91 @@ async fn professional_batch_rolls_back_when_one_record_has_invalid_fields() {
         .len(),
         2
     );
+}
+
+#[tokio::test]
+async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is_revoked() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let node = "/api/personal/evidence/rdoc-inibicao-resposta";
+    assert_eq!(
+        local(&router, Method::GET, node, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT,
+    );
+    let id = "43cab411-1872-4b58-a2a2-c72559a91f98";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Marca privada sintética ".repeat(10)}});
+    let (status, metrics) = local(&router, Method::POST, "/api/dpe/import", digital).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(metrics["mattr20"], 0.15);
+    let body = json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"source_id":id,
+        "method":"dpe","direction":"contraria","accepted":true});
+    let mut unaccepted = body.clone();
+    unaccepted["accepted"] = json!(false);
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", unaccepted)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    for _ in 0..2 {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                body.clone()
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"].as_array().unwrap().len(), 1);
+    assert_eq!(dossier["links"][0]["direction"], "contraria");
+    assert_eq!(dossier["links"][0]["observation"]["context"], "estudo");
+    assert_eq!(
+        dossier["judgment"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert!(!dossier.to_string().contains("Marca privada"));
+    let (_, plan) = local(
+        &router,
+        Method::POST,
+        "/api/personal/planning",
+        json!({"minutes":12,"effort":3,"node_id":"rdoc-inibicao-resposta"}),
+    )
+    .await;
+    assert_eq!(plan["focus"]["contrary"], 1);
+    assert_eq!(plan["proposal"]["kind"], "observacao");
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{id}/revoke"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"], json!([]));
+    assert_eq!(dossier["available"], json!([]));
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"], json!([]));
+    assert!(export["digital_sources"][0]["mattr20"].is_null());
 }

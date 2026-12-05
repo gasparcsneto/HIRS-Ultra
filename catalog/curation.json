@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -139,6 +139,36 @@
       "construct_ids": [
         "erq-reavaliacao",
         "erq-supressao"
+      ]
+    },
+    {
+      "id": "scs-sf-ptbr",
+      "name": "Self-Compassion Scale – Short Form · versão brasileira",
+      "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
+      "rights_source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+      "construct_ids": [
+        "scs-autocompaixao"
+      ]
+    },
+    {
+      "id": "cfs-ptbr",
+      "name": "Cognitive Flexibility Scale · versão brasileira",
+      "source": "https://doi.org/10.21500/20112084.7717",
+      "rights_source": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro examina gestores do Sul do Brasil. A população e o objetivo de pesquisa delimitam a interpretação. A CFS é distinta do CFI de Dennis e Vander Wal.",
+      "construct_ids": [
+        "cfs-flexibilidade-percebida"
       ]
     }
   ]

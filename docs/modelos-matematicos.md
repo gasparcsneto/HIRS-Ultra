@@ -371,3 +371,34 @@ incorpora a incerteza na escolha da grade. Modelos
 hierárquicos e bayesianos anteriores continuam disponíveis. Estimação
 conjunta de parâmetros livres, MTMM com múltiplos traços, fusão de fontes
 reais e redes dinâmicas seguem na agenda de pesquisa.
+
+## HC3LM experimental
+
+O ensaio mantém o vetor traço–estado e as observações irregulares de
+dois métodos. Cada par de taxas contextuais pertence a uma grade
+positiva de seis valores por contexto. Na escala logarítmica, as
+taxas têm prior discreto gaussiano condicional a um centro comum.
+O centro tem massas iguais em `log(0.22)`, `log(0.43)` e
+`log(0.8)`. A avaliação usa dispersões 0,35 e 0,75. Cada prior
+condicional é normalizado sobre a grade antes de marginalizar o
+centro. O filtro usa cargas ancoradas, variâncias conhecidas
+e transição estável no estado para cada intervalo observado.
+
+O treino fornece a distribuição posterior discreta da diferença
+de taxas e seu intervalo central de 90%. O escore fora da amostra
+usa a mistura preditiva dos filtros, ponderada pelo posterior
+disponível imediatamente antes de cada observação. O teste de
+invariância aos dados futuros verifica que mudar o período de
+avaliação altera a log-densidade e preserva os resumos do treino.
+Os casos de suporte insuficiente ficam sem ajuste.
+
+A nova decomposição compara o ganho do filtro informado pelas
+taxas do simulador, do estimador da etapa anterior e da segunda
+carga de método. Os diagnósticos são contrafactuais à configuração
+do simulador. Mudanças de carga também podem mudar a taxa escolhida.
+A referência, o limiar e a decisão original continuam preservados.
+O HC3LM experimental compartilha a priori informação entre
+contextos. Efeitos hierárquicos entre pessoas, cargas livres,
+regularização esparsa multivariada e fusão de dados reais permanecem
+em investigação. A calibração e os ensaios anteriores continuam
+acessíveis. [Resultados](verificacao-integracao.md)

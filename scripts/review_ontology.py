@@ -108,6 +108,11 @@ def assess(before, after):
         "edicao_base": before["release"], "edicao_proposta": after["release"],
         "revisoes_adicionadas": len(nodes) - len(previous_nodes),
         "descendentes_por_macrodominio": counts, "sha256_da_revisao": token,
+        "sobreposicoes_propostas": [
+            [edge["from"]["id"], edge["to"]["id"]]
+            for edge in after["relations"]
+            if edge["predicate"] == "sobrepoe" and canonical(edge) not in previous_relations
+        ],
         "rotulos_para_revisao_conceitual": sorted(sorted(ids) for ids in across_hierarchies.values() if len(ids) > 1),
     }
 

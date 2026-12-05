@@ -1,4 +1,5 @@
 pub mod digital;
+pub mod evidence;
 pub mod personal;
 pub mod planning;
 pub mod professional;
@@ -84,6 +85,7 @@ pub struct Export {
     digital_sources: Vec<digital::Observation>,
     personal_research: personal::Notebook,
     professional_results: Vec<professional::ExternalResult>,
+    evidence_links: Vec<evidence::Link>,
 }
 
 #[derive(Debug)]
@@ -220,6 +222,9 @@ impl Store {
         }
         if create && version < 6 {
             tx.execute_batch(include_str!("../migrations/0006_planning_and_text.sql"))?;
+        }
+        if create && version < 7 {
+            tx.execute_batch(include_str!("../migrations/0007_evidence_and_text.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -331,14 +336,16 @@ impl Store {
         let digital_sources = digital::all(&tx)?;
         let personal_research = personal::notebook(&tx)?;
         let professional_results = professional::all(&tx)?;
+        let evidence_links = evidence::links(&tx, None)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.5.0",
+            schema_version: "1.6.0",
             consent_events,
             runs,
             digital_sources,
             personal_research,
             professional_results,
+            evidence_links,
         })
     }
 
@@ -353,7 +360,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 6;
+const SCHEMA_VERSION: i64 = 7;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;

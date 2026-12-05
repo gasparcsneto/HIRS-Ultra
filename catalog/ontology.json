@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.7.0",
+  "release": "0.8.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -921,6 +921,2204 @@
       "source_ids": [
         "gross-john-2003"
       ]
+    },
+    {
+      "id": "rdoc-valencia-negativa",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Sistemas de valência negativa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos de resposta a eventos aversivos ou à possibilidade de sua ocorrência.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-aguda",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça aguda (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta defensiva a um perigo percebido como presente ou iminente.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça potencial (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta diante da possibilidade incerta de perigo, frequentemente associada à vigilância aumentada.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-sustentada",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça sustentada (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudanças que persistem em relação à exposição prolongada a condições aversivas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-perda",
+      "version": 1,
+      "kind": "construto",
+      "label": "Perda (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos que seguem a retirada de uma pessoa, objeto ou situação motivacionalmente relevante.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-nao-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Não recompensa frustrante (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta à interrupção ou privação de uma recompensa aguardada.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valencia-positiva",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Sistemas de valência positiva (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos relacionados à aproximação, à aprendizagem e à avaliação de recompensas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-responsividade-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Responsividade à recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Respostas durante a antecipação, obtenção e repetição de uma recompensa.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-antecipacao-recompensa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Antecipação de recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudança de comportamento ou experiência enquanto se espera uma recompensa.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Aprendizagem por recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudança de expectativa ou ação com base nas consequências obtidas anteriormente.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Valoração da recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Estimativa do valor de uma recompensa levando em conta condições como esforço, atraso e probabilidade.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-controle-cognitivo",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Controle cognitivo (RDoC)",
+      "language": "pt-BR",
+      "definition": "Coordenação de processos mentais e ações segundo metas, especialmente quando uma resposta compete com outra.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-inibicao-resposta",
+      "version": 1,
+      "kind": "construto",
+      "label": "Inibição de resposta (RDoC)",
+      "language": "pt-BR",
+      "definition": "Supressão de uma resposta habitual ou que compete com a meta atual.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-monitoramento-desempenho",
+      "version": 1,
+      "kind": "construto",
+      "label": "Monitoramento do desempenho (RDoC)",
+      "language": "pt-BR",
+      "definition": "Detecção de erros e conflitos e acompanhamento do desempenho nas tarefas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-processos-sociais",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Processos sociais (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos pelos quais uma pessoa percebe a si e aos outros e atua em interações sociais.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-outros",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção e compreensão de outras pessoas (RDoC)",
+      "language": "pt-BR",
+      "definition": "Identificação e interpretação de informação sobre outras pessoas, suas ações ou estados mentais.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-self",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção e compreensão de si (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos de reconhecimento e julgamento de características e ações próprias.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-agencia",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Agência (RDoC)",
+      "language": "pt-BR",
+      "definition": "Experiência de ser a origem de uma ação e de seus efeitos.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-marcacao-erros",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Erros sinalizados na tarefa",
+      "language": "pt-BR",
+      "definition": "Contagem de erros em uma tarefa que a pessoa sinaliza espontaneamente, com total de erros disponível para comparação. Indicador candidato do HIRS.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Contagem de erros em uma tarefa que a pessoa sinaliza espontaneamente, com total de erros disponível para comparação. Indicador candidato do HIRS."
+    },
+    {
+      "id": "rdoc-respostas-interrompidas",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Respostas interrompidas após sinal",
+      "language": "pt-BR",
+      "definition": "Contagem de respostas interrompidas após sinal numa tarefa experimental, com número de ensaios e temporização registrados. Indicador candidato do HIRS.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Contagem de respostas interrompidas após sinal numa tarefa experimental, com número de ensaios e temporização registrados. Indicador candidato do HIRS."
+    },
+    {
+      "id": "scs-autocompaixao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Autocompaixão (SCS-SF)",
+      "language": "pt-BR",
+      "definition": "Forma de responder ao próprio sofrimento com cuidado consigo, reconhecimento de que dificuldades são compartilhadas e atenção equilibrada à experiência.",
+      "status": "candidato",
+      "source_ids": [
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "id": "cfs-flexibilidade-percebida",
+      "version": 1,
+      "kind": "construto",
+      "label": "Flexibilidade cognitiva percebida (CFS)",
+      "language": "pt-BR",
+      "definition": "Percepção de alternativas, disposição para adaptar a própria resposta e confiança na capacidade de agir com flexibilidade em situações comunicativas.",
+      "status": "candidato",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-a",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades verbais ocupacionais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Verbal Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-a-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Oral Comprehension",
+      "language": "en",
+      "definition": "The ability to listen to and understand information and ideas presented through spoken words and sentences.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-a-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Written Comprehension",
+      "language": "en",
+      "definition": "The ability to read and understand information and ideas presented in writing.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-a-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Oral Expression",
+      "language": "en",
+      "definition": "The ability to communicate information and ideas in speaking so others will understand.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-a-4",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Written Expression",
+      "language": "en",
+      "definition": "The ability to communicate information and ideas in writing so others will understand.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Geração de ideias e raciocínio ocupacional",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Idea Generation and Reasoning Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Fluency of Ideas",
+      "language": "en",
+      "definition": "The ability to come up with a number of ideas about a topic (the number of ideas is important, not their quality, correctness, or creativity).",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Originality",
+      "language": "en",
+      "definition": "The ability to come up with unusual or clever ideas about a given topic or situation, or to develop creative ways to solve a problem.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Problem Sensitivity",
+      "language": "en",
+      "definition": "The ability to tell when something is wrong or is likely to go wrong. It does not involve solving the problem, only recognizing that there is a problem.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-4",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Deductive Reasoning",
+      "language": "en",
+      "definition": "The ability to apply general rules to specific problems to produce answers that make sense.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-5",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Inductive Reasoning",
+      "language": "en",
+      "definition": "The ability to combine pieces of information to form general rules or conclusions (includes finding a relationship among seemingly unrelated events).",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-6",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Information Ordering",
+      "language": "en",
+      "definition": "The ability to arrange things or actions in a certain order or pattern according to a specific rule or set of rules (e.g., patterns of numbers, letters, words, pictures, mathematical operations).",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-b-7",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Category Flexibility",
+      "language": "en",
+      "definition": "The ability to generate or use different sets of rules for combining or grouping things in different ways.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-c",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades quantitativas ocupacionais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Quantitative Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-c-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Mathematical Reasoning",
+      "language": "en",
+      "definition": "The ability to choose the right mathematical methods or formulas to solve a problem.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-c-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Number Facility",
+      "language": "en",
+      "definition": "The ability to add, subtract, multiply, or divide quickly and correctly.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-d",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Memória em tarefas de trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Memory",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-d-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Memorization",
+      "language": "en",
+      "definition": "The ability to remember information such as words, numbers, pictures, and procedures.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-e",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Processamento perceptual em tarefas de trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Perceptual Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-e-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Speed of Closure",
+      "language": "en",
+      "definition": "The ability to quickly make sense of, combine, and organize information into meaningful patterns.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-e-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Flexibility of Closure",
+      "language": "en",
+      "definition": "The ability to identify or detect a known pattern (a figure, object, word, or sound) that is hidden in other distracting material.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-e-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Perceptual Speed",
+      "language": "en",
+      "definition": "The ability to quickly and accurately compare similarities and differences among sets of letters, numbers, objects, pictures, or patterns. The things to be compared may be presented at the same time or one after the other. This ability also includes comparing a presented object with a remembered object.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-f",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades espaciais ocupacionais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Spatial Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-f-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Spatial Orientation",
+      "language": "en",
+      "definition": "The ability to know your location in relation to the environment or to know where other objects are in relation to you.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-f-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Visualization",
+      "language": "en",
+      "definition": "The ability to imagine how something will look after it is moved around or when its parts are moved or rearranged.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-g",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Atenção em tarefas de trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Attentiveness",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-g-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Selective Attention",
+      "language": "en",
+      "definition": "The ability to concentrate on a task over a period of time without being distracted.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-1-g-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Time Sharing",
+      "language": "en",
+      "definition": "The ability to shift back and forth between two or more activities or sources of information (such as speech, sounds, touch, or other sources).",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades psicomotoras ocupacionais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Psychomotor Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-a",
+      "version": 1,
+      "kind": "construto",
+      "label": "Fine Manipulative Abilities",
+      "language": "en",
+      "definition": "Abilities related to the manipulation of objects",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-a-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Arm-Hand Steadiness",
+      "language": "en",
+      "definition": "The ability to keep your hand and arm steady while moving your arm or while holding your arm and hand in one position.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-a-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Manual Dexterity",
+      "language": "en",
+      "definition": "The ability to quickly move your hand, your hand together with your arm, or your two hands to grasp, manipulate, or assemble objects.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-a-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Finger Dexterity",
+      "language": "en",
+      "definition": "The ability to make precisely coordinated movements of the fingers of one or both hands to grasp, manipulate, or assemble very small objects.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-b",
+      "version": 1,
+      "kind": "construto",
+      "label": "Control Movement Abilities",
+      "language": "en",
+      "definition": "Abilities related to the control and manipulation of objects in time and space",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-b-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Control Precision",
+      "language": "en",
+      "definition": "The ability to quickly and repeatedly adjust the controls of a machine or a vehicle to exact positions.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-b-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Multilimb Coordination",
+      "language": "en",
+      "definition": "The ability to coordinate two or more limbs (for example, two arms, two legs, or one leg and one arm) while sitting, standing, or lying down. It does not involve performing the activities while the whole body is in motion.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-b-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Response Orientation",
+      "language": "en",
+      "definition": "The ability to choose quickly between two or more movements in response to two or more different signals (lights, sounds, pictures). It includes the speed with which the correct response is started with the hand, foot, or other body part.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-b-4",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Rate Control",
+      "language": "en",
+      "definition": "The ability to time your movements or the movement of a piece of equipment in anticipation of changes in the speed and/or direction of a moving object or scene.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-c",
+      "version": 1,
+      "kind": "construto",
+      "label": "Reaction Time and Speed Abilities",
+      "language": "en",
+      "definition": "Abilities related to speed of manipulation of objects",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-c-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Reaction Time",
+      "language": "en",
+      "definition": "The ability to quickly respond (with the hand, finger, or foot) to a signal (sound, light, picture) when it appears.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-c-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Wrist-Finger Speed",
+      "language": "en",
+      "definition": "The ability to make fast, simple, repeated movements of the fingers, hands, and wrists.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-2-c-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Speed of Limb Movement",
+      "language": "en",
+      "definition": "The ability to quickly move the arms and legs.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades sensoriais ocupacionais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Sensory Abilities",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a",
+      "version": 1,
+      "kind": "construto",
+      "label": "Visual Abilities",
+      "language": "en",
+      "definition": "Abilities related to visual sensory input",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Near Vision",
+      "language": "en",
+      "definition": "The ability to see details at close range (within a few feet of the observer).",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Far Vision",
+      "language": "en",
+      "definition": "The ability to see details at a distance.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Visual Color Discrimination",
+      "language": "en",
+      "definition": "The ability to match or detect differences between colors, including shades of color and brightness.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-4",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Night Vision",
+      "language": "en",
+      "definition": "The ability to see under low-light conditions.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-5",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Peripheral Vision",
+      "language": "en",
+      "definition": "The ability to see objects or movement of objects to one's side when the eyes are looking ahead.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-6",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Depth Perception",
+      "language": "en",
+      "definition": "The ability to judge which of several objects is closer or farther away from you, or to judge the distance between you and an object.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-a-7",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Glare Sensitivity",
+      "language": "en",
+      "definition": "The ability to see objects in the presence of a glare or bright lighting.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b",
+      "version": 1,
+      "kind": "construto",
+      "label": "Auditory and Speech Abilities",
+      "language": "en",
+      "definition": "Abilities related to auditory and oral input",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b-1",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Hearing Sensitivity",
+      "language": "en",
+      "definition": "The ability to detect or tell the differences between sounds that vary in pitch and loudness.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b-2",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Auditory Attention",
+      "language": "en",
+      "definition": "The ability to focus on a single source of sound in the presence of other distracting sounds.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b-3",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Sound Localization",
+      "language": "en",
+      "definition": "The ability to tell the direction from which a sound originated.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b-4",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Speech Recognition",
+      "language": "en",
+      "definition": "The ability to identify and understand the speech of another person.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-a-4-b-5",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Speech Clarity",
+      "language": "en",
+      "definition": "The ability to speak clearly so others can understand you.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Interesses profissionais amplos",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Career Interest Types",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Realistic",
+      "language": "en",
+      "definition": "Work involves designing, building, or repairing of equipment, materials, or structures, engaging in physical activity, or working outdoors. Realistic occupations are often associated with engineering, mechanics and electronics, construction, woodworking, transportation, machine operation, agriculture, animal services, physical or manual labor, athletics, or protective services.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Investigative",
+      "language": "en",
+      "definition": "Work involves studying and researching non-living objects, living organisms, disease or other forms of impairment, or human behavior. Investigative occupations are often associated with physical, life, medical, or social sciences, and can be found in the fields of humanities, mathematics/statistics, information technology, or health care service.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Artistic",
+      "language": "en",
+      "definition": "Work involves creating original visual artwork, performances, written works, food, or music for a variety of media, or applying artistic principles to the design of various objects and materials. Artistic occupations are often associated with visual arts, applied arts and design, performing arts, music, creative writing, media, or culinary art.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Social",
+      "language": "en",
+      "definition": "Work involves helping, teaching, advising, assisting, or providing service to others. Social occupations are often associated with social, health care, personal service, teaching/education, or religious activities.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Enterprising",
+      "language": "en",
+      "definition": "Work involves managing, negotiating, marketing, or selling, typically in a business setting, or leading or advising people in political and legal situations. Enterprising occupations are often associated with business initiatives, sales, marketing/advertising, finance, management/administration, professional advising, public speaking, politics, or law.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-1-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Conventional",
+      "language": "en",
+      "definition": "Work involves following procedures and regulations to organize information or data, typically in a business setting. Conventional occupations are often associated with office work, accounting, mathematics/statistics, information technology, finance, or human resources.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Interesses profissionais específicos",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Specific Interest Areas",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Mechanics/Electronics",
+      "language": "en",
+      "definition": "Work involves maintaining and repairing of machinery, such as automotive engines, electronic equipment, computers, and communication systems.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Construction/Woodwork",
+      "language": "en",
+      "definition": "Work involves constructing, installing, or repairing structures and fixtures made of wood.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Transportation/Machine Operation",
+      "language": "en",
+      "definition": "Work involves driving vehicles, such as vans, trucks, trains, and buses to transport people or materials. Work can also involve operating heavy equipment, such as cranes, forklifts, bulldozers, and backhoes to move materials or earth.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Physical/Manual Labor",
+      "language": "en",
+      "definition": "Work involves manually unloading and moving freight, stock, luggage, or other materials, or performing other physical labor.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Protective Service",
+      "language": "en",
+      "definition": "Work involves maintaining order and protecting life and property by conducting investigations and enforcing laws and regulations to prevent or solve crimes.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Agriculture",
+      "language": "en",
+      "definition": "Work involves planting, cultivating, and harvesting crops, plants, or trees, or raising farm animals. Work can also involve preparing plant and animal products for distribution to consumers, or protecting natural resources to maximize their use in farming.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-g",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Nature/Outdoors",
+      "language": "en",
+      "definition": "Work involves planning, restoring, and conserving natural areas and wildlife habitats.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-h",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Animal Service",
+      "language": "en",
+      "definition": "Work involves feeding, grooming, exercising, or otherwise providing care to promote and maintain the well-being of pets and other animals in settings such as kennels, animal shelters, and zoos.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-i",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Athletics",
+      "language": "en",
+      "definition": "Work involves training, practicing, or competing in athletic events, or supporting those participating in athletics through coaching, training, or officiating.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-j",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Engineering",
+      "language": "en",
+      "definition": "Work involves applying science and technology to the design, building, testing, and use of electrical and electronic components, mechanical devices and machines, automotive, marine, and aerospace equipment and vehicles, materials, or structures.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-k",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Physical Science",
+      "language": "en",
+      "definition": "Work involves studying and researching non-living objects, materials, and phenomena through scientific disciplines such as physics, chemistry, astronomy, meteorology, or geology.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-l",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Life Science",
+      "language": "en",
+      "definition": "Work involves studying and researching living organisms through scientific disciplines such as biology, botany, zoology, microbiology, physiology, biochemistry, or zoology.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-m",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Medical Science",
+      "language": "en",
+      "definition": "Work involves studying and researching the causes, nature, effects, and treatments of disease or other forms of impairment or illness.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-n",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Social Science",
+      "language": "en",
+      "definition": "Work involves studying and researching human behavior, society, politics, and social relationships through scientific disciplines such as psychology, sociology, economics, or political science.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-o",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Humanities",
+      "language": "en",
+      "definition": "Work involves studying and researching aspects of human history, culture, and language through disciplines such as history, philosophy, the language arts, or area/ethnic studies.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-p",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Mathematics/Statistics",
+      "language": "en",
+      "definition": "Work involves developing and applying mathematics and statistical theory and methods.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-q",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Information Technology",
+      "language": "en",
+      "definition": "Work involves designing, developing, testing, and maintaining computer software, hardware, networks, and systems.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-r",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Visual Arts",
+      "language": "en",
+      "definition": "Work involves creating original visual artwork for a variety of media and purposes using various techniques and software.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-s",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Applied Arts and Design",
+      "language": "en",
+      "definition": "Work involves applying artistic principles to the design and creation of various objects and materials.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-t",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Performing Arts",
+      "language": "en",
+      "definition": "Work involves acting as a performer in dance, comedy, or dramatic productions, choreographing of dance performances, or producing of live or recorded entertainment.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-u",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Music",
+      "language": "en",
+      "definition": "Work involves conducting, composing, or playing music or singing.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-v",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Creative Writing",
+      "language": "en",
+      "definition": "Work involves developing creative written works, such as novels, scripts, song lyrics, poetry, stories, or advertisements.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-w",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Media",
+      "language": "en",
+      "definition": "Work involves producing, developing, writing, directing, or presenting information through print, radio, television, or digital media.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-x",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Culinary Art",
+      "language": "en",
+      "definition": "Work involves preparing, cooking, and presenting food in a distinctive style usually associated with a specific culture or region.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-y",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Teaching/Education",
+      "language": "en",
+      "definition": "Work involves teaching through lectures, discussions, and demonstrations in one or more subjects.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-z",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Social Service",
+      "language": "en",
+      "definition": "Work involves providing social services and assistance to improve the well-being and social and psychological functioning of children and adults.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-aa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Health Care Service",
+      "language": "en",
+      "definition": "Work involves providing health care services to individuals to include the diagnosis, prevention, or treatment of diseases and other forms of illness or impairment.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ab",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Religious Activities",
+      "language": "en",
+      "definition": "Work involves conducting religious worship, leading a church or other religious group, and offering moral guidance associated with beliefs and practices of a religious faith.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ac",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Personal Service",
+      "language": "en",
+      "definition": "Work involves providing personal services to individuals in need of non-medical assistance such as helping arrange or plan for travel, meals, or events.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ad",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Professional Advising",
+      "language": "en",
+      "definition": "Work involves providing expert advice, coaching, and counseling on topics such as careers, educational opportunities, and educational and professional development.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ae",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Business Initiatives",
+      "language": "en",
+      "definition": "Work involves creating strategic plans or taking actions to expand an organization's business or market share.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-af",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Sales",
+      "language": "en",
+      "definition": "Work involves selling goods or services.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ag",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Marketing/Advertising",
+      "language": "en",
+      "definition": "Work involves promoting or creating a public image for products, services, or organizations to attract interest, engagement, or sales.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ah",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Finance",
+      "language": "en",
+      "definition": "Work involves directing and managing financial activities, such as planning and investments for an individual or organization to generate income.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ai",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Accounting",
+      "language": "en",
+      "definition": "Work involves examining, analyzing, and interpreting accounting records for financial statements, or maintaining, auditing, or evaluating records and accounts.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-aj",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Human Resources",
+      "language": "en",
+      "definition": "Work involves recruiting, selecting, and training job applicants, maintaining employee personnel records, administering compensation and employee-benefit programs, and conducting employee performance reviews.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ak",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Office Work",
+      "language": "en",
+      "definition": "Work involves clerical and administrative tasks for an organization such as answering phones, bookkeeping, updating records, scheduling appointments or meetings, and editing of documents and files.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-al",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Management/Administration",
+      "language": "en",
+      "definition": "Work involves planning, directing, or coordinating the daily operations of an organization, and overseeing personnel, business, or administrative services.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-am",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Public Speaking",
+      "language": "en",
+      "definition": "Work involves speaking before an audience to educate, entertain, or influence the listeners.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-an",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Politics",
+      "language": "en",
+      "definition": "Work involves engaging in political activities to influence government policy.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-b-3-ao",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Law",
+      "language": "en",
+      "definition": "Work involves studying and applying legal knowledge.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Proatividade e desenvolvimento no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Proactive and Growth Oriented",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Innovation",
+      "language": "en",
+      "definition": "A tendency to be inventive, to be imaginative, and to adopt new perspectives on ways to accomplish work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Achievement Orientation",
+      "language": "en",
+      "definition": "A tendency to establish and maintain personally challenging work-related goals, set high work-related standards, and exert high effort toward meeting those goals and standards.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Intellectual Curiosity",
+      "language": "en",
+      "definition": "A tendency to seek out and acquire new work-related knowledge and obtain a deep understanding of work-related subjects.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Tolerance for Ambiguity",
+      "language": "en",
+      "definition": "A tendency to be comfortable with ambiguity and uncertainty at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Initiative",
+      "language": "en",
+      "definition": "A tendency to be proactive and take on extra responsibilities and tasks that may fall outside of one's required work role.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Adaptability",
+      "language": "en",
+      "definition": "A tendency to be open to and comfortable with change, new experiences, or ideas at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-g",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Self-Confidence",
+      "language": "en",
+      "definition": "A tendency to believe in one's work-related capabilities and ability to control one's work-related outcomes.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-h",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Perseverance",
+      "language": "en",
+      "definition": "A tendency to exhibit determination and resolve to perform or complete tasks in the face of difficult circumstances or obstacles at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-1-i",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Leadership Orientation",
+      "language": "en",
+      "definition": "A tendency to lead, take charge, offer opinions, and provide direction at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Orientação interpessoal no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Interpersonally Oriented",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Humility",
+      "language": "en",
+      "definition": "A tendency to be modest and humble when interacting with others at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Sincerity",
+      "language": "en",
+      "definition": "A tendency to be genuine and sincere in interactions with others at work, without concern for personal gain or self-interest.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Empathy",
+      "language": "en",
+      "definition": "A tendency to show concern for others and be sensitive to others' needs and feelings at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Cooperation",
+      "language": "en",
+      "definition": "A tendency to be pleasant, helpful, and willing to assist others at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Optimism",
+      "language": "en",
+      "definition": "A tendency to exhibit a positive attitude and positive emotions at work, even under difficult circumstances.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-2-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Social Orientation",
+      "language": "en",
+      "definition": "A tendency to seek out, enjoy, and be energized by social interaction at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-3",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Estilos de atenção a regras no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Conscientious and Rule Oriented",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-3-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Cautiousness",
+      "language": "en",
+      "definition": "A tendency to be careful, deliberate, and risk-avoidant when making work-related decisions or doing work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-3-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Attention to Detail",
+      "language": "en",
+      "definition": "A tendency to be detail-oriented, organized, and thorough in completing work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-3-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Dependability",
+      "language": "en",
+      "definition": "A tendency to be reliable, responsible, and consistent in meeting work-related obligations.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-3-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Integrity",
+      "language": "en",
+      "definition": "A tendency to be honest and ethical at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-4",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Estilos de resiliência no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Emotionally Resilient",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-4-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Stress Tolerance",
+      "language": "en",
+      "definition": "A tendency to cope and function effectively in stressful situations at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-1-d-4-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Self-Control",
+      "language": "en",
+      "definition": "A tendency to remain calm and composed and to manage emotions effectively in response to criticism or difficult situations at work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades ocupacionais fundamentais",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Foundational Areas",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Reading Comprehension",
+      "language": "en",
+      "definition": "Understanding written sentences and paragraphs in work-related documents.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Active Listening",
+      "language": "en",
+      "definition": "Giving full attention to what other people are saying, taking time to understand the points being made, asking questions as appropriate, and not interrupting at inappropriate times.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Writing",
+      "language": "en",
+      "definition": "Communicating effectively in writing as appropriate for the needs of the audience.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Speaking",
+      "language": "en",
+      "definition": "Talking to others to convey information effectively.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Mathematics",
+      "language": "en",
+      "definition": "Using mathematics to solve problems.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-1-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Science",
+      "language": "en",
+      "definition": "Using scientific rules and methods to solve problems.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-2",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades para aprender e monitorar o trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Ways of Working",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-2-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Critical Thinking",
+      "language": "en",
+      "definition": "Using logic and reasoning to identify the strengths and weaknesses of alternative solutions, conclusions, or approaches to problems.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-2-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Active Learning",
+      "language": "en",
+      "definition": "Understanding the implications of new information for both current and future problem-solving and decision-making.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-2-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Learning Strategies",
+      "language": "en",
+      "definition": "Selecting and using training/instructional methods and procedures appropriate for the situation when learning or teaching new things.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-a-2-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Monitoring",
+      "language": "en",
+      "definition": "Monitoring/Assessing performance of yourself, other individuals, or organizations to make improvements or take corrective action.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades sociais transferíveis no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Social Skills",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Social Perceptiveness",
+      "language": "en",
+      "definition": "Being aware of others' reactions and understanding why they react as they do.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Coordination",
+      "language": "en",
+      "definition": "Adjusting actions in relation to others' actions.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Persuasion",
+      "language": "en",
+      "definition": "Persuading others to change their minds or behavior.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Negotiation",
+      "language": "en",
+      "definition": "Bringing others together and trying to reconcile differences.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Instructing",
+      "language": "en",
+      "definition": "Teaching others how to do something.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-1-f",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Service Orientation",
+      "language": "en",
+      "definition": "Actively looking for ways to help people.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-2",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Solução de problemas complexos no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Complex Problem Solving Skills",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-2-i",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Complex Problem Solving",
+      "language": "en",
+      "definition": "Identifying complex problems and reviewing related information to develop and evaluate options and implement solutions.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-4",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Análise de sistemas no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Systems Skills",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-4-e",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Judgment and Decision Making",
+      "language": "en",
+      "definition": "Considering the relative costs and benefits of potential actions to choose the most appropriate one.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-4-g",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Systems Analysis",
+      "language": "en",
+      "definition": "Determining how a system should work and how changes in conditions, operations, and the environment will affect outcomes.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-4-h",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Systems Evaluation",
+      "language": "en",
+      "definition": "Identifying measures or indicators of system performance and the actions needed to improve or correct performance, relative to the goals of the system.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-5",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Gestão de recursos no trabalho",
+      "language": "pt-BR",
+      "definition": "Estrato de classificação ocupacional O*NET: Resource Management Skills",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-5-a",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Time Management",
+      "language": "en",
+      "definition": "Managing one's own time and the time of others.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-5-b",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Management of Financial Resources",
+      "language": "en",
+      "definition": "Determining how money will be spent to get the work done, and accounting for these expenditures.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-5-c",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Management of Material Resources",
+      "language": "en",
+      "definition": "Obtaining and seeing to the appropriate use of equipment, facilities, and materials needed to do certain work.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "id": "onet-2-b-5-d",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Management of Personnel Resources",
+      "language": "en",
+      "definition": "Motivating, developing, and directing people as they work, identifying the best people for the job.",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
     }
   ],
   "relations": [
@@ -1633,6 +3831,2613 @@
       "source_ids": [
         "gross-john-2003"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-sustentada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-perda",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-antecipacao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-monitoramento-desempenho",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-self",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-agencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-self",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-marcacao-erros",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-monitoramento-desempenho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-respostas-interrompidas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "scs-autocompaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "cfs-flexibilidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-a",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-a-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-a-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-a-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-a-4",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-4",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-5",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-6",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-b-7",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-c",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-c-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-c-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-d",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-d-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-d",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-e",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-e-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-e",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-e-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-e",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-e-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-e",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-f",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-f-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-f",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-f-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-f",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-g",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-g-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-g",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-1-g-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-g",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-a-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-a-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-a-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-b-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-b-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-b-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-b-4",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-c-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-c-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-2-c-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-2-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-4",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-5",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-6",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-a-7",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-a",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b-1",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b-2",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b-3",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b-4",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-a-4-b-5",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-4-b",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-07",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-1-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-07",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-g",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-h",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-i",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-j",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-k",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-l",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-m",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-n",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-o",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-p",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-q",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-r",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-s",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-t",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-u",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-v",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-w",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-x",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-y",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-z",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-aa",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ab",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ac",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ad",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ae",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-af",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ag",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ah",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ai",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-aj",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ak",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-al",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-am",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-an",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-b-3-ao",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-b-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-g",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-h",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-i",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-3",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-46",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-3-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-3-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-3-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-3-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-3",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-4",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-44",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-4-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-4-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-d-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-46",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-1-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-2",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-2-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-2-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-2-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-a-2-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-1-f",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-2",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-2-i",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-2",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-4",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-4-e",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-4-g",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-4-h",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-4",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-5",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-5-a",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-5-b",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-5-c",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-2-b-5-d",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-1-h",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "onet-content-30-3",
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-a",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-modestia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "onet-content-30-3",
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "onet-1-d-2-c",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-compaixao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "onet-content-30-3",
+        "ipip-bfas"
+      ]
     }
   ],
   "sources": [
@@ -1670,6 +6475,30 @@
       "id": "gross-john-2003",
       "citation": "Gross e John (2003). Individual differences in two emotion regulation processes.",
       "locator": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nimh-rdoc-definitions",
+      "citation": "National Institute of Mental Health. Definitions of the RDoC Domains and Constructs. Rótulos traduzidos e definições de curadoria do HIRS.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "scs-autocompaixao-origem",
+      "citation": "Raes et al. (2011), Construction and factorial validation of a short form of the Self-Compassion Scale.",
+      "locator": "https://doi.org/10.1002/cpp.702",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "cfs-flexibilidade-percebida-origem",
+      "citation": "Martin e Rubin (1995), A New Measure of Cognitive Flexibility.",
+      "locator": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "onet-content-30-3",
+      "citation": "O*NET 30.3 Database, Content Model Reference. U.S. Department of Labor, Employment and Training Administration. Adaptação taxonômica HIRS, CC BY 4.0.",
+      "locator": "https://www.onetcenter.org/dictionary/30.3/text/content_model_reference.html",
       "accessed_on": "2026-12-05"
     }
   ]

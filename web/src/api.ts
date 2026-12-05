@@ -11,14 +11,21 @@ export interface Foundation {
     instruments: CatalogEntry[]
     development_fixtures: CatalogEntry[]
   }
+  tpae: {
+    source: string
+    stages: { id: string; label: string }[]
+    examples: { id: string; edition: string; reason: string }[]
+    pilot_requirements: string[]
+  }
   ontology: {
     release: string
-    nodes: { id: string; version: number; kind: string; label: string; status: string }[]
+    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string }[]
   }
   skae: {
     version: string
     candidates: DiscoveryCandidate[]
   }
+  skae_expansion: { version: string; candidates: DiscoveryCandidate[] }
   skae_ota: { version: string; candidates: DiscoveryCandidate[] }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
@@ -30,6 +37,8 @@ export interface DiscoveryCandidate {
   title: string
   source: string
   construct_ids: string[]
+  language?: string
+  evidence?: string
   kind: 'instrumento' | 'versao' | 'familia'
 }
 
