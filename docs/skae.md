@@ -94,3 +94,11 @@ Johnson 120 entre os dois índices pela fonte e pelos construtos.
 O Johnson 120, o Maples 120 e a forma de Goldberg de 300 itens
 mantêm rastros distintos. A meta de 200 instrumentos distintos
 segue pendente. [Biblioteca PsyToolkit](https://www.psytoolkit.org/experiment-library/) · [Prontidão instrumental](prontidao-instrumental.md)
+
+O SKAE carrega 197 registros após catalogar as traduções de Pontarolo
+e de Brockveld como versões distintas. A forma de Maples já estava
+na descoberta e agora tem dossiê próprio, preservando uma única
+entrada pelo identificador conciliado. O SIRE totaliza 16 dossiês.
+O catálogo de descoberta vincula quatro candidatos a indicadores
+operacionais do Atlas. A meta de 200 instrumentos distintos
+continua em aberto. [Revisão humana do IPIP](revisao-humana-ipip.md)

@@ -177,3 +177,20 @@ digital. Os vínculos permanecem separados, e cada um conserva
 sua proveniência. Um vínculo já usado nessa investigação
 não é sugerido novamente para um contraste. Não há combinação
 de medidas ou atribuição de efeitos a partir desses registros.
+
+## Preferências de precisão
+
+A configuração permite registrar uma meta futura de erro-padrão na
+escala latente padronizada (0,1 a 1,0) e um limite desejado de 1 a 300
+questões. São preferências opcionais, independentes do nível e da
+temporalidade. Os cinco níveis e a composição descritiva preservam
+as regras vigentes. Sem banco calibrado e autorizado, o servidor
+expõe a indisponibilidade dos critérios psicométricos e mantém o ganho
+individual indeterminado. Tempo, esforço, fadiga, reutilização e decisão
+do participante continuam valendo para a investigação real.
+
+Os simuladores do ASIE e do HPCL permitem distinguir o limite de itens,
+a cobertura por grupo e uma meta de desvio-padrão posterior por eixo.
+Esse desvio-padrão depende do modelo e do prior. O erro-padrão de
+medição é uma quantidade distinta. A interface guarda a meta futura
+de erro-padrão sem aplicá-la ao ensaio ou às observações pessoais.

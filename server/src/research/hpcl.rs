@@ -6,6 +6,7 @@ use serde::Serialize;
 use super::dpe::SyntheticRandom;
 
 mod measurement;
+pub mod multidimensional;
 pub mod polytomous;
 mod reliability;
 

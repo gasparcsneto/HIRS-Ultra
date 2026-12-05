@@ -150,10 +150,28 @@ fn calibrate(rows: &[Pattern], radius: f64) -> Result<(Parameters, usize, f64), 
         return Err("suporte_insuficiente_para_2pl");
     }
     let grid = quadrature(radius);
-    let mut x = Parameters::zeros();
-    let identity = SMatrix::<f64, LIMIT, LIMIT>::identity();
+    minimize(
+        Parameters::zeros(),
+        |x| objective(x, &counts, &grid),
+        |x| x.iter().all(|value| value.is_finite() && value.abs() < 8.0),
+    )
+    .map_err(|error| {
+        if error == "limite_de_iteracoes_bfgs" {
+            "limite_de_iteracoes_2pl"
+        } else {
+            error
+        }
+    })
+}
+
+pub(super) fn minimize<const N: usize>(
+    mut x: SVector<f64, N>,
+    objective: impl Fn(&SVector<f64, N>) -> (f64, SVector<f64, N>),
+    admissible: impl Fn(&SVector<f64, N>) -> bool,
+) -> Result<(SVector<f64, N>, usize, f64), &'static str> {
+    let identity = SMatrix::<f64, N, N>::identity();
     let mut inverse = identity;
-    let (mut loss, mut gradient) = objective(&x, &counts, &grid);
+    let (mut loss, mut gradient) = objective(&x);
     for iteration in 0..200 {
         let residual = gradient.amax();
         if residual < 2e-7 {
@@ -170,11 +188,8 @@ fn calibrate(rows: &[Pattern], radius: f64) -> Result<(Parameters, usize, f64), 
                 return Err("busca_linear_sem_convergencia");
             }
             let candidate = x + step * direction;
-            if candidate
-                .iter()
-                .all(|value| value.is_finite() && value.abs() < 8.0)
-            {
-                let (candidate_loss, candidate_gradient) = objective(&candidate, &counts, &grid);
+            if admissible(&candidate) {
+                let (candidate_loss, candidate_gradient) = objective(&candidate);
                 if candidate_loss <= loss + 1e-4 * step * gradient.dot(&direction) {
                     break (candidate, candidate_loss, candidate_gradient);
                 }
@@ -191,7 +206,7 @@ fn calibrate(rows: &[Pattern], radius: f64) -> Result<(Parameters, usize, f64), 
         }
         (x, loss, gradient) = next;
     }
-    Err("limite_de_iteracoes_2pl")
+    Err("limite_de_iteracoes_bfgs")
 }
 
 fn forecast(row: &Pattern, params: &Parameters, target: usize) -> f64 {

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -185,7 +185,9 @@
       "language": "en",
       "kind": "instrumento",
       "construct_ids": [
-        "macro-17"
+        "macro-17",
+        "nih-ordenacao-listas",
+        "nih-lista-ordenada-total"
       ],
       "status": "triagem_bibliografica",
       "evidence": "catalogo_do_desenvolvedor"
@@ -209,7 +211,8 @@
       "language": "en",
       "kind": "instrumento",
       "construct_ids": [
-        "nih-velocidade-associacao-simbolo-digito"
+        "nih-velocidade-associacao-simbolo-digito",
+        "nih-simbolo-digito-acertos"
       ],
       "status": "triagem_bibliografica",
       "evidence": "catalogo_do_desenvolvedor"
@@ -233,7 +236,8 @@
       "language": "en",
       "kind": "instrumento",
       "construct_ids": [
-        "nih-memoria-sequencia-figuras"
+        "nih-memoria-sequencia-figuras",
+        "nih-psmt-pares-adjacentes"
       ],
       "status": "triagem_bibliografica",
       "evidence": "catalogo_do_desenvolvedor"
@@ -653,7 +657,8 @@
       "kind": "versao",
       "language": "en",
       "construct_ids": [
-        "rdoc-inibicao-resposta"
+        "rdoc-inibicao-resposta",
+        "simon-contraste-latencia"
       ],
       "status": "triagem_bibliografica",
       "evidence": "biblioteca_do_desenvolvedor"

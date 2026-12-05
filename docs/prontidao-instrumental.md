@@ -72,3 +72,9 @@ correspondência no Crossref. Essa rotina registra resolução e
 metadados. A verificação de conteúdo, licença e aplicabilidade
 permanece a cargo da revisão por edição.
 [Plano de pesquisa](../catalog/sire-search.json)
+
+A revisão humana tem uma matriz específica para distinguir Pontarolo,
+Brockveld, a forma examinada por Magalhães e as demais edições IPIP.
+Ela registra os documentos faltantes, os responsáveis, o cotejo
+privado e as minutas de contato para aprovação.
+[Pacote de revisão humana](revisao-humana-ipip.md)

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.12.0",
+  "release": "0.13.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -5001,6 +5001,66 @@
         "psytoolkit-flanker-protocolo"
       ],
       "operationalization": "Tempo de resposta em milissegundos por tentativa, com a congruência e a acurácia conservadas em campos distintos."
+    },
+    {
+      "id": "nih-ordenacao-listas",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Ordenação de listas por tamanho",
+      "language": "pt-BR",
+      "definition": "Reorganização de itens de uma ou duas listas por tamanho, segundo instruções padronizadas da tarefa.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ]
+    },
+    {
+      "id": "nih-lista-ordenada-total",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Total de itens recordados e ordenados",
+      "language": "pt-BR",
+      "definition": "Soma de itens recordados na posição correta nas duas condições da edição publicada de List Sorting. Unidade: itens; conservar condição, lista e tentativa.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ]
+    },
+    {
+      "id": "nih-psmt-pares-adjacentes",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Pares adjacentes em ordem correta",
+      "language": "pt-BR",
+      "definition": "Contagem de pares apresentados consecutivamente que aparecem adjacentes e na mesma ordem na reconstrução. Unidade: pares por tentativa; registrar a extensão da sequência.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-psmt-pares-fonte"
+      ]
+    },
+    {
+      "id": "nih-simbolo-digito-acertos",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Associações orais símbolo–dígito corretas",
+      "language": "pt-BR",
+      "definition": "Contagem de respostas orais corretas em 120 segundos na edição do manual 1.23. Registrar edição, duração e condições de aplicação.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-simbolo-digito-regras-fonte"
+      ]
+    },
+    {
+      "id": "simon-contraste-latencia",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Diferença de latência por compatibilidade espacial",
+      "language": "pt-BR",
+      "definition": "Diferença, em milissegundos, entre os tempos médios das tentativas incompatíveis e compatíveis conforme o protocolo. Registrar modalidade, condição, erros e tempos esgotados separadamente.",
+      "status": "candidato",
+      "source_ids": [
+        "psytoolkit-simon-saidas"
+      ]
     }
   ],
   "relations": [
@@ -10679,6 +10739,76 @@
       "source_ids": [
         "psytoolkit-flanker-protocolo"
       ]
+    },
+    {
+      "from": {
+        "id": "nih-ordenacao-listas",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-lista-ordenada-total",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-ordenacao-listas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-psmt-pares-adjacentes",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-sequencia-figuras",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-psmt-pares-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-simbolo-digito-acertos",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-velocidade-associacao-simbolo-digito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-simbolo-digito-regras-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "simon-contraste-latencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "psytoolkit-simon-saidas"
+      ]
     }
   ],
   "sources": [
@@ -10866,6 +10996,30 @@
       "id": "psytoolkit-flanker-protocolo",
       "citation": "PsyToolkit, biblioteca de experimentos, descrição da tarefa Eriksen Flanker e saídas por tentativa.",
       "locator": "https://www.psytoolkit.org/experiment-library/flanker.html",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-psmt-pares-fonte",
+      "citation": "Bauer et al. (2013). NIH Toolbox Cognition Battery: Measuring Episodic Memory. Medida de pares adjacentes.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950959/",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-list-sorting-acertos-fonte",
+      "citation": "Tulsky et al. (2014). The List Sorting Test to Measure Working Memory. Método e pontuação bruta.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4426848/",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "nih-simbolo-digito-regras-fonte",
+      "citation": "NIH Toolbox. App Administrators Manual, 1.23, seção C.2.8, 2024.",
+      "locator": "https://resources.nihtoolbox.org/wp-content/uploads/2024/09/NIH-Toolbox-App-Administrators-Manual-v1.23-08.09.2024.pdf#page=155",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "psytoolkit-simon-saidas",
+      "citation": "PsyToolkit. Simon task. Condições e saídas da implementação pública.",
+      "locator": "https://www.psytoolkit.org/experiment-library/simon.html",
       "accessed_on": "2026-12-05"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
   "accessed_on": "2026-12-05",
   "candidates": [
@@ -80,7 +80,13 @@
       "id": "ipip-neo-120-maples",
       "title": "IPIP-NEO-120 de Maples e colaboradores (2014)",
       "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm",
-      "construct_ids": [],
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
       "status": "triagem_bibliografica",
       "kind": "versao"
     },
@@ -219,6 +225,36 @@
       "construct_ids": [],
       "status": "triagem_bibliografica",
       "kind": "instrumento"
+    },
+    {
+      "id": "ipip-bffm-50-pontarolo",
+      "title": "IPIP Big-Five 50 · tradução brasileira de Pontarolo",
+      "source": "https://www.ipip.ori.org/newItemTranslations.htm",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "ipip-bffm-100-brockveld",
+      "title": "IPIP Big-Five 100 · tradução brasileira de Brockveld",
+      "source": "https://www.ipip.ori.org/Portuguese100-itemBigFiveFactorMarkers.htm",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
     }
   ]
 }

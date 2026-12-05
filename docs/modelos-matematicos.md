@@ -471,3 +471,34 @@ tiveram ganhos de 0,0008 e −0,0010 e se abstiveram. As outras duas
 configurações não tinham pares e se abstiveram antes do ajuste.
 Os seis ensaios sustentam preservar a referência: mesmo um ganho
 preditivo pode coexistir com erro relevante de recuperação.
+
+### Sensibilidade do intercepto a estados e métodos
+
+Se um único método está disponível, no modelo condicional
+somar uma constante ao traço e subtraí-la do intercepto
+preserva a previsão. O prior do traço pode fixar a origem
+sob uma hipótese populacional. Ele não cria observações
+pareadas. Com dois métodos no mesmo instante, a diferença
+cancela o traço, mas retém a parte do estado ponderada pela
+diferença das cargas. A média do estado no treino pode ser
+diferente de zero, mesmo com dinâmica centrada.
+
+A comparação mantém os seis ensaios e a exigência original de
+ganho acima de 0,002. Com intercepto simulado de 0,80,
+a semente 31 teve estado médio conhecido de 0,148 no subconjunto
+pareado, diferença observável de 0,565 e estimativa de 0,50.
+A semente 84 teve estado médio de 0,040, diferença de 0,718 e
+estimativa de 0,80. Sem pares, ambos os ensaios da semente 210
+continuaram em abstenção. Os dois cenários pareados de intercepto
+0,30, que coincide com a referência, continuaram em abstenção na
+configuração original.
+
+Os novos contrafactuais variam a dispersão do prior do intercepto
+de 0,15 a 1,0 e perturbam a carga do segundo método de −0,35 a
+−0,95. Sob intercepto simulado de 0,80, um prior mais concentrado
+reduziu o ganho da semente 31 para cerca de 0,002. A carga −0,95
+reduziu o ganho da semente 84 para 0,0012. A conclusão depende
+da especificação das cargas, do suporte e do deslocamento
+verdadeiro. Os diagnósticos do estado verdadeiro são exclusivos
+da simulação e não entram no ajuste. A regra original permanece
+como referência de comparação, sem reclassificar os cenários.

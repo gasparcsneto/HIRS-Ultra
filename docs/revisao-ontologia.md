@@ -67,3 +67,13 @@ indicadores candidatos**. A verificação estrutural do lote retornou
 intermediárias de 100 subdomínios, 500 características, 1.000
 indicadores e 200 instrumentos distintos continuam abertas.
 [CIF](https://iris.who.int/bitstream/handle/10665/42407/9241545429-eng.pdf) · [Stroop](https://www.psytoolkit.org/experiment-library/stroop.html) · [Flanker](https://www.psytoolkit.org/experiment-library/flanker.html)
+
+A edição 0.13.0 adiciona **uma faceta e quatro indicadores**. A
+operacionalização inclui ordenação de listas, pares adjacentes
+lembrados, associações símbolo–dígito corretas em janela definida
+e contraste de latência por compatibilidade no protocolo Simon.
+As fontes mantêm distintos os métodos, condições, unidades e edições.
+A revisão incremental conferiu cinco nós e nenhuma sobreposição
+nova. O Atlas chega a **50 macrodomínios, 56 subdomínios,
+310 características e 18 indicadores candidatos**.
+[NIH Toolbox—List Sorting](https://pmc.ncbi.nlm.nih.gov/articles/PMC4426848/) · [Memória de sequências](https://pmc.ncbi.nlm.nih.gov/articles/PMC3950959/) · [Símbolo–dígito](https://nihtoolbox.org/test/oral-symbol-digit-test/) · [PsyToolkit Simon](https://www.psytoolkit.org/experiment-library/simon.html)

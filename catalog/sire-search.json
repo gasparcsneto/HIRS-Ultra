@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -92,6 +92,12 @@
       "query": "IPIP-NEO-300 de Goldberg, administração on-line de Johnson Brazilian Portuguese translation psychometric validity",
       "doi": [
         "10.1016/j.jrp.2005.08.007",
+        "10.1037/pas0000004"
+      ]
+    },
+    "ipip-neo-120-maples": {
+      "query": "Maples 120 item IPIP NEO item response theory Brazilian Portuguese validation",
+      "doi": [
         "10.1037/pas0000004"
       ]
     }

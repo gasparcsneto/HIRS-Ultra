@@ -187,3 +187,93 @@ entre sementes. A bateria completa teve o menor RMSE, e os
 intervalos ficaram abaixo da cobertura nominal em parte dos
 ensaios. São resultados sob o banco, prior e distribuição de
 habilidade simulados.
+
+## Duas dimensões latentes
+
+O MIRT usa oito itens dicotômicos com
+`P(Yᵢ=1|θ)=σ(dᵢ+aᵢᵀθ)`. Estima interceptos, cargas e correlação
+entre fatores conjuntamente, integrando as habilidades no ajuste
+marginal. Fixa médias zero, variâncias unitárias e cargas principais
+positivas. Três itens de cada eixo têm a carga secundária fixada
+em zero. As duas cargas secundárias restantes são livres e
+regularizadas. As âncoras determinam a orientação e a escala.
+O ensaio mede curvatura local da verossimilhança sem a penalização
+e repete o ajuste com grades de 9 e 13 nós de Gauss–Hermite por eixo
+e penalizações diferentes sobre as cargas cruzadas. A EAP de uma
+resposta sintética ilustra a inferência posterior condicional aos
+itens estimados. Ela não incorpora incerteza da calibração dos itens.
+
+Nas duas sementes, o erro quadrático médio das cargas ficou entre
+0,071 e 0,086. As correlações estimadas foram de 0,405 a 0,406
+para 0,42 simulado. A perda em 1.000 pessoas novas por semente
+foi menor com as cargas cruzadas que na referência simples
+em ambas as sementes. A maior mudança em parâmetros sob variação
+de quadratura foi 0,00354. Sob alteração da penalização cruzada
+foi 0,026. Esses valores se referem aos parâmetros na escala
+usada para otimização.
+
+Em dados contínuos, a EFA de dois fatores usa eixos principais
+e rotação Varimax ortogonal, que não altera a covariância comum.
+A CFA oblíqua compara estrutura simples com duas cargas secundárias
+predefinidas. Ajusta as correlações fora da diagonal por mínimos
+quadrados não ponderados, com unicidades implícitas positivas.
+A maior precisão fora da amostra observada nesta semente foi
+da CFA com cruzamentos (resíduo 0,036), seguida da EFA (0,038)
+e da CFA simples (0,068). Apenas a CFA estima correlação entre
+fatores, e a EFA depende da orientação escolhida para exibição.
+
+A verificação por SciPy e NumPy ajusta independentemente os modelos
+usando BFGS de diferenças centrais, mínimos quadrados e
+decomposição espectral. As diferenças máximas foram de
+2,02 × 10⁻⁶ nos parâmetros MIRT e 2,47 × 10⁻⁷ nas covariâncias
+comuns de EFA e CFA. A reprodução usa somente dados sintéticos.
+
+```sh
+python3 scripts/compare_multidimensional.py /pasta/privada/multidimensional-psychometrics-demo.json \
+  --cat-original /pasta/privada/polytomous-demo.json
+```
+
+## Precisão adaptativa multidimensional
+
+As políticas comparam a bateria fixa de 8 itens e o banco completo
+de 16 com três estratégias adaptativas. Fisher usa redução
+aproximada da soma das variâncias com a informação no EAP.
+A segunda política calcula a redução da variância condicionando
+cada resposta possível. A terceira usa a informação mútua
+`H(Y|dados) − E[H(Y|θ)]`. As adaptativas usam pelo menos
+dois itens de cada grupo de conteúdo e verificam o desvio-padrão
+posterior em ambos os eixos. Quando o alvo não é satisfeito,
+encerram no limite de 12 itens. O teste no banco de baixa
+discriminação detecta essa condição. As estratégias usam o mesmo
+banco e as mesmas respostas potenciais por coorte.
+
+A análise do CAT original encontrou quatro estimativas
+adaptativas abaixo de 90%. Os intervalos binomiais exatos
+individuais de 95% incluíam 90% nos quatro casos. O menor
+resultado foi 164/192, com intervalo 0,796–0,901. Isso
+quantifica a incerteza Monte Carlo sob o simulador.
+
+No CAT multidimensional, os cenários com o prior normal
+compatível tiveram cobertura adaptativa marginal de
+87,5% a 93,8% na grade de 19 pontos. Mesmo nesse desenho,
+as extremidades tiveram cobertura menor que a observada na
+amostra completa. Com caudas ampliadas ou médias deslocadas
+e prior fixo, a cobertura marginal adaptativa chegou a 78,9%.
+Refinar a grade de 19 para 29 no cenário pareado inicial
+mudou alguns intervalos, mas não o RMSE reportado a três casas
+decimais. A observação de que a meta posterior foi atingida
+cedo coexistiu com menor cobertura diante do prior mal
+especificado. Um item teve exposição de 100% nas políticas
+determinísticas avaliadas. A exposição é medida, sem haver
+controle adaptativo de segurança do banco. Os cenários
+separam viés, RMSE, cobertura, comprimento e precisão
+posterior na amostra toda, no centro e nas extremidades.
+O intervalo simultâneo usa duas marginais de 95% por
+Bonferroni no modelo assumido.
+
+A próxima etapa metodológica deve avaliar invariância com grupos
+e âncoras definidos antes da coleta. ESEM, SEM com relações
+estruturais, modelos bifatoriais e hierárquicos, MIRT plenamente
+bayesiana e IRT dinâmica continuam como desenhos experimentais
+a comparar. O ensaio atual não habilita modelos psicométricos
+para uso pessoal. [Preferências e elegibilidade](hmaa.md)

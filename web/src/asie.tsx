@@ -1,3 +1,4 @@
+import { MultidimensionalLab } from './multidimensional-lab'
 import { PolytomousLab } from './polytomous'
 import { useEffect, useState } from 'react'
 import { api } from './api'
@@ -94,5 +95,6 @@ export function AdaptivePlanning() {
       </section>
     </>}
     <PolytomousLab adaptiveOnly />
+    <MultidimensionalLab adaptiveOnly />
   </>
 }

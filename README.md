@@ -108,7 +108,7 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Ensaios e comparação de sensibilidade. [Verificação de prontidão](docs/verificacao-prontidao.md)
 - Ensaio de operação local e resultados do modelo multinível. [Verificação da alpha](docs/verificacao-alpha.md)
 - Sequência de revisão e preservação de histórico. [Integração dos PRs](docs/integracao-empilhada.md)
-- Dossiês de instrumentos e revisão por agentes locais. [SIRE](docs/sire.md) · [Prontidão da primeira bateria](docs/prontidao-instrumental.md)
+- Dossiês de instrumentos e revisão por agentes locais. [SIRE](docs/sire.md) · [Prontidão da primeira bateria](docs/prontidao-instrumental.md) · [Pacote de revisão humana IPIP](docs/revisao-humana-ipip.md)
 - Busca bibliográfica pública, verificação documental e carga de revisões. [Pipeline SIRE](docs/sire-pipeline.md)
 - Aquisição paginada, cache e fila de revisão científica. [SKAE](docs/skae.md)
 - Procedência e importação local de resultados agregados. [Avaliações externas](docs/resultados-externos.md)

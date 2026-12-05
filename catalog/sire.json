@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
@@ -983,6 +983,69 @@
           "status": "pendente",
           "detail": "O estudo on-line original não estabelece equivalência do formulário brasileiro no navegador HIRS.",
           "source": "https://doi.org/10.1016/j.jrp.2005.08.007"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar o escopo e o enquadramento antes da aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      }
+    },
+    {
+      "id": "ipip-neo-120-maples",
+      "edition": "IPIP-NEO de 120 itens de Maples e colaboradores (2014)",
+      "references": [
+        {
+          "title": "A test of the International Personality Item Pool representation of the Revised NEO Personality Inventory and development of a 120-item IPIP-based measure of the five-factor model.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24932643/",
+          "doi": "10.1037/pas0000004"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A forma específica de Maples ainda não foi identificada em português brasileiro. A presença de 120 itens não confirma a edição.",
+          "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "O IPIP declara o material original em domínio público. As condições de reprodução de futura redação brasileira devem ser verificadas.",
+          "source": "https://ipip.ori.org/newPermission.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "O mapa do IPIP especifica seleção e reversões para a forma de Maples, separada da de Johnson.",
+          "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo original examinou convergência e associações com critérios. A evidência para uma forma brasileira e sua finalidade permanece pendente.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/24932643/"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A precisão para a finalidade e a edição brasileira está pendente.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/24932643/"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Se a finalidade descritiva dispensar normas, vincule justificativa científica e revisão profissional. Normas estrangeiras não se transferem ao uso brasileiro.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Avaliação da finalidade, edição, modalidade e consentimento ainda pendente.",
+          "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Verificação brasileira da edição e da modalidade pelo responsável habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Falta demonstrar equivalência da edição operacional no HIRS para a finalidade brasileira.",
+          "source": null
         },
         "psychologist": {
           "status": "pendente",
