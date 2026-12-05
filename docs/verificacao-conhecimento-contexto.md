@@ -53,3 +53,8 @@ e a aquisição externa trata somente metadados de publicações.
 A auditoria dos lockfiles retornou zero vulnerabilidades conhecidas no
 npm e conservou o aviso de manutenção de `paste` no RustSec.
 [RUSTSEC-2024-0436](https://rustsec.org/advisories/RUSTSEC-2024-0436.html)
+
+A primeira execução remota encontrou um diretório de chaves do teste de
+recuperação com permissões diferentes das do ambiente local. O teste
+passou a criar essa pasta explicitamente com modo `0700`, preservando a
+exigência de privacidade do servidor. [Execução original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47497929685)

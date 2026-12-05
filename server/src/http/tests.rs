@@ -1046,7 +1046,9 @@ async fn external_scores_require_personal_and_source_consent_and_follow_export_a
 fn recovery_rotates_only_the_access_secret_with_database_lock() {
     let root = TempDir::new().unwrap();
     let dir = root.path().join("data");
-    let access = root.path().join("access.key");
+    let key_dir = root.path().join("keys");
+    fs::DirBuilder::new().mode(0o700).create(&key_dir).unwrap();
+    let access = key_dir.join("access.key");
     let store = Store::open(&dir, &key()).unwrap();
     assert!(Store::recover_access(&dir, &key(), &access).is_err());
     drop(store);
