@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 146)
+        self.assertEqual(len(catalog["plans"]), 150)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))

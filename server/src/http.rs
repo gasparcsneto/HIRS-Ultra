@@ -64,6 +64,8 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         )
         .route("/research/asie-demo", get(asie_demo))
         .route("/research/integrated-demo", get(integrated_demo))
+        .route("/research/hpcl-demo", get(hpcl_demo))
+        .route("/research/context-loading-demo", get(context_loading_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
         .route("/research/multilevel-demo", get(multilevel_demo))
         .route("/research/curation-review", get(curation_review))
@@ -77,6 +79,7 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/personal/sessions/{id}/close", post(close_session))
         .route("/personal/sessions/{id}/stop", post(stop_session))
         .route("/personal/planning", post(individual_planning))
+        .route("/personal/evidence/coverage", get(evidence_coverage))
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -239,6 +242,15 @@ async fn professional_results(
     State(db): State<Database>,
 ) -> Result<Json<Vec<professional::ExternalResult>>, ApiError> {
     database(db, |store| Ok(Json(store.professional_results()?))).await
+}
+
+async fn evidence_coverage(
+    State(db): State<Database>,
+) -> Result<Json<Vec<evidence::CoverageRow>>, ApiError> {
+    database(db, |store| {
+        Ok(Json(store.evidence_coverage().map_err(personal_error)?))
+    })
+    .await
 }
 
 async fn evidence_dossier(
@@ -526,6 +538,14 @@ async fn calibration_demo() -> Json<&'static crate::research::calibration::Repor
 
 async fn context_transition_demo() -> Json<&'static crate::research::context_transition::Report> {
     Json(&crate::research::context_transition::REPORT)
+}
+
+async fn context_loading_demo() -> Json<&'static crate::research::integrated::LoadingReport> {
+    Json(&crate::research::integrated::LOADING_REPORT)
+}
+
+async fn hpcl_demo() -> Json<&'static crate::research::hpcl::Report> {
+    Json(&crate::research::hpcl::REPORT)
 }
 
 async fn integrated_demo() -> Json<&'static crate::research::integrated::Report> {

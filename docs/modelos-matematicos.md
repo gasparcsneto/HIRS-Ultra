@@ -402,3 +402,29 @@ contextos. Efeitos hierárquicos entre pessoas, cargas livres,
 regularização esparsa multivariada e fusão de dados reais permanecem
 em investigação. A calibração e os ensaios anteriores continuam
 acessíveis. [Resultados](verificacao-integracao.md)
+
+## Carga de método estimada em grade
+
+O ensaio adicional preserva a carga do primeiro método em +1, as
+variâncias conhecidas, as observações irregulares e a transição
+contextual de dois estados. Para cada carga possível do segundo
+método, estima as duas taxas com os mesmos dados de treino e a
+mesma penalidade nas taxas do modelo anterior. Compara dispersões
+0,15 e 0,40 para a penalidade centrada na carga de referência.
+O ajuste exige 25 observações pareadas de treino em cada
+contexto. A avaliação compara log-densidade no período futuro e
+exige ganho acima de 0,002 nas duas configurações para apoio
+condicional. Modificar o período futuro altera a previsão e
+preserva as cargas e taxas selecionadas no treino.
+
+A comparação temporal cobre previsão. A separação de traço e estado
+sob cargas ancoradas é uma hipótese estrutural. A recuperação da
+carga e das taxas é uma questão paramétrica. Validade psicométrica
+exige um modelo adequado aos itens e ao uso do escore. Generalização
+contextual requer observar ambientes diversos. Generalização temporal
+requer janelas e regimes distintos. Inferência causal requer
+desenho e hipóteses de intervenção. Validade ecológica requer
+evidências de que tarefas e métodos representam situações reais.
+O simulador mede sensibilidade a pressupostos neste desenho.
+Cargas livres em múltiplos estados e métodos, intervenção e dados
+reais continuam na agenda. [Resultados](verificacao-psicometria.md)

@@ -25,6 +25,16 @@ struct Row {
 }
 
 fn simulate(seed: u64, rate: [f64; 2], varied_context: bool, trait_value: f64) -> Vec<Row> {
+    simulate_with_loading(seed, rate, varied_context, trait_value, LOADING)
+}
+
+fn simulate_with_loading(
+    seed: u64,
+    rate: [f64; 2],
+    varied_context: bool,
+    trait_value: f64,
+    loading: [f64; 2],
+) -> Vec<Row> {
     let mut rng = SyntheticRandom(seed);
     let mut state = rng.normal() * STATE_VAR.sqrt();
     (0..TOTAL)
@@ -37,7 +47,7 @@ fn simulate(seed: u64, rate: [f64; 2], varied_context: bool, trait_value: f64) -
             let observations = std::array::from_fn(|method| {
                 let value = trait_value
                     + OFFSET[method]
-                    + LOADING[method] * state
+                    + loading[method] * state
                     + NOISE[method] * rng.normal();
                 ((index + method * 5) % (8 + method) != 4).then_some(value)
             });
@@ -397,9 +407,150 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
     }
 });
 
+#[derive(Serialize)]
+struct LoadFit {
+    prior_sd: f64,
+    load: f64,
+    rates: [f64; 2],
+    holdout_gain: f64,
+}
+
+#[derive(Serialize)]
+struct LoadTrial {
+    scenario: &'static str,
+    seed: u64,
+    simulated_load: f64,
+    paired_support: [usize; 2],
+    fits: Vec<LoadFit>,
+    decision: &'static str,
+}
+
+fn evaluate_loading(
+    scenario: &'static str,
+    seed: u64,
+    simulated_load: f64,
+    rows: &[Row],
+) -> LoadTrial {
+    let (training, holdout) = rows.split_at(TRAIN);
+    let mut paired_support = [0; 2];
+    for row in training {
+        if row.observations.iter().all(Option::is_some) {
+            paired_support[row.context] += 1;
+        }
+    }
+    let mut trial = LoadTrial {
+        scenario,
+        seed,
+        simulated_load,
+        paired_support,
+        fits: vec![],
+        decision: "abstencao_sem_metodos_pareados",
+    };
+    if paired_support.iter().any(|&n| n < 25) {
+        return trial;
+    }
+    let anchored = estimate_rates(training, LOADING);
+    let reference = fit("ancorado", anchored, training, holdout).predictive_log_score;
+    for sd in [0.15_f64, 0.4] {
+        let (_, best) = [-1.0_f64, -0.85, -0.7, -0.55, -0.4]
+            .map(|load| {
+                let design = estimate_rates(training, [1.0, load]);
+                let mut filter = Filter::new(design);
+                let ll = training
+                    .iter()
+                    .map(|row| filter.observe(row).0)
+                    .sum::<f64>();
+                let rate_penalty = 0.5
+                    * design
+                        .rates
+                        .map(|rate| (rate / 0.43).ln().powi(2))
+                        .iter()
+                        .sum::<f64>();
+                let loading_penalty = 0.5 * ((load - LOADING[1]) / sd).powi(2);
+                (ll - rate_penalty - loading_penalty, design)
+            })
+            .into_iter()
+            .max_by(|a, b| a.0.total_cmp(&b.0))
+            .expect("grade não vazia");
+        trial.fits.push(LoadFit {
+            prior_sd: sd,
+            load: best.loading[1],
+            rates: best.rates,
+            holdout_gain: fit("carga_variavel", best, training, holdout).predictive_log_score
+                - reference,
+        });
+    }
+    trial.decision = if trial.fits.iter().all(|fit| fit.holdout_gain > 0.002) {
+        "ganho_condicional"
+    } else {
+        "abstencao_ganho_instavel"
+    };
+    trial
+}
+
+#[derive(Serialize)]
+pub struct LoadingReport {
+    version: &'static str,
+    evidence: &'static str,
+    trials: Vec<LoadTrial>,
+}
+
+pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
+    let trials = [-0.65, -0.90]
+        .into_iter()
+        .flat_map(|load| {
+            [31, 84, 210].map(|seed| {
+                let mut rows = simulate_with_loading(seed, RATE, true, 0.4, [1.0, load]);
+                let scenario = if seed == 210 {
+                    rows.iter_mut().for_each(|row| row.observations[1] = None);
+                    "metodo_ausente"
+                } else if load == LOADING[1] {
+                    "ancora_correta"
+                } else {
+                    "carga_fora_da_ancora"
+                };
+                evaluate_loading(scenario, seed, load, &rows)
+            })
+        })
+        .collect();
+    LoadingReport {
+        version: "1.0.0",
+        evidence: "simulacao",
+        trials,
+    }
+});
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn estimates_second_loading_without_using_future_values_and_abstains_without_overlap() {
+        let rows = simulate_with_loading(84, RATE, true, 0.4, [1.0, -0.90]);
+        let before = evaluate_loading("teste", 84, -0.90, &rows);
+        assert!(
+            before
+                .fits
+                .iter()
+                .all(|estimate| (estimate.load + 0.90).abs() <= 0.2)
+        );
+        let mut modified = rows;
+        for row in &mut modified[TRAIN..] {
+            row.observations[1] = row.observations[1].map(|value| value + 2.0);
+        }
+        let after = evaluate_loading("teste", 84, -0.90, &modified);
+        for (old, new) in before.fits.iter().zip(&after.fits) {
+            assert_eq!(old.load, new.load);
+            assert_eq!(old.rates, new.rates);
+            assert_ne!(old.holdout_gain, new.holdout_gain);
+        }
+        modified
+            .iter_mut()
+            .for_each(|row| row.observations[1] = None);
+        let unsupported = evaluate_loading("teste", 84, -0.90, &modified);
+        assert!(unsupported.fits.is_empty());
+        assert_eq!(unsupported.decision, "abstencao_sem_metodos_pareados");
+    }
 
     #[test]
     fn recovers_trait_and_state_with_distinct_anchors_and_abstains_without_context() {

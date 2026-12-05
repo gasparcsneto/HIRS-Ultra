@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
@@ -699,6 +699,137 @@
         "psychologist": {
           "status": "pendente",
           "detail": "Revisão qualificada dos limites de uso e exigências de habilitação pendente.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "qpv-br-2009",
+      "edition": "QPV de Schwartz, adaptação brasileira de 2009",
+      "references": [
+        {
+          "title": "Estudo primário da versão brasileira",
+          "doi": "10.1590/S0102-37722009000300010",
+          "url": "https://doi.org/10.1590/S0102-37722009000300010"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A publicação primária identifica a adaptação brasileira.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Conferir permissão da versão para reprodução e distribuição no HIRS.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Revisar as regras da edição publicada e da finalidade pretendida.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo brasileiro investigou estrutura dimensional e distribuição espacial. A forma e a finalidade do QPV precisam ser distinguidas de edições posteriores do PVQ.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir precisão por dimensão e adequação ao acompanhamento individual.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Registrar população pertinente e a necessidade ou dispensa de normas para a finalidade.",
+          "source": "https://doi.org/10.1590/S0102-37722009000300010"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada durante a curadoria.",
+          "source": null
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir edição e finalidade com profissional habilitado.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Investigar o modo digital de administração pretendido.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada dos limites da finalidade e das condições de habilitação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "bpnsfs-adolescentes-br-2025",
+      "edition": "BPNSFS, adaptação brasileira de Kleinschmitt e Barbosa",
+      "references": [
+        {
+          "title": "Estudo primário da versão brasileira",
+          "doi": "10.1590/1413-8271202530e277758",
+          "url": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        {
+          "title": "Exame da validade de mensuração da frustração em outras amostras",
+          "doi": "10.1037/pas0001193",
+          "url": "https://doi.org/10.1037/pas0001193"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A publicação primária identifica a adaptação brasileira.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Conferir permissão da versão para reprodução e distribuição no HIRS.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Revisar as regras da edição publicada e da finalidade pretendida.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo relata tradução, reconciliação, avaliação de conteúdo e estrutura de seis fatores em 224 adolescentes. A permissão para aquele estudo tem escopo próprio. Há evidência contrária sobre distinguir satisfação e frustração.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir precisão por dimensão e adequação ao acompanhamento individual.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Registrar população pertinente e a necessidade ou dispensa de normas para a finalidade.",
+          "source": "https://doi.org/10.1590/1413-8271202530e277758"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada durante a curadoria.",
+          "source": null
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir edição e finalidade com profissional habilitado.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Investigar o modo digital de administração pretendido.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada dos limites da finalidade e das condições de habilitação.",
           "source": "https://satepsi.cfp.org.br/faq.cfm"
         }
       }

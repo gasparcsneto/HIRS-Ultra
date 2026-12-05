@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -170,6 +170,47 @@
       "construct_ids": [
         "cfs-flexibilidade-percebida"
       ]
+    },
+    {
+      "id": "qpv-br-2009",
+      "name": "Questionário de Perfis de Valores · estudo brasileiro",
+      "source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "rights_source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "construct_ids": [
+        "schwartz-valores-autodirecao",
+        "schwartz-valores-estimulacao",
+        "schwartz-valores-hedonismo",
+        "schwartz-valores-realizacao",
+        "schwartz-valores-poder",
+        "schwartz-valores-seguranca",
+        "schwartz-valores-conformidade",
+        "schwartz-valores-tradicao",
+        "schwartz-valores-benevolencia",
+        "schwartz-valores-universalismo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro investigou estrutura dimensional e distribuição espacial. A forma e a finalidade do QPV precisam ser distinguidas de edições posteriores do PVQ."
+    },
+    {
+      "id": "bpnsfs-adolescentes-br-2025",
+      "name": "BPNSFS · adolescentes brasileiros",
+      "source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "rights_source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo relata tradução, reconciliação, avaliação de conteúdo e estrutura de seis fatores em 224 adolescentes. A permissão para aquele estudo tem escopo próprio. Há evidência contrária sobre distinguir satisfação e frustração."
     }
   ]
 }

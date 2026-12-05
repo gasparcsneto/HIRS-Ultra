@@ -68,3 +68,49 @@ e deixa instrumentos bloqueados fora do planejamento. Parâmetros e
 escores só podem chegar ao DCHIM após desenho, autorização e
 validação compatíveis. A versão atual trabalha com dados sintéticos
 nos testes e não executa avaliação psicométrica traduzida.
+
+## Bancada privada de tradução
+
+`scripts/tpae_workbench.py` permite importar um formulário autorizado,
+distribuir pacotes cegos por etapa e registrar respostas no diretório
+do caso. Os arquivos exigem permissões privadas. As gravações do
+estado são atômicas e serializadas. Guarde a pasta fora do checkout.
+A edição, a finalidade, as categorias de resposta e o contrato de
+pontuação são vinculados aos hashes do original e dos recibos.
+
+1. Em um arquivo privado, indique `items` por identificador, `labels`
+   por categoria, `values` com o valor inteiro de cada categoria e
+   `scoring` com o contrato já autorizado. `fingerprint FORMULARIO`
+   produz os três hashes para instruir a verificação de direitos.
+2. `init PASTA FORMULARIO MANIFESTO` exige os dois pareceres prévios
+   vinculados à edição e finalidade. O comando valida os pareceres
+   antes de ler e copiar o formulário. Use um diretório distinto
+   para cada versão. O manifesto segue o contrato do TPAE.
+3. `request PASTA ETAPA SAIDA` grava um pacote privado com somente
+   as entradas da etapa. As traduções `direta_a` e `direta_b`
+   recebem o mesmo original; a retrotradução recebe o reconciliado.
+   O `record PASTA ETAPA PROPOSTA` exige autor, papel, documento e os
+   hashes `response` e `scoring`. Os textos mantêm os mesmos IDs.
+4. `compare PASTA SAIDA` produz sinais lexicais para divergências
+   de redação, negação e numerais. O parecer de `equivalencia`
+   exige decisão justificada por item e categoria, além do contrato
+   de evidência. A distância lexical apoia triagem. Equivalência
+   semântica e adequação cultural são julgamentos especializados.
+5. `receipts PASTA SAIDA` exporta os metadados para continuar as
+   etapas de piloto e revisão metodológica no verificador existente.
+
+LM Studio e llama.cpp disponibilizam APIs compatíveis com Chat
+Completions para execução local. A integração pode consumir o
+pacote de uma etapa e produzir a proposta privada correspondente.
+Esta entrega usa troca de arquivos e não requisita nenhum
+serviço de IA. Uma adoção posterior deve registrar modelo, versão,
+configuração, permissão específica e revisão humana por tradução.
+[LM Studio local](https://lmstudio.ai/docs/developer/core/server) · [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
+
+O Mini-IPIP é candidato prioritário à bancada porque a política
+oficial do IPIP autoriza uso, reprodução e tradução de seu material.
+A versão brasileira de trabalho desta sessão é um rascunho de IA
+mantido em pasta privada. O segundo tradutor, a reconciliação,
+a retrotradução, a revisão qualificada e a validação empírica
+permanecem pendentes. A aplicação e a pontuação continuam
+desabilitadas. [Permissão IPIP](https://ipip.ori.org/newPermission.htm) · [Edição Mini-IPIP](https://ipip.ori.org/MiniIPIPTable.htm)

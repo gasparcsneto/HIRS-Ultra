@@ -63,6 +63,9 @@ Ao diagnosticar uma falha, atualize a causa no Engineering Failure Memory
 e vincule a correção a uma verificação que detecte a reincidência. Preserve
 apenas metadados operacionais sanitizados na base de conhecimento.
 O TPAE recebe recibos privados vinculados à edição e à finalidade.
+Use a bancada TPAE em pasta privada fora do checkout. Execute o HPCL
+somente com dados sintéticos enquanto o desenho e a edição de um estudo
+real não tiverem revisão e autorização específicas.
 Mantenha itens, traduções, dados de estudos e pareceres privados fora
 do checkout. O HIIE integra referências após consentimento e se abstém
 de pontuar observações heterogêneas sem modelo validado.

@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 11);
+    assert_eq!(review["records"].as_array().unwrap().len(), 13);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -1238,6 +1238,19 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
     assert_eq!(dossier["links"].as_array().unwrap().len(), 1);
     assert_eq!(dossier["links"][0]["direction"], "contraria");
+    let (_, coverage) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(coverage[0]["node_id"], "rdoc-inibicao-resposta");
+    assert_eq!(coverage[0]["contrary"], 1);
+    assert_eq!(coverage[0]["contexts"], json!(["estudo"]));
+    assert_eq!(coverage[0]["methods"], json!(["dpe"]));
+    assert!(coverage[0]["active_revision"].as_bool().unwrap());
+
     assert_eq!(dossier["links"][0]["observation"]["context"], "estudo");
     assert_eq!(
         dossier["judgment"],

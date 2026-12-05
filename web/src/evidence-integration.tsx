@@ -4,6 +4,18 @@ import { PersonalPlanner } from './personal-planner'
 
 type Node = Foundation['ontology']['nodes'][number]
 type Observation = { method: string; id: string; context: string | null; observed_at: string; evidence: string }
+interface Coverage {
+  node_id: string
+  revision: number
+  active_revision: boolean
+  links: number
+  contrary: number
+  inconclusive: number
+  methods: string[]
+  contexts: string[]
+  first_observed: string
+  last_observed: string
+}
 interface Dossier {
   node: Node
   sources: { id: string; citation: string; locator: string }[]
@@ -33,12 +45,23 @@ export function EvidenceIntegration({ nodes }: { nodes: Node[] }) {
   const [dossier, setDossier] = useState<Dossier>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const candidates = nodes.filter((item) => item.kind !== 'macrodominio' && item.status !== 'descontinuado')
-  const results = candidates.filter((item) => fold(item.label + ' ' + item.id).includes(fold(query.trim()))).slice(0, 30)
+  const [coverage, setCoverage] = useState<Coverage[]>()
+  const [filter, setFilter] = useState('todas')
+  const latest = new Map<string, Node>()
+  nodes.forEach((item) => {
+    if (!latest.has(item.id) || item.version > latest.get(item.id)!.version) latest.set(item.id, item)
+  })
+  const candidates = [...latest.values()].filter((item) => item.kind !== 'macrodominio' && item.status !== 'descontinuado')
+  const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
+  const results = candidates.filter((item) => fold(item.label + ' ' + item.id).includes(fold(query.trim()))
+    && (filter !== 'lacunas' || !covered.has(item.id))).slice(0, 30)
+  const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
+    .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
   const selected = candidates.find((item) => item.id === node)
 
   async function refresh(id: string) {
     setDossier(await api<Dossier>('/personal/evidence/' + encodeURIComponent(id)))
+    if (coverage) setCoverage(await api<Coverage[]>('/personal/evidence/coverage'))
   }
   async function run(operation: () => Promise<void>) {
     setBusy(true)
@@ -66,6 +89,29 @@ export function EvidenceIntegration({ nodes }: { nodes: Node[] }) {
   return <section className="history">
     <h2>Integração de evidências</h2>
     <div className="card panel">
+      <button className="button secondary" disabled={busy} onClick={() => void run(async () => {
+        setCoverage(await api<Coverage[]>('/personal/evidence/coverage'))
+      })}>{coverage ? 'Atualizar cobertura' : 'Ver cobertura local'}</button>
+      {coverage && <div>
+        <h3>Cobertura da investigação</h3>
+        <p>{covered.size} características com vínculos na edição atual · {candidates.length - covered.size} lacunas de registro</p>
+        <label>Filtrar cobertura<select value={filter} onChange={(event) => {
+          setFilter(event.target.value); setNode(''); setDossier(undefined)
+        }}>
+          <option value="todas">Todas as características</option>
+          <option value="discordancias">Histórico com discordância</option>
+          <option value="lacunas">Sem vínculo na edição atual</option>
+        </select></label>
+        {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
+        <ul>{rows?.map((row) => <li key={row.node_id + ':' + row.revision}>
+          <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
+            onClick={() => void run(async () => { setNode(row.node_id); await refresh(row.node_id) })}>
+            {latest.get(row.node_id)?.label ?? row.node_id}</button>
+          <p>Revisão {row.revision}{row.active_revision ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
+          <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
+            {' · '}{row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
+        </li>)}</ul>
+      </div>}
       <fieldset className="digital-fields" disabled={busy}>
         <legend>Escolha uma característica para consultar</legend>
         <label>Buscar característica ou identificador<input type="search" value={query}

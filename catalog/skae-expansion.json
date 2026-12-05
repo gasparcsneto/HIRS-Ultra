@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -115,6 +115,32 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "estudo_primario_brasileiro"
+    },
+    {
+      "id": "gacs-24-en",
+      "title": "Global Assessment of Character Strengths (GACS-24)",
+      "source": "https://www.viacharacter.org/researchers/assessments/global-assessment-of-character-strengths-24",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "via-forcas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "documentacao_do_responsavel"
+    },
+    {
+      "id": "bpnsfs-portugal",
+      "title": "Basic Psychological Need Satisfaction and Frustration Scale, edição estudada em Portugal",
+      "source": "https://doi.org/10.5334/pb.252",
+      "language": "pt-PT",
+      "kind": "versao",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_portugues"
     }
   ]
 }

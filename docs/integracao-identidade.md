@@ -101,3 +101,36 @@ antigas. As janelas curtas se abstêm. O valor descreve o documento e
 a segmentação adotada. Complexidade narrativa e evolução temática
 continuam dependentes de protocolos próprios. Tema e contexto
 permanecem declarados pelo participante.
+
+## Atlas 0.9.0 e cobertura individual
+
+A expansão acrescenta 96 nós a partir de fontes não ocupacionais.
+O catálogo conserva 50 macrodomínios e passa a 44 subdomínios,
+106 construtos, 157 facetas, 2 nuances e 10 indicadores candidatos.
+São 265 características ao contar construtos, facetas e nuances.
+O lote acentua domínios pouco cobertos na edição anterior. Ele
+inclui Schwartz, SDT, CAPS, Whole Trait Theory, identidade narrativa,
+DIAMONDS, CHC, Cognitive Atlas, CogPO, RDoC, HEXACO, VIA e coordenadas
+interpessoais. IPIP e BFAS continuam presentes em seus registros
+versionados. A edição preserva diferenças entre taxonomias,
+processos, operações de tarefa e observações.
+[Lote 0.9.0](../catalog/ontology-cognitive-context-batch.json)
+
+O lote aditivo passou pela revisão de referências, versões,
+ancoragem hierárquica e sobreposições sobre a base do PR #13.
+Digest da proposta `67c8eafa1c30f28616cf74c3f11dad95f91bc2698210eda25ff87f66271a1193`.
+Os marcos de 100 subdomínios, 500 características, 1.000 indicadores
+e 200 instrumentos seguem em vigor. O SKAE passa a 150 registros
+de descoberta, contando versões e famílias. O SIRE tem 13 dossiês.
+Os novos dossiês do QPV e da BPNSFS registram as edições brasileiras.
+O estudo da BPNSFS cobre adolescentes e tem autorização vinculada
+àquela pesquisa. Evidência em outras amostras coloca em questão
+o quanto o instrumento distingue satisfação e frustração.
+[Estudo QPV](https://doi.org/10.1590/S0102-37722009000300010) · [Estudo BPNSFS](https://doi.org/10.1590/1413-8271202530e277758) · [Evidência contrária](https://doi.org/10.1037/pas0001193)
+
+O painel HIIE de cobertura agrupa vínculos pela revisão e mostra
+métodos, contextos, período observado e discordâncias declaradas.
+A lista de lacunas representa ausência de vínculo na edição atual.
+Vínculos históricos continuam visíveis com a revisão correspondente.
+A escolha de uma característica abre o dossiê e o planejamento
+autorizado do ASIE. As contagens descrevem cobertura de registro.

@@ -30,7 +30,7 @@ class OntologyExpansionTest(unittest.TestCase):
 
     def test_role_contracts_and_tpae_examples_refer_to_catalogued_editions(self):
         chamber = review.load(review.ROOT / "catalog/scientific-roles.json")
-        self.assertEqual(len({row["id"] for row in chamber["roles"]}), 18)
+        self.assertEqual(len({row["id"] for row in chamber["roles"]}), 20)
         self.assertTrue(all(row["stage"] == "contrato" for row in chamber["roles"] if row["kind"] == "humano_ou_ia"))
         tpae_manifest = review.load(review.ROOT / "catalog/tpae.json")
         self.assertTrue(all(row["use"] == "bloqueado" and row["id"] in tpae.known_ids()

@@ -1,0 +1,2765 @@
+{
+  "base_release": "0.8.0",
+  "release": "0.9.0",
+  "sources": [
+    {
+      "id": "schwartz-values-2012",
+      "citation": "Schwartz (2012), An Overview of the Schwartz Theory of Basic Values",
+      "locator": "https://doi.org/10.9707/2307-0919.1116",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "ryan-deci-2000",
+      "citation": "Ryan e Deci (2000), Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+      "locator": "https://doi.org/10.1037/0003-066X.55.1.68",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "mischel-shoda-1995",
+      "citation": "Mischel e Shoda (1995), A cognitive-affective system theory of personality",
+      "locator": "https://doi.org/10.1037/0033-295X.102.2.246",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "fleeson-jayawickreme-2015",
+      "citation": "Fleeson e Jayawickreme (2015), Whole Trait Theory",
+      "locator": "https://doi.org/10.1016/j.jrp.2014.10.009",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "mcadams-mclean-2013",
+      "citation": "McAdams e McLean (2013), Narrative Identity",
+      "locator": "https://doi.org/10.1177/0963721413475622",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "rauthmann-diamonds-2014",
+      "citation": "Rauthmann et al. (2014), The Situational Eight DIAMONDS",
+      "locator": "https://doi.org/10.1037/a0037250",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "mcgrew-chc-2009",
+      "citation": "McGrew (2009), CHC theory and the human cognitive abilities project",
+      "locator": "https://doi.org/10.1016/j.intell.2008.08.004",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "poldrack-cognitive-atlas-2011",
+      "citation": "Poldrack et al. (2011), The Cognitive Atlas: Toward a Knowledge Foundation for Cognitive Neuroscience",
+      "locator": "https://doi.org/10.3389/fninf.2011.00017",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "gross-process-1998",
+      "citation": "Gross (1998), The Emerging Field of Emotion Regulation",
+      "locator": "https://doi.org/10.1037/1089-2680.2.3.271",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "hexaco-official-facets",
+      "citation": "Lee e Ashton, HEXACO-PI-R Scale Descriptions",
+      "locator": "https://hexaco.org/scaledescriptions",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "via-classificacao-2004",
+      "citation": "Peterson e Seligman (2004), Character Strengths and Virtues; classificação VIA",
+      "locator": "https://www.viacharacter.org/character-strengths",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "turner-laird-cogpo-2012",
+      "citation": "Turner e Laird (2012), The Cognitive Paradigm Ontology: Design and Application",
+      "locator": "https://doi.org/10.1007/s12021-011-9126-x",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "wiggins-agency-communion-1991",
+      "citation": "Wiggins (1991), Agency and communion as conceptual coordinates for the understanding and measurement of interpersonal behavior",
+      "locator": "https://doi.org/10.5749/9780816683567-006",
+      "accessed_on": "2026-12-05"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "schwartz-valores",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Valores básicos de Schwartz",
+      "language": "pt-BR",
+      "definition": "Princípios motivacionais de importância variável que orientam escolhas em situações distintas.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-autodirecao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Autodireção",
+      "language": "pt-BR",
+      "definition": "Prioridade à escolha de ideias e ações próprias e à exploração independente.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-estimulacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Estimulação",
+      "language": "pt-BR",
+      "definition": "Importância atribuída a novidade, desafio e variedade na experiência.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-hedonismo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Hedonismo",
+      "language": "pt-BR",
+      "definition": "Importância atribuída ao prazer e à satisfação sensorial ou pessoal.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-realizacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Realização",
+      "language": "pt-BR",
+      "definition": "Importância de demonstrar competência diante de padrões valorizados socialmente.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-poder",
+      "version": 1,
+      "kind": "construto",
+      "label": "Poder",
+      "language": "pt-BR",
+      "definition": "Prioridade a posição social, prestígio e controle de recursos ou pessoas.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-seguranca",
+      "version": 1,
+      "kind": "construto",
+      "label": "Segurança",
+      "language": "pt-BR",
+      "definition": "Prioridade a proteção, previsibilidade e estabilidade de pessoas e vínculos.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-conformidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Conformidade",
+      "language": "pt-BR",
+      "definition": "Valorização da contenção de ações que prejudiquem outras pessoas ou violem expectativas coletivas.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-tradicao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Tradição",
+      "language": "pt-BR",
+      "definition": "Prioridade à conservação e ao respeito de práticas e ideias herdadas.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-benevolencia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Benevolência",
+      "language": "pt-BR",
+      "definition": "Prioridade ao bem-estar de pessoas com as quais se mantém convivência ou vínculo próximo.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "schwartz-valores-universalismo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Universalismo",
+      "language": "pt-BR",
+      "definition": "Valorização do bem-estar de pessoas em geral e da proteção do ambiente natural.",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "id": "sdt-necessidades",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Necessidades psicológicas básicas (SDT)",
+      "language": "pt-BR",
+      "definition": "Experiências de vontade, eficácia e vínculo propostas como relevantes na teoria da autodeterminação.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-necessidades-autonomia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Autonomia (SDT)",
+      "language": "pt-BR",
+      "definition": "Experiência de agir com endosso pessoal e senso de escolha.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-necessidades-competencia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Competência (SDT)",
+      "language": "pt-BR",
+      "definition": "Experiência de agir eficazmente diante de demandas ou desafios.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-necessidades-vinculo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Vínculo (SDT)",
+      "language": "pt-BR",
+      "definition": "Experiência de conexão e reciprocidade em relações significativas.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Regulações motivacionais (SDT)",
+      "language": "pt-BR",
+      "definition": "Formas de regulação diferenciadas pelo grau de internalização da razão para agir.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-intrinseca",
+      "version": 1,
+      "kind": "construto",
+      "label": "Motivação intrínseca",
+      "language": "pt-BR",
+      "definition": "Envolvimento sustentado pelo interesse ou prazer na própria atividade.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-externa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Regulação externa",
+      "language": "pt-BR",
+      "definition": "Ação influenciada por exigência, recompensa ou consequência externa.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-introjetada",
+      "version": 1,
+      "kind": "construto",
+      "label": "Regulação introjetada",
+      "language": "pt-BR",
+      "definition": "Ação impulsionada por pressão interna, como culpa ou necessidade de aprovação.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-identificada",
+      "version": 1,
+      "kind": "construto",
+      "label": "Regulação identificada",
+      "language": "pt-BR",
+      "definition": "Ação sustentada por reconhecimento do valor pessoal de sua finalidade.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-integrada",
+      "version": 1,
+      "kind": "construto",
+      "label": "Regulação integrada",
+      "language": "pt-BR",
+      "definition": "Razão para agir alinhada a outros compromissos e valores pessoais.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-regulacoes-amotivacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Amotivação",
+      "language": "pt-BR",
+      "definition": "Ausência de intenção para agir diante de uma atividade.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "id": "sdt-razao-relatada",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Razão declarada para uma atividade",
+      "language": "pt-BR",
+      "definition": "Registro livre da razão para uma atividade escolhida, junto com data e contexto. A classificação da razão exige revisão, sem escore automático.",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Registro livre da razão para uma atividade escolhida, junto com data e contexto. A classificação da razão exige revisão, sem escore automático."
+    },
+    {
+      "id": "caps-unidades",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Unidades cognitivo-afetivas (CAPS)",
+      "language": "pt-BR",
+      "definition": "Componentes cuja ativação e interação variam conforme as características da situação percebida.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-unidades-codificacoes",
+      "version": 1,
+      "kind": "construto",
+      "label": "Codificações situacionais",
+      "language": "pt-BR",
+      "definition": "Modos de representar e categorizar a si, outras pessoas, eventos e situações.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-unidades-expectativas",
+      "version": 1,
+      "kind": "construto",
+      "label": "Expectativas e crenças",
+      "language": "pt-BR",
+      "definition": "Antecipações sobre situações, consequências das ações e capacidade de agir.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-unidades-afetos",
+      "version": 1,
+      "kind": "construto",
+      "label": "Respostas afetivas no CAPS",
+      "language": "pt-BR",
+      "definition": "Experiências emocionais associadas à percepção e ao processamento de uma situação.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-unidades-metas",
+      "version": 1,
+      "kind": "construto",
+      "label": "Metas e valores no CAPS",
+      "language": "pt-BR",
+      "definition": "Resultados desejados, prioridades e projetos que modulam a resposta situacional.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-unidades-autorregulacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Competências e planos de autorregulação",
+      "language": "pt-BR",
+      "definition": "Conhecimentos e estratégias de controle do comportamento em função de metas.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "caps-padrao-se-entao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Padrão condicional situação e comportamento",
+      "language": "pt-BR",
+      "definition": "Regularidade intraindividual pela qual a reação tende a mudar de forma sistemática entre tipos de situação.",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "id": "wtt-traco",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Componentes do traço (Whole Trait Theory)",
+      "language": "pt-BR",
+      "definition": "Formulação que relaciona a descrição de estados de personalidade a processos que os explicam.",
+      "status": "candidato",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "id": "wtt-traco-descritivo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Componente descritivo do traço",
+      "language": "pt-BR",
+      "definition": "Distribuição dos níveis de expressão comportamental da pessoa ao longo de ocasiões.",
+      "status": "candidato",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "id": "wtt-traco-explicativo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Componente explicativo do traço",
+      "language": "pt-BR",
+      "definition": "Processos sociais e cognitivos propostos para explicar a distribuição de estados.",
+      "status": "candidato",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "id": "narrativa-identidade",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Identidade narrativa",
+      "language": "pt-BR",
+      "definition": "História de vida que a pessoa reinterpreta para ligar experiências passadas e futuros possíveis.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-identidade-agencia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Agência na narrativa",
+      "language": "pt-BR",
+      "definition": "Representação do protagonista como capaz de influenciar sua trajetória ou suas circunstâncias.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-identidade-comunhao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Comunhão na narrativa",
+      "language": "pt-BR",
+      "definition": "Expressão narrativa de ligação interpessoal, cuidado e participação em coletividades.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-identidade-redencao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Sequência de redenção",
+      "language": "pt-BR",
+      "definition": "Organização narrativa em que um acontecimento negativo é seguido de significado ou consequência positiva.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-identidade-contaminacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Sequência de contaminação",
+      "language": "pt-BR",
+      "definition": "Organização narrativa em que um episódio positivo é comprometido por um desfecho negativo.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-identidade-significado",
+      "version": 1,
+      "kind": "construto",
+      "label": "Construção de significado autobiográfico",
+      "language": "pt-BR",
+      "definition": "Explicitação do que um episódio representa para a trajetória ou para a compreensão de si.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-agencia-episodio",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Ação própria mencionada no relato",
+      "language": "pt-BR",
+      "definition": "Marcação humana de uma ação que o participante atribui a si em um episódio datado. A marcação descreve o relato.",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Marcação humana de uma ação que o participante atribui a si em um episódio datado. A marcação descreve o relato."
+    },
+    {
+      "id": "diamonds",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Características situacionais DIAMONDS",
+      "language": "pt-BR",
+      "definition": "Dimensões usadas para descrever como situações são percebidas, em uma taxonomia contextual.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-dever",
+      "version": 1,
+      "kind": "construto",
+      "label": "Dever na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação pede responsabilidade, trabalho ou cumprimento de obrigações.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-intelecto",
+      "version": 1,
+      "kind": "construto",
+      "label": "Demanda intelectual da situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação envolve reflexão, ideias ou desafio cognitivo.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-adversidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Adversidade na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação envolve ameaça, conflito, crítica ou dificuldade.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-pareamento",
+      "version": 1,
+      "kind": "construto",
+      "label": "Oportunidade de aproximação romântica",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação oferece oportunidades de atração ou interação romântica.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-positividade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Positividade na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação oferece experiências agradáveis ou recompensadoras.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-negatividade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Negatividade na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação favorece experiências desagradáveis ou afetos negativos.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-engano",
+      "version": 1,
+      "kind": "construto",
+      "label": "Potencial de engano na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação é percebida como propícia a dissimulação ou desconfiança.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-sociabilidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Sociabilidade na situação",
+      "language": "pt-BR",
+      "definition": "Grau em que a situação oferece oportunidade de conversa e interação social.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "id": "diamonds-dever-registrado",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Obrigação descrita na ocasião",
+      "language": "pt-BR",
+      "definition": "Anotação da presença ou ausência de uma obrigação explicitamente descrita pelo participante. Registrar também a data e o contexto declarado.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Anotação da presença ou ausência de uma obrigação explicitamente descrita pelo participante. Registrar também a data e o contexto declarado."
+    },
+    {
+      "id": "diamonds-interacao-registrada",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Oportunidade declarada de conversar",
+      "language": "pt-BR",
+      "definition": "Anotação por ocasião da oportunidade de conversa declarada. Ausência de anotação é dado faltante.",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Anotação por ocasião da oportunidade de conversa declarada. Ausência de anotação é dado faltante."
+    },
+    {
+      "id": "chc-habilidades",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Habilidades cognitivas amplas (CHC)",
+      "language": "pt-BR",
+      "definition": "Estrato de habilidades gerais diferenciadas na taxonomia psicométrica Cattell–Horn–Carroll.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gf",
+      "version": 1,
+      "kind": "construto",
+      "label": "Raciocínio fluido (Gf)",
+      "language": "pt-BR",
+      "definition": "Uso de relações e regras para resolver problemas novos.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gc",
+      "version": 1,
+      "kind": "construto",
+      "label": "Compreensão e conhecimento (Gc)",
+      "language": "pt-BR",
+      "definition": "Conhecimento adquirido e compreensão de conceitos acumulados pela experiência cultural e educacional.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gq",
+      "version": 1,
+      "kind": "construto",
+      "label": "Conhecimento quantitativo (Gq)",
+      "language": "pt-BR",
+      "definition": "Conhecimento aprendido de números, relações matemáticas e procedimentos quantitativos.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gv",
+      "version": 1,
+      "kind": "construto",
+      "label": "Processamento visual (Gv)",
+      "language": "pt-BR",
+      "definition": "Representação, análise e transformação mental de informação de natureza visual.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-ga",
+      "version": 1,
+      "kind": "construto",
+      "label": "Processamento auditivo (Ga)",
+      "language": "pt-BR",
+      "definition": "Discriminação e análise da estrutura de informações de natureza auditiva.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gsm",
+      "version": 1,
+      "kind": "construto",
+      "label": "Memória de curto prazo (Gsm)",
+      "language": "pt-BR",
+      "definition": "Retenção de quantidade limitada de informação por um intervalo breve, na nomenclatura da fonte de 2009.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "chc-habilidades-gs",
+      "version": 1,
+      "kind": "construto",
+      "label": "Velocidade de processamento (Gs)",
+      "language": "pt-BR",
+      "definition": "Rapidez para realizar tarefas cognitivas simples e repetidas sob condições padronizadas.",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "id": "cogatlas-executivo",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Processos executivos e tarefas (Cognitive Atlas)",
+      "language": "pt-BR",
+      "definition": "Separação explícita entre processos cognitivos hipotetizados e os paradigmas usados para observá-los.",
+      "status": "candidato",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "id": "cogatlas-executivo-alternancia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Alternância de tarefa",
+      "language": "pt-BR",
+      "definition": "Mudança da regra ou do conjunto de operações aplicado a uma sequência de estímulos.",
+      "status": "candidato",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "id": "cogatlas-executivo-selecao-resposta",
+      "version": 1,
+      "kind": "construto",
+      "label": "Seleção de resposta",
+      "language": "pt-BR",
+      "definition": "Escolha de uma ação entre respostas disponíveis em uma tarefa.",
+      "status": "candidato",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "id": "cogatlas-executivo-memoria-trabalho",
+      "version": 1,
+      "kind": "construto",
+      "label": "Memória de trabalho (Cognitive Atlas)",
+      "language": "pt-BR",
+      "definition": "Manutenção e uso de informação por intervalo breve para orientar uma tarefa em curso.",
+      "status": "candidato",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "id": "cogatlas-custo-alternancia",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Custo de alternância em tarefa",
+      "language": "pt-BR",
+      "definition": "Contraste descritivo entre medianas dos tempos de resposta corretos em ensaios de alternância e repetição, conservando regras, prática e perdas.",
+      "status": "candidato",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ],
+      "operationalization": "Contraste descritivo entre medianas dos tempos de resposta corretos em ensaios de alternância e repetição, conservando regras, prática e perdas."
+    },
+    {
+      "id": "gross-processos",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Processos de regulação emocional",
+      "language": "pt-BR",
+      "definition": "Famílias de estratégias organizadas pela etapa do processo emocional em que tendem a atuar.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "gross-processos-selecao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Seleção da situação",
+      "language": "pt-BR",
+      "definition": "Escolha de aproximar-se ou evitar situações em função das respostas antecipadas.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "gross-processos-modificacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Modificação da situação",
+      "language": "pt-BR",
+      "definition": "Alteração de características da situação já em curso.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "gross-processos-atencao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Direcionamento da atenção",
+      "language": "pt-BR",
+      "definition": "Mudança dos aspectos da situação que recebem atenção.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "gross-processos-mudanca",
+      "version": 1,
+      "kind": "construto",
+      "label": "Mudança cognitiva",
+      "language": "pt-BR",
+      "definition": "Alteração da avaliação ou do significado atribuído à situação.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "gross-processos-modulacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Modulação da resposta",
+      "language": "pt-BR",
+      "definition": "Intervenção sobre uma resposta emocional já iniciada.",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-sinceridade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Sinceridade no HEXACO",
+      "language": "pt-BR",
+      "definition": "Disposição a expressar-se de modo genuíno, com menor recurso a manipulação em benefício próprio.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-justica",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Justiça no HEXACO",
+      "language": "pt-BR",
+      "definition": "Tendência a evitar exploração e práticas desonestas para obter benefício.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-medo",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Medo no HEXACO",
+      "language": "pt-BR",
+      "definition": "Propensão a recear perigos físicos ou situações percebidas como arriscadas.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-sociabilidade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Sociabilidade no HEXACO",
+      "language": "pt-BR",
+      "definition": "Preferência pela companhia de outras pessoas e por atividades de interação.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-flexibilidade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Flexibilidade no HEXACO",
+      "language": "pt-BR",
+      "definition": "Disposição a ceder e negociar quando surgem desacordos.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-prudencia",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Prudência no HEXACO",
+      "language": "pt-BR",
+      "definition": "Tendência a deliberar sobre alternativas antes de agir.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-criatividade",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Criatividade no HEXACO",
+      "language": "pt-BR",
+      "definition": "Preferência por inovação, experimentação e soluções originais.",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "via-forcas",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Classes de forças de caráter (VIA)",
+      "language": "pt-BR",
+      "definition": "Taxonomia teórica de forças de caráter agrupadas em classes de virtudes.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-sabedoria",
+      "version": 1,
+      "kind": "construto",
+      "label": "Sabedoria no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças relativas à busca, aquisição e uso de conhecimento.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-coragem",
+      "version": 1,
+      "kind": "construto",
+      "label": "Coragem no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças mobilizadas para agir apesar de obstáculos ou temores.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-humanidade",
+      "version": 1,
+      "kind": "construto",
+      "label": "Humanidade no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças relacionadas ao cuidado e ao vínculo interpessoal.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-justica",
+      "version": 1,
+      "kind": "construto",
+      "label": "Justiça no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças que favorecem convivência e responsabilidade coletiva.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-temperanca",
+      "version": 1,
+      "kind": "construto",
+      "label": "Temperança no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças associadas à contenção de excessos e à escolha ponderada.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "via-forcas-transcendencia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Transcendência no VIA",
+      "language": "pt-BR",
+      "definition": "Categoria de forças associadas a conexões e sentidos que ultrapassam preocupações imediatas.",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "id": "cogpo-paradigmas",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Condições de tarefas cognitivas (CogPO)",
+      "language": "pt-BR",
+      "definition": "Descrição de condições experimentais por estímulos, instruções e respostas para comparar variantes de tarefas.",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "id": "cogpo-paradigmas-estimulo",
+      "version": 1,
+      "kind": "construto",
+      "label": "Papel de estímulo em uma tarefa",
+      "language": "pt-BR",
+      "definition": "Papel do evento apresentado ao participante em uma condição experimental.",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "id": "cogpo-paradigmas-instrucao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Instrução de tarefa",
+      "language": "pt-BR",
+      "definition": "Regra comunicada que orienta a resposta esperada em uma condição.",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "id": "cogpo-paradigmas-resposta",
+      "version": 1,
+      "kind": "construto",
+      "label": "Papel de resposta em uma tarefa",
+      "language": "pt-BR",
+      "definition": "Ação solicitada ou emitida pelo participante conforme a condição experimental.",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "id": "ipc-dimensoes",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Coordenadas do comportamento interpessoal",
+      "language": "pt-BR",
+      "definition": "Dois eixos de descrição de comportamentos observados em relações interpessoais.",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "id": "ipc-dimensoes-agencia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Agência interpessoal",
+      "language": "pt-BR",
+      "definition": "Expressão de iniciativa, influência e direção na interação.",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "id": "ipc-dimensoes-comunhao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Comunhão interpessoal",
+      "language": "pt-BR",
+      "definition": "Expressão de proximidade, conexão e afiliação na interação.",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "id": "rdoc-acao-motora",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Ações motoras (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos de preparação, início, execução e encerramento de ações motoras.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-motora-planejamento",
+      "version": 1,
+      "kind": "construto",
+      "label": "Planejamento e seleção motora (RDoC)",
+      "language": "pt-BR",
+      "definition": "Organização e seleção de uma ação antes de sua execução.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-motora-execucao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Execução motora (RDoC)",
+      "language": "pt-BR",
+      "definition": "Produção e controle do movimento em curso.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-motora-dinamica",
+      "version": 1,
+      "kind": "construto",
+      "label": "Dinâmica sensório-motora (RDoC)",
+      "language": "pt-BR",
+      "definition": "Ajuste recíproco entre informação sensorial e produção do movimento.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-tempo-inicio",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Latência até o início de um movimento",
+      "language": "pt-BR",
+      "definition": "Intervalo entre sinal e início detectado do movimento, com o método de detecção, a instrução e as perdas de registro declarados.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Intervalo entre sinal e início detectado do movimento, com o método de detecção, a instrução e as perdas de registro declarados."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-08",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-autodirecao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-estimulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-hedonismo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-poder",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-seguranca",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-conformidade",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-tradicao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-benevolencia",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schwartz-valores-universalismo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-necessidades-autonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-necessidades-competencia",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-necessidades-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-intrinseca",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-introjetada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-identificada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-integrada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-regulacoes-amotivacao",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-razao-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-identificada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades-codificacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades-expectativas",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades-afetos",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades-metas",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-unidades-autorregulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "caps-padrao-se-entao",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "wtt-traco",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "wtt-traco-descritivo",
+        "version": 1
+      },
+      "to": {
+        "id": "wtt-traco",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "wtt-traco-explicativo",
+        "version": 1
+      },
+      "to": {
+        "id": "wtt-traco",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleeson-jayawickreme-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "wtt-traco-explicativo",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "fleeson-jayawickreme-2015",
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-agencia",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-comunhao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-redencao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-contaminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-agencia-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-agencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-36",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-dever",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-adversidade",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-pareamento",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-positividade",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-negatividade",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-engano",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-dever-registrado",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-dever",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamonds-interacao-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gf",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gc",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gq",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gv",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-ga",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gsm",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gs",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gsm",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc-habilidades-gv",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo-alternancia",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo-selecao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo-memoria-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-custo-alternancia",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo-memoria-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "chc-habilidades-gsm",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011",
+        "mcgrew-chc-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-executivo-selecao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "poldrack-cognitive-atlas-2011",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-selecao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-modificacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-atencao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-modulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-reavaliacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gross-process-1998",
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross-processos-modulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-supressao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gross-process-1998",
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-sinceridade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-honestidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-justica",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-honestidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-medo",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-emocionalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-extroversao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-flexibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-amabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-prudencia",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-criatividade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-abertura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-criatividade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-08",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-sabedoria",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-coragem",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-humanidade",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-justica",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-temperanca",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-transcendencia",
+        "version": 1
+      },
+      "to": {
+        "id": "via-forcas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "via-forcas-transcendencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-36",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogpo-paradigmas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogpo-paradigmas-estimulo",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogpo-paradigmas-instrucao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogpo-paradigmas-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogpo-paradigmas",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "turner-laird-cogpo-2012",
+        "poldrack-cognitive-atlas-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ipc-dimensoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-comunhao",
+        "version": 1
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "wiggins-agency-communion-1991",
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora-dinamica",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-tempo-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ]
+}

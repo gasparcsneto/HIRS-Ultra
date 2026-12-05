@@ -5,6 +5,8 @@ import { MultilevelExperiment } from './multilevel'
 import { CalibrationExperiment } from './calibration'
 import { ContextTransitionExperiment } from './context-transition'
 import { IntegratedModel } from './integrated-model'
+import { PsychometricLab } from "./hpcl"
+import { LoadingComparison } from "./loading-comparison"
 
 interface Window {
   start: number
@@ -309,6 +311,8 @@ export function DchimComparison() {
       <CalibrationExperiment />
       <ContextTransitionExperiment />
       <IntegratedModel />
+      <LoadingComparison />
+      <PsychometricLab />
     </>
   )
 }

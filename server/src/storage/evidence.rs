@@ -195,7 +195,65 @@ pub fn focus(conn: &Connection, id: String) -> Result<Focus, StoreError> {
     )?)
 }
 
+#[derive(Serialize)]
+pub struct CoverageRow {
+    node_id: String,
+    revision: i64,
+    active_revision: bool,
+    links: u32,
+    contrary: u32,
+    inconclusive: u32,
+    methods: Vec<String>,
+    contexts: Vec<String>,
+    first_observed: String,
+    last_observed: String,
+}
+
 impl Store {
+    pub fn evidence_coverage(&self) -> Result<Vec<CoverageRow>, StoreError> {
+        personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let mut query = self.conn.prepare(
+            "SELECT e.node_id, e.node_version, count(*),
+                    count(*) FILTER (WHERE e.direction='contraria'),
+                    count(*) FILTER (WHERE e.direction='inconclusiva'),
+                    group_concat(DISTINCT s.method), group_concat(DISTINCT s.context),
+                    min(s.observed_at), max(s.observed_at)
+             FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
+             GROUP BY e.node_id, e.node_version ORDER BY max(s.observed_at) DESC, e.node_id, e.node_version DESC",
+        )?;
+        let rows = query.query_map([], |row| {
+            let node_id: String = row.get(0)?;
+            let revision = row.get(1)?;
+            let split = |i| -> rusqlite::Result<Vec<String>> {
+                let grouped: Option<String> = row.get(i)?;
+                let mut labels: Vec<_> = grouped
+                    .unwrap_or_default()
+                    .split(',')
+                    .filter(|label| !label.is_empty())
+                    .map(str::to_owned)
+                    .collect();
+                labels.sort_unstable();
+                Ok(labels)
+            };
+            Ok(CoverageRow {
+                active_revision: node(&node_id, None)
+                    .is_some_and(|entry| entry["version"] == revision),
+                node_id,
+                revision,
+                links: row.get(2)?,
+                contrary: row.get(3)?,
+                inconclusive: row.get(4)?,
+                methods: split(5)?,
+                contexts: split(6)?,
+                first_observed: row.get(7)?,
+                last_observed: row.get(8)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
     pub fn evidence_dossier(&self, id: String) -> Result<Dossier, StoreError> {
         let node = node(&id, None).ok_or(StoreError::InvalidSubmission)?;
         personal::profile(&self.conn)?

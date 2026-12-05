@@ -122,6 +122,8 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Resultados sintéticos, cobertura de catálogo e limites. [Verificação desta etapa](docs/verificacao-modelagem-integrada.md)
 - Curadoria da ontologia, ASIE e dossiês de evidência. [Integração de identidade](docs/integracao-identidade.md)
 - Tradução, adaptação e evidência por edição. [TPAE](docs/tpae.md)
+- Consistência interna, calibração Rasch e contraste de DIF. [HPCL](docs/psicometria-computacional.md)
+- Resultados da auditoria e do ensaio computacional. [Verificação](docs/verificacao-psicometria.md)
 - Migração, resultados sintéticos e dependências. [Verificação da integração](docs/verificacao-integracao.md)
 - Inventário do PR consolidado e verificação da revisão. [Auditoria do PR #11](docs/auditoria-pr11.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)
