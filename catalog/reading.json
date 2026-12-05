@@ -73,5 +73,20 @@
     "title": "BFAS · aspectos dos Cinco Grandes",
     "url": "https://www.ipip.ori.org/BFASTable.htm",
     "purpose": "Compare domínios e aspectos e acompanhe a ligação candidata entre uma família de escalas e o Atlas."
+  },
+  {
+    "title": "ERQ · artigo original",
+    "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+    "purpose": "Examine as definições operacionais de reavaliação e supressão e as medidas de cada estudo."
+  },
+  {
+    "title": "ERQ · estudo brasileiro",
+    "url": "https://doi.org/10.47626/2237-6089-2020-0015",
+    "purpose": "Compare a evidência brasileira com a estrutura e o uso pretendido no estudo original."
+  },
+  {
+    "title": "DataCite · licença e coleta de metadados",
+    "url": "https://support.datacite.org/docs/harvesting-datacite-doi-metadata",
+    "purpose": "Separe a licença de metadados das condições de reprodução de um instrumento."
   }
 ]

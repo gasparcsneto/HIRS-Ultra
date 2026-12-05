@@ -57,3 +57,11 @@ estágio de revisão valida a vinculação ao lote, à edição e aos trechos
 citados. A associação de características usa mapeamentos públicos do
 Atlas. Nenhuma dessas etapas tem acesso ao banco do laboratório.
 [SKAE](skae.md)
+
+A verificação de metadados do Open Test Archive usa um contrato de lote
+público com DOI, título, tipo de recurso e fonte. Ela alimenta a triagem
+bibliográfica. O revisor humano continua responsável por resolver
+redundâncias conceituais, relacionar edições brasileiras e conferir
+direitos e evidências por finalidade. O planejador individual é uma
+operação local do servidor com consentimento e sessão. Seu contrato de
+contagens fica fora dos processos de curadoria.

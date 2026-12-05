@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 def catalog():
     established = sire.load(ROOT / "catalog/sire.json")
     registry = sire.load(ROOT / "catalog/skae-instruments.json")
+    ota = sire.load(ROOT / "catalog/skae-ota.json")
     search = sire.load(ROOT / "catalog/sire-search.json")
     curvature = sire.load(ROOT / "catalog/curation.json")
     ontology = sire.load(ROOT / "catalog/ontology.json")
@@ -63,15 +64,17 @@ def catalog():
                     "construct_ids": eager[row["id"]]["construct_ids"], "dossier": True}
         for row in established["dossiers"]
     }
-    for candidate in registry["candidates"]:
+    for candidate in registry["candidates"] + ota["candidates"]:
         key = candidate["id"]
         if key in plans:
             raise ValueError("identificador candidato repetido")
-        plans[key] = {"edition": candidate["title"], "query": candidate["title"] + " IPIP",
-                      "source": candidate["source"], "construct_ids": candidate["construct_ids"], "dossier": False}
+        query = candidate["title"] + " IPIP" if key.startswith("ipip-") else candidate["title"]
+        plans[key] = {"edition": candidate["title"], "query": query,
+                      "source": candidate["source"], "construct_ids": candidate["construct_ids"],
+                      "kind": candidate["kind"], "dossier": False}
     if any(set(plan["construct_ids"]) - nodes for plan in plans.values()):
         raise ValueError("construto ausente no Atlas")
-    versions = [registry["version"], established["version"], search["version"], curvature["version"], ontology["release"]]
+    versions = [registry["version"], ota["version"], established["version"], search["version"], curvature["version"], ontology["release"]]
     return {"version": VERSION, "manifest_sha256": sire.digest(versions + [plans]), "plans": plans}
 
 

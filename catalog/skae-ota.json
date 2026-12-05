@@ -1,0 +1,1011 @@
+{
+  "version": "1.0.0",
+  "source": "https://api.datacite.org/dois",
+  "query": "prefix:10.23668 AND types.resourceType:test",
+  "repository": "gesis.psycharc",
+  "accessed_on": "2026-12-05",
+  "candidates": [
+    {
+      "id": "ota-6487",
+      "title": "ERGO.PE - Ergonomie und Personaleinsatz",
+      "source": "https://doi.org/10.23668/psycharchives.6487",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2016,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6498",
+      "title": "ESI - Everyday Stressors Index - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6498",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2009,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6499",
+      "title": "EVT - Essverhalten-Test",
+      "source": "https://doi.org/10.23668/psycharchives.6499",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 1999,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6500",
+      "title": "F-E-P - Fragebogen zur Einschätzung der Psychologie",
+      "source": "https://doi.org/10.23668/psycharchives.6500",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6501",
+      "title": "FAE - Fragebogen zur Erfassung aggressiver Einstellungen",
+      "source": "https://doi.org/10.23668/psycharchives.6501",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2008,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6502",
+      "title": "FAGS - Fragebogen zur Analyse der Situation von Eltern mit gemeinsamem Sorgerecht nach Trennung oder Scheidung",
+      "source": "https://doi.org/10.23668/psycharchives.6502",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2003,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6503",
+      "title": "FEAS - Fragebogen zur Erfassung von Empathie und angemessenem sozialem Verhalten",
+      "source": "https://doi.org/10.23668/psycharchives.6503",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 1999,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6504",
+      "title": "FraGen - Fragebogen zur Generativität",
+      "source": "https://doi.org/10.23668/psycharchives.6504",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6538",
+      "title": "FTPS - Fragebogen zu Teamwork und Patientensicherheit",
+      "source": "https://doi.org/10.23668/psycharchives.6538",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6539",
+      "title": "GES - Gefahrenerwartungsfragebogen bei Flugreisen",
+      "source": "https://doi.org/10.23668/psycharchives.6539",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2010,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6540",
+      "title": "GRI-JUG - Instrument zur Erfassung des Geschlechtsrollen-Selbstkonzepts im Jugendalter",
+      "source": "https://doi.org/10.23668/psycharchives.6540",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6541",
+      "title": "GSEB - Globalskalen zur Einschätzung von Beziehungseinstellungen",
+      "source": "https://doi.org/10.23668/psycharchives.6541",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6544",
+      "title": "HAF - Herzangstfragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.6544",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2009,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6545",
+      "title": "HSWBS - Habituelle subjektive Wohlbefindensskala",
+      "source": "https://doi.org/10.23668/psycharchives.6545",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6548",
+      "title": "IMET - Index zur Messung von Einschränkungen der Teilhabe",
+      "source": "https://doi.org/10.23668/psycharchives.6548",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6549",
+      "title": "ISAK - Instrument zur stressbezogenen Arbeitsanalyse für Klinikärztinnen und -ärzte",
+      "source": "https://doi.org/10.23668/psycharchives.6549",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2016,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6550",
+      "title": "IVS - Interpersonelle Vertrauensskala",
+      "source": "https://doi.org/10.23668/psycharchives.6550",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6551",
+      "title": "KADDS - Knowledge of Attention Deficit Disorders Scale - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6551",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2017,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6552",
+      "title": "KLSE - Fragebogen zu Konfliktlösungsstilen im Elternhaus",
+      "source": "https://doi.org/10.23668/psycharchives.6552",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 1999,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6553",
+      "title": "KVE - Kurzfragebogen zur Verspieltheit im Erwachsenenalter",
+      "source": "https://doi.org/10.23668/psycharchives.6553",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2014,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6554",
+      "title": "L-A-F - Locomotion-Assessment-Fragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.6554",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2003,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6555",
+      "title": "MAAS - Mindful Attention and Awareness Scale - deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.6555",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6556",
+      "title": "MaCS - Mannheimer Craving Scale",
+      "source": "https://doi.org/10.23668/psycharchives.6556",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6557",
+      "title": "METI - Muenster Epistemic Trustworthiness Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.6557",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2017,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6558",
+      "title": "MOB-BG - Mobilitätsskala",
+      "source": "https://doi.org/10.23668/psycharchives.6558",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6559",
+      "title": "NFT - Need for Touch Scale - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6559",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6561",
+      "title": "PEKS - Political Efficacy Kurzskala",
+      "source": "https://doi.org/10.23668/psycharchives.6561",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6562",
+      "title": "PhoPhiKat-45 - PhoPhiKat-45",
+      "source": "https://doi.org/10.23668/psycharchives.6562",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2014,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6564",
+      "title": "PSAS - Pre-Sleep Arousal Scale - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6564",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2014,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6570",
+      "title": "S8* - Situational Eight DIAMONDS - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6570",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2017,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6571",
+      "title": "SANB5 - Skala Angst vor negativer Bewertung-5",
+      "source": "https://doi.org/10.23668/psycharchives.6571",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6575",
+      "title": "SD:PZVS - Skalendokumentation \"Persönliche Ziele von SchülerInnen\"",
+      "source": "https://doi.org/10.23668/psycharchives.6575",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6576",
+      "title": "SEEH - Skalen der Einstellungsstruktur ehrenamtlicher Helfer",
+      "source": "https://doi.org/10.23668/psycharchives.6576",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6577",
+      "title": "SEK-ES - Fragebogen zur emotionsspezifischen Selbsteinschätzung emotionaler Kompetenzen",
+      "source": "https://doi.org/10.23668/psycharchives.6577",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2014,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6579",
+      "title": "SFFB - Skalen zu Fairnesseinstellungen im Fußball",
+      "source": "https://doi.org/10.23668/psycharchives.6579",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2011,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6581",
+      "title": "SMS/D - Self-Monitoring-Skala",
+      "source": "https://doi.org/10.23668/psycharchives.6581",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2009,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6583",
+      "title": "SQFM-AA - Kurzfragebogen für suchtbelastete Familienmitglieder",
+      "source": "https://doi.org/10.23668/psycharchives.6583",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2016,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6585",
+      "title": "STSE - Scale for Teacher Self-Efficacy - deutsche adaptierte Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6585",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2016,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6586",
+      "title": "SV - Skala der sozialen Verantwortung",
+      "source": "https://doi.org/10.23668/psycharchives.6586",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6587",
+      "title": "TAF - Tunnelangstfragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.6587",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2010,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6588",
+      "title": "TeamPuls - TeamPuls - Teamdiagnose",
+      "source": "https://doi.org/10.23668/psycharchives.6588",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2013,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6589",
+      "title": "TF - Trauerfragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.6589",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2004,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6590",
+      "title": "TRIL - Trierer Inventar zur Lehrevaluation",
+      "source": "https://doi.org/10.23668/psycharchives.6590",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6591",
+      "title": "ÜBER - Test für Erziehungsverhalten zum \"Überbehüten\"",
+      "source": "https://doi.org/10.23668/psycharchives.6591",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 1999,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6592",
+      "title": "UGTS - Ungewissheitstoleranzskala",
+      "source": "https://doi.org/10.23668/psycharchives.6592",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2002,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6593",
+      "title": "LVI - Lehrerverhaltensinventar",
+      "source": "https://doi.org/10.23668/psycharchives.6593",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2001,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6594",
+      "title": "SOP2 - Skala Optimismus-Pessimismus-2",
+      "source": "https://doi.org/10.23668/psycharchives.6594",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6595",
+      "title": "SWOP-K9 - Fragebogen zu Selbstwirksamkeit-Optimismus-Pessimismus Kurzform",
+      "source": "https://doi.org/10.23668/psycharchives.6595",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 1999,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6596",
+      "title": "URS-CED - Fragebogen zu Ursachenannahmen bei Patienten mit chronisch entzündlichen Darmerkrankungen",
+      "source": "https://doi.org/10.23668/psycharchives.6596",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2009,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6597",
+      "title": "VFQ-ID-R - Vienna Frailty Questionnaire for Persons with Intellectual Disabilities - Revised - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.6597",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2014,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6599",
+      "title": "DigKomp2.2de. Erhebung digitaler Kompetenzen gemäß DigComp2.1-Referenzrahmen der EU",
+      "source": "https://doi.org/10.23668/psycharchives.6599",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2022,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6890",
+      "title": "SEA - Skala zur Erfassung von Testverfälschung durch positive Selbstdarstellung und sozial erwünschte Antworttendenzen",
+      "source": "https://doi.org/10.23668/psycharchives.6890",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2012,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-6903",
+      "title": "CPI. Complex Personality Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.6903",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2022,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-7078",
+      "title": "LExAG. Interview-Leitfaden zur Exploration der Arbeitsplatzgesundheit",
+      "source": "https://doi.org/10.23668/psycharchives.7078",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2022,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-7774",
+      "title": "VIT - Verb-Interessentest",
+      "source": "https://doi.org/10.23668/psycharchives.7774",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2013,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-8380",
+      "title": "FAS-d. Deutsche Version der Future Anxiety Scale",
+      "source": "https://doi.org/10.23668/psycharchives.8380",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-12553",
+      "title": "BmLL. Fragebogen zur Erfassung studentischer Bedarfe an medienbezogenen Lehrkompetenzen im Lehramtsstudium",
+      "source": "https://doi.org/10.23668/psycharchives.12553",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-12596",
+      "title": "Efforts for Charity Index (ECI)",
+      "source": "https://doi.org/10.23668/psycharchives.12596",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-12648",
+      "title": "Test for: Assessing Moral Judgment Maturity using the Sociomoral Reflection Measure - Short Form Objective",
+      "source": "https://doi.org/10.23668/psycharchives.12648",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-12937",
+      "title": "PSQ - Perceived Stress Questionnaire",
+      "source": "https://doi.org/10.23668/psycharchives.12937",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-13493",
+      "title": "IDAS-II. Inventory of Depression and Anxiety Symptoms – Deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.13493",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-13525",
+      "title": "GraLeV. Grazer Leseverständnistest",
+      "source": "https://doi.org/10.23668/psycharchives.13525",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2023,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14079",
+      "title": "SCI. Stress- und Coping-Inventar (2., überarbeitete und neunormierte Version)",
+      "source": "https://doi.org/10.23668/psycharchives.14079",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14131",
+      "title": "German Version of the Smith Relaxation States Inventory 3 (SRSI3s-G)",
+      "source": "https://doi.org/10.23668/psycharchives.14131",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14203",
+      "title": "SDS. Satow® Depression Scale",
+      "source": "https://doi.org/10.23668/psycharchives.14203",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14214",
+      "title": "SDES. Deutsche Version der Short Defeat and Entrapment Scale",
+      "source": "https://doi.org/10.23668/psycharchives.14214",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14239",
+      "title": "PDI-G. Peters et al. Delusions Inventory - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.14239",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14241",
+      "title": "LSHS-G. Launay-Slade Hallucination Scale - deutsche Fassung",
+      "source": "https://doi.org/10.23668/psycharchives.14241",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14472",
+      "title": "VA-MeCo. Video-Based Assessment of Medical Communication Competence",
+      "source": "https://doi.org/10.23668/psycharchives.14472",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14473",
+      "title": "NPO-11. Screening zur Einschätzung des psychosozialen Nachsorgebedarfs in der pädiatrischen Onkologie",
+      "source": "https://doi.org/10.23668/psycharchives.14473",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14657",
+      "title": "Generic Assessment of Side Effects (GASE)",
+      "source": "https://doi.org/10.23668/psycharchives.14657",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-14690",
+      "title": "FAHW. Fragebogen zum allgemeinen Wohlbefinden",
+      "source": "https://doi.org/10.23668/psycharchives.14690",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15202",
+      "title": "ECR-G-10. Experiences in Close Relationships Scale - German 10-Item Short Form",
+      "source": "https://doi.org/10.23668/psycharchives.15202",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15230",
+      "title": "SIRS/CCSERRS. Die klinischen Caregiver-Child Socioemotional and Relationship Rating Scales von McCall - deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.15230",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15417",
+      "title": "PCS-Q-G. Parental Caregiving Style Questionnaire – German Version",
+      "source": "https://doi.org/10.23668/psycharchives.15417",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15466",
+      "title": "STARC-5. Fragebogen für Empowerment und Resilienz",
+      "source": "https://doi.org/10.23668/psycharchives.15466",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15509",
+      "title": "ICG-D. Inventory of Complicated Grief - deutsch",
+      "source": "https://doi.org/10.23668/psycharchives.15509",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2022,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15514",
+      "title": "Multidimensional Teacher Victimization Scale (MTVS) Items and User Guide",
+      "source": "https://doi.org/10.23668/psycharchives.15514",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2024,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-15935",
+      "title": "IES-2 - Intuitive Eating Scale-2 - deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.15935",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2022,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16318",
+      "title": "DSS. Discontinuation Success Scale",
+      "source": "https://doi.org/10.23668/psycharchives.16318",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16385",
+      "title": "FSPlay. Familienskulptur mit Playmobilfiguren",
+      "source": "https://doi.org/10.23668/psycharchives.16385",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16413",
+      "title": "PQ. Problemfragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.16413",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16415",
+      "title": "CorBel. Core Belief-Skala (2. überarbeitete Version)",
+      "source": "https://doi.org/10.23668/psycharchives.16415",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16430",
+      "title": "CASQ. Coping Across Situations Questionnaire",
+      "source": "https://doi.org/10.23668/psycharchives.16430",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16452",
+      "title": "Spanish adaptation of the Psychological Safety Scale by Edmondson et al. (1999)",
+      "source": "https://doi.org/10.23668/psycharchives.16452",
+      "language": "es",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-16856",
+      "title": "CSIP. Circumplex Scales of Interpersonal Problems – deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.16856",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2025,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22336",
+      "title": "HUF. Hamburger Umarmungsfragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.22336",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22406",
+      "title": "PSYRATS. Psychotic Symptom Rating Scales – deutsche Übersetzung",
+      "source": "https://doi.org/10.23668/psycharchives.22406",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22432",
+      "title": "Adverse Childhood Experiences (ACE) Questionnaire for Adults",
+      "source": "https://doi.org/10.23668/psycharchives.22432",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22433",
+      "title": "Cognitive Flexibility Inventory (CFI)",
+      "source": "https://doi.org/10.23668/psycharchives.22433",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22434",
+      "title": "Self-Compassion Scale–Short Form (SCS-SF)",
+      "source": "https://doi.org/10.23668/psycharchives.22434",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22435",
+      "title": "Emotion Regulation Questionnaire (ERQ)",
+      "source": "https://doi.org/10.23668/psycharchives.22435",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [
+        "erq-regulacao-emocional"
+      ],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22468",
+      "title": "DFIS-G. Dual Facet Imagination Scale - German",
+      "source": "https://doi.org/10.23668/psycharchives.22468",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22483",
+      "title": "DPQ. Dominanz Prestige Fragebogen",
+      "source": "https://doi.org/10.23668/psycharchives.22483",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22532",
+      "title": "DigCompEduObserve: Observation Instrument",
+      "source": "https://doi.org/10.23668/psycharchives.22532",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22609",
+      "title": "A German Translation of the Neoliberal Beliefs Inventory (NBI)",
+      "source": "https://doi.org/10.23668/psycharchives.22609",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22618",
+      "title": "SAS-D - Skala zur Messung Sozialer Axiome",
+      "source": "https://doi.org/10.23668/psycharchives.22618",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2001,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22637",
+      "title": "SEQ-d - Stundenfragebogen - Session-Evaluation-Questionnaire - Form 5",
+      "source": "https://doi.org/10.23668/psycharchives.22637",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2013,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22710",
+      "title": "Krantz Health Opinion Survey (Test Form for the scale)",
+      "source": "https://doi.org/10.23668/psycharchives.22710",
+      "language": "en",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    },
+    {
+      "id": "ota-22766",
+      "title": "SBI-d. Savoring Beliefs Inventory - deutsche Version",
+      "source": "https://doi.org/10.23668/psycharchives.22766",
+      "language": "de",
+      "kind": "instrumento",
+      "publication_year": 2026,
+      "construct_ids": [],
+      "status": "triagem_bibliografica"
+    }
+  ]
+}

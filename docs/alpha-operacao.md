@@ -1,9 +1,10 @@
 # HIRS Ultra v0.1.0-alpha · Personal Research Laboratory
 
-A alpha é uma versão local para revisão humana que reúne as funcionalidades
-da cadeia #3 → #5 → #6 → #7 → #8. O PR da alpha parte do #8. Os commits e as
-migrações publicadas são preservados. A integração segue a ordem da cadeia,
-com retarget e nova verificação do SHA de cada sucessor quando necessário.
+A alpha é uma versão local para revisão humana. O PR #11 consolida a
+cadeia #3 → #5 → #6 → #7 → #8 → #9 → #10. A revisão preventiva parte do
+head aprovado do #11 e preserva seus commits e migrações. Depois da revisão
+e eventual integração manual do #11, a base da revisão preventiva pode ser
+alterada para a main, com nova verificação dos checks e do delta.
 [Procedimento da cadeia](integracao-empilhada.md)
 
 ## Instalar e iniciar no MacBook

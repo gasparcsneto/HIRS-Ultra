@@ -20,7 +20,7 @@ export function ProfessionalResults({ canWrite, consentVersion }: { canWrite: bo
   const [busy, setBusy] = useState(false)
   const [accepted, setAccepted] = useState(false)
   const [failure, setFailure] = useState('')
-  const [retryId, setRetryId] = useState<string>()
+  const [retryIds, setRetryIds] = useState<string[]>()
 
   async function load() { setResults(await api<Result[]>(route)) }
   async function perform(action: () => Promise<unknown>) {
@@ -37,19 +37,20 @@ export function ProfessionalResults({ canWrite, consentVersion }: { canWrite: bo
     const form = event.currentTarget
     const file = new FormData(form).get('file')
     void perform(async () => {
-      if (!(file instanceof File) || file.size === 0 || file.size > 2048) {
-        throw new Error('Escolha um arquivo JSON de até 2 KiB.')
+      if (!(file instanceof File) || file.size === 0 || file.size > 16 * 1024) {
+        throw new Error('Escolha um arquivo JSON de até 16 KiB.')
       }
       const payload: unknown = JSON.parse(await file.text())
-      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-        throw new Error('O arquivo deve conter um único objeto de resultado.')
+      const records = Array.isArray(payload) ? payload : [payload]
+      if (records.length < 1 || records.length > 12 || records.some((record) => !record || typeof record !== 'object' || Array.isArray(record))) {
+        throw new Error('O arquivo deve conter de um a doze objetos de resultado.')
       }
-      const id = retryId ?? crypto.randomUUID()
-      setRetryId(id)
-      await send(route, { id, result: payload, accepted, consent_version: consentVersion })
+      const ids = retryIds ?? records.map(() => crypto.randomUUID())
+      setRetryIds(ids)
+      await send(route + '/batch', records.map((result, index) => ({ id: ids[index], result, accepted, consent_version: consentVersion })))
       form.reset()
       setAccepted(false)
-      setRetryId(undefined)
+      setRetryIds(undefined)
     })
   }
 
@@ -60,7 +61,7 @@ export function ProfessionalResults({ canWrite, consentVersion }: { canWrite: bo
     {canWrite && <form onSubmit={importResult} className="card panel" onChange={(event) => {
       if (event.target instanceof HTMLInputElement && event.target.name === 'file') {
         setAccepted(false)
-        setRetryId(undefined)
+        setRetryIds(undefined)
       }
     }}>
       <fieldset className="digital-fields" disabled={busy}>
@@ -70,7 +71,7 @@ export function ProfessionalResults({ canWrite, consentVersion }: { canWrite: bo
           <summary>Campos do arquivo</summary>
           <p><code>instrument</code>, <code>edition</code>, <code>measure</code>, <code>reported_value</code> (numérico),
             {' '}<code>unit</code>, <code>assessed_on</code> (AAAA-MM-DD), <code>professional_reference</code> e
-            {' '}<code>document_sha256</code> (opcional). Transcreva apenas o resultado agregado e os dados de procedência.</p>
+            {' '}<code>document_sha256</code> (opcional). Use um objeto ou uma lista de até doze medidas agregadas com procedência.</p>
         </details>
         <label className="checkbox">
           <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />

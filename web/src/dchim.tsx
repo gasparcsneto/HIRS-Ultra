@@ -4,6 +4,7 @@ import { MultivariateExperiment } from './multivariate'
 import { MultilevelExperiment } from './multilevel'
 import { CalibrationExperiment } from './calibration'
 import { ContextTransitionExperiment } from './context-transition'
+import { IntegratedModel } from './integrated-model'
 
 interface Window {
   start: number
@@ -307,6 +308,7 @@ export function DchimComparison() {
       <MultilevelExperiment />
       <CalibrationExperiment />
       <ContextTransitionExperiment />
+      <IntegratedModel />
     </>
   )
 }

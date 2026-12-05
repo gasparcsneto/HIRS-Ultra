@@ -103,6 +103,9 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   await expect(page.getByText('Erro do estado simulado')).toBeVisible()
   await page.getByRole('button', { name: 'Consultar ajuste bayesiano' }).click()
   await expect(page.getByText('Modelo com dinâmica estimada')).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar modelo integrado' }).click()
+  await page.getByText('Sem suporte contextual', { exact: true }).click()
+  await expect(page.getByText('Semente 19 · Abstenção', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
   )
@@ -186,6 +189,28 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   await expect(page.getByRole('heading', { name: 'Cadastro local' })).toBeVisible()
 })
 
+test('propõe e permite interromper uma etapa sem inferir características', async ({ page, request, baseURL }) => {
+  expect((await request.delete('/api/data', { headers: { Origin: baseURL! } })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByLabel('Apelido').fill('Planejamento sintético')
+  await page.getByRole('checkbox', { name: 'Aceito o registro local da pesquisa pessoal' }).check()
+  await page.getByRole('button', { name: 'Confirmar cadastro e consentimento' }).click()
+  await page.getByText('Planejamento individual pelo histórico', { exact: true }).click()
+  await page.getByLabel('Prioridade declarada').selectOption('experimento')
+  await page.getByRole('button', { name: 'Propor etapa' }).click()
+  await expect(page.getByText('Proposta · Experimento', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Recusar proposta' }).click()
+  await expect(page.getByText('Proposta recusada.')).toBeVisible()
+  await page.getByRole('button', { name: 'Propor etapa' }).click()
+  await page.getByRole('button', { name: 'Preparar sessão' }).click()
+  await expect(page.getByLabel('Tipo de sessão')).toHaveValue('experimento')
+  await page.getByLabel('Título da sessão').fill('Experimento sintético')
+  await page.getByRole('button', { name: 'Planejar sessão' }).click()
+  await page.getByRole('button', { name: 'Interromper sessão' }).click()
+  await expect(page.getByRole('button', { name: 'Interromper sessão' })).toHaveCount(0)
+})
+
 test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
   await page.goto('/')
   await visit(page, 'Registro de instrumentos')
@@ -240,6 +265,7 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   const data = await exported.json()
   expect(data.digital_sources[0].document_units).toBe(2)
   expect(data.digital_sources[0].punctuation_marks).toBe(1)
+  expect(data.digital_sources[0].paragraph_blocks).toBe(1)
   expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
 })
 

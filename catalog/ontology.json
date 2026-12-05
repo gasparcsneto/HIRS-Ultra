@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.6.0",
+  "release": "0.7.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -861,6 +861,66 @@
       "source_ids": [
         "ipip-bfas"
       ]
+    },
+    {
+      "id": "erq-regulacao-emocional",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Estratégias de regulação emocional",
+      "definition": "Processos que influenciam a experiência emocional ou sua expressão.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "id": "erq-reavaliacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Reavaliação cognitiva",
+      "definition": "Mudança da maneira de interpretar uma situação emocional.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "id": "erq-supressao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Supressão expressiva",
+      "definition": "Contenção de um comportamento expressivo após a resposta emocional.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "id": "erq-episodio-reavaliacao",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Relato de mudança de interpretação de um episódio",
+      "definition": "Registro voluntário da ocorrência declarada de uma mudança de interpretação em episódio específico.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "id": "erq-episodio-supressao",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Relato de contenção de expressão em um episódio",
+      "definition": "Registro voluntário da ocorrência declarada de contenção de uma expressão em episódio específico.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-john-2003"
+      ]
     }
   ],
   "relations": [
@@ -1475,6 +1535,104 @@
       "source_ids": [
         "ipip-bfas"
       ]
+    },
+    {
+      "from": {
+        "id": "erq-regulacao-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-regulacao-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-supressao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-regulacao-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-episodio-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-reavaliacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-episodio-supressao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-supressao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-episodio-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-reavaliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-john-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "erq-episodio-supressao",
+        "version": 1
+      },
+      "to": {
+        "id": "erq-supressao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-john-2003"
+      ]
     }
   ],
   "sources": [
@@ -1506,6 +1664,12 @@
       "id": "ipip-bfas",
       "citation": "DeYoung, Quilty e Peterson (2007). Between facets and domains: 10 aspects of the Big Five. Tabela BFAS do IPIP.",
       "locator": "https://www.ipip.ori.org/BFASTable.htm",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "gross-john-2003",
+      "citation": "Gross e John (2003). Individual differences in two emotion regulation processes.",
+      "locator": "https://doi.org/10.1037/0022-3514.85.2.348",
       "accessed_on": "2026-12-05"
     }
   ]

@@ -12,8 +12,10 @@ from urllib.parse import urlencode
 
 if __package__:
     from .ci_incidents import IncidentError, Ledger, default_path
+    from .engineering_failure_memory import FailureMemory
 else:
     from ci_incidents import IncidentError, Ledger, default_path
+    from engineering_failure_memory import FailureMemory
 
 REPOSITORY = "gasparcsneto/HIRS-Ultra"
 EVENTS = ("push", "pull_request")
@@ -66,7 +68,7 @@ def confirm_head(pr, sha):
     return head["ref"]
 
 
-def inspect(event, sha, branch, pr):
+def inspect(event, sha, branch, pr, memory=None):
     query = urlencode({"event": event, "head_sha": sha, "branch": branch, "per_page": 100})
     runs = api(f"actions/workflows/ci.yml/runs?{query}")["workflow_runs"]
     run = latest_run(runs, event, sha, branch, pr)
@@ -89,6 +91,8 @@ def inspect(event, sha, branch, pr):
         if job["conclusion"] in ("failure", "cancelled", "timed_out"):
             details.append(f"    gh run view {run_id} --repo {REPOSITORY} --job {job['id']} --log-failed")
     state = verdict(run, jobs)
+    if state == "falha" and memory is not None:
+        memory.observe(pr, run, jobs)
     return state, (f"{status} · {state}", *details)
 
 
@@ -108,6 +112,7 @@ def main():
     previous = None
     try:
         ledger = Ledger(args.ledger or default_path())
+        memory = FailureMemory(ledger)
         if args.history:
             for incident, initial, failed, resolved, attempts in ledger.history(args.pr):
                 print(f"Incidente {incident}: {initial} → {failed} · resolução {resolved or 'aberto'}")
@@ -116,7 +121,7 @@ def main():
             return 0
         if args.remediation:
             branch = confirm_head(args.pr, args.sha)
-            states = [inspect(event, args.sha, branch, args.pr)[0] for event in EVENTS]
+            states = [inspect(event, args.sha, branch, args.pr, memory)[0] for event in EVENTS]
             if "falha" not in states:
                 raise IncidentError("O SHA atual não tem uma falha terminal verificada.")
             confirm_head(args.pr, args.sha)
@@ -126,7 +131,7 @@ def main():
             return 0
         while True:
             branch = confirm_head(args.pr, args.sha)
-            results = [inspect(event, args.sha, branch, args.pr) for event in EVENTS]
+            results = [inspect(event, args.sha, branch, args.pr, memory) for event in EVENTS]
             if results != previous:
                 for _, lines in results:
                     print(*lines, sep="\n", flush=True)
@@ -139,6 +144,7 @@ def main():
             if states == ["aprovado", "aprovado"]:
                 confirm_head(args.pr, args.sha)
                 ledger.resolve(args.pr, args.sha)
+                memory.resolve(args.pr, args.sha)
                 print(f"SHA confirmado: {args.sha}", flush=True)
                 return 0
             remaining = deadline - time.monotonic()

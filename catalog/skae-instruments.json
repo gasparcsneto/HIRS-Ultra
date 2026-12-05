@@ -8,21 +8,24 @@
       "title": "Mini-IPIP6 (Sibley e colaboradores)",
       "source": "https://www.ipip.ori.org/MiniIPIP6Table.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-saucier-seven",
       "title": "Escalas de sete fatores de Saucier",
       "source": "https://www.ipip.ori.org/new7FactorTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-ab5c",
       "title": "Facetas AB5C",
       "source": "https://www.ipip.ori.org/newAB5CTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-bfas",
@@ -31,161 +34,184 @@
       "construct_ids": [
         "bfas-aspectos"
       ],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "instrumento"
     },
     {
       "id": "ipip-ipc",
       "title": "IPIP Interpersonal Circumplex Scales",
       "source": "https://www.ipip.ori.org/newIPIP-IPCSurvey.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "instrumento"
     },
     {
       "id": "ipip-neo-domains",
       "title": "IPIP de domínios do NEO-PI-R",
       "source": "https://www.ipip.ori.org/newNEO_DomainsTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-neo-facets",
       "title": "IPIP de facetas do NEO-PI-R",
       "source": "https://www.ipip.ori.org/newNEO_FacetsTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-neo-120-johnson",
       "title": "IPIP-NEO-120 de Johnson (2014)",
       "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-neo-120-maples",
       "title": "IPIP-NEO-120 de Maples e colaboradores (2014)",
       "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-neo-60",
       "title": "IPIP-NEO-60 (Maples-Keller e colaboradores)",
       "source": "https://www.ipip.ori.org/IPIP-NEO-60ComparisonTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-hpi",
       "title": "Escalas IPIP análogas ao Hogan Personality Inventory",
       "source": "https://www.ipip.ori.org/newHPITable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-6fpq",
       "title": "Escalas IPIP análogas ao Six Factor Personality Questionnaire",
       "source": "https://www.ipip.ori.org/new6FPQTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-hexaco-pi",
       "title": "Escalas IPIP análogas ao HEXACO-PI",
       "source": "https://www.ipip.ori.org/newHEXACO_PI_table.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-16pf",
       "title": "Escalas IPIP análogas ao 16PF",
       "source": "https://www.ipip.ori.org/new16PFTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-cpi",
       "title": "Escalas IPIP análogas ao California Psychological Inventory",
       "source": "https://www.ipip.ori.org/newCPITable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-tci",
       "title": "Escalas IPIP análogas ao Temperament and Character Inventory",
       "source": "https://www.ipip.ori.org/newTCITable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-mpq",
       "title": "Escalas IPIP análogas ao Multidimensional Personality Questionnaire",
       "source": "https://www.ipip.ori.org/newMPQTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-jpir",
       "title": "Escalas IPIP análogas ao Jackson Personality Inventory Revised",
       "source": "https://www.ipip.ori.org/newJPI-RTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-bis-bas",
       "title": "Escalas IPIP análogas ao BIS/BAS",
       "source": "https://www.ipip.ori.org/newBIS_BAStable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-via-is",
       "title": "Escalas IPIP análogas ao VIA-IS",
       "source": "https://www.ipip.ori.org/newVIATable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "familia"
     },
     {
       "id": "ipip-via-rasch",
       "title": "Escalas IPIP do VIA-IS com revisão Rasch",
       "source": "https://www.ipip.ori.org/RaschVIATable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-via-r",
       "title": "IPIP-VIA-R de 24 escalas",
       "source": "https://www.ipip.ori.org/IPIP-VIA-R_Table.html",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-via-r-core",
       "title": "IPIP-VIA-R de três dimensões centrais",
       "source": "https://www.ipip.ori.org/IPIP-VIA-R-core-strengths_Table.html",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "versao"
     },
     {
       "id": "ipip-ambi",
       "title": "Analog to Multiple Broadband Inventory de 181 itens",
       "source": "https://www.ipip.ori.org/AMBIComparisonTable.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "instrumento"
     },
     {
       "id": "ipip-orvis",
       "title": "Oregon Vocational Interest Scales",
       "source": "https://www.ipip.ori.org/newORVISSurvey.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "instrumento"
     },
     {
       "id": "ipip-orais",
       "title": "Oregon Avocational Interest Scales",
       "source": "https://www.ipip.ori.org/newORAISSurvey.htm",
       "construct_ids": [],
-      "status": "triagem_bibliografica"
+      "status": "triagem_bibliografica",
+      "kind": "instrumento"
     }
   ]
 }

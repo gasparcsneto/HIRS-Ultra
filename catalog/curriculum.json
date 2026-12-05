@@ -2,13 +2,13 @@
   {
     "name": "Psicometria multidimensional",
     "practice": "Distinguir construto, indicador e instrumento. Verificar pressupostos de modelos fatoriais e de resposta ao item.",
-    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS. Separe o resultado de uma consulta DOI da conferência de edição, finalidade, normas e equivalência digital.",
+    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS. Separe o resultado de uma consulta DOI da conferência de edição, finalidade, normas e equivalência digital. Revise um candidato do Open Test Archive e o dossiê ERQ, conferindo DOI, idioma e condições de uso.",
     "deliverable": "Entregue uma matriz de evidências e explicite uma inferência que ela não sustenta."
   },
   {
     "name": "Psicologia diferencial",
     "practice": "Comparar variação intraindividual e interindividual. Examinar a pertinência da população de referência.",
-    "exercise": "Separe a variação de uma pessoa em três ocasiões sintéticas das diferenças entre três pessoas. No DCHIM, compare os dois efeitos contextuais e a distribuição preditiva conjunta.",
+    "exercise": "Separe a variação de uma pessoa em três ocasiões sintéticas das diferenças entre três pessoas. No DCHIM, compare os dois efeitos contextuais e a distribuição preditiva conjunta. No ensaio integrado, compare o traço estável e o estado transitório sob duas cargas do segundo método e três intervalos de observação.",
     "deliverable": "Justifique quando o compartilhamento de informação modifica as estimativas e a que população o exercício se refere."
   },
   {
@@ -27,7 +27,7 @@
     "name": "Ciência comportamental computacional",
     "practice": "Operacionalizar eventos e contexto. Auditar inferências obtidas de registros e simulações.",
     "exercise": "Importe unidades sintéticas em JSON e CSV em datas e contextos distintos. Anote um tema comum, simule uma fonte indisponível e revogue um dos registros.",
-    "deliverable": "Reconstrua a série de temas declarados, explique o efeito da revogação e indique o que exigiria validação para inferir interesses."
+    "deliverable": "Reconstrua a série de temas declarados, explique o efeito da revogação e indique o que exigiria validação para inferir interesses. Compare palavras por bloco entre duas fontes sintéticas com igual número de palavras e organização diferente."
   },
   {
     "name": "Estatística",

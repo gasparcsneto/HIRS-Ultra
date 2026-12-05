@@ -6,6 +6,7 @@ mod dpe;
 pub mod estimated;
 mod gaussian;
 pub mod graph;
+pub mod integrated;
 pub mod multilevel;
 pub mod multivariate;
 mod sire;

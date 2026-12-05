@@ -136,10 +136,18 @@ pub struct SessionPlan {
     status: String,
     created_at: String,
     closed_at: Option<String>,
+    stopped: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Stop {
+    Recusada,
+    Interrompida,
 }
 
 const PLAN_SELECT: &str =
-    "SELECT id,kind,title,planned_for,status,created_at,closed_at FROM research_sessions";
+    "SELECT id,kind,title,planned_for,status,created_at,closed_at,stopped FROM research_sessions";
 
 fn read_plan(row: &rusqlite::Row<'_>) -> rusqlite::Result<SessionPlan> {
     Ok(SessionPlan {
@@ -150,6 +158,7 @@ fn read_plan(row: &rusqlite::Row<'_>) -> rusqlite::Result<SessionPlan> {
         status: row.get(4)?,
         created_at: row.get(5)?,
         closed_at: row.get(6)?,
+        stopped: row.get(7)?,
     })
 }
 
@@ -332,7 +341,7 @@ impl Store {
         let id = id.to_string();
         let state = tx
             .query_row(
-                "SELECT status FROM research_sessions WHERE id=?",
+                "SELECT status FROM research_sessions WHERE id=? AND stopped IS NULL",
                 [&id],
                 |row| row.get::<_, String>(0),
             )
@@ -354,6 +363,29 @@ impl Store {
     pub fn delete_session_plan(&mut self, id: Uuid) -> rusqlite::Result<()> {
         self.conn
             .execute("DELETE FROM research_sessions WHERE id=?", [id.to_string()])?;
+        Ok(())
+    }
+
+    pub fn stop_session(&mut self, id: Uuid, decision: Stop) -> Result<(), StoreError> {
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        profile(&tx)?
+            .filter(|entry| entry.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let decision = match decision {
+            Stop::Recusada => "recusada",
+            Stop::Interrompida => "interrompida",
+        };
+        let changed = tx.execute(
+            "UPDATE research_sessions SET stopped=?1 WHERE id=?2 AND status IN ('planejada','aguarda_autorizacao')
+                AND (stopped IS NULL OR stopped=?1)",
+            params![decision, id.to_string()],
+        )?;
+        if changed != 1 {
+            return Err(StoreError::Conflict);
+        }
+        tx.commit()?;
         Ok(())
     }
 
