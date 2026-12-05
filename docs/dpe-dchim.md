@@ -103,3 +103,20 @@ de pequena dimensão.
 Para o laboratório individual, use modelos pequenos ou parâmetros externos
 verificados para a população e a finalidade. As metas de catalogação não
 definem quantos parâmetros latentes podem ser estimados com uma pessoa.
+
+## Recortes do grafo experimental do Atlas
+
+A consulta inicial usa apenas anotações sintéticas ligadas a revisões
+específicas da ontologia. Cada aresta tem ID estável e revisões ordenadas
+pelo instante em que ficaram disponíveis. A consulta recebe o instante de
+vigência e o limite de informação que o modelo poderia ter conhecido.
+Para cada ID, tome primeiro a revisão mais recente disponível e então
+verifique a vigência em intervalo de limite superior exclusivo. Assim
+uma revisão que encerra uma relação não reativa a versão anterior.
+Uma anotação nova com vigência retroativa não aparece em consultas cujo
+limite de informação é anterior ao seu registro.
+
+As arestas exibem origem e revisão. Elas descrevem anotações simuladas,
+sem pesos empíricos ou interpretação psicológica. A demonstração aceita
+somente instantes da própria série de teste e permite consultar cortes pelo
+Atlas. Modelos de previsão ainda não consomem arestas nesta etapa.

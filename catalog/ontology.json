@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.1.0",
+  "release": "0.2.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -451,8 +451,40 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": []
+    },
+    {
+      "id": "bem-estar-mental",
+      "version": 1,
+      "kind": "construto",
+      "label": "Bem-estar mental",
+      "language": "pt-BR",
+      "definition": "Bem-estar mental autorrelatado. A janela e a operacionalização dependem do instrumento e da versão.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-who5-2024"
+      ]
     }
   ],
-  "relations": [],
-  "sources": []
+  "relations": [
+    {
+      "from": {
+        "id": "bem-estar-mental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "oms-who5-2024",
+      "citation": "Organização Mundial da Saúde. Índice de bem-estar OMS (cinco), publicação de 2024.",
+      "locator": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "accessed_on": "2026-12-05"
+    }
+  ]
 }

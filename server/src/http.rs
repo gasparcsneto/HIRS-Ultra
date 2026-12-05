@@ -5,7 +5,7 @@ use std::{
 
 use axum::{
     Json, Router,
-    extract::{DefaultBodyLimit, Request, State, rejection::JsonRejection},
+    extract::{DefaultBodyLimit, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -52,6 +52,8 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
     let api = Router::new()
         .route("/foundation", get(foundation))
         .route("/research/dchim-demo", get(dchim_demo))
+        .route("/research/identity-graph", get(identity_graph))
+        .route("/research/state-space-demo", get(state_space_demo))
         .route("/session", get(session))
         .route("/consent", post(consent))
         .route("/questionnaire", get(questionnaire))
@@ -169,6 +171,28 @@ async fn foundation() -> Json<Value> {
 
 async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {
     Json(&crate::research::DEMO)
+}
+
+async fn state_space_demo() -> Json<&'static crate::research::state_space::Report> {
+    Json(&crate::research::state_space::DEMO)
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TemporalCut {
+    at: u32,
+    known_at: u32,
+}
+
+async fn identity_graph(
+    Query(cut): Query<TemporalCut>,
+) -> Result<Json<crate::research::graph::Snapshot>, ApiError> {
+    crate::research::graph::snapshot(cut.at, cut.known_at)
+        .map(Json)
+        .ok_or(ApiError(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Use instantes entre 0 e 359, com vigência anterior ou igual à data de conhecimento.",
+        ))
 }
 
 async fn session(State(db): State<Database>) -> Result<Json<Session>, ApiError> {

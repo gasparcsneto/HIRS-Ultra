@@ -3,7 +3,6 @@ name: Verificação da Fase 0
 on:
   pull_request:
   push:
-    branches: [main, 'feat/**']
 
 permissions:
   contents: read
@@ -26,7 +25,7 @@ jobs:
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
           cargo build --locked
-      - name: Contratos dos catálogos
+      - name: Contratos dos catálogos e automação
         run: |
           python3 -m venv "$RUNNER_TEMP/hirs-venv"
           "$RUNNER_TEMP/hirs-venv/bin/pip" install -r tests/requirements.txt
@@ -55,3 +54,29 @@ jobs:
           tar -xzf "$asset" gitleaks
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/gitleaks" git --redact .
+
+  result:
+    name: Resultado da verificação
+    needs: [synthetic, secrets]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      HIRS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      HIRS_SYNTHETIC: ${{ needs.synthetic.result }}
+      HIRS_SECRETS: ${{ needs.secrets.result }}
+    steps:
+      - name: Registrar resultado no GitHub Actions
+        run: |
+          {
+            printf '### Verificação HIRS\n\n'
+            printf -- '- SHA publicado: `%s`\n' "$HIRS_HEAD"
+            printf -- '- Evento: `%s`\n' "$GITHUB_EVENT_NAME"
+            printf -- '- Testes sintéticos: `%s`\n' "$HIRS_SYNTHETIC"
+            printf -- '- Varredura de segredos: `%s`\n' "$HIRS_SECRETS"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HIRS_SYNTHETIC" != success || "$HIRS_SECRETS" != success ]]; then
+            echo "::error::Verificação bloqueada. Consulte os jobs e logs da execução."
+            exit 1
+          fi

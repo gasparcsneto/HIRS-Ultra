@@ -8,9 +8,9 @@ intraindividual, conforme a pergunta, o contexto e as condições de medida.
 | --- | --- | --- |
 | Macrodomínios | 50 iniciais | 50 agrupamentos candidatos |
 | Subdomínios | Mais de 300 candidatos | Esquema disponível, curadoria pendente |
-| Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema disponível, curadoria pendente |
+| Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema e primeiro construto candidato, curadoria em andamento |
 | Indicadores | Mais de 10.000 potenciais | Esquema disponível, operacionalização pendente |
-| Instrumentos | Mais de 400 registros | Contrato disponível, catálogo científico vazio |
+| Instrumentos | Mais de 400 registros | Contrato disponível, uma ficha bibliográfica bloqueada para aplicação |
 | Itens | Banco potencial de 30.000 | Desenho de armazenamento pendente de licenças e curadoria |
 
 Essas quantidades descrevem o tamanho planejado dos catálogos. Os catálogos podem
@@ -35,9 +35,9 @@ estágio a CORE, ONTOLOGY, PSYCHOMETRICS, NUANCES, COGNITION, DIGITAL, LANGUAGE,
 BEHAVIOR, IDENTITY, EXPERIMENTS, GRAPH, BAYESIAN, DYNAMICS, CONTEXT, LONGITUDINAL,
 MULTIAGENT, VALIDATION, EVIDENCE, RESEARCH, ACADEMY, PRIVACY, AUDIT, REPORT e
 DASHBOARD. Um monólito modular implementa a fatia inicial, com contratos de
-catálogo, HTTP, persistência e apresentação. O Atlas começa como navegador de
-macrodomínios. Os módulos de grafo e identidade poderão acrescentar relações,
-origens e estados de revisão ao Atlas. Python valida os catálogos na CI. R e
+catálogo, HTTP, persistência e apresentação. O Atlas navega por macrodomínios e consulta anotações temporais sintéticas
+com origem e revisão. A incorporação de relações de pesquisa depende de
+fontes e protocolo de validação. Python valida os catálogos na CI. R e
 processos científicos em Python entram quando houver método, dependência e
 protocolo reproduzível que os justifiquem.
 
@@ -47,6 +47,7 @@ protocolo reproduzível que os justifiquem.
 | --- | --- | --- |
 | 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
 | 0 · Extensão DPE/DCHIM | Fronteira digital sintética, arquitetura de comparação e baselines gaussianos de nível, contexto e defasagem | Recuperação de parâmetros, validação temporal, diagnóstico preditivo, abstenção e preservação do fluxo da Issue #1 |
+| 0 · Auditoria cumulativa | Verificação de CI por SHA, chave por arquivo privado, backup cifrado, ficha WHO-5, grafo sintético no Atlas, prática na Academy e filtro de estados | Regredir o fluxo original, testar restauração, checar cortes temporais e documentar limites de aplicação |
 | 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
 | 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
 | 3 · Modelos | Mensuração hierárquica e espaço de estados de baixa dimensão. Famílias temporais e relacionais adicionais conforme desenho e evidência | Identificabilidade, recuperação, calibração, métricas temporais e ganho demonstrado frente aos baselines |

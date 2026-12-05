@@ -3,6 +3,7 @@ set -eu
 
 test_dir=$(mktemp -d)
 export HIRS_DATA_DIR="$test_dir"
+unset HIRS_DB_KEY_FILE
 export HIRS_DB_KEY
 HIRS_DB_KEY=$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')
 export HIRS_PORT=3419

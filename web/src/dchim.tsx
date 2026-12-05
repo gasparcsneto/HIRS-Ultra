@@ -21,14 +21,23 @@ interface DchimReport {
   holdout: Window
   interval_level: number
   models: ModelResult[]
+  stability: {
+    holdout: Window
+    models: ({ id: string } & (
+      | { status: 'avaliado'; metrics: Metrics }
+      | { status: 'abstencao'; reason: string }
+    ))[]
+  }[]
 }
+
+type Metrics = { rmse: number; mean_log_predictive_density: number; coverage: number }
 
 type ModelResult = { id: string; version: string } & (
   | { status: 'abstencao'; reason: string }
   | {
     status: 'avaliado'
     fit: {
-      metrics: { rmse: number; mean_log_predictive_density: number; coverage: number }
+      metrics: Metrics
       last_forecast: { tick: number; observed: number; mean: number; lower: number; upper: number }
       diagnostics: {
         kind: 'gaussian_linear'
@@ -65,6 +74,75 @@ const reasons: Record<string, string> = {
 }
 const numeric = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
+
+interface StateSpaceReport {
+  protocol_version: string
+  source: string
+  seed: number
+  parameters: {
+    reference: number
+    context_effect: number
+    persistence: number
+    process_sd: number
+    measurement_sd: number
+  }
+  holdout_start: number
+  holdout_end_exclusive: number
+  observed: number
+  reference: Metrics
+  filter: Metrics
+  state_rmse: number
+}
+
+function StateSpaceComparison() {
+  const [data, setData] = useState<StateSpaceReport>()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function calculate() {
+    setBusy(true)
+    setError('')
+    try {
+      setData(await api<StateSpaceReport>('/research/state-space-demo'))
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Experimento indisponível.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="history">
+      <h2>Espaço de estados sintético</h2>
+      <p className="comparison-note">Compare uma referência contextual sem memória com um filtro de estados transitórios. Os parâmetros são conhecidos pelo gerador.</p>
+      {!data && <button className="button secondary" disabled={busy} onClick={calculate}>Consultar experimento de estados</button>}
+      {error && <p className="alert" role="alert">{error}</p>}
+      {data && <div className="card panel">
+        <p>Instantes {data.holdout_start} a {data.holdout_end_exclusive - 1} · {data.observed} medidas observadas</p>
+        <dl>
+          <dt>Referência contextual</dt><dd><MetricLine metrics={data.reference} /></dd>
+          <dt>Filtro de estados</dt><dd><MetricLine metrics={data.filter} /></dd>
+          <dt>Erro do estado simulado</dt><dd>RMSE {numeric.format(data.state_rmse)}</dd>
+          <dt>Origem</dt><dd>{data.source} · Protocolo {data.protocol_version} · Semente {data.seed}</dd>
+        </dl>
+        <details>
+          <summary>Parâmetros do gerador</summary>
+          <dl>
+            <dt>Referência estável</dt><dd>{numeric.format(data.parameters.reference)}</dd>
+            <dt>Contexto</dt><dd>{numeric.format(data.parameters.context_effect)}</dd>
+            <dt>Persistência</dt><dd>{numeric.format(data.parameters.persistence)}</dd>
+            <dt>Desvio do processo</dt><dd>{numeric.format(data.parameters.process_sd)}</dd>
+            <dt>Desvio de medida</dt><dd>{numeric.format(data.parameters.measurement_sd)}</dd>
+          </dl>
+        </details>
+      </div>}
+    </section>
+  )
+}
+
+function MetricLine({ metrics }: { metrics: Metrics }) {
+  return <>RMSE {numeric.format(metrics.rmse)} · Log densidade {numeric.format(metrics.mean_log_predictive_density)} · Cobertura {percent.format(metrics.coverage)}</>
+}
 
 function ModelCard({ model, level }: { model: ModelResult; level: number }) {
   const name = modelNames[model.id] ?? model.id
@@ -136,7 +214,23 @@ export function DchimComparison() {
           <p className="comparison-note">RMSE menor indica menor erro. Log densidade maior indica melhor previsão probabilística. Compare a cobertura observada com o nível de {percent.format(report.interval_level)}.</p>
           {report.models.map((model) => <ModelCard key={model.id} model={model} level={report.interval_level} />)}
         </section>
+        <section className="history">
+          <h2>Estabilidade preditiva</h2>
+          <p className="comparison-note">Janelas anteriores ao teste final. Cada janela ajusta novamente os modelos usando somente os instantes anteriores a ela.</p>
+          {report.stability.map(({ holdout, models }) => (
+            <details className="card panel" key={holdout.start}>
+              <summary>Instantes {holdout.start} a {holdout.end_exclusive - 1} · {holdout.eligible_pairs} pares</summary>
+              <ul className="model-coefficients">{models.map((model) => <li key={model.id}>
+                <strong>{modelNames[model.id] ?? model.id}. </strong>
+                {model.status === 'avaliado'
+                  ? <MetricLine metrics={model.metrics} />
+                  : <>Abstenção. {reasons[model.reason] ?? model.reason}</>}
+              </li>)}</ul>
+            </details>
+          ))}
+        </section>
       </>}
+      <StateSpaceComparison />
     </>
   )
 }

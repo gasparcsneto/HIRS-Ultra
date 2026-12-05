@@ -1,5 +1,6 @@
 mod catalog;
 mod http;
+mod maintenance;
 mod research;
 mod storage;
 
@@ -7,16 +8,26 @@ use std::{env, net::Ipv4Addr, path::PathBuf, sync::Arc};
 
 use storage::{StartupResult, Store};
 use tokio::net::TcpListener;
-use zeroize::Zeroizing;
 
 #[tokio::main]
 async fn main() -> StartupResult<()> {
+    let arguments: Vec<_> = env::args_os().skip(1).collect();
+    let directory = PathBuf::from(env::var_os("HIRS_DATA_DIR").ok_or("defina HIRS_DATA_DIR")?);
+    let key = maintenance::configuration_key()?;
+    match arguments.as_slice() {
+        [] => (),
+        [command, path] if command == "backup" => {
+            Store::backup(&directory, &key, &PathBuf::from(path))
+                .map_err(|_| "backup recusado; verifique a chave, a integridade e as permissões. Pare o servidor e use um destino novo")?;
+            println!("Backup cifrado criado.");
+            return Ok(());
+        }
+        _ => return Err("uso: hirs-server [backup /caminho/privado/novo.sqlite3]".into()),
+    }
     let port: u16 = env::var("HIRS_PORT")
         .unwrap_or_else(|_| "3000".into())
         .parse()?;
     let origin = http::Origin::parse(env::var("HIRS_ORIGIN").ok().as_deref(), port)?;
-    let directory = PathBuf::from(env::var_os("HIRS_DATA_DIR").ok_or("defina HIRS_DATA_DIR")?);
-    let key = Zeroizing::new(env::var("HIRS_DB_KEY").map_err(|_| "defina HIRS_DB_KEY")?);
     let web_dir =
         env::var_os("HIRS_WEB_DIR").map_or_else(|| PathBuf::from("web/dist"), PathBuf::from);
     if !web_dir.join("index.html").is_file() {

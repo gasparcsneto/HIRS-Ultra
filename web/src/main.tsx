@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { DchimComparison } from './dchim'
+import { IdentityGraph } from './identity-graph'
 import './style.css'
 
 const navigation = [
@@ -305,7 +306,21 @@ function Registry({ foundation }: { foundation: Foundation }) {
       <Heading title="Registro de instrumentos">Catálogo de fontes, licenças e condições de uso.</Heading>
       <section className="card panel">
         <h2>Instrumentos de pesquisa</h2>
-        <p>{foundation.registry.instruments.length} instrumentos psicológicos cadastrados.</p>
+        {foundation.registry.instruments.length === 0 && <p>Catálogo científico em curadoria.</p>}
+        {foundation.registry.instruments.map((entry) => (
+          <article className="catalog-entry" key={entry.id}>
+            <h3>{entry.name}</h3>
+            <p>{entry.administration.restrictions}</p>
+            <dl>
+              <dt>Edição</dt><dd>{entry.edition ?? entry.version}</dd>
+              <dt>Fonte</dt><dd>{entry.source.startsWith('https://') ? <a href={entry.source}>Publicação de referência</a> : entry.source}</dd>
+              <dt>Licença</dt><dd>{entry.license}</dd>
+              <dt>SATEPSI</dt><dd>{entry.satepsi.status === 'nao_consultado' ? 'Consulta pendente' : entry.satepsi.status}</dd>
+              <dt>Evidência brasileira</dt><dd>{entry.brazilian_validation.evidence.join(' · ')}</dd>
+              <dt>Incerteza</dt><dd>{entry.scoring.uncertainty}</dd>
+            </dl>
+          </article>
+        ))}
       </section>
       <section className="history">
         <h2>Tarefas de desenvolvimento</h2>
@@ -326,7 +341,8 @@ function Registry({ foundation }: { foundation: Foundation }) {
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
-  const nodes = foundation.ontology.nodes.filter(({ label }) => search(label).includes(search(query.trim())))
+  const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
+  const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
@@ -335,9 +351,36 @@ function Atlas({ foundation }: { foundation: Foundation }) {
         <input type="search" aria-label="Buscar macrodomínios" placeholder="Buscar macrodomínios" value={query}
           onChange={(event) => setQuery(event.target.value)} />
       </label>
-      <p className="muted" role="status">{nodes.length} de {foundation.ontology.nodes.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
+      <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
       <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}>{label}</li>)}</ul>
+      <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
+  )
+}
+
+function ValidationExercise() {
+  const [answer, setAnswer] = useState('')
+  const [checked, setChecked] = useState(false)
+  return (
+    <section className="history">
+      <h2>Prática de validação temporal</h2>
+      <form className="card panel" onSubmit={(event) => { event.preventDefault(); setChecked(true) }}>
+        <fieldset>
+          <legend>Quais dados podem definir a escala da defasagem?</legend>
+          <label className="checkbox"><input type="radio" name="training-scale" checked={answer === 'train'}
+            onChange={() => { setAnswer('train'); setChecked(false) }} />Os pares elegíveis do treino</label>
+          <label className="checkbox"><input type="radio" name="training-scale" checked={answer === 'all'}
+            onChange={() => { setAnswer('all'); setChecked(false) }} />A série inteira, incluindo o período de avaliação</label>
+        </fieldset>
+        <div className="actions">
+          <button className="button secondary" disabled={!answer}>Conferir resposta</button>
+          <a className="button secondary" href="#modelos">Ver a comparação</a>
+        </div>
+        {checked && <p role="status">{answer === 'train'
+          ? 'Correto. A escala calculada no treino é aplicada ao trecho futuro sem reajuste.'
+          : 'Usar a série inteira deixaria informação futura influenciar o ajuste.'}</p>}
+      </form>
+    </section>
   )
 }
 
@@ -350,6 +393,7 @@ function Academy({ foundation }: { foundation: Foundation }) {
           <article className="card feature" key={name}><BookOpen size={22} aria-hidden="true" /><h2>{name}</h2><p>{practice}</p></article>
         ))}
       </div>
+      <ValidationExercise />
       <section className="history">
         <h2>Módulos tecnológicos</h2>
         <ul className="module-list">

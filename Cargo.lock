@@ -347,6 +347,7 @@ name = "hirs-server"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "libc",
  "nalgebra",
  "rusqlite",
  "serde",
