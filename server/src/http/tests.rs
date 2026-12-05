@@ -467,8 +467,13 @@ async fn digital_import_preserves_absence_without_treating_it_as_zero() {
 async fn database_upgrade_preserves_original_consent() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
 
-    let directory = TempDir::new().unwrap();
-    let path = directory.path().join("hirs.sqlite3");
+    let root = TempDir::new().unwrap();
+    let directory = root.path().join("private");
+    fs::DirBuilder::new()
+        .mode(0o700)
+        .create(&directory)
+        .unwrap();
+    let path = directory.join("hirs.sqlite3");
     OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -489,7 +494,7 @@ async fn database_upgrade_preserves_original_consent() {
     connection.pragma_update(None, "user_version", 1).unwrap();
     drop(connection);
 
-    let router = app(Store::open(directory.path(), &key()).unwrap(), &directory);
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
     let (_, session) = local(&router, Method::GET, "/api/session", Value::Null).await;
     assert_eq!(session["consent_active"], true);
     let (status, sources) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;

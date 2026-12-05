@@ -94,3 +94,11 @@ A suíte DPE verificou limites de entrada, ausência explícita,
 proveniência, rejeição sem aceite, exportação sem texto bruto, revogação
 e exclusão, usando dados sintéticos. Formatação, Clippy, build da
 interface e Gitleaks passaram.
+
+O primeiro SHA publicado falhou no teste de migração no runner GitHub.
+A permissão do diretório temporário dependia do `umask`. O servidor
+recusou a pasta acessível ao grupo antes de abrir o SQLCipher. O supervisor
+registrou a falha e reservou a primeira tentativa do incidente. A
+correção cria o diretório da amostra com modo 0700. A checagem de
+privacidade do servidor foi preservada. A falha inicial está registrada
+no [log do PR](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47488179110).
