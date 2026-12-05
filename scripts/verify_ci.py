@@ -3,10 +3,17 @@
 import argparse
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 import time
+from pathlib import Path
 from urllib.parse import urlencode
+
+if __package__:
+    from .ci_incidents import IncidentError, Ledger, default_path
+else:
+    from ci_incidents import IncidentError, Ledger, default_path
 
 REPOSITORY = "gasparcsneto/HIRS-Ultra"
 EVENTS = ("push", "pull_request")
@@ -87,15 +94,36 @@ def inspect(event, sha, branch, pr):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sha", required=True, help="SHA completo de 40 caracteres publicado")
+    parser.add_argument("--sha", help="SHA completo de 40 caracteres publicado")
     parser.add_argument("--pr", type=int, required=True)
     parser.add_argument("--timeout", type=int, default=600, help="Limite de monitoramento em segundos")
+    parser.add_argument("--ledger", type=Path, help="Caminho do histórico SQLite local")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--remediation", choices=("correcao", "reexecucao"))
+    options.add_argument("--history", action="store_true")
     args = parser.parse_args()
-    if not re.fullmatch(r"[0-9a-f]{40}", args.sha) or args.pr < 1 or not 0 <= args.timeout <= 1800:
+    if args.pr < 1 or not 0 <= args.timeout <= 1800 or (not args.history and not re.fullmatch(r"[0-9a-f]{40}", args.sha or "")):
         parser.error("Use SHA completo, PR positivo e timeout entre 0 e 1800.")
     deadline = time.monotonic() + args.timeout
     previous = None
     try:
+        ledger = Ledger(args.ledger or default_path())
+        if args.history:
+            for incident, initial, failed, resolved, attempts in ledger.history(args.pr):
+                print(f"Incidente {incident}: {initial} → {failed} · resolução {resolved or 'aberto'}")
+                for index, (sha, kind, timestamp) in enumerate(attempts, 1):
+                    print(f"  {index}. {kind} · {sha} · {timestamp} UTC")
+            return 0
+        if args.remediation:
+            branch = confirm_head(args.pr, args.sha)
+            states = [inspect(event, args.sha, branch, args.pr)[0] for event in EVENTS]
+            if "falha" not in states:
+                raise IncidentError("O SHA atual não tem uma falha terminal verificada.")
+            confirm_head(args.pr, args.sha)
+            ledger.failure(args.pr, args.sha)
+            incident, attempt = ledger.reserve(args.pr, args.sha, args.remediation)
+            print(f"Incidente {incident}, tentativa {attempt} reservada.", flush=True)
+            return 0
         while True:
             branch = confirm_head(args.pr, args.sha)
             results = [inspect(event, args.sha, branch, args.pr) for event in EVENTS]
@@ -105,8 +133,12 @@ def main():
                 previous = results
             states = [state for state, _ in results]
             if "falha" in states:
+                confirm_head(args.pr, args.sha)
+                ledger.failure(args.pr, args.sha)
                 return 1
             if states == ["aprovado", "aprovado"]:
+                confirm_head(args.pr, args.sha)
+                ledger.resolve(args.pr, args.sha)
                 print(f"SHA confirmado: {args.sha}", flush=True)
                 return 0
             remaining = deadline - time.monotonic()
@@ -114,7 +146,7 @@ def main():
                 print("Verificação incompleta no limite de tempo.", file=sys.stderr, flush=True)
                 return 2
             time.sleep(min(20, remaining))
-    except (ApiUnavailable, KeyError, TypeError) as error:
+    except (ApiUnavailable, IncidentError, KeyError, TypeError, sqlite3.Error, OSError, subprocess.SubprocessError) as error:
         print(f"Verificação bloqueada. {error}", file=sys.stderr, flush=True)
         return 2
 

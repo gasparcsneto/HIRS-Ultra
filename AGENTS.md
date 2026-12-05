@@ -50,3 +50,13 @@
    habilitou suas notificações. A correção de código exige uma sessão ativa.
 
 [Operação da CI](docs/engenharia-ci.md)
+
+### Histórico de remediação
+
+O verificador abre um incidente local quando confirma falha terminal e o
+encerra só após aprovação dos dois eventos. Antes de corrigir código ou
+reenfileirar, registre a tentativa com `--remediation correcao` ou
+`--remediation reexecucao`, usando o SHA com falha. Leia `--history` ao
+retomar o trabalho. Use o mesmo histórico para o SHA sucessor e respeite o
+limite persistente de três reservas por incidente. O registro fica no
+diretório Git comum; outra instalação precisa receber o mesmo histórico.
