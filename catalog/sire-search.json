@@ -1,10 +1,11 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
       "doi": [
-        "10.1016/j.paid.2005.01.011"
+        "10.1016/j.paid.2005.01.011",
+        "10.15689/ap.2016.1503.08"
       ]
     },
     "hexaco-60-ptbr": {

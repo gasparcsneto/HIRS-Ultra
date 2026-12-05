@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
@@ -10,12 +10,17 @@
           "title": "Consistência interna e validade concorrente dos marcadores IPIP na Escócia.",
           "url": "https://doi.org/10.1016/j.paid.2005.01.011",
           "doi": "10.1016/j.paid.2005.01.011"
+        },
+        {
+          "title": "Magalhães (2016). Escalas de Estilos Interpessoais: evidências de validade convergente. Uso da forma brasileira de 50 itens atribuída a Brockveld.",
+          "url": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf",
+          "doi": "10.15689/ap.2016.1503.08"
         }
       ],
       "fields": {
         "pt_br": {
           "status": "pendente",
-          "detail": "O IPIP registra tradução de Pontarolo para português brasileiro do marcador de 50 itens. Confira formulário, correspondência à chave e evidência para o uso individual.",
+          "detail": "O IPIP lista Pontarolo para 50 itens e Brockveld para 100. Magalhães (2016) relata uso de 50 itens da adaptação de Brockveld. A correspondência entre as traduções, o formulário aplicado e a chave precisa de revisão.",
           "source": "https://ipip.ori.org/newItemTranslations.htm"
         },
         "reproduction": {
@@ -30,13 +35,13 @@
         },
         "validity": {
           "status": "pendente",
-          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
-          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+          "detail": "Magalhães (2016, p. 355) relata estrutura de cinco fatores como dado secundário do estudo de estilos interpessoais com 848 adultos do Sul e Nordeste. A adequação à edição operacional e à interpretação individual precisa de revisão.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
-          "source": null
+          "detail": "Magalhães (2016, p. 355) relata alfas de 0,76 a 0,84 para os domínios na amostra avaliada. Faltam verificação da precisão e estabilidade para a edição e o uso individual pretendidos.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "population_norms": {
           "status": "pendente",
@@ -55,8 +60,8 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
-          "source": null
+          "detail": "A pesquisa incluiu coleta presencial e on-line. Falta confirmar equivalência entre modos e com a apresentação digital pretendida no HIRS.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "psychologist": {
           "status": "pendente",

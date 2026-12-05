@@ -13,10 +13,25 @@ formas IPIP seguem em análise paralela e estão bloqueadas para aplicação.
 
 | Prioridade para o primeiro uso | Evidência localizada | Impedimento, evidência necessária e responsável |
 | --- | --- | --- |
-| **IPIP Big-Five 50** | O diretório oficial lista a tradução de Edilson Pontarolo. Gow et al. examinaram estrutura e confiabilidade da forma de 50 itens em amostras escocesas. O IPIP publica a chave de cinco domínios, incluindo reversões, e declara o material original em domínio público. | Esta é a primeira candidata para cobertura ampla. Curador e autor ou titular da tradução devem confirmar redação, versão e direito de reproduzi-la. Psicometrista deve localizar ou produzir evidência brasileira de estrutura e precisão na população proposta e conferir a correspondência entre itens e chave. [Diretório IPIP](https://ipip.ori.org/newItemTranslations.htm) · [Gow et al.](https://doi.org/10.1016/j.paid.2005.01.011) · [Pontuação](https://ipip.ori.org/newScoringInstructions.htm) |
+| **IPIP Big-Five 50** | O diretório oficial lista a tradução de Edilson Pontarolo. Gow et al. examinaram estrutura e confiabilidade da forma de 50 itens em amostras escocesas. O IPIP publica a chave de cinco domínios, incluindo reversões, e declara o material original em domínio público. | Esta é a primeira candidata para cobertura ampla. Curador e titular devem conferir redação, versão, chave e direito de reprodução. A forma atribuída a Brockveld já possui dados publicados no Brasil, descritos abaixo. Psicometrista deve avaliar a evidência para o formulário escolhido e a precisão na finalidade individual. [Diretório IPIP](https://ipip.ori.org/newItemTranslations.htm) · [Gow et al.](https://doi.org/10.1016/j.paid.2005.01.011) · [Pontuação](https://ipip.ori.org/newScoringInstructions.htm) |
 | **IPIP-NEO-120 de Johnson** | A edição original tem cinco domínios e 30 facetas, com correspondência publicada com a forma longa. O estudo original usou administração pela internet. Trabalhos brasileiros relatam uso de uma forma de 120 itens. | Curador e autores brasileiros devem identificar privadamente a redação, os direitos da tradução e a correspondência com a forma de Johnson. Psicometrista deve verificar precisão por faceta e domínio e limites de interpretação. A forma de 120 de Maples é um instrumento distinto para fins de edição, chave e evidência. [Johnson](https://doi.org/10.1016/j.jrp.2014.05.003) · [Tabela oficial](https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm) · [PUCPR](https://www.ppgia.pucpr.br/pt/arquivos/mestrado/dissertacoes/2016/Aldo_Dissertacao.pdf) · [Maples et al.](https://pubmed.ncbi.nlm.nih.gov/24932643/) |
 | **Mini-IPIP de 20 itens** | Donnellan et al. relataram estrutura, consistência e estabilidade temporal em suas amostras. Baldasaro et al. investigaram a forma curta em inglês. Há chave e exemplo de formulário oficiais. | A busca pública desta etapa não identificou um estudo brasileiro que vincule uma versão de exatamente 20 itens à edição e finalidade pretendidas. A tradução de 50 itens orienta a pesquisa terminológica. Tradutores independentes, reconciliador, retrotradutor e revisor especializado devem concluir a adaptação privada caso uma edição brasileira adequada não seja localizada. O rascunho existente foi preservado. [Donnellan et al.](https://pubmed.ncbi.nlm.nih.gov/16768595/) · [Baldasaro et al.](https://pubmed.ncbi.nlm.nih.gov/22808913/) · [Chave oficial](https://www.ipip.ori.org/MiniIPIPKey.htm) |
 | **IPIP-NEO-300 de Goldberg** | O IPIP publica chave de 30 facetas e Johnson fornece a referência do uso on-line. A dissertação da UFS é uma pista sobre a forma longa e a plataforma de aplicação no Brasil. | Curador e autores devem identificar a edição efetivamente aplicada em pt-BR e seus direitos. Psicometrista deve conferir precisão por faceta e o esforço de aplicação para a finalidade. O ganho local frente à versão curta ainda precisa ser investigado. [Chave oficial](https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm) · [Johnson](https://doi.org/10.1016/j.jrp.2005.08.007) · [UFS](https://ri.ufs.br/bitstream/riufs/3375/1/ANTONIO_ALIBERTE_ANDRADE_MACHADO.pdf) |
+
+### Evidência brasileira para a forma de 50 itens
+
+Magalhães (2016, p. 355) usou a forma de 50 itens atribuída a
+Keila Brockveld como medida de comparação em um estudo de estilos
+interpessoais com 848 adultos do Sul e Nordeste, em coleta presencial
+e on-line. O artigo relata cinco fatores e alfas entre 0,76 e 0,84
+na amostra. O desenho fornece evidência inicial de estrutura e
+consistência, com foco principal na validade das escalas de estilos
+interpessoais. O diretório oficial publica a tradução de 100 itens
+de Brockveld e lista separadamente a de 50 itens de Pontarolo.
+O curador precisa obter o formulário de 50 efetivamente aplicado
+e conferir item a item a tradução, a chave e a escala de resposta
+antes de vincular os resultados à edição operacional.
+[Artigo](https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf#page=4) · [DOI](https://doi.org/10.15689/ap.2016.1503.08) · [Diretório IPIP](https://ipip.ori.org/newItemTranslations.htm)
 
 Para cada forma, um pesquisador precisa aprovar o protocolo de checagem
 digital e comparar equivalência de redação, categorias, instruções e
@@ -52,7 +67,7 @@ somente respostas sintéticas e não habilitam instrumentos na interface.
 
 A execução versionada do SIRE consultou Crossref e Europe PMC para
 as quatro formas. Os oito pedidos de pesquisa retornaram HTTP 200.
-Sete DOIs predefinidos retornaram redirecionamento HTTP 302 e
+Oito DOIs predefinidos retornaram redirecionamento HTTP 302 e
 correspondência no Crossref. Essa rotina registra resolução e
 metadados. A verificação de conteúdo, licença e aplicabilidade
 permanece a cargo da revisão por edição.
