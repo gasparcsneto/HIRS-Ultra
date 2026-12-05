@@ -243,3 +243,4 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .ordinal-curves { margin-inline: 0; }
 .ordinal-curves svg { display: block; width: 100%; max-width: 28rem; height: auto; }
 .ordinal-curves text { fill: currentColor; font-size: 11px; }
+.ordinal-values { width: 100%; table-layout: fixed; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }

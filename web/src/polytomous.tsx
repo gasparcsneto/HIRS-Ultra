@@ -76,7 +76,7 @@ export function PolytomousLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean
             <p>Perda logarítmica fora da amostra de {format.format(row.validation_log_loss!)} · Referência {format.format(row.reference_log_loss)}</p>
             <CategoryCurves curve={row.curve} />
             <p>Contagens por categoria de treino · {row.observed_category_counts.join(' / ')}</p>
-            <table>
+            <table className="ordinal-values">
               <caption>Probabilidades e informação do item em três pontos</caption>
               <thead><tr><th scope="col">Habilidade</th><th scope="col">P(0)</th><th scope="col">P(1)</th><th scope="col">P(2)</th><th scope="col">Informação</th></tr></thead>
               <tbody>{row.curve.filter(({ theta }) => [-2, 0, 2].includes(theta)).map(({ theta, probabilities, information }) => (

@@ -13,10 +13,14 @@ class EngineeringMemoryTest(TestCase):
         with TemporaryDirectory() as root:
             path = Path(root) / "memory.sqlite3"
             memory = FailureMemory(Ledger(path))
-            policies = {row["cause"]: row for row in memory.report()["causes"]}
+            report = memory.report()
+            policies = {row["cause"]: row for row in report["causes"]}
             self.assertEqual(policies["fixture_diretorio_privado"]["shas"], 2)
             self.assertEqual(policies["fixture_diretorio_privado"]["observations"], 4)
-            self.assertEqual(len(FailureMemory(Ledger(path)).report()["failures"]), 6)
+            mobile = [row for row in report["failures"] if row["pr"] == 18]
+            self.assertCountEqual([row["event"] for row in mobile], ["push", "pull_request"])
+            self.assertEqual({row["cause"] for row in mobile}, {"regressao"})
+            self.assertEqual(FailureMemory(Ledger(path)).report(), report)
 
     def test_records_and_closes_terminal_failure_without_exporting_log(self):
         with TemporaryDirectory() as root:

@@ -111,6 +111,15 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   await page.getByRole('button', { name: 'Executar ensaio politômico' }).click()
   await page.getByText('Modelo de respostas graduadas (GRM) · Semente 47', { exact: true }).click()
   await expect(page.getByRole('img', { name: /Probabilidade das categorias/ })).toBeVisible()
+  const viewport = page.viewportSize()!
+  await page.setViewportSize({ width: 320, height: viewport.height })
+  const probabilities = page.getByRole('table', { name: 'Probabilidades e informação do item em três pontos' })
+  expect(await probabilities.evaluate((table) => {
+    const panel = table.closest('.panel')!
+    return table.scrollWidth <= table.clientWidth &&
+      table.getBoundingClientRect().right <= panel.getBoundingClientRect().right
+  })).toBe(true)
+  await page.setViewportSize(viewport)
   await page.getByRole('button', { name: 'Consultar modelo integrado' }).click()
   await page.getByText('Sem suporte contextual', { exact: true }).click()
   await expect(page.getByText('Semente 19 · Abstenção', { exact: true })).toBeVisible()
