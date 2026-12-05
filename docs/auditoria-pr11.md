@@ -9,7 +9,7 @@ revisão humana. [PR #11](https://github.com/gasparcsneto/HIRS-Ultra/pull/11)
 
 | Área | Arquivos | Verificação |
 | --- | ---: | --- |
-| Servidor e migrações | 30 | Revisão dos limites de sessão, consentimento e armazenamento; migrações ordenadas; regressões de legado e recuperação |
+| Servidor e migrações | 30 | Revisão de sessão, consentimento e armazenamento, da ordem das migrações e dos testes de legado e recuperação |
 | Documentação | 29 | Confronto dos fluxos operacionais, restrições científicas e contratos com os entry points |
 | Interface | 23 | Rotas, estado de sessão, telas dos módulos, controle de origem e testes Chromium/WebKit |
 | Catálogos | 12 | Contratos, referências declaradas e bloqueios de aplicação |

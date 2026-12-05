@@ -496,7 +496,7 @@
     },
     {
       "id": "erq-ptbr",
-      "edition": "ERQ de dez itens · tradução brasileira indicada pelo Stanford Psychophysiology Laboratory",
+      "edition": "ERQ de dez itens · adaptação brasileira de Boian, Soares e Lima (2009)",
       "references": [
         {
           "title": "Gross e John (2003) · artigo original",
@@ -507,13 +507,18 @@
           "title": "Estudo de invariância e propriedades psicométricas da versão brasileira",
           "doi": "10.47626/2237-6089-2020-0015",
           "url": "https://doi.org/10.47626/2237-6089-2020-0015"
+        },
+        {
+          "title": "Gouveia et al. (2018) · estrutura alternativa em amostras universitárias brasileiras",
+          "doi": "10.1590/1413-82712018230306",
+          "url": "https://doi.org/10.1590/1413-82712018230306"
         }
       ],
       "fields": {
         "pt_br": {
           "status": "confirmado",
-          "detail": "O laboratório de origem lista Português (Brasil) separadamente da variante portuguesa.",
-          "source": "https://spl.stanford.edu/resources"
+          "detail": "O documento de Stanford e a seção de instrumentos do artigo de Pinto et al. identificam a adaptação de Boian, Soares e Lima (2009).",
+          "source": "https://spl.stanford.edu/sites/g/files/sbiybj19321/files/media/file/portuguese_brazilian.pdf"
         },
         "reproduction": {
           "status": "pendente",
@@ -522,7 +527,7 @@
         },
         "validity": {
           "status": "pendente",
-          "detail": "O estudo brasileiro investiga estrutura, invariância por gênero e validade convergente. Falta conferir finalidade, população e correspondência integral com a versão da página dos autores.",
+          "detail": "Pinto et al. relatam estrutura de dois fatores, invariância por gênero e evidência convergente em 813 adultos voluntários, com escolaridade alta. Gouveia et al. propõem três fatores em amostras universitárias. A convergência da evidência e a precisão para a finalidade individual seguem em revisão.",
           "source": "https://doi.org/10.47626/2237-6089-2020-0015"
         },
         "reliability": {
@@ -552,7 +557,7 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "A evidência para a administração digital específica do HIRS segue em revisão.",
+          "detail": "Pinto et al. coletaram respostas online. Faltam evidências de equivalência com a administração pretendida no HIRS, inclusive no iPhone.",
           "source": "https://doi.org/10.47626/2237-6089-2020-0015"
         },
         "psychologist": {

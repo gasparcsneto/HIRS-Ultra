@@ -131,11 +131,11 @@
       "source": "https://doi.org/10.47626/2237-6089-2020-0015",
       "rights_source": "https://spl.stanford.edu/resources",
       "rights": "pendente",
-      "edition_match": "pendente",
+      "edition_match": "confirmado",
       "scoring": "pendente",
       "validation": "pendente",
       "regulatory": "pendente",
-      "note": "O laboratório dos autores lista uma versão brasileira para pesquisa acadêmica. A edição e a reprodução em software, a equivalência digital e o uso pretendido no HIRS continuam em revisão.",
+      "note": "O PDF oficial e a seção de métodos do estudo de Pinto et al. identificam a adaptação de Boian, Soares e Lima (2009). Reprodução em software, equivalência digital e uso pretendido no HIRS continuam em revisão.",
       "construct_ids": [
         "erq-reavaliacao",
         "erq-supressao"

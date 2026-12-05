@@ -9,7 +9,7 @@ O aplicativo mantém o valor e sua proveniência sem recalcular o escore,
 consultar registro profissional ou interpretar o resultado.
 
 O formato aceita um objeto JSON ou uma lista de 1 a 12 objetos no
-mesmo arquivo de até 16 KiB. O lote usa uma transação única. Exemplo sintético:
+mesmo arquivo de até 16 KiB. O lote usa uma transação única. O exemplo usa dados sintéticos.
 
 ```json
 {

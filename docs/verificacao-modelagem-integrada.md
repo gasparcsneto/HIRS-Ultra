@@ -30,10 +30,13 @@ inclui famílias, versões e sobreposições. O Atlas 0.7.0 contém 50
 macrodomínios, 5 subdomínios, 18 construtos, 13 facetas, 2 nuances e
 2 indicadores. A expansão usa conceitos e relações vinculados a fonte.
 A redundância conceitual ainda exige revisão humana. Nenhum dos nove
-dossiês SIRE autoriza aplicação. O estudo brasileiro do ERQ documenta
-evidência para a versão estudada. Reprodução em software, correspondência
-dessa versão, equivalência digital e situação regulatória permanecem
-em revisão. [SKAE](skae.md) · [ERQ brasileiro](https://doi.org/10.47626/2237-6089-2020-0015)
+dossiês SIRE autoriza aplicação. O PDF oficial e os métodos de Pinto et al.
+identificam a edição de Boian, Soares e Lima (2009). A coleta online
+de Pinto et al. incluiu 813 adultos voluntários. O estudo sustenta
+dois fatores nessa amostra. Gouveia et al. apresentam uma estrutura
+de três fatores em amostras universitárias. Reprodução em software,
+equivalência digital para o HIRS e situação regulatória permanecem
+em revisão. [Documento da edição](https://spl.stanford.edu/sites/g/files/sbiybj19321/files/media/file/portuguese_brazilian.pdf) · [Pinto et al.](https://doi.org/10.47626/2237-6089-2020-0015) · [Gouveia et al.](https://doi.org/10.1590/1413-82712018230306)
 
 O ASIE individual usa contagens locais com consentimento ativo.
 A recusa anterior ao agendamento permanece na tela. A interrupção de
