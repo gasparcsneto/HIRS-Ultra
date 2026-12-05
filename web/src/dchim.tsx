@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from './api'
 import { MultivariateExperiment } from './multivariate'
 import { MultilevelExperiment } from './multilevel'
+import { CalibrationExperiment } from './calibration'
 
 interface Window {
   start: number
@@ -303,6 +304,7 @@ export function DchimComparison() {
       <EstimatedStates />
       <MultivariateExperiment />
       <MultilevelExperiment />
+      <CalibrationExperiment />
     </>
   )
 }

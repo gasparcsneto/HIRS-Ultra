@@ -2,7 +2,7 @@
   {
     "name": "Psicometria multidimensional",
     "practice": "Distinguir construto, indicador e instrumento. Verificar pressupostos de modelos fatoriais e de resposta ao item.",
-    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS no SIRE. Desenhe o caminho de um construto até um indicador e examine licença, normas e equivalência digital por edição.",
+    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS. Separe o resultado de uma consulta DOI da conferência de edição, finalidade, normas e equivalência digital.",
     "deliverable": "Entregue uma matriz de evidências e explicite uma inferência que ela não sustenta."
   },
   {
@@ -14,7 +14,7 @@
   {
     "name": "Neuropsicologia",
     "practice": "Reconhecer ameaças à interpretação de tarefas cognitivas, incluindo prática, fadiga, dispositivos e condições de aplicação.",
-    "exercise": "Planeje uma sessão experimental para uma tarefa de resposta com prática, fadiga e mudança de dispositivo. Defina um critério de exclusão antes da coleta.",
+    "exercise": "Planeje uma tarefa com prática, fadiga e mudança de dispositivo. No ASIE, observe o efeito do esforço e justifique um critério de exclusão antes da coleta.",
     "deliverable": "Liste uma medida observável, dois confundidores e um teste de equivalência."
   },
   {
@@ -32,8 +32,8 @@
   {
     "name": "Estatística",
     "practice": "Explorar incerteza, autocorrelação, dados ausentes e sensibilidade com séries sintéticas reproduzíveis.",
-    "exercise": "Use os relatórios escalar e multidimensional. Compare cobertura, log-densidade, abstenção e sensibilidade ao prior.",
-    "deliverable": "Justifique qual evidência seria necessária para preferir um modelo mais complexo."
+    "exercise": "Compare os postos da calibração, as checagens preditivas e os pesos de BMA e stacking. Verifique quais instantes entram em cada etapa.",
+    "deliverable": "Explique como diferenças de prior, informação compartilhada e abstenção afetam as decisões em efeitos fracos."
   },
   {
     "name": "Ética em pesquisa",

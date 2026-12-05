@@ -24,6 +24,10 @@
 - Preserve a fronteira de consentimento do DPE e o contrato de comparação
   do DCHIM. Declare escala, identificabilidade, incerteza, validação temporal
   e critérios de abstenção antes de promover uma nova família de modelos.
+- Execute buscas SIRE somente com consultas bibliográficas públicas dos
+  planos versionados. Registre disponibilidade e correspondência de DOI
+  separadamente da verificação do conteúdo e da autorização de aplicação.
+  Use a revisão humana vinculada à edição para evidências e licenças.
 
 ## Verificação obrigatória após cada push
 

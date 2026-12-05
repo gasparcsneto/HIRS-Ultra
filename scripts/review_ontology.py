@@ -113,6 +113,15 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def expand_batch(before, batch):
+    parts = ("sources", "nodes", "relations")
+    if set(batch) != {"base_release", "release", *parts} or batch["base_release"] != before["release"]:
+        raise ValueError("o lote deve indicar a edição base e as três listas de adições")
+    if not all(isinstance(batch[key], list) for key in parts) or not any(batch[key] for key in parts):
+        raise ValueError("o lote deve conter adições em listas")
+    return {**before, "release": batch["release"], **{key: before[key] + batch[key] for key in parts}}
+
+
 def apply_review(base, candidate, accepted):
     if base.is_symlink():
         raise ValueError("escolha um catálogo regular")
@@ -138,14 +147,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--base", type=Path, default=ROOT / "catalog/ontology.json")
+    parser.add_argument("--batch", action="store_true", help="trata a proposta como lote aditivo")
     parser.add_argument("--apply-review", metavar="SHA256")
     args = parser.parse_args()
     try:
         candidate = load(args.candidate)
+        base = load(args.base)
+        if args.batch:
+            candidate = expand_batch(base, candidate)
         if args.apply_review:
             report = apply_review(args.base, candidate, args.apply_review)
         else:
-            report = assess(load(args.base), candidate)
+            report = assess(base, candidate)
         print(json.dumps(report, ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, ValidationError) as error:
         parser.exit(1, "Proposta recusada. " + str(error) + "\n")

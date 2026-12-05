@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.review_ontology import apply_review, assess
+from scripts.review_ontology import apply_review, assess, expand_batch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,6 +45,13 @@ class ReviewTest(unittest.TestCase):
         self.proposal["nodes"][0]["label"] = "Alterado"
         with self.assertRaisesRegex(ValueError, "permanecer intactas"):
             assess(self.base, self.proposal)
+
+    def test_additive_batch_matches_snapshot_and_rejects_stale_base(self):
+        batch = {"base_release": self.base["release"], "release": self.proposal["release"], "sources": [],
+                 "nodes": self.proposal["nodes"][-1:], "relations": self.proposal["relations"][-1:]}
+        self.assertEqual(expand_batch(self.base, batch), self.proposal)
+        with self.assertRaisesRegex(ValueError, "edição base"):
+            expand_batch(self.proposal, batch)
 
     def test_cycles_and_duplicate_concepts_are_rejected(self):
         duplicate = copy.deepcopy(self.proposal["nodes"][-1])

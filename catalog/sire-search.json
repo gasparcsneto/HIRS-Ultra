@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "plans": {
+    "ipip-bffm-50-en": {"query": "International Personality Item Pool Big Five Factor Markers Goldberg", "doi": []},
+    "hexaco-60-ptbr": {"query": "HEXACO-60 Brazilian Portuguese validation psychometric", "doi": []},
+    "icar": {"query": "International Cognitive Ability Resource initial validation Condon Revelle", "doi": ["10.1016/j.intell.2014.01.004"]},
+    "psytoolkit": {"query": "PsyToolkit experimental cognitive psychology library Stoet", "doi": []},
+    "who-5-oms-2024-pt": {"query": "WHO-5 well-being index Brazilian Portuguese validation", "doi": ["10.1007/s00406-011-0255-x"]},
+    "mini-ipip-20-en": {"query": "Mini-IPIP development validation Donnellan", "doi": ["10.1037/1040-3590.18.2.192"]},
+    "whoqol-bref-ptbr": {"query": "WHOQOL-BREF Brazilian Portuguese field trial Fleck", "doi": ["10.1590/S0034-89102000000200012"]},
+    "promis-global-health": {"query": "PROMIS Global Health Brazilian Portuguese validation", "doi": ["10.1590/0102-311X00107616"]}
+  }
+}

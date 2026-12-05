@@ -61,7 +61,7 @@ if [[ "$command" == install && $# == 1 ]]; then
 fi
 
 if [[ "$command" == help ]]; then
-  printf 'Uso: hirs install | update CAMINHO | init | start | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
+  printf 'Uso: hirs install | update CAMINHO | init | start | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
   exit
 fi
 
@@ -91,6 +91,9 @@ case "$command:$#" in
     ;;
   start:1)
     exec "$bundle/hirs-server"
+    ;;
+  doctor:1)
+    exec "$bundle/hirs-server" doctor
     ;;
   backup:2)
     exec "$bundle/hirs-server" backup "$2"

@@ -60,6 +60,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
   return <section className="history">
     <h2>Curadoria de instrumentos · SIRE</h2>
     <p>Agentes locais aplicam critérios de proveniência, método, conformidade e revisão crítica às fichas públicas.</p>
+    <p>O painel confere a sintaxe dos links. A busca bibliográfica registra a disponibilidade de metadados. A verificação do conteúdo exige revisão humana da edição e do estudo.</p>
     {!report && <button className="button secondary" disabled={busy} onClick={review}>Consultar revisão de curadoria</button>}
     {error && <p role="alert" className="alert">{error}</p>}
     {report && <>
@@ -74,7 +75,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
           <h3>{dossier.edition}</h3>
           <dl>{Object.entries(dossier.fields).map(([key, field]) => <div className="parameter-row" key={key}>
             <dt>{fieldLabels[key] ?? key}</dt>
-            <dd>{({ confirmado: 'Documentado', pendente: 'Pendente', restrito: 'Restrito' } as Record<string, string>)[field.status]} · {field.detail} {field.source?.startsWith('https://') && <a href={field.source}>Fonte</a>}</dd>
+            <dd>{({ confirmado: 'Documentado', pendente: 'Pendente', restrito: 'Restrito', nao_aplicavel: 'Dispensa de normas documentada' } as Record<string, string>)[field.status]} · {field.detail} {field.source?.startsWith('https://') && <a href={field.source}>Fonte</a>}</dd>
           </div>)}</dl>
           {dossier.references.length > 0 && <ul>{dossier.references.map((article) => <li key={article.url}>
             <a href={article.url}>{article.title}</a>{article.doi && ' · DOI ' + article.doi}

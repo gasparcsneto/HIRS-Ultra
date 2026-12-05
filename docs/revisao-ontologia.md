@@ -30,3 +30,9 @@ Redundâncias semânticas com rótulos diferentes exigem curadoria
 especializada e fonte. As metas de 300+ subdomínios, 2.000+
 características candidatas, 10.000+ indicadores e 400+ instrumentos
 continuam como metas de engenharia.
+
+Para propor um lote aditivo, use um objeto com `base_release`, `release`
+e as três listas `sources`, `nodes` e `relations`. Use o mesmo comando com
+`--batch`. A validação expande o lote sobre a edição declarada e aplica
+as mesmas verificações e o mesmo SHA256 do catálogo completo. A promoção
+com `--apply-review` continua condicionada ao par base/proposta conferido.

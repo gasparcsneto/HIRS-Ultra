@@ -52,6 +52,8 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf) -> Router {
     let api = Router::new()
         .route("/foundation", get(foundation))
         .route("/research/dchim-demo", get(dchim_demo))
+        .route("/research/calibration-demo", get(calibration_demo))
+        .route("/research/asie-demo", get(asie_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
         .route("/research/multilevel-demo", get(multilevel_demo))
         .route("/research/curation-review", get(curation_review))
@@ -376,6 +378,14 @@ async fn curation_review() -> Json<&'static crate::research::curation::Report> {
 
 async fn dchim_demo() -> Json<&'static crate::research::ComparisonReport> {
     Json(&crate::research::DEMO)
+}
+
+async fn calibration_demo() -> Json<&'static crate::research::calibration::Report> {
+    Json(&crate::research::calibration::REPORT)
+}
+
+async fn asie_demo() -> Json<&'static crate::research::asie::Report> {
+    Json(&crate::research::asie::REPORT)
 }
 
 async fn estimated_state_demo() -> Json<&'static crate::research::estimated::Report> {

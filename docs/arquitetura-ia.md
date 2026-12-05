@@ -39,3 +39,13 @@ pontuação, validade e situação regulatória. Conformidade verifica os campos
 referências do dossiê. Revisão crítica consolida os achados e emite abstenção ou
 encaminha para decisão humana. A API publica a versão das regras e os códigos de
 pendência. Os contratos recebem apenas registros públicos tipados. [SIRE](sire.md)
+
+Na revisão de aceleração, a busca bibliográfica executa em processo
+separado e produz JSON com consulta, versão, fontes e registros candidatos.
+A revisão metodológica e psicométrica registra correspondência de edição,
+desenho, população e limites em um lote vinculado à captura. A revisão
+crítica e ética mantém o bloqueio quando o uso carece de permissão
+ou avaliação qualificada. Os experimentos de estatística e modelagem
+geram diagnósticos rastreáveis em Rust e a decisão sintética de abstenção.
+Cada contrato preserva o acesso público ou sintético da entrada.
+[Pipeline](sire-pipeline.md)

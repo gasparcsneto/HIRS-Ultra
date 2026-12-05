@@ -270,3 +270,40 @@ há abstenção. Os experimentos anteriores continuam disponíveis.
 | SEM em tempo contínuo | Verificar marcas temporais, janela, estabilidade do processo e equivalência sob intervalos irregulares. |
 | Fatoração bayesiana de tensores | Declarar unidade e máscara de observação, restrições de identificação e teste preditivo. A estrutura de armazenamento não define o modelo. |
 | Modelos gráficos dinâmicos | Separar vigência de uma relação e tempo de disponibilidade ao ajuste. Comparar contribuição de arestas com um baseline sem grafo. |
+
+## Calibração bayesiana e combinação de modelos
+
+A validação avançada fixa a persistência da dinâmica AR(1) em 0,55 e o
+desvio das inovações em 1. O desenho alterna dois contextos. A inovação
+`u[t] = y[t] − 0,55 y[t−1]` tem média `β c[t]`, com prior normal de média
+zero e desvio 0,8 para `β`. A referência fixa `β=0`. A precisão posterior
+soma `c[t]²` à precisão a priori, e o numerador da média soma `c[t] u[t]`.
+A sensibilidade usa desvio a priori 2,0. Sem variação contextual suficiente,
+o protocolo se abstém antes de ajustar.
+
+Na calibração baseada em simulação, gere parâmetros e observações do
+modelo e situe cada efeito simulado entre 19 sorteios da posterior.
+As 256 réplicas fornecem cinco classes de quatro postos. As checagens
+preditivas a priori e a posteriori usam a soma de quadrados das inovações
+no desenho de treino e 128 réplicas sob cada distribuição. O procedimento
+descreve adequação à discrepância escolhida, convergência de um método
+iterativo não faz parte deste ajuste conjugado.
+[Talts e colaboradores](https://arxiv.org/abs/1804.06788)
+
+Separe os instantes `[0,64)`, `[64,104)` e `[104,152)` para treino,
+validação e teste. Use previsões de um passo registradas antes de revelar
+cada observação. BMA calcula pesos a partir da evidência marginal acumulada
+até a validação, com probabilidades iniciais iguais. Stacking explora uma
+grade de pesos de 0 a 1 em passos de 0,01, maximizando a log-densidade da
+mistura na validação cronológica. Ambos congelam seus pesos no teste.
+Cada componente pode atualizar a posterior com observações já reveladas.
+A decisão exige vantagem de 0,01 nats por passo consistente nas duas
+escalas do prior para sustentar um dos modelos. Os pesos das misturas e
+seus escores ficam disponíveis mesmo quando a comparação se abstém.
+[Yao e colaboradores](https://doi.org/10.1214/17-BA1091)
+
+Os cenários cruzam oito sementes com efeito nulo, fraco, forte e ausência
+de variação contextual. A calibração corresponde ao modelo e aos parâmetros
+simulados. A transferência para dinâmicas, ruídos, dados ausentes ou
+contextos diferentes exige ensaios próprios, além dos experimentos de
+espaço de estados já preservados nesta revisão.

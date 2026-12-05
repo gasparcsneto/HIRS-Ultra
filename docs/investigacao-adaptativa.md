@@ -1,0 +1,26 @@
+# ASIE · Planejamento adaptativo de investigação
+
+O ensaio público enumera os subconjuntos de cinco atividades simuladas.
+Cada atividade declara sinais cobertos, qualidade presumida da evidência,
+precisão hipotética, minutos, esforço, disponibilidade e autorização.
+Três perfis sintéticos permitem mudar as preferências e o orçamento.
+O plano vazio concorre com todos os subconjuntos elegíveis.
+
+O desenho usa dois sinais gaussianos independentes com variâncias iniciais
+de 1,8 e 0,9. Para o eixo `j`, as precisões das atividades no conjunto
+somam `P[j]` após ponderar pela qualidade sintética. A variância posterior
+prevista é `1/(1/V[j] + P[j])`. A redução esperada de entropia é
+`0,5 log(1 + V[j] P[j])` em nats, que equivale à divergência de
+Kullback–Leibler esperada entre posterior e prior nesse modelo. A função
+cresce mais lentamente ao adicionar medidas redundantes ao mesmo eixo.
+O peso de preferência prioriza eixos declarados no cenário. A utilidade
+desconta tempo e o quadrado do esforço para representar fadiga cumulativa.
+Os limites de tempo e esforço, a disponibilidade e a autorização são
+verificados antes da comparação.
+
+O ensaio usa cobertura e variância dos sinais simulados como representação
+da incerteza. Os pesos e custos são parâmetros da demonstração. A qualidade
+atribuída às atividades carece de calibração empírica. A demonstração
+oferece desenho experimental e planejamento de sessões sem selecionar itens
+de uma escala. Ela dispensa cadastro e registros do participante.
+[Bayesian Experimental Design](https://doi.org/10.1214/ss/1177009939)
