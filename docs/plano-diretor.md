@@ -1,0 +1,66 @@
+# Plano diretor
+
+A revisão de aceleração preserva o escopo global. Acrescenta a busca e
+revisão bibliográfica do SIRE, o ASIE para desenhos sintéticos e a
+calibração avançada do DCHIM. A catalogação em escala avança por lotes
+com proveniência e verificação humana. [Verificação](verificacao-aceleracao.md)
+
+O HIRS Ultra organiza perguntas e observações individuais ao longo do tempo.
+A unidade de análise futura pode ser uma resposta, sessão, evento ou série
+intraindividual, conforme a pergunta, o contexto e as condições de medida.
+
+| Catálogo | Meta de engenharia | Situação na Fase 0 |
+| --- | --- | --- |
+| Macrodomínios | 50 iniciais | 50 agrupamentos candidatos |
+| Subdomínios | Mais de 300 candidatos | Esquema disponível, curadoria pendente |
+| Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema e primeiro construto candidato, curadoria em andamento |
+| Indicadores | Mais de 10.000 potenciais | Esquema disponível, operacionalização pendente |
+| Instrumentos | Mais de 400 registros | Contrato disponível, duas fichas bibliográficas bloqueadas para aplicação |
+| Itens | Banco potencial de 30.000 | Desenho de armazenamento pendente de licenças e curadoria |
+
+Essas quantidades descrevem o tamanho planejado dos catálogos. Os catálogos podem
+conter sobreposições, relações muitos-para-muitos, conceitos rivais e lacunas.
+A dimensionalidade de um modelo específico depende de dados, identificação,
+amostragem e evidência adequada ao uso.
+
+## Núcleos transversais da arquitetura
+
+A psicologia digital orienta a definição de contexto, canal, método e qualidade
+nas observações. O DPE é a fronteira de preparação e validação de dados digitais.
+O DCHIM organiza a comparação entre modelos e separa traços, estados, contexto,
+histórico, grafo dinâmico e incerteza. A relação entre esses núcleos e os 24
+módulos está no [protocolo DPE e DCHIM](dpe-dchim.md). O tensor indexa os dados,
+com máscara de ausência e metadados. Cada modelo declara seu próprio mecanismo
+estatístico e os limites de interpretação.
+
+## Fronteiras dos módulos
+
+O manifesto [modules.json](../catalog/modules.json) atribui responsabilidades e
+estágio a CORE, ONTOLOGY, PSYCHOMETRICS, NUANCES, COGNITION, DIGITAL, LANGUAGE,
+BEHAVIOR, IDENTITY, EXPERIMENTS, GRAPH, BAYESIAN, DYNAMICS, CONTEXT, LONGITUDINAL,
+MULTIAGENT, VALIDATION, EVIDENCE, RESEARCH, ACADEMY, PRIVACY, AUDIT, REPORT e
+DASHBOARD. Um monólito modular implementa a fatia inicial, com contratos de
+catálogo, HTTP, persistência e apresentação. O Atlas navega por macrodomínios e consulta anotações temporais sintéticas
+com origem e revisão. A incorporação de relações de pesquisa depende de
+fontes e protocolo de validação. Python valida os catálogos na CI. R e
+processos científicos em Python entram quando houver método, dependência e
+protocolo reproduzível que os justifiquem.
+
+## Roteiro
+
+| Fase | Entrega incremental | Critério de passagem |
+| --- | --- | --- |
+| 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
+| 0 · Extensão DPE/DCHIM | Fronteira digital sintética, arquitetura de comparação e baselines gaussianos de nível, contexto e defasagem | Recuperação de parâmetros, validação temporal, diagnóstico preditivo, abstenção e preservação do fluxo da Issue #1 |
+| 0 · Auditoria cumulativa | Verificação de CI por SHA, chave por arquivo privado, backup cifrado, ficha WHO-5, grafo sintético no Atlas, prática na Academy e filtro de estados | Regredir o fluxo original, testar restauração, checar cortes temporais e documentar limites de aplicação |
+| 0 · Consolidação | Histórico de remediação, texto voluntário, curadoria IPIP e estimação da dinâmica escalar | Garantir consentimento por fonte, migração, recuperação sintética e abstenção |
+| 0 · Prontidão pessoal e expansão | Caderno cifrado, autorreflexão, agentes locais de curadoria e DCHIM de dois estados | Aceite separado, regressão de migração, recuperação e sensibilidade do modelo |
+| 0 · Alpha operacional | Instalação local, SIRE, ontologia revisável, DPE estruturado, sessões e espaço de estados multinível | Verificar migração, recuperação cifrada, controles de origem e os ensaios sintéticos |
+| 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
+| 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
+| 3 · Modelos | Mensuração hierárquica e espaço de estados de baixa dimensão. Famílias temporais e relacionais adicionais conforme desenho e evidência | Identificabilidade, recuperação, calibração, métricas temporais e ganho demonstrado frente aos baselines |
+| 4 · Integração | Multiagente supervisionado, Atlas em grafo e trilhas ampliadas da Academy | Revisões de privacidade, direitos, segurança, validade e supervisão |
+
+A ingestão de dados reais e a habilitação de itens dependem dos critérios de
+revisão documentados. As fases descrevem dependências técnicas e científicas, sem
+fixar datas de liberação.

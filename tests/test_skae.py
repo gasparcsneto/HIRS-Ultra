@@ -1,0 +1,82 @@
+import json
+import sqlite3
+import unittest
+from urllib.parse import parse_qs, urlsplit
+
+from scripts import sire_review, sire_search, skae
+
+
+class KnowledgeAcquisitionTest(unittest.TestCase):
+    def setUp(self):
+        self.conn = sqlite3.connect(":memory:")
+        self.addCleanup(self.conn.close)
+        self.conn.executescript(skae.SCHEMA)
+
+    def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
+        catalog = skae.catalog()
+        candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
+        self.assertEqual(len(catalog["plans"]), 34)
+        self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
+        self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
+        self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
+        self.assertEqual(catalog["plans"]["ipip-bfas"]["construct_ids"], ["bfas-aspectos"])
+
+    def test_page_cache_retries_after_provider_delay_and_resumes_at_cursor(self):
+        observed = []
+        clock = [100.0]
+
+        def sleep(delta):
+            clock[0] += delta
+
+        def fake_crossref(url):
+            cursor = parse_qs(urlsplit(url).query)["cursor"][0]
+            observed.append(cursor)
+            if observed == ["*", "proxima"]:
+                return 429, None, "7"
+            count = skae.PAGE_SIZE if cursor == "*" else 2
+            data = [{"DOI": f"10.99999/{i}", "title": [f"Artigo sintético {i}"]} for i in range(count)]
+            return 200, {"message": {"items": data, "next-cursor": "proxima"}}, None
+
+        collect = lambda: skae.collect(self.conn, "crossref", "fixture", "teste", 3,
+                                       get=fake_crossref, clock=lambda: clock[0], sleep=sleep)
+        pages, _, status = collect()
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(status, "falha_temporaria")
+        self.assertEqual(collect()[2], "aguarda_provedor")
+        self.assertEqual(observed, ["*", "proxima"])
+        clock[0] += 8
+        pages, items, status = collect()
+        self.assertEqual(status, "esgotado")
+        self.assertEqual(len(pages), 2)
+        self.assertEqual(len(sire_search.group_records(items)), skae.PAGE_SIZE)
+        collect()
+        self.assertEqual(observed, ["*", "proxima", "proxima"])
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM failures").fetchone()[0], 0)
+
+    def test_europe_pmc_cursor_and_review_queue_preserve_evidence(self):
+        def europe(url):
+            self.assertEqual(parse_qs(urlsplit(url).query)["cursorMark"], ["*"])
+            return 200, {"resultList": {"result": [{"source": "MED", "id": "0", "title": "Estudo teste"}]}}, None
+
+        _, records, _ = skae.collect(self.conn, "europe_pmc", "test2", "teste", 2, get=europe)
+        batch = {"manifest_sha256": "sintetico", "entries": [
+            {"instrument": "teste", "plan": {"edition": "Sintética", "dossier": True},
+             "references": sire_search.group_records(records)}
+        ]}
+        token = sire_search.digest(batch)
+        self.conn.execute("INSERT INTO batches VALUES (?,?)", (token, json.dumps(batch)))
+        form = skae.queue(self.conn, batch, token)
+        form["records"][0].update(
+            kind="primario", match="exata", match_reason="Caso simulado.",
+            methods={"design": "sintético", "sample": "simulada", "limitations": "fixture"},
+            qualified_review={"role": "metodologia", "identifier": "teste-aberto"},
+            evidence=[{"domain": "validade", "direction": direction, "locator": "Tabela",
+                       "finding": "Síntese sintética."} for direction in sorted(sire_review.DIRECTIONS)],
+        )
+        imported = skae.import_batch(self.conn, batch, token, form)
+        self.assertEqual(len(imported["records"][0]["evidence"]), 3)
+        self.assertEqual(skae.queue(self.conn, batch, token)["records"], [])
+        batch["entries"][0]["plan"]["dossier"] = False
+        form["snapshot_sha256"] = sire_search.digest(batch)
+        with self.assertRaisesRegex(ValueError, "dossiê"):
+            skae.import_batch(self.conn, batch, token, form)

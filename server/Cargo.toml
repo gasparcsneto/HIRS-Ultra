@@ -1,0 +1,26 @@
+[package]
+name = "hirs-server"
+version = "0.1.0-alpha"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = "0.8"
+csv = "1.4"
+getrandom = "0.4"
+libc = "0.2"
+libm = "0.2"
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2.6"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tower-http = { version = "0.6", features = ["fs"] }
+url = "2"
+uuid = { version = "1", features = ["serde"] }
+zeroize = "1"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
