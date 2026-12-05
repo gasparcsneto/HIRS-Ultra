@@ -3,7 +3,7 @@ import sqlite3
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
-from scripts import sire_review, sire_search, skae
+from scripts import sire_review, sire_search, skae, skae_ota
 
 
 class KnowledgeAcquisitionTest(unittest.TestCase):
@@ -15,11 +15,37 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 34)
+        self.assertEqual(len(catalog["plans"]), 150)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
         self.assertEqual(catalog["plans"]["ipip-bfas"]["construct_ids"], ["bfas-aspectos"])
+        ota = sire_search.load(skae.ROOT / "catalog/skae-ota.json")["candidates"]
+        self.assertEqual(len({sire_search.title_key(row["title"]) for row in ota}), 100)
+        self.assertEqual(len({row["source"] for row in ota}), 100)
+        self.assertTrue(all(row["kind"] == "instrumento" for row in ota))
+        self.assertEqual(catalog["plans"]["ota-22435"]["construct_ids"], ["erq-regulacao-emocional"])
+
+    def test_review_priority_does_not_authorize_any_candidate(self):
+        plans = skae.catalog()["plans"]
+        priorities = skae.priorities(plans, {"macro-12"})
+        self.assertEqual(priorities[0]["id"], "rosenberg-epm-ptbr")
+        self.assertIn("ota-6555", {row["id"] for row in priorities})
+        self.assertTrue(all(row["application"] == "bloqueada" for row in priorities))
+
+    def test_datacite_intake_rejects_document_and_wrong_edition_metadata(self):
+        selected = {"repository": "gesis.psycharc", "candidates": [{
+            "source": "https://doi.org/10.23668/psycharchives.99999999",
+            "title": "Instrumento sintético", "language": "en", "publication_year": 2026,
+        }]}
+        record = {"id": "10.23668/psycharchives.99999999",
+                  "attributes": {"types": {"resourceType": "test"}, "titles": [{"title": "Instrumento sintético"}],
+                                 "language": "en", "publicationYear": 2026},
+                  "relationships": {"client": {"data": {"id": "gesis.psycharc"}}}}
+        self.assertEqual(skae_ota.compare(selected, [{"data": [record]}])["matched"], 1)
+        record["attributes"]["types"]["resourceType"] = "review"
+        with self.assertRaisesRegex(ValueError, "divergentes"):
+            skae_ota.compare(selected, [{"data": [record]}])
 
     def test_page_cache_retries_after_provider_delay_and_resumes_at_cursor(self):
         observed = []

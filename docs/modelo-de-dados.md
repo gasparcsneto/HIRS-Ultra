@@ -126,3 +126,20 @@ existem nas unidades de texto normalizadas. O indicador é NULL em
 fontes antigas ou indisponíveis e é eliminado na revogação. A série
 por contexto apresenta o total junto do número de fontes medidas.
 [Procedência de resultados](resultados-externos.md)
+
+A migração 0006 preserva os dados anteriores e acrescenta
+`research_sessions.stopped` para recusa ou interrupção e
+`digital_sources.paragraph_blocks` para contagem observável de
+blocos separados por linhas vazias. As duas colunas são opcionais.
+A captura digital 1.4.0 não recalcula fontes antigas porque o texto
+original fica fora do banco. A revogação apaga essa contagem, como
+as demais derivadas da fonte. O contrato de exportação 1.5.0 inclui
+os campos novos. A importação de resultados aceita até 12 objetos
+em transação atômica e preserva o endpoint de um objeto.
+
+A migração 0007 acrescenta vínculos de evidência versionados, a janela
+lexical `mattr20` e mecanismos para remover vínculos na revogação e
+exclusão. A exportação 1.6.0 inclui os vínculos e seus metadados
+descritivos. A consulta HIIE requer sessão e consentimento pessoal
+vigente. Planos e exportações conservam os limites de acesso dos
+registros de origem. [Integração de identidade](integracao-identidade.md)

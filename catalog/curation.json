@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.3.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -124,6 +124,93 @@
       "regulatory": "pendente",
       "note": "O estudo brasileiro é uma fonte para curadoria. A edição e as permissões de administração eletrônica ainda precisam ser confirmadas.",
       "construct_ids": []
+    },
+    {
+      "id": "erq-ptbr",
+      "name": "Emotion Regulation Questionnaire (ERQ) · versão brasileira",
+      "source": "https://doi.org/10.47626/2237-6089-2020-0015",
+      "rights_source": "https://spl.stanford.edu/resources",
+      "rights": "pendente",
+      "edition_match": "confirmado",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O PDF oficial e a seção de métodos do estudo de Pinto et al. identificam a adaptação de Boian, Soares e Lima (2009). Reprodução em software, equivalência digital e uso pretendido no HIRS continuam em revisão.",
+      "construct_ids": [
+        "erq-reavaliacao",
+        "erq-supressao"
+      ]
+    },
+    {
+      "id": "scs-sf-ptbr",
+      "name": "Self-Compassion Scale – Short Form · versão brasileira",
+      "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
+      "rights_source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+      "construct_ids": [
+        "scs-autocompaixao"
+      ]
+    },
+    {
+      "id": "cfs-ptbr",
+      "name": "Cognitive Flexibility Scale · versão brasileira",
+      "source": "https://doi.org/10.21500/20112084.7717",
+      "rights_source": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro examina gestores do Sul do Brasil. A população e o objetivo de pesquisa delimitam a interpretação. A CFS é distinta do CFI de Dennis e Vander Wal.",
+      "construct_ids": [
+        "cfs-flexibilidade-percebida"
+      ]
+    },
+    {
+      "id": "qpv-br-2009",
+      "name": "Questionário de Perfis de Valores · estudo brasileiro",
+      "source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "rights_source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "construct_ids": [
+        "schwartz-valores-autodirecao",
+        "schwartz-valores-estimulacao",
+        "schwartz-valores-hedonismo",
+        "schwartz-valores-realizacao",
+        "schwartz-valores-poder",
+        "schwartz-valores-seguranca",
+        "schwartz-valores-conformidade",
+        "schwartz-valores-tradicao",
+        "schwartz-valores-benevolencia",
+        "schwartz-valores-universalismo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro investigou estrutura dimensional e distribuição espacial. A forma e a finalidade do QPV precisam ser distinguidas de edições posteriores do PVQ."
+    },
+    {
+      "id": "bpnsfs-adolescentes-br-2025",
+      "name": "BPNSFS · adolescentes brasileiros",
+      "source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "rights_source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo relata tradução, reconciliação, avaliação de conteúdo e estrutura de seis fatores em 224 adolescentes. A permissão para aquele estudo tem escopo próprio. Há evidência contrária sobre distinguir satisfação e frustração."
     }
   ]
 }

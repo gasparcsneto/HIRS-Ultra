@@ -21,6 +21,24 @@ pub static SKAE: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/skae-instruments.json"))
         .expect("catálogo SKAE inválido")
 });
+pub static SKAE_OTA: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/skae-ota.json"))
+        .expect("catálogo DOI inválido")
+});
+pub static SKAE_EXPANSION: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/skae-expansion.json"))
+        .expect("expansão SKAE inválida")
+});
+pub static SCIENTIFIC_ROLES: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/scientific-roles.json"))
+        .expect("papéis científicos inválidos")
+});
+pub static TPAE: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/tpae.json")).expect("protocolo TPAE inválido")
+});
+pub static CURATION: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/curation.json")).expect("curadoria inválida")
+});
 pub static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/registry.json")).expect("registro inválido")
 });

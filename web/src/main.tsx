@@ -1,3 +1,5 @@
+import { EvidenceIntegration } from './evidence-integration'
+import { Adaptation } from './adaptation'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -313,6 +315,12 @@ function Lab({ session, foundation, busy, updateConsent, perform, refreshSession
 }
 
 function Registry({ foundation }: { foundation: Foundation }) {
+  const [discoverySearch, setDiscoverySearch] = useState('')
+  const [limit, setLimit] = useState(20)
+  const discovery = [...foundation.skae.candidates, ...foundation.skae_ota.candidates, ...foundation.skae_expansion.candidates]
+    .filter((row) => [row.title, row.language, row.id].some((value) =>
+      value?.toLocaleLowerCase().includes(discoverySearch.trim().toLocaleLowerCase())))
+    .sort((first, second) => Number(second.language === 'pt-BR') - Number(first.language === 'pt-BR'))
   return (
     <>
       <Heading title="Registro de instrumentos">Catálogo de fontes, licenças e condições de uso.</Heading>
@@ -336,14 +344,24 @@ function Registry({ foundation }: { foundation: Foundation }) {
         ))}
       </section>
       <CurationReview nodes={foundation.ontology.nodes} />
+      <Adaptation protocol={foundation.tpae} />
       <details className="card panel">
-        <summary>SKAE · {foundation.skae.candidates.length} candidatos em triagem bibliográfica</summary>
-        <p>Inventários, versões e famílias de escalas identificadas no índice público do IPIP. A aplicação depende de revisão da edição e da finalidade.</p>
-        <ul>{foundation.skae.candidates.map((candidate) => <li key={candidate.id}>
+        <summary>SKAE · {foundation.skae_ota.candidates.length} instrumentos candidatos do Open Test Archive</summary>
+        <p>Metadados do Open Test Archive, do IPIP e de estudos brasileiros. A aplicação depende de revisão da edição e da finalidade.</p>
+        <label>Buscar no SKAE <input type="search" value={discoverySearch} onChange={(event) => {
+          setDiscoverySearch(event.target.value)
+          setLimit(20)
+        }} /></label>
+        <ul>{discovery.slice(0, limit).map((candidate) => <li key={candidate.id}>
           <a href={candidate.source}>{candidate.title}</a>
+                           {' · '}{candidate.kind === 'versao' ? 'Versão' : candidate.kind === 'familia' ? 'Família' : 'Instrumento'}
+          {candidate.language && <span> · Idioma {candidate.language}</span>}
+          {candidate.evidence === 'estudo_primario_brasileiro' && <span> · Estudo primário brasileiro</span>}
           {candidate.construct_ids.length > 0 && <span> · Atlas {candidate.construct_ids.map((id) =>
             foundation.ontology.nodes.find((node) => node.id === id)?.label ?? id).join(', ')}</span>}
         </li>)}</ul>
+        {discovery.length === 0 && <p>Nenhum registro correspondente.</p>}
+        {discovery.length > limit && <button className="button secondary" onClick={() => setLimit(limit + 20)}>Mostrar mais registros</button>}
       </details>
       <section className="history">
         <h2>Tarefas de desenvolvimento</h2>
@@ -382,6 +400,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <li key={node.id}>{node.label} · {node.kind}</li>
         )}</ul>
       </details>
+      <EvidenceIntegration nodes={foundation.ontology.nodes} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )
@@ -426,6 +445,12 @@ function Academy({ foundation }: { foundation: Foundation }) {
         ))}
       </div>
       <ValidationExercise />
+      <section className="history">
+        <h2>Adaptação transcultural</h2>
+        <ul>{foundation.tpae.pilot_requirements.map((item) => <li key={item}>{item}</li>)}</ul>
+        <p>Exercício. Identifique quais evidências justificariam comparar duas versões e quais exigiriam abstenção.</p>
+        <a href={foundation.tpae.source}>Consultar as diretrizes da ITC</a>
+      </section>
       <section className="history">
         <h2>Estudo quantitativo e computacional</h2>
         <p>Compare modelos de estados, leia intervalos preditivos e investigue sensibilidade a pressupostos.</p>

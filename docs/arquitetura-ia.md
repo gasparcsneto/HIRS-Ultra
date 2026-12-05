@@ -57,3 +57,21 @@ estágio de revisão valida a vinculação ao lote, à edição e aos trechos
 citados. A associação de características usa mapeamentos públicos do
 Atlas. Nenhuma dessas etapas tem acesso ao banco do laboratório.
 [SKAE](skae.md)
+
+A verificação de metadados do Open Test Archive usa um contrato de lote
+público com DOI, título, tipo de recurso e fonte. Ela alimenta a triagem
+bibliográfica. O revisor humano continua responsável por resolver
+redundâncias conceituais, relacionar edições brasileiras e conferir
+direitos e evidências por finalidade. O planejador individual é uma
+operação local do servidor com consentimento e sessão. Seu contrato de
+contagens fica fora dos processos de curadoria.
+
+A matriz de 18 papéis está em [scientific-roles.json](../catalog/scientific-roles.json).
+O estado ativo identifica código existente nos subsistemas. O estado
+contrato identifica um papel que requer execução humana ou ambiente
+de tradução autorizado. Os contratos do TPAE exigem entradas e
+saídas vinculadas à edição, segregação entre os tradutores e
+parecer humano qualificado nas etapas críticas. O HIIE e o
+planejamento têm acesso ao mínimo local necessário e registram
+abstenção quando falta base de medição. Os módulos estatísticos
+comparativos recebem simulações. [TPAE](tpae.md) · [HIIE](integracao-identidade.md)

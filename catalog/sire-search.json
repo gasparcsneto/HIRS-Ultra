@@ -1,13 +1,81 @@
 {
-  "version": "1.0.0",
+  "version": "1.3.0",
   "plans": {
-    "ipip-bffm-50-en": {"query": "International Personality Item Pool Big Five Factor Markers Goldberg", "doi": []},
-    "hexaco-60-ptbr": {"query": "HEXACO-60 Brazilian Portuguese validation psychometric", "doi": []},
-    "icar": {"query": "International Cognitive Ability Resource initial validation Condon Revelle", "doi": ["10.1016/j.intell.2014.01.004"]},
-    "psytoolkit": {"query": "PsyToolkit experimental cognitive psychology library Stoet", "doi": []},
-    "who-5-oms-2024-pt": {"query": "WHO-5 well-being index Brazilian Portuguese validation", "doi": ["10.1007/s00406-011-0255-x"]},
-    "mini-ipip-20-en": {"query": "Mini-IPIP development validation Donnellan", "doi": ["10.1037/1040-3590.18.2.192"]},
-    "whoqol-bref-ptbr": {"query": "WHOQOL-BREF Brazilian Portuguese field trial Fleck", "doi": ["10.1590/S0034-89102000000200012"]},
-    "promis-global-health": {"query": "PROMIS Global Health Brazilian Portuguese validation", "doi": ["10.1590/0102-311X00107616"]}
+    "ipip-bffm-50-en": {
+      "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
+      "doi": []
+    },
+    "hexaco-60-ptbr": {
+      "query": "HEXACO-60 Brazilian Portuguese validation psychometric",
+      "doi": []
+    },
+    "icar": {
+      "query": "International Cognitive Ability Resource initial validation Condon Revelle",
+      "doi": [
+        "10.1016/j.intell.2014.01.004"
+      ]
+    },
+    "psytoolkit": {
+      "query": "PsyToolkit experimental cognitive psychology library Stoet",
+      "doi": []
+    },
+    "who-5-oms-2024-pt": {
+      "query": "WHO-5 well-being index Brazilian Portuguese validation",
+      "doi": [
+        "10.1007/s00406-011-0255-x"
+      ]
+    },
+    "mini-ipip-20-en": {
+      "query": "Mini-IPIP development validation Donnellan",
+      "doi": [
+        "10.1037/1040-3590.18.2.192"
+      ]
+    },
+    "whoqol-bref-ptbr": {
+      "query": "WHOQOL-BREF Brazilian Portuguese field trial Fleck",
+      "doi": [
+        "10.1590/S0034-89102000000200012"
+      ]
+    },
+    "promis-global-health": {
+      "query": "PROMIS Global Health Brazilian Portuguese validation",
+      "doi": [
+        "10.1590/0102-311X00107616"
+      ]
+    },
+    "erq-ptbr": {
+      "query": "Emotion Regulation Questionnaire ERQ Gross John Brazilian Gender invariance",
+      "doi": [
+        "10.1037/0022-3514.85.2.348",
+        "10.47626/2237-6089-2020-0015"
+      ]
+    },
+    "scs-sf-ptbr": {
+      "query": "Self-Compassion Scale Short Form SCS-SF initial evidence validity Brazil 31549 Raes",
+      "doi": [
+        "10.34019/1982-1247.2022.v16.31549",
+        "10.1002/cpp.702"
+      ]
+    },
+    "cfs-ptbr": {
+      "query": "Cognitive Flexibility Scale Martin Rubin Psychometric Properties managers Southern Brazil 7717",
+      "doi": [
+        "10.21500/20112084.7717",
+        "10.2466/pr0.1995.76.2.623"
+      ]
+    },
+    "qpv-br-2009": {
+      "query": "Schwartz Portrait Values Questionnaire QPV Brasil 2009",
+      "doi": [
+        "10.1590/S0102-37722009000300010"
+      ]
+    },
+    "bpnsfs-adolescentes-br-2025": {
+      "query": "BPNSFS adolescent Brazil Kleinschmitt Barbosa adaptation e277758",
+      "doi": [
+        "10.1590/1413-8271202530e277758",
+        "10.1037/pas0001193"
+      ]
+    }
   }
 }

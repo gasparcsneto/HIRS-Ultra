@@ -90,6 +90,7 @@ def assess(before, after):
 
     counts = dict.fromkeys(sorted(macros), 0)
     labels = set()
+    across_hierarchies = defaultdict(list)
     for node in nodes:
         ancestry(parents, node)
     for node in latest.values():
@@ -99,6 +100,7 @@ def assess(before, after):
             raise ValueError(f"rótulo redundante no mesmo nível e hierarquia: {item['label']}")
         labels.add(signature)
         if item["kind"] != "macrodominio":
+            across_hierarchies[(item["language"], normalize(item["label"]))].append(item["id"])
             for macro in {ancestor[0] for ancestor in ancestry(parents, node)} & macros:
                 counts[macro] += 1
     token = hashlib.sha256(canonical([before, after]).encode("utf-8")).hexdigest()
@@ -106,6 +108,12 @@ def assess(before, after):
         "edicao_base": before["release"], "edicao_proposta": after["release"],
         "revisoes_adicionadas": len(nodes) - len(previous_nodes),
         "descendentes_por_macrodominio": counts, "sha256_da_revisao": token,
+        "sobreposicoes_propostas": [
+            [edge["from"]["id"], edge["to"]["id"]]
+            for edge in after["relations"]
+            if edge["predicate"] == "sobrepoe" and canonical(edge) not in previous_relations
+        ],
+        "rotulos_para_revisao_conceitual": sorted(sorted(ids) for ids in across_hierarchies.values() if len(ids) > 1),
     }
 
 

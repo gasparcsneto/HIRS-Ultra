@@ -21,8 +21,8 @@ use crate::{
     auth::{self, Access},
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
     storage::{
-        Report, Session, StartupResult, Store, StoreError, Submission, digital, personal,
-        professional,
+        Report, Session, StartupResult, Store, StoreError, Submission, digital, evidence, personal,
+        planning, professional,
     },
 };
 
@@ -63,6 +63,9 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             get(context_transition_demo),
         )
         .route("/research/asie-demo", get(asie_demo))
+        .route("/research/integrated-demo", get(integrated_demo))
+        .route("/research/hpcl-demo", get(hpcl_demo))
+        .route("/research/context-loading-demo", get(context_loading_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
         .route("/research/multilevel-demo", get(multilevel_demo))
         .route("/research/curation-review", get(curation_review))
@@ -74,12 +77,22 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/personal/profile", post(register_personal))
         .route("/personal/sessions", post(schedule))
         .route("/personal/sessions/{id}/close", post(close_session))
+        .route("/personal/sessions/{id}/stop", post(stop_session))
+        .route("/personal/planning", post(individual_planning))
+        .route("/personal/evidence/coverage", get(evidence_coverage))
+        .route("/personal/evidence/{node_id}", get(evidence_dossier))
+        .route("/personal/evidence", post(link_evidence))
+        .route("/personal/evidence/links/{id}", delete(unlink_evidence))
         .route("/personal/sessions/{id}", delete(delete_session_plan))
         .route(
             "/personal/assessments",
             get(professional_results).post(import_assessment),
         )
         .route("/personal/assessments/{id}", delete(delete_assessment))
+        .route(
+            "/personal/assessments/batch",
+            post(import_assessment_batch).layer(DefaultBodyLimit::max(24 * 1024)),
+        )
         .route("/personal/revoke", post(revoke_personal))
         .route(
             "/personal/entries",
@@ -209,6 +222,10 @@ async fn foundation() -> Json<Value> {
         "registry": &*catalog::REGISTRY,
         "ontology": &*catalog::ONTOLOGY,
         "skae": &*catalog::SKAE,
+        "skae_ota": &*catalog::SKAE_OTA,
+        "skae_expansion": &*catalog::SKAE_EXPANSION,
+        "tpae": &*catalog::TPAE,
+        "scientific_roles": &*catalog::SCIENTIFIC_ROLES,
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM,
         "reading": &*catalog::READING,
@@ -227,6 +244,76 @@ async fn professional_results(
     database(db, |store| Ok(Json(store.professional_results()?))).await
 }
 
+async fn evidence_coverage(
+    State(db): State<Database>,
+) -> Result<Json<Vec<evidence::CoverageRow>>, ApiError> {
+    database(db, |store| {
+        Ok(Json(store.evidence_coverage().map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn evidence_dossier(
+    State(db): State<Database>,
+    Path(id): Path<String>,
+) -> Result<Json<evidence::Dossier>, ApiError> {
+    database(db, move |store| {
+        Ok(Json(store.evidence_dossier(id).map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn link_evidence(
+    State(db): State<Database>,
+    body: Result<Json<evidence::LinkRequest>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        store.link_evidence(request).map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn unlink_evidence(
+    State(db): State<Database>,
+    Path(id): Path<Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.unlink_evidence(id)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn individual_planning(
+    State(db): State<Database>,
+    body: Result<Json<planning::Preferences>, JsonRejection>,
+) -> Result<Json<planning::Report>, ApiError> {
+    let preferences = payload(body)?;
+    database(db, move |store| {
+        Ok(Json(
+            store
+                .plan_from_history(preferences)
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn stop_session(
+    State(db): State<Database>,
+    Path(id): Path<Uuid>,
+    body: Result<Json<personal::Stop>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let decision = payload(body)?;
+    database(db, move |store| {
+        store.stop_session(id, decision).map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
 async fn import_assessment(
     State(db): State<Database>,
     body: Result<Json<professional::Import>, JsonRejection>,
@@ -235,6 +322,21 @@ async fn import_assessment(
     database(db, move |store| {
         Ok(Json(
             store.import_professional(request).map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn import_assessment_batch(
+    State(db): State<Database>,
+    body: Result<Json<Vec<professional::Import>>, JsonRejection>,
+) -> Result<Json<Vec<professional::ExternalResult>>, ApiError> {
+    let requests = payload(body)?;
+    database(db, move |store| {
+        Ok(Json(
+            store
+                .import_professional_batch(requests)
+                .map_err(personal_error)?,
         ))
     })
     .await
@@ -436,6 +538,18 @@ async fn calibration_demo() -> Json<&'static crate::research::calibration::Repor
 
 async fn context_transition_demo() -> Json<&'static crate::research::context_transition::Report> {
     Json(&crate::research::context_transition::REPORT)
+}
+
+async fn context_loading_demo() -> Json<&'static crate::research::integrated::LoadingReport> {
+    Json(&crate::research::integrated::LOADING_REPORT)
+}
+
+async fn hpcl_demo() -> Json<&'static crate::research::hpcl::Report> {
+    Json(&crate::research::hpcl::REPORT)
+}
+
+async fn integrated_demo() -> Json<&'static crate::research::integrated::Report> {
+    Json(&crate::research::integrated::REPORT)
 }
 
 async fn asie_demo() -> Json<&'static crate::research::asie::Report> {

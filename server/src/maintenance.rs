@@ -1,8 +1,8 @@
 use std::{
     env,
-    fs::{File, OpenOptions},
-    io::Read,
-    os::unix::fs::{OpenOptionsExt, PermissionsExt},
+    fs::{DirBuilder, File, OpenOptions},
+    io::{ErrorKind, Read},
+    os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt},
     path::{Path, PathBuf},
 };
 use zeroize::Zeroizing;
@@ -84,6 +84,29 @@ pub fn check_private_directory(directory: &Path) -> StartupResult<()> {
     Ok(())
 }
 
+pub fn create_private_directory(directory: &Path) -> StartupResult<()> {
+    if !directory.is_absolute() {
+        return Err("o diretório deve ter caminho absoluto".into());
+    }
+    match DirBuilder::new().mode(0o700).create(directory) {
+        Ok(()) => (),
+        Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
+        Err(error) => return Err(error.into()),
+    }
+    check_private_directory(directory)
+}
+
+#[cfg(test)]
+pub(crate) fn private_test_root() -> tempfile::TempDir {
+    let directory = tempfile::Builder::new()
+        .prefix("hirs fixture ")
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir()
+        .unwrap();
+    check_private_directory(directory.path()).unwrap();
+    directory
+}
+
 #[cfg(test)]
 mod tests {
     use std::{
@@ -96,7 +119,7 @@ mod tests {
 
     #[test]
     fn key_file_accepts_private_hex_and_rejects_links_and_invalid_input() {
-        let root = tempfile::tempdir().unwrap();
+        let root = private_test_root();
         let path = root.path().join("key");
         let key = "ab".repeat(32);
         private_open_options()
@@ -118,5 +141,25 @@ mod tests {
         fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
         fs::write(&path, format!("{key}\nunterminated-extra")).unwrap();
         assert!(read_key_file(&path).is_err());
+    }
+
+    #[test]
+    fn private_paths_reject_shared_or_symbolic_directories() {
+        let root = private_test_root();
+        let child = root.path().join("pasta com espaços");
+        create_private_directory(&child).unwrap();
+        assert_eq!(
+            child.metadata().unwrap().permissions().mode() & 0o777,
+            0o700
+        );
+        let link = root.path().join("atalho");
+        symlink(&child, &link).unwrap();
+        assert!(create_private_directory(&link).is_err());
+        fs::set_permissions(&child, fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(create_private_directory(&child).is_err());
+        assert_eq!(
+            child.metadata().unwrap().permissions().mode() & 0o777,
+            0o755
+        );
     }
 }

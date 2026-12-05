@@ -11,17 +11,35 @@ export interface Foundation {
     instruments: CatalogEntry[]
     development_fixtures: CatalogEntry[]
   }
+  tpae: {
+    source: string
+    stages: { id: string; label: string }[]
+    examples: { id: string; edition: string; reason: string }[]
+    pilot_requirements: string[]
+  }
   ontology: {
     release: string
-    nodes: { id: string; version: number; kind: string; label: string; status: string }[]
+    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string }[]
   }
   skae: {
     version: string
-    candidates: { id: string; title: string; source: string; construct_ids: string[] }[]
+    candidates: DiscoveryCandidate[]
   }
+  skae_expansion: { version: string; candidates: DiscoveryCandidate[] }
+  skae_ota: { version: string; candidates: DiscoveryCandidate[] }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
   reading: { title: string; url: string; purpose: string }[]
+}
+
+export interface DiscoveryCandidate {
+  id: string
+  title: string
+  source: string
+  construct_ids: string[]
+  language?: string
+  evidence?: string
+  kind: 'instrumento' | 'versao' | 'familia'
 }
 
 export interface CatalogEntry {
@@ -78,7 +96,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   return response.status === 204 ? undefined as T : response.json()
 }
 
-export function send<T>(path: string, body: object): Promise<T> {
+export function send<T>(path: string, body: object | string): Promise<T> {
   return api(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

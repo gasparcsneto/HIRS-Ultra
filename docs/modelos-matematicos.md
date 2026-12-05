@@ -335,3 +335,96 @@ tempo contínuo, processos gaussianos, MTMM dinâmico e redes bayesianas
 esparsas continuam condicionados a evidência incremental. Os ensaios
 anteriores de SBC, BMA, stacking, previsões e recuperação continuam
 disponíveis.
+
+## Traço, estado e método com intervalos irregulares
+
+O ensaio do DCHIM usa um vetor `z(t) = [a, x(t)]`. O intercepto estável
+`a` recebe prior normal de média zero e desvio 0,8. O estado transitório
+`x(t)` tem transição de Ornstein–Uhlenbeck condicional ao contexto
+observado. Em um intervalo de comprimento `d`, o coeficiente é
+`φ = exp(-λ[c] d)` e a inovação tem variância `0,7 (1 - φ²)`.
+A transição do traço permanece igual a 1. O estado transitório é estável
+para taxas positivas. Os dois métodos têm cargas 1 e −0,65 para o estado,
+carga 1 para o traço e interceptos 0 e 0,3, com erros independentes.
+Cargas distintas e fixadas ancoram a escala e a separação das duas
+componentes.
+
+O filtro gaussiano atualiza média e covariância conjuntamente e ignora
+métodos ausentes. O intervalo de 90% do traço usa o posterior do treino
+com as primeiras 160 ocasiões. A previsão de cada ocasião posterior é
+avaliada antes da atualização correspondente. A soma das densidades
+condicionais dos métodos disponíveis na ocasião avalia a distribuição
+conjunta. O ensaio compara intercepto estável, dinâmica constante e
+duas dinâmicas contextuais. Uma usa taxas conhecidas como referência
+sintética e a outra estima as duas taxas conjuntamente por máxima
+verossimilhança penalizada. A busca examina uma grade de seis valores
+por contexto no treino, com penalidade quadrática de peso 0,5 na escala
+logarítmica, centrada em 0,43. A análise de sensibilidade repete a
+estimação com a segunda carga em −0,78. A decisão exige pelo menos 25 observações por método e contexto
+no treino, 40 observações no teste e ganho de log-densidade média acima
+de 0,002 com as duas cargas. A falta de suporte ou o ganho instável gera
+abstenção.
+
+O gerador usa as taxas `[0.16, 0.93]`. Variâncias e cargas são ancoradas.
+O intervalo do traço é condicional às taxas selecionadas, por isso não
+incorpora a incerteza na escolha da grade. Modelos
+hierárquicos e bayesianos anteriores continuam disponíveis. Estimação
+conjunta de parâmetros livres, MTMM com múltiplos traços, fusão de fontes
+reais e redes dinâmicas seguem na agenda de pesquisa.
+
+## HC3LM experimental
+
+O ensaio mantém o vetor traço–estado e as observações irregulares de
+dois métodos. Cada par de taxas contextuais pertence a uma grade
+positiva de seis valores por contexto. Na escala logarítmica, as
+taxas têm prior discreto gaussiano condicional a um centro comum.
+O centro tem massas iguais em `log(0.22)`, `log(0.43)` e
+`log(0.8)`. A avaliação usa dispersões 0,35 e 0,75. Cada prior
+condicional é normalizado sobre a grade antes de marginalizar o
+centro. O filtro usa cargas ancoradas, variâncias conhecidas
+e transição estável no estado para cada intervalo observado.
+
+O treino fornece a distribuição posterior discreta da diferença
+de taxas e seu intervalo central de 90%. O escore fora da amostra
+usa a mistura preditiva dos filtros, ponderada pelo posterior
+disponível imediatamente antes de cada observação. O teste de
+invariância aos dados futuros verifica que mudar o período de
+avaliação altera a log-densidade e preserva os resumos do treino.
+Os casos de suporte insuficiente ficam sem ajuste.
+
+A nova decomposição compara o ganho do filtro informado pelas
+taxas do simulador, do estimador da etapa anterior e da segunda
+carga de método. Os diagnósticos são contrafactuais à configuração
+do simulador. Mudanças de carga também podem mudar a taxa escolhida.
+A referência, o limiar e a decisão original continuam preservados.
+O HC3LM experimental compartilha a priori informação entre
+contextos. Efeitos hierárquicos entre pessoas, cargas livres,
+regularização esparsa multivariada e fusão de dados reais permanecem
+em investigação. A calibração e os ensaios anteriores continuam
+acessíveis. [Resultados](verificacao-integracao.md)
+
+## Carga de método estimada em grade
+
+O ensaio adicional preserva a carga do primeiro método em +1, as
+variâncias conhecidas, as observações irregulares e a transição
+contextual de dois estados. Para cada carga possível do segundo
+método, estima as duas taxas com os mesmos dados de treino e a
+mesma penalidade nas taxas do modelo anterior. Compara dispersões
+0,15 e 0,40 para a penalidade centrada na carga de referência.
+O ajuste exige 25 observações pareadas de treino em cada
+contexto. A avaliação compara log-densidade no período futuro e
+exige ganho acima de 0,002 nas duas configurações para apoio
+condicional. Modificar o período futuro altera a previsão e
+preserva as cargas e taxas selecionadas no treino.
+
+A comparação temporal cobre previsão. A separação de traço e estado
+sob cargas ancoradas é uma hipótese estrutural. A recuperação da
+carga e das taxas é uma questão paramétrica. Validade psicométrica
+exige um modelo adequado aos itens e ao uso do escore. Generalização
+contextual requer observar ambientes diversos. Generalização temporal
+requer janelas e regimes distintos. Inferência causal requer
+desenho e hipóteses de intervenção. Validade ecológica requer
+evidências de que tarefas e métodos representam situações reais.
+O simulador mede sensibilidade a pressupostos neste desenho.
+Cargas livres em múltiplos estados e métodos, intervenção e dados
+reais continuam na agenda. [Resultados](verificacao-psicometria.md)

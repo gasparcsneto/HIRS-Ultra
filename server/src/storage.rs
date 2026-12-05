@@ -1,12 +1,13 @@
 pub mod digital;
+pub mod evidence;
 pub mod personal;
+pub mod planning;
 pub mod professional;
 
 use std::{
     error::Error,
-    fs::{DirBuilder, File},
+    fs::File,
     io::{self, ErrorKind},
-    os::unix::fs::DirBuilderExt,
     path::{Path, PathBuf},
 };
 
@@ -17,7 +18,8 @@ use uuid::Uuid;
 use crate::{
     catalog::{self, Answer, PROTOCOL_VERSION},
     maintenance::{
-        check_private_directory, check_private_file, private_open_options, validate_key,
+        check_private_directory, check_private_file, create_private_directory,
+        private_open_options, validate_key,
     },
 };
 
@@ -83,6 +85,7 @@ pub struct Export {
     digital_sources: Vec<digital::Observation>,
     personal_research: personal::Notebook,
     professional_results: Vec<professional::ExternalResult>,
+    evidence_links: Vec<evidence::Link>,
 }
 
 #[derive(Debug)]
@@ -161,13 +164,10 @@ impl Store {
             return Err("HIRS_DATA_DIR deve ser um caminho absoluto".into());
         }
         if create {
-            match DirBuilder::new().mode(0o700).create(directory) {
-                Ok(()) => (),
-                Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
-                Err(error) => return Err(error.into()),
-            }
+            create_private_directory(directory)?;
+        } else {
+            check_private_directory(directory)?;
         }
-        check_private_directory(directory)?;
         let process_lock = lock_directory(directory)?;
         let path = directory.join("hirs.sqlite3");
         if create {
@@ -219,6 +219,12 @@ impl Store {
         }
         if create && version < 5 {
             tx.execute_batch(include_str!("../migrations/0005_external_results.sql"))?;
+        }
+        if create && version < 6 {
+            tx.execute_batch(include_str!("../migrations/0006_planning_and_text.sql"))?;
+        }
+        if create && version < 7 {
+            tx.execute_batch(include_str!("../migrations/0007_evidence_and_text.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -330,14 +336,16 @@ impl Store {
         let digital_sources = digital::all(&tx)?;
         let personal_research = personal::notebook(&tx)?;
         let professional_results = professional::all(&tx)?;
+        let evidence_links = evidence::links(&tx, None)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.4.0",
+            schema_version: "1.6.0",
             consent_events,
             runs,
             digital_sources,
             personal_research,
             professional_results,
+            evidence_links,
         })
     }
 
@@ -352,7 +360,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 5;
+const SCHEMA_VERSION: i64 = 7;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
@@ -392,6 +400,8 @@ fn verify_schema(conn: &Connection) -> StartupResult<i64> {
             "SELECT id, reported_value, professional_reference FROM professional_results WHERE 0",
         ),
         (5, "SELECT punctuation_marks FROM digital_sources WHERE 0"),
+        (6, "SELECT paragraph_blocks FROM digital_sources WHERE 0"),
+        (6, "SELECT stopped FROM research_sessions WHERE 0"),
     ] {
         if version >= since {
             conn.prepare(query)?;

@@ -52,6 +52,8 @@ CREATE TABLE IF NOT EXISTS reviews (
 def catalog():
     established = sire.load(ROOT / "catalog/sire.json")
     registry = sire.load(ROOT / "catalog/skae-instruments.json")
+    ota = sire.load(ROOT / "catalog/skae-ota.json")
+    expansion = sire.load(ROOT / "catalog/skae-expansion.json")
     search = sire.load(ROOT / "catalog/sire-search.json")
     curvature = sire.load(ROOT / "catalog/curation.json")
     ontology = sire.load(ROOT / "catalog/ontology.json")
@@ -63,17 +65,42 @@ def catalog():
                     "construct_ids": eager[row["id"]]["construct_ids"], "dossier": True}
         for row in established["dossiers"]
     }
-    for candidate in registry["candidates"]:
+    for id, plan in plans.items():
+        dossier = next(row for row in established["dossiers"] if row["id"] == id)
+        fields = dossier["fields"]
+        plan.update(language="pt-BR" if fields["pt_br"]["status"] == "confirmado" else None,
+                    rights=fields["reproduction"]["status"],
+                    evidence="dossie_com_doi" if any(ref["doi"] for ref in dossier["references"]) else "dossie")
+    for candidate in registry["candidates"] + ota["candidates"] + expansion["candidates"]:
         key = candidate["id"]
         if key in plans:
             raise ValueError("identificador candidato repetido")
-        plans[key] = {"edition": candidate["title"], "query": candidate["title"] + " IPIP",
-                      "source": candidate["source"], "construct_ids": candidate["construct_ids"], "dossier": False}
+        query = candidate["title"] + " IPIP" if key.startswith("ipip-") else candidate["title"]
+        plans[key] = {"edition": candidate["title"], "query": query,
+                      "source": candidate["source"], "construct_ids": candidate["construct_ids"],
+                      "kind": candidate["kind"], "dossier": False,
+                      "language": candidate.get("language"), "rights": "pendente",
+                      "evidence": candidate.get("evidence", "metadados_do_repositorio")}
     if any(set(plan["construct_ids"]) - nodes for plan in plans.values()):
         raise ValueError("construto ausente no Atlas")
-    versions = [registry["version"], established["version"], search["version"], curvature["version"], ontology["release"]]
+    versions = [registry["version"], ota["version"], established["version"], search["version"], curvature["version"], ontology["release"], expansion["version"]]
     return {"version": VERSION, "manifest_sha256": sire.digest(versions + [plans]), "plans": plans}
 
+
+def priorities(plans, interests):
+    """Order review work while leaving permissions independent of discovery metadata."""
+    candidates = []
+    for key, plan in plans.items():
+        matched = sorted(set(plan["construct_ids"]) & interests)
+        evidence = plan["evidence"]
+        rights = plan["rights"]
+        brazilian = plan["language"] == "pt-BR"
+        relevance = bool(matched)
+        primary = evidence in {"estudo_primario_brasileiro", "dossie_com_doi"}
+        candidates.append(((not relevance, not brazilian, not primary, rights != "confirmado", key),
+                           {"id": key, "language": plan["language"], "evidence": evidence,
+                            "rights": rights, "ontology_matches": matched, "application": "bloqueada"}))
+    return [row for _, row in sorted(candidates, key=lambda item: item[0])]
 
 def at(now):
     return datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="seconds")
@@ -241,8 +268,10 @@ def execute(args, conn):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--cache", type=Path)
     command = parser.add_subparsers(dest="command", required=True)
+    prioritize = command.add_parser("prioritize")
+    prioritize.add_argument("--interest", action="append", default=[])
     acquire = command.add_parser("acquire")
     acquire.add_argument("ids", nargs="+")
     acquire.add_argument("--provider", action="append", choices=PROVIDERS)
@@ -254,7 +283,13 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     try:
-        if args.cache.is_symlink() or args.cache.suffix != ".sqlite3" or args.cache.name == "hirs.sqlite3":
+        if args.command == "prioritize":
+            nodes = {row["id"] for row in sire.load(ROOT / "catalog/ontology.json")["nodes"]}
+            if set(args.interest) - nodes:
+                raise ValueError("prioridade ausente no Atlas")
+            print(json.dumps(priorities(catalog()["plans"], set(args.interest)), ensure_ascii=False, indent=2))
+            return
+        if args.cache is None or args.cache.is_symlink() or args.cache.suffix != ".sqlite3" or args.cache.name == "hirs.sqlite3":
             raise ValueError("indique um cache bibliográfico separado com extensão .sqlite3")
         with args.cache.with_suffix(".lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)

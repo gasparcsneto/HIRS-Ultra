@@ -8,7 +8,7 @@ use zeroize::Zeroizing;
 use super::{Store, StoreError};
 
 pub const CONSENT_VERSION: &str = "1.0.0";
-const EXTRACTOR_VERSION: &str = "1.3.0";
+const EXTRACTOR_VERSION: &str = "1.5.0";
 const MAX_TEXT_BYTES: usize = 16_384;
 
 pub static CONSENT: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -113,11 +113,13 @@ pub struct Observation {
     document_units: Option<u32>,
     theme: Option<String>,
     punctuation_marks: Option<u32>,
+    paragraph_blocks: Option<u32>,
+    mattr20: Option<f64>,
     evidence_type: &'static str,
 }
 
 const SELECT: &str = "SELECT id, channel, context, consent_version, extractor_version,
-                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks
+                       recorded_at, revoked_at, missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks, paragraph_blocks, mattr20
                        FROM digital_sources";
 
 fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
@@ -137,6 +139,8 @@ fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Observation> {
         document_units: row.get(12)?,
         theme: row.get(13)?,
         punctuation_marks: row.get(14)?,
+        paragraph_blocks: row.get(15)?,
+        mattr20: row.get(16)?,
         evidence_type: "observacao",
     })
 }
@@ -167,8 +171,20 @@ impl Store {
             nonempty_lines,
             document_units,
             punctuation_marks,
+            paragraph_blocks,
+            mattr20,
         ) = match import.content {
-            Content::Indisponivel => (Some("indisponivel"), None, None, None, None, None, None),
+            Content::Indisponivel => (
+                Some("indisponivel"),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+            ),
             Content::Texto { text } => {
                 let text = Zeroizing::new(text);
                 if text.len() > MAX_TEXT_BYTES || text.trim().is_empty() || text.contains('\0') {
@@ -192,6 +208,8 @@ impl Store {
                     ),
                     Some(units as u32),
                     Some(document.chars().filter(|c| ".,:;!?…".contains(*c)).count() as u32),
+                    Some(count_blocks(document)),
+                    mattr(document),
                 )
             }
         };
@@ -201,8 +219,8 @@ impl Store {
         let id = import.id.to_string();
         let changed = tx.execute(
             "INSERT INTO digital_sources(id, channel, context, consent_version, extractor_version,
-              missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+              missing_reason, characters, words, distinct_words, nonempty_lines, document_units, theme, punctuation_marks, paragraph_blocks, mattr20)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
             params![
                 id,
                 import.channel.as_str(),
@@ -217,6 +235,8 @@ impl Store {
                 document_units,
                 import.theme.as_ref().map(Theme::as_str),
                 punctuation_marks,
+                paragraph_blocks,
+                mattr20,
             ],
         )?;
         if changed != 1 {
@@ -230,7 +250,7 @@ impl Store {
     pub fn revoke_source(&mut self, id: Uuid) -> rusqlite::Result<bool> {
         let changed = self.conn.execute(
             "UPDATE digital_sources SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
-             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL, document_units=NULL, theme=NULL, punctuation_marks=NULL
+             context=NULL, missing_reason=NULL, characters=NULL, words=NULL, distinct_words=NULL, nonempty_lines=NULL, document_units=NULL, theme=NULL, punctuation_marks=NULL, paragraph_blocks=NULL, mattr20=NULL
              WHERE id=? AND revoked_at IS NULL",
             [id.to_string()],
         )?;
@@ -317,4 +337,54 @@ fn count_words(input: &str) -> (usize, usize) {
         distinct.insert(token);
     }
     (words, distinct.len())
+}
+
+fn mattr(document: &str) -> Option<f64> {
+    const WIDTH: usize = 20;
+    let normalized = Zeroizing::new(document.to_lowercase());
+    let tokens: Vec<_> = normalized
+        .split(|character: char| !character.is_alphanumeric())
+        .filter(|token| !token.is_empty())
+        .collect();
+    if tokens.len() < WIDTH {
+        return None;
+    }
+    let windows = tokens.windows(WIDTH);
+    let denominator = windows.len() * WIDTH;
+    let unique: usize = windows
+        .map(|window| window.iter().collect::<HashSet<_>>().len())
+        .sum();
+    Some(unique as f64 / denominator as f64)
+}
+
+fn count_blocks(document: &str) -> u32 {
+    let mut previous = false;
+    let mut count = 0;
+    for line in document.lines() {
+        let occupied = !line.trim().is_empty();
+        count += u32::from(occupied && !previous);
+        previous = occupied;
+    }
+    count
+}
+
+#[cfg(test)]
+mod block_tests {
+    use super::{count_blocks, mattr};
+
+    #[test]
+    fn lexical_window_handles_short_and_repeated_forms() {
+        assert_eq!(mattr("curto"), None);
+        assert_eq!(mattr(&"Lua LUA lua ".repeat(7)), Some(0.05));
+        assert_eq!(
+            mattr(&(0..21).map(|i| i.to_string()).collect::<Vec<_>>().join(" ")),
+            Some(1.0)
+        );
+    }
+
+    #[test]
+    fn separates_blocks_only_at_blank_lines() {
+        assert_eq!(count_blocks("\r\nα\r\nbeta\r\n \t\r\ngama\n\n"), 2);
+        assert_eq!(count_blocks("um\ndois"), 1);
+    }
 }

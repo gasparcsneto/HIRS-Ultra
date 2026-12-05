@@ -1,7 +1,4 @@
-use std::{
-    fs,
-    os::unix::fs::{DirBuilderExt, PermissionsExt},
-};
+use std::{fs, os::unix::fs::PermissionsExt};
 
 use axum::{
     body::{Body, to_bytes},
@@ -12,6 +9,7 @@ use tempfile::TempDir;
 use tower::ServiceExt;
 
 use super::*;
+use crate::maintenance::{create_private_directory, private_test_root};
 
 const HOST: &str = "127.0.0.1:3000";
 const ORIGIN: &str = "http://127.0.0.1:3000";
@@ -100,7 +98,7 @@ fn sample() -> Value {
 
 #[tokio::test]
 async fn rejects_untrusted_requests_and_enforces_consent_version() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -179,7 +177,7 @@ fn accepts_only_canonical_https_origin_for_private_proxy() {
 
 #[tokio::test]
 async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let directory = root.path().join("data");
     let router = app(Store::open(&directory, &key()).unwrap(), &root);
     assert_eq!(
@@ -235,7 +233,7 @@ async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() 
         StatusCode::FORBIDDEN
     );
     let backup = root.path().join("backup");
-    fs::DirBuilder::new().mode(0o700).create(&backup).unwrap();
+    create_private_directory(&backup).unwrap();
     let backup_path = backup.join("hirs.sqlite3");
     assert!(Store::backup(&directory, &key(), &backup_path).is_err());
     assert!(!backup_path.exists());
@@ -292,7 +290,7 @@ async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() 
 
 #[tokio::test]
 async fn dchim_comparison_only_reads_synthetic_data() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -336,7 +334,7 @@ async fn dchim_comparison_only_reads_synthetic_data() {
 
 #[tokio::test]
 async fn atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -355,7 +353,7 @@ async fn atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows() {
 
 #[tokio::test]
 async fn dpe_requires_source_consent_and_never_exports_raw_text() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let directory = root.path().join("data");
     let router = app(Store::open(&directory, &key()).unwrap(), &root);
     let id = "32543c15-0634-47c7-bd8d-85fa896ac661";
@@ -429,7 +427,7 @@ async fn dpe_requires_source_consent_and_never_exports_raw_text() {
 
 #[tokio::test]
 async fn digital_import_preserves_absence_without_treating_it_as_zero() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -477,12 +475,9 @@ async fn digital_import_preserves_absence_without_treating_it_as_zero() {
 async fn database_upgrade_preserves_original_consent() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
 
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let directory = root.path().join("private");
-    fs::DirBuilder::new()
-        .mode(0o700)
-        .create(&directory)
-        .unwrap();
+    create_private_directory(&directory).unwrap();
     let path = directory.join("hirs.sqlite3");
     OpenOptions::new()
         .write(true)
@@ -514,7 +509,7 @@ async fn database_upgrade_preserves_original_consent() {
 
 #[tokio::test]
 async fn personal_records_require_separate_consent_and_are_locally_erasable() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let directory = root.path().join("data");
     let router = app(Store::open(&directory, &key()).unwrap(), &root);
     let reflection = json!({
@@ -595,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 8);
+    assert_eq!(review["records"].as_array().unwrap().len(), 13);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -630,7 +625,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
 
 #[tokio::test]
 async fn structured_sources_keep_only_counts_and_declared_theme() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -683,7 +678,7 @@ async fn structured_sources_keep_only_counts_and_declared_theme() {
 
 #[tokio::test]
 async fn investigation_plans_keep_authorization_and_consent_separate() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -763,19 +758,19 @@ async fn investigation_plans_keep_authorization_and_consent_separate() {
 
 #[test]
 fn restore_preserves_existing_destination_and_rejects_wrong_key() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let source = root.path().join("data");
     let target = root.path().join("restore");
     let copies = root.path().join("copies");
     for dir in [&target, &copies] {
-        fs::DirBuilder::new().mode(0o700).create(dir).unwrap();
+        create_private_directory(dir).unwrap();
     }
     let mut store = Store::open(&source, &key()).unwrap();
     store.consent(true).unwrap();
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 5);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 7);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -783,7 +778,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 5);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 7);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -792,12 +787,9 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
 fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
 
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let directory = root.path().join("v3");
-    fs::DirBuilder::new()
-        .mode(0o700)
-        .create(&directory)
-        .unwrap();
+    create_private_directory(&directory).unwrap();
     let path = directory.join("hirs.sqlite3");
     OpenOptions::new()
         .write(true)
@@ -831,7 +823,7 @@ fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
 
 #[tokio::test]
 async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let store = Store::open(&root.path().join("data"), &key()).unwrap();
     let router = router(
         Arc::new(store.into()),
@@ -882,7 +874,7 @@ async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes(
 
 #[tokio::test]
 async fn owner_login_requires_origin_and_clears_server_session_on_logout() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let store = Store::open(&root.path().join("data"), &key()).unwrap();
     let origin = "https://laboratorio.example";
     let app = router(
@@ -976,7 +968,7 @@ async fn owner_login_requires_origin_and_clears_server_session_on_logout() {
 
 #[tokio::test]
 async fn external_scores_require_personal_and_source_consent_and_follow_export_and_deletion() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let router = app(
         Store::open(&root.path().join("data"), &key()).unwrap(),
         &root,
@@ -1044,10 +1036,10 @@ async fn external_scores_require_personal_and_source_consent_and_follow_export_a
 
 #[test]
 fn recovery_rotates_only_the_access_secret_with_database_lock() {
-    let root = TempDir::new().unwrap();
+    let root = private_test_root();
     let dir = root.path().join("data");
     let key_dir = root.path().join("keys");
-    fs::DirBuilder::new().mode(0o700).create(&key_dir).unwrap();
+    create_private_directory(&key_dir).unwrap();
     let access = key_dir.join("access.key");
     let store = Store::open(&dir, &key()).unwrap();
     assert!(Store::recover_access(&dir, &key(), &access).is_err());
@@ -1059,5 +1051,238 @@ fn recovery_rotates_only_the_access_secret_with_database_lock() {
     Store::recover_access(&dir, &key(), &access).unwrap();
     let current = crate::auth::load_access(&access, &key()).unwrap();
     assert_ne!(*current, *previous);
-    assert_eq!(Store::check(&dir, &key()).unwrap(), 5);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 7);
+}
+
+#[tokio::test]
+async fn local_planner_uses_authorized_counts_and_keeps_stopped_sessions_out() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let endpoint = "/api/personal/planning";
+    let preferences = json!({"priority":"observacao","minutes":12,"effort":3});
+    assert_eq!(
+        local(&router, Method::POST, endpoint, preferences.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(plan["proposal"]["kind"], "observacao");
+    let id = "d4783050-9d08-4d43-9cd4-47db5b68304f";
+    let data =
+        json!({"id":id,"kind":"observacao","title":"observação sintética","planned_for":null});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/sessions", data)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_ne!(plan["proposal"]["kind"], "observacao");
+    let stop = format!("/api/personal/sessions/{id}/stop");
+    assert_eq!(
+        local(&router, Method::POST, &stop, json!("interrompida"))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let close = format!("/api/personal/sessions/{id}/close");
+    assert_eq!(
+        local(&router, Method::POST, &close, json!({})).await.0,
+        StatusCode::CONFLICT
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences).await;
+    assert_eq!(plan["coverage"][1]["stopped"], 1);
+    assert_eq!(plan["coverage"][1]["planned"], 0);
+    assert!(!plan.to_string().contains("observação sintética"));
+    let (_, limited) = local(
+        &router,
+        Method::POST,
+        endpoint,
+        json!({"minutes":1,"effort":1}),
+    )
+    .await;
+    assert!(limited["proposal"].is_null());
+}
+
+#[tokio::test]
+async fn professional_batch_rolls_back_when_one_record_has_invalid_fields() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let first = json!({"id":"43cab411-1872-4b58-a2a2-c72559a91f98","accepted":true,"consent_version":"1.0.0",
+        "result":{"instrument":"Instrumento sintético","edition":"teste","measure":"Contagem",
+        "reported_value":3.0,"unit":"unidades","assessed_on":"2026-01-30",
+        "professional_reference":"referência sintética"}});
+    let mut second = first.clone();
+    second["id"] = json!("d4783050-9d08-4d43-9cd4-47db5b68304f");
+    second["result"]["assessed_on"] = json!("2026-02-30");
+    let endpoint = "/api/personal/assessments/batch";
+    assert_eq!(
+        local(&router, Method::POST, endpoint, json!([first, second]))
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/assessments",
+            Value::Null
+        )
+        .await
+        .1,
+        json!([])
+    );
+    second["result"]["assessed_on"] = json!("2026-02-28");
+    let batch = json!([first, second]);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, batch.clone())
+            .await
+            .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, batch)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/assessments",
+            Value::Null
+        )
+        .await
+        .1
+        .as_array()
+        .unwrap()
+        .len(),
+        2
+    );
+}
+
+#[tokio::test]
+async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is_revoked() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let node = "/api/personal/evidence/rdoc-inibicao-resposta";
+    assert_eq!(
+        local(&router, Method::GET, node, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT,
+    );
+    let id = "43cab411-1872-4b58-a2a2-c72559a91f98";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Marca privada sintética ".repeat(10)}});
+    let (status, metrics) = local(&router, Method::POST, "/api/dpe/import", digital).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(metrics["mattr20"], 0.15);
+    let body = json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"source_id":id,
+        "method":"dpe","direction":"contraria","accepted":true});
+    let mut unaccepted = body.clone();
+    unaccepted["accepted"] = json!(false);
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", unaccepted)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    for _ in 0..2 {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                body.clone()
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"].as_array().unwrap().len(), 1);
+    assert_eq!(dossier["links"][0]["direction"], "contraria");
+    let (_, coverage) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(coverage[0]["node_id"], "rdoc-inibicao-resposta");
+    assert_eq!(coverage[0]["contrary"], 1);
+    assert_eq!(coverage[0]["contexts"], json!(["estudo"]));
+    assert_eq!(coverage[0]["methods"], json!(["dpe"]));
+    assert!(coverage[0]["active_revision"].as_bool().unwrap());
+
+    assert_eq!(dossier["links"][0]["observation"]["context"], "estudo");
+    assert_eq!(
+        dossier["judgment"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert!(!dossier.to_string().contains("Marca privada"));
+    let (_, plan) = local(
+        &router,
+        Method::POST,
+        "/api/personal/planning",
+        json!({"minutes":12,"effort":3,"node_id":"rdoc-inibicao-resposta"}),
+    )
+    .await;
+    assert_eq!(plan["focus"]["contrary"], 1);
+    assert_eq!(plan["proposal"]["kind"], "observacao");
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{id}/revoke"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"], json!([]));
+    assert_eq!(dossier["available"], json!([]));
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"], json!([]));
+    assert!(export["digital_sources"][0]["mattr20"].is_null());
 }
