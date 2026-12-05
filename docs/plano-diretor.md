@@ -1,0 +1,46 @@
+# Plano diretor
+
+O HIRS Ultra organiza perguntas e observações individuais ao longo do tempo.
+A unidade de análise futura pode ser uma resposta, sessão, evento ou série
+intraindividual, conforme a pergunta, o contexto e as condições de medida.
+
+| Catálogo | Meta de engenharia | Situação na Fase 0 |
+| --- | --- | --- |
+| Macrodomínios | 50 iniciais | 50 agrupamentos candidatos |
+| Subdomínios | Mais de 300 candidatos | Esquema disponível, curadoria pendente |
+| Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema disponível, curadoria pendente |
+| Indicadores | Mais de 10.000 potenciais | Esquema disponível, operacionalização pendente |
+| Instrumentos | Mais de 400 registros | Contrato disponível, catálogo científico vazio |
+| Itens | Banco potencial de 30.000 | Desenho de armazenamento pendente de licenças e curadoria |
+
+Essas quantidades descrevem o tamanho planejado dos catálogos. Os catálogos podem
+conter sobreposições, relações muitos-para-muitos, conceitos rivais e lacunas.
+A dimensionalidade de um modelo específico depende de dados, identificação,
+amostragem e evidência adequada ao uso.
+
+## Fronteiras dos módulos
+
+O manifesto [modules.json](../catalog/modules.json) atribui responsabilidades e
+estágio a CORE, ONTOLOGY, PSYCHOMETRICS, NUANCES, COGNITION, DIGITAL, LANGUAGE,
+BEHAVIOR, IDENTITY, EXPERIMENTS, GRAPH, BAYESIAN, DYNAMICS, CONTEXT, LONGITUDINAL,
+MULTIAGENT, VALIDATION, EVIDENCE, RESEARCH, ACADEMY, PRIVACY, AUDIT, REPORT e
+DASHBOARD. Um monólito modular implementa a fatia inicial, com contratos de
+catálogo, HTTP, persistência e apresentação. O Atlas começa como navegador de
+macrodomínios. Os módulos de grafo e identidade poderão acrescentar relações,
+origens e estados de revisão ao Atlas. Python valida os catálogos na CI. R e
+processos científicos em Python entram quando houver método, dependência e
+protocolo reproduzível que os justifiquem.
+
+## Roteiro
+
+| Fase | Entrega incremental | Critério de passagem |
+| --- | --- | --- |
+| 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
+| 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
+| 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
+| 3 · Modelos | Séries contextuais e longitudinais, estimativa probabilística, atrasos, autocorrelação e erro de medida | Simulação, recuperação de parâmetros, validação temporal e relatório de incerteza |
+| 4 · Integração | Multiagente supervisionado, Atlas em grafo e trilhas ampliadas da Academy | Revisões de privacidade, direitos, segurança, validade e supervisão |
+
+A ingestão de dados reais e a habilitação de itens dependem dos critérios de
+revisão documentados. As fases descrevem dependências técnicas e científicas, sem
+fixar datas de liberação.

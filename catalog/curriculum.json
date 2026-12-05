@@ -1,0 +1,9 @@
+[
+  {"name":"Psicometria multidimensional","practice":"Distinguir construto, indicador e instrumento. Verificar pressupostos de modelos fatoriais e de resposta ao item."},
+  {"name":"Psicologia diferencial","practice":"Comparar variação intraindividual e interindividual. Examinar a pertinência da população de referência."},
+  {"name":"Neuropsicologia","practice":"Reconhecer ameaças à interpretação de tarefas cognitivas, incluindo prática, fadiga, dispositivos e condições de aplicação."},
+  {"name":"Psicologia da personalidade","practice":"Separar traços, estados, facetas e comportamentos observáveis. Identificar sobreposições entre taxonomias."},
+  {"name":"Ciência comportamental computacional","practice":"Operacionalizar eventos e contexto. Auditar inferências obtidas de registros e simulações."},
+  {"name":"Estatística","practice":"Explorar incerteza, autocorrelação, dados ausentes e sensibilidade com séries sintéticas reproduzíveis."},
+  {"name":"Ética em pesquisa","practice":"Revisar autonomia, consentimento, restrições profissionais, privacidade e critérios de interrupção de um protocolo."}
+]

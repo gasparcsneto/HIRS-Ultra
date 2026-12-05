@@ -1,2 +1,69 @@
-# HIRS-Ultra
-Ultra-high-dimensional human identity research system integrating psychometrics, neuropsychology, computational behavioral science, artificial intelligence and longitudinal individual research.
+# HIRS Ultra
+
+O Human Identity Research System é um laboratório local de investigação individual
+voluntária, longitudinal, psicológica, psicométrica, neurocognitiva e
+comportamental. A Fase 0 entrega uma aplicação em português brasileiro com
+ontologia inicial, registro de instrumentos, HIRS Academy e um fluxo completo
+com uma tarefa sintética de contagem de figuras.
+
+A demonstração registra consentimento, calcula uma contagem descritiva,
+persiste a execução em SQLite com SQLCipher e apresenta a proveniência no
+relatório. O catálogo de instrumentos psicológicos começa vazio, à espera de
+fontes verificadas, revisão científica e autorização de uso.
+
+## Executar localmente
+
+Use Linux ou macOS com Rust (versão fixada em `rust-toolchain.toml`), Node.js
+22.12 ou superior, compilador C, `make`, Perl e OpenSSL CLI para gerar a chave.
+A biblioteca OpenSSL usada pelo SQLCipher é compilada com o servidor.
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+cargo build --locked
+```
+
+Escolha um diretório privado fora do checkout. O exemplo cria um banco descartável
+apenas para a demonstração. Guarde a mesma chave em um gerenciador de segredos
+privado se precisar reabrir o banco mais tarde.
+
+```sh
+export HIRS_DATA_DIR="$(mktemp -d)"
+export HIRS_DB_KEY="$(openssl rand -hex 32)"
+./target/debug/hirs-server
+```
+
+Acesse `http://127.0.0.1:3000` no computador que executa o servidor. Use
+`HIRS_PORT` para mudar a porta e ajuste o endereço no navegador. Para um iPhone,
+consulte o procedimento de acesso por HTTPS privado. O processo aceita somente
+conexões na interface de loopback. [Operação e privacidade](docs/privacidade-seguranca.md)
+
+## Verificação
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+python3 -m venv /tmp/hirs-catalog-venv
+/tmp/hirs-catalog-venv/bin/pip install -r tests/requirements.txt
+/tmp/hirs-catalog-venv/bin/python -m unittest discover -s tests -v
+(cd web && npx playwright install chromium webkit)
+npm --prefix web test
+```
+
+O teste de navegador usa o binário e a interface compilados, inicia um servidor
+de teste na porta 3419 e cria um banco temporário com chave aleatória. Em um
+Linux sem as bibliotecas dos navegadores, instale-as com
+`npx playwright install --with-deps chromium webkit`, conforme a distribuição.
+[Resultados da Fase 0](docs/verificacao-fase-0.md)
+
+## Documentação
+
+- Escopo, módulos e roteiro. [Plano diretor](docs/plano-diretor.md)
+- Decisões sobre coleta, evidência e critérios de avanço. [Protocolo científico e validação](docs/protocolo-cientifico.md)
+- Ontologia, registro de instrumentos e contratos da API. [Modelo de dados](docs/modelo-de-dados.md)
+- Pontuação descritiva e modelos de pesquisa previstos. [Modelos matemáticos](docs/modelos-matematicos.md)
+- Papéis, permissões e revisão. [Arquitetura multiagente](docs/arquitetura-ia.md)
+- Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)
+- Trilha acadêmica e critérios de conclusão. [HIRS Academy](docs/academy.md)
+- Regras para contribuidores e agentes. [AGENTS.md](AGENTS.md)

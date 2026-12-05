@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "instruments": [],
+  "development_fixtures": [
+    {
+      "id": "contagem-figuras",
+      "version": "1.0.0",
+      "name": "Contagem de figuras",
+      "source": "catalog/registry.json, tarefa original da Fase 0",
+      "construct_ids": [],
+      "language": "pt-BR",
+      "population": null,
+      "license": "CC0-1.0",
+      "brazilian_validation": {"status": "nao_avaliada", "evidence": []},
+      "satepsi": {"status": "nao_aplicavel", "checked_on": null, "source": null},
+      "administration": {"status": "somente_desenvolvimento", "restrictions": "Exercício autorizado apenas para testar o fluxo com dados sintéticos. Nenhuma inferência psicológica."},
+      "scoring": {"method": "contagem_exata", "version": "1.0.0", "uncertainty": "Sem estimativa de erro de medida. O total descreve somente as respostas desta execução."}
+    }
+  ]
+}

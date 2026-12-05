@@ -1,0 +1,24 @@
+# HIRS Academy
+
+A trilha segue as sete áreas em [curriculum.json](../catalog/curriculum.json),
+publicadas na interface em português brasileiro.
+
+1. **Psicometria multidimensional.** Mapeie a diferença entre construto,
+   indicador e instrumento. Examine as condições para modelagem fatorial e
+   calibração de itens.
+2. **Psicologia diferencial.** Compare diferenças entre pessoas com mudanças
+   ao longo do tempo no mesmo indivíduo. Identifique a população de referência.
+3. **Neuropsicologia.** Examine instrução, fadiga, prática, tempo de resposta,
+   dispositivo e condições de aplicação em tarefas cognitivas.
+4. **Psicologia da personalidade.** Compare estados, traços, facetas e
+   comportamentos. Anote conceitos sobrepostos e taxonomias concorrentes.
+5. **Ciência comportamental computacional.** Construa um protocolo observacional
+   reproduzível e audite as inferências a partir de sinais e contextos.
+6. **Estatística.** Simule uma série, observe autocorrelação e perdas, compare
+   estimativas e descreva incerteza e sensibilidade.
+7. **Ética em pesquisa.** Documente autonomia, consentimento, condições de
+   interrupção, licenças e privacidade em um protocolo de demonstração.
+
+O exercício final previsto é redigir um pré-registro sintético e explicar
+quais resultados poderiam refutar sua hipótese. Atividades futuras e
+bibliografia específica dependem de curadoria e conferência das fontes.
