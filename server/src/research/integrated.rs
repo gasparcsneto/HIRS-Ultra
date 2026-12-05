@@ -66,11 +66,13 @@ struct Design {
     rates: [f64; 2],
     loading: [f64; 2],
     transient_variance: f64,
+    offsets: [f64; 2],
 }
 const ANCHORED: Design = Design {
     rates: RATE,
     loading: LOADING,
     transient_variance: STATE_VAR,
+    offsets: OFFSET,
 };
 
 struct Filter {
@@ -102,7 +104,7 @@ impl Filter {
         for (method, observation) in row.observations.iter().enumerate() {
             let Some(value) = observation else { continue };
             let loading = Vector2::new(1.0, self.design.loading[method]);
-            let error = value - OFFSET[method] - loading.dot(&self.mean);
+            let error = value - self.design.offsets[method] - loading.dot(&self.mean);
             let direction = self.covariance * loading;
             let variance = loading.dot(&direction) + NOISE[method].powi(2);
             score -= 0.5 * ((TAU * variance).ln() + error.powi(2) / variance);
@@ -117,13 +119,23 @@ impl Filter {
 const RATE_GRID: [f64; 6] = [0.12, 0.22, 0.35, 0.58, 0.86, 1.1];
 
 fn estimate_rates(training: &[Row], loading: [f64; 2]) -> Design {
+    estimate_rates_for(
+        training,
+        Design {
+            loading,
+            ..ANCHORED
+        },
+    )
+    .1
+}
+
+fn estimate_rates_for(training: &[Row], base: Design) -> (f64, Design) {
     let mut best = (f64::NEG_INFINITY, ANCHORED);
     for first in RATE_GRID {
         for second in RATE_GRID {
             let design = Design {
                 rates: [first, second],
-                loading,
-                ..ANCHORED
+                ..base
             };
             let mut filter = Filter::new(design);
             let score = training
@@ -141,7 +153,7 @@ fn estimate_rates(training: &[Row], loading: [f64; 2]) -> Design {
             }
         }
     }
-    best.1
+    best
 }
 
 #[derive(Serialize)]
@@ -534,6 +546,70 @@ pub struct LoadingReport {
     version: &'static str,
     evidence: &'static str,
     trials: Vec<LoadTrial>,
+    method_offset_trials: Vec<OffsetTrial>,
+}
+
+#[derive(Serialize)]
+struct OffsetTrial {
+    seed: u64,
+    simulated_offset: f64,
+    paired_support: usize,
+    estimated_offset: Option<f64>,
+    rates: Option<[f64; 2]>,
+    holdout_gain: Option<f64>,
+    decision: &'static str,
+}
+
+fn compare_offset(seed: u64, simulated_offset: f64, rows: &[Row]) -> OffsetTrial {
+    let (training, holdout) = rows.split_at(TRAIN);
+    let paired_support = training
+        .iter()
+        .filter(|row| row.observations.iter().all(Option::is_some))
+        .count();
+    let mut trial = OffsetTrial {
+        seed,
+        simulated_offset,
+        paired_support,
+        estimated_offset: None,
+        rates: None,
+        holdout_gain: None,
+        decision: "abstencao_sem_metodos_pareados",
+    };
+    let paired_per_context = |context| {
+        training
+            .iter()
+            .filter(|row| row.context == context && row.observations.iter().all(Option::is_some))
+            .count()
+    };
+    if (0..2).any(|context| paired_per_context(context) < 25) {
+        return trial;
+    }
+    let (_, fitted) = (0..=8)
+        .map(|i| {
+            let offset = -0.1 + 0.15 * f64::from(i);
+            let (score, design) = estimate_rates_for(
+                training,
+                Design {
+                    offsets: [0.0, offset],
+                    ..ANCHORED
+                },
+            );
+            (score - 0.5 * ((offset - OFFSET[1]) / 0.5).powi(2), design)
+        })
+        .max_by(|a, b| a.0.total_cmp(&b.0))
+        .expect("grade de viés de método");
+    let reference = estimate_rates(training, ANCHORED.loading);
+    let gain = fit("intercepto_estimado", fitted, training, holdout).predictive_log_score
+        - fit("intercepto_ancorado", reference, training, holdout).predictive_log_score;
+    trial.estimated_offset = Some(fitted.offsets[1]);
+    trial.rates = Some(fitted.rates);
+    trial.holdout_gain = Some(gain);
+    trial.decision = if gain > 0.002 {
+        "ganho_condicional"
+    } else {
+        "abstencao_ganho_instavel"
+    };
+    trial
 }
 
 pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
@@ -555,15 +631,52 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.0.0",
+        version: "1.1.0",
         evidence: "simulacao",
         trials,
+        method_offset_trials: [0.3, 0.8]
+            .into_iter()
+            .flat_map(|offset| {
+                [31, 84, 210].map(|seed| {
+                    let mut rows = simulate(seed, RATE, true, 0.4);
+                    for row in &mut rows {
+                        row.observations[1] = if seed == 210 {
+                            None
+                        } else {
+                            row.observations[1].map(|value| value + offset - OFFSET[1])
+                        };
+                    }
+                    compare_offset(seed, offset, &rows)
+                })
+            })
+            .collect(),
     }
 });
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn method_offset_is_training_only_and_requires_paired_methods() {
+        let mut rows = simulate(84, RATE, true, 0.4);
+        for row in &mut rows {
+            row.observations[1] = row.observations[1].map(|value| value + 0.5);
+        }
+        let first = compare_offset(84, 0.8, &rows);
+        assert!((first.estimated_offset.unwrap() - 0.8).abs() < 0.16);
+        for row in &mut rows[TRAIN..] {
+            row.observations[1] = row.observations[1].map(|value| value - 1.0);
+        }
+        let changed = compare_offset(84, 0.8, &rows);
+        assert_eq!(first.estimated_offset, changed.estimated_offset);
+        assert_eq!(first.rates, changed.rates);
+        assert_ne!(first.holdout_gain, changed.holdout_gain);
+        for row in &mut rows {
+            row.observations[1] = None;
+        }
+        assert!(compare_offset(84, 0.8, &rows).estimated_offset.is_none());
+    }
 
     #[test]
     fn interval_ablation_uses_only_training_time_scale_and_abstains_on_uniform_time() {

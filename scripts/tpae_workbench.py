@@ -213,11 +213,18 @@ def status(data, allowed):
     }
 
 
+def handoff(data, allowed):
+    stage = authorized(data["manifest"], allowed)["stage"]
+    if stage not in INPUTS:
+        raise ValueError("a próxima revisão exige um protocolo humano externo à bancada")
+    return package(data, stage)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     operations = parser.add_subparsers(dest="operation", required=True)
     operations.add_parser("fingerprint").add_argument("source", type=Path)
-    for name in ("init", "request", "record", "compare", "receipts", "status"):
+    for name in ("init", "request", "record", "compare", "receipts", "status", "handoff"):
         command = operations.add_parser(name)
         command.add_argument("case", type=Path)
         if name == "init":
@@ -226,7 +233,7 @@ def main():
         elif name in {"request", "record"}:
             command.add_argument("stage", choices=INPUTS)
             command.add_argument("path", type=Path)
-        elif name in {"compare", "receipts", "status"}:
+        elif name in {"compare", "receipts", "status", "handoff"}:
             command.add_argument("path", type=Path)
     args = parser.parse_args()
     try:
@@ -248,6 +255,8 @@ def main():
                 write(args.path, data["manifest"], create=True)
             elif args.operation == "status":
                 write(args.path, status(data, allowed), create=True)
+            elif args.operation == "handoff":
+                write(args.path, handoff(data, allowed), create=True)
             else:
                 drafts = data["artifacts"]
                 if not {"direta_a", "direta_b"}.issubset(drafts):

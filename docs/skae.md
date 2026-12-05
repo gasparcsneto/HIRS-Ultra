@@ -86,3 +86,11 @@ instrumentos únicos ainda depende da reconciliação entre edições
 e catálogos. Os registros novos são bibliográficos e seguem
 para revisão de edição, direitos e adequação à finalidade.
 [NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [PhenX](https://phenxtoolkit.org/protocols)
+
+Na expansão 1.3.0 as quatro tarefas do PsyToolkit são registros por
+versão e preservam o identificador da família. O SIRE passa a 15
+dossiês e o SKAE carrega 195 registros após conciliar o candidato
+Johnson 120 entre os dois índices pela fonte e pelos construtos.
+O Johnson 120, o Maples 120 e a forma de Goldberg de 300 itens
+mantêm rastros distintos. A meta de 200 instrumentos distintos
+segue pendente. [Biblioteca PsyToolkit](https://www.psytoolkit.org/experiment-library/) · [Prontidão instrumental](prontidao-instrumental.md)

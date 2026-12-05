@@ -1,16 +1,27 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.1",
   "reviewed_on": "2026-12-05",
   "dossiers": [
     {
       "id": "ipip-bffm-50-en",
       "edition": "IPIP de 50 itens em inglês",
-      "references": [],
+      "references": [
+        {
+          "title": "Consistência interna e validade concorrente dos marcadores IPIP na Escócia.",
+          "url": "https://doi.org/10.1016/j.paid.2005.01.011",
+          "doi": "10.1016/j.paid.2005.01.011"
+        },
+        {
+          "title": "Magalhães (2016). Escalas de Estilos Interpessoais: evidências de validade convergente. Uso da forma brasileira de 50 itens atribuída a Brockveld.",
+          "url": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf",
+          "doi": "10.15689/ap.2016.1503.08"
+        }
+      ],
       "fields": {
         "pt_br": {
           "status": "pendente",
-          "detail": "A tradução brasileira listada no IPIP ainda precisa de revisão para o uso pretendido.",
-          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+          "detail": "O IPIP lista Pontarolo para 50 itens e Brockveld para 100. Magalhães (2016) relata uso de 50 itens da adaptação de Brockveld. A correspondência entre as traduções, o formulário aplicado e a chave precisa de revisão.",
+          "source": "https://ipip.ori.org/newItemTranslations.htm"
         },
         "reproduction": {
           "status": "confirmado",
@@ -24,13 +35,13 @@
         },
         "validity": {
           "status": "pendente",
-          "detail": "A evidência disponível ainda precisa ser reconciliada com a edição e o uso pretendidos.",
-          "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+          "detail": "Magalhães (2016, p. 355) relata estrutura de cinco fatores como dado secundário do estudo de estilos interpessoais com 848 adultos do Sul e Nordeste. A adequação à edição operacional e à interpretação individual precisa de revisão.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
-          "source": null
+          "detail": "Magalhães (2016, p. 355) relata alfas de 0,76 a 0,84 para os domínios na amostra avaliada. Faltam verificação da precisão e estabilidade para a edição e o uso individual pretendidos.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "population_norms": {
           "status": "pendente",
@@ -49,8 +60,8 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
-          "source": null
+          "detail": "A pesquisa incluiu coleta presencial e on-line. Falta confirmar equivalência entre modos e com a apresentação digital pretendida no HIRS.",
+          "source": "https://pepsic.bvsalud.org/pdf/avp/v15n3/09.pdf"
         },
         "psychologist": {
           "status": "pendente",
@@ -135,13 +146,13 @@
       "fields": {
         "pt_br": {
           "status": "pendente",
-          "detail": "Seleção de edição brasileira pendente.",
-          "source": "https://doi.org/10.1016/j.intell.2014.01.004"
+          "detail": "O projeto lista material verbal em português brasileiro. A edição e a composição da forma curta ICAR para a finalidade ainda requerem verificação.",
+          "source": "https://sms.statistik.tu-dortmund.de/en/research/projects/completed-research-projects/international-cognitive-ability-resource-icar/"
         },
         "reproduction": {
-          "status": "confirmado",
-          "detail": "A publicação inicial estuda quatro tipos de itens. A edição, a chave permitida, o formato de aplicação e a evidência brasileira precisam ser revisados em conjunto.",
-          "source": "https://revelle.net/"
+          "status": "pendente",
+          "detail": "O projeto original e o corpus mantido em Dortmund exigem distinguir a edição e a licença. Os termos da versão operacional do HIRS não estão resolvidos.",
+          "source": "https://sms.statistik.tu-dortmund.de/en/research/projects/completed-research-projects/international-cognitive-ability-resource-icar/"
         },
         "scoring": {
           "status": "pendente",
@@ -196,9 +207,9 @@
           "source": "https://www.psytoolkit.org/experiment-library/"
         },
         "reproduction": {
-          "status": "restrito",
-          "detail": "A biblioteca contém tarefas de origens diversas. Direitos, equivalência no navegador e evidências precisam ser examinados tarefa a tarefa.",
-          "source": "https://us.psytoolkit.org/copyright.html"
+          "status": "pendente",
+          "detail": "A FAQ distingue uso acadêmico e autorização escrita para fora desse escopo. A licença do código, dos estímulos e a modalidade local precisam de confirmação por tarefa.",
+          "source": "https://www.psytoolkit.org/faq.html"
         },
         "scoring": {
           "status": "pendente",
@@ -232,8 +243,8 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "A equivalência precisa ser demonstrada para o modo de administração do HIRS.",
-          "source": null
+          "detail": "As tarefas da biblioteca especificam procedimentos e saídas. Confirme a edição, estímulos, latência do dispositivo e equivalência entre teclado e toque antes de uso individual.",
+          "source": "https://www.psytoolkit.org/experiment-library/stroop.html"
         },
         "psychologist": {
           "status": "pendente",
@@ -836,6 +847,147 @@
           "status": "pendente",
           "detail": "Revisão qualificada dos limites da finalidade e das condições de habilitação.",
           "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "ipip-neo-120-johnson",
+      "edition": "IPIP-NEO-120 de Johnson (2014)",
+      "references": [
+        {
+          "title": "Desenvolvimento da forma de 120 itens de Johnson.",
+          "url": "https://doi.org/10.1016/j.jrp.2014.05.003",
+          "doi": "10.1016/j.jrp.2014.05.003"
+        },
+        {
+          "title": "Uso de uma forma de 120 itens em estudo brasileiro de extração de personalidade.",
+          "url": "https://www.ppgia.pucpr.br/pt/arquivos/mestrado/dissertacoes/2016/Aldo_Dissertacao.pdf",
+          "doi": null
+        },
+        {
+          "title": "Estrutura fatorial da forma de Johnson em amostra dos Estados Unidos.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33574954/",
+          "doi": "10.5964/ejop.v15i2.1671"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Uma dissertação da PUCPR documenta uso de formulário em português brasileiro. Há ainda tradução voluntária em plataforma aberta. A correspondência dos formulários com a chave de Johnson, a licença da redação traduzida e a evidência brasileira para a finalidade precisam de revisão.",
+          "source": "https://www.ppgia.pucpr.br/pt/arquivos/mestrado/dissertacoes/2016/Aldo_Dissertacao.pdf"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "O IPIP declara em domínio público o material original de sua coletânea. A condição específica da redação traduzida permanece em revisão.",
+          "source": "https://ipip.ori.org/newPermission.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Chave original publicada para esta edição. As chaves da forma de Maples e da edição comercial são independentes.",
+          "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A literatura original é rastreável. Confira a estrutura, a precisão e a interpretação para a edição brasileira e a finalidade individual.",
+          "source": "https://doi.org/10.1016/j.jrp.2014.05.003"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A confiabilidade publicada em outros contextos não certifica a forma brasileira. Falta cotejar os resultados por domínio e faceta.",
+          "source": "https://doi.org/10.1016/j.jrp.2014.05.003"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Se a finalidade descritiva dispensar normas, vincule justificativa científica e revisão profissional. Normas estrangeiras não se transferem ao uso brasileiro.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Avaliação da finalidade, edição, modalidade e consentimento ainda pendente.",
+          "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Verificação brasileira da edição e da modalidade pelo responsável habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O estudo on-line original não estabelece equivalência do formulário brasileiro no navegador HIRS.",
+          "source": "https://doi.org/10.1016/j.jrp.2014.05.003"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar o escopo e o enquadramento antes da aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      }
+    },
+    {
+      "id": "ipip-neo-300-goldberg",
+      "edition": "IPIP-NEO-300 de Goldberg, administração on-line de Johnson",
+      "references": [
+        {
+          "title": "Estudo de qualidade de protocolos na aplicação on-line do inventário.",
+          "url": "https://doi.org/10.1016/j.jrp.2005.08.007",
+          "doi": "10.1016/j.jrp.2005.08.007"
+        },
+        {
+          "title": "Comparação das versões de 300 e 120 itens e do NEO PI-R comercial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24932643/",
+          "doi": "10.1037/pas0000004"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Oferta traduzida por terceiros localizada em português; o idioma, a correspondência da edição e a validade em amostra brasileira ainda requerem verificação.",
+          "source": "https://ipipneo.com/pt/about"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "O IPIP declara em domínio público o material original de sua coletânea. A condição específica da redação traduzida permanece em revisão.",
+          "source": "https://ipip.ori.org/newPermission.htm"
+        },
+        "scoring": {
+          "status": "confirmado",
+          "detail": "Chave original publicada para esta edição. As chaves da forma de Maples e da edição comercial são independentes.",
+          "source": "https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A literatura original é rastreável. Confira a estrutura, a precisão e a interpretação para a edição brasileira e a finalidade individual.",
+          "source": "https://doi.org/10.1016/j.jrp.2005.08.007"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A confiabilidade publicada em outros contextos não certifica a forma brasileira. Falta cotejar os resultados por domínio e faceta.",
+          "source": "https://doi.org/10.1016/j.jrp.2005.08.007"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Se a finalidade descritiva dispensar normas, vincule justificativa científica e revisão profissional. Normas estrangeiras não se transferem ao uso brasileiro.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Avaliação da finalidade, edição, modalidade e consentimento ainda pendente.",
+          "source": "https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Verificação brasileira da edição e da modalidade pelo responsável habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O estudo on-line original não estabelece equivalência do formulário brasileiro no navegador HIRS.",
+          "source": "https://doi.org/10.1016/j.jrp.2005.08.007"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar o escopo e o enquadramento antes da aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
         }
       }
     }

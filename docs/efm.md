@@ -75,3 +75,16 @@ dossiê, mas o novo relatório abreviava a frase usada para
 identificar a atribuição. A interface recuperou a marcação
 explícita como interpretação registrada e o teste confere
 também a justificativa do ASIE.
+
+## Prontidão instrumental no PR #18
+
+O preflight encontrou rótulos do CAT repetidos nas três sementes. O
+teste passou a localizar os resultados no painel da semente aberta.
+Os eventos remotos do primeiro SHA detectaram, em WebKit móvel,
+393 px de largura rolável num viewport de 390 px com as curvas
+politômicas abertas. A tabela agora distribui as colunas dentro do
+painel e quebra rótulos longos. O teste continua a exigir que a
+página caiba na janela e confere a tabela em uma largura de 320 px.
+O incidente foi classificado como regressão com uma tentativa de
+remediação reservada.
+[Push original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47578205192) · [PR original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47578222071)

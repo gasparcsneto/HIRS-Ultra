@@ -1,9 +1,12 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.1",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
-      "doi": []
+      "doi": [
+        "10.1016/j.paid.2005.01.011",
+        "10.15689/ap.2016.1503.08"
+      ]
     },
     "hexaco-60-ptbr": {
       "query": "HEXACO-60 Brazilian Portuguese validation psychometric",
@@ -76,6 +79,20 @@
       "doi": [
         "10.1590/1413-8271202530e277758",
         "10.1037/pas0001193"
+      ]
+    },
+    "ipip-neo-120-johnson": {
+      "query": "IPIP-NEO-120 de Johnson (2014) Brazilian Portuguese translation psychometric validity",
+      "doi": [
+        "10.1016/j.jrp.2014.05.003",
+        "10.5964/ejop.v15i2.1671"
+      ]
+    },
+    "ipip-neo-300-goldberg": {
+      "query": "IPIP-NEO-300 de Goldberg, administração on-line de Johnson Brazilian Portuguese translation psychometric validity",
+      "doi": [
+        "10.1016/j.jrp.2005.08.007",
+        "10.1037/pas0000004"
       ]
     }
   }

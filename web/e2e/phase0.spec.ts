@@ -108,6 +108,18 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   await page.getByRole('button', { name: 'Executar demonstração psicométrica' }).click()
   await expect(page.getByText('IRT de dois parâmetros e análise de itens', { exact: true })).toBeVisible()
   await expect(page.getByText('O banco sintético sem variação gerou abstenção por falta de suporte.')).toBeVisible()
+  await page.getByRole('button', { name: 'Executar ensaio politômico' }).click()
+  await page.getByText('Modelo de respostas graduadas (GRM) · Semente 47', { exact: true }).click()
+  await expect(page.getByRole('img', { name: /Probabilidade das categorias/ })).toBeVisible()
+  const viewport = page.viewportSize()!
+  await page.setViewportSize({ width: 320, height: viewport.height })
+  const probabilities = page.getByRole('table', { name: 'Probabilidades e informação do item em três pontos' })
+  expect(await probabilities.evaluate((table) => {
+    const panel = table.closest('.panel')!
+    return table.scrollWidth <= table.clientWidth &&
+      table.getBoundingClientRect().right <= panel.getBoundingClientRect().right
+  })).toBe(true)
+  await page.setViewportSize(viewport)
   await page.getByRole('button', { name: 'Consultar modelo integrado' }).click()
   await page.getByText('Sem suporte contextual', { exact: true }).click()
   await expect(page.getByText('Semente 19 · Abstenção', { exact: true })).toBeVisible()
@@ -305,6 +317,12 @@ test('compara escolhas de planejamento e abstenção na calibração', async ({ 
   await expect(page.getByText('Ensaio interrompido a pedido do participante.')).toBeVisible()
   await page.getByRole('combobox', { name: 'Preferência e orçamento' }).selectOption('tempo_insuficiente')
   await expect(page.getByText('Nenhuma atividade elegível', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Executar comparação adaptativa sintética' }).click()
+  const seedLabel = page.getByText('Simulação com 192 pessoas · Semente 47', { exact: true })
+  const seedResult = page.locator('details').filter({ has: seedLabel })
+  await seedLabel.click()
+  await expect(seedResult.getByText('Adaptativa por informação de Fisher', { exact: true })).toBeVisible()
+  await expect(seedResult.getByText('Fixa com 15 itens', { exact: true })).toBeVisible()
   await visit(page, 'Comparação de modelos')
   await page.getByRole('button', { name: 'Consultar diagnóstico de calibração' }).click()
   await expect(page.getByText('Postos da calibração em cinco classes', { exact: false })).toBeVisible()
@@ -360,6 +378,7 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
   await page.getByLabel('Tempo por sessão em minutos').fill('12')
   await page.getByLabel('Fuso do orçamento diário').selectOption('-180')
+  await page.getByLabel('Fuso horário IANA').fill('America/Sao_Paulo')
   await page.getByRole('checkbox', { name: 'Observação descritiva' }).uncheck()
   await page.getByLabel('Temporalidade').selectOption('longitudinal')
   await page.getByLabel('Intervalo mínimo em dias').fill('14')
@@ -392,7 +411,10 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await expect(page.getByText(/50 macrodomínios\. Áreas/)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Temporalidade e discordâncias' })).toBeVisible()
   const response = await request.get('/api/personal/hmaa?scope=' + scope)
-  expect((await response.json()).settings.temporality).toEqual({ mode: 'longitudinal', interval_days: 14 })
+  const settings = (await response.json()).settings
+  expect(settings.temporality).toEqual({ mode: 'longitudinal', interval_days: 14 })
+  expect(settings.time_zone).toBe('America/Sao_Paulo')
+  expect(settings.utc_offset_minutes).toBe(-180)
   await page.getByRole('link', { name: 'Inibição de resposta (RDoC)', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
   await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue('rdoc-inibicao-resposta')

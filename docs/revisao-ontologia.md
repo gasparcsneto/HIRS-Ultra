@@ -55,3 +55,15 @@ rubrica perceptiva do RDoC foram detalhadas como candidatas. Esse
 desdobramento não demonstra independência psicométrica. A janela do
 indicador de comparação visual pertence à edição citada no manual.
 [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [HealthMeasures](https://healthmeasures.net/promis-basics/promis-domains/) · [PhenX](https://phenxtoolkit.org/protocols)
+
+A edição 0.12.0 acrescenta dois subdomínios e sete características
+candidatas de educação e trabalho do capítulo d8 da CIF. Os
+indicadores novos são diferenças de latência nos protocolos Stroop
+e Flanker. Eles permanecem vinculados aos protocolos e ao contexto
+de observação. O lote preserva as edições anteriores e eleva o Atlas
+a **50 macrodomínios, 56 subdomínios, 309 características e 14
+indicadores candidatos**. A verificação estrutural do lote retornou
+11 novas revisões e nenhuma nova sobreposição declarada. As metas
+intermediárias de 100 subdomínios, 500 características, 1.000
+indicadores e 200 instrumentos distintos continuam abertas.
+[CIF](https://iris.who.int/bitstream/handle/10665/42407/9241545429-eng.pdf) · [Stroop](https://www.psytoolkit.org/experiment-library/stroop.html) · [Flanker](https://www.psytoolkit.org/experiment-library/flanker.html)

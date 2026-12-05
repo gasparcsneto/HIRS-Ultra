@@ -65,6 +65,7 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/research/asie-demo", get(asie_demo))
         .route("/research/integrated-demo", get(integrated_demo))
         .route("/research/hpcl-demo", get(hpcl_demo))
+        .route("/research/polytomous-demo", get(polytomous_demo))
         .route("/research/context-loading-demo", get(context_loading_demo))
         .route("/research/multivariate-demo", get(multivariate_demo))
         .route("/research/multilevel-demo", get(multilevel_demo))
@@ -594,6 +595,10 @@ async fn context_loading_demo() -> Json<&'static crate::research::integrated::Lo
 
 async fn hpcl_demo() -> Json<&'static crate::research::hpcl::Report> {
     Json(&crate::research::hpcl::REPORT)
+}
+
+async fn polytomous_demo() -> Json<&'static crate::research::hpcl::polytomous::Report> {
+    Json(&crate::research::hpcl::polytomous::REPORT)
 }
 
 async fn integrated_demo() -> Json<&'static crate::research::integrated::Report> {

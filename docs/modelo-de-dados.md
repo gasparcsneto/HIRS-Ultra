@@ -162,3 +162,8 @@ abertura da atividade HMAA e preserva os minutos estimados.
 A exportação 1.9.0 também inclui o deslocamento UTC configurado
 e a conferência por item da demonstração de formas para a edição
 cuja regra ainda estiver disponível.
+
+A exportação 1.10.0 acrescenta `assessment.plan.settings.time_zone`.
+O campo opcional guarda um nome IANA. Planos anteriores são lidos
+com `null` e mantêm `utc_offset_minutes`. O esquema SQLCipher
+permanece em 10 e o JSON existente é compatível.

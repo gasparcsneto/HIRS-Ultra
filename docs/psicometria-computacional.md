@@ -52,7 +52,7 @@ e o DCHIM compara séries sintéticas. Parâmetros de instrumentos
 só podem atravessar essas fronteiras após autorização, adequação
 ao desenho e validação da versão pertinente.
 
-MIRT, modelos politômicos, EFA, CFA, SEM, ESEM, generalizabilidade,
+MIRT, EFA, CFA, SEM, ESEM, generalizabilidade,
 calibração bayesiana conjunta, redes psicométricas e modelos
 idiográficos continuam no roteiro. A testagem adaptativa depende
 de um banco calibrado, desenho de medição e análises de erro,
@@ -94,9 +94,8 @@ dificuldades e entre 0,058 e 0,106 para discriminações. O Brier
 fora da amostra foi inferior ao de Rasch nas quatro sementes.
 O ômega variou de 0,828 a 0,839 no ensaio contínuo. As verificações
 sintéticas cobrem gradientes, estabilidade da grade, recuperação
-e abstenção. O Graded Response Model, Partial Credit Model,
-análise fatorial confirmatória, MIRT, DIF com invariância e
-calibração bayesiana mais ampla permanecem etapas posteriores.
+e abstenção. Análise fatorial confirmatória, MIRT, DIF com invariância e
+calibração bayesiana conjunta permanecem etapas posteriores.
 
 Para comparar o relatório sintético de `GET /api/research/hpcl-demo`
 com SciPy e NumPy em uma instalação com esses pacotes, salve o
@@ -114,3 +113,77 @@ A execução com NumPy 2.3.5 e SciPy 1.17.0 observou diferenças
 máximas de 2,34 × 10⁻⁶ nos interceptos e log-discriminações
 e 1,11 × 10⁻¹⁵ no ômega. As tolerâncias do comparador são
 10⁻⁴ e 10⁻⁸, respectivamente.
+
+## Respostas politômicas e CAT sintético
+
+Em **Comparação de modelos**, o ensaio politômico mostra curvas de
+categoria, a frequências no treino,
+informação e perda logarítmica preditiva. O GRM usa probabilidades
+acumuladas (P(Y≥k|θ) = σ(a(θ-b_k))) e obtém as categorias pelas
+diferenças entre acumuladas. Exige limiares ordenados. PCM e GPCM
+usam softmax com logitos (a Σ_{s≤k}(θ-b_s)) e logito zero para
+a primeira categoria. O PCM fixa (a=1). O GPCM admite passos
+cruzados, como no cenário simulado.
+
+A habilidade de treino é conhecida no simulador, o que fixa origem
+e escala. As discriminações são positivas. Cada família se ajusta
+com verossimilhança condicional, usando 80 respostas em cada
+um de 41 pontos fixos e três sementes. A busca se abstém por
+categoria sem suporte, solução perto das fronteiras ou limite
+de iterações. A avaliação usa 500 respostas novas por ajuste,
+em habilidades sintéticas normais, e compara a perda com um item
+fixo da mesma família. Esse desenho testa a recuperação com
+âncoras conhecidas. A calibração conjunta de itens e pessoas
+requer outro desenho e outra análise de identificabilidade.
+
+A informação do item é (Σ_k P'_k(θ)^2/P_k(θ)). A informação
+do teste soma as informações dos itens sob independência condicional.
+Com prior normal padrão em uma grade de 61 pontos, a média e os
+quantis posteriores produzem a estimativa EAP e um intervalo de 90%.
+O erro-padrão de medição (1/√I(θ)) usa a informação no EAP.
+O desvio-padrão posterior incorpora o prior.
+
+A demonstração acessível em **Avaliações modulares → Planejamento
+de investigação** usa um banco sintético de 15 itens GPCM com três
+grupos de conteúdo. Compara duas baterias fixas de 6 e 15 itens,
+seleção por informação no EAP e seleção por redução esperada da
+variância posterior após todas as respostas possíveis. As quatro
+estratégias usam as mesmas 192 pessoas e respostas potenciais por
+semente. As adaptativas cobrem os três grupos e param após pelo menos
+quatro itens quando o desvio-padrão posterior chega a 0,48, ou ao
+atingir o limite de 12 itens. O painel é separado do plano pessoal
+e do motor de elegibilidade. Os parâmetros do banco vêm do
+simulador. Aplicação em instrumento real exige banco autorizado,
+calibração, adequação à população e investigação própria de
+exposição, cobertura e precisão.
+
+O comparador independente usa SciPy com BFGS e diferenças finitas
+para ajustar os itens e NumPy para recalcular a distribuição posterior
+das trajetórias. Salve o JSON sintético de
+`GET /api/research/polytomous-demo` em uma pasta privada e execute:
+
+```sh
+python3 scripts/compare_polytomous.py /pasta/privada/polytomous-demo.json
+```
+
+Os nove ajustes convergiram. O maior erro absoluto de recuperação
+foi 0,125 nos passos ou na discriminação, e a perda preditiva foi
+menor que a referência fixa nos nove ajustes. NumPy 2.3.5 e SciPy
+1.17.0 reproduziram os parâmetros com diferença máxima de
+1,42 × 10⁻⁵, a informação com 8,89 × 10⁻¹¹ e o desvio-padrão
+posterior do CAT com 7,78 × 10⁻¹⁶.
+
+| Estratégia | Itens médios por semente | RMSE | Cobertura do intervalo nominal de 90% |
+| --- | ---: | ---: | ---: |
+| Fixa de 6 itens | 6 | 0,519–0,559 | 88,0–92,2% |
+| Fixa de 15 itens | 15 | 0,357–0,391 | 85,4–92,2% |
+| Informação de Fisher | 4,42–4,67 | 0,462–0,525 | 85,4–91,1% |
+| Redução de variância | 4,44–4,65 | 0,467–0,510 | 85,9–90,6% |
+
+As quatro estratégias cobriram os três grupos de conteúdo. Entre as
+adaptativas, de uma a seis pessoas por semente encerraram pelo
+limite de itens. A ordem entre Fisher e redução de variância variou
+entre sementes. A bateria completa teve o menor RMSE, e os
+intervalos ficaram abaixo da cobertura nominal em parte dos
+ensaios. São resultados sob o banco, prior e distribuição de
+habilidade simulados.

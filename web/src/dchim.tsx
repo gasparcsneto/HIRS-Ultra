@@ -1,3 +1,4 @@
+import { PolytomousLab } from './polytomous'
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import { MultivariateExperiment } from './multivariate'
@@ -313,6 +314,7 @@ export function DchimComparison() {
       <IntegratedModel />
       <LoadingComparison />
       <PsychometricLab />
+      <PolytomousLab />
     </>
   )
 }
