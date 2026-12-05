@@ -13,7 +13,7 @@ def read(relative_path):
 
 class CatalogTest(unittest.TestCase):
     def test_catalogs_match_versioned_contracts(self):
-        for name in ("ontology", "registry", "questionnaire"):
+        for name in ("ontology", "registry", "questionnaire", "identity-graph-demo"):
             with self.subTest(name=name):
                 schema = read(f"schemas/{name}.schema.json")
                 Draft202012Validator.check_schema(schema)
@@ -39,7 +39,7 @@ class CatalogTest(unittest.TestCase):
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")
         survey = read("catalog/questionnaire.json")
-        self.assertEqual(registry["instruments"], [])
+        self.assertNotIn(survey["id"], {entry["id"] for entry in registry["instruments"]})
         self.assertEqual(len(registry["development_fixtures"]), 1)
         entry = registry["development_fixtures"][0]
         self.assertEqual((entry["id"], entry["version"]), (survey["id"], survey["version"]))
@@ -48,6 +48,38 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(ids, sorted(set(ids)))
         for item in survey["items"]:
             self.assertIn(item["shapes"].count("circulo"), item["options"])
+
+    def test_scientific_entries_are_referenced_and_blocked_for_application(self):
+        registry = read("catalog/registry.json")
+        constructs = {
+            node["id"] for node in read("catalog/ontology.json")["nodes"]
+            if node["kind"] == "construto"
+        }
+        self.assertGreaterEqual(len(registry["instruments"]), 1)
+        for entry in registry["instruments"]:
+            self.assertEqual(entry["administration"]["status"], "bloqueado")
+            self.assertIsNone(entry["scoring"]["method"])
+            self.assertIsNone(entry["scoring"]["version"])
+            self.assertTrue(entry["source"].startswith("https://"))
+            self.assertLessEqual(set(entry["construct_ids"]), constructs)
+
+    def test_graph_edge_revisions_have_resolved_endpoints_and_ordered_cuts(self):
+        graph = read("catalog/identity-graph-demo.json")
+        ontology = read("catalog/ontology.json")
+        refs = {(node["id"], node["version"]) for node in ontology["nodes"]}
+        latest = {}
+        for edge in sorted(graph["edges"], key=lambda item: (item["id"], item["revision"])):
+            for endpoint in (edge["from"], edge["to"]):
+                self.assertIn((endpoint["id"], endpoint["version"]), refs)
+            self.assertLessEqual(edge["valid_from"], graph["max_tick"])
+            self.assertLessEqual(edge["recorded_at"], graph["max_tick"])
+            previous_revision, previous_recording = latest.get(edge["id"], (0, -1))
+            self.assertEqual(edge["revision"], previous_revision + 1)
+            self.assertGreater(edge["recorded_at"], previous_recording)
+            latest[edge["id"]] = (edge["revision"], edge["recorded_at"])
+            if edge["valid_until"] is not None:
+                self.assertLess(edge["valid_from"], edge["valid_until"])
+                self.assertLessEqual(edge["valid_until"], graph["max_tick"] + 1)
 
     def test_all_issue_modules_and_curriculum_are_preserved(self):
         actual = [module["id"] for module in read("catalog/modules.json")]

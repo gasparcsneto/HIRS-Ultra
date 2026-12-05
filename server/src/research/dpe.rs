@@ -136,7 +136,7 @@ pub fn simulate(seed: u64, len: usize) -> Vec<Observation> {
 pub struct SyntheticRandom(pub u64);
 
 impl SyntheticRandom {
-    fn uniform(&mut self) -> f64 {
+    pub(super) fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
             .wrapping_mul(6364136223846793005)

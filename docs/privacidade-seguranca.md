@@ -4,7 +4,13 @@ A Fase 0 oferece um único laboratório por processo, sem contas de usuário e
 com dados exclusivamente sintéticos. O navegador recebe a interface e a API
 pela mesma origem. SQLCipher cifra o banco em repouso. A chave precisa ter
 32 bytes aleatórios, representados por 64 dígitos hexadecimais. Guarde-a
-fora do repositório e separada dos backups. O processo verifica o suporte a
+fora do repositório e separada dos backups. Use `HIRS_DB_KEY_FILE` com caminho
+absoluto e arquivo privado regular. A leitura recusa links simbólicos,
+permissões de grupo ou terceiros e fontes de chave simultâneas. A variável
+`HIRS_DB_KEY` continua disponível para compatibilidade e testes, mas pode
+expor a chave ao ambiente de processos. A cópia Rust usada na abertura é zerada
+ao sair de escopo. A cifragem precisa da chave em memória enquanto o banco
+está aberto. O processo verifica o suporte a
 SQLCipher, as permissões do diretório e do arquivo, e falha se não puder abrir
 o banco. Não há serviços externos, telemetria, logs de requisições ou coleta de
 textos livres.
@@ -40,15 +46,24 @@ para remover registros do banco ativo. Apague separadamente exportações,
 cópias, instantâneos e backups. A opção `secure_delete` do SQLite atua no
 arquivo ativo. Mídia flash, snapshots e réplicas podem reter páginas antigas.
 
-Para gerar backup, pare o servidor normalmente, confirme que não há outro
-processo usando o banco e que o diretório não contém um journal pendente.
-Copie `hirs.sqlite3` para uma pasta privada com modo 0700 e mantenha o
-arquivo em modo 0600. Preserve a chave em outro local. Para restaurar, use
-uma pasta privada distinta, copie o arquivo cifrado mantendo as permissões
-e inicie o servidor com a chave original e `HIRS_DATA_DIR` apontando para a
-cópia. Confira a recuperação com dados sintéticos antes de confiar no
-backup. Trate um journal pendente como sinal de encerramento incompleto e
-reabra o banco original com a chave antes de copiar.
+Para gerar backup, pare o servidor normalmente. Use uma pasta de destino
+privada (0700) em um local separado do banco e da chave.
+
+```sh
+./target/debug/hirs-server backup /pasta/privada/novo.sqlite3
+```
+
+O comando obriga o bloqueio exclusivo compartilhado com o servidor HIRS,
+confere a chave e a integridade do SQLite e do SQLCipher e copia bytes
+cifrados. O arquivo novo fica em modo 0600 e o destino existente é
+preservado. Processos externos que ignorem o bloqueio cooperativo devem
+permanecer desconectados. Se a operação for interrompida, valide a integridade
+e o conteúdo da cópia antes de confiar nela.
+
+Para restaurar, crie outra pasta privada, copie a mídia cifrada como
+`hirs.sqlite3` com modo 0600 e inicie o servidor usando a chave original e
+`HIRS_DATA_DIR` apontando para essa pasta. Verifique a recuperação com
+registros sintéticos. Guarde o banco anterior até a verificação terminar.
 
 ## Pendências antes de coletar dados reais
 

@@ -1,21 +1,28 @@
 use std::{
     error::Error,
-    fs::{DirBuilder, OpenOptions},
-    io::ErrorKind,
-    os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt},
-    path::Path,
+    fs::{DirBuilder, File},
+    io::{self, ErrorKind},
+    os::unix::fs::DirBuilderExt,
+    path::{Path, PathBuf},
 };
 
-use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::catalog::{self, Answer, PROTOCOL_VERSION};
+use crate::{
+    catalog::{self, Answer, PROTOCOL_VERSION},
+    maintenance::{
+        check_private_directory, check_private_file, private_open_options, validate_key,
+    },
+};
 
 pub type StartupResult<T> = Result<T, Box<dyn Error + Send + Sync>>;
 
 pub struct Store {
     conn: Connection,
+    path: PathBuf,
+    _process_lock: File,
 }
 
 #[derive(Debug, Serialize, PartialEq)]
@@ -87,52 +94,74 @@ impl From<rusqlite::Error> for StoreError {
 
 impl Store {
     pub fn open(directory: &Path, key: &str) -> StartupResult<Self> {
-        if key.len() != 64 || !key.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-            return Err("HIRS_DB_KEY requer 64 dígitos hexadecimais aleatórios".into());
-        }
+        Self::open_internal(directory, key, true)
+    }
+
+    pub fn backup(directory: &Path, key: &str, destination: &Path) -> StartupResult<()> {
+        let parent = destination
+            .parent()
+            .ok_or("indique o arquivo de backup em uma pasta privada")?;
+        check_private_directory(parent)?;
+        let store = Self::open_internal(directory, key, false)?;
+        store.backup_to(destination, parent)
+    }
+
+    fn open_internal(directory: &Path, key: &str, create: bool) -> StartupResult<Self> {
+        validate_key(key)?;
         if !directory.is_absolute() {
             return Err("HIRS_DATA_DIR deve ser um caminho absoluto".into());
         }
-        match DirBuilder::new().mode(0o700).create(directory) {
-            Ok(()) => (),
-            Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
-            Err(error) => return Err(error.into()),
+        if create {
+            match DirBuilder::new().mode(0o700).create(directory) {
+                Ok(()) => (),
+                Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
+                Err(error) => return Err(error.into()),
+            }
         }
-        let metadata = directory.symlink_metadata()?;
-        if !metadata.is_dir() || metadata.permissions().mode() & 0o077 != 0 {
-            return Err("HIRS_DATA_DIR deve ser um diretório privado (modo 0700)".into());
-        }
-        let path = directory.join("hirs.sqlite3");
-        match OpenOptions::new()
+        check_private_directory(directory)?;
+        let process_lock = private_open_options()
+            .read(true)
             .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&path)
-        {
-            Ok(_) => (),
-            Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
-            Err(error) => return Err(error.into()),
+            .create(true)
+            .open(directory.join("hirs.lock"))?;
+        check_private_file(&process_lock)?;
+        process_lock
+            .try_lock()
+            .map_err(|_| "outro processo HIRS usa este banco ou o bloqueio está indisponível")?;
+        let path = directory.join("hirs.sqlite3");
+        if create {
+            match private_open_options()
+                .write(true)
+                .create_new(true)
+                .open(&path)
+            {
+                Ok(_) => (),
+                Err(error) if error.kind() == ErrorKind::AlreadyExists => (),
+                Err(error) => return Err(error.into()),
+            }
         }
-        let metadata = path.symlink_metadata()?;
-        if !metadata.is_file() || metadata.permissions().mode() & 0o077 != 0 {
-            return Err("hirs.sqlite3 deve ser um arquivo privado (modo 0600)".into());
-        }
-        let mut conn = Connection::open(&path)?;
+        check_private_file(&private_open_options().read(true).open(&path)?)?;
+        let flags = OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW;
+        let mut conn = Connection::open_with_flags(&path, flags)?;
         conn.pragma_update(None, "key", key)?;
         let cipher: String = conn.pragma_query_value(None, "cipher_version", |row| row.get(0))?;
         if cipher.is_empty() {
             return Err("SQLCipher indisponível".into());
         }
         conn.query_row("SELECT count(*) FROM sqlite_master", [], |_| Ok(()))?;
+        let journal: String =
+            conn.query_row("PRAGMA journal_mode = DELETE", [], |row| row.get(0))?;
+        if journal != "delete" {
+            return Err("modo de journal incompatível com a operação local".into());
+        }
         conn.execute_batch(
             "PRAGMA foreign_keys = ON;
-             PRAGMA journal_mode = DELETE;
              PRAGMA temp_store = MEMORY;
              PRAGMA secure_delete = ON;",
         )?;
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         match tx.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))? {
-            0 => {
+            0 if create => {
                 tx.execute_batch(include_str!("../migrations/0001_foundation.sql"))?;
                 tx.pragma_update(None, "user_version", 1)?;
             }
@@ -140,7 +169,33 @@ impl Store {
             _ => return Err("versão de banco incompatível".into()),
         }
         tx.commit()?;
-        Ok(Self { conn })
+        Ok(Self {
+            conn,
+            path,
+            _process_lock: process_lock,
+        })
+    }
+
+    fn backup_to(&self, destination: &Path, parent: &Path) -> StartupResult<()> {
+        let mut cipher_check = self.conn.prepare("PRAGMA cipher_integrity_check")?;
+        if cipher_check.query([])?.next()?.is_some() {
+            return Err("verificação de integridade do SQLCipher falhou".into());
+        }
+        let result: String = self
+            .conn
+            .query_row("PRAGMA integrity_check", [], |row| row.get(0))?;
+        if result != "ok" {
+            return Err("verificação de integridade do SQLite falhou".into());
+        }
+        let mut source = private_open_options().read(true).open(&self.path)?;
+        let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
+        io::copy(&mut source, &mut temporary)?;
+        temporary.as_file().sync_all()?;
+        temporary
+            .persist_noclobber(destination)
+            .map_err(|error| error.error)?;
+        File::open(parent)?.sync_all()?;
+        Ok(())
     }
 
     pub fn session(&self) -> rusqlite::Result<Session> {

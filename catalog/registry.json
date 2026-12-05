@@ -1,6 +1,40 @@
 {
   "schema_version": "1.0.0",
-  "instruments": [],
+  "instruments": [
+    {
+      "id": "who-5-oms-2024-pt",
+      "version": "1.0.0",
+      "edition": "Publicação OMS WHO/UCN/MSD/MHE/2024.1, tradução em português",
+      "name": "Índice de Bem-Estar da OMS (WHO-5)",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "construct_ids": [
+        "bem-estar-mental"
+      ],
+      "language": "pt",
+      "population": null,
+      "license": "CC BY-NC-SA 3.0, conforme ficha da publicação da OMS.",
+      "brazilian_validation": {
+        "status": "em_revisao",
+        "evidence": [
+          "de Souza e Hidalgo (2012), estudo de versão em português brasileiro em 1.128 pessoas de 18 a 65 anos de uma população rural brasileira. https://doi.org/10.1007/s00406-011-0255-x"
+        ]
+      },
+      "satepsi": {
+        "status": "nao_consultado",
+        "checked_on": null,
+        "source": null
+      },
+      "administration": {
+        "status": "bloqueado",
+        "restrictions": "Registro bibliográfico. Aplicação bloqueada até revisão de edição, licença, população e requisitos profissionais aplicáveis."
+      },
+      "scoring": {
+        "method": null,
+        "version": null,
+        "uncertainty": "A equivalência entre a edição consultada e a versão estudada no Brasil permanece em revisão."
+      }
+    }
+  ],
   "development_fixtures": [
     {
       "id": "contagem-figuras",

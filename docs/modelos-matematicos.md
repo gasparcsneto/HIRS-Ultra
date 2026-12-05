@@ -101,3 +101,45 @@ Todo avanço requer simulação com recuperação de parâmetros, comparação t
 com referência simples, análise de ausências e efeitos de método, quantificação
 de incerteza e registro dos casos de abstenção. Repetir verificações entre
 janelas e cenários antes de atribuir estabilidade ou usar o modelo em dados reais.
+
+### Estabilidade preditiva em janelas anteriores
+
+A revisão 1.1.0 mantém a avaliação final `[260, 360)` reservada. Um
+diagnóstico adicional repete o mesmo protocolo em três partições anteriores,
+com treino expansivo e janelas de teste `[120, 160)`, `[165, 205)` e
+`[210, 250)`. Cada janela usa as mesmas regras de elegibilidade para os
+modelos, reestima somente com o treino corrente e relata erro, log densidade
+e cobertura ou motivo de abstenção. Os intervalos de teste são disjuntos
+e ficam antes da avaliação final. Os treinos são sobrepostos, então a
+dispersão entre janelas é descritiva. Esse diagnóstico trata estabilidade
+preditiva no cenário simulado. Estabilidade estrutural de estados latentes
+e invariância entre métodos ainda exigem experimentos específicos.
+
+## Espaço de estados com parâmetros sintéticos conhecidos
+
+Um segundo experimento separa uma referência estável fixada pelo gerador,
+um estado transitório e uma condição observável. A referência é uma constante
+computacional, sem interpretação de traço. O estado segue
+`s_t = 0,72 s_(t-1) + eta_t`, com desvio de processo 0,28. A medida segue
+`y_t = 0,4 + 0,75 c_t + s_t + e_t`, com condição binária conhecida antes da
+previsão e desvio de medida 0,50. As duas perturbações e a condição são
+geradas separadamente. A distribuição inicial do estado é estacionária
+com média zero e variância `Q/(1 - 0,72²)`.
+
+O filtro usa `m^- = 0,72 m` e `P^- = 0,72² P + Q`. A inovação tem
+variância `S = P^- + R`. Quando há medida, a correção usa ganho
+`K = P^-/S`, média corrigida `m^- + K (y - E[y])` e variância
+`(1 - K) P^-`. Quando a medida está ausente, propague a previsão sem
+corrigir o estado. A comparação usa a mesma média contextual e a variância
+marginal estacionária em uma referência sem memória. Ambos são avaliados
+nos mesmos instantes observados. As métricas seguem RMSE, log-densidade e
+cobertura central de 90%. Pontue cada previsão antes de incorporar a medida
+do instante.
+
+Na demonstração, os primeiros 200 instantes inicializam o filtro e os 200
+seguintes avaliam suas previsões. Nenhum parâmetro estrutural é estimado.
+A separação é identificável por construção e depende de fixar a referência,
+a escala e os desvios de processo e medida. O teste confronta previsão e
+estado simulado e verifica propagação em lacunas e invariância a medidas
+futuras. Em dados reais, identifique ou ancore esses componentes por desenho,
+instrumento e informação externa, e abstenha-se quando forem indistinguíveis.

@@ -8,12 +8,16 @@ com uma tarefa sintética de contagem de figuras.
 
 A demonstração registra consentimento, calcula uma contagem descritiva,
 persiste a execução em SQLite com SQLCipher e apresenta a proveniência no
-relatório. O catálogo de instrumentos psicológicos começa vazio, à espera de
-fontes verificadas, revisão científica e autorização de uso.
+relatório. O catálogo científico inclui a ficha bibliográfica do WHO-5,
+com aplicação bloqueada enquanto edição, evidência e autorização são
+revisadas. [Publicação da OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01)
 
 A página **Comparação de modelos** integra os núcleos DPE e DCHIM. A partir de
 uma série digital sintética independente, compara baselines gaussianos de
-nível médio, contexto e defasagem temporal, com incerteza e proveniência.
+nível médio, contexto e defasagem temporal, com incerteza, proveniência e
+janelas de estabilidade. Um segundo experimento sintético usa espaço de
+estados com parâmetros conhecidos. O Atlas permite consultar recortes
+temporais de um grafo de anotações sintéticas.
 [Arquitetura DPE e DCHIM](docs/dpe-dchim.md)
 
 ## Executar localmente
@@ -28,13 +32,15 @@ npm --prefix web run build
 cargo build --locked
 ```
 
-Escolha um diretório privado fora do checkout. O exemplo cria um banco descartável
-apenas para a demonstração. Guarde a mesma chave em um gerenciador de segredos
-privado se precisar reabrir o banco mais tarde.
+Escolha um diretório privado fora do checkout. O exemplo cria um banco
+descartável para a demonstração. Mantenha a chave separada do banco e das
+cópias para reabri-lo mais tarde.
 
 ```sh
 export HIRS_DATA_DIR="$(mktemp -d)"
-export HIRS_DB_KEY="$(openssl rand -hex 32)"
+hirs_key_dir="$(mktemp -d)"
+(umask 077 && openssl rand -hex 32 > "$hirs_key_dir/hirs.key")
+export HIRS_DB_KEY_FILE="$hirs_key_dir/hirs.key"
 ./target/debug/hirs-server
 ```
 
@@ -70,6 +76,8 @@ Linux sem as bibliotecas dos navegadores, instale-as com
 - Pontuação descritiva, baselines e famílias candidatas. [Modelos matemáticos](docs/modelos-matematicos.md)
 - Verificação da extensão de psicologia digital. [Resultados DPE e DCHIM](docs/verificacao-dpe-dchim.md)
 - Papéis, permissões e revisão. [Arquitetura multiagente](docs/arquitetura-ia.md)
+- Inventário de implementação, lacunas e riscos da Fase 0. [Auditoria](docs/auditoria-fase-0.md)
+- Evidência de CI por SHA, diagnóstico e remediação. [Engenharia de CI](docs/engenharia-ci.md)
 - Segurança local, operação em iPhone e cópia cifrada. [Privacidade e segurança](docs/privacidade-seguranca.md)
 - Trilha acadêmica e critérios de conclusão. [HIRS Academy](docs/academy.md)
 - Regras para contribuidores e agentes. [AGENTS.md](AGENTS.md)

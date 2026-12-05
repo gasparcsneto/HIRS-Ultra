@@ -6,7 +6,7 @@ export interface Foundation {
   }
   ontology: {
     release: string
-    nodes: { id: string; kind: string; label: string; status: string }[]
+    nodes: { id: string; version: number; kind: string; label: string; status: string }[]
   }
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string }[]
@@ -16,10 +16,14 @@ export interface CatalogEntry {
   id: string
   name: string
   version: string
+  edition?: string
   source: string
   license: string
   language: string
   administration: { status: string; restrictions: string }
+  brazilian_validation: { evidence: string[] }
+  satepsi: { status: string }
+  scoring: { uncertainty: string }
 }
 
 export interface Questionnaire {

@@ -1,4 +1,7 @@
-use std::{fs, os::unix::fs::DirBuilderExt};
+use std::{
+    fs,
+    os::unix::fs::{DirBuilderExt, PermissionsExt},
+};
 
 use axum::{
     body::{Body, to_bytes},
@@ -222,6 +225,11 @@ async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() 
         local(&router, Method::POST, "/api/runs", sample()).await.0,
         StatusCode::FORBIDDEN
     );
+    let backup = root.path().join("backup");
+    fs::DirBuilder::new().mode(0o700).create(&backup).unwrap();
+    let backup_path = backup.join("hirs.sqlite3");
+    assert!(Store::backup(&directory, &key(), &backup_path).is_err());
+    assert!(!backup_path.exists());
     drop(router);
 
     let db_path = directory.join("hirs.sqlite3");
@@ -234,9 +242,16 @@ async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() 
     );
     assert!(Store::open(&directory, &"02".repeat(32)).is_err());
 
-    let backup = root.path().join("backup");
-    fs::DirBuilder::new().mode(0o700).create(&backup).unwrap();
-    fs::copy(&db_path, backup.join("hirs.sqlite3")).unwrap();
+    assert!(Store::backup(&directory, &"02".repeat(32), &backup_path).is_err());
+    assert!(!backup_path.exists());
+    Store::backup(&directory, &key(), &backup_path).unwrap();
+    assert_eq!(fs::read(&backup_path).unwrap(), encrypted);
+    assert_eq!(
+        fs::metadata(&backup_path).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(Store::backup(&directory, &key(), &backup_path).is_err());
+    assert_eq!(fs::read(&backup_path).unwrap(), encrypted);
     let restored = app(Store::open(&backup, &key()).unwrap(), &root);
     let (_, restored_data) = local(&restored, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(restored_data["runs"], json!([report]));
@@ -295,6 +310,36 @@ async fn dchim_comparison_only_reads_synthetic_data() {
             .0,
         StatusCode::METHOD_NOT_ALLOWED
     );
+    let mut previous_end = 0;
+    for window in report["stability"].as_array().unwrap() {
+        let start = window["holdout"]["start"].as_u64().unwrap();
+        let end = window["holdout"]["end_exclusive"].as_u64().unwrap();
+        let final_start = report["holdout"]["start"].as_u64().unwrap();
+        assert_eq!(window["training"]["end_exclusive"], start);
+        assert!(previous_end <= start && start < end && end <= final_start);
+        assert_eq!(window["models"].as_array().unwrap().len(), 3);
+        previous_end = end;
+    }
+    assert_eq!(report["stability"].as_array().unwrap().len(), 3);
     let (_, after) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(before, after);
+}
+
+#[tokio::test]
+async fn atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows() {
+    let root = TempDir::new().unwrap();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let path = "/api/research/identity-graph?at=140&known_at=160";
+    let (status, snapshot) = local(&router, Method::GET, path, Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(snapshot["edges"], json!([]));
+    assert_eq!(snapshot["evidence_type"], "simulacao");
+    let invalid = "/api/research/identity-graph?at=140&known_at=139";
+    assert_eq!(
+        local(&router, Method::GET, invalid, Value::Null).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
 }

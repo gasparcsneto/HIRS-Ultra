@@ -22,3 +22,8 @@ publicadas na interface em português brasileiro.
 O exercício final previsto é redigir um pré-registro sintético e explicar
 quais resultados poderiam refutar sua hipótese. Atividades futuras e
 bibliografia específica dependem de curadoria e conferência das fontes.
+
+A interface oferece uma prática de validação temporal com resposta comentada.
+O exercício liga o cálculo da escala de uma defasagem ao trecho de treino
+correto e encaminha à comparação sintética de modelos. A resposta existe
+apenas enquanto a página está aberta.

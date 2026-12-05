@@ -39,7 +39,9 @@ e limitação. A série de execuções é um histórico de desenvolvimento.
 | --- | --- |
 | `GET /api/foundation` | Protocolo, registro, ontologia, módulos e currículo |
 | `GET /api/session` | Estado de consentimento e histórico local |
-| `GET /api/research/dchim-demo` | Relatório somente leitura da comparação de baselines sobre uma série sintética versionada |
+| `GET /api/research/dchim-demo` | Comparação de baselines e janelas de estabilidade sobre uma série sintética versionada |
+| `GET /api/research/state-space-demo` | Comparação sintética do filtro de estados com referência contextual sem memória |
+| `GET /api/research/identity-graph?at=140&known_at=160` | Recorte das revisões conhecidas e vigentes no grafo sintético |
 | `POST /api/consent` | Aceita ou revoga a versão vigente |
 | `GET /api/questionnaire` | Entrega a tarefa sintética com consentimento ativo |
 | `POST /api/runs` | Valida e grava uma execução completa; a repetição do mesmo UUID com o mesmo conteúdo retorna o registro existente |
@@ -58,3 +60,12 @@ da defasagem, diagnóstico de posto, métricas, última previsão elegível com
 intervalo, valor sintético observado e diagnóstico preditivo posterior.
 A geração e a comparação ocorrem em memória, sem gravar ou ler o banco
 do laboratório. [Protocolo DPE e DCHIM](dpe-dchim.md)
+
+## Primeira ficha bibliográfica
+
+A ficha WHO-5 registra a publicação portuguesa da OMS de 2024, a edição
+exata e um estudo brasileiro publicado em 2012. A revisão de equivalência
+entre as versões ainda está aberta. A licença indicada refere-se à edição
+catalogada. O SATEPSI permanece com consulta pendente. A aplicação está
+bloqueada e a ficha não inclui itens, método de pontuação ou normas.
+[Publicação da OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01) · [Estudo de de Souza e Hidalgo](https://doi.org/10.1007/s00406-011-0255-x)
