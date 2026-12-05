@@ -94,3 +94,12 @@ de extremidades repetido nas combinações de cenário e estratégia.
 O teste localiza o cenário e a estratégia antes de verificar a
 seção de extremidades. As checagens da largura da página e da
 tabela permanecem nas três resoluções.
+
+No PR #19, Chromium e WebKit excederam em 8 px o viewport no
+ensaio remoto. A reprodução em 320 px com DejaVu Sans apontou
+o botão Sair na barra superior flexível. A barra passou a quebrar
+linha e o ensaio agora usa a fonte alternativa para impedir a
+reincidência. As verificações continuam a exigir largura da página
+e da tabela dentro do viewport. Os dois eventos foram registrados
+como uma regressão do mesmo SHA, com uma tentativa reservada.
+[Push original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47583348300) · [PR original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47583367698)

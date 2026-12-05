@@ -44,6 +44,17 @@
       "runs": {"push": 47578205192, "pull_request": 47578222071},
       "prevention": "web/e2e/phase0.spec.ts",
       "finding": "WebKit móvel na CI mediu 393 px de largura rolável para um viewport de 390 px após abrir as curvas politômicas. A tabela passou a ajustar as colunas e quebrar rótulos no espaço disponível. O teste também confere a tabela com viewport de 320 px."
+    },
+    {
+      "pr": 19,
+      "failed_sha": "5cde8e6e5d1018525f5b184db8c38946eb17f893",
+      "resolved_sha": null,
+      "cause": "regressao",
+      "job": "Testes sintéticos",
+      "step": "Interface e navegadores",
+      "runs": {"push": 47583348300, "pull_request": 47583367698},
+      "prevention": "web/e2e/phase0.spec.ts",
+      "finding": "A barra superior mantinha os três controles em uma linha. Com métricas de fonte mais largas em 320 px, o botão Sair chegou a 328 px nos dois navegadores. A barra agora quebra linha. O teste força a fonte alternativa antes de medir página e tabela."
     }
   ]
 }

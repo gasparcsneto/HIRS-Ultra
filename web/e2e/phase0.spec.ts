@@ -443,12 +443,14 @@ test('mantém o laboratório multidimensional utilizável em três larguras', as
   const table = page.getByRole('table', { name: 'Interceptos e cargas estimadas' })
   await expect(table).toBeVisible()
   const viewport = page.viewportSize()!
+  await page.evaluate(() => { document.documentElement.style.fontFamily = 'DejaVu Sans, sans-serif' })
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: viewport.height })
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
-      document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+      document.documentElement.clientWidth), { message: `a página deve caber em ${width} px` }).toBeLessThanOrEqual(0)
     expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
   }
+  await page.evaluate(() => { document.documentElement.style.removeProperty('font-family') })
   await page.setViewportSize(viewport)
   const label = page.getByText('Normal correlacionada · banco distribuído · semente 80015 · 19 pontos por eixo', { exact: true })
   const scenario = page.locator('details').filter({ has: label })
