@@ -46,3 +46,15 @@ etapa de recuperação. O banco reportou corretamente o esquema 8 e o
 teste ainda esperava 7. As verificações de backup, restauração e
 recuperação foram atualizadas para exigir o esquema 8. A matriz de
 permissões continua exercitando a rotação de acesso sob os três umasks.
+
+O ensaio longitudinal do HMAA mantém o saldo diário na verificação
+de retorno. O primeiro teste sintético liberou o intervalo, mas ainda
+tinha sete minutos para um protocolo de oito. A preparação agora
+reserva saldo suficiente no teste de temporalidade e mantém um teste
+independente de parada por tempo.
+
+A navegação do relatório destacou corretamente a característica
+no Atlas. O primeiro ensaio de navegador falhou porque o seletor
+por rótulo exato não encontrou o campo nativo já selecionado. O
+ensaio passou a localizar o campo pelo papel e nome acessíveis e
+continua exigindo o mesmo identificador após a navegação.

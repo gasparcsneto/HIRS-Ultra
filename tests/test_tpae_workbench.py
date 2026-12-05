@@ -89,3 +89,11 @@ class TranslationWorkbenchTest(unittest.TestCase):
         proposal["response"] = "f" * 64
         with self.assertRaisesRegex(ValueError, "escala"):
             workbench.record(data, "direta_a", proposal, self.allowed)
+
+    def test_status_preserves_draft_and_exposes_only_workflow_metadata(self):
+        data = self.add_step(self.initialize(), "direta_a", "a", "Rascunho sintético.")
+        self.assertEqual(workbench.status(data, self.allowed), {
+            "edition": "0.1.0", "stage": "direta_b", "recorded_stages": ["direta_a"],
+            "ready_for_specialist_review": False, "application_authorized": False,
+        })
+        self.assertEqual(data["artifacts"]["direta_a"]["document"]["items"]["ex"], "Rascunho sintético.")

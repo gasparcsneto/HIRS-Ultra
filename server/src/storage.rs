@@ -230,6 +230,9 @@ impl Store {
         }
         if create && version < 8 {
             tx.execute_batch(include_str!("../migrations/0008_hmaa.sql"))?;
+        }
+        if create && version < 9 {
+            tx.execute_batch(include_str!("../migrations/0009_assessment_sessions.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -345,7 +348,7 @@ impl Store {
         let assessment = assessment::export(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.7.0",
+            schema_version: "1.8.0",
             consent_events,
             runs,
             digital_sources,
@@ -367,7 +370,7 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 8;
+const SCHEMA_VERSION: i64 = 9;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;

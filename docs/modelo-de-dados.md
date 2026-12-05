@@ -149,3 +149,10 @@ progresso e desfechos dos protocolos modulares. A referência a um vínculo
 HIIE usa exclusão com `SET NULL`. A exclusão do perfil remove plano e
 histórico em cascata. A exportação 1.7.0 inclui a chave `assessment`.
 [Contratos e critérios do HMAA](hmaa.md)
+
+A migração 0009 acrescenta `hmaa_sessions`. A revisão do plano no
+momento da abertura delimita o consumo da sessão. O registro preserva
+os eventos da migração 0008 e usa exclusão em cascata ao apagar o
+plano. A exportação 1.8.0 inclui o histórico de sessões e as
+preferências de métodos, contexto, temporalidade e minutos por sessão.
+[Configuração do HMAA](hmaa.md)

@@ -49,6 +49,29 @@ fn alpha(data: &[Pattern]) -> Option<f64> {
     })
 }
 
+const ALPHA_RESAMPLES: usize = 399;
+
+fn alpha_interval(data: &[Pattern], seed: u64) -> Option<[f64; 2]> {
+    alpha(data)?;
+    let mut rng = SyntheticRandom(seed);
+    let mut values = Vec::with_capacity(ALPHA_RESAMPLES);
+    let mut sample = data.to_vec();
+    for _ in 0..ALPHA_RESAMPLES {
+        for row in &mut sample {
+            let index = ((rng.uniform() * data.len() as f64) as usize).min(data.len() - 1);
+            *row = data[index];
+        }
+        values.extend(alpha(&sample));
+    }
+    // A sparse set of admissible resamples does not support a percentile summary.
+    if values.len() * 10 < ALPHA_RESAMPLES * 9 {
+        return None;
+    }
+    values.sort_unstable_by(f64::total_cmp);
+    let last = values.len() - 1;
+    Some([values[last / 40], values[last * 39 / 40]])
+}
+
 fn log_add(a: f64, b: f64) -> f64 {
     let max = a.max(b);
     if max == f64::NEG_INFINITY {
@@ -213,6 +236,7 @@ fn mantel_haenszel(reference: &[Pattern], focal: &[Pattern]) -> Option<f64> {
 struct Trial {
     seed: u64,
     alpha: Option<f64>,
+    alpha_interval_95: Option<[f64; 2]>,
     rasch: Option<Rasch>,
     abstention: Option<&'static str>,
     recovery_rmse: Option<f64>,
@@ -229,17 +253,19 @@ pub struct Report {
     items: usize,
     train: usize,
     holdout: usize,
+    alpha_resamples: usize,
     true_difficulties: [f64; ITEMS],
     trials: Vec<Trial>,
     unsupported_bank: &'static str,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.0.0",
+    version: "1.1.0",
     evidence: "simulacao_exclusiva",
     items: ITEMS,
     train: TRAIN,
     holdout: EVAL,
+    alpha_resamples: ALPHA_RESAMPLES,
     true_difficulties: TRUE,
     trials: SEEDS
         .into_iter()
@@ -264,6 +290,7 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
             Trial {
                 seed,
                 alpha: alpha(&training),
+                alpha_interval_95: alpha_interval(&training, seed + 3_000),
                 recovery_rmse,
                 heldout_brier,
                 baseline_brier: brier(&future, |_, i| marginals[i]),
@@ -280,6 +307,19 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn alpha_interval_resamples_people_and_abstains_for_sparse_support() {
+        let perfect: Vec<_> = (0..64).map(|i| [(i % 2) as u8; ITEMS]).collect();
+        let interval = alpha_interval(&perfect, 420).unwrap();
+        assert!(interval.iter().all(|bound| (bound - 1.0).abs() < 1e-12));
+        assert!(alpha_interval(&[[0; ITEMS]; 64], 420).is_none());
+        assert!(alpha_interval(&[[0; ITEMS], [1; ITEMS]], 420).is_none());
+        let training = simulate(29, TRAIN, 0.0);
+        let result = alpha_interval(&training, 420).unwrap();
+        assert_eq!(result, alpha_interval(&training, 420).unwrap());
+        assert!(result[0] < alpha(&training).unwrap() && alpha(&training).unwrap() < result[1]);
+    }
 
     #[test]
     fn reference_enumeration_and_finite_difference_validate_conditional_calculus() {

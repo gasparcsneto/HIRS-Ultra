@@ -2,6 +2,9 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
+type Method = 'reflexao' | 'observacao' | 'estudo'
+type ObservationContext = 'estudo' | 'trabalho' | 'cotidiano'
+type Temporality = { mode: 'pontual' } | { mode: 'longitudinal'; interval_days: number }
 type Settings = {
   level: number
   overrides: Record<string, number>
@@ -11,6 +14,10 @@ type Settings = {
   purpose: Purpose
   objective: string
   focus: string | null
+  methods: Method[]
+  temporality: Temporality
+  context: ObservationContext | null
+  session_minutes: number | null
 }
 type Scope = {
   id: string; label: string; kind: string; parents: string[]
@@ -21,6 +28,7 @@ type Level = { id: number; name: string; description: string; minutes: number; e
 type Activity = {
   id: string; title: string; level: number; minutes: number; effort: number; route: string
   instruction: string; edition: string; needs_observation: boolean
+  method: Method
 }
 type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
 type Running = {
@@ -35,19 +43,24 @@ type Snapshot = {
   scopes: Scope[]
   status: string
   stop_reason: string
-  budget: { remaining_minutes: number; remaining_effort: number }
+  budget: { remaining_minutes: number; remaining_effort: number; remaining_daily_minutes: number; remaining_session_minutes: number | null; can_open_session: boolean }
   candidates: Candidate[]
+  estimated_minutes: number
   running: Running | null
   report: {
     scope: string
     level: number
     observed_nodes: number
     characteristics: { id: string; label: string }[]
-    provenance: { link_id: string; node: string; method: string; observed_at: string; direction: string }[]
+    provenance: { link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string }[]
+    follow_up_wait_days: number | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
     reused: { activity: Activity; scope: string; happened_at: string; evidence_id: string | null }[]
   }
-  eligibility: { registered_instruments: number; instruments_allowed: number; criterion: string }
+  eligibility: {
+    registered_instruments: number; instruments_allowed: number; criterion: string
+    instrument_reviews: { id: string; name: string; decision: string; classification: string; findings: string[] }[]
+  }
 }
 
 const stopReasons: Record<string, string> = {
@@ -57,7 +70,8 @@ const stopReasons: Record<string, string> = {
   investigacao_interrompida: 'A investigação foi interrompida.',
   atividade_em_andamento: 'Conclua a atividade atual para receber novas sugestões.',
   fadiga_alta: 'Sugestões suspensas devido à fadiga alta declarada.',
-  orcamento_insuficiente: 'O saldo do dia é insuficiente para as atividades disponíveis.',
+  orcamento_insuficiente: 'O saldo de tempo ou esforço é insuficiente para as atividades disponíveis.',
+  sem_metodos: 'Selecione pelo menos um método para receber sugestões.',
   sem_atividade_compativel: 'O plano não tem atividades compatíveis neste momento. Você pode mudar o foco ou vincular uma observação contextual no Atlas.',
 }
 
@@ -68,8 +82,13 @@ const reasons: Record<string, string> = {
   lacuna_de_registro: 'Escopo sem vínculos de evidência',
   evita_repeticao: 'Preserva atividades concluídas',
   observacao_contextual_disponivel: 'Observação contextual disponível',
+  discordancia_a_investigar: 'Há uma discordância declarada',
+  retorno_longitudinal: 'Retorno com nova observação compatível',
 }
-const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', profissional: 'Avaliação externa' }
+const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
+const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
+const planningMethodList = Object.keys(planningMethods) as Method[]
+const atlasLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
 
 function dateLabel(value: string) {
   return value.slice(0, 10).split('-').reverse().join('/')
@@ -135,8 +154,9 @@ export function ModularAssessment() {
     setDraft((current) => current && { ...current, ...patch })
   }
 
-  function preset(level: Level) {
-    update({ level: level.id, minutes: level.minutes, effort: level.effort })
+  function applyPreset(level: Level) {
+    update({ minutes: level.minutes, effort: level.effort, session_minutes: Math.min(level.minutes, 25),
+      methods: planningMethodList, temporality: level.id >= 4 ? { mode: 'longitudinal', interval_days: 7 } : { mode: 'pontual' } })
   }
 
   function save(event: FormEvent) {
@@ -176,10 +196,7 @@ export function ModularAssessment() {
           <fieldset disabled={busy}>
             <div className="digital-fields">
               <label>Perfil de profundidade<select value={draft.level}
-                onChange={(event) => {
-                  const level = snapshot.levels.find((entry) => entry.id === Number(event.target.value))
-                  if (level) preset(level)
-                }}>
+                onChange={(event) => update({ level: Number(event.target.value) })}>
                 {snapshot.levels.map((level) => <option key={level.id} value={level.id}>{level.name}</option>)}
               </select></label>
               <label>Finalidade<select value={draft.purpose} onChange={(event) => update({ purpose: event.target.value as Purpose })}>
@@ -191,6 +208,9 @@ export function ModularAssessment() {
                 onChange={(event) => update({ objective: event.target.value })} /></label>
               <label>Tempo diário em minutos<input type="number" min={1} max={120} required value={draft.minutes}
                 onChange={(event) => update({ minutes: event.currentTarget.valueAsNumber })} /></label>
+              <label>Tempo por sessão em minutos<input type="number" min={1} max={120} value={draft.session_minutes ?? ''}
+                onChange={(event) => update({ session_minutes: event.currentTarget.value ? event.currentTarget.valueAsNumber : null })} />
+                <small>Deixe em branco para usar o saldo diário.</small></label>
               <label>Orçamento diário de esforço<input type="number" min={1} max={10} required value={draft.effort}
                 onChange={(event) => update({ effort: event.currentTarget.valueAsNumber })} /></label>
               <label>Fadiga declarada<select value={draft.fatigue} onChange={(event) => update({ fatigue: Number(event.target.value) })}>
@@ -200,8 +220,26 @@ export function ModularAssessment() {
               <label>Foco do planejamento<select value={draft.focus ?? ''} onChange={(event) => update({ focus: event.target.value || null })}>
                 <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
               </select></label>
+              <label>Temporalidade<select value={draft.temporality.mode}
+                onChange={(event) => update({ temporality: event.target.value === 'pontual' ? { mode: 'pontual' } : { mode: 'longitudinal', interval_days: 7 } })}>
+                <option value="pontual">Investigação pontual</option><option value="longitudinal">Acompanhamento longitudinal</option>
+              </select></label>
+              {draft.temporality.mode === 'longitudinal' && <label>Intervalo mínimo em dias<input type="number" min={1} max={90} required
+                value={draft.temporality.interval_days} onChange={(event) => update({ temporality: { mode: 'longitudinal', interval_days: event.currentTarget.valueAsNumber } })} /></label>}
+              <label>Contexto da observação<select value={draft.context ?? ''}
+                onChange={(event) => update({ context: (event.target.value || null) as ObservationContext | null })}>
+                <option value="">Qualquer contexto declarado</option><option value="estudo">Estudo</option>
+                <option value="trabalho">Trabalho</option><option value="cotidiano">Cotidiano</option>
+              </select></label>
             </div>
-            <p>{snapshot.levels.find((level) => level.id === draft.level)?.description} As preferências por domínio são mantidas ao trocar o perfil.</p>
+            <fieldset className="hmaa-methods">
+              <legend>Métodos de investigação</legend>
+              {planningMethodList.map((method) => <label className="checkbox" key={method}>
+                <input type="checkbox" checked={draft.methods.includes(method)} onChange={(event) => update({
+                  methods: event.target.checked ? [...draft.methods, method] : draft.methods.filter((item) => item !== method),
+                })} />{planningMethods[method]}</label>)}
+            </fieldset>
+            <p>{snapshot.levels[draft.level - 1]?.description}</p>
             <h3>Profundidade por domínio</h3>
             <div className="digital-fields">
               <label>Área para personalizar<select value={editScope} onChange={(event) => setEditScope(event.target.value)}>
@@ -221,17 +259,22 @@ export function ModularAssessment() {
             <p>Ao desativar um domínio, seus subdomínios também ficam desativados.</p>
             <div className="actions">
               <button className="button" type="submit">Salvar configuração</button>
+              <button className="button secondary" type="button" onClick={() => applyPreset(snapshot.levels[draft.level - 1])}>Usar configuração sugerida</button>
               {snapshot.levels[draft.level] && <button className="button secondary" type="button"
-                onClick={() => preset(snapshot.levels[draft.level])}>Selecionar próximo nível</button>}
+                onClick={() => update({ level: draft.level + 1 })}>Selecionar próximo nível</button>}
             </div>
           </fieldset>
         </form>
       </section>
       <section className="card panel" aria-labelledby="hmaa-plan">
         <h2 id="hmaa-plan">Plano de atividades</h2>
-        <p>Saldo de hoje em UTC: {snapshot.budget.remaining_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.</p>
+        <p>Saldo diário em UTC de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
+          {snapshot.budget.remaining_session_minutes !== null && ` Restam ${snapshot.budget.remaining_session_minutes} min na sessão.`}</p>
+        {snapshot.candidates.length > 0 && <p>Duração estimada do plano atual de {snapshot.estimated_minutes} min.</p>}
         {stopReasons[snapshot.stop_reason] && <p>{stopReasons[snapshot.stop_reason]}</p>}
         <div className="actions">
+          {snapshot.budget.can_open_session && <button className="button secondary" disabled={busy}
+            onClick={() => operate('nova_sessao')}>Abrir nova sessão</button>}
           {snapshot.status === 'ativo' && <button className="button secondary" disabled={busy} onClick={() => operate('pausar')}>Pausar investigação</button>}
           {['pausado', 'interrompido'].includes(snapshot.status) &&
             <button className="button secondary" disabled={busy} onClick={() => operate('retomar')}>Retomar investigação</button>}
@@ -245,7 +288,7 @@ export function ModularAssessment() {
           {snapshot.candidates.map(({ activity, scope, scope_label, reasons: explanation }) => (
             <li key={scope + activity.id}>
               <h3>{activity.title}</h3>
-              <p>{scope_label} · {activity.minutes} min · Esforço {activity.effort}</p>
+              <p>{scope_label} · {planningMethods[activity.method]} · {activity.minutes} min · Esforço {activity.effort}</p>
               <p>{explanation.map((item) => reasons[item]).filter(Boolean).join(' · ')}</p>
               <div className="actions">
                 <button className="button" disabled={busy} aria-label={`Iniciar ${activity.title} em ${scope_label}`}
@@ -304,12 +347,15 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.level >= 2 && <>
         <h3>Cobertura descritiva</h3>
         <p>{report.observed_nodes} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} vínculos de evidência no escopo.</p>
-        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => <li key={node.id}>{node.label}</li>)}</ul>}
+        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => <li key={node.id}><a href={atlasLink(node.id)}>{node.label}</a></li>)}</ul>}
+        {report.follow_up_wait_days !== null && <p>{report.follow_up_wait_days > 0
+          ? `Retorno disponível em ${report.follow_up_wait_days} dia(s) se houver nova observação compatível.`
+          : 'A janela de retorno está aberta para uma nova observação comparável.'}</p>}
       </>}
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>
         {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
-          <li key={source.link_id}>{source.node} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
+          <li key={source.link_id}><a href={atlasLink(source.node)}>{source.node}</a> · Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
         ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
           <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)}{record.evidence_id ? ' · observação vinculada' : ''}</li>
@@ -326,6 +372,13 @@ function AssessmentReport({ data }: { data: Snapshot }) {
         <h3>Elegibilidade e lacunas</h3>
         <p>{eligibility.instruments_allowed} instrumentos liberados pelo plano de {eligibility.registered_instruments} entradas do registro SIRE.</p>
         <p>{Math.max(0, scope.candidate_nodes - report.observed_nodes)} características candidatas sem vínculos ativos. {eligibility.criterion}</p>
+        <details>
+          <summary>Classificação de instrumentos candidatos</summary>
+          <ul>{eligibility.instrument_reviews.map((instrument) => <li key={instrument.id}>
+            {instrument.name} · {instrument.decision === 'bloqueado' ? 'Aplicação bloqueada' : 'Revisão humana pendente'} ·{' '}
+            {instrument.classification.replaceAll('_', ' ')} · {instrument.findings.length} apontamentos de curadoria
+          </li>)}</ul>
+        </details>
         <a href="#catalogo">Consultar o registro de instrumentos</a>
       </>}
     </> : <p>Reative a área na configuração para incluí-la na investigação.</p>}

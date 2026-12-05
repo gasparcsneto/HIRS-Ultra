@@ -72,6 +72,8 @@ de pontuar observações heterogêneas sem modelo validado.
 O HMAA compõe atividades autorizadas por profundidade e reaproveita
 conclusões apenas quando revisão, finalidade, consentimento e prazo são
 compatíveis. Preserve o direito de recusar, pausar e desativar áreas.
+Controle separadamente os limites da sessão e do dia. Uma conclusão
+longitudinal exige nova observação comparável e intervalo configurado.
 
 [Operação da CI](docs/engenharia-ci.md) · [Memória de engenharia](docs/efm.md)
 

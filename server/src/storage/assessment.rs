@@ -5,10 +5,10 @@ use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use super::{Store, StoreError, evidence, personal, planning};
+use super::{Store, StoreError, digital, evidence, personal, planning};
 use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
 
-const VERSION: &str = "1.0.0";
+const VERSION: &str = "1.1.0";
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -16,6 +16,20 @@ enum Purpose {
     Explorar,
     Acompanhar,
     Estudar,
+}
+
+#[derive(Clone, Copy, Default, Deserialize, PartialEq, Serialize)]
+#[serde(tag = "mode", rename_all = "snake_case", deny_unknown_fields)]
+enum Temporality {
+    #[default]
+    Pontual,
+    Longitudinal {
+        interval_days: u16,
+    },
+}
+
+fn all_methods() -> BTreeSet<Method> {
+    BTreeSet::from(Method::ALL)
 }
 
 impl Purpose {
@@ -40,6 +54,14 @@ pub struct Settings {
     #[serde(default)]
     objective: String,
     focus: Option<String>,
+    #[serde(default = "all_methods")]
+    methods: BTreeSet<Method>,
+    #[serde(default)]
+    temporality: Temporality,
+    #[serde(default)]
+    context: Option<digital::Context>,
+    #[serde(default)]
+    session_minutes: Option<u16>,
 }
 
 impl Default for Settings {
@@ -53,6 +75,10 @@ impl Default for Settings {
             purpose: Purpose::Explorar,
             objective: String::new(),
             focus: None,
+            methods: all_methods(),
+            temporality: Temporality::Pontual,
+            context: None,
+            session_minutes: None,
         }
     }
 }
@@ -66,6 +92,10 @@ impl Settings {
         if !planning::valid_budget(self.minutes, self.effort)
             || !(1..=5).contains(&self.level)
             || self.fatigue > 3
+            || self
+                .session_minutes
+                .is_some_and(|minutes| !(1..=120).contains(&minutes))
+            || matches!(self.temporality, Temporality::Longitudinal { interval_days } if !(1..=90).contains(&interval_days))
             || self.objective.chars().count() > 180
             || self.objective.chars().any(char::is_control)
             || self
@@ -119,6 +149,9 @@ pub enum Operation {
     Interromper {
         revision: i64,
     },
+    NovaSessao {
+        revision: i64,
+    },
     Iniciar {
         revision: i64,
         scope: String,
@@ -141,6 +174,7 @@ impl Operation {
             Self::Pausar { revision }
             | Self::Retomar { revision }
             | Self::Interromper { revision }
+            | Self::NovaSessao { revision }
             | Self::Iniciar { revision, .. }
             | Self::Recusar { revision, .. }
             | Self::Concluir { revision, .. } => *revision,
@@ -179,6 +213,26 @@ impl Event {
 pub struct Export {
     plan: Option<Plan>,
     events: Vec<Event>,
+    sessions: Vec<Session>,
+}
+
+#[derive(Serialize)]
+struct Session {
+    revision: i64,
+    opened_at: String,
+}
+
+fn sessions(conn: &Connection) -> rusqlite::Result<Vec<Session>> {
+    conn.prepare(
+        "SELECT revision,opened_at FROM hmaa_sessions WHERE profile_id=1 ORDER BY revision DESC",
+    )?
+    .query_map([], |row| {
+        Ok(Session {
+            revision: row.get(0)?,
+            opened_at: row.get(1)?,
+        })
+    })?
+    .collect()
 }
 
 fn plan(conn: &Connection) -> rusqlite::Result<Option<Plan>> {
@@ -242,6 +296,7 @@ pub fn export(conn: &Connection) -> rusqlite::Result<Export> {
     Ok(Export {
         plan: plan(conn)?,
         events: events(conn)?,
+        sessions: sessions(conn)?,
     })
 }
 
@@ -303,6 +358,7 @@ struct Context {
     plan: Option<Plan>,
     events: Vec<Event>,
     evidence: Vec<evidence::Link>,
+    session: Option<Session>,
     earliest_observation: String,
     today: String,
 }
@@ -319,6 +375,10 @@ impl Context {
             plan: plan(conn)?,
             events: events(conn)?,
             evidence: evidence::links(conn, None)?,
+            session: conn.query_row(
+                "SELECT revision,opened_at FROM hmaa_sessions WHERE profile_id=1 ORDER BY revision DESC LIMIT 1",
+                [], |row| Ok(Session { revision: row.get(0)?, opened_at: row.get(1)? }),
+            ).optional()?,
             earliest_observation,
             today,
         })
@@ -358,17 +418,60 @@ impl Context {
         })
     }
 
-    fn usable_observation(&self, link: &evidence::Link) -> bool {
+    fn contextual_observation(&self, link: &evidence::Link, settings: &Settings) -> bool {
         matches!(link.observation.method.as_str(), "dpe" | "caderno")
-            && link.observation.context.is_some()
-            && link.observation.observed_at.get(..10).is_some_and(|date| {
-                date >= self.earliest_observation.as_str() && date <= self.today.as_str()
+            && link.observation.context.as_deref().is_some_and(|context| {
+                settings
+                    .context
+                    .is_none_or(|selected| selected.as_str() == context)
             })
     }
 
-    fn options(&self, scope: &str, settings: &Settings) -> Vec<EvidenceOption> {
+    fn recent(&self, link: &evidence::Link) -> bool {
+        link.observation.observed_at.get(..10).is_some_and(|date| {
+            date >= self.earliest_observation.as_str() && date <= self.today.as_str()
+        })
+    }
+
+    fn follow_up(
+        &self,
+        scope: &str,
+        task: &Activity,
+        settings: &Settings,
+    ) -> Option<(&evidence::Link, u16)> {
+        let Temporality::Longitudinal { interval_days } = settings.temporality else {
+            return None;
+        };
+        let event = self.events.iter().find(|event| {
+            event.event == "concluida"
+                && event.age_days >= 0
+                && task.needs_observation
+                && self.receipt_matches(event, scope, task, settings)
+                && self.link_for(event, scope, settings).is_some()
+        })?;
+        let remaining = i64::from(interval_days)
+            .saturating_sub(event.age_days)
+            .max(0);
+        Some((
+            self.link_for(event, scope, settings)?,
+            u16::try_from(remaining).ok()?,
+        ))
+    }
+
+    fn options(&self, scope: &str, task: &Activity, settings: &Settings) -> Vec<EvidenceOption> {
+        let follow_up = self.follow_up(scope, task, settings);
         self.descriptive(scope, settings)
-            .filter(|link| self.usable_observation(link))
+            .filter(|link| self.contextual_observation(link, settings) && self.recent(link))
+            .filter(|link| {
+                follow_up.is_none_or(|(prior, remaining)| {
+                    remaining == 0
+                        && link.node_id == prior.node_id
+                        && link.observation.method == prior.observation.method
+                        && link.observation.context == prior.observation.context
+                        && link.observation.observed_at.get(..10)
+                            > prior.observation.observed_at.get(..10)
+                })
+            })
             .map(|link| EvidenceOption {
                 id: link.id.clone(),
                 node: link.node_id.clone(),
@@ -388,23 +491,40 @@ impl Context {
     }
 
     fn reused(&self, scope: &str, task: &Activity, settings: &Settings) -> Option<&Event> {
-        let plan = self.plan.as_ref()?;
         self.events.iter().find(|event| {
             event.event == "concluida"
-                && event.activity.as_deref() == Some(task.id)
-                && (event.scope.as_deref() == Some(scope) || task.common_study)
-                && event.activity_edition.as_deref() == Some(task.edition)
-                && event.purpose == settings.purpose.name()
-                && event.objective_revision == plan.objective_revision
-                && has_grant(event, &self.profile)
+                && self.receipt_matches(event, scope, task, settings)
                 && (0..=i64::from(task.reuse_days)).contains(&event.age_days)
-                && event.scope.as_deref().and_then(|id| INDEX.revision(id)) == event.scope_revision
                 && (!task.needs_observation
-                    || event.evidence_id.as_ref().is_some_and(|id| {
-                        self.descriptive(scope, settings)
-                            .any(|link| &link.id == id && self.usable_observation(link))
-                    }))
+                    || self
+                        .link_for(event, scope, settings)
+                        .is_some_and(|link| self.recent(link)))
         })
+    }
+
+    fn receipt_matches(
+        &self,
+        event: &Event,
+        scope: &str,
+        task: &Activity,
+        settings: &Settings,
+    ) -> bool {
+        event.activity.as_deref() == Some(task.id)
+            && (event.scope.as_deref() == Some(scope) || task.common_study)
+            && event.activity_edition.as_deref() == Some(task.edition)
+            && event.purpose == settings.purpose.name()
+            && self
+                .plan
+                .as_ref()
+                .is_some_and(|plan| event.objective_revision == plan.objective_revision)
+            && has_grant(event, &self.profile)
+            && event.scope.as_deref().and_then(|id| INDEX.revision(id)) == event.scope_revision
+    }
+
+    fn link_for(&self, event: &Event, scope: &str, settings: &Settings) -> Option<&evidence::Link> {
+        let id = event.evidence_id.as_ref()?;
+        self.descriptive(scope, settings)
+            .find(|link| &link.id == id && self.contextual_observation(link, settings))
     }
 }
 
@@ -427,6 +547,7 @@ struct ScopeReport {
     inherited: bool,
     links: usize,
     covered: usize,
+    contrary: usize,
     candidate_nodes: usize,
     protocol_count: usize,
     reused: usize,
@@ -449,6 +570,10 @@ struct Budget {
     total_effort: u16,
     remaining_minutes: u16,
     remaining_effort: u16,
+    session_minutes: Option<u16>,
+    remaining_session_minutes: Option<u16>,
+    remaining_daily_minutes: u16,
+    can_open_session: bool,
 }
 
 #[derive(Serialize)]
@@ -479,6 +604,7 @@ struct ReportDetail<'a> {
     observed_nodes: usize,
     characteristics: Vec<Characteristic<'a>>,
     provenance: Vec<Source<'a>>,
+    follow_up_wait_days: Option<u16>,
 }
 
 #[derive(Serialize)]
@@ -491,6 +617,7 @@ struct Characteristic<'a> {
 struct Source<'a> {
     link_id: &'a str,
     node: &'a str,
+    node_version: i64,
     method: &'a str,
     observed_at: &'a str,
     direction: &'a str,
@@ -509,6 +636,7 @@ struct Eligibility {
     instruments_allowed: u16,
     expected_information_gain: Option<f64>,
     criterion: &'static str,
+    instrument_reviews: Vec<crate::research::curation::InstrumentPlanning>,
 }
 
 #[derive(Serialize)]
@@ -522,6 +650,8 @@ struct Snapshot<'a> {
     stop_reason: &'static str,
     budget: Budget,
     candidates: Vec<Candidate>,
+    estimated_minutes: u16,
+    session: Option<&'a Session>,
     running: Option<Running<'a>>,
     report: ReportDetail<'a>,
     events: Vec<&'a Event>,
@@ -554,6 +684,10 @@ fn scope_reports(ctx: &Context, settings: &Settings) -> Vec<ScopeReport> {
                 inherited: !settings.overrides.contains_key(scope.id),
                 links: links.len(),
                 covered,
+                contrary: links
+                    .iter()
+                    .filter(|link| link.direction == "contraria")
+                    .count(),
                 candidate_nodes: INDEX
                     .characteristics(scope.id)
                     .filter(|id| settings.level(id) > 0)
@@ -582,14 +716,31 @@ fn budget(ctx: &Context, settings: &Settings) -> Budget {
             )
         },
     );
+    let daily = settings.minutes.saturating_sub(spent_minutes);
+    let spent_session = ctx.session.as_ref().map_or(spent_minutes, |session| {
+        ctx.events
+            .iter()
+            .filter(|event| event.revision >= session.revision)
+            .fold(0_u16, |minutes, event| {
+                minutes.saturating_add(event.minutes)
+            })
+    });
+    let remaining_session = settings
+        .session_minutes
+        .map(|minutes| minutes.saturating_sub(spent_session));
     Budget {
         total_minutes: settings.minutes,
         total_effort: settings.effort,
-        remaining_minutes: settings.minutes.saturating_sub(spent_minutes),
+        remaining_minutes: daily.min(remaining_session.unwrap_or(daily)),
         remaining_effort: settings
             .effort
             .saturating_sub(spent_effort)
             .saturating_sub(u16::from(settings.fatigue)),
+        session_minutes: settings.session_minutes,
+        remaining_session_minutes: remaining_session,
+        remaining_daily_minutes: daily,
+        can_open_session: remaining_session
+            .is_some_and(|remaining| remaining < daily && spent_session > 0),
     }
 }
 
@@ -604,13 +755,17 @@ fn propose(
     for scope in scopes.iter().filter(|scope| {
         scope.level > 0 && settings.focus.as_deref().is_none_or(|id| id == scope.id)
     }) {
-        for task in ACTIVITIES.iter().filter(|task| task.level <= scope.level) {
-            if ctx.reused(scope.id, task, settings).is_some()
+        for task in ACTIVITIES
+            .iter()
+            .filter(|task| task.level <= scope.level && settings.methods.contains(&task.method))
+        {
+            let follow_up = ctx.follow_up(scope.id, task, settings);
+            if (follow_up.is_none() && ctx.reused(scope.id, task, settings).is_some())
                 || ctx.refused(scope.id, task, settings)
             {
                 continue;
             }
-            if task.needs_observation && ctx.options(scope.id, settings).is_empty() {
+            if task.needs_observation && ctx.options(scope.id, task, settings).is_empty() {
                 continue;
             }
             if !planning::fits_budget(
@@ -639,11 +794,18 @@ fn propose(
             }
             if task.needs_observation {
                 reasons.push("observacao_contextual_disponivel");
+                if scope.contrary > 0 {
+                    reasons.push("discordancia_a_investigar");
+                }
+            }
+            if follow_up.is_some() {
+                reasons.push("retorno_longitudinal");
             }
             // Coverage priority is operational. It does not estimate instrument information.
             let priority = 30 * i64::from(scope.links == 0)
                 + 20 * i64::from(task.method == preference)
                 + 4 * i64::from(scope.level)
+                + 10 * i64::from(task.needs_observation && scope.contrary > 0)
                 - i64::from(task.minutes)
                 - 2 * i64::from(task.effort)
                 - i64::try_from(scope.covered).unwrap_or(i64::MAX).min(10);
@@ -778,6 +940,7 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
                 .map(|link| Source {
                     link_id: &link.id,
                     node: &link.node_id,
+                    node_version: link.node_version,
                     method: &link.observation.method,
                     observed_at: &link.observation.observed_at,
                     direction: &link.direction,
@@ -786,6 +949,11 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
         } else {
             vec![]
         },
+        follow_up_wait_days: (level >= 2 && settings.methods.contains(&Method::Observacao))
+            .then(|| activity("registrar_contexto"))
+            .flatten()
+            .and_then(|task| ctx.follow_up(selected, task, settings))
+            .map(|(_, remaining)| remaining),
     }
 }
 
@@ -803,7 +971,7 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
                 .id
         }
     };
-    let budget = budget(ctx, &settings);
+    let mut budget = budget(ctx, &settings);
     let status = match &ctx.plan {
         None => "sem_configuracao",
         Some(plan) if !plan.is_current(&ctx.profile) => "consentimento_atualizado",
@@ -816,13 +984,14 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
             scope,
             activity,
             evidence_options: if activity.needs_observation {
-                ctx.options(scope, &settings)
+                ctx.options(scope, activity, &settings)
             } else {
                 vec![]
             },
         })
     });
     let (mut candidates, blocked_by_budget) = propose(ctx, &settings, &scopes, &budget);
+    budget.can_open_session &= status == "ativo" && running.is_none() && settings.fatigue < 3;
     let stop_reason = match status {
         "sem_configuracao" => "salve_configuracao",
         "consentimento_atualizado" => "confirme_configuracao",
@@ -830,6 +999,7 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         "interrompido" => "investigacao_interrompida",
         _ if running.is_some() => "atividade_em_andamento",
         _ if settings.fatigue >= 3 => "fadiga_alta",
+        _ if settings.methods.is_empty() => "sem_metodos",
         _ if !candidates.is_empty() => "disponivel",
         _ if blocked_by_budget => "orcamento_insuficiente",
         _ => "sem_atividade_compativel",
@@ -845,7 +1015,9 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         status,
         stop_reason,
         budget,
+        estimated_minutes: candidates.iter().map(|item| item.activity.minutes).sum(),
         candidates,
+        session: ctx.session.as_ref(),
         running,
         report: depth(ctx, &settings, selected),
         events: ctx
@@ -859,6 +1031,11 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
             instruments_allowed: 0,
             expected_information_gain: None,
             criterion: "Lista fechada de protocolos educacionais e descritivos. A aplicação de instrumentos exige revisão SIRE da edição, finalidade, direitos e situação regulatória.",
+            instrument_reviews: if settings.level(selected) == 5 {
+                crate::research::curation::assessment_planning()
+            } else {
+                vec![]
+            },
         },
         settings,
     })
@@ -871,6 +1048,16 @@ impl Store {
             .execute(
                 "UPDATE hmaa_events SET happened_at=datetime('now',?1) WHERE event='concluida'",
                 [format!("-{days} days")],
+            )
+            .unwrap();
+    }
+
+    #[cfg(test)]
+    pub(crate) fn set_assessment_source_age(&self, id: &str, days: u16) {
+        self.conn
+            .execute(
+                "UPDATE digital_sources SET recorded_at=datetime('now',?2) WHERE id=?1",
+                params![id, format!("-{days} days")],
             )
             .unwrap();
     }
@@ -912,6 +1099,10 @@ impl Store {
             && let Some(task) = running.activity.as_deref().and_then(activity)
             && (plan.objective_revision != old.objective_revision
                 || plan.settings.level(scope) < task.level
+                || !plan.settings.methods.contains(&task.method)
+                || (task.needs_observation
+                    && (plan.settings.context != old.settings.context
+                        || plan.settings.temporality != old.settings.temporality))
                 || plan.settings.focus.as_deref().is_some_and(|id| id != scope))
         {
             // Close the old purpose's event without relabeling the receipt as the new purpose.
@@ -964,6 +1155,24 @@ impl Store {
             ))
         });
         plan.revision += 1;
+        if matches!(operation, Operation::NovaSessao { .. }) {
+            if plan.status != "ativo"
+                || running.is_some()
+                || plan.settings.fatigue >= 3
+                || !budget(&ctx, &plan.settings).can_open_session
+            {
+                return Err(StoreError::Conflict);
+            }
+            tx.execute(
+                "INSERT INTO hmaa_sessions(profile_id,revision) VALUES (1,?)",
+                [plan.revision],
+            )?;
+            tx.execute(
+                "UPDATE hmaa_plan SET revision=? WHERE profile_id=1",
+                [plan.revision],
+            )?;
+            return Ok(tx.commit()?);
+        }
         let (event, subject, evidence_id) = match operation {
             Operation::Pausar { .. } if plan.status == "ativo" => {
                 plan.status = "pausado".into();
@@ -1011,7 +1220,7 @@ impl Store {
                 let (scope, task) = running.ok_or(StoreError::Conflict)?;
                 let evidence_id = evidence_id.map(|id| id.to_string());
                 if task.needs_observation {
-                    let options = ctx.options(scope, &plan.settings);
+                    let options = ctx.options(scope, task, &plan.settings);
                     if !evidence_id
                         .as_ref()
                         .is_some_and(|id| options.iter().any(|option| &option.id == id))

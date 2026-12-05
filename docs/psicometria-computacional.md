@@ -58,3 +58,11 @@ idiográficos continuam no roteiro. A testagem adaptativa depende
 de um banco calibrado, desenho de medição e análises de erro,
 exposição e interrupção. A revisão atual entrega um primeiro
 ensaio binário controlado. [Resultados](verificacao-psicometria.md)
+
+A versão 1.1 do ensaio estima intervalos percentis aproximados de
+95% para o alfa por 399 reamostragens dos vetores de treino
+com reposição. A semente de reamostragem é fixa por ensaio. Se
+menos de 90% das amostras tiverem variância total positiva, o
+laboratório se abstém de mostrar o intervalo. Esse cálculo estima
+a variabilidade amostral no simulador. A cobertura intervalar
+em outros desenhos e populações ainda precisa de avaliação.

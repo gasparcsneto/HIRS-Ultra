@@ -39,9 +39,9 @@ function observationLabel(row: Observation) {
 }
 const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
-export function EvidenceIntegration({ nodes }: { nodes: Node[] }) {
-  const [query, setQuery] = useState('')
-  const [node, setNode] = useState('')
+export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; initialNode: string }) {
+  const [query, setQuery] = useState(initialNode)
+  const [node, setNode] = useState(initialNode)
   const [dossier, setDossier] = useState<Dossier>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -121,7 +121,7 @@ export function EvidenceIntegration({ nodes }: { nodes: Node[] }) {
           {results.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
         </select></label>
         {selected?.definition && <p>{selected.definition}</p>}
-        <button className="button secondary" disabled={!node} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
+        <button className="button secondary" disabled={!selected} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
       </fieldset>
       {error && <p role="alert" className="alert">{error}</p>}
       {dossier && <>

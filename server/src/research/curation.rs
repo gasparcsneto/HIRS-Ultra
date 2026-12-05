@@ -73,6 +73,43 @@ struct AgentRecord {
     findings: Vec<&'static str>,
 }
 
+#[derive(Serialize)]
+pub struct InstrumentPlanning {
+    id: &'static str,
+    name: &'static str,
+    decision: &'static str,
+    classification: &'static str,
+    findings: Vec<&'static str>,
+}
+
+pub fn assessment_planning() -> Vec<InstrumentPlanning> {
+    REVIEW
+        .records
+        .iter()
+        .map(|record| {
+            let metadata = record
+                .dossier
+                .as_ref()
+                .and_then(|dossier| dossier.assessment_planning.as_ref());
+            InstrumentPlanning {
+                id: &record.candidate.id,
+                name: &record.candidate.name,
+                decision: record.decision,
+                classification: match metadata {
+                    Some(fields) if fields.is_classified() => "classificacao_documentada",
+                    Some(_) => "classificacao_inconsistente",
+                    None => "classificacao_pendente",
+                },
+                findings: record
+                    .steps
+                    .iter()
+                    .flat_map(|step| step.findings.iter().copied())
+                    .collect(),
+            }
+        })
+        .collect()
+}
+
 fn source_agent(candidate: &Candidate) -> AgentRecord {
     let mut findings = Vec::new();
     for (url, missing) in [

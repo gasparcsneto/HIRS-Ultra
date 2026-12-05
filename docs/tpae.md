@@ -114,3 +114,14 @@ mantido em pasta privada. O segundo tradutor, a reconciliação,
 a retrotradução, a revisão qualificada e a validação empírica
 permanecem pendentes. A aplicação e a pontuação continuam
 desabilitadas. [Permissão IPIP](https://ipip.ori.org/newPermission.htm) · [Edição Mini-IPIP](https://ipip.ori.org/MiniIPIPTable.htm)
+
+A operação `status` da bancada grava em um novo arquivo privado a
+versão do caso, a etapa atual, as etapas recebidas e o estado de
+revisão e autorização. O relatório pode ser consultado sem carregar
+os textos no fluxo de curadoria pelo navegador. A operação trabalha
+em modo de leitura sobre o caso. Uma tradução preliminar continua
+sujeita à revisão e à evidência pertinentes.
+
+```sh
+python3 scripts/tpae_workbench.py status /pasta/privada/caso /pasta/privada/estado.json
+```

@@ -344,8 +344,20 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   })).status()).toBe(204)
   await page.reload()
   const scope = 'rdoc-controle-cognitivo'
+  const source = '34c90633-e333-4d16-8a09-bdd36a62fcad'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação descritiva sintética para o Atlas.' },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: source, method: 'dpe', direction: 'relacionada', accepted: true,
+  } })).status()).toBe(204)
   await page.getByLabel('Foco do planejamento').selectOption(scope)
   await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
+  await page.getByLabel('Tempo por sessão em minutos').fill('12')
+  await page.getByRole('checkbox', { name: 'Observação descritiva' }).uncheck()
+  await page.getByLabel('Temporalidade').selectOption('longitudinal')
+  await page.getByLabel('Intervalo mínimo em dias').fill('14')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Relatório HIRS Essential' })).toBeVisible()
   await page.getByRole('button', { name: /Iniciar Delimitar objetivo/ }).click()
@@ -354,6 +366,14 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await page.getByRole('button', { name: 'Retomar investigação' }).click()
   await page.getByRole('button', { name: 'Concluir atividade' }).click()
   await expect(page.getByText(/1 de 1 protocolos/)).toBeVisible()
+  await expect(page.getByText(/Restam 7 min na sessão/)).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir nova sessão' }).click()
+  await expect(page.getByText(/Restam 12 min na sessão/)).toBeVisible()
+  await page.getByRole('button', { name: 'Selecionar próximo nível' }).click()
+  await expect(page.getByLabel('Perfil de profundidade')).toHaveValue('2')
+  await expect(page.getByLabel('Intervalo mínimo em dias')).toHaveValue('14')
+  await expect(page.getByRole('checkbox', { name: 'Observação descritiva' })).not.toBeChecked()
+  await expect(page.getByLabel('Tempo por sessão em minutos')).toHaveValue('12')
   await page.getByLabel('Área para personalizar').selectOption(scope)
   await page.getByLabel('Profundidade da área').selectOption('4')
   await page.getByLabel('Tempo diário em minutos').fill('50')
@@ -361,6 +381,13 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Temporalidade e discordâncias' })).toBeVisible()
+  const response = await request.get('/api/personal/hmaa?scope=' + scope)
+  expect((await response.json()).settings.temporality).toEqual({ mode: 'longitudinal', interval_days: 14 })
+  await page.getByRole('link', { name: 'Inibição de resposta (RDoC)', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue('rdoc-inibicao-resposta')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Área para personalizar').selectOption(scope)
   await expect(page.getByRole('button', { name: /Iniciar Delimitar objetivo/ })).toHaveCount(0)
   await page.getByLabel('Profundidade da área').selectOption('0')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
