@@ -24,3 +24,29 @@
 - Preserve a fronteira de consentimento do DPE e o contrato de comparação
   do DCHIM. Declare escala, identificabilidade, incerteza, validação temporal
   e critérios de abstenção antes de promover uma nova família de modelos.
+
+## Verificação obrigatória após cada push
+
+1. Antes do push, rode a suíte local do README e Gitleaks. Registre o SHA
+   completo publicado e o PR aberto que aponta para ele.
+2. Execute `python3 scripts/verify_ci.py --sha <SHA> --pr <PR>`. Confirme os
+   eventos `push` e `pull_request`, a última tentativa e os três jobs
+   obrigatórios. Verifique o SHA novamente após qualquer mudança. Abra o PR
+   logo após o primeiro push para que o evento de PR seja esperado.
+3. Se falhar, abra o job, a etapa e o log indicados. Diferencie defeito de
+   código, falha de infraestrutura e falta de acesso. Corrija defeitos na
+   branch, repita os testes locais, publique e monitore o novo SHA. Repita
+   somente os jobs malsucedidos da mesma execução quando houver evidência de
+   falha transitória e autorização para reenfileirar. Nunca repita uma falha
+   só para obter resultado favorável.
+4. Faça até três tentativas de remediação por incidente, contando correções e
+   reexecuções. Use 10 minutos como janela padrão por monitoramento, dentro
+   do tempo disponível. Em caso de bloqueio ou limite, publique o estado
+   observado, SHA, causas, tentativas e links. Resultados ausentes, pendentes,
+   cancelados, inacessíveis ou reprovados mantêm a entrega em verificação.
+5. Preserve asserções científicas e controles de segurança. Nunca ignore
+   checks, vaze credenciais ou faça merge automático na `main`. Ao encerrar a
+   sessão, o GitHub Actions continua registrando o resultado e notifica quem
+   habilitou suas notificações. A correção de código exige uma sessão ativa.
+
+[Operação da CI](docs/engenharia-ci.md)
