@@ -21,8 +21,8 @@ use crate::{
     auth::{self, Access},
     catalog::{self, CONSENT_TEXT, PROTOCOL_VERSION, QUESTIONNAIRE},
     storage::{
-        Report, Session, StartupResult, Store, StoreError, Submission, digital, personal, planning,
-        professional,
+        Report, Session, StartupResult, Store, StoreError, Submission, digital, evidence, personal,
+        planning, professional,
     },
 };
 
@@ -77,6 +77,9 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/personal/sessions/{id}/close", post(close_session))
         .route("/personal/sessions/{id}/stop", post(stop_session))
         .route("/personal/planning", post(individual_planning))
+        .route("/personal/evidence/{node_id}", get(evidence_dossier))
+        .route("/personal/evidence", post(link_evidence))
+        .route("/personal/evidence/links/{id}", delete(unlink_evidence))
         .route("/personal/sessions/{id}", delete(delete_session_plan))
         .route(
             "/personal/assessments",
@@ -217,6 +220,9 @@ async fn foundation() -> Json<Value> {
         "ontology": &*catalog::ONTOLOGY,
         "skae": &*catalog::SKAE,
         "skae_ota": &*catalog::SKAE_OTA,
+        "skae_expansion": &*catalog::SKAE_EXPANSION,
+        "tpae": &*catalog::TPAE,
+        "scientific_roles": &*catalog::SCIENTIFIC_ROLES,
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM,
         "reading": &*catalog::READING,
@@ -233,6 +239,39 @@ async fn professional_results(
     State(db): State<Database>,
 ) -> Result<Json<Vec<professional::ExternalResult>>, ApiError> {
     database(db, |store| Ok(Json(store.professional_results()?))).await
+}
+
+async fn evidence_dossier(
+    State(db): State<Database>,
+    Path(id): Path<String>,
+) -> Result<Json<evidence::Dossier>, ApiError> {
+    database(db, move |store| {
+        Ok(Json(store.evidence_dossier(id).map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn link_evidence(
+    State(db): State<Database>,
+    body: Result<Json<evidence::LinkRequest>, JsonRejection>,
+) -> Result<StatusCode, ApiError> {
+    let request = payload(body)?;
+    database(db, move |store| {
+        store.link_evidence(request).map_err(personal_error)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+}
+
+async fn unlink_evidence(
+    State(db): State<Database>,
+    Path(id): Path<Uuid>,
+) -> Result<StatusCode, ApiError> {
+    database(db, move |store| {
+        store.unlink_evidence(id)?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
 }
 
 async fn individual_planning(

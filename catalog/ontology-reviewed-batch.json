@@ -1,0 +1,602 @@
+{
+  "base_release": "0.7.0",
+  "release": "0.8.0",
+  "sources": [
+    {
+      "id": "nimh-rdoc-definitions",
+      "citation": "National Institute of Mental Health. Definitions of the RDoC Domains and Constructs. Rótulos traduzidos e definições de curadoria do HIRS.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "scs-autocompaixao-origem",
+      "citation": "Raes et al. (2011), Construction and factorial validation of a short form of the Self-Compassion Scale.",
+      "locator": "https://doi.org/10.1002/cpp.702",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "cfs-flexibilidade-percebida-origem",
+      "citation": "Martin e Rubin (1995), A New Measure of Cognitive Flexibility.",
+      "locator": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "accessed_on": "2026-12-05"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "rdoc-valencia-negativa",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Sistemas de valência negativa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos de resposta a eventos aversivos ou à possibilidade de sua ocorrência.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-aguda",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça aguda (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta defensiva a um perigo percebido como presente ou iminente.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça potencial (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta diante da possibilidade incerta de perigo, frequentemente associada à vigilância aumentada.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-sustentada",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ameaça sustentada (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudanças que persistem em relação à exposição prolongada a condições aversivas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-perda",
+      "version": 1,
+      "kind": "construto",
+      "label": "Perda (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos que seguem a retirada de uma pessoa, objeto ou situação motivacionalmente relevante.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-nao-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Não recompensa frustrante (RDoC)",
+      "language": "pt-BR",
+      "definition": "Resposta à interrupção ou privação de uma recompensa aguardada.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valencia-positiva",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Sistemas de valência positiva (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos relacionados à aproximação, à aprendizagem e à avaliação de recompensas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-responsividade-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Responsividade à recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Respostas durante a antecipação, obtenção e repetição de uma recompensa.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-antecipacao-recompensa",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Antecipação de recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudança de comportamento ou experiência enquanto se espera uma recompensa.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Aprendizagem por recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Mudança de expectativa ou ação com base nas consequências obtidas anteriormente.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa",
+      "version": 1,
+      "kind": "construto",
+      "label": "Valoração da recompensa (RDoC)",
+      "language": "pt-BR",
+      "definition": "Estimativa do valor de uma recompensa levando em conta condições como esforço, atraso e probabilidade.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-controle-cognitivo",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Controle cognitivo (RDoC)",
+      "language": "pt-BR",
+      "definition": "Coordenação de processos mentais e ações segundo metas, especialmente quando uma resposta compete com outra.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-inibicao-resposta",
+      "version": 1,
+      "kind": "construto",
+      "label": "Inibição de resposta (RDoC)",
+      "language": "pt-BR",
+      "definition": "Supressão de uma resposta habitual ou que compete com a meta atual.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-monitoramento-desempenho",
+      "version": 1,
+      "kind": "construto",
+      "label": "Monitoramento do desempenho (RDoC)",
+      "language": "pt-BR",
+      "definition": "Detecção de erros e conflitos e acompanhamento do desempenho nas tarefas.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-processos-sociais",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Processos sociais (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos pelos quais uma pessoa percebe a si e aos outros e atua em interações sociais.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-outros",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção e compreensão de outras pessoas (RDoC)",
+      "language": "pt-BR",
+      "definition": "Identificação e interpretação de informação sobre outras pessoas, suas ações ou estados mentais.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-percepcao-self",
+      "version": 1,
+      "kind": "construto",
+      "label": "Percepção e compreensão de si (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos de reconhecimento e julgamento de características e ações próprias.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-agencia",
+      "version": 1,
+      "kind": "faceta",
+      "label": "Agência (RDoC)",
+      "language": "pt-BR",
+      "definition": "Experiência de ser a origem de uma ação e de seus efeitos.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-marcacao-erros",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Erros sinalizados na tarefa",
+      "language": "pt-BR",
+      "definition": "Contagem de erros em uma tarefa que a pessoa sinaliza espontaneamente, com total de erros disponível para comparação. Indicador candidato do HIRS.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Contagem de erros em uma tarefa que a pessoa sinaliza espontaneamente, com total de erros disponível para comparação. Indicador candidato do HIRS."
+    },
+    {
+      "id": "rdoc-respostas-interrompidas",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Respostas interrompidas após sinal",
+      "language": "pt-BR",
+      "definition": "Contagem de respostas interrompidas após sinal numa tarefa experimental, com número de ensaios e temporização registrados. Indicador candidato do HIRS.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Contagem de respostas interrompidas após sinal numa tarefa experimental, com número de ensaios e temporização registrados. Indicador candidato do HIRS."
+    },
+    {
+      "id": "scs-autocompaixao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Autocompaixão (SCS-SF)",
+      "language": "pt-BR",
+      "definition": "Forma de responder ao próprio sofrimento com cuidado consigo, reconhecimento de que dificuldades são compartilhadas e atenção equilibrada à experiência.",
+      "status": "candidato",
+      "source_ids": [
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "id": "cfs-flexibilidade-percebida",
+      "version": 1,
+      "kind": "construto",
+      "label": "Flexibilidade cognitiva percebida (CFS)",
+      "language": "pt-BR",
+      "definition": "Percepção de alternativas, disposição para adaptar a própria resposta e confiança na capacidade de agir com flexibilidade em situações comunicativas.",
+      "status": "candidato",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-sustentada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-perda",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-negativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-antecipacao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valencia-positiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-monitoramento-desempenho",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-percepcao-self",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-agencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-self",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-marcacao-erros",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-monitoramento-desempenho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-respostas-interrompidas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "scs-autocompaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "cfs-flexibilidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ]
+    }
+  ]
+}

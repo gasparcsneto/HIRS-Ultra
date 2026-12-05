@@ -62,6 +62,11 @@
 Ao diagnosticar uma falha, atualize a causa no Engineering Failure Memory
 e vincule a correção a uma verificação que detecte a reincidência. Preserve
 apenas metadados operacionais sanitizados na base de conhecimento.
+O TPAE recebe recibos privados vinculados à edição e à finalidade.
+Mantenha itens, traduções, dados de estudos e pareceres privados fora
+do checkout. O HIIE integra referências após consentimento e se abstém
+de pontuar observações heterogêneas sem modelo validado.
+
 [Operação da CI](docs/engenharia-ci.md) · [Memória de engenharia](docs/efm.md)
 
 ### Histórico de remediação

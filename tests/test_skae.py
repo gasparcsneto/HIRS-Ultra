@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 135)
+        self.assertEqual(len(catalog["plans"]), 146)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -25,6 +25,13 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(len({row["source"] for row in ota}), 100)
         self.assertTrue(all(row["kind"] == "instrumento" for row in ota))
         self.assertEqual(catalog["plans"]["ota-22435"]["construct_ids"], ["erq-regulacao-emocional"])
+
+    def test_review_priority_does_not_authorize_any_candidate(self):
+        plans = skae.catalog()["plans"]
+        priorities = skae.priorities(plans, {"macro-12"})
+        self.assertEqual(priorities[0]["id"], "rosenberg-epm-ptbr")
+        self.assertIn("ota-6555", {row["id"] for row in priorities})
+        self.assertTrue(all(row["application"] == "bloqueada" for row in priorities))
 
     def test_datacite_intake_rejects_document_and_wrong_edition_metadata(self):
         selected = {"repository": "gesis.psycharc", "candidates": [{

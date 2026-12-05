@@ -2,7 +2,7 @@
 use rusqlite::{TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
-use super::{Store, StoreError, personal};
+use super::{Store, StoreError, evidence, personal};
 
 #[derive(Clone, Copy, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
@@ -28,6 +28,7 @@ pub struct Preferences {
     priority: Option<Kind>,
     minutes: u16,
     effort: u16,
+    node_id: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -54,6 +55,7 @@ pub struct Report {
     planning_basis: &'static str,
     coverage: Vec<Coverage>,
     proposal: Option<Proposal>,
+    focus: Option<evidence::Focus>,
 }
 
 impl Store {
@@ -67,6 +69,13 @@ impl Store {
         personal::profile(&tx)?
             .filter(|p| p.active)
             .ok_or(StoreError::ConsentRequired)?;
+        let focus = preferences
+            .node_id
+            .map(|id| evidence::focus(&tx, id))
+            .transpose()?;
+        let needs_observation = focus.as_ref().is_some_and(|selected| {
+            selected.links == 0 || selected.contrary > 0 || selected.methods < 2
+        });
         let recorded = tx.query_row(
             "SELECT count(*) FROM personal_entries WHERE profile_id=1",
             [],
@@ -109,7 +118,16 @@ impl Store {
                 continue;
             }
             let preferred = preferences.priority == Some(kind);
-            let weight = if preferred { 2.0 } else { 1.0 };
+            let weight = if preferred {
+                2.0
+            } else if preferences.priority.is_none()
+                && needs_observation
+                && kind == Kind::Observacao
+            {
+                1.4
+            } else {
+                1.0
+            };
             let utility = weight
                 / (1.0 + f64::from(completed) + f64::from(notebook_entries) + f64::from(stopped))
                 - 0.025 * f64::from(time)
@@ -126,10 +144,15 @@ impl Store {
         }
         tx.commit()?;
         Ok(Report {
-            version: "1.0.0",
-            planning_basis: "cobertura_operacional",
+            version: "1.1.0",
+            planning_basis: if focus.is_some() {
+                "cobertura_operacional_e_lacunas_declaradas"
+            } else {
+                "cobertura_operacional"
+            },
             coverage,
             proposal,
+            focus,
         })
     }
 }

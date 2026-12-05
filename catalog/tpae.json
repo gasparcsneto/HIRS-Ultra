@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "method": "ITC, diretrizes para tradução e adaptação de testes, segunda edição",
+  "source": "https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf",
+  "doi": "10.1080/15305058.2017.1398166",
+  "target_language": "pt-BR",
+  "stages": [
+    {"id":"original","label":"Original catalogado"},
+    {"id":"preliminar","label":"Tradução preliminar"},
+    {"id":"adaptada_revisada","label":"Adaptação revisada"},
+    {"id":"validada","label":"Versão com evidência de validação e parecer"}
+  ],
+  "pilot_requirements": [
+    "Prerregistrar finalidade, população, amostragem, critérios de inclusão e desenho.",
+    "Documentar entrevistas cognitivas, acesso, segurança e efeitos culturais.",
+    "Planejar análise da estrutura interna, precisão e validade para a finalidade.",
+    "Planejar comparações de grupos, DIF e invariância quando o desenho permitir.",
+    "Registrar limites, achados contrários e critérios de interrupção."
+  ],
+  "examples": [
+    {"id":"erq-ptbr","edition":"Boian, Soares e Lima (2009)","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"A revisão SIRE mantém pendências de direitos para software, finalidade e equivalência digital."},
+    {"id":"ota-22433","edition":"Registro original do Open Test Archive","state":"original","use":"bloqueado","reason":"Licença de tradução, reprodução e estudos da edição brasileira em revisão."},
+    {"id":"ota-6555","edition":"Versão alemã localizada no Open Test Archive","state":"original","use":"bloqueado","reason":"Preservada para consulta da fonte. A versão-alvo para uma adaptação requer edição original identificada e autorização."}
+  ]
+}

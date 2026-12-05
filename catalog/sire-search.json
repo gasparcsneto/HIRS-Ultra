@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -48,6 +48,20 @@
       "doi": [
         "10.1037/0022-3514.85.2.348",
         "10.47626/2237-6089-2020-0015"
+      ]
+    },
+    "scs-sf-ptbr": {
+      "query": "Self-Compassion Scale Short Form SCS-SF initial evidence validity Brazil 31549 Raes",
+      "doi": [
+        "10.34019/1982-1247.2022.v16.31549",
+        "10.1002/cpp.702"
+      ]
+    },
+    "cfs-ptbr": {
+      "query": "Cognitive Flexibility Scale Martin Rubin Psychometric Properties managers Southern Brazil 7717",
+      "doi": [
+        "10.21500/20112084.7717",
+        "10.2466/pr0.1995.76.2.623"
       ]
     }
   }

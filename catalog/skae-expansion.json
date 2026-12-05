@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "candidates": [
+    {
+      "id": "ota-4589",
+      "title": "GAINS - Goals Associated with Health Information Seeking",
+      "source": "https://doi.org/10.23668/psycharchives.4589",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-4545",
+      "title": "PGI - Personal Globe Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.4545",
+      "language": "en",
+      "publication_year": 2021,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-07"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-4434",
+      "title": "The Berlin Multi-Facet Personality Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.4434",
+      "language": "en",
+      "publication_year": 2020,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-3094",
+      "title": "Delta 9 Scale: English, German, and Serbian Versions",
+      "source": "https://doi.org/10.23668/psycharchives.3094",
+      "language": "en",
+      "publication_year": 2020,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-08"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-18873",
+      "title": "Personal Reputation Scale (English and Arabic version)",
+      "source": "https://doi.org/10.23668/psycharchives.18873",
+      "language": "en",
+      "publication_year": 2025,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-11"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-21878",
+      "title": "Intergroup Trust Scale",
+      "source": "https://doi.org/10.23668/psycharchives.21878",
+      "language": "en",
+      "publication_year": 2026,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-29"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-22295",
+      "title": "Salzburg Stress Eating Scale (SSES)",
+      "source": "https://doi.org/10.23668/psycharchives.22295",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "rosenberg-epm-ptbr",
+      "title": "Escala de Autoestima de Rosenberg, adaptação EPM",
+      "source": "https://rbcp.org.br/details/322/pt-BR/adaptacao-cultural-e-validacao-da-versao-brasileira-da-escala-de-auto-estima-de-rosenberg",
+      "language": "pt-BR",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-12"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_brasileiro"
+    },
+    {
+      "id": "ocs-universitarios-ptbr",
+      "title": "Obsession with COVID-19 Scale, versão brasileira de universitários",
+      "source": "https://doi.org/10.1080/07481187.2021.1879319",
+      "language": "pt-BR",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_brasileiro"
+    }
+  ]
+}
