@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.9.0",
+  "release": "0.10.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -4277,6 +4277,54 @@
         "nimh-rdoc-definitions"
       ],
       "operationalization": "Intervalo entre sinal e início detectado do movimento, com o método de detecção, a instrução e as perdas de registro declarados."
+    },
+    {
+      "id": "rdoc-regulacao-sono-vigilia",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Sistemas de ativação e regulação (RDoC)",
+      "language": "pt-BR",
+      "definition": "Processos que sustentam a sensibilidade a estímulos, organizam o tempo biológico e regulam os estados de sono e vigília.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao",
+      "version": 1,
+      "kind": "construto",
+      "label": "Sensibilidade a estímulos (ativação)",
+      "language": "pt-BR",
+      "definition": "Variação da sensibilidade do organismo a estímulos internos e externos, modulada pelo contexto e pela relevância motivacional.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ritmos-circadianos",
+      "version": 1,
+      "kind": "construto",
+      "label": "Ritmos circadianos",
+      "language": "pt-BR",
+      "definition": "Oscilações endógenas sustentadas que organizam o tempo de processos fisiológicos e comportamentais e podem sincronizar-se com sinais ambientais recorrentes.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-estados-sono-vigilia",
+      "version": 1,
+      "kind": "construto",
+      "label": "Estados de sono e vigília",
+      "language": "pt-BR",
+      "definition": "Estados comportamentais recorrentes cuja propensão é regulada por processos circadianos e homeostáticos.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
     }
   ],
   "relations": [
@@ -9112,6 +9160,62 @@
         "version": 1
       },
       "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-regulacao-sono-vigilia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-41",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-regulacao-sono-vigilia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ritmos-circadianos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-regulacao-sono-vigilia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-estados-sono-vigilia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-regulacao-sono-vigilia",
+        "version": 1
+      },
+      "predicate": "parte_de",
       "source_ids": [
         "nimh-rdoc-definitions"
       ]

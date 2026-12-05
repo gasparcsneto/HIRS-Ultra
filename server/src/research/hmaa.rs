@@ -4,7 +4,7 @@ use std::{
     sync::LazyLock,
 };
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::catalog::ONTOLOGY;
 
@@ -55,11 +55,16 @@ pub struct Level {
     pub effort: u16,
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Method {
     Reflexao,
     Observacao,
     Estudo,
+}
+
+impl Method {
+    pub const ALL: [Self; 3] = [Self::Reflexao, Self::Observacao, Self::Estudo];
 }
 
 #[derive(Serialize)]
@@ -74,7 +79,6 @@ pub struct Activity {
     pub eligibility: &'static str,
     pub edition: &'static str,
     pub reuse_days: u16,
-    #[serde(skip)]
     pub method: Method,
     pub needs_observation: bool,
     #[serde(skip)]

@@ -39,7 +39,7 @@ impl Channel {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Context {
     Estudo,

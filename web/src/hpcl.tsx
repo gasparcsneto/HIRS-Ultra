@@ -5,10 +5,12 @@ interface Report {
   items: number
   train: number
   holdout: number
+  alpha_resamples: number
   true_difficulties: number[]
   trials: {
     seed: number
     alpha: number | null
+    alpha_interval_95: [number, number] | null
     rasch: { difficulties: number[]; informative_rows: number } | null
     recovery_rmse: number | null
     heldout_brier: number | null
@@ -44,6 +46,8 @@ export function PsychometricLab() {
         <summary>Semente {trial.seed}</summary>
         <dl>
           <dt>Alfa de Cronbach no treino</dt><dd>{show(trial.alpha)}</dd>
+          <dt>Intervalo bootstrap de 95% para o alfa</dt>
+          <dd>{trial.alpha_interval_95 ? trial.alpha_interval_95.map(show).join(' a ') : 'Abstenção'} · {report.alpha_resamples} reamostragens</dd>
           <dt>Dificuldades estimadas</dt><dd>{trial.rasch?.difficulties.map(show).join(', ') ?? 'Abstenção'}</dd>
           <dt>Erro de recuperação</dt><dd>{show(trial.recovery_rmse)}</dd>
           <dt>Brier fora da amostra · Rasch e referência</dt><dd>{show(trial.heldout_brier)} e {show(trial.baseline_brier)}</dd>

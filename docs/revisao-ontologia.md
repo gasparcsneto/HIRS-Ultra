@@ -36,3 +36,11 @@ e as três listas `sources`, `nodes` e `relations`. Use o mesmo comando com
 `--batch`. A validação expande o lote sobre a edição declarada e aplica
 as mesmas verificações e o mesmo SHA256 do catálogo completo. A promoção
 com `--apply-review` continua condicionada ao par base/proposta conferido.
+
+A edição 0.10.0 inclui quatro nós candidatos do domínio de ativação
+e regulação do RDoC vinculados a Sono e repouso. O lote acrescenta
+um subdomínio e três construtos. A revisão encontrou os três
+construtos de ameaça do RDoC já cadastrados e preservou seus
+identificadores. O vínculo do Atlas define a navegação de pesquisa.
+A mensuração dos construtos requer métodos e evidência próprios.
+[NIMH · definições dos domínios e construtos do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs#regulatory)

@@ -202,11 +202,22 @@ def record(data, stage, proposal, allowed):
     return {**data, "manifest": proposed, "artifacts": {**data["artifacts"], stage: proposal}}
 
 
+def status(data, allowed):
+    report = authorized(data["manifest"], allowed)
+    return {
+        "edition": data["manifest"]["version"],
+        "stage": report["stage"],
+        "recorded_stages": [stage for stage in INPUTS if stage in data["artifacts"]],
+        "ready_for_specialist_review": report["ready_for_specialist_review"],
+        "application_authorized": report["application_authorized"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     operations = parser.add_subparsers(dest="operation", required=True)
     operations.add_parser("fingerprint").add_argument("source", type=Path)
-    for name in ("init", "request", "record", "compare", "receipts"):
+    for name in ("init", "request", "record", "compare", "receipts", "status"):
         command = operations.add_parser(name)
         command.add_argument("case", type=Path)
         if name == "init":
@@ -215,7 +226,7 @@ def main():
         elif name in {"request", "record"}:
             command.add_argument("stage", choices=INPUTS)
             command.add_argument("path", type=Path)
-        elif name in {"compare", "receipts"}:
+        elif name in {"compare", "receipts", "status"}:
             command.add_argument("path", type=Path)
     args = parser.parse_args()
     try:
@@ -235,6 +246,8 @@ def main():
                 write(state, record(data, args.stage, read(args.path), allowed))
             elif args.operation == "receipts":
                 write(args.path, data["manifest"], create=True)
+            elif args.operation == "status":
+                write(args.path, status(data, allowed), create=True)
             else:
                 drafts = data["artifacts"]
                 if not {"direta_a", "direta_b"}.issubset(drafts):

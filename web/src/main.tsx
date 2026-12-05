@@ -35,7 +35,7 @@ type Page = typeof navigation[number]['id']
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
 function currentPage(): Page {
-  return navigation.find(({ id }) => location.hash === '#' + id)?.id ?? 'painel'
+  return navigation.find(({ id }) => location.hash.split('?')[0] === '#' + id)?.id ?? 'painel'
 }
 
 function App({ logout }: { logout: () => Promise<void> }) {
@@ -403,7 +403,8 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <li key={node.id}>{node.label} · {node.kind}</li>
         )}</ul>
       </details>
-      <EvidenceIntegration nodes={foundation.ontology.nodes} />
+      <EvidenceIntegration nodes={foundation.ontology.nodes}
+        initialNode={new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )

@@ -1,7 +1,11 @@
 # Avaliações modulares do HIRS Ultra
 
-O HMAA 1.0 organiza a investigação individual em profundidades cumulativas.
-Cada perfil seleciona um nível inicial e um orçamento diário editável.
+O HMAA 1.1 organiza a investigação individual em profundidades cumulativas.
+Quem participa pode ajustar separadamente profundidade, áreas cobertas,
+métodos, tempo e temporalidade. O perfil muda a profundidade padrão.
+**Usar configuração sugerida** aplica explicitamente os demais padrões
+do nível selecionado. Personalizações nos domínios e o objetivo são
+preservados.
 Os 50 macrodomínios e seus subdomínios ativos no Atlas podem herdar
 essa profundidade, receber outra ou ser desativados.
 
@@ -28,8 +32,8 @@ continuam como metas do programa científico.
 | Modular Domain Engine | Escopos e revisões do HIO. Desativação em qualquer ancestral tem precedência. A opção explícita mais próxima é herdada e empates usam a menor profundidade |
 | Assessment Composition Engine | Seleção por escopo, finalidade, lacunas de registro, profundidade, redundância e custo. Compartilha as regras de orçamento do ASIE |
 | Progressive Assessment Engine | Preferências persistidas, revisão otimista, recusa, pausa, retomada, conclusão e interrupção no servidor |
-| Evidence Reuse Engine | Conclusões compatíveis com escopo e revisão, edição do protocolo, objetivo, finalidade, consentimento e prazo |
-| Assessment Burden Engine | Controle diário em UTC. Iniciar atividade debita a estimativa de minutos e esforço. A declaração de fadiga reduz o saldo de esforço |
+| Evidence Reuse Engine | Conclusões compatíveis com escopo e revisão, edição do protocolo, objetivo, finalidade, consentimento, contexto e prazo |
+| Assessment Burden Engine | Limites de minutos por sessão e por dia em UTC. Iniciar atividade debita a estimativa de minutos e esforço. A fadiga reduz o saldo diário de esforço |
 | Coverage Engine | Características candidatas ativas com vínculos HIIE da revisão atual e do consentimento vigente, por escopo do HIO |
 | Stopping Criteria Engine | Uma atividade em andamento, suspensão por pausa, interrupção, fadiga alta, orçamento insuficiente ou falta de opções |
 | Report Depth Engine | Cinco relatórios descritivos cumulativos. Contagem de protocolos concluídos e contagem de características com vínculos têm denominadores diferentes |
@@ -57,9 +61,9 @@ reutilizar seus escores sem modelo de medida e equivalência revisados.
 A conclusão contextual e sua fonte têm janela de 30 dias. Os demais
 protocolos têm janela de 90 dias para reaproveitar sua conclusão como
 atividade. Essas janelas são parâmetros operacionais desta versão.
-A troca do objetivo ou da finalidade inicia nova revisão de finalidade
+A troca do objetivo ou da finalidade inicia nova revisão do objetivo
 e encerra qualquer atividade aberta. Mudança de foco incompatível ou
-redução de nível também encerra a atividade aberta. A pausa conserva
+redução de nível, remoção do método ou mudança de contexto ou temporalidade de uma observação também encerram a atividade incompatível. A pausa conserva
 essa atividade e a interrupção a encerra. A recusa evita recomendar a
 mesma atividade na mesma área e finalidade. A troca de perfil preserva
 as preferências por área e verifica a elegibilidade de cada conclusão.
@@ -75,8 +79,8 @@ sua cobertura e as seções que correspondem ao nível escolhido.
 A API local usa `GET /api/personal/hmaa?scope=<id>`, `POST /api/personal/hmaa`
 e `POST /api/personal/hmaa/operate`. Alterações carregam a revisão exibida
 e produzem uma nova revisão em transação. A migração SQLCipher
-0008 acrescenta plano e histórico. A exportação local 1.7.0
-inclui a chave `assessment`. A revogação pessoal bloqueia o acesso e
+0008 acrescentou plano e histórico. A 0009 acrescenta as aberturas
+de sessão. A exportação 1.8.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
 exige que a configuração seja confirmada após novo consentimento.
 Com a revogação ou exclusão de um vínculo de origem, a referência
 é apagada no HMAA e a conclusão deixa de contar como reutilizável.
@@ -88,3 +92,56 @@ retomada, conflito de revisões, progressão, alteração de objetivos,
 fadiga, janela temporal, exclusão e restrições de instrumento.
 O teste de interface roda em Chromium desktop e WebKit com perfil
 móvel. O uso físico em MacBook e iPhone permanece a verificar.
+
+
+## Sessões e acompanhamento longitudinal
+
+Os limites por sessão e por dia se aplicam juntos. O plano mostra
+a soma das estimativas das atividades oferecidas. Uma sessão
+nova repõe o limite da sessão quando a sessão anterior consumiu
+tempo e existe saldo diário. O esforço é acumulado por dia em
+UTC, inclusive ao abrir nova sessão. Planos da versão anterior
+continuam usando seu limite diário até a configuração de um limite
+por sessão.
+
+A escolha de métodos filtra a composição, preservando recibos
+anteriores. Autorreflexão, observação descritiva e estudo de
+métodos e fontes estão disponíveis. O contexto selecionado
+filtra vínculos elegíveis para conclusão e reaproveitamento.
+Os relatórios mostram vínculos autorizados da área para preservar
+a distinção entre restrições do plano e cobertura de registros.
+
+A investigação pontual reutiliza a conclusão contextual conforme
+a edição, finalidade e janela vigentes. No modo longitudinal,
+o intervalo mínimo de 1 a 90 dias é contado desde a última
+conclusão contextual compatível. Um retorno exige um novo vínculo
+com observação de data posterior, da mesma característica, do
+mesmo método e do mesmo contexto declarado. A nova observação
+tem de estar dentro da janela de 30 dias. Vínculos mais antigos
+servem de referência cronológica enquanto continuarem autorizados.
+Essa comparação é descritiva. A equivalência psicométrica de
+avaliações requer um modelo validado para a edição e o uso.
+
+As características com vínculos nos relatórios abrem seu dossiê
+no Atlas. Os relatórios mostram separadamente progresso,
+cobertura descritiva e proveniência. A confiabilidade e validade
+de escores dependem de revisão científica e dos dados apropriados.
+O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
+informação apenas quando há parâmetros conhecidos.
+
+## Classificação de instrumentos candidatos
+
+Um dossiê SIRE pode registrar a classificação em
+`assessment_planning`. O contrato recebe `minimum_level`,
+`estimated_minutes`, `construct_ids`, `method` e `source`. O nível
+vai de 1 a 5, o tempo estimado é positivo e os identificadores
+apontam para características ativas do Atlas. Os métodos de
+instrumento são autorrelato, desempenho, observação estruturada
+e entrevista. A fonte HTTPS vincula a classificação à revisão.
+
+O relatório Ultra exibe a classificação e a decisão do SIRE.
+Uma classificação documentada continua sujeita à revisão de
+edição, evidência psicométrica, licenças e exigências regulatórias.
+A aplicação permanece bloqueada no HMAA. O TPAE registra o
+andamento da tradução em pasta privada e não transfere os textos
+para o relatório. [SIRE](sire.md) · [TPAE](tpae.md)
