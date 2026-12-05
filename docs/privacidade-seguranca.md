@@ -61,10 +61,11 @@ preservado. Processos externos que ignorem o bloqueio cooperativo devem
 permanecer desconectados. Se a operação for interrompida, valide a integridade
 e o conteúdo da cópia antes de confiar nela.
 
-Para restaurar, crie outra pasta privada, copie a mídia cifrada como
-`hirs.sqlite3` com modo 0600 e inicie o servidor usando a chave original e
-`HIRS_DATA_DIR` apontando para essa pasta. Verifique a recuperação com
-registros sintéticos. Guarde o banco anterior até a verificação terminar.
+Para restaurar, use o comando `hirs restore` com a chave original e um
+destino privado separado. Use `hirs doctor` com `HIRS_DATA_DIR` apontando
+para esse destino antes de iniciar o servidor. Verifique a recuperação
+com registros sintéticos e guarde o banco anterior durante a conferência.
+[Operação da alpha](alpha-operacao.md)
 
 ## Pendências antes de coletar dados reais
 

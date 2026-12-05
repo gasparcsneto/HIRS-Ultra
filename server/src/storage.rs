@@ -67,8 +67,8 @@ pub struct Report {
     pub recorded_at: String,
     pub context: String,
     pub answers: Vec<Answer>,
-    pub exact_count: usize,
-    pub item_count: usize,
+    pub exact_count: u32,
+    pub item_count: u32,
     pub source: String,
     pub uncertainty: String,
     pub evidence_type: &'static str,
@@ -102,6 +102,15 @@ impl Store {
         Self::open_internal(directory, key, true)
     }
 
+    pub fn check(directory: &Path, key: &str) -> StartupResult<i64> {
+        validate_key(key)?;
+        check_private_directory(directory)?;
+        let _process_lock = lock_directory(directory)?;
+        let path = directory.join("hirs.sqlite3");
+        check_private_file(&private_open_options().read(true).open(&path)?)?;
+        inspect_database(&path, key)
+    }
+
     pub fn backup(directory: &Path, key: &str, destination: &Path) -> StartupResult<()> {
         let parent = destination
             .parent()
@@ -129,16 +138,7 @@ impl Store {
         let mut temporary = tempfile::NamedTempFile::new_in(directory)?;
         io::copy(&mut source, &mut temporary)?;
         temporary.as_file().sync_all()?;
-        let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
-        let conn = Connection::open_with_flags(temporary.path(), flags)?;
-        conn.pragma_update(None, "key", key)?;
-        verify_integrity(&conn)?;
-        let version = conn.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
-        if !(1..=SCHEMA_VERSION).contains(&version) {
-            return Err("versão de banco incompatível".into());
-        }
-        conn.query_row("SELECT count(*) FROM consent_events", [], |_| Ok(()))?;
-        drop(conn);
+        inspect_database(temporary.path(), key)?;
         temporary
             .persist_noclobber(destination)
             .map_err(|error| error.error)?;
@@ -219,6 +219,7 @@ impl Store {
 
     fn backup_to(&self, destination: &Path, parent: &Path) -> StartupResult<()> {
         verify_integrity(&self.conn)?;
+        verify_schema(&self.conn)?;
         let mut source = private_open_options().read(true).open(&self.path)?;
         let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
         io::copy(&mut source, &mut temporary)?;
@@ -294,8 +295,8 @@ impl Store {
                 registered.version,
                 registered.scoring.version,
                 answers,
-                exact_count,
-                item_count,
+                u32::try_from(exact_count).map_err(|_| StoreError::Database)?,
+                u32::try_from(item_count).map_err(|_| StoreError::Database)?,
                 registered.source,
                 registered.scoring.uncertainty,
             ],
@@ -339,6 +340,47 @@ impl Store {
 
 const SCHEMA_VERSION: i64 = 4;
 
+fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
+    let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
+    let conn = Connection::open_with_flags(path, flags)?;
+    conn.pragma_update(None, "key", key)?;
+    verify_integrity(&conn)?;
+    verify_schema(&conn)
+}
+
+fn verify_schema(conn: &Connection) -> StartupResult<i64> {
+    let version = conn.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
+    if !(1..=SCHEMA_VERSION).contains(&version) {
+        return Err("versão de banco incompatível".into());
+    }
+    for (since, query) in [
+        (1, "SELECT id, protocol_version FROM consent_events WHERE 0"),
+        (1, "SELECT id, exact_count FROM runs WHERE 0"),
+        (2, "SELECT id, channel FROM digital_sources WHERE 0"),
+        (
+            3,
+            "SELECT id, consent_version FROM personal_profile WHERE 0",
+        ),
+        (
+            3,
+            "SELECT id, activity_version FROM personal_entries WHERE 0",
+        ),
+        (
+            4,
+            "SELECT id, theme, document_units FROM digital_sources WHERE 0",
+        ),
+        (
+            4,
+            "SELECT id, profile_id, status FROM research_sessions WHERE 0",
+        ),
+    ] {
+        if version >= since {
+            conn.prepare(query)?;
+        }
+    }
+    Ok(version)
+}
+
 fn lock_directory(directory: &Path) -> StartupResult<File> {
     let lock = private_open_options()
         .read(true)
@@ -359,6 +401,14 @@ fn verify_integrity(conn: &Connection) -> StartupResult<()> {
     let result: String = conn.query_row("PRAGMA integrity_check", [], |row| row.get(0))?;
     if result != "ok" {
         return Err("verificação de integridade do SQLite falhou".into());
+    }
+    if conn
+        .prepare("PRAGMA foreign_key_check")?
+        .query([])?
+        .next()?
+        .is_some()
+    {
+        return Err("verificação da integridade referencial falhou".into());
     }
     Ok(())
 }

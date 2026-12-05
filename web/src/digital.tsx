@@ -33,6 +33,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
   const [error, setError] = useState('')
   const [sources, setSources] = useState<Observation[]>()
   const [retryId, setRetryId] = useState<string>()
+  const [contextFilter, setContextFilter] = useState('todos')
 
   async function load() {
     setSources(await api<Observation[]>('/dpe/sources'))
@@ -90,15 +91,23 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     })
   }
 
-  const days = new Map<string, { available: number; missing: number }>()
+  const days = new Map<string, { available: number; missing: number; words: number; lines: number; measuredLines: number }>()
   const topicDays = new Map<string, Set<string>>()
   for (const source of sources ?? []) {
     if (source.revoked_at) continue
+    if (contextFilter !== 'todos' && contextFilter !== (source.context ?? 'sem_contexto')) continue
     const day = source.recorded_at.slice(0, 10)
     const label = day + ' · ' + (source.context ? contexts[source.context] : 'Sem contexto')
-    const counts = days.get(label) ?? { available: 0, missing: 0 }
+    const counts = days.get(label) ?? { available: 0, missing: 0, words: 0, lines: 0, measuredLines: 0 }
     if (source.missing_reason) counts.missing += 1
-    else counts.available += 1
+    else {
+      counts.available += 1
+      counts.words += source.words ?? 0
+      if (source.nonempty_lines !== null) {
+        counts.lines += source.nonempty_lines
+        counts.measuredLines += 1
+      }
+    }
     days.set(label, counts)
     if (source.theme && !source.missing_reason) {
       const topic = themes[source.theme]
@@ -153,11 +162,19 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         <button className="button" disabled={!accepted || busy}>Registrar observação</button>
       </fieldset>
     </form>
-    {days.size > 0 && <section className="history">
+    {sources?.some((source) => !source.revoked_at) && <section className="history">
       <h2>Histórico diário por contexto</h2>
       <p>Dia da ingestão em UTC. Fontes revogadas saem do resumo.</p>
-      <ul>{[...days].map(([label, counts]) => <li key={label}>
+      <label>Filtrar histórico por contexto <select value={contextFilter} onChange={(event) => setContextFilter(event.target.value)}>
+        <option value="todos">Todos os contextos</option>
+        <option value="sem_contexto">Sem contexto</option>
+        {Object.entries(contexts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label>
+      {days.size === 0 && <p>Sem registros para este contexto.</p>}
+      <ul>{[...days].sort(([a], [b]) => b.localeCompare(a)).map(([label, counts]) => <li key={label}>
         {label} · Disponíveis {counts.available} · Ausentes {counts.missing}
+        {counts.available > 0 && ` · ${counts.words} palavras nas fontes disponíveis`}
+        {counts.measuredLines > 0 && ` · ${counts.lines} linhas não vazias em ${counts.measuredLines} fonte(s)`}
       </li>)}</ul>
     </section>}
     {topicDays.size > 0 && <section className="history">

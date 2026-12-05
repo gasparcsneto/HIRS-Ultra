@@ -1,5 +1,10 @@
 # Plano diretor
 
+A revisão de aceleração preserva o escopo global. Acrescenta a busca e
+revisão bibliográfica do SIRE, o ASIE para desenhos sintéticos e a
+calibração avançada do DCHIM. A catalogação em escala avança por lotes
+com proveniência e verificação humana. [Verificação](verificacao-aceleracao.md)
+
 O HIRS Ultra organiza perguntas e observações individuais ao longo do tempo.
 A unidade de análise futura pode ser uma resposta, sessão, evento ou série
 intraindividual, conforme a pergunta, o contexto e as condições de medida.

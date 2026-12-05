@@ -9,6 +9,7 @@ import { CurationReview } from './curation'
 import { PersonalResearch } from './personal'
 import { DigitalSources } from './digital'
 import { DchimComparison } from './dchim'
+import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
 import './style.css'
 
@@ -18,6 +19,7 @@ const navigation = [
   { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
   { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
   { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
+  { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
   { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
   { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
   { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
@@ -126,6 +128,7 @@ function App() {
               {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DchimComparison />}
+              {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}
               {page === 'academy' && <Academy foundation={foundation} />}

@@ -42,6 +42,15 @@ pub(super) struct Evidence {
     status: Status,
     detail: String,
     source: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    no_norms: Option<NoNorms>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct NoNorms {
+    purpose: String,
+    scientific_rationale: String,
+    professional_review: String,
 }
 
 #[derive(Deserialize, Serialize, PartialEq)]
@@ -50,6 +59,7 @@ enum Status {
     Confirmado,
     Pendente,
     Restrito,
+    NaoAplicavel,
 }
 
 pub(super) fn findings(dossier: Option<&Dossier>) -> Vec<&'static str> {
@@ -61,7 +71,7 @@ pub(super) fn findings(dossier: Option<&Dossier>) -> Vec<&'static str> {
         findings.push("artigo_primario_pendente");
     }
     if dossier.references.iter().any(|article| {
-        !verified_link(&article.url)
+        !has_https_link_syntax(&article.url)
             || article
                 .doi
                 .as_ref()
@@ -70,28 +80,61 @@ pub(super) fn findings(dossier: Option<&Dossier>) -> Vec<&'static str> {
         evidence
             .source
             .as_ref()
-            .is_some_and(|source| !verified_link(source))
+            .is_some_and(|source| !has_https_link_syntax(source))
             || (evidence.status == Status::Confirmado && evidence.source.is_none())
     }) {
         findings.push("referencia_documental_invalida");
     }
     for (field, finding) in APPLICATION_REQUIREMENTS {
-        if !dossier
-            .fields
-            .get(field)
-            .is_some_and(|evidence| evidence.status == Status::Confirmado)
-        {
+        if !dossier.fields.get(field).is_some_and(|evidence| {
+            evidence.status == Status::Confirmado
+                || (field == "population_norms"
+                    && evidence.status == Status::NaoAplicavel
+                    && evidence.no_norms.as_ref().is_some_and(|entry| {
+                        [
+                            &entry.purpose,
+                            &entry.scientific_rationale,
+                            &entry.professional_review,
+                        ]
+                        .iter()
+                        .all(|value| !value.trim().is_empty())
+                    }))
+        }) {
             findings.push(finding);
         }
     }
     findings
 }
 
-fn verified_link(value: &str) -> bool {
+pub(super) fn has_https_link_syntax(value: &str) -> bool {
     url::Url::parse(value).is_ok_and(|url| {
         url.scheme() == "https"
             && url.host().is_some()
             && url.username().is_empty()
             && url.password().is_none()
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn non_normative_purpose_requires_rationale_and_professional_review() {
+        let mut dossier: Dossier = serde_json::from_value(serde_json::json!({
+            "id": "sintetico", "edition": "sintetica", "references": [], "fields": {
+                "population_norms": {"status": "nao_aplicavel", "detail": "teste", "source": null}
+            }
+        }))
+        .unwrap();
+        assert!(findings(Some(&dossier)).contains(&"normas_ou_justificativa_pendente"));
+        dossier.fields.get_mut("population_norms").unwrap().no_norms = Some(NoNorms {
+            purpose: "observação descritiva".into(),
+            scientific_rationale: "sem referência populacional".into(),
+            professional_review: "identificador-sintetico".into(),
+        });
+        assert!(!findings(Some(&dossier)).contains(&"normas_ou_justificativa_pendente"));
+        assert!(findings(Some(&dossier)).contains(&"validade_documental_pendente"));
+        assert!(has_https_link_syntax("https://example.invalid/ausente"));
+    }
 }

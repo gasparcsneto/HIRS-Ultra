@@ -764,13 +764,17 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     let mut store = Store::open(&source, &key()).unwrap();
     store.consent(true).unwrap();
     assert!(store.session().unwrap().consent_active);
+    assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 4);
+    assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &"f1".repeat(32), &backup).is_err());
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
+    assert_eq!(Store::check(&target, &key()).unwrap(), 4);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }

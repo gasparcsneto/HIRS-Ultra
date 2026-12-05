@@ -106,11 +106,11 @@ pub struct Observation {
     recorded_at: String,
     revoked_at: Option<String>,
     missing_reason: Option<String>,
-    characters: Option<usize>,
-    words: Option<usize>,
-    distinct_words: Option<usize>,
-    nonempty_lines: Option<usize>,
-    document_units: Option<usize>,
+    characters: Option<u32>,
+    words: Option<u32>,
+    distinct_words: Option<u32>,
+    nonempty_lines: Option<u32>,
+    document_units: Option<u32>,
     theme: Option<String>,
     evidence_type: &'static str,
 }
@@ -173,16 +173,16 @@ impl Store {
                     let (words, distinct) = count_words(document);
                     (
                         None,
-                        Some(document.chars().count()),
-                        Some(words),
-                        Some(distinct),
+                        Some(document.chars().count() as u32),
+                        Some(words as u32),
+                        Some(distinct as u32),
                         Some(
                             document
                                 .lines()
                                 .filter(|line| !line.trim().is_empty())
-                                .count(),
+                                .count() as u32,
                         ),
-                        Some(units),
+                        Some(units as u32),
                     )
                 }
             };

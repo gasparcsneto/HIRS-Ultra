@@ -36,6 +36,7 @@ servidor antes de copiar ou atualizar. Use um arquivo de destino novo.
 "$HOME/.hirs-ultra/hirs" backup /pasta/privada/copia.sqlite3
 bash scripts/hirs update /pasta/privada/pre-atualizacao.sqlite3
 "$HOME/.hirs-ultra/hirs" restore /pasta/privada/copia.sqlite3 /pasta/privada/restaurada
+HIRS_DATA_DIR=/pasta/privada/restaurada "$HOME/.hirs-ultra/hirs" doctor
 HIRS_DATA_DIR=/pasta/privada/restaurada "$HOME/.hirs-ultra/hirs" start
 ```
 

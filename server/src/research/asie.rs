@@ -1,0 +1,196 @@
+//! Synthetic design selection with an exact search over a small, fixed slate.
+use std::sync::LazyLock;
+
+use serde::Serialize;
+
+const VARIANCE: [f64; 2] = [1.8, 0.9];
+
+#[derive(Clone, Copy, Serialize)]
+struct Activity {
+    id: &'static str,
+    category: &'static str,
+    minutes: u16,
+    effort: u16,
+    precision: [f64; 2],
+    quality: f64,
+    available: bool,
+    authorized: bool,
+}
+
+const ACTIVITIES: [Activity; 5] = [
+    Activity {
+        id: "registro_contextual",
+        category: "autorreflexao",
+        minutes: 5,
+        effort: 1,
+        precision: [0.5, 0.0],
+        quality: 0.7,
+        available: true,
+        authorized: true,
+    },
+    Activity {
+        id: "observacao_repetida",
+        category: "observacao",
+        minutes: 8,
+        effort: 2,
+        precision: [1.1, 0.2],
+        quality: 0.8,
+        available: true,
+        authorized: true,
+    },
+    Activity {
+        id: "alternancia_sintetica",
+        category: "experimento",
+        minutes: 10,
+        effort: 3,
+        precision: [0.0, 1.7],
+        quality: 0.85,
+        available: true,
+        authorized: true,
+    },
+    Activity {
+        id: "instrumento_restrito",
+        category: "teste_privativo",
+        minutes: 3,
+        effort: 1,
+        precision: [20.0, 20.0],
+        quality: 1.0,
+        available: true,
+        authorized: false,
+    },
+    Activity {
+        id: "instrumento_indisponivel",
+        category: "instrumento_de_pesquisa",
+        minutes: 4,
+        effort: 1,
+        precision: [20.0, 20.0],
+        quality: 1.0,
+        available: false,
+        authorized: true,
+    },
+];
+
+#[derive(Serialize)]
+struct Scenario {
+    id: &'static str,
+    budget_minutes: u16,
+    max_effort: u16,
+    priorities: [f64; 2],
+    selected: Vec<&'static str>,
+    minutes: u16,
+    effort: u16,
+    expected_gain_nats: f64,
+    utility: f64,
+    posterior_variance: [f64; 2],
+    decision: &'static str,
+}
+
+fn plan(id: &'static str, budget_minutes: u16, max_effort: u16, priorities: [f64; 2]) -> Scenario {
+    let mut best = Scenario {
+        id,
+        budget_minutes,
+        max_effort,
+        priorities,
+        selected: Vec::new(),
+        minutes: 0,
+        effort: 0,
+        expected_gain_nats: 0.0,
+        utility: 0.0,
+        posterior_variance: VARIANCE,
+        decision: "abstencao_sem_atividade_util",
+    };
+    for subset in 1..(1 << ACTIVITIES.len()) {
+        let mut minutes = 0;
+        let mut effort = 0;
+        let mut precision = [0.0; 2];
+        let mut selected = Vec::new();
+        for (_, activity) in ACTIVITIES
+            .iter()
+            .enumerate()
+            .filter(|(index, _)| subset & (1 << index) != 0)
+        {
+            if !activity.available || !activity.authorized {
+                selected.clear();
+                break;
+            }
+            selected.push(activity.id);
+            minutes += activity.minutes;
+            effort += activity.effort;
+            for (total, signal) in precision.iter_mut().zip(activity.precision) {
+                *total += signal * activity.quality;
+            }
+        }
+        if selected.is_empty() || minutes > budget_minutes || effort > max_effort {
+            continue;
+        }
+        let gain: [f64; 2] = std::array::from_fn(|i| 0.5 * (VARIANCE[i] * precision[i]).ln_1p());
+        let utility = (0..2).map(|i| priorities[i] * gain[i]).sum::<f64>()
+            - 0.012 * f64::from(minutes)
+            - 0.016 * f64::from(effort).powi(2);
+        if utility > best.utility {
+            best.selected = selected;
+            best.minutes = minutes;
+            best.effort = effort;
+            best.expected_gain_nats = gain.iter().sum();
+            best.utility = utility;
+            best.posterior_variance =
+                std::array::from_fn(|i| (1.0 / VARIANCE[i] + precision[i]).recip());
+            best.decision = "plano_sintetico";
+        }
+    }
+    best
+}
+
+#[derive(Serialize)]
+pub struct Report {
+    version: &'static str,
+    evidence_type: &'static str,
+    dimensions: [&'static str; 2],
+    prior_variance: [f64; 2],
+    activities: [Activity; 5],
+    scenarios: [Scenario; 3],
+}
+
+pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
+    version: "1.0.0",
+    evidence_type: "simulacao",
+    dimensions: ["sinal_a", "sinal_b"],
+    prior_variance: VARIANCE,
+    activities: ACTIVITIES,
+    scenarios: [
+        plan("preferencia_a", 10, 3, [1.0, 0.2]),
+        plan("preferencia_b", 10, 3, [0.2, 1.0]),
+        plan("tempo_insuficiente", 4, 1, [1.0, 1.0]),
+    ],
+});
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn preferences_change_design_and_constraints_precede_utility() {
+        let [first, second, limited] = &REPORT.scenarios;
+        assert_eq!(first.selected, ["observacao_repetida"]);
+        assert_eq!(second.selected, ["alternancia_sintetica"]);
+        assert_eq!(limited.decision, "abstencao_sem_atividade_util");
+        assert_eq!(limited.posterior_variance, VARIANCE);
+        for scenario in &REPORT.scenarios {
+            assert!(
+                scenario.minutes <= scenario.budget_minutes
+                    && scenario.effort <= scenario.max_effort
+            );
+            assert!(scenario.selected.iter().all(|id| {
+                ACTIVITIES
+                    .iter()
+                    .any(|a| a.id == *id && a.authorized && a.available)
+            }));
+            let entropy_change = VARIANCE
+                .iter()
+                .zip(scenario.posterior_variance)
+                .map(|(prior, posterior)| 0.5 * (prior / posterior).ln())
+                .sum::<f64>();
+            assert!((scenario.expected_gain_nats - entropy_change).abs() < 1e-12);
+        }
+    }
+}

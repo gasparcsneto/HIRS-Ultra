@@ -53,5 +53,20 @@
     "title": "PROMIS Global Health · versão brasileira",
     "url": "https://doi.org/10.1590/0102-311X00107616",
     "purpose": "Diferencie tradução, adaptação transcultural e evidências de medida obtidas na amostra estudada."
+  },
+  {
+    "title": "Calibração baseada em simulação · Talts e colaboradores",
+    "url": "https://arxiv.org/abs/1804.06788",
+    "purpose": "Explique a diferença entre recuperação com um parâmetro fixo e a distribuição de postos com parâmetros gerados pelo prior."
+  },
+  {
+    "title": "Combinação de distribuições preditivas · Yao e colaboradores",
+    "url": "https://doi.org/10.1214/17-BA1091",
+    "purpose": "Compare pesos baseados em desempenho preditivo com probabilidades posteriores de modelos."
+  },
+  {
+    "title": "Desenho experimental bayesiano · Chaloner e Verdinelli",
+    "url": "https://doi.org/10.1214/ss/1177009939",
+    "purpose": "Relacione utilidade esperada, orçamento, custos de participação e incerteza."
   }
 ]

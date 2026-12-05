@@ -48,6 +48,14 @@ pub struct Report {
     records: Vec<Review>,
     sire_version: String,
     reviewed_on: String,
+    source_checks: SourceChecks,
+}
+
+#[derive(Serialize)]
+struct SourceChecks {
+    link_syntax: &'static str,
+    availability: &'static str,
+    content: &'static str,
 }
 
 #[derive(Serialize)]
@@ -71,7 +79,7 @@ fn source_agent(candidate: &Candidate) -> AgentRecord {
         (&candidate.source, "fonte_invalida"),
         (&candidate.rights_source, "fonte_de_direitos_invalida"),
     ] {
-        if url::Url::parse(url).is_err() || !url.starts_with("https://") {
+        if !sire::has_https_link_syntax(url) {
             findings.push(missing);
         }
     }
@@ -133,7 +141,7 @@ fn review(manifest: Manifest, evidence: sire::Catalog) -> Report {
             let dossier = dossiers.remove(&candidate.id);
             let compliance = AgentRecord {
                 role: "conformidade",
-                rule_version: "1.0.0",
+                rule_version: "1.1.0",
                 findings: sire::findings(dossier.as_ref()),
             };
             let ready = [&source, &methods, &compliance]
@@ -159,6 +167,11 @@ fn review(manifest: Manifest, evidence: sire::Catalog) -> Report {
         records,
         sire_version: evidence.version,
         reviewed_on: evidence.reviewed_on,
+        source_checks: SourceChecks {
+            link_syntax: "validacao_sintatica_https",
+            availability: "consulta_bibliografica_separada",
+            content: "revisao_humana_por_edicao",
+        },
     }
 }
 

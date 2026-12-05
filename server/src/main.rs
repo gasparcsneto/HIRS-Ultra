@@ -20,6 +20,12 @@ async fn main() -> StartupResult<()> {
     let key = maintenance::configuration_key()?;
     match arguments.as_slice() {
         [] => (),
+        [command] if command == "doctor" => {
+            let version = Store::check(&directory, &key)
+                .map_err(|_| "verificação recusada; pare o servidor e confira chave, permissões e integridade")?;
+            println!("Banco SQLCipher íntegro e compatível. Versão do esquema {version}.");
+            return Ok(());
+        }
         [command, path] if command == "backup" => {
             Store::backup(&directory, &key, &PathBuf::from(path))
                 .map_err(|_| "backup recusado; verifique a chave, a integridade e as permissões. Pare o servidor e use um destino novo")?;
@@ -32,7 +38,7 @@ async fn main() -> StartupResult<()> {
             println!("Cópia cifrada validada e restaurada.");
             return Ok(());
         }
-        _ => return Err("uso: hirs-server [backup|restore caminho]".into()),
+        _ => return Err("uso: hirs-server [doctor|backup caminho|restore caminho]".into()),
     }
     let port: u16 = env::var("HIRS_PORT")
         .unwrap_or_else(|_| "3000".into())
