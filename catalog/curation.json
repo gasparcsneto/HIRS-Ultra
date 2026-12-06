@@ -1,0 +1,313 @@
+{
+  "version": "1.6.0",
+  "candidates": [
+    {
+      "id": "ipip-bffm-50-en",
+      "name": "IPIP Big-Five Factor Markers",
+      "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Domínio público e regra oficial. O registro em inglês não estabelece validade de uma tradução brasileira para o uso pretendido.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "hexaco-60-ptbr",
+      "name": "HEXACO-PI-R · 60 itens",
+      "source": "https://hexaco.org/hexaco-inventory",
+      "rights_source": "https://hexaco.org/nonacademicuse.htm",
+      "rights": "restrito",
+      "edition_match": "confirmado",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A página dos autores oferece a versão brasileira de 60 itens e chaves. O acesso gratuito é limitado a pesquisa acadêmica sem fins lucrativos. O estudo brasileiro localizado trata da versão de 100 itens.",
+      "construct_ids": [
+        "hexaco-honestidade",
+        "hexaco-emocionalidade",
+        "hexaco-extroversao",
+        "hexaco-amabilidade",
+        "hexaco-conscienciosidade",
+        "hexaco-abertura"
+      ]
+    },
+    {
+      "id": "icar",
+      "name": "International Cognitive Ability Resource",
+      "source": "https://doi.org/10.1016/j.intell.2014.01.004",
+      "rights_source": "https://sms.statistik.tu-dortmund.de/en/research/projects/completed-research-projects/international-cognitive-ability-resource-icar/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A publicação inicial estuda quatro tipos de itens. A edição, a chave permitida, o formato de aplicação e a evidência brasileira precisam ser revisados em conjunto.",
+      "construct_ids": []
+    },
+    {
+      "id": "psytoolkit",
+      "name": "Biblioteca de experiências PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/",
+      "rights_source": "https://www.psytoolkit.org/faq.html",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A biblioteca contém tarefas de origens diversas. Direitos, equivalência no navegador e evidências precisam ser examinados tarefa a tarefa.",
+      "construct_ids": []
+    },
+    {
+      "id": "who-5-oms-2024-pt",
+      "name": "WHO-5",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "rights_source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A ficha da OMS indica CC BY-NC-SA 3.0. A correspondência entre a publicação em português e a versão validada no Brasil segue em revisão.",
+      "construct_ids": [
+        "bem-estar-mental"
+      ]
+    },
+    {
+      "id": "mini-ipip-20-en",
+      "name": "Mini-IPIP · 20 itens",
+      "source": "https://www.ipip.ori.org/MiniIPIPKey.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A edição curta em inglês tem chave pública. A evidência brasileira da edição pretendida ainda precisa de revisão.",
+      "construct_ids": []
+    },
+    {
+      "id": "whoqol-bref-ptbr",
+      "name": "WHOQOL-BREF · português brasileiro",
+      "source": "https://www.who.int/toolkits/whoqol/whoqol-bref",
+      "rights_source": "https://www.who.int/publications/i/item/WHO-HIS-HSI-Rev.2012.03",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A OMS publica um formulário brasileiro e sintaxe. A incorporação digital exige revisão dos termos e confronto com a edição do estudo brasileiro.",
+      "construct_ids": [
+        "whoqol-fisico",
+        "whoqol-psicologico",
+        "whoqol-relacoes",
+        "whoqol-ambiente"
+      ]
+    },
+    {
+      "id": "promis-global-health",
+      "name": "PROMIS Global Health",
+      "source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures",
+      "rights_source": "https://www.healthmeasures.net/explore-measurement-systems/promis/obtain-administer-measures",
+      "rights": "restrito",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro é uma fonte para curadoria. A edição e as permissões de administração eletrônica ainda precisam ser confirmadas.",
+      "construct_ids": []
+    },
+    {
+      "id": "erq-ptbr",
+      "name": "Emotion Regulation Questionnaire (ERQ) · versão brasileira",
+      "source": "https://doi.org/10.47626/2237-6089-2020-0015",
+      "rights_source": "https://spl.stanford.edu/resources",
+      "rights": "pendente",
+      "edition_match": "confirmado",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O PDF oficial e a seção de métodos do estudo de Pinto et al. identificam a adaptação de Boian, Soares e Lima (2009). Reprodução em software, equivalência digital e uso pretendido no HIRS continuam em revisão.",
+      "construct_ids": [
+        "erq-reavaliacao",
+        "erq-supressao"
+      ]
+    },
+    {
+      "id": "scs-sf-ptbr",
+      "name": "Self-Compassion Scale – Short Form · versão brasileira",
+      "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
+      "rights_source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+      "construct_ids": [
+        "scs-autocompaixao"
+      ]
+    },
+    {
+      "id": "cfs-ptbr",
+      "name": "Cognitive Flexibility Scale · versão brasileira",
+      "source": "https://doi.org/10.21500/20112084.7717",
+      "rights_source": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro examina gestores do Sul do Brasil. A população e o objetivo de pesquisa delimitam a interpretação. A CFS é distinta do CFI de Dennis e Vander Wal.",
+      "construct_ids": [
+        "cfs-flexibilidade-percebida"
+      ]
+    },
+    {
+      "id": "qpv-br-2009",
+      "name": "Questionário de Perfis de Valores · estudo brasileiro",
+      "source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "rights_source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "construct_ids": [
+        "schwartz-valores-autodirecao",
+        "schwartz-valores-estimulacao",
+        "schwartz-valores-hedonismo",
+        "schwartz-valores-realizacao",
+        "schwartz-valores-poder",
+        "schwartz-valores-seguranca",
+        "schwartz-valores-conformidade",
+        "schwartz-valores-tradicao",
+        "schwartz-valores-benevolencia",
+        "schwartz-valores-universalismo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo brasileiro investigou estrutura dimensional e distribuição espacial. A forma e a finalidade do QPV precisam ser distinguidas de edições posteriores do PVQ."
+    },
+    {
+      "id": "bpnsfs-adolescentes-br-2025",
+      "name": "BPNSFS · adolescentes brasileiros",
+      "source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "rights_source": "https://doi.org/10.1590/1413-8271202530e277758",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo relata tradução, reconciliação, avaliação de conteúdo e estrutura de seis fatores em 224 adolescentes. A permissão para aquele estudo tem escopo próprio. Há evidência contrária sobre distinguir satisfação e frustração."
+    },
+    {
+      "id": "ipip-neo-120-johnson",
+      "name": "IPIP-NEO-120 de Johnson (2014)",
+      "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Chave e edição original rastreáveis. A tradução brasileira e a aplicação na finalidade pretendida requerem revisão.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "ipip-neo-300-goldberg",
+      "name": "IPIP-NEO-300 de Goldberg, administração on-line de Johnson",
+      "source": "https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Chave e edição original rastreáveis. A tradução brasileira e a aplicação na finalidade pretendida requerem revisão.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "ipip-neo-120-maples",
+      "name": "IPIP-NEO-120 · Maples e colaboradores",
+      "source": "https://www.ipip.ori.org/IPIP300-120ComparisonTable_Maples_etal.htm",
+      "rights_source": "https://ipip.ori.org/newPermission.htm",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "confirmado",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A forma de Maples tem chave própria. A população brasileira e a equivalência na modalidade pretendida ainda precisam ser investigadas.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "rothbart-atq-standard",
+      "name": "Adult Temperament Questionnaire · forma padrão",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "rights_source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/request-forms/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Candidato adulto para revisão. Obter manifestação documentada de direitos e revisão da adequação brasileira.",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ]
+    },
+    {
+      "id": "parker-temperament-personality-ptbr",
+      "name": "Temperament & Personality Questionnaire · adaptação brasileira de Spanemberg e colaboradores",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "rights_source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Finalidade original ligada a pesquisa clínica. A adequação à investigação individual geral e o enquadramento profissional permanecem pendentes.",
+      "construct_ids": []
+    }
+  ]
+}

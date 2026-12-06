@@ -1,0 +1,167 @@
+import { useState, type FormEvent } from 'react'
+import { api, send, type Foundation } from './api'
+import { PersonalPlanner } from './personal-planner'
+
+type Node = Foundation['ontology']['nodes'][number]
+type Observation = { method: string; id: string; context: string | null; observed_at: string; evidence: string }
+interface Coverage {
+  node_id: string
+  revision: number
+  active_revision: boolean
+  links: number
+  contrary: number
+  inconclusive: number
+  methods: string[]
+  contexts: string[]
+  first_observed: string
+  last_observed: string
+}
+interface Dossier {
+  node: Node
+  sources: { id: string; citation: string; locator: string }[]
+  instruments: { id: string; name: string; source: string }[]
+  links: { id: string; node_version: number; direction: string; observation: Observation }[]
+  available: Observation[]
+  uncertainty: string
+  next_activity: string
+}
+
+const methods: Record<string, string> = {
+  dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
+  sessao: 'Sessão concluída',
+}
+const directions: Record<string, string> = {
+  relacionada: 'Relação declarada', contraria: 'Contrária na opinião do participante', inconclusiva: 'Inconclusiva',
+}
+const contexts: Record<string, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+function observationLabel(row: Observation) {
+  return [methods[row.method], row.observed_at.slice(0, 10), row.context && contexts[row.context]].filter(Boolean).join(' · ')
+}
+const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
+
+export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; initialNode: string }) {
+  const [query, setQuery] = useState(initialNode)
+  const [node, setNode] = useState(initialNode)
+  const [dossier, setDossier] = useState<Dossier>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [coverage, setCoverage] = useState<Coverage[]>()
+  const [filter, setFilter] = useState('todas')
+  const latest = new Map<string, Node>()
+  nodes.forEach((item) => {
+    if (!latest.has(item.id) || item.version > latest.get(item.id)!.version) latest.set(item.id, item)
+  })
+  const candidates = [...latest.values()].filter((item) => item.kind !== 'macrodominio' && item.status !== 'descontinuado')
+  const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
+  const results = candidates.filter((item) => fold(item.label + ' ' + item.id).includes(fold(query.trim()))
+    && (filter !== 'lacunas' || !covered.has(item.id))).slice(0, 30)
+  const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
+    .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
+  const selected = candidates.find((item) => item.id === node)
+
+  async function refresh(id: string) {
+    setDossier(await api<Dossier>('/personal/evidence/' + encodeURIComponent(id)))
+    if (coverage) setCoverage(await api<Coverage[]>('/personal/evidence/coverage'))
+  }
+  async function run(operation: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    try { await operation() }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Dossiê indisponível.') }
+    finally { setBusy(false) }
+  }
+  function link(event: FormEvent<HTMLFormElement>, current: Dossier) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const source = current.available[Number(data.get('source'))]
+    if (!source) return
+    void run(async () => {
+      await send('/personal/evidence', {
+        node_id: current.node.id, node_version: current.node.version, source_id: source.id, method: source.method,
+        direction: data.get('direction'), accepted: data.get('accepted') === 'on',
+      })
+      form.reset()
+      await refresh(current.node.id)
+    })
+  }
+
+  return <section className="history">
+    <h2>Integração de evidências</h2>
+    <div className="card panel">
+      <button className="button secondary" disabled={busy} onClick={() => void run(async () => {
+        setCoverage(await api<Coverage[]>('/personal/evidence/coverage'))
+      })}>{coverage ? 'Atualizar cobertura' : 'Ver cobertura local'}</button>
+      {coverage && <div>
+        <h3>Cobertura da investigação</h3>
+        <p>{covered.size} características com vínculos na edição atual · {candidates.length - covered.size} lacunas de registro</p>
+        <label>Filtrar cobertura<select value={filter} onChange={(event) => {
+          setFilter(event.target.value); setNode(''); setDossier(undefined)
+        }}>
+          <option value="todas">Todas as características</option>
+          <option value="discordancias">Histórico com discordância</option>
+          <option value="lacunas">Sem vínculo na edição atual</option>
+        </select></label>
+        {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
+        <ul>{rows?.map((row) => <li key={row.node_id + ':' + row.revision}>
+          <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
+            onClick={() => void run(async () => { setNode(row.node_id); await refresh(row.node_id) })}>
+            {latest.get(row.node_id)?.label ?? row.node_id}</button>
+          <p>Revisão {row.revision}{row.active_revision ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
+          <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
+            {' · '}{row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
+        </li>)}</ul>
+      </div>}
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Escolha uma característica para consultar</legend>
+        <label>Buscar característica ou identificador<input type="search" value={query}
+          onChange={(event) => { setQuery(event.target.value); setNode(''); setDossier(undefined); setError('') }} /></label>
+        <label>Característica<select value={node} onChange={(event) => { setNode(event.target.value); setDossier(undefined); setError('') }}>
+          <option value="">Selecione um resultado</option>
+          {results.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select></label>
+        {selected?.definition && <p>{selected.definition}</p>}
+        <button className="button secondary" disabled={!selected} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
+      </fieldset>
+      {error && <p role="alert" className="alert">{error}</p>}
+      {dossier && <>
+        <h3>{dossier.node.label}</h3>
+        <p>Revisão {dossier.node.version} · {dossier.node.id}</p>
+        <p>{dossier.uncertainty}</p>
+        <h4>Proveniência e instrumentos candidatos</h4>
+        <ul>
+          {dossier.sources.map((source) => <li key={source.id}>{source.locator.startsWith('https://')
+            ? <a href={source.locator}>{source.citation}</a> : source.citation}</li>)}
+          {dossier.instruments.map((item) => <li key={item.id}>{item.name} · Aplicação sob revisão</li>)}
+        </ul>
+        <h4>Histórico vinculado</h4>
+        {dossier.links.length === 0 && <p>Nenhum vínculo para esta característica.</p>}
+        <ul>{dossier.links.map((item) => <li key={item.id}>
+          {observationLabel(item.observation)} · {directions[item.direction]} · revisão {item.node_version}
+          <button type="button" disabled={busy} onClick={() => void run(async () => {
+            await api('/personal/evidence/links/' + item.id, { method: 'DELETE' })
+            await refresh(dossier.node.id)
+          })}>Remover vínculo</button>
+        </li>)}</ul>
+        {dossier.available.length > 0 && <form onSubmit={(event) => link(event, dossier)}>
+          <fieldset className="digital-fields" disabled={busy}>
+            <legend>Vincular um registro recente</legend>
+            <label>Registro local<select name="source" required defaultValue="">
+              <option value="" disabled>Selecione uma fonte</option>
+              {dossier.available.map((item, index) =>
+                <option key={item.method + item.id} value={index}>{observationLabel(item)} · {item.id.slice(0, 8)}</option>)}
+            </select></label>
+            <label>Interpretação declarada<select name="direction">
+              {Object.entries(directions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select></label>
+            <label className="checkbox"><input type="checkbox" name="accepted" required />Autorizo este vínculo local</label>
+            <button className="button secondary">Vincular registro</button>
+          </fieldset>
+        </form>}
+        <h4>Próxima atividade</h4>
+        <p>{dossier.next_activity}</p>
+        <PersonalPlanner key={dossier.node.id + dossier.links.map((entry) => entry.id + entry.direction).join()} nodeId={dossier.node.id} />
+      </>}
+    </div>
+  </section>
+}

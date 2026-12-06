@@ -1,0 +1,316 @@
+{
+  "base_release": "0.11.0",
+  "release": "0.12.0",
+  "sources": [
+    {
+      "id": "oms-cif-capitulo-d8",
+      "citation": "Organização Mundial da Saúde. International Classification of Functioning, Disability and Health (2001), capítulo d8, educação e trabalho.",
+      "locator": "https://iris.who.int/bitstream/handle/10665/42407/9241545429-eng.pdf",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "psytoolkit-stroop-protocolo",
+      "citation": "PsyToolkit, biblioteca de experimentos, descrição da tarefa Stroop e cálculo da diferença de tempos.",
+      "locator": "https://www.psytoolkit.org/experiment-library/stroop.html",
+      "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "psytoolkit-flanker-protocolo",
+      "citation": "PsyToolkit, biblioteca de experimentos, descrição da tarefa Eriksen Flanker e saídas por tentativa.",
+      "locator": "https://www.psytoolkit.org/experiment-library/flanker.html",
+      "accessed_on": "2026-12-05"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cif-participacao-educacional",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Participação educacional (CIF)",
+      "language": "pt-BR",
+      "definition": "Participação em programas escolares, profissionalizantes e superiores nas condições da própria pessoa.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d820",
+      "version": 1,
+      "kind": "construto",
+      "label": "Participação na educação escolar (d820)",
+      "language": "pt-BR",
+      "definition": "Início e participação em atividades de ensino primário ou secundário, incluindo frequência, tarefas curriculares e progressão.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d825",
+      "version": 1,
+      "kind": "construto",
+      "label": "Participação em formação profissional (d825)",
+      "language": "pt-BR",
+      "definition": "Participação em estudos e práticas que preparam para um ofício ou profissão.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d830",
+      "version": 1,
+      "kind": "construto",
+      "label": "Participação no ensino superior (d830)",
+      "language": "pt-BR",
+      "definition": "Participação em atividades acadêmicas de nível superior, incluindo tarefas e requisitos curriculares.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-participacao-trabalho",
+      "version": 1,
+      "kind": "subdominio",
+      "label": "Participação no trabalho (CIF)",
+      "language": "pt-BR",
+      "definition": "Preparação, entrada e participação em ocupações e atividades de trabalho.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d840",
+      "version": 1,
+      "kind": "construto",
+      "label": "Aprendizagem em preparação para o trabalho (d840)",
+      "language": "pt-BR",
+      "definition": "Participação em estágios, programas de aprendizagem e práticas de preparação para o trabalho.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d845",
+      "version": 1,
+      "kind": "construto",
+      "label": "Entrada, permanência e saída do emprego (d845)",
+      "language": "pt-BR",
+      "definition": "Atividades de procura, escolha, manutenção ou encerramento de um vínculo de trabalho.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d850",
+      "version": 1,
+      "kind": "construto",
+      "label": "Participação em trabalho remunerado (d850)",
+      "language": "pt-BR",
+      "definition": "Participação em ocupação que oferece pagamento, como atividade autônoma ou emprego.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "cif-d855",
+      "version": 1,
+      "kind": "construto",
+      "label": "Participação em trabalho não remunerado (d855)",
+      "language": "pt-BR",
+      "definition": "Participação em atividades de trabalho sem pagamento, como colaboração voluntária.",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "id": "stroop-contraste-latencia",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Diferença de latência entre condições Stroop",
+      "language": "pt-BR",
+      "definition": "Diferença, em milissegundos, entre os tempos médios em tentativas incompatíveis e compatíveis na mesma edição da tarefa Stroop.",
+      "status": "candidato",
+      "source_ids": [
+        "psytoolkit-stroop-protocolo"
+      ],
+      "operationalization": "Diferença, em milissegundos, entre os tempos médios em tentativas incompatíveis e compatíveis na mesma edição da tarefa Stroop."
+    },
+    {
+      "id": "flanker-latencia-por-condicao",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Latência por condição na tarefa Flanker",
+      "language": "pt-BR",
+      "definition": "Tempo de resposta em milissegundos por tentativa, com a congruência e a acurácia conservadas em campos distintos.",
+      "status": "candidato",
+      "source_ids": [
+        "psytoolkit-flanker-protocolo"
+      ],
+      "operationalization": "Tempo de resposta em milissegundos por tentativa, com a congruência e a acurácia conservadas em campos distintos."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "cif-participacao-educacional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d820",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d825",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d830",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-participacao-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-46",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d840",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d845",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d850",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d855",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "stroop-contraste-latencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "psytoolkit-stroop-protocolo"
+      ]
+    },
+    {
+      "from": {
+        "id": "flanker-latencia-por-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "psytoolkit-flanker-protocolo"
+      ]
+    }
+  ]
+}

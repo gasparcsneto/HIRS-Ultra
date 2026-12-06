@@ -1,0 +1,65 @@
+# Auditoria operacional da alpha
+
+Na auditoria histórica, a revisão parte do PR #9, no SHA `b29a572`. Os PRs anteriores permanecem
+empilhados e as quatro migrações publicadas continuam na mesma ordem.
+A revisão acrescenta verificações de integridade sem alterar a versão
+do esquema. [Integração](integracao-empilhada.md)
+
+| Componente | Controle verificado e limite operacional |
+| --- | --- |
+| Autenticação | No MacBook, a conta do sistema e o acesso a loopback compõem a fronteira individual. No iPhone, a identidade e autorização de dispositivo dependem da política do proxy ou VPN. A aplicação local não tem login próprio. |
+| Autorização HTTP | Host canônico, Origin para mutações e recusa a requisições cross-site. Esses controles impedem uso por origens de navegador indevidas. Processos locais com acesso a loopback estão dentro da fronteira de confiança. |
+| Consentimento | Escritas consultam o consentimento pertinente no servidor. Revogação, exclusão e exportação continuam disponíveis nos fluxos autorizados. |
+| Criptografia e chaves | SQLCipher e OpenSSL seguem empacotados. A chave em arquivo privado é o caminho operacional padrão, separada do banco e das cópias. Sem a chave original, a recuperação é recusada. Rotação e guarda institucional permanecem abertas. |
+| Backup e restauração | O bloqueio exclusivo serve a servidor, backup, restauração e diagnóstico. A inspeção confere integridade SQLCipher, integridade relacional e estruturas necessárias para o esquema declarado. A restauração valida a cópia e preserva destinos existentes. |
+| Migrações | As migrações permanecem transacionais. A suíte testa a criação até v4 e a preservação de observações ao atualizar v3. |
+| Dependências | npm audit e cargo-audit conferem os lockfiles. A atualização para rusqlite 0.43 e SQLCipher 4.20 atende as faixas corrigidas dos dois avisos de SQLite/SQLCipher. O aviso de manutenção de `paste` continua na dependência transitiva da biblioteca numérica. [RUSTSEC-2026-0459](https://rustsec.org/advisories/RUSTSEC-2026-0459.html) · [RUSTSEC-2026-0502](https://rustsec.org/advisories/RUSTSEC-2026-0502.html) · [RUSTSEC-2024-0436](https://rustsec.org/advisories/RUSTSEC-2024-0436.html) |
+| Acesso privado | O servidor escuta apenas em loopback. WebKit emulado verifica a interface móvel. O Safari e a rede privada do operador requerem teste físico. |
+
+## Diagnóstico e recuperação
+
+Com o servidor parado, execute `"$HOME/.hirs-ultra/hirs" doctor` para
+checar chave, permissões, integridade e versão do banco ativo. O comando
+cobre um banco existente e exibe somente o estado da verificação e a
+versão do esquema. Para conferir uma cópia instalada em pasta separada,
+defina `HIRS_DATA_DIR` para essa pasta. A documentação de instalação
+reúne o passo a passo do MacBook, do proxy privado e da conferência no
+iPhone. [Operação privada](alpha-operacao.md)
+
+A alpha segue adequada a ensaios sintéticos e revisão individual do
+fluxo de operação. A operação com dados de participantes exige validar
+a fronteira de acesso no ambiente final, definir guarda de chaves e
+aprovar os protocolos científicos aplicáveis.
+
+## Reavaliação consolidada da candidata 0.2.0-alpha
+
+O quadro anterior documenta a alpha anterior à autenticação local.
+Na candidata atual, o servidor exige sessão nas APIs privadas. O
+teste cobre entrada, recusa sem credencial e após sair. A origem
+canônica acompanha a proteção por sessão. A camada de
+armazenamento verifica consentimento e elegibilidade no servidor.
+A CI usa exclusivamente dados sintéticos.
+
+A atualização instalada da cópia cifrada do PR #19 em Linux
+preservou a chave SQLCipher, o esquema 10, o perfil e o histórico.
+Foram executados `doctor`, backup anterior e posterior,
+restauração em destinos separados e rotação exclusiva da chave de
+acesso. A cópia restaurada abriu com a chave de acesso renovada.
+Os testes confirmaram gravação do fuso IANA, exportação 1.11.0 e
+exclusão em cascata. A instalação seguiu por loopback e a
+restauração nunca apontou para um banco real.
+
+Os lockfiles preservam SQLCipher com OpenSSL empacotado, nalgebra
+0.35 e simba 0.10.2. A auditoria Cargo e a auditoria npm retornaram
+zero vulnerabilidades conhecidas no momento da consulta. A matriz
+de permissões mantém caminhos com espaços e Unicode e três
+configurações de umask. Permissões administrativas da branch
+continuam sujeitas à configuração do titular.
+[Operação privada e checklist físico](alpha-operacao.md) · [Proteção da branch](engenharia-ci.md)
+
+A candidata tem prontidão operacional demonstrada em Linux e
+verificação de interface nos dois motores do preflight. A
+instalação física no MacBook, o Safari no iPhone e o controle da
+rede privada real dependem do operador. A prontidão psicométrica
+depende dos instrumentos e casos de uso, sujeitos à curadoria e
+revisão especializada. [Prontidão instrumental](prontidao-instrumental.md)

@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+version=0.2.0-alpha
+root=${HIRS_HOME:-"$HOME/.hirs-ultra"}
+case "$root" in /*) ;; *) echo "HIRS_HOME precisa ser um caminho absoluto." >&2; exit 2;; esac
+command=${1:-help}
+
+source "$(dirname "${BASH_SOURCE[0]}")/private_dirs.sh"
+
+new_key_if_missing() (
+  path=$1
+  hirs_private_dir "$(dirname "$path")"
+  if [[ ! -e "$path" && ! -L "$path" ]]; then
+    temp_key=$(mktemp "$(dirname "$path")/.new.XXXXXXXX")
+    trap 'rm -f -- "$temp_key"' EXIT
+    openssl rand -hex 32 > "$temp_key"
+    ln "$temp_key" "$path"
+  fi
+)
+
+if [[ "$command" == version ]]; then
+  printf '%s\n' "$version"
+  exit
+fi
+
+if [[ "$command" == update && $# == 2 ]]; then
+  "$root/hirs" backup "$2"
+  exec bash "${BASH_SOURCE[0]}" install
+fi
+
+if [[ "$command" == install && $# == 1 ]]; then
+  work=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+  [[ -f "$work/Cargo.toml" && -f "$work/web/package-lock.json" ]] || {
+    echo "Execute install pelo script da revisão conferida do repositório." >&2; exit 2;
+  }
+  hirs_private_dir "$root"
+  hirs_private_dir "$root/releases"
+  (
+    cd "$work"
+    npm --prefix web ci
+    npm --prefix web run build
+    cargo build --release --locked
+  )
+  bundle=$(hirs_private_temp "$root/releases/$version.XXXXXXXX")
+  target=${CARGO_TARGET_DIR:-"$work/target"}
+  case "$target" in /*) ;; *) target="$work/$target";; esac
+  cp "$target/release/hirs-server" "$bundle/hirs-server"
+  mkdir "$bundle/web"
+  cp -R "$work/web/dist/." "$bundle/web/"
+  cp "$work/scripts/hirs" "$bundle/hirs"
+  cp "$work/scripts/private_dirs.sh" "$bundle/private_dirs.sh"
+  temp_pointer=$(mktemp "$root/active.XXXXXXXX")
+  printf '%s\n' "${bundle##*/}" > "$temp_pointer"
+  temp_launcher=$(mktemp "$root/launcher.XXXXXXXX")
+  cp "$bundle/hirs" "$temp_launcher"
+  chmod 700 "$temp_launcher"
+  temp_helper=$(mktemp "$root/private-dirs.XXXXXXXX")
+  cp "$bundle/private_dirs.sh" "$temp_helper"
+  mv -f "$temp_helper" "$root/private_dirs.sh"
+  mv -f "$temp_launcher" "$root/hirs"
+  mv -f "$temp_pointer" "$root/active"
+  printf 'HIRS Ultra %s disponível em %s/hirs\n' "$version" "$root"
+  exit
+fi
+
+if [[ "$command" == help ]]; then
+  printf 'Uso: hirs install | update CAMINHO | init | start | recover-access | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
+  exit
+fi
+
+hirs_private_dir "$root"
+[[ -f "$root/active" ]] || { echo "Instale o laboratório primeiro." >&2; exit 2; }
+IFS= read -r active < "$root/active"
+[[ "$active" =~ ^[[:alnum:]-]+\.[[:alnum:].-]+$ && "$active" != *..* ]] || {
+  echo "Identificador da versão instalada inválido." >&2; exit 2;
+}
+bundle="$root/releases/$active"
+export HIRS_WEB_DIR="$bundle/web"
+export HIRS_DATA_DIR=${HIRS_DATA_DIR:-"$root/data"}
+export HIRS_DB_KEY_FILE=${HIRS_DB_KEY_FILE:-"$root/keys/lab.key"}
+export HIRS_ACCESS_KEY_FILE=${HIRS_ACCESS_KEY_FILE:-"$root/keys/access.key"}
+
+case "$command:$#" in
+  init:1)
+    hirs_private_dir "$HIRS_DATA_DIR"
+    if [[ ! -e "$HIRS_DB_KEY_FILE" && ! -L "$HIRS_DB_KEY_FILE" ]]; then
+      [[ ! -e "$HIRS_DATA_DIR/hirs.sqlite3" ]] || { echo "Banco existente sem chave. Recupere a chave original." >&2; exit 2; }
+    fi
+    new_key_if_missing "$HIRS_DB_KEY_FILE"
+    new_key_if_missing "$HIRS_ACCESS_KEY_FILE"
+    echo "Diretórios preparados. Guarde a chave SQLCipher separada do banco e de suas cópias."
+    ;;
+  start:1)
+    new_key_if_missing "$HIRS_ACCESS_KEY_FILE"
+    exec "$bundle/hirs-server"
+    ;;
+  recover-access:1)
+    exec "$bundle/hirs-server" recover-access
+    ;;
+  doctor:1)
+    exec "$bundle/hirs-server" doctor
+    ;;
+  backup:2)
+    exec "$bundle/hirs-server" backup "$2"
+    ;;
+  restore:2|restore:3)
+    restore_dir=${3:-"$root/restored"}
+    hirs_private_dir "$restore_dir"
+    HIRS_DATA_DIR="$restore_dir" "$bundle/hirs-server" restore "$2"
+    printf 'Restauração em %s. Para inspecioná-la, defina HIRS_DATA_DIR para esta pasta antes de iniciar.\n' "$restore_dir"
+    ;;
+  *)
+    echo "Comando ou número de argumentos inválido. Use hirs help." >&2
+    exit 2
+    ;;
+esac
