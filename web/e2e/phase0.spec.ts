@@ -365,6 +365,13 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
     headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
   })).status()).toBe(204)
   await page.reload()
+  const library = page.getByText('Biblioteca de protocolos originais', { exact: true })
+  await library.click()
+  await page.getByLabel('Nível mínimo do protocolo').selectOption('3')
+  await page.getByText('Contrastar ação e interpretação de um episódio', { exact: true }).click()
+  const protocol = page.getByRole('link', { name: 'Abrir característica no Atlas', exact: true })
+  await expect(protocol).toHaveAttribute('href', '#atlas?caracteristica=reese21-tempo-e-lugar')
+  await library.click()
   const scope = 'rdoc-controle-cognitivo'
   const source = '34c90633-e333-4d16-8a09-bdd36a62fcad'
   expect((await request.post('/api/dpe/import', { headers, data: {
@@ -488,4 +495,47 @@ test('mantém o laboratório multidimensional utilizável em três larguras', as
   const results = scenario.locator('details').filter({ has: policy })
   await results.getByText('Ganho esperado de informação', { exact: true }).click()
   await expect(results.getByText('Extremidades', { exact: true })).toBeVisible()
+})
+
+test('salva e retoma roteiro e consulta o grafo sem divulgar a narrativa', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('reese-coerencia')
+  await page.getByLabel('Tempo diário em minutos').fill('95')
+  await page.getByLabel('Orçamento diário de esforço').fill('10')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Contrastar ação e interpretação/ }).click()
+  const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+  await guide.getByLabel('Contexto do roteiro').selectOption('cotidiano')
+  const responses = guide.getByRole('textbox')
+  await responses.nth(0).fill('Episódio sintético. ' + 'observacaodescricional'.repeat(24))
+  await guide.getByRole('checkbox').check()
+  await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(guide.getByRole('button', { name: 'Salvar rascunho' })).toBeDisabled()
+  await expect(responses.nth(0)).toHaveValue(/Episódio sintético/)
+  await verifyWidths(page, async () => { await expect(guide).toBeVisible() })
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await responses.nth(1).fill('Ação sintética observada.')
+  await responses.nth(2).fill('Inferência provisória de demonstração.')
+  await guide.getByRole('checkbox').check()
+  await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+  await guide.getByRole('button', { name: 'Concluir roteiro salvo' }).click()
+  await expect(guide).toHaveCount(0)
+  await page.goto('/#atlas?caracteristica=reese21-tempo-e-lugar')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  await expect(page.getByText(/Inferência provisória de demonstração/)).toHaveCount(0)
+  await verifyWidths(page, async () => {
+    await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  })
 })

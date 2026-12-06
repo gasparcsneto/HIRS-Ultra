@@ -351,3 +351,94 @@ parâmetros sintéticos.
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multidimensional.py relatorio-mirt.json --cat-original relatorio-cat.json
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_polytomous.py relatorio-cat.json
 ```
+
+## Forma sombra com admissão probabilística e SEM ancorado
+
+O CAT e o MCAT sintéticos 1.2 acrescentam uma montagem sombra
+com cotas disjuntas de conteúdo. O objetivo aditivo usa a redução
+esperada de variância para remontar uma forma após cada resposta.
+Após preservar o que já foi aplicado, selecionar o topo de cada
+cota é ótimo para este caso separável. Durante a aplicação, o piso
+de conteúdo tem precedência e os critérios de precisão e comprimento
+permanecem os anteriores. O CAT reserva quatro itens de cada grupo.
+o MCAT reserva seis por grupo para a forma de comprimento máximo.
+
+A máscara probabilística rejeita itens antes da aplicação. Para
+preservar viabilidade, o desenho limita a quantidade de rejeições
+por grupo à capacidade excedente. Portanto, as probabilidades são
+propostas de admissão, sem garantia de um teto de exposição. Um
+teste com banco inviável exige abstenção. Os bancos publicados no
+ensaio preservaram as cotas em todos os participantes simulados.
+Para conjuntos com restrições de conteúdo sobrepostas, é preciso
+investigar uma montagem com restrições inteiras e validar a solução
+separadamente.
+
+| Cenário sintético | Cobertura da forma sombra | Exposição máxima com redução de variância robusta → forma sombra |
+| --- | --- | --- |
+| CAT, caudas ampliadas, n=256 | 89,5% | 100% → 75,8% |
+| CAT, média deslocada, n=256 | 87,1% | 100% → 71,9% |
+| CAT, caudas ampliadas e baixa discriminação, n=384 | 88,5% | 100% → 93,8% |
+| MCAT, caudas ampliadas, n=256 | 85,9% / 84,8% | 100% → 80,9% |
+| MCAT, baixa discriminação, n=360 | 89,2% / 89,7% | 100% → 94,4% |
+| MCAT, banco heterogêneo e média deslocada, n=384 | 88,3% / 92,4% | 100% → 78,1% |
+
+A cobertura marginal nominal de 90% permanece incompleta. No
+MCAT com caudas ampliadas, a forma sombra reduziu exposição e a
+cobertura do segundo eixo caiu de 86,3% a 84,8% frente à redução
+de variância robusta sem máscara. Os resultados preservam
+comparações fixas, precisão condicional e taxas marginal e
+simultânea. Falta calibrar limites de exposição e avaliar mais
+bancos e populações simuladas.
+
+O SEM sintético novo usa três fatores com três medidas ancoradas
+em carga unitária por fator. As covariâncias fora da diagonal
+identificam a covariância latente sob erros de medida independentes.
+Uma cadeia é comparada ao modelo com caminho direto após controlar
+o mediador. Para caminho direto simulado de 0,28, as estimativas
+foram 0,283 e 0,289. O RMSE fora da amostra caiu de 0,140 para
+0,066 e de 0,077 para 0,048. Sem caminho direto, ambas as
+estimativas foram próximas de zero e o ajuste mais flexível não
+melhorou a previsão. A referência NumPy, por mínimos quadrados
+sobre a matriz de projeto das covariâncias, concordou com diferença
+máxima de 6,27 × 10⁻¹⁶. O ensaio mantém as âncoras conhecidas e
+serve à comparação estrutural sintética. ESEM, bifator,
+modelos hierárquicos, MIRT bayesiana plena, invariância completa,
+IRT dinâmica e calibração de aplicação real continuam em aberto.
+
+## Contrastes pareados de CAT e MCAT
+
+Os relatórios 1.3.0 mantêm todos os bancos, distribuições, sementes
+e políticas pré-existentes. Para cada cenário, o contraste usa as
+mesmas habilidades simuladas e respostas potenciais de cada pessoa.
+Ele registra a diferença média de cobertura do intervalo marginal
+de 90%, erro quadrático, quantidade de itens e cobertura de conteúdo,
+com erro-padrão Monte Carlo calculado sobre diferenças individuais.
+A diferença de exposição máxima compara o maior valor observado
+de cada política no cenário. Centro e extremidades têm resultados
+próprios e número de pessoas explícito. Os contrastes distinguem
+prior robusto, seleção entre melhores itens e forma sombra com
+admissão probabilística. A forma sombra é comparada também com a
+bateria fixa curta.
+
+As condições de simultaneidade do MCAT e as regras de parada,
+cobertura de conteúdo, exposição e precisão dos ensaios anteriores
+continuam disponíveis. Os contrastes são descritivos de simulação.
+A incerteza de banco, a equivalência digital e as evidências
+empíricas de validade continuam como exigências para eventual
+uso real. ESEM, modelos bifatoriais, modelos dinâmicos e
+invariância completa permanecem em investigação.
+
+Na semente CAT 81501 (256 pessoas), a forma sombra reduziu a
+exposição máxima em 24,22 p.p. frente à redução de variância com
+prior robusto, com 0,77 item adicional em média. A diferença de
+cobertura marginal foi +3,12 p.p. (EP 1,83). Nas extremidades,
+foi +1,37 p.p. (EP 3,08). Na semente MCAT 81110 (256 pessoas),
+a exposição máxima caiu 23,44 p.p. e o segundo eixo perdeu
+5,47 p.p. de cobertura marginal (EP 1,62) e 8,74 p.p. nas
+extremidades (EP 2,80). Os resultados mantêm explícito o custo
+em precisão em parte dos cenários.
+
+A comparação independente usou NumPy 2.3.5 e SciPy 1.17.0. As
+diferenças máximas foram 2,017 × 10⁻⁶ nos parâmetros MIRT,
+6,270 × 10⁻¹⁶ no SEM ancorado e 1,416 × 10⁻⁵ nos parâmetros
+politômicos. As comparações verificam a implementação numérica.

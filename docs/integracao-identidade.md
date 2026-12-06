@@ -134,3 +134,32 @@ A lista de lacunas representa ausência de vínculo na edição atual.
 Vínculos históricos continuam visíveis com a revisão correspondente.
 A escolha de uma característica abre o dossiê e o planejamento
 autorizado do ASIE. As contagens descrevem cobertura de registro.
+
+## Grafo científico no Atlas
+
+O dossiê local oferece um recorte navegável com a edição do Atlas,
+revisões dos nós, proveniência e natureza declarada das relações.
+Ele reúne referências, candidatos SIRE/SKAE, protocolos HMAA,
+métodos propostos, contextos, temporalidade e vínculos HIIE. Localize
+um macrodomínio ou característica no Atlas, consulte as evidências
+locais e abra **Grafo científico da característica**. As relações
+podem ser filtradas. A revisão do protocolo aparece na identidade
+do vértice do protocolo. A narrativa fica no diário cifrado.
+
+Hierarquia, associação, sobreposição candidata, operacionalização
+e equivalência candidata têm predicados próprios. Uma relação
+causal demonstrada exigiria revisão explícita de desenho, direção,
+estimando, população e validade contextual. Esta edição não
+publica relações causais. As relações podem direcionar a coleta e
+a navegação. A calibração DCHIM continua em dados sintéticos e
+não usa o grafo para atribuir cargas ou coeficientes.
+
+O grafo marca separadamente catalogação, existência de indicador
+operacional candidato, observação com vínculo vigente, concordância
+ou discordância declaradas e evidência insuficiente para inferência.
+Registros de avaliação externa conservam a proveniência declarada
+e não comprovam uma aplicação autorizada no HIRS. As aplicações
+instrumentais continuam bloqueadas. A contagem do ASIE considera
+a característica e seus indicadores diretamente ligados, com
+consentimento atual e revisão correspondente. O HMAA usa seus
+critérios próprios de reutilização, finalidade, contexto e prazo.

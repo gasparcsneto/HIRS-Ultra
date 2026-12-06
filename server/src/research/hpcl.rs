@@ -5,6 +5,7 @@ use serde::Serialize;
 
 use super::dpe::SyntheticRandom;
 
+mod adaptive_comparison;
 mod measurement;
 pub mod multidimensional;
 pub mod polytomous;
@@ -19,6 +20,66 @@ type Pattern = [u8; ITEMS];
 
 fn logistic(value: f64) -> f64 {
     1.0 / (1.0 + (-value).exp())
+}
+
+// Reserve a complete blueprint. Reject at most the spare capacity in each group.
+// Probabilities are synthetic admission weights, not guarantees of exposure rates.
+fn exposure_mask<const N: usize>(
+    admit: [f64; N],
+    groups: usize,
+    target: usize,
+    rng: &mut SyntheticRandom,
+) -> [bool; N] {
+    let draws: [f64; N] = array::from_fn(|i| rng.uniform() - admit[i]);
+    let mut allowed = [true; N];
+    for group in 0..groups {
+        let mut rejected: Vec<_> = (group..N)
+            .step_by(groups)
+            .filter(|&i| draws[i] > 0.0)
+            .collect();
+        rejected.sort_by(|&a, &b| draws[b].total_cmp(&draws[a]));
+        let capacity = (group..N).step_by(groups).count().saturating_sub(target);
+        for i in rejected.into_iter().take(capacity) {
+            allowed[i] = false;
+        }
+    }
+    allowed
+}
+
+// For additive priority and disjoint groups, the best remaining fixed-length
+// form is obtained by the top remaining quota in each group.
+fn shadow_item<const N: usize>(
+    used: &[bool; N],
+    allowed: &[bool; N],
+    groups: usize,
+    target: usize,
+    floor: usize,
+    priority: impl Fn(usize) -> f64,
+) -> Option<usize> {
+    let count: Vec<_> = (0..groups)
+        .map(|group| (group..N).step_by(groups).filter(|&i| used[i]).count())
+        .collect();
+    let floor_pending = count.iter().any(|&n| n < floor);
+    let mut best: Option<(usize, f64)> = None;
+    for (group, &prior_count) in count.iter().enumerate() {
+        let remaining = target.checked_sub(prior_count)?;
+        let mut ranking: Vec<_> = (group..N)
+            .step_by(groups)
+            .filter(|&i| !used[i] && allowed[i])
+            .map(|i| (i, priority(i)))
+            .collect();
+        if remaining > ranking.len() {
+            return None;
+        }
+        ranking.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        if remaining > 0 && (!floor_pending || prior_count < floor) {
+            let candidate = ranking[0];
+            if best.is_none_or(|previous| candidate.1 > previous.1) {
+                best = Some(candidate);
+            }
+        }
+    }
+    best.map(|(index, _)| index)
 }
 
 fn simulate(seed: u64, size: usize, first_item_shift: f64) -> Vec<Pattern> {
@@ -316,6 +377,27 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shadow_form_preserves_quotas_and_refuses_infeasible_assembly() {
+        let mut used = [false; 12];
+        let mut rng = SyntheticRandom(81);
+        let mask = exposure_mask([0.35; 12], 3, 3, &mut rng);
+        assert_eq!(mask.iter().filter(|&&ok| ok).count(), 9);
+        for step in 0..9 {
+            let selected = shadow_item(&used, &mask, 3, 3, 1, |i| i as f64).unwrap();
+            assert!(mask[selected] && !used[selected]);
+            if step < 3 {
+                assert!(!(selected % 3..12).step_by(3).any(|i| used[i]));
+            }
+            used[selected] = true;
+        }
+        assert_eq!(
+            [0, 1, 2].map(|g| (g..12).step_by(3).filter(|&i| used[i]).count()),
+            [3; 3]
+        );
+        assert!(shadow_item(&[false; 12], &[false; 12], 3, 3, 1, |_| 1.0).is_none());
+    }
 
     #[test]
     fn alpha_interval_resamples_people_and_abstains_for_sparse_support() {

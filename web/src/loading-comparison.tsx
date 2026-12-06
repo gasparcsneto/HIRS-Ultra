@@ -25,20 +25,35 @@ type ContextOverlap = {
   difference_by_context: [number | null, number | null]; pooled_decision: string; pooled_holdout_gain: number | null
 }
 
+type PairedCalibration = {
+  seed: number; simulated_loading: number; simulated_context_shift: number
+  training_pairs: [number, number]; holdout_pairs: [number, number]; abstention: string | null
+  sensitivities: { assumed_anchor_noise_ratio: number; loading: number; training_context_contrast: number; holdout_context_contrast: number; holdout_absolute_error: number }[]
+}
+
+type LocationIdentification = {
+  seed: number; shift: number; max_train_log_score_difference: number; max_holdout_log_score_difference: number
+  paired_holdout_by_context_and_gap: [number[], number[]]
+}
+
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
   const [offsets, setOffsets] = useState<OffsetTrial[]>([])
   const [overlap, setOverlap] = useState<ContextOverlap[]>([])
+  const [calibration, setCalibration] = useState<PairedCalibration[]>([])
+  const [identification, setIdentification] = useState<LocationIdentification[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
       setOverlap(report.context_overlap)
+      setCalibration(report.paired_calibration)
+      setIdentification(report.location_identification)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -81,6 +96,29 @@ export function LoadingComparison() {
         Ganho no período reservado {trial.pooled_holdout_gain === null ? 'Indisponível' : number.format(trial.pooled_holdout_gain)} ·
         {trial.pooled_decision === 'ganho_condicional' ? 'Apoio condicional' : 'Abstenção'}
       </li>)}</ul>
+    </details>}
+    {identification.length > 0 && <details className="card panel">
+      <summary>Identificabilidade do traço e dos interceptos</summary>
+      <p>Somar uma constante à localização do traço e subtraí-la de ambos os interceptos preserva as previsões. Sem uma âncora de localização há abstenção sobre a estimativa do traço.</p>
+      <ul>{identification.map((result) => <li key={result.seed}>
+        Semente {result.seed} · Deslocamento {number.format(result.shift)} · Maior diferença de log-densidade no treino {result.max_train_log_score_difference.toExponential(1)}
+        {' · No período reservado '}{result.max_holdout_log_score_difference.toExponential(1)}
+        <p>Pares por intervalo e contexto no período reservado · {result.paired_holdout_by_context_and_gap.map((counts) => counts.join(', ')).join(' / ')}</p>
+      </li>)}</ul>
+      <p>O Atlas registra contexto, método e tempo como proveniência dos registros pessoais. Este ensaio opera com dados sintéticos.</p>
+    </details>}
+    {calibration.length > 0 && <details className="card panel">
+      <summary>Calibração pareada e sensibilidade ao erro da âncora</summary>
+      <p>O ensaio usa os pares em cada contexto para separar o contraste de intercepto da carga estimada, sob hipóteses sobre o erro de medida.</p>
+      {calibration.map((trial) => <details key={trial.seed + ':' + trial.simulated_loading + ':' + trial.training_pairs.join('/')}>
+        <summary>Semente {trial.seed} · Carga simulada {number.format(trial.simulated_loading)} · Pares de treino {trial.training_pairs.join(' / ')}</summary>
+        <p>Contraste simulado {number.format(trial.simulated_context_shift)} · Pares no período reservado {trial.holdout_pairs.join(' / ')}</p>
+        {trial.abstention && <p>Abstenção · {trial.abstention.replaceAll('_', ' ')}</p>}
+        <ul>{trial.sensitivities.map((row) => <li key={row.assumed_anchor_noise_ratio}>
+          Razão de variância de erro {number.format(row.assumed_anchor_noise_ratio)} · Carga {number.format(row.loading)} ·
+          Contraste no treino {number.format(row.training_context_contrast)} · Contraste no período reservado {number.format(row.holdout_context_contrast)}
+        </li>)}</ul>
+      </details>)}
     </details>}
   </section>
 }

@@ -3,7 +3,9 @@ use std::{array, sync::LazyLock};
 
 use serde::Serialize;
 
-use super::{SyntheticRandom, logistic};
+use super::adaptive_comparison::{Outcome, Paired, compare};
+
+use super::{SyntheticRandom, exposure_mask, logistic, shadow_item};
 
 const GRID: usize = 61;
 const CATEGORIES: usize = 3;
@@ -344,6 +346,7 @@ enum Strategy {
     PosteriorReduction,
     RobustReduction,
     RobustRandomesque,
+    Shadow,
 }
 
 type ItemGrid = [[f64; CATEGORIES]; GRID];
@@ -386,6 +389,7 @@ struct Run {
     measurement_se: f64,
     covered: usize,
     stopping: &'static str,
+    exclusions: usize,
 }
 
 fn assessment(
@@ -395,7 +399,7 @@ fn assessment(
     rng: &mut SyntheticRandom,
 ) -> Run {
     let heavy = match strategy {
-        Strategy::RobustReduction | Strategy::RobustRandomesque => 0.35,
+        Strategy::RobustReduction | Strategy::RobustRandomesque | Strategy::Shadow => 0.35,
         _ => 0.0,
     };
     let mut posterior = Posterior::prior(heavy);
@@ -410,6 +414,17 @@ fn assessment(
         12
     };
     let mut stopping = "limite_de_itens";
+    let allowed = if strategy == Strategy::Shadow {
+        exposure_mask(
+            bank.items
+                .map(|item| if item.slope > 1.40 { 0.65 } else { 0.92 }),
+            3,
+            4,
+            rng,
+        )
+    } else {
+        [true; BANK]
+    };
     while trace.len() < limit {
         let (estimate, variance) = posterior.moments();
         let complete_coverage = coverage.iter().all(|covered| *covered);
@@ -430,7 +445,13 @@ fn assessment(
             let eligible = (0..BANK)
                 .filter(|&i| !seen[i] && (complete_coverage || !coverage[i % 3]))
                 .map(|i| (i, priority(i)));
-            if strategy == Strategy::RobustRandomesque {
+            if strategy == Strategy::Shadow {
+                let Some(index) = shadow_item(&seen, &allowed, 3, 4, 1, priority) else {
+                    stopping = "forma_inviavel";
+                    break;
+                };
+                index
+            } else if strategy == Strategy::RobustRandomesque {
                 let mut ranked: Vec<_> = eligible.collect();
                 ranked.sort_by(|a, b| b.1.total_cmp(&a.1));
                 ranked[(rng.uniform() * ranked.len().min(3) as f64) as usize].0
@@ -468,6 +489,7 @@ fn assessment(
         measurement_se: 1.0 / information_at_estimate.sqrt(),
         covered: coverage.iter().filter(|&&cover| cover).count(),
         stopping,
+        exclusions: allowed.iter().filter(|&&x| !x).count(),
     }
 }
 
@@ -479,6 +501,8 @@ struct Comparison {
     coverage90: f64,
     content_coverage: f64,
     precision_stops: usize,
+    shadow_infeasible: usize,
+    mean_excluded_items: f64,
     bias: f64,
     max_item_exposure: f64,
     central: Region,
@@ -520,6 +544,7 @@ struct CatTrial {
     distribution: &'static str,
     weak_bank: bool,
     strategies: Vec<Comparison>,
+    paired: Vec<Paired<Strategy, 1>>,
 }
 
 fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress: bool) -> CatTrial {
@@ -546,53 +571,95 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
         Strategy::PosteriorReduction,
     ];
     if stress {
-        strategies.extend([Strategy::RobustReduction, Strategy::RobustRandomesque]);
+        strategies.extend([
+            Strategy::RobustReduction,
+            Strategy::RobustRandomesque,
+            Strategy::Shadow,
+        ]);
     }
-    let strategies = strategies
+    let evaluated: Vec<_> = strategies
         .into_iter()
         .map(|strategy| {
             let (mut count, mut bias, mut content, mut precision) = (0, 0.0, 0, 0);
             let mut exposure = [0; BANK];
+            let mut outcomes = Vec::with_capacity(n);
+            let mut infeasible = 0;
+            let mut excluded = 0;
             let (mut all, mut central, mut tails) =
                 (Region::default(), Region::default(), Region::default());
             for (person, &(theta, responses)) in people.iter().enumerate() {
                 let mut draws = SyntheticRandom(seed + 100_000 + person as u64 * 19);
                 let run = assessment(&bank, responses, strategy, &mut draws);
+                infeasible += usize::from(run.stopping == "forma_inviavel");
+                excluded += run.exclusions;
                 let error = run.estimate - theta;
                 let covered = (run.interval90[0]..=run.interval90[1]).contains(&theta);
                 count += run.trace.len();
                 bias += error;
                 all.add(error, covered);
-                if theta.abs() <= 1.5 {
+                let tail = theta.abs() > 1.5;
+                if !tail {
                     central.add(error, covered);
                 } else {
                     tails.add(error, covered);
                 }
-                content += usize::from(run.covered == 3);
+                let complete = run.covered == 3;
+                content += usize::from(complete);
+                outcomes.push(Outcome {
+                    covered: [covered],
+                    squared_error: [error.powi(2)],
+                    items: run.trace.len(),
+                    content: complete,
+                    tail,
+                });
                 precision += usize::from(run.stopping == "precisao_e_cobertura");
                 for row in &run.trace {
                     exposure[row.item - 1] += 1;
                 }
             }
             let all = all.summarize();
-            Comparison {
-                strategy,
-                mean_items: count as f64 / n as f64,
-                rmse: all.rmse.expect("coorte sintética não vazia"),
-                coverage90: all.coverage90.expect("coorte sintética não vazia"),
-                content_coverage: content as f64 / n as f64,
-                precision_stops: precision,
-                bias: bias / n as f64,
-                max_item_exposure: exposure.into_iter().max().unwrap_or(0) as f64 / n as f64,
-                central: central.summarize(),
-                tails: tails.summarize(),
-                example: assessment(
-                    &bank,
-                    people[0].1,
+            (
+                Comparison {
                     strategy,
-                    &mut SyntheticRandom(seed + 100_000),
-                ),
-            }
+                    mean_items: count as f64 / n as f64,
+                    rmse: all.rmse.expect("coorte sintética não vazia"),
+                    coverage90: all.coverage90.expect("coorte sintética não vazia"),
+                    content_coverage: content as f64 / n as f64,
+                    precision_stops: precision,
+                    shadow_infeasible: infeasible,
+                    mean_excluded_items: excluded as f64 / n as f64,
+                    bias: bias / n as f64,
+                    max_item_exposure: exposure.into_iter().max().unwrap_or(0) as f64 / n as f64,
+                    central: central.summarize(),
+                    tails: tails.summarize(),
+                    example: assessment(
+                        &bank,
+                        people[0].1,
+                        strategy,
+                        &mut SyntheticRandom(seed + 100_000),
+                    ),
+                },
+                outcomes,
+            )
+        })
+        .collect();
+    let contrasts = if stress {
+        &[(4, 3), (5, 4), (6, 4), (6, 5), (6, 0)][..]
+    } else {
+        &[(2, 0), (3, 0)][..]
+    };
+    let paired = contrasts
+        .iter()
+        .map(|&(a, b)| {
+            let (new, people) = &evaluated[a];
+            let (reference, paired_people) = &evaluated[b];
+            compare(
+                new.strategy,
+                reference.strategy,
+                people,
+                paired_people,
+                new.max_item_exposure - reference.max_item_exposure,
+            )
         })
         .collect();
     CatTrial {
@@ -600,7 +667,8 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
         people: n,
         distribution,
         weak_bank,
-        strategies,
+        strategies: evaluated.into_iter().map(|(summary, _)| summary).collect(),
+        paired,
     }
 }
 
@@ -616,7 +684,7 @@ pub struct Report {
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.1.0",
+    version: "1.3.0",
     evidence: "simulacao_exclusiva",
     training_anchor: "theta_conhecido_no_treino_sintetico",
     calibrations: [Family::Grm, Family::Pcm, Family::Gpcm]
@@ -630,6 +698,7 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
         (81501, "caudas_ampliadas", 256, false),
         (81502, "media_deslocada", 256, false),
         (81503, "normal", 320, true),
+        (81601, "caudas_ampliadas", 384, true),
     ]
     .into_iter()
     .map(|(seed, distribution, people, weak)| cat(seed, distribution, people, weak, true))

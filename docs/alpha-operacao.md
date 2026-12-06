@@ -126,3 +126,40 @@ legado. A verificação incluiu login, gravação de fuso IANA, exportação
 1.10.0, backup, restauração, rotação de acesso e exclusão em cascata
 em uma cópia restaurada. O preflight usa Chromium e um perfil
 móvel em WebKit. Os itens da lista física dependem do operador.
+
+## Roteiro de aceite da revisão do PR #20
+
+Para revisar a alpha consolidada, confira o SHA do PR #20 em um
+checkout limpo e siga **Instalar e iniciar no MacBook**. A revisão
+posterior mantém a versão candidata e deve ser conferida pelo seu
+próprio SHA. Num Mac já instalado, pare o processo e execute
+`bash scripts/hirs update /pasta/privada/pre-atualizacao.sqlite3`
+usando destino novo. Inicie o laboratório, faça login e confira o
+perfil. Para a primeira instalação, o banco é criado no primeiro
+`start`. Execute `doctor` depois de parar o servidor.
+
+O operador confere em MacBook físico a presença do binário privado,
+da chave de acesso separada da chave SQLCipher e da porta em
+loopback. No iPhone, use exclusivamente o endereço HTTPS privado
+de Serve, verifique a política de dispositivos e confirme que um
+dispositivo de fora da rede autorizada não alcança o serviço.
+Confira sessão, rolagem, mudança de orientação e exportação
+sintética. Depois valide a cópia restaurada em diretório separado.
+Anote versões de macOS, iOS, navegador e SHA em uma cópia privada.
+[Acessos e recuperação](acesso-local.md) · [PR #20](https://github.com/gasparcsneto/HIRS-Ultra/pull/20)
+
+A instalação, migrações, exportação e recuperação verificadas nesta
+sessão ocorreram em Linux. Safari no iPhone físico, macOS e a rede
+privada do operador permanecem por verificar.
+
+## Verificação do roteiro e do Atlas na instalação privada
+
+Após a atualização, inicie o laboratório uma vez para aplicar a
+migração 0011. Faça login com um perfil sintético, abra Avaliações
+modulares, escolha um foco com roteiro, salve um rascunho e pause.
+Feche e reabra Safari no iPhone para conferir a retomada. Conclua o
+roteiro e veja o registro no diário e os metadados do vínculo no Atlas.
+Confira a exportação 1.12.0 e exclua o perfil sintético. Faça uma cópia
+cifrada e valide a restauração em uma pasta privada separada.
+O percurso Linux e os navegadores automatizados cobrem a revisão.
+MacBook, iPhone e a rede privada física exigem a conferência do operador.

@@ -5,7 +5,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, digital::Context};
 
 const CONSENT_VERSION: &str = "1.0.0";
-const MAX_BYTES: usize = 4096;
+pub(super) const MAX_BYTES: usize = 4096;
 
 #[derive(Serialize)]
 struct Activity {
@@ -81,6 +81,8 @@ pub struct Profile {
 pub struct Entry {
     id: String,
     activity_id: String,
+    activity_label: Option<&'static str>,
+    protocol_guide_version: Option<String>,
     activity_version: String,
     consent_version: String,
     consent_accepted_at: String,
@@ -163,18 +165,26 @@ fn read_plan(row: &rusqlite::Row<'_>) -> rusqlite::Result<SessionPlan> {
 }
 
 const SELECT: &str = "SELECT id,activity_id,activity_version,consent_version,consent_accepted_at,
-                       context,narrative,recorded_at FROM personal_entries";
+                       context,narrative,recorded_at,protocol_guide_version FROM personal_entries";
 
 fn read_entry(row: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
+    let activity_id = row.get::<_, String>(1)?;
+    let activity_label = ACTIVITIES
+        .iter()
+        .find(|activity| activity.id == activity_id)
+        .map(|activity| activity.name)
+        .or_else(|| crate::research::hmaa::activity(&activity_id).map(|activity| activity.title));
     Ok(Entry {
         id: row.get(0)?,
-        activity_id: row.get(1)?,
+        activity_id,
+        activity_label,
         activity_version: row.get(2)?,
         consent_version: row.get(3)?,
         consent_accepted_at: row.get(4)?,
         context: row.get(5)?,
         narrative: row.get(6)?,
         recorded_at: row.get(7)?,
+        protocol_guide_version: row.get(8)?,
     })
 }
 
@@ -390,11 +400,15 @@ impl Store {
     }
 
     pub fn revoke_personal(&mut self) -> rusqlite::Result<()> {
-        self.conn.execute(
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        tx.execute("DELETE FROM hmaa_drafts", [])?;
+        tx.execute(
             "UPDATE personal_profile SET revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=1 AND revoked_at IS NULL",
             [],
         )?;
-        Ok(())
+        tx.commit()
     }
 
     pub fn delete_personal(&mut self) -> rusqlite::Result<()> {

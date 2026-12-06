@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -848,6 +848,549 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "sdt-aspirations",
+      "title": "Aspirations Index",
+      "source": "https://selfdeterminationtheory.org/aspirations-index",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-09",
+        "macro-08"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-acta",
+      "title": "Autonomy and Competence in Technology Adoption Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-and-competence-in-technology-adoption-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "macro-48"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-asq",
+      "title": "Autonomy Support Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-support-questionnaire-asq",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-brwq",
+      "title": "Behavioural Regulations for Walking Questionnaire",
+      "source": "https://selfdeterminationtheory.org/behavioural-regulations-for-walking-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-eri",
+      "title": "Emotion Regulation Inventory",
+      "source": "https://selfdeterminationtheory.org/emotion-regulation-scales",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-04"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-fms",
+      "title": "Financial Motivations Scale",
+      "source": "https://selfdeterminationtheory.org/financial-motivations-scale-fms",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "cif-d8-economia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-gcos",
+      "title": "General Causality Orientations Scale",
+      "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes",
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-iaf",
+      "title": "Index of Autonomous Functioning",
+      "source": "https://selfdeterminationtheory.org/index-of-autonomous-functioning",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-imi",
+      "title": "Intrinsic Motivation Inventory",
+      "source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-lcq-15",
+      "title": "Learning Climate Questionnaire · 15 itens",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-47"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mcs",
+      "title": "Motivation to Have a Child Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-have-a-child-scale-mcs",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mlm",
+      "title": "Motivation for Learning Music",
+      "source": "https://selfdeterminationtheory.org/motivation-for-learning-music",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-18"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mvs",
+      "title": "Motivation to Volunteer Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-volunteer-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-29"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mpam-r",
+      "title": "Motives for Physical Activity Measure-Revised",
+      "source": "https://selfdeterminationtheory.org/motives-for-physical-activity-measure-revised",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-06",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mwms",
+      "title": "Multidimensional Work Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/multidimensional-work-motivation-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pcass",
+      "title": "Perceived Choice and Awareness of Self Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-choice-and-awareness-of-self-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-12"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-ppass",
+      "title": "Perceived Parental Autonomy Support Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-parental-autonomy-support-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pnsws",
+      "title": "Psychological Need Satisfaction in Walking Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-satisfaction-in-walking-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pnsss",
+      "title": "Psychological Need States in Sport Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-states-in-sport-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-rebs",
+      "title": "Regulation of Eating Behavior Scale",
+      "source": "https://selfdeterminationtheory.org/regulation-of-eating-behavior-scale-rebs",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-sms-ii",
+      "title": "Sport Motivation Scale II",
+      "source": "https://selfdeterminationtheory.org/sport-motivation-scale-revised",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-svs",
+      "title": "Subjective Vitality Scales",
+      "source": "https://selfdeterminationtheory.org/subjective-vitality-scales",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-45"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-vccq",
+      "title": "Virtual Care Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/virtual-care-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-48"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-wcq",
+      "title": "Work Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/work-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-weims",
+      "title": "Work Extrinsic and Intrinsic Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/work-extrinsic-and-intrinsic-motivation-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-lcq-6",
+      "title": "Learning Climate Questionnaire · 6 itens",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-47"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-maas",
+      "title": "Mindful Attention Awareness Scale",
+      "source": "https://selfdeterminationtheory.org/mindfulness-attention-awareness/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-15"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-hcsdtq",
+      "title": "Health-Care Self-Determination Theory Questionnaire (coleção)",
+      "source": "https://selfdeterminationtheory.org/health-care-self-determination-theory-questionnaire/",
+      "kind": "familia",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-bpnss",
+      "title": "Basic Psychological Need Satisfaction Scales (coleção)",
+      "source": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-scales/",
+      "kind": "familia",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "soto-john-bfi2-s",
+      "title": "Big Five Inventory-2 Short Form (BFI-2-S)",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bfi2-sociabilidade",
+        "bfi2-assertividade",
+        "bfi2-energia",
+        "bfi2-compaixao",
+        "bfi2-respeito",
+        "bfi2-confianca",
+        "bfi2-organizacao",
+        "bfi2-produtividade",
+        "bfi2-responsabilidade",
+        "bfi2-ansiedade",
+        "bfi2-desanimo",
+        "bfi2-volatilidade",
+        "bfi2-curiosidade",
+        "bfi2-estetica",
+        "bfi2-imaginacao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "soto-john-bfi2-xs",
+      "title": "Big Five Inventory-2 Extra-Short Form (BFI-2-XS)",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "frederick-crt-2005",
+      "title": "Cognitive Reflection Test · forma original de Frederick",
+      "source": "https://doi.org/10.1257/089533005775196732",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "frederick21-revisao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario"
+    },
+    {
+      "id": "carver-brief-cope-en",
+      "title": "Brief COPE · forma de Carver de 1997",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16250744/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "cope21-distracao",
+        "cope21-ativo",
+        "cope21-negacao",
+        "cope21-substancias",
+        "cope21-emocional",
+        "cope21-instrumental",
+        "cope21-desengajamento",
+        "cope21-desabafo",
+        "cope21-reinterpretacao",
+        "cope21-planejamento",
+        "cope21-humor",
+        "cope21-aceitacao",
+        "cope21-religiao",
+        "cope21-autoculpa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario"
+    },
+    {
+      "id": "bfi-original-ptbr-2022",
+      "title": "Big Five Inventory original · adaptação brasileira de 2022",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/",
+      "kind": "versao",
+      "language": "pt-BR",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "soto-john-bfi2",
+      "title": "Big Five Inventory-2 · 60 itens",
+      "source": "https://www.ocf.berkeley.edu/~johnlab/bfi",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bfi2-sociabilidade",
+        "bfi2-assertividade",
+        "bfi2-energia",
+        "bfi2-compaixao",
+        "bfi2-respeito",
+        "bfi2-confianca",
+        "bfi2-organizacao",
+        "bfi2-produtividade",
+        "bfi2-responsabilidade",
+        "bfi2-ansiedade",
+        "bfi2-desanimo",
+        "bfi2-volatilidade",
+        "bfi2-curiosidade",
+        "bfi2-estetica",
+        "bfi2-imaginacao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "cope-breve-ptbr-2016",
+      "title": "COPE Breve · adaptação brasileira de 2016",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/",
+      "kind": "versao",
+      "language": "pt-BR",
+      "construct_ids": [
+        "cope21-distracao",
+        "cope21-ativo",
+        "cope21-negacao",
+        "cope21-substancias",
+        "cope21-emocional",
+        "cope21-instrumental",
+        "cope21-desengajamento",
+        "cope21-desabafo",
+        "cope21-reinterpretacao",
+        "cope21-planejamento",
+        "cope21-humor",
+        "cope21-aceitacao",
+        "cope21-religiao",
+        "cope21-autoculpa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
     }
   ]
 }

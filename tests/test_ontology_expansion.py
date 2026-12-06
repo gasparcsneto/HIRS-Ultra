@@ -1,7 +1,14 @@
 import unittest
 from unittest.mock import patch
 
-from scripts import acquire_ontology as acquire, review_ontology as review, tpae
+from scripts import acquire_ontology as acquire, atus_ontology as atus, review_ontology as review, tpae
+
+
+def preceding(release, batch):
+    return dict(release, release=batch["base_release"], **{
+        key: release[key][:-len(batch[key])] if batch[key] else release[key]
+        for key in ("nodes", "relations", "sources")
+    })
 
 
 class OntologyExpansionTest(unittest.TestCase):
@@ -31,6 +38,11 @@ class OntologyExpansionTest(unittest.TestCase):
     def test_descriptor_batch_rebuilds_release_and_retains_operational_provenance(self):
         catalog = review.ROOT / "catalog"
         release = review.load(catalog / "ontology.json")
+        release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
+        extension = review.load(catalog / "ontology-observation-batch.json")
+        release = dict(release, release=extension["base_release"], **{
+            key: release[key][:-len(extension[key])] for key in ("nodes", "relations", "sources")
+        })
         batch = review.load(catalog / "ontology-functioning-batch.json")
         base = dict(release, release=batch["base_release"])
         for key in ("nodes", "relations", "sources"):
@@ -50,6 +62,54 @@ class OntologyExpansionTest(unittest.TestCase):
         incomplete = marker.rstrip("\n").rsplit("\t", 1)[0] + "\t\n"
         with self.assertRaisesRegex(ValueError, "sem descrição operacional"):
             acquire.descriptor_batch(base, sources, text.replace(marker, incomplete), release["release"])
+
+    def test_current_batch_and_operational_guides_are_reproducible(self):
+        catalog = review.ROOT / "catalog"
+        release = review.load(catalog / "ontology.json")
+        release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
+        batch = review.load(catalog / "ontology-observation-batch.json")
+        base = dict(release, release=batch["base_release"])
+        for key in ("nodes", "relations", "sources"):
+            base[key] = release[key][:-len(batch[key])]
+        text = (catalog / "sources/hio-operacionalizacao.tsv").read_text(encoding="utf-8")
+        sources = review.load(catalog / "sources/hio-operacionalizacao-fontes.json")
+        built = acquire.descriptor_batch(base, sources, text, release["release"])
+        self.assertEqual(built, batch)
+        self.assertEqual(review.expand_batch(base, built), release)
+        guides = review.load(catalog / "ontology-observation-guides.json")
+        self.assertEqual(guides["ontology_release"], "0.16.0")
+        self.assertTrue({n["id"] for n in batch["nodes"] if n["kind"] == "indicador"} <= guides["indicators"].keys())
+        for item in guides["indicators"].values():
+            self.assertEqual(set(item), {"method", "context", "window", "limitation"})
+            self.assertTrue(all(value.strip() for value in item.values()))
+
+    def test_atlas_batch_matches_the_published_selection(self):
+        catalog = review.ROOT / "catalog"
+        release = review.load(catalog / "ontology.json")
+        batch = review.load(catalog / "ontology-observable-activities-batch.json")
+        prior = preceding(release, batch)
+        self.assertEqual(review.expand_batch(prior, batch), release)
+        review.assess(prior, release)
+        nodes = {node["id"]: node for node in batch["nodes"]}
+        indicators = {node["id"] for node in batch["nodes"] if node["kind"] == "indicador"}
+        self.assertEqual(indicators, {
+            f"atus24-{row['code']}-min" for row in atus.selection("hio-atus-2024.tsv") if not row["parent"]
+        })
+        self.assertGreaterEqual(len(indicators), 175)
+        self.assertTrue(all(nodes[node]["source_ids"] == [atus.ATUS["id"]] for node in indicators))
+
+    def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
+        episodes = [
+            {"start_minute": 0, "end_minute": 480, "code": "010101"},
+            {"start_minute": 480, "end_minute": 1400, "code": "outra"},
+            {"start_minute": 1400, "end_minute": 1440, "code": "010101"},
+        ]
+        totals = atus.minutes_in_diary(episodes)
+        self.assertEqual(totals["010101"], 520)
+        self.assertEqual(totals["130131"], 0)
+        self.assertIsNone(atus.minutes_in_diary(episodes[:2]))
+        for change in ({"start_minute": 470}, {"start_minute": 481}, {"code": "indeterminado"}):
+            self.assertIsNone(atus.minutes_in_diary([episodes[0], {**episodes[1], **change}, episodes[2]]))
 
     def test_role_contracts_and_tpae_examples_refer_to_catalogued_editions(self):
         chamber = review.load(review.ROOT / "catalog/scientific-roles.json")
