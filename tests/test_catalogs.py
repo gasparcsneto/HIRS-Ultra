@@ -48,9 +48,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 30)
+        self.assertEqual(len({row["id"] for row in protocols}), 32)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 17)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), 6)
+            self.assertEqual(sum(p["level"] == level for p in protocols), 7 if level in {2, 3} else 6)
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -65,6 +67,10 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
+            elif guide["mode"] == "experimento":
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial"})
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(guide["steps"], [])
             else:
                 self.assertEqual(guide["mode"], "externo")
                 self.assertEqual(guide["steps"], [])

@@ -4,6 +4,8 @@ use std::{
     sync::LazyLock,
 };
 
+pub mod cognitive;
+
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::ONTOLOGY;
@@ -80,6 +82,8 @@ pub struct Execution {
     pub mode: &'static str,
     pub reason: &'static str,
     pub steps: Vec<GuideStep>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub experiment: Option<cognitive::Kind>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -241,6 +245,56 @@ pub struct Index {
     characteristics: BTreeSet<&'static str>,
     indicators: BTreeSet<&'static str>,
 }
+
+#[derive(Default, Serialize)]
+struct ScientificCounts {
+    catalogued: usize,
+    operationalized: usize,
+}
+
+pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
+    let classification = &*crate::catalog::SCIENTIFIC_CLASSES;
+    let records = classification["nodes"]
+        .as_object()
+        .expect("fichas de classificação");
+    let operationalized: BTreeSet<_> = ONTOLOGY["relations"]
+        .as_array()
+        .expect("relações no Atlas")
+        .iter()
+        .filter(|edge| {
+            edge["predicate"] == "operacionaliza"
+                && ["from", "to"].into_iter().all(|side| {
+                    let pointer = &edge[side];
+                    pointer["id"].as_str().and_then(|id| INDEX.revision(id))
+                        == pointer["version"].as_i64()
+                })
+        })
+        .filter_map(|edge| edge["to"]["id"].as_str())
+        .collect();
+    let count = |scope: Option<&str>| {
+        let mut summary = BTreeMap::<&str, ScientificCounts>::new();
+        for (id, record) in records {
+            if scope.is_some_and(|scope| !INDEX.belongs(id, scope)) {
+                continue;
+            }
+            let class = record["class"].as_str().expect("classe científica");
+            let cell = summary.entry(class).or_default();
+            cell.catalogued += 1;
+            cell.operationalized += usize::from(operationalized.contains(id.as_str()));
+        }
+        summary
+    };
+    let macros: BTreeMap<_, _> = INDEX
+        .scopes
+        .iter()
+        .filter(|scope| scope.kind == "macrodominio")
+        .map(|scope| (scope.id, count(Some(scope.id))))
+        .collect();
+    serde_json::json!({
+        "version": classification["version"], "ontology_release": classification["ontology_release"],
+        "labels": classification["labels"], "all": count(None), "macros": macros,
+    })
+});
 
 pub static INDEX: LazyLock<Index> = LazyLock::new(|| {
     let mut nodes = BTreeMap::new();

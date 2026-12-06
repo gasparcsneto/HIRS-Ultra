@@ -290,3 +290,77 @@ observáveis existentes. As respostas livres dos roteiros não
 fornecem latência, desempenho cognitivo normativo ou evidência de
 efeito causal. A coleta controlada desses resultados permanece
 fora desta revisão.
+
+## Tarefas visuais de escolha e memória na versão 1.8.0
+
+O participante escolhe o foco de atenção ou retenção visuoespacial,
+aceita o registro e declara o contexto e a classe do dispositivo.
+A tarefa de escolha usa oito sinais de lado aleatório e prazo de
+resposta de dois segundos. A tarefa de memória usa quatro sequências
+de três posições distintas em uma grade original de 3 × 3. Cada
+posição é apresentada por 650 ms programados. As tarefas usam
+botões e permitem respostas por teclado. A apresentação continua
+sendo visual, com opção de recusa.
+
+A atividade registra resultados por tentativa, duração observada,
+método de entrada, contexto, dispositivo declarado e interrupções.
+A escolha separa acertos, omissões, acionamentos antes de 100 ms e
+quadros acima de 50 ms. A mediana descritiva usa acertos a partir de
+100 ms em quadros de até 50 ms. Um marcador de quadro aproxima o
+instante usado pelo software. O relatório preserva a diferença
+em relação ao início físico do estímulo e ao atraso de entrada.
+Na memória, o resultado separa posições na ordem apresentada e
+posições recuperadas fora da ordem. Os limites são definições
+operacionais do protótipo, sem normas psicométricas.
+
+A perda de visibilidade ou foco interrompe a tentativa em curso.
+O participante pode salvar as tentativas completas e retomar após
+reabrir o navegador. O rascunho cifrado usa a estrutura introduzida
+na migração 0011, com validação no servidor da forma, consentimento
+e contexto. A conclusão exige completar o desenho da tarefa.
+O servidor calcula o resumo, grava o registro privado e cria o
+vínculo inconclusivo ao indicador principal do Atlas. Comparações
+transcontextuais, longitudinais ou entre métodos ficam bloqueadas
+para essas tarefas até que exista um desenho apropriado. Revogação
+remove o rascunho. Excluir o registro concluído retrai sua evidência
+e impede a reutilização. Na exportação 1.13.0, o resultado conserva
+a estrutura experimental.
+
+A biblioteca tem 32 protocolos. Os 30 da edição anterior,
+incluindo os 17 guiados, continuam disponíveis. A próxima
+expansão para 50 depende de tarefas originais distintas, de
+controle de fadiga e ordem, e de verificação da comparabilidade.
+Atenção e tempo de reação e retenção visuoespacial iniciam o
+programa. Memória de trabalho com manipulação, aprendizagem e
+retenção em mais de um momento, decisão e metacognição com
+estímulos controlados permanecem propostas. Criatividade,
+autorreflexão e identidade narrativa já usam os roteiros
+descritivos correspondentes.
+
+### Auditoria das 13 execuções externas preservadas
+
+| Atividade | Condição que permanece fora do roteiro de tela |
+| --- | --- |
+| Descrever um episódio e uma pergunta | A autorreflexão livre permanece disponível como atividade de entrada sem obrigar um vínculo. |
+| Registrar luz ou som em uma atividade | O acompanhamento é feito no ambiente e permite relacionar luz ou som, conforme a ocorrência. |
+| Responder a uma entrevista de autorreflexão | A entrevista de entrada permanece aberta e admite omissões sem obrigar um vínculo. |
+| Comparar duas ordens de execução | A duração pertence ao ambiente da execução e às repetições registradas no caderno. |
+| Revisar evidências de apoio em dois contextos | O protocolo exige consulta a fontes em dois contextos e permanece ligado à revisão no Atlas. |
+| Comparar dois modos usados para explicar uma tarefa | As duas produções precisam ser feitas ou comparadas em seus meios originais. |
+| Alternar locais para uma leitura simples | A execução envolve locais físicos e uma segunda ocasião. Conserve a comparabilidade do material. |
+| Revisar a mesma ideia em duas ocasiões | O protocolo depende de dois artefatos em datas distintas. Preservar os dois exemplares originais. |
+| Registrar a mesma prática em mais de um dia | Um registro de uma única data não substitui duas ocasiões comparáveis. Usar o fluxo de acompanhamento longitudinal. |
+| Acompanhar o apoio em papéis diferentes | O método requer duas observações em contextos diferentes e a manutenção de medidas separadas. |
+| Auditar previsões incompletas e registradas | A auditoria depende do conjunto de previsões existente, incluindo as pendentes e as suas datas. |
+| Auditar comparabilidade entre rotinas | Requer registros de dois contextos e verificação documental de comparabilidade. |
+| Auditar mudanças nas razões declaradas | Requer três ocasiões e registro de ausências para evitar reconstrução retrospectiva. |
+
+A medição exploratória em Linux usou 25.000 leituras do relógio e
+120 intervalos entre quadros em cada navegador automatizado.
+Chromium desktop apresentou menor incremento positivo observado
+de 0,1 ms e mediana de quadro de 16,7 ms. WebKit com perfil
+iPhone apresentou incremento de 1 ms, mediana de 16 ms e um
+intervalo acima de 50 ms. Este ensaio mede o ambiente de software.
+O atraso da tela e da entrada em MacBook e iPhone físicos precisa
+de verificação externa para comparações temporais.
+[W3C High Resolution Time](https://www.w3.org/TR/hr-time-3/)

@@ -22,8 +22,8 @@ type StudyNode = {
 }
 const atlasHref = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
 type Graph = {
-  version: string; ontology_release: string; root: string; coverage: string[]; inference: string
-  nodes: Record<string, { kind: string; label: string; revision: string; reference: string | null }>
+  version: string; ontology_release: string; root: string; coverage: string[]; inference: string; evaluated_psychometrically: boolean
+  nodes: Record<string, { kind: string; label: string; revision: string; reference: string | null; scientific_class: string | null }>
   edges: { from: string; to: string; relation: string; provenance: string[]; assertion: string }[]
 }
 
@@ -56,7 +56,7 @@ function observationLabel(row: Observation) {
 }
 const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
-export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; initialNode: string }) {
+export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
   const [query, setQuery] = useState(initialNode)
   const [node, setNode] = useState(initialNode)
   const [dossier, setDossier] = useState<Dossier>()
@@ -155,7 +155,7 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
             {item.lineage?.canonical_id && <> · Linhagem {item.lineage.canonical_id} ({item.lineage.relation.replaceAll('_', ' ')})</>}
           </li>)}
         </ul>
-        <ScientificGraph key={dossier.graph.root} graph={dossier.graph} navigate={(id) => {
+        <ScientificGraph key={dossier.graph.root} graph={dossier.graph} classLabels={classLabels} navigate={(id) => {
           setQuery(id); setNode(id); void run(() => refresh(id))
         }} />
         <h4>Histórico vinculado</h4>
@@ -224,13 +224,13 @@ const coverageLabels: Record<string, string> = {
 const relationshipLabels: Record<string, string> = {
   parte_de: 'Parte de', sobrepoe: 'Sobreposição candidata', relacionado: 'Associação catalogada',
   equivalencia_candidata: 'Equivalência candidata', operacionaliza: 'Operacionalização candidata',
-  cita: 'Cita a fonte', propoe_metodo: 'Método proposto', propoe_contexto: 'Contexto proposto',
+  cita: 'Cita a fonte', adaptacao_em_curadoria: 'Adaptação em curadoria', propoe_metodo: 'Método proposto', propoe_contexto: 'Contexto proposto',
   propoe_janela: 'Janela proposta', instrumento_candidato: 'Instrumento candidato',
   protocolo_observa: 'Protocolo registra', usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
   registrada_em: 'Data de registro', contexto_declarado: 'Contexto declarado', ...directions,
 }
 
-function ScientificGraph({ graph, navigate }: { graph: Graph; navigate: (id: string) => void }) {
+function ScientificGraph({ graph, navigate, classLabels }: { graph: Graph; navigate: (id: string) => void; classLabels: Record<string, string> }) {
   const [filter, setFilter] = useState('')
   const [limit, setLimit] = useState(12)
   const types = [...new Set(graph.edges.map((edge) => edge.relation))].sort()
@@ -247,9 +247,12 @@ function ScientificGraph({ graph, navigate }: { graph: Graph; navigate: (id: str
     }
     return entry.label
   }
-  return <details className="panel">
+  const scientificClass = graph.nodes[graph.root]?.scientific_class
+  return <details className="panel scientific-graph">
     <summary>Grafo científico da característica</summary>
+    {scientificClass && <p>Classe científica · {classLabels[scientificClass]}.</p>}
     <p>{graph.coverage.map((status) => coverageLabels[status] ?? status).join(' · ')}.</p>
+    <p>{graph.evaluated_psychometrically ? 'Avaliação psicométrica autorizada registrada' : 'Avaliação psicométrica autorizada indisponível'}.</p>
     <p>Ontologia {graph.ontology_release} · Grafo {graph.version} · {graph.edges.length} relações documentadas.
       Relações catalogadas orientam a navegação e a investigação. A aplicação instrumental segue revisão específica.</p>
     <label>Tipo de relação<select value={filter} onChange={(event) => { setFilter(event.target.value); setLimit(12) }}>

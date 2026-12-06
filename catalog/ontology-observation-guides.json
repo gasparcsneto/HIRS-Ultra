@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "ontology_release": "0.16.0",
+  "version": "1.2.0",
+  "ontology_release": "0.17.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1459,6 +1459,72 @@
       "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
       "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
       "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "hirs23-reacao-latencia": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-reacao-omissoes": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-reacao-acertos": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-memoria-ordem": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-memoria-deslocamentos": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-ancora-estimativa": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-exemplos-lembrados": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-opcoes-identitarias": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-compromisso-relatado": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-alternativas-originalidade": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-criterios-produto": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
     }
   }
 }

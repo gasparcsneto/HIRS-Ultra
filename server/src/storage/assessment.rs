@@ -15,7 +15,10 @@ use crate::research::hmaa::{
     ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, Protocol, activity,
 };
 
-const VERSION: &str = "1.7.0";
+use crate::research::hmaa::cognitive;
+
+const VERSION: &str = "1.8.0";
+const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -203,6 +206,12 @@ pub enum Operation {
         answers: BTreeMap<String, String>,
         accepted: bool,
     },
+    SalvarExperimento {
+        revision: i64,
+        context: digital::Context,
+        observation: cognitive::Submission,
+        accepted: bool,
+    },
     ConcluirRoteiro {
         revision: i64,
         actual_minutes: Option<u16>,
@@ -225,6 +234,7 @@ impl Operation {
             | Self::Iniciar { revision, .. }
             | Self::Recusar { revision, .. }
             | Self::SalvarRoteiro { revision, .. }
+            | Self::SalvarExperimento { revision, .. }
             | Self::ConcluirRoteiro { revision, .. }
             | Self::Concluir { revision, .. } => *revision,
         }
@@ -292,7 +302,7 @@ fn drafts(conn: &Connection) -> rusqlite::Result<Vec<Draft>> {
 fn guide(start: &Event, task: &'static Activity) -> Option<&'static Protocol> {
     task.protocol.as_ref().filter(|protocol| {
         start.activity_edition.as_deref() == Some(task.edition)
-            && protocol.execution.mode == "orientado"
+            && matches!(protocol.execution.mode, "orientado" | "experimento")
             && task.needs_observation
     })
 }
@@ -937,6 +947,11 @@ fn propose(
         for task in ACTIVITIES.iter().filter(|task| {
             task.level <= scope.level
                 && settings.methods.contains(&task.method)
+                && (settings.temporality == Temporality::Pontual
+                    || task
+                        .protocol
+                        .as_ref()
+                        .is_none_or(|p| p.execution.experiment.is_none()))
                 && task
                     .scope
                     .is_none_or(|id| id == scope.id && settings.focus.as_deref() == Some(id))
@@ -1252,6 +1267,63 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
     })
 }
 
+fn save_draft(
+    conn: &Connection,
+    start: &Event,
+    protocol: &Protocol,
+    context: digital::Context,
+    answers: &BTreeMap<String, String>,
+    revision: i64,
+) -> Result<(), StoreError> {
+    let answers = serde_json::to_string(answers).map_err(|_| StoreError::Database)?;
+    conn.execute(
+        "INSERT INTO hmaa_drafts(start_id,guide_version,context,answers_json) VALUES (?,?,?,?)
+         ON CONFLICT(start_id) DO UPDATE SET guide_version=excluded.guide_version,
+         context=excluded.context, answers_json=excluded.answers_json,
+         updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
+        params![
+            start.id,
+            protocol.execution.version,
+            context.as_str(),
+            answers
+        ],
+    )?;
+    conn.execute(
+        "UPDATE hmaa_plan SET revision=? WHERE profile_id=1",
+        [revision],
+    )?;
+    Ok(())
+}
+
+fn guide_narrative(protocol: &Protocol, draft: &Draft) -> Result<String, StoreError> {
+    if let Some(kind) = protocol.execution.experiment {
+        let report: cognitive::Submission = draft
+            .answers
+            .get(EXPERIMENT_KEY)
+            .and_then(|data| serde_json::from_str(data).ok())
+            .ok_or(StoreError::InvalidSubmission)?;
+        if !report.valid(kind, true) {
+            return Err(StoreError::InvalidSubmission);
+        }
+        return serde_json::to_string(&report.report()).map_err(|_| StoreError::Database);
+    }
+    protocol
+        .execution
+        .steps
+        .iter()
+        .map(|step| {
+            let answer = draft
+                .answers
+                .get(step.id)
+                .map(|value| value.trim())
+                .filter(|answer| !answer.is_empty())
+                .ok_or(StoreError::InvalidSubmission)?;
+            Ok(format!("{}\n{}", step.prompt, answer))
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(|answers| answers.join("\n\n"))
+}
+
 fn record_guide(
     conn: &Connection,
     profile: &personal::Profile,
@@ -1259,17 +1331,7 @@ fn record_guide(
     protocol: &Protocol,
     draft: &Draft,
 ) -> Result<String, StoreError> {
-    let mut narrative = Vec::new();
-    for step in &protocol.execution.steps {
-        let answer = draft
-            .answers
-            .get(step.id)
-            .map(|a| a.trim())
-            .filter(|answer| !answer.is_empty())
-            .ok_or(StoreError::InvalidSubmission)?;
-        narrative.push(format!("{}\n{}", step.prompt, answer));
-    }
-    let narrative = narrative.join("\n\n");
+    let narrative = guide_narrative(protocol, draft)?;
     if narrative.is_empty() || narrative.len() > personal::MAX_BYTES {
         return Err(StoreError::InvalidSubmission);
     }
@@ -1443,46 +1505,66 @@ impl Store {
             )?;
             return Ok(tx.commit()?);
         }
-        if let Operation::SalvarRoteiro {
-            mut answers,
-            context,
-            accepted,
-            ..
-        } = operation
-        {
-            let start = start.ok_or(StoreError::Conflict)?;
-            let (_, task) = running.ok_or(StoreError::Conflict)?;
-            let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
-            if !accepted {
-                return Err(StoreError::ConsentRequired);
-            }
-            if plan.status != "ativo"
-                || plan
+        let check_context = |context| {
+            plan.status == "ativo"
+                && plan
                     .settings
                     .context
-                    .is_some_and(|required| required != context)
-                || answers.iter().any(|(key, answer)| {
-                    answer.len() > MAX_ANSWER_BYTES
-                        || answer.contains('\0')
-                        || !protocol.execution.steps.iter().any(|step| step.id == key)
-                })
-            {
-                return Err(StoreError::InvalidSubmission);
+                    .is_none_or(|required| required == context)
+        };
+        match operation {
+            Operation::SalvarRoteiro {
+                mut answers,
+                context,
+                accepted,
+                ..
+            } => {
+                if !accepted {
+                    return Err(StoreError::ConsentRequired);
+                }
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (_, task) = running.ok_or(StoreError::Conflict)?;
+                let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
+                if !check_context(context)
+                    || protocol.execution.experiment.is_some()
+                    || answers.iter().any(|(key, answer)| {
+                        answer.len() > MAX_ANSWER_BYTES
+                            || answer.contains('\0')
+                            || !protocol.execution.steps.iter().any(|step| step.id == key)
+                    })
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                answers.retain(|_, answer| !answer.trim().is_empty());
+                save_draft(&tx, start, protocol, context, &answers, plan.revision)?;
+                return Ok(tx.commit()?);
             }
-            answers.retain(|_, answer| !answer.trim().is_empty());
-            let answers = serde_json::to_string(&answers).map_err(|_| StoreError::Database)?;
-            tx.execute(
-                "INSERT INTO hmaa_drafts(start_id,guide_version,context,answers_json) VALUES (?,?,?,?)
-                 ON CONFLICT(start_id) DO UPDATE SET guide_version=excluded.guide_version,
-                 context=excluded.context, answers_json=excluded.answers_json,
-                 updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
-                params![start.id, protocol.execution.version, context.as_str(), answers],
-            )?;
-            tx.execute(
-                "UPDATE hmaa_plan SET revision=? WHERE profile_id=1",
-                [plan.revision],
-            )?;
-            return Ok(tx.commit()?);
+            Operation::SalvarExperimento {
+                observation,
+                context,
+                accepted,
+                ..
+            } => {
+                if !accepted {
+                    return Err(StoreError::ConsentRequired);
+                }
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (_, task) = running.ok_or(StoreError::Conflict)?;
+                let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
+                let kind = protocol
+                    .execution
+                    .experiment
+                    .ok_or(StoreError::InvalidSubmission)?;
+                if !check_context(context) || !observation.valid(kind, false) {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                let payload =
+                    serde_json::to_string(&observation).map_err(|_| StoreError::Database)?;
+                let answers = BTreeMap::from([(EXPERIMENT_KEY.to_string(), payload)]);
+                save_draft(&tx, start, protocol, context, &answers, plan.revision)?;
+                return Ok(tx.commit()?);
+            }
+            _ => {}
         }
         let completed = match operation {
             Operation::ConcluirRoteiro {
@@ -1521,6 +1603,13 @@ impl Store {
                 ..
             } if plan.status == "ativo" => {
                 let (scope, task) = running.ok_or(StoreError::Conflict)?;
+                if task
+                    .protocol
+                    .as_ref()
+                    .is_some_and(|p| p.execution.experiment.is_some())
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
                 let evidence_id = evidence_id.map(|id| id.to_string());
                 if task.needs_observation {
                     if !evidence_id.as_ref().is_some_and(|id| {

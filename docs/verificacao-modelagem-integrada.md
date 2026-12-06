@@ -71,3 +71,42 @@ máxima foi de aproximadamente 1,33 × 10⁻¹⁴ no período reservado.
 O resultado preserva as previsões dentro da precisão numérica
 e reproduz a falta de identificação separada dos interceptos e
 da localização do traço.
+
+## Contrastes de identificação no bloco de medição
+
+O ensaio preserva o modelo dinâmico anterior e isola um bloco
+gaussiano de dois métodos para comparar restrições. As duas
+linhas de desenho são (1, 1, 0) e (1, 0, 1). Nos três cenários
+com suporte completo, a verossimilhança sem restrições tem posto
+2 para três parâmetros. Fixar o primeiro intercepto em zero ou
+centrar os interceptos resolve a simetria por convenção. Os dois
+ajustes têm parâmetros absolutos distintos e as mesmas previsões
+no período reservado. A penalização quadrática aumenta a
+curvatura do ajuste e conserva o posto 2 da verossimilhança.
+
+A calibração externa simulada acrescenta 24 observações
+independentes de um intercepto e eleva o posto a 3. Nos
+três cenários pareados de suporte baixo, apenas uma observação
+do segundo método entra no treino. O posto permanece 3 e a
+curvatura prática mínima fica abaixo do limiar operacional 12.
+O relatório conserva a abstenção para localização absoluta.
+Mostra espectro de verossimilhança, erro de recuperação e RMSE
+por método no período reservado. Um teste separado de escala
+compara `lambda * fator` e `(lambda / c) * (c * fator)`, que
+preservam invariância dentro da precisão numérica.
+
+Esses resultados se referem ao bloco de medição simulado, com
+variâncias conhecidas e uma calibração cuja fonte é independente
+por desenho. A identificação prática em outros modelos depende
+do suporte, da parametrização, das cargas, do contexto e da
+realização das âncoras. Hierarquias, escores individuais e
+validade psicológica exigem evidências adicionais.
+
+A referência independente NumPy 2.3.5 reconstruiu as matrizes
+a partir do suporte, das médias de treino e da calibração
+simulada. A diferença máxima dos coeficientes foi de
+2,05 × 10⁻¹⁴ e a dos autovalores foi de 1,26 × 10⁻¹².
+O menor autovalor com calibração foi 35,90 com suporte
+completo e 1,75 quando o segundo método tinha uma observação.
+O maior erro absoluto de recuperação do traço entre as três
+sementes com suporte completo foi 0,232 na escala simulada.

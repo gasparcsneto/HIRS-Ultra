@@ -3,7 +3,7 @@ use std::array;
 use serde::Serialize;
 
 use crate::research::hpcl::{
-    adaptive_comparison::{Outcome, Paired, compare},
+    adaptive_comparison::{Frontier, Outcome, Paired, compare, frontier},
     exposure_mask, shadow_item,
 };
 
@@ -343,6 +343,7 @@ pub(super) struct Scenario {
     target_sd_each_axis: f64,
     strategies: Vec<Comparison>,
     paired: Vec<Paired<Strategy, 2>>,
+    tradeoffs: Frontier<Strategy>,
 }
 
 fn scenario(
@@ -451,6 +452,7 @@ fn scenario(
                     (run.intervals[axis][0]..=run.intervals[axis][1]).contains(&theta[axis])
                 }),
                 squared_error: array::from_fn(|axis| (run.mean[axis] - theta[axis]).powi(2)),
+                posterior_sd: run.sd,
                 items: run.used.len(),
                 content,
                 tail,
@@ -501,6 +503,10 @@ fn scenario(
             )
         })
         .collect();
+    let tradeoffs =
+        frontier(evaluated.iter().map(|(summary, sample)| {
+            (summary.policy, sample.as_slice(), summary.max_item_exposure)
+        }));
     Scenario {
         seed,
         distribution,
@@ -509,6 +515,7 @@ fn scenario(
         target_sd_each_axis: TARGET,
         strategies: evaluated.into_iter().map(|(summary, _)| summary).collect(),
         paired,
+        tradeoffs,
     }
 }
 

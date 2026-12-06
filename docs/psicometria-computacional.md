@@ -442,3 +442,31 @@ A comparação independente usou NumPy 2.3.5 e SciPy 1.17.0. As
 diferenças máximas foram 2,017 × 10⁻⁶ nos parâmetros MIRT,
 6,270 × 10⁻¹⁶ no SEM ancorado e 1,416 × 10⁻⁵ nos parâmetros
 politômicos. As comparações verificam a implementação numérica.
+
+## Fronteira de compromissos em CAT e MCAT
+
+A versão 1.4.0 conserva os 24 cenários, estratégias e contrastes
+pareados anteriores. A fronteira compara conjuntamente cobertura
+mínima por dimensão, cobertura nas extremidades, cobertura de
+conteúdo, exposição máxima, quantidade de itens, erro quadrático
+e variância posterior média. O critério exploratório de
+suficiência exige atingir a cobertura nominal marginal e nas
+extremidades em cada eixo, além de cobertura completa de conteúdo.
+As estimativas pareadas e o suporte por cenário continuam visíveis.
+Reduzir exposição pode colocar uma política na fronteira sem
+fazê-la atingir os limiares. A fronteira compara compromissos
+observados por condição e serve à comparação de desenho.
+
+A referência independente NumPy/SciPy continua cobrindo
+calibração politômica, EAP, MIRT, EFA/CFA, SEM ancorado e
+propagação de incerteza de itens. O código mantém os limites
+anteriores de recuperação e estabilidade. Modelos bifatoriais,
+ESEM, IRT dinâmica e invariância abrangente continuam em
+investigação, com aplicação pessoal bloqueada.
+
+Na reprodução pareada, os agregados e os contrastes dos 24
+cenários anteriores permaneceram idênticos. A forma sombra
+ficou na fronteira observada nos dez cenários em que foi
+ensaiada. Em nenhum deles atingiu simultaneamente os limiares
+de cobertura marginal, cobertura nas extremidades e conteúdo.
+Ao menos uma política atingiu os limiares em 4 dos 24 cenários.

@@ -9,7 +9,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, personal};
 use crate::catalog::{
     CURATION, INSTRUMENT_LINEAGE, OBSERVATION_GUIDES, ONTOLOGY, REGISTRY, SKAE, SKAE_EXPANSION,
-    SKAE_OTA,
+    SKAE_OTA, TPAE,
 };
 use crate::research::hmaa::ACTIVITIES;
 
@@ -98,6 +98,7 @@ pub(super) struct StudyNode {
     label: &'static Value,
     version: &'static Value,
     kind: &'static Value,
+    scientific_class: Option<&'static Value>,
     operation: Option<&'static Value>,
     guide: Option<&'static Value>,
 }
@@ -110,6 +111,9 @@ impl StudyNode {
             label: &entry["label"],
             version: &entry["version"],
             kind: &entry["kind"],
+            scientific_class: entry["version"]
+                .as_i64()
+                .and_then(|v| crate::catalog::scientific_class(id, v)),
             operation: entry.get("operationalization"),
             guide: OBSERVATION_GUIDES["indicators"].get(id),
         }
@@ -215,6 +219,7 @@ fn study(selected: &'static Value) -> Study {
 #[derive(Serialize)]
 struct Vertex {
     kind: String,
+    scientific_class: Option<String>,
     label: String,
     revision: String,
     reference: Option<String>,
@@ -226,6 +231,7 @@ struct Edge {
     to: String,
     relation: String,
     provenance: Vec<String>,
+    scientific_class: &'static str,
     assertion: &'static str,
 }
 
@@ -238,6 +244,7 @@ struct Graph {
     edges: Vec<Edge>,
     coverage: Vec<&'static str>,
     inference: &'static str,
+    evaluated_psychometrically: bool,
 }
 
 impl Graph {
@@ -254,6 +261,7 @@ impl Graph {
             to: to.into(),
             relation: relation.into(),
             provenance,
+            scientific_class: "relacao",
             assertion,
         });
     }
@@ -261,14 +269,22 @@ impl Graph {
     fn ontology_node(&mut self, value: &Value) -> String {
         let id = value_string(&value["id"]);
         let revision = value_string(&value["version"]);
-        self.vertex(
+        let vertex = self.vertex(
             "hio",
             &id,
             &revision,
             value_string(&value["kind"]),
             value_string(&value["label"]),
             Some(id.clone()),
-        )
+        );
+        if let Some(entry) = self.nodes.get_mut(&vertex) {
+            entry.scientific_class = value["version"]
+                .as_i64()
+                .and_then(|revision| crate::catalog::scientific_class(&id, revision))
+                .and_then(|record| record["class"].as_str())
+                .map(str::to_owned);
+        }
+        vertex
     }
 
     fn vertex(
@@ -282,6 +298,11 @@ impl Graph {
     ) -> String {
         let key = format!("{namespace}:{id}@{revision}");
         self.nodes.entry(key.clone()).or_insert(Vertex {
+            scientific_class: match kind.as_str() {
+                "evidencia_individual" => Some("evidencia".into()),
+                "contexto" => Some("contexto".into()),
+                _ => None,
+            },
             kind,
             label,
             revision: revision.into(),
@@ -320,7 +341,8 @@ fn scientific_graph(
     links: &[Link],
 ) -> Graph {
     let mut graph = Graph {
-        version: "1.0.0",
+        version: "1.1.0",
+        evaluated_psychometrically: false,
         ontology_release: &ONTOLOGY["release"],
         root: String::new(),
         nodes: BTreeMap::new(),
@@ -414,6 +436,29 @@ fn scientific_graph(
             vec![source],
             "candidato",
         );
+        if let Some(adaptation) = TPAE["examples"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|entry| entry["id"] == id)
+        {
+            let revision = value_string(&TPAE["version"]);
+            let adaptation_node = graph.vertex(
+                "tpae",
+                &id,
+                &revision,
+                "adaptacao".into(),
+                value_string(&adaptation["edition"]),
+                None,
+            );
+            graph.attach(
+                &vertex,
+                &adaptation_node,
+                "adaptacao_em_curadoria",
+                vec![value_string(&TPAE["source"])],
+                "catalogo",
+            );
+        }
     }
     for item in &study.protocols {
         let vertex = graph.vertex(

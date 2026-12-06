@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -260,6 +260,142 @@
     "inst-ipip-via-rasch": {
       "label": "IPIP-VIA selecionado por Rasch",
       "source": "https://www.ipip.ori.org/RaschVIATable.htm"
+    },
+    "inst-nih-toolbox-dccs": {
+      "label": "NIH Toolbox · Dimensional Change Card Sort Test",
+      "source": "https://nihtoolbox.org/test/dimensional-change-card-sort-test/"
+    },
+    "inst-nih-toolbox-fname": {
+      "label": "NIH Toolbox · Face Name Associative Memory Exam Test",
+      "source": "https://nihtoolbox.org/test/face-name-associative-memory-exam-test/"
+    },
+    "inst-nih-toolbox-list-sorting": {
+      "label": "NIH Toolbox · List Sorting Working Memory Test",
+      "source": "https://nihtoolbox.org/test/test/"
+    },
+    "inst-nih-toolbox-oral-reading": {
+      "label": "NIH Toolbox · Oral Reading Recognition Test",
+      "source": "https://nihtoolbox.org/test/a-dummy-iq-test/"
+    },
+    "inst-nih-toolbox-oral-symbol-digit": {
+      "label": "NIH Toolbox · Oral Symbol Digit Test",
+      "source": "https://nihtoolbox.org/test/oral-symbol-digit-test/"
+    },
+    "inst-nih-toolbox-pattern-comparison": {
+      "label": "NIH Toolbox · Pattern Comparison Processing Speed Test",
+      "source": "https://nihtoolbox.org/test/pattern-comparison-processing-speed/"
+    },
+    "inst-nih-toolbox-picture-sequence": {
+      "label": "NIH Toolbox · Picture Sequence Memory Test",
+      "source": "https://nihtoolbox.org/test/picture-sequence-memory-test/"
+    },
+    "inst-nih-toolbox-picture-vocabulary": {
+      "label": "NIH Toolbox · Picture Vocabulary Test",
+      "source": "https://nihtoolbox.org/test/picture-vocabulary-test/"
+    },
+    "inst-nih-toolbox-ravlt": {
+      "label": "Rey Auditory Verbal Learning Test · NIH Toolbox",
+      "source": "https://nihtoolbox.org/test/rey-auditory-verbal-learning-test/"
+    },
+    "inst-rothbart-cbq": {
+      "label": "Children’s Behavior Questionnaire (CBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-childrens-behavior-questionnaire/"
+    },
+    "inst-rothbart-eatq-r": {
+      "label": "Early Adolescent Temperament Questionnaire-Revised (EATQ-R)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-adolescent-temperament-questionnaire/"
+    },
+    "inst-rothbart-ecbq": {
+      "label": "Early Childhood Behavior Questionnaire (ECBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-childhood-behavior-questionnaire/"
+    },
+    "inst-rothbart-ibq-r": {
+      "label": "Infant Behavior Questionnaire – Revised",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-infant-behavior-questionnaire/"
+    },
+    "inst-rothbart-tmcq": {
+      "label": "Temperament in Middle Childhood Questionnaire (TMCQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/"
+    },
+    "inst-sdt-aspirations": {
+      "label": "Aspirations Index",
+      "source": "https://selfdeterminationtheory.org/aspirations-index"
+    },
+    "inst-sdt-eri": {
+      "label": "Emotion Regulation Inventory",
+      "source": "https://selfdeterminationtheory.org/emotion-regulation-scales"
+    },
+    "inst-sdt-gcos": {
+      "label": "General Causality Orientations Scale",
+      "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale"
+    },
+    "inst-sdt-iaf": {
+      "label": "Index of Autonomous Functioning",
+      "source": "https://selfdeterminationtheory.org/index-of-autonomous-functioning"
+    },
+    "inst-sdt-imi": {
+      "label": "Intrinsic Motivation Inventory",
+      "source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory"
+    },
+    "inst-sdt-mlm": {
+      "label": "Motivation for Learning Music",
+      "source": "https://selfdeterminationtheory.org/motivation-for-learning-music"
+    },
+    "inst-sdt-svs": {
+      "label": "Subjective Vitality Scales",
+      "source": "https://selfdeterminationtheory.org/subjective-vitality-scales"
+    },
+    "inst-sdt-vccq": {
+      "label": "Virtual Care Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/virtual-care-climate-questionnaire"
+    },
+    "inst-sdt-wcq": {
+      "label": "Work Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/work-climate-questionnaire"
+    },
+    "inst-sdt-weims": {
+      "label": "Work Extrinsic and Intrinsic Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/work-extrinsic-and-intrinsic-motivation-scale"
+    },
+    "inst-ipip-ipc": {
+      "label": "IPIP Interpersonal Circumplex Scales",
+      "source": "https://www.ipip.ori.org/newIPIP-IPCSurvey.htm"
+    },
+    "inst-ipip-orais": {
+      "label": "Oregon Avocational Interest Scales",
+      "source": "https://www.ipip.ori.org/newORAISSurvey.htm"
+    },
+    "inst-ipip-orvis": {
+      "label": "Oregon Vocational Interest Scales",
+      "source": "https://www.ipip.ori.org/newORVISSurvey.htm"
+    },
+    "inst-bruine-de-bruin-admc": {
+      "label": "Adult Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html"
+    },
+    "inst-parker-youth-dmc": {
+      "label": "Youth Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html"
+    },
+    "inst-decision-outcome-inventory": {
+      "label": "Decision Outcome Inventory",
+      "source": "https://sjdm.org/dmidi/Decision_Outcome_Inventory.html"
+    },
+    "inst-gacs-24-en": {
+      "label": "Global Assessment of Character Strengths (GACS-24)",
+      "source": "https://www.viacharacter.org/researchers/assessments/global-assessment-of-character-strengths-24"
+    },
+    "inst-ocde-pisa-2022-creative-thinking": {
+      "label": "PISA 2022 Creative Thinking assessment",
+      "source": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html"
+    },
+    "inst-ipip-bfas": {
+      "label": "Big Five Aspect Scales · 100 itens",
+      "source": "https://doi.org/10.1037/0022-3514.93.5.880"
+    },
+    "inst-tci-r": {
+      "label": "Temperament and Character Inventory–Revised",
+      "source": "https://doi.org/10.1016/j.jad.2009.11.007"
     }
   },
   "records": {
@@ -791,6 +927,217 @@
       "parent": "ota-22295",
       "source": "https://doi.org/10.1590/0102-311x00025321",
       "note": "Adaptação brasileira da escala em inglês identificada em artigo primário. Ancoragem e formato de aplicação exigem revisão específica."
+    },
+    "nih-toolbox-dccs": {
+      "canonical_id": "inst-nih-toolbox-dccs",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/dimensional-change-card-sort-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-fname": {
+      "canonical_id": "inst-nih-toolbox-fname",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/face-name-associative-memory-exam-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-list-sorting": {
+      "canonical_id": "inst-nih-toolbox-list-sorting",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-oral-reading": {
+      "canonical_id": "inst-nih-toolbox-oral-reading",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/a-dummy-iq-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-oral-symbol-digit": {
+      "canonical_id": "inst-nih-toolbox-oral-symbol-digit",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/oral-symbol-digit-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-pattern-comparison": {
+      "canonical_id": "inst-nih-toolbox-pattern-comparison",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/pattern-comparison-processing-speed/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-picture-sequence": {
+      "canonical_id": "inst-nih-toolbox-picture-sequence",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/picture-sequence-memory-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-picture-vocabulary": {
+      "canonical_id": "inst-nih-toolbox-picture-vocabulary",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/picture-vocabulary-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "nih-toolbox-ravlt": {
+      "canonical_id": "inst-nih-toolbox-ravlt",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/rey-auditory-verbal-learning-test/",
+      "note": "Identidade circunscrita à implementação NIH Toolbox. Outras versões e condições de aplicação têm revisão própria."
+    },
+    "rothbart-cbq": {
+      "canonical_id": "inst-rothbart-cbq",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-childrens-behavior-questionnaire/",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "rothbart-eatq-r": {
+      "canonical_id": "inst-rothbart-eatq-r",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-adolescent-temperament-questionnaire/",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "rothbart-ecbq": {
+      "canonical_id": "inst-rothbart-ecbq",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-childhood-behavior-questionnaire/",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "rothbart-ibq-r": {
+      "canonical_id": "inst-rothbart-ibq-r",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-infant-behavior-questionnaire/",
+      "note": "A página oficial identifica separadamente IBQ e IBQ-R. A ficha corresponde apenas à revisão IBQ-R."
+    },
+    "rothbart-tmcq": {
+      "canonical_id": "inst-rothbart-tmcq",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-aspirations": {
+      "canonical_id": "inst-sdt-aspirations",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/aspirations-index",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-eri": {
+      "canonical_id": "inst-sdt-eri",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/emotion-regulation-scales",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-gcos": {
+      "canonical_id": "inst-sdt-gcos",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-iaf": {
+      "canonical_id": "inst-sdt-iaf",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/index-of-autonomous-functioning",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-imi": {
+      "canonical_id": "inst-sdt-imi",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-mlm": {
+      "canonical_id": "inst-sdt-mlm",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/motivation-for-learning-music",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-svs": {
+      "canonical_id": "inst-sdt-svs",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/subjective-vitality-scales",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-vccq": {
+      "canonical_id": "inst-sdt-vccq",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/virtual-care-climate-questionnaire",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-wcq": {
+      "canonical_id": "inst-sdt-wcq",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/work-climate-questionnaire",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "sdt-weims": {
+      "canonical_id": "inst-sdt-weims",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/work-extrinsic-and-intrinsic-motivation-scale",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "ipip-ipc": {
+      "canonical_id": "inst-ipip-ipc",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/newIPIP-IPCSurvey.htm",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "ipip-orais": {
+      "canonical_id": "inst-ipip-orais",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/newORAISSurvey.htm",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "ipip-orvis": {
+      "canonical_id": "inst-ipip-orvis",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/newORVISSurvey.htm",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "bruine-de-bruin-admc": {
+      "canonical_id": "inst-bruine-de-bruin-admc",
+      "relation": "edicao",
+      "source": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "parker-youth-dmc": {
+      "canonical_id": "inst-parker-youth-dmc",
+      "relation": "edicao",
+      "source": "https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "decision-outcome-inventory": {
+      "canonical_id": "inst-decision-outcome-inventory",
+      "relation": "edicao",
+      "source": "https://sjdm.org/dmidi/Decision_Outcome_Inventory.html",
+      "note": "O título consta na documentação do mantenedor. Direitos de uso, edição local e propriedades de medida exigem revisão própria."
+    },
+    "gacs-24-en": {
+      "canonical_id": "inst-gacs-24-en",
+      "relation": "edicao",
+      "source": "https://www.viacharacter.org/researchers/assessments/global-assessment-of-character-strengths-24",
+      "note": "O VIA Institute identifica a forma GACS-24 de 24 itens. Outras formas da família VIA mantêm fichas próprias."
+    },
+    "ocde-pisa-2022-creative-thinking": {
+      "canonical_id": "inst-ocde-pisa-2022-creative-thinking",
+      "relation": "implementacao",
+      "source": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html",
+      "note": "O marco oficial identifica a avaliação educacional de pensamento criativo do PISA 2022. O protocolo educacional e seus materiais têm condições próprias."
+    },
+    "ipip-bfas": {
+      "canonical_id": "inst-ipip-bfas",
+      "relation": "edicao",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/17983306/",
+      "note": "O estudo primário identifica 100 itens e dez aspectos. A forma permanece distinta da BFI-2 e de outros instrumentos do Big Five."
+    },
+    "tci-r-ptbr-2010": {
+      "canonical_id": "inst-tci-r",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1016/j.jad.2009.11.007",
+      "note": "Tradução brasileira do TCI-R, identificada pelo estudo original da edição. O TCI e o TCI-R não compartilham automaticamente formulário, pontuação ou evidências."
+    },
+    "imi-teq-ptbr-2024": {
+      "canonical_id": "inst-sdt-imi",
+      "relation": "traducao_de_forma_curta",
+      "parent": "sdt-imi",
+      "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
+      "note": "Tradução brasileira da forma Task Evaluation Questionnaire de 22 itens. A pertinência se refere à experiência de tarefas de produtos interativos."
     }
   }
 }

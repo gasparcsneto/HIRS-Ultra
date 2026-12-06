@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1135,6 +1135,66 @@
           "mode": "externo",
           "reason": "Requer três ocasiões e registro de ausências para evitar reconstrução retrospectiva.",
           "steps": []
+        }
+      }
+    },
+    {
+      "id": "escolha_visual_original",
+      "title": "Responder ao sinal visual",
+      "level": 2,
+      "minutes": 5,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Responda ao lado indicado quando o sinal aparecer. Pode usar as teclas de seta ou os botões.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "rdoc23-atencao",
+      "protocol": {
+        "atlas_node": "hirs23-reacao-latencia",
+        "purpose": "Investigar uma observação de tarefa visual original, com condições de execução registradas.",
+        "completion": "Encerrar oito tentativas visíveis, distinguindo respostas incongruentes, acionamentos muito precoces, omissões e interrupções.",
+        "limitation": "A resolução do relógio e os atrasos do monitor e do controle variam. Latências de diferentes dispositivos ou métodos de entrada exigem desenho próprio.",
+        "consent": "Autorizo salvar nesta instalação cifrada os resultados descritivos da tarefa, o contexto e a classe de dispositivo que declarei.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Tarefa visual original com registro local estruturado.",
+          "steps": [],
+          "experiment": "escolha_visual"
+        }
+      }
+    },
+    {
+      "id": "retencao_espacial_original",
+      "title": "Recuperar três posições visuais",
+      "level": 3,
+      "minutes": 5,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe três posições numa grade. Depois escolha as mesmas posições na ordem em que apareceram.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "rdoc23-espacial",
+      "protocol": {
+        "atlas_node": "hirs23-memoria-ordem",
+        "purpose": "Investigar uma observação de tarefa visual original, com condições de execução registradas.",
+        "completion": "Completar quatro sequências originais e conservar posição, ordem, método de entrada e interrupções.",
+        "limitation": "A dificuldade depende da apresentação, da prática, da visão disponível e da estratégia individual. O resultado descreve apenas a atividade.",
+        "consent": "Autorizo salvar nesta instalação cifrada os resultados descritivos da tarefa, o contexto e a classe de dispositivo que declarei.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Tarefa visual original com registro local estruturado.",
+          "steps": [],
+          "experiment": "memoria_espacial"
         }
       }
     }

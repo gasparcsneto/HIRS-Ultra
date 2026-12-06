@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 247)
+        self.assertEqual(len(catalog["plans"]), 249)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -45,15 +45,19 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         manifest = skae.catalog()
         summary = manifest["reconciliation"]
         records = summary["records"]
-        self.assertEqual(summary["distinct_traceable"], 209)
-        self.assertEqual(summary["documented_identities"], 65)
-        self.assertEqual(summary["provisional_identities"], 144)
+        self.assertEqual(summary["distinct_traceable"], 210)
+        self.assertEqual(summary["documented_identities"], 99)
+        self.assertEqual(summary["provisional_identities"], 111)
         self.assertEqual(records["ota-22435"]["canonical_id"], records["erq-ptbr"]["canonical_id"])
         self.assertEqual(records["soto-john-bfi2-s"]["parent"], "soto-john-bfi2")
         self.assertNotEqual(records["soto-john-bfi2-s"]["parent"], "bfi-original-ptbr-2022")
         self.assertNotEqual(records["bfi-original-ptbr-2022"]["canonical_id"], records["ipip-bffm-50-en"]["canonical_id"])
         self.assertIsNone(records["psytoolkit"]["canonical_id"])
         self.assertEqual(records["sses-ptbr-2021"]["parent"], "ota-22295")
+        self.assertEqual(records["imi-teq-ptbr-2024"]["parent"], "sdt-imi")
+        self.assertEqual(records["imi-teq-ptbr-2024"]["canonical_id"], records["sdt-imi"]["canonical_id"])
+        self.assertEqual(records["nih-toolbox-ravlt"]["relation"], "implementacao")
+        self.assertNotEqual(records["ipip-bfas"]["canonical_id"], records["soto-john-bfi2"]["canonical_id"])
         self.assertEqual(records["sses-ptbr-2021"]["canonical_id"], records["ota-22295"]["canonical_id"])
         self.assertNotEqual(records["ipip-mini-ipip6"]["canonical_id"], records["mini-ipip-20-en"]["canonical_id"])
         self.assertNotEqual(records["ipip-via-r-core"]["canonical_id"], records["ipip-via-r"]["canonical_id"])

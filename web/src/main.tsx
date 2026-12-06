@@ -390,9 +390,12 @@ function Registry({ foundation }: { foundation: Foundation }) {
 
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
+  const [coverageScope, setCoverageScope] = useState('')
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
   const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
+  const coverage = foundation.scientific_coverage
+  const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
   const initialNode = new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''
   const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
@@ -411,7 +414,21 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
         )}</ul>
       </details>
-      <EvidenceIntegration key={initialNode} nodes={foundation.ontology.nodes} initialNode={initialNode} />
+      <details className="card panel">
+        <summary>Cobertura científica por classe</summary>
+        <p>A contagem localiza elementos no catálogo. Uma classe de atividade descreve episódios, sem representar uma dimensão psicológica.</p>
+        <div className="digital-fields">
+          <label>Macrodomínio da cobertura<select value={coverageScope} onChange={(event) => setCoverageScope(event.target.value)}>
+            <option value="">Todos os macrodomínios (nós distintos)</option>
+            {macros.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+          </select></label>
+        </div>
+        <dl>{Object.entries(classCounts).map(([name, counts]) => <div key={name}>
+          <dt>{coverage.labels[name]}</dt>
+          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
+        </div>)}</dl>
+      </details>
+      <EvidenceIntegration key={initialNode} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )

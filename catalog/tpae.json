@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "method": "ITC, diretrizes para tradução e adaptação de testes, segunda edição",
   "source": "https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf",
   "doi": "10.1080/15305058.2017.1398166",
@@ -23,6 +23,8 @@
     {"id":"ota-6555","edition":"Versão alemã localizada no Open Test Archive","state":"original","use":"bloqueado","reason":"Preservada para consulta da fonte. A versão-alvo para uma adaptação requer edição original identificada e autorização."},
     {"id":"bfi-original-ptbr-2022","edition":"Adaptação brasileira do BFI original, publicada on-line em 2022","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Verificar material, chave e direitos da redação brasileira. A edição não equivale ao BFI-2."},
     {"id":"soto-john-bfi2","edition":"BFI-2 de Soto e John, 60 itens","state":"original","use":"bloqueado","reason":"Verificar se a versão portuguesa indicada pelos autores é brasileira e se os direitos abrangem o uso pretendido."},
-    {"id":"cope-breve-ptbr-2016","edition":"Adaptação brasileira de 2016","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"O estudo apresenta evidência estrutural desfavorável ao modelo original de 14 subescalas. Conferir direitos e proposta de mensuração antes de aplicar."}
+    {"id":"cope-breve-ptbr-2016","edition":"Adaptação brasileira de 2016","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"O estudo apresenta evidência estrutural desfavorável ao modelo original de 14 subescalas. Conferir direitos e proposta de mensuração antes de aplicar."},
+    {"id":"tci-r-ptbr-2010","edition":"TCI-R de Gonçalves e Cloninger","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Adaptação brasileira identificada. A aplicação requer revisão de direitos, população e condições da versão revisada."},
+    {"id":"imi-teq-ptbr-2024","edition":"IMI-Teq Br de Nunes e Darin","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Adaptação publicada de 22 itens para tarefas de produtos interativos. Conferir alcance da licença, finalidade pretendida e equivalência do fluxo."}
   ]
 }

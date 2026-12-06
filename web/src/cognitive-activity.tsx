@@ -1,0 +1,237 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial'
+type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
+type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
+type Context = 'estudo' | 'trabalho' | 'cotidiano'
+type Cells = [number, number, number]
+type Reaction = { target: number; choice: number | null; latency_ms: number | null; frame_ms: number; input: Input | null }
+type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
+type Block = { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+export type Observation = { device: Device; duration_ms: number; interruptions: number; block: Block }
+export type ExperimentReport = {
+  draft: Observation
+  summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
+    median_correct_latency_ms: number | null; interpretation: string }
+}
+
+const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
+const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+const sideNames = ['Esquerda', 'Direita']
+const trialLimit = { escolha_visual: 8, memoria_espacial: 4 }
+const displayMillis = 650
+const answerMillis = 2_000
+const durationCap = 3_600_000
+
+function randomIndex(size: number) {
+  return crypto.getRandomValues(new Uint32Array(1))[0] % size
+}
+
+function uniqueSequence(): Cells {
+  const available = Array.from({ length: 9 }, (_, index) => index)
+  const pick = () => available.splice(randomIndex(available.length), 1)[0]
+  return [pick(), pick(), pick()]
+}
+
+function inputFor(event: MouseEvent): Input {
+  if (event.detail === 0) return 'teclado'
+  const native = event.nativeEvent as PointerEvent
+  if (native.pointerType === 'touch') return 'toque'
+  return native.pointerType === 'mouse' ? 'mouse' : 'outro'
+}
+
+type Screen =
+  | { view: 'pronta' | 'aguarde' }
+  | { view: 'escolha'; target: number }
+  | { view: 'exibicao'; cell: number }
+  | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null }
+
+function initial(kind: CognitiveKind, saved?: string): Observation {
+  if (saved) {
+    const record = JSON.parse(saved) as Observation
+    if (record.block.kind === kind) return record
+  }
+  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block: { kind, trials: [] } }
+}
+
+function ordered(value: Observation) {
+  return JSON.stringify(value, (_, item: unknown) => item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => left.localeCompare(right))) : item)
+}
+
+export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
+  kind: CognitiveKind; saved?: string; fixedContext: Context | null; savedContext?: Context
+  consent: string; disabled: boolean; validDuration: boolean; finish: () => void
+  save: (context: Context, observation: Observation) => void
+}) {
+  const [observation, setObservation] = useState(() => initial(kind, saved))
+  const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
+  const [accepted, setAccepted] = useState(false)
+  const [screen, setScreen] = useState<Screen>({ view: 'pronta' })
+  const [message, setMessage] = useState('')
+  const work = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | null>(null)
+  const cycle = useRef(0)
+  const timing = useRef({ start: 0, signal: 0, frame: 0 })
+  const running = useRef(false)
+
+  function stop() {
+    running.current = false
+    cycle.current += 1
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = null
+  }
+
+  function interrupt() {
+    if (!running.current) return
+    stop()
+    setScreen({ view: 'pronta' })
+    setMessage('Tentativa interrompida. Você pode começar a próxima.')
+    setObservation((current) => ({
+      ...current, interruptions: Math.min(200, current.interruptions + 1),
+      duration_ms: Math.min(durationCap, current.duration_ms + Math.round(performance.now() - timing.current.start)),
+    }))
+  }
+
+  useEffect(() => {
+    const onVisibility = () => { if (document.hidden) interrupt() }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('blur', interrupt)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('blur', interrupt)
+      stop()
+    }
+  }, [])
+
+  useEffect(() => { if (disabled) interrupt() }, [disabled])
+
+  function keep(trial: Reaction | Memory) {
+    if (!running.current) return
+    const duration = Math.round(performance.now() - timing.current.start)
+    stop()
+    setScreen({ view: 'pronta' })
+    setMessage('')
+    setObservation((current) => ({
+      ...current,
+      duration_ms: Math.min(durationCap, current.duration_ms + duration),
+      block: 'latency_ms' in trial && current.block.kind === 'escolha_visual'
+        ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
+        : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
+          ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] } : current.block,
+    }))
+  }
+
+  function start() {
+    if (running.current || disabled || document.hidden) return
+    const token = ++cycle.current
+    running.current = true
+    timing.current = { start: performance.now(), signal: 0, frame: 0 }
+    setScreen({ view: 'aguarde' })
+    setMessage('')
+    work.current?.focus()
+    const schedule = (ms: number, callback: () => void) => {
+      timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
+    }
+    if (kind === 'escolha_visual') {
+      const target = randomIndex(2)
+      schedule(500 + randomIndex(700), () => {
+        setScreen({ view: 'escolha', target })
+        requestAnimationFrame((previous) => requestAnimationFrame((current) => {
+          if (cycle.current !== token) return
+          timing.current.frame = Math.max(1, Math.round(current - previous))
+          if (timing.current.frame > 2_000) return interrupt()
+          timing.current.signal = current
+          schedule(answerMillis, () => keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null }))
+        }))
+      })
+    } else {
+      const target = uniqueSequence()
+      schedule(450, () => {
+        const began = performance.now()
+        const show = (index: number) => {
+          if (index === target.length) {
+            const display = Math.round(performance.now() - began)
+            if (display > 15_000) return interrupt()
+            setScreen({ view: 'recuperacao', target, display, choices: [], input: null })
+            return
+          }
+          setScreen({ view: 'exibicao', cell: target[index] })
+          schedule(displayMillis, () => show(index + 1))
+        }
+        show(0)
+      })
+    }
+  }
+
+  function chooseSide(choice: number, input: Input) {
+    if (screen.view !== 'escolha' || !timing.current.signal || !running.current) return
+    const measured = Math.max(1, Math.round(performance.now() - timing.current.signal))
+    const inTime = measured <= answerMillis
+    keep({
+      target: screen.target, choice: inTime ? choice : null, latency_ms: inTime ? measured : null,
+      frame_ms: timing.current.frame, input: inTime ? input : null,
+    })
+  }
+
+  function chooseCell(cell: number, input: Input) {
+    if (screen.view !== 'recuperacao' || !running.current || screen.choices.includes(cell)) return
+    const choices = [...screen.choices, cell]
+    const modality = screen.input && screen.input !== input ? 'outro' : input
+    if (choices.length === 3) keep({ target: screen.target, presentation_ms: screen.display, choice: [choices[0], choices[1], choices[2]], input: modality })
+    else setScreen({ ...screen, choices, input: modality })
+  }
+
+  const total = observation.block.trials.length
+  const isRunning = screen.view !== 'pronta'
+  const complete = total === trialLimit[kind]
+  const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
+  return <fieldset className="cognitive-task" disabled={disabled}>
+    <legend>Tarefa visual original</legend>
+    <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
+    <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
+      onChange={(event) => setContext(event.target.value as Context | '')}>
+      <option value="">Selecione o contexto</option>
+      {Object.entries(contexts).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select></label>
+    <label>Tipo de dispositivo<select value={observation.device} disabled={isRunning || total > 0}
+      onChange={(event) => setObservation({ ...observation, device: event.target.value as Device })}>
+      {Object.entries(devices).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select></label>
+    <label className="checkbox"><input type="checkbox" checked={accepted} disabled={isRunning}
+      onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+    <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
+      onKeyDown={(event) => {
+        if (event.repeat) return
+        if (screen.view === 'escolha' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+          event.preventDefault()
+          chooseSide(event.key === 'ArrowLeft' ? 0 : 1, 'teclado')
+        }
+      }}>
+      <p role="status">{total} de {trialLimit[kind]} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
+      {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
+      {kind === 'escolha_visual' && screen.view === 'escolha' && <>
+        <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
+        <div className="actions">{sideNames.map((name, index) => <button key={name} type="button" className="button secondary"
+          onClick={(event) => chooseSide(index, inputFor(event))}>{name}</button>)}</div>
+      </>}
+      {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
+        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>
+        <div className="cognitive-grid">
+          {Array.from({ length: 9 }, (_, i) => screen.view === 'exibicao' ?
+            <span key={i} aria-label={screen.cell === i ? `Posição apresentada ${i + 1}` : undefined}
+              className={screen.cell === i ? 'lit' : ''}>{screen.cell === i ? '●' : '·'}</span> :
+            <button key={i} type="button" disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}
+              aria-label={`Posição ${i + 1}`}>{i + 1}</button>)}
+        </div>
+      </>}
+    </div>
+    <div className="actions">
+      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning} onClick={start}>Iniciar tentativa</button>}
+      {isRunning && <button type="button" className="button secondary" onClick={interrupt}>Interromper tentativa</button>}
+      <button type="button" className="button secondary" disabled={!accepted || !context || isRunning}
+        onClick={() => { if (context) save(context, observation) }}>Salvar tentativa(s)</button>
+      <button type="button" className="button" disabled={!accepted || !complete || !savedMatches || isRunning || !validDuration} onClick={finish}>Concluir experimento salvo</button>
+    </div>
+  </fieldset>
+}

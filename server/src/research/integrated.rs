@@ -6,6 +6,8 @@ use serde::Serialize;
 
 use super::dpe::SyntheticRandom;
 
+mod identification;
+
 const TRAIN: usize = 160;
 const TOTAL: usize = 280;
 const TRAIT_SD: f64 = 0.8;
@@ -550,6 +552,7 @@ pub struct LoadingReport {
     context_overlap: Vec<ContextOverlap>,
     paired_calibration: Vec<PairedCalibration>,
     location_identification: Vec<LocationIdentification>,
+    identification_trials: Vec<identification::Trial>,
 }
 
 #[derive(Serialize)]
@@ -873,7 +876,8 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.5.0",
+        version: "1.6.0",
+        identification_trials: identification::trials(),
         location_identification: [31, 56, 84]
             .into_iter()
             .map(|seed| location_identification(seed, 0.8))

@@ -163,3 +163,17 @@ Confira a exportação 1.12.0 e exclua o perfil sintético. Faça uma cópia
 cifrada e valide a restauração em uma pasta privada separada.
 O percurso Linux e os navegadores automatizados cobrem a revisão.
 MacBook, iPhone e a rede privada física exigem a conferência do operador.
+
+### Verificação física das tarefas visuais
+
+Use o perfil sintético para iniciar uma tarefa no MacBook e outra
+no iPhone pela rede privada. Confira a entrada por teclas e toque,
+a interrupção ao bloquear a tela ou mudar de aplicativo, a
+retomada de um rascunho salvo e o registro do dispositivo.
+Complete a tarefa e verifique as condições individuais das
+tentativas e o vínculo correspondente no Atlas. Confira a
+exportação 1.13.0, a exclusão e a restauração de uma cópia em
+pasta privada nova. Registre macOS, iOS, navegador e SHA.
+Se o objetivo for comparar latências físicas, planeje
+instrumentação externa de tela e entrada. O ensaio em Chromium e
+WebKit Linux mede apenas o relógio e a apresentação no software.

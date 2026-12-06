@@ -132,3 +132,40 @@ confere a leitura após a migração 11 e participa da matriz de três
 umasks pelo preflight. A instalação de atualização acima passou
 após a correção.
 [Checklist de operação física](alpha-operacao.md)
+
+## Revisão de protocolos cognitivos após o PR #22
+
+A branch de desenvolvimento parte de
+`aa580e93f37485ee25614e9996eacac30d252475`. A comparação para
+revisão humana incorpora o PR #22 e a etapa de equilíbrio da
+ontologia. As onze migrações SQLCipher permanecem intactas.
+Os experimentos reutilizam o armazenamento de rascunhos da
+migração 0011 com um contrato tipado. A exportação 1.13.0 inclui
+o registro estruturado concluído. A autenticação, as permissões,
+o backup, a restauração e a rotação da chave de acesso permanecem
+nos fluxos privados existentes.
+
+O novo ensaio em WebKit detectou 33 px de excesso a 320 px no
+seletor de macrodomínio, causado pela largura intrínseca de uma
+opção extensa. A correção usa o layout responsivo de campos e
+conserva o texto e a navegação por teclado. O teste exercita o
+seletor aberto depois de concluir uma tarefa, abrir o grafo e
+escolher um macrodomínio, sob duas fontes e três larguras.
+
+A revisão administrativa atual deve observar que a leitura
+pública anteriormente indicou `protected: false` e a consulta
+privilegiada retornou HTTP 403. A configuração manual depende
+de conta administradora. A revisão física da alpha em MacBook
+e iPhone ainda depende do operador.
+[Configuração da main](engenharia-ci.md) · [Guia privado](alpha-operacao.md)
+
+O preflight também identificou coincidência de nomes entre a
+lista de estratégias CAT e o novo painel de compromissos, que
+tornava ambígua a consulta do teste de interface. No painel,
+cada estratégia passou a exibir seu nome junto à posição na
+fronteira. O teste confere a lista anterior e abre o novo painel
+para verificar o rótulo contextual.
+
+Nos testes de retomada, a recarga agora aguarda a confirmação
+visível da pausa. Isso evita interromper a requisição de pausa
+pela própria automação antes de conferir a persistência.

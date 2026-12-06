@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -398,6 +398,42 @@
       "note": "Forma brasileira identificada. A associação com ingestão alimentar é temática. Revisão de direitos, uso profissional e equivalência digital pendente.",
       "construct_ids": [
         "phenx-ingestao-alimentar"
+      ]
+    },
+    {
+      "id": "tci-r-ptbr-2010",
+      "name": "TCI-R · adaptação brasileira de Gonçalves e Cloninger",
+      "source": "https://doi.org/10.1016/j.jad.2009.11.007",
+      "rights_source": "https://doi.org/10.1016/j.jad.2009.11.007",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição brasileira identificada. Revisão de direitos, finalidade e equivalência de aplicação pendente.",
+      "construct_ids": [
+        "tci-novidade",
+        "tci-dano",
+        "tci-dependencia",
+        "tci-persistencia",
+        "tci-autodirecao",
+        "tci-cooperacao",
+        "tci-transcendencia"
+      ]
+    },
+    {
+      "id": "imi-teq-ptbr-2024",
+      "name": "IMI-Teq Br · avaliação de tarefas em português brasileiro",
+      "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
+      "rights_source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição brasileira identificada. Revisão de direitos, finalidade e equivalência de aplicação pendente.",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca"
       ]
     }
   ]

@@ -31,3 +31,28 @@ export function AdaptiveContrasts({ rows, labels }: { rows: AdaptiveContrast[]; 
     </details>)}
   </details>
 }
+
+type Point = {
+  strategy: string; minimum_marginal_coverage: number; minimum_tail_coverage: number | null; tail_people: number
+  content_coverage: number; maximum_exposure: number; mean_items: number; mean_squared_error: number
+  mean_posterior_variance: number; nondominated: boolean; meets_nominal: boolean
+}
+export type Tradeoffs = { nominal_coverage: number; points: Point[] }
+
+export function AdaptiveTradeoffs({ data, labels }: { data: Tradeoffs; labels: Record<string, string> }) {
+  const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
+  const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
+  return <details className="panel">
+    <summary>Compromissos entre esforço, exposição e cobertura</summary>
+    <p>A fronteira reúne estratégias que não foram superadas simultaneamente em todos os critérios neste ensaio.
+      A verificação da meta exige {percent.format(data.nominal_coverage)} de cobertura marginal e nas extremidades, em cada eixo, e cobertura completa de conteúdo.</p>
+    <ul>{data.points.map((point) => <li key={point.strategy}>
+      <strong>{labels[point.strategy]} · {point.nondominated ? 'Na fronteira observada' : 'Superada por outra estratégia'}</strong>
+      <p>{point.meets_nominal ? 'Atingiu os limiares descritivos neste cenário' : 'Limiares descritivos insuficientes neste cenário'}.</p>
+      <p>Cobertura mínima marginal {percent.format(point.minimum_marginal_coverage)} · Extremidades {point.minimum_tail_coverage === null
+        ? 'sem suporte' : percent.format(point.minimum_tail_coverage)} ({point.tail_people} pessoas) · Conteúdo {percent.format(point.content_coverage)}.</p>
+      <p>Exposição máxima {percent.format(point.maximum_exposure)} · {decimal.format(point.mean_items)} itens · Erro quadrático médio {decimal.format(point.mean_squared_error)}
+        {' · '}Variância posterior média {decimal.format(point.mean_posterior_variance)}.</p>
+    </li>)}</ul>
+  </details>
+}

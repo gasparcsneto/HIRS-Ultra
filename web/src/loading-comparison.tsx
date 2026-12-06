@@ -36,24 +36,42 @@ type LocationIdentification = {
   paired_holdout_by_context_and_gap: [number[], number[]]
 }
 
+type IdentificationTrial = {
+  seed: number; training_support: number[]; calibration_support: number
+  comparisons: { strategy: string; structural_rank: number; likelihood_information: number[]; minimum_fitted_curvature: number
+    estimated: number[] | null; errors: number[] | null; holdout_rmse: number[] | null; absolute_abstention: string | null }[]
+}
+const strategies: Record<string, string> = {
+  livre: 'Verossimilhança livre', intercepto_fixo: 'Intercepto de referência fixo',
+  interceptos_centrados: 'Interceptos centrados', calibracao_externa: 'Calibração externa simulada',
+  regularizacao: 'Regularização quadrática',
+}
+const abstentions: Record<string, string> = {
+  simetria_na_verossimilhanca: 'Simetria na verossimilhança',
+  localizacao_condicional_a_convencao: 'Localização relativa à convenção',
+  curvatura_pratica_insuficiente: 'Curvatura prática insuficiente',
+}
+
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
   const [offsets, setOffsets] = useState<OffsetTrial[]>([])
   const [overlap, setOverlap] = useState<ContextOverlap[]>([])
   const [calibration, setCalibration] = useState<PairedCalibration[]>([])
   const [identification, setIdentification] = useState<LocationIdentification[]>([])
+  const [diagnostics, setDiagnostics] = useState<IdentificationTrial[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[]; identification_trials: IdentificationTrial[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
       setOverlap(report.context_overlap)
       setCalibration(report.paired_calibration)
       setIdentification(report.location_identification)
+      setDiagnostics(report.identification_trials)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -106,6 +124,22 @@ export function LoadingComparison() {
         <p>Pares por intervalo e contexto no período reservado · {result.paired_holdout_by_context_and_gap.map((counts) => counts.join(', ')).join(' / ')}</p>
       </li>)}</ul>
       <p>O Atlas registra contexto, método e tempo como proveniência dos registros pessoais. Este ensaio opera com dados sintéticos.</p>
+    </details>}
+    {diagnostics.length > 0 && <details className="card panel">
+      <summary>Restrições e curvatura da verossimilhança</summary>
+      <p>Comparação sintética do bloco de medição. A calibração adiciona observações independentes do intercepto.
+        A regularização aumenta a curvatura da função ajustada e conserva a simetria da verossimilhança.</p>
+      {diagnostics.map((trial) => <details key={trial.seed + ':' + trial.training_support.join('/')}>
+        <summary>Semente {trial.seed} · Suporte por método {trial.training_support.join(' / ')}</summary>
+        <ul>{trial.comparisons.map((row) => <li key={row.strategy}>
+          <strong>{strategies[row.strategy]}</strong>
+          <p>Posto {row.structural_rank} · Autovalores {row.likelihood_information.map(number.format).join(' / ')}
+            {' · '}Curvatura ajustada mínima {number.format(row.minimum_fitted_curvature)}.</p>
+          {row.holdout_rmse && <p>RMSE no período reservado {row.holdout_rmse.map(number.format).join(' / ')}.</p>}
+          {row.errors && <p>Erro de recuperação na ordem traço, primeiro intercepto e segundo intercepto {row.errors.map(number.format).join(' / ')}.</p>}
+          <p>{row.absolute_abstention ? 'Abstenção · ' + abstentions[row.absolute_abstention] : 'Apoio condicional à calibração simulada'}</p>
+        </li>)}</ul>
+      </details>)}
     </details>}
     {calibration.length > 0 && <details className="card panel">
       <summary>Calibração pareada e sensibilidade ao erro da âncora</summary>

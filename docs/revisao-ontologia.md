@@ -216,3 +216,56 @@ git show b279753d88188829d3af49fcd537ce2d4f171617:catalog/ontology.json > /tmp/h
 python3 scripts/atus_ontology.py /tmp/hirs-ontology-0.15.0.json /pasta/atus-2024.pdf /pasta/cif.pdf > /tmp/hirs-ontology-0.16.0-batch.json
 python3 scripts/review_ontology.py /tmp/hirs-ontology-0.16.0-batch.json --base /tmp/hirs-ontology-0.15.0.json --batch
 ```
+
+## Atlas 0.17.0 e classificação científica transversal
+
+| Catálogo | Atlas 0.16.0 | Atlas 0.17.0 | Próximo marco |
+| --- | ---: | ---: | ---: |
+| Macrodomínios | 50 | 50 | 50 |
+| Subdomínios candidatos | 152 | 166 | 200 |
+| Características candidatas | 826 | 889 | 1.200 |
+| Indicadores candidatos | 283 | 294 | 500 |
+| Identidades instrumentais documentadas | 65 | 99 | 150 |
+
+O lote adiciona 14 subdomínios, 24 construtos, 39 facetas e 11
+indicadores. As fontes sustentam a taxonomia psicobiológica do TCI,
+as forças de caráter do VIA, os agrupamentos socioemocionais da
+OCDE, a percepção social no RDoC, os estados de identidade de
+Marcia, heurísticas de julgamento e critérios de produto criativo.
+Os cruzamentos com Big Five, HEXACO, VIA, ATQ, CHC e TCI indicam
+sobreposição candidata. Onde ela existe, a edição e o contexto do
+modelo continuam disponíveis para revisão.
+[TCI](https://pubmed.ncbi.nlm.nih.gov/8250684/) · [VIA](https://www.viacharacter.org/character-strengths) · [OCDE SSES](https://doi.org/10.1787/35ca7b7c-en) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix) · [Marcia](https://doi.org/10.1037/h0023281) · [Heurísticas](https://doi.org/10.1126/science.185.4157.1124) · [Criatividade](https://doi.org/10.1080/10400419.2012.650092)
+
+O tipo hierárquico da ontologia permanece estável. A nova
+classificação transversal registra classe, revisão e fundamento.
+Ela distingue traços candidatos, facetas, estados, capacidades,
+preferências, crenças, comportamentos, atividades, contextos,
+indicadores e condições funcionais. Classificações incertas
+permanecem em revisão. As relações e as evidências têm classes
+no grafo e os parâmetros permanecem artefatos de modelagem.
+O Atlas mostra a contagem por macrodomínio e classe, a quantidade
+operacionalizada por um indicador direto e o total global de
+nós distintos. Os recortes por macrodomínio podem se sobrepor.
+Os 208 registros de classes detalhadas da ATUS aparecem como
+atividades, com os respectivos indicadores em classe separada.
+
+A aquisição usa fichas versionadas de curadoria e valida
+duplicidades, revisões e fontes por meio do fluxo existente.
+A ontologia preserva ATUS, O*NET e CIF. Atenção, memória e
+retomada de protocolos ganham indicadores operacionais específicos.
+A ampliação de inteligência, neuropsicologia, emoções e valores
+ainda tem cobertura desigual. As metas de longo prazo permanecem
+300+ subdomínios, 2.000+ características, 10.000+ indicadores e
+400+ instrumentos.
+
+```sh
+git show aa580e93f37485ee25614e9996eacac30d252475:catalog/ontology.json > /tmp/hirs-ontology-0.16.0.json
+python3 scripts/classify_ontology.py /tmp/hirs-ontology-0.16.0.json catalog/sources/hio-equilibrio.tsv \
+  --release 0.17.0 --sources catalog/sources/hio-equilibrio-fontes.json > /tmp/hirs-ontology-0.17.0-batch.json
+python3 scripts/review_ontology.py /tmp/hirs-ontology-0.17.0-batch.json --base /tmp/hirs-ontology-0.16.0.json --batch
+python3 scripts/classify_ontology.py catalog/ontology.json catalog/sources/hio-equilibrio.tsv
+```
+
+O digest da revisão da ontologia é
+`8990244ede624a2f73486590ea7690c282cc1a1256da8319c867e92a7858f818`.

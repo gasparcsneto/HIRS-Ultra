@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts import acquire_ontology as acquire, atus_ontology as atus, review_ontology as review, tpae
+from scripts import acquire_ontology as acquire, atus_ontology as atus, classify_ontology as classes, review_ontology as review, tpae
 
 
 def preceding(release, batch):
@@ -37,7 +37,7 @@ class OntologyExpansionTest(unittest.TestCase):
 
     def test_descriptor_batch_rebuilds_release_and_retains_operational_provenance(self):
         catalog = review.ROOT / "catalog"
-        release = review.load(catalog / "ontology.json")
+        release = preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-balanced-batch.json"))
         release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
         extension = review.load(catalog / "ontology-observation-batch.json")
         release = dict(release, release=extension["base_release"], **{
@@ -65,7 +65,7 @@ class OntologyExpansionTest(unittest.TestCase):
 
     def test_current_batch_and_operational_guides_are_reproducible(self):
         catalog = review.ROOT / "catalog"
-        release = review.load(catalog / "ontology.json")
+        release = preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-balanced-batch.json"))
         release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
         batch = review.load(catalog / "ontology-observation-batch.json")
         base = dict(release, release=batch["base_release"])
@@ -77,7 +77,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(built, batch)
         self.assertEqual(review.expand_batch(base, built), release)
         guides = review.load(catalog / "ontology-observation-guides.json")
-        self.assertEqual(guides["ontology_release"], "0.16.0")
+        self.assertEqual(guides["ontology_release"], "0.17.0")
         self.assertTrue({n["id"] for n in batch["nodes"] if n["kind"] == "indicador"} <= guides["indicators"].keys())
         for item in guides["indicators"].values():
             self.assertEqual(set(item), {"method", "context", "window", "limitation"})
@@ -85,7 +85,7 @@ class OntologyExpansionTest(unittest.TestCase):
 
     def test_atlas_batch_matches_the_published_selection(self):
         catalog = review.ROOT / "catalog"
-        release = review.load(catalog / "ontology.json")
+        release = preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-balanced-batch.json"))
         batch = review.load(catalog / "ontology-observable-activities-batch.json")
         prior = preceding(release, batch)
         self.assertEqual(review.expand_batch(prior, batch), release)
@@ -97,6 +97,27 @@ class OntologyExpansionTest(unittest.TestCase):
         })
         self.assertGreaterEqual(len(indicators), 175)
         self.assertTrue(all(nodes[node]["source_ids"] == [atus.ATUS["id"]] for node in indicators))
+
+    def test_scientific_classification_and_balanced_batch_are_reproducible(self):
+        catalog = review.ROOT / "catalog"
+        release = review.load(catalog / "ontology.json")
+        batch = review.load(catalog / "ontology-balanced-batch.json")
+        prior = preceding(release, batch)
+        curated = catalog / "sources/hio-equilibrio.tsv"
+        sources = review.load(catalog / "sources/hio-equilibrio-fontes.json")
+        self.assertEqual(classes.batch(prior, curated, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(prior, batch), release)
+        review.assess(prior, release)
+        mapping = classes.overrides(curated)
+        classified = classes.manifest(release, mapping)
+        self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
+        expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
+                    "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
+                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca"}
+        self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
+        mapping["tci-dano"] = (1234, "traco_latente")
+        with self.assertRaisesRegex(ValueError, "revisão"):
+            classes.manifest(release, mapping)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

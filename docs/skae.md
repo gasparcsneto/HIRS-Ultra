@@ -180,3 +180,29 @@ amostra brasileira e as pendências de confiabilidade para o uso
 individual, edição, chave, direitos, modalidade digital e revisão
 profissional. A autorização de aplicação permanece bloqueada.
 [Estudo original](https://doi.org/10.1016/j.appet.2017.10.003) · [Adaptação brasileira](https://doi.org/10.1590/0102-311X00025321)
+
+## Curadoria por implementação, edição e adaptação brasileira
+
+O SKAE tem 249 fichas e 210 identidades rastreáveis. São 99
+documentadas e 111 provisórias. Trinta e três identidades
+provisórias foram reconciliadas com documentação dos mantenedores
+ou com estudo original. O TCI-R adicionou uma identidade, e
+o IMI-Teq Br foi vinculado à linhagem do IMI. A revisão incluiu
+implementações de cognição NIH Toolbox, edições temperamentais
+Rothbart, escalas de autodeterminação, formas do IPIP, tarefas
+de decisão, GACS-24 e a avaliação educacional PISA 2022.
+A idade e a implementação fazem parte da identificação. Uma
+implementação NIH não torna equivalentes as formas homônimas
+de outros protocolos.
+[NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [Rothbart](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/) · [IMI](https://selfdeterminationtheory.org/intrinsic-motivation-inventory) · [BFAS](https://doi.org/10.1037/0022-3514.93.5.880) · [PISA criatividade](https://doi.org/10.1787/471ae22e-en)
+
+O SIRE tem 24 dossiês. As duas fichas novas identificam o TCI-R
+de Gonçalves e Cloninger e o IMI-Teq Br de Nunes e Darin. A
+amostra de conveniência e a exceção da faceta NS1 permanecem no
+dossiê TCI-R. A ficha IMI limita o contexto a tarefas de
+produtos interativos e distingue a licença do artigo dos
+direitos sobre a edição e sua incorporação em software. O
+TPAE acompanha as duas adaptações em curadoria. O pacote IPIP e
+as formas bloqueadas continuam sujeitos aos mesmos critérios
+de aplicação.
+[TCI-R brasileiro](https://doi.org/10.1016/j.jad.2009.11.007) · [IMI-Teq Br](https://doi.org/10.5753/jbcs.2024.4305)

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
+import type { ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -9,7 +10,7 @@ interface Notebook {
   profile: { alias: string; active: boolean; revoked_at: string | null } | null
   entries: {
     id: string; activity_id: string; activity_label: string | null; activity_version: string; protocol_guide_version: string | null; context: Context | null
-    recorded_at: string; narrative: string
+    recorded_at: string; narrative: string; experiment?: ExperimentReport
   }[]
 }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
@@ -142,7 +143,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
           <summary>{entry.activity_label ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
           <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}
             {entry.protocol_guide_version && ` · Roteiro ${entry.protocol_guide_version}`}</p>
-          <p className="narrative">{entry.narrative}</p>
+          {entry.experiment ? <ExperimentResult report={entry.experiment} /> : <p className="narrative">{entry.narrative}</p>}
           <button className="button secondary" disabled={busy}
             onClick={() => remove('/personal/entries/' + entry.id, 'Excluir este registro de pesquisa?')}>Excluir registro</button>
         </details>)}
@@ -156,4 +157,31 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
       </div>
     </section>
   </>
+}
+
+
+function ExperimentResult({ report }: { report: ExperimentReport }) {
+  const { draft, summary } = report
+  const reaction = draft.block.kind === 'escolha_visual'
+  const node = reaction ? 'hirs23-reacao-latencia' : 'hirs23-memoria-ordem'
+  const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
+  const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
+  return <div className="cognitive-task">
+    <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
+    <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
+      : `${summary.exact} posições em ordem · ${summary.misplaced} posições lembradas fora da ordem`}</p>
+    {reaction && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
+      ? 'indisponível' : ms.format(summary.median_correct_latency_ms) + ' ms'}.</p>}
+    <details>
+      <summary>Condições por tentativa</summary>
+      <ol>{draft.block.trials.map((trial, index) => <li key={index}>
+        {'latency_ms' in trial
+          ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
+          : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}
+        {trial.input && ' · ' + inputs[trial.input]}
+      </li>)}</ol>
+    </details>
+    <p>{summary.interpretation}</p>
+    <a href={'#atlas?caracteristica=' + node}>Consultar indicador no Atlas</a>
+  </div>
 }

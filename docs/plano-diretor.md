@@ -117,3 +117,17 @@ a confirmação documental das identidades instrumentais provisórias
 e a verificação da alpha descritiva. A investigação matemática
 permanece organizada em torno dos modelos e referências existentes.
 [HMAA](hmaa.md) · [Integração de identidade](integracao-identidade.md) · [SKAE](skae.md)
+
+## Ontologia equilibrada, pesquisa cognitiva e identificação
+
+O próximo marco do Atlas é 200 subdomínios, 1.200 características,
+500 indicadores e 150 identidades instrumentais documentalmente
+confirmadas. A edição 0.17.0 alcança 166, 889, 294 e 99,
+respectivamente, com 50 macrodomínios. A classificação transversal
+separa classes de atividade, fenômenos, capacidade, medida e
+estado de revisão. A expansão prioriza lacunas de personalidade,
+temperamento, cognição, emoções, valores, identidade, decisão e
+comportamento interpessoal. As metas finais preservam 300+
+subdomínios, 2.000+ características, 10.000+ indicadores e 400+
+instrumentos.
+[Atlas](revisao-ontologia.md) · [Curadoria](skae.md) · [Protocolos](hmaa.md)

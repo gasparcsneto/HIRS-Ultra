@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
+import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
 type Method = 'reflexao' | 'observacao' | 'estudo'
@@ -39,7 +40,7 @@ type Activity = {
   eligibility: string
   protocol: { atlas_node: string; purpose: string; completion: string; limitation: string; consent: string; execution: Execution } | null
 }
-type Execution = { version: string; mode: 'orientado' | 'externo'; reason: string
+type Execution = { version: string; mode: 'orientado' | 'externo' | 'experimento'; reason: string; experiment?: CognitiveKind
   steps: { id: string; prompt: string; observable: string }[]
 }
 type GuideInput = { context: ObservationContext; answers: Record<string, string>; accepted: boolean }
@@ -206,7 +207,7 @@ export function ModularAssessment() {
       await send('/personal/hmaa/operate', { action, revision: snapshot.revision, ...fields })
       await reload()
       setEvidence('')
-      setNotice(action === 'salvar_roteiro' ? 'Rascunho salvo neste laboratório.' : 'Progresso atualizado.')
+      setNotice(action.startsWith('salvar_') ? 'Rascunho salvo neste laboratório.' : 'Progresso atualizado.')
     })
   }
 
@@ -334,6 +335,7 @@ export function ModularAssessment() {
         </div>
         {snapshot.running && <RunningActivity key={snapshot.running.start_id} running={snapshot.running} scopes={snapshot.scopes}
           context={snapshot.settings.context} saveGuide={(values) => operate('salvar_roteiro', values)}
+          saveExperiment={(context, observation) => operate('salvar_experimento', { context, observation, accepted: true })}
           finishGuide={(minutes) => operate('concluir_roteiro', { actual_minutes: minutes, accepted: true })}
           active={snapshot.status === 'ativo'} busy={busy} evidence={evidence} selectEvidence={setEvidence}
           complete={(minutes) => operate('concluir', { evidence_id: evidence || undefined, actual_minutes: minutes })} />}
@@ -398,18 +400,20 @@ function ProtocolDetails({ protocol }: { protocol: NonNullable<Activity['protoco
       <dt>Critério de conclusão</dt><dd>{protocol.completion}</dd>
       <dt>Limitação</dt><dd>{protocol.limitation}</dd>
       <dt>Consentimento</dt><dd>{protocol.consent}</dd>
-      <dt>Execução</dt><dd>{protocol.execution.mode === 'orientado' ? 'Roteiro no laboratório. ' : 'Registro de atividade externa. '}{protocol.execution.reason}</dd>
+      <dt>Execução</dt><dd>{protocol.execution.mode === 'orientado' ? 'Roteiro no laboratório. ' : protocol.execution.mode === 'experimento' ? 'Experimento no laboratório. ' : 'Registro de atividade externa. '}{protocol.execution.reason}</dd>
     </dl>
     <p><a href={atlasLink(protocol.atlas_node)}>Abrir característica no Atlas</a></p>
   </>
 }
 
-function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete, context, saveGuide, finishGuide }: {
+function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete, context, saveGuide, finishGuide, saveExperiment }: {
   running: Running; scopes: Scope[]; active: boolean; busy: boolean
   evidence: string; selectEvidence: (id: string) => void; complete: (minutes?: number) => void
   context: ObservationContext | null; saveGuide: (values: GuideInput) => void; finishGuide: (minutes?: number) => void
+  saveExperiment: (context: ObservationContext, observation: Observation) => void
 }) {
   const [duration, setDuration] = useState('')
+  const experiment = running.activity.protocol?.execution.experiment
   const minutes = duration === '' ? undefined : Number(duration)
   const validDuration = minutes === undefined || (Number.isInteger(minutes) && minutes >= 0 && minutes <= 1440)
   return <div className="hmaa-running">
@@ -422,7 +426,11 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
       execution={running.activity.protocol.execution} consent={running.activity.protocol.consent}
       draft={running.draft} fixedContext={context} disabled={busy || !active}
       validDuration={validDuration} save={saveGuide} finish={() => finishGuide(minutes)} />}
-    {running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
+    {experiment && running.activity.protocol && <CognitiveActivity kind={experiment}
+      saved={running.draft?.answers.observacao_experimental} savedContext={running.draft?.context}
+      fixedContext={context} consent={running.activity.protocol.consent} disabled={busy || !active}
+      save={saveExperiment} validDuration={validDuration} finish={() => finishGuide(minutes)} />}
+    {!experiment && running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
       {running.evidence_options.map((item) => <option key={item.id} value={item.id}>
@@ -432,8 +440,8 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
     <label>Tempo utilizado em minutos<input type="number" min={0} max={1440} value={duration}
       disabled={busy || !active} onChange={(event) => setDuration(event.target.value)} />
       <small>Opcional. Estimativa do protocolo de {running.activity.minutes} min.</small></label>
-    <button className="button" disabled={busy || !active || !validDuration || (running.activity.needs_observation && !evidence)}
-      onClick={() => complete(minutes)}>Concluir atividade</button>
+    {!experiment && <button className="button" disabled={busy || !active || !validDuration || (running.activity.needs_observation && !evidence)}
+      onClick={() => complete(minutes)}>Concluir atividade</button>}
   </div>
 }
 

@@ -3,7 +3,7 @@ use std::{array, sync::LazyLock};
 
 use serde::Serialize;
 
-use super::adaptive_comparison::{Outcome, Paired, compare};
+use super::adaptive_comparison::{Frontier, Outcome, Paired, compare, frontier};
 
 use super::{SyntheticRandom, exposure_mask, logistic, shadow_item};
 
@@ -545,6 +545,7 @@ struct CatTrial {
     weak_bank: bool,
     strategies: Vec<Comparison>,
     paired: Vec<Paired<Strategy, 1>>,
+    tradeoffs: Frontier<Strategy>,
 }
 
 fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress: bool) -> CatTrial {
@@ -608,6 +609,7 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
                 outcomes.push(Outcome {
                     covered: [covered],
                     squared_error: [error.powi(2)],
+                    posterior_sd: [run.posterior_sd],
                     items: run.trace.len(),
                     content: complete,
                     tail,
@@ -662,6 +664,13 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
             )
         })
         .collect();
+    let tradeoffs = frontier(evaluated.iter().map(|(summary, sample)| {
+        (
+            summary.strategy,
+            sample.as_slice(),
+            summary.max_item_exposure,
+        )
+    }));
     CatTrial {
         seed,
         people: n,
@@ -669,6 +678,7 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
         weak_bank,
         strategies: evaluated.into_iter().map(|(summary, _)| summary).collect(),
         paired,
+        tradeoffs,
     }
 }
 
@@ -684,7 +694,7 @@ pub struct Report {
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.3.0",
+    version: "1.4.0",
     evidence: "simulacao_exclusiva",
     training_anchor: "theta_conhecido_no_treino_sintetico",
     calibrations: [Family::Grm, Family::Pcm, Family::Gpcm]

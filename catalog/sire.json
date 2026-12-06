@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "reviewed_on": "2026-12-06",
   "dossiers": [
     {
@@ -1444,6 +1444,132 @@
           "title": "Development and preliminary validation of the Salzburg Stress Eating Scale",
           "url": "https://doi.org/10.1016/j.appet.2017.10.003",
           "doi": "10.1016/j.appet.2017.10.003"
+        }
+      ]
+    },
+    {
+      "id": "tci-r-ptbr-2010",
+      "edition": "TCI-R · adaptação brasileira de Gonçalves e Cloninger",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O estudo primário identifica a tradução brasileira do TCI-R com respostas em cinco pontos. O TCI original de formato dicotômico é outra edição.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar formalmente direitos para reproduzir e aplicar a edição brasileira em software privado.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir o formulário exato, as regras e as opções para respostas faltantes com a documentação da edição.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo com 595 voluntários relata relações com ansiedade e satisfação e congruência fatorial elevada, com exceção da faceta NS1. A amostra de conveniência limita generalização.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Os coeficientes alfa foram superiores a 0,70 nas dimensões relatadas. Revisar incerteza, facetas e precisão para o uso individual pretendido.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O artigo usa amostra de conveniência. Nenhuma referência normativa foi incorporada ao HIRS.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada enquanto a revisão científica, profissional e de direitos estiver pendente.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir a classificação da edição e da modalidade com profissional habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Comparar o modo usado no estudo com o fluxo digital pretendido para a finalidade específica.",
+          "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar finalidade e condições de revisão profissional à pessoa habilitada.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19942293/",
+          "doi": "10.1016/j.jad.2009.11.007"
+        }
+      ]
+    },
+    {
+      "id": "imi-teq-ptbr-2024",
+      "edition": "IMI-Teq Br · avaliação de tarefas em português brasileiro",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Nunes e Darin identificam a tradução brasileira da edição Task Evaluation Questionnaire de 22 itens, para avaliação de produtos interativos.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O Crossref registra CC BY 4.0 para o artigo. A edição, os materiais associados e a forma concreta de reprodução digital ainda exigem revisão específica.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir o formulário exato, as regras e as opções para respostas faltantes com a documentação da edição.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Há evidências para avaliação de uma tarefa no domínio de interação humano-computador. A revisão ainda deve examinar generalização, equivalência de tarefas e uso individual.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Revisar coeficientes, precisão e interpretabilidade individual para cada dimensão.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A finalidade candidata é avaliação descritiva não normativa da experiência de uma tarefa. Confirmar a finalidade com responsável habilitado.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada enquanto a revisão científica, profissional e de direitos estiver pendente.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Conferir a classificação da edição e da modalidade com profissional habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Comparar o modo usado no estudo com o fluxo digital pretendido para a finalidade específica.",
+          "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Encaminhar finalidade e condições de revisão profissional à pessoa habilitada.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Brazilian Portuguese Version of Intrinsic Motivation Inventory (IMI-Teq Br): Towards a Digital Well-Being Culture in Brazil",
+          "url": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
+          "doi": "10.5753/jbcs.2024.4305"
         }
       ]
     }
