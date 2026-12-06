@@ -41,6 +41,8 @@ type IdentificationTrial = {
   comparisons: { strategy: string; structural_rank: number; likelihood_information: number[]; minimum_fitted_curvature: number
     estimated: number[] | null; errors: number[] | null; holdout_rmse: number[] | null; absolute_abstention: string | null }[]
 }
+type Support = { method_counts: number[]; paired: number; external_count: number; structural_rank: number
+  minimum_curvature: number; trait_standard_error: number | null; abstention: string | null }
 const strategies: Record<string, string> = {
   livre: 'Verossimilhança livre', intercepto_fixo: 'Intercepto de referência fixo',
   interceptos_centrados: 'Interceptos centrados', calibracao_externa: 'Calibração externa simulada',
@@ -59,19 +61,21 @@ export function LoadingComparison() {
   const [calibration, setCalibration] = useState<PairedCalibration[]>([])
   const [identification, setIdentification] = useState<LocationIdentification[]>([])
   const [diagnostics, setDiagnostics] = useState<IdentificationTrial[]>([])
+  const [support, setSupport] = useState<Support[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[]; identification_trials: IdentificationTrial[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[]; identification_trials: IdentificationTrial[]; support_sensitivity: Support[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
       setOverlap(report.context_overlap)
       setCalibration(report.paired_calibration)
       setIdentification(report.location_identification)
       setDiagnostics(report.identification_trials)
+      setSupport(report.support_sensitivity)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -153,6 +157,16 @@ export function LoadingComparison() {
           Contraste no treino {number.format(row.training_context_contrast)} · Contraste no período reservado {number.format(row.holdout_context_contrast)}
         </li>)}</ul>
       </details>)}
+    </details>}
+    {support.length > 0 && <details className="card panel">
+      <summary>Suporte pareado e calibração independente</summary>
+      <p>Curvatura esperada no bloco gaussiano com cargas e ruído fixos. A abstenção se refere à identificação conjunta de localização e interceptos.</p>
+      <ul>{support.map((row) => <li key={row.method_counts.join(':') + ':' + row.external_count}>
+        Métodos {row.method_counts.join(' / ')} · {row.paired} pares · {row.external_count} registros externos ·
+        Posto {row.structural_rank} · Curvatura mínima {number.format(row.minimum_curvature)} ·
+        Erro-padrão da localização {row.trait_standard_error === null ? 'indisponível' : number.format(row.trait_standard_error)}
+        {row.abstention && ' · Abstenção por ' + (row.abstention === 'simetria_ou_metodo_ausente' ? 'simetria ou método ausente' : 'curvatura prática insuficiente')}
+      </li>)}</ul>
     </details>}
   </section>
 }

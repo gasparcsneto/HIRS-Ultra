@@ -131,3 +131,13 @@ comportamento interpessoal. As metas finais preservam 300+
 subdomínios, 2.000+ características, 10.000+ indicadores e 400+
 instrumentos.
 [Atlas](revisao-ontologia.md) · [Curadoria](skae.md) · [Protocolos](hmaa.md)
+
+### Cognitive Process Modeling, Scientific Coverage and Adaptive Testing Feasibility
+
+A etapa acrescenta detecção visual original, roteiros guiados, modelos sintéticos
+de difusão, detecção de sinal e aprendizagem, e análise de capacidade de formas
+adaptativas. A cobertura do Atlas mantém classes científicas distintas. A cadeia
+de revisão parte do PR #23 e mantém as onze migrações. O planejamento preserva
+os critérios de abstenção e os marcos de 200 subdomínios, 1.200 características
+candidatas, 500 indicadores candidatos, 150 identidades documentadas e 50
+protocolos originais. [Métodos e limites da etapa](processos-cognitivos.md)

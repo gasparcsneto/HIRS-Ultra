@@ -488,10 +488,11 @@ pub struct Report {
     metric_comparison: Vec<factor::GroupComparison>,
     structural: Vec<factor::StructuralTrial>,
     cat: Vec<precision::Scenario>,
+    design_feasibility: Vec<super::feasibility::Case>,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.4.0",
+    version: "1.5.0",
     evidence: "simulacao_exclusiva",
     train: TRAIN,
     holdout: HOLDOUT,
@@ -501,6 +502,7 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
     metric_comparison: factor::compare_measurement(),
     structural: factor::structural_trials(),
     cat: precision::scenarios(),
+    design_feasibility: super::feasibility::cases(),
 });
 
 #[cfg(test)]

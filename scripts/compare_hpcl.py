@@ -78,8 +78,8 @@ def main():
     parser.add_argument("report", type=Path)
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
-    if report.get("version") != "1.2.0" or report.get("evidence") != "simulacao_exclusiva":
-        parser.error("use o relatório sintético HPCL 1.2.0")
+    if report.get("version") not in {"1.2.0", "1.3.0"} or report.get("evidence") != "simulacao_exclusiva":
+        parser.error("use um relatório sintético HPCL 1.2.0 ou 1.3.0")
     experiment = report["two_parameter"]
     omegas = {row["seed"]: row["estimate"]["coefficient"] for row in report["omega_standardized"]}
     print(f"NumPy {np.__version__} · SciPy {scipy.__version__}")

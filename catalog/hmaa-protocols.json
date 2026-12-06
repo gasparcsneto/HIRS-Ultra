@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1195,6 +1195,261 @@
           "reason": "Tarefa visual original com registro local estruturado.",
           "steps": [],
           "experiment": "memoria_espacial"
+        }
+      }
+    },
+    {
+      "id": "detectar_forma_original",
+      "title": "Identificar um triângulo entre formas",
+      "level": 2,
+      "minutes": 6,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Quando as formas aparecerem, indique se há um triângulo. Use os botões ou as teclas S e N. Após responder, você pode indicar confiança ou pular.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "deteccao-de-sinais",
+      "protocol": {
+        "atlas_node": "hirs24-deteccao-resposta",
+        "purpose": "Registrar decisões sobre a presença de um sinal visual e confiança opcional.",
+        "completion": "Concluir oito tentativas, quatro com triângulo e quatro sem triângulo.",
+        "limitation": "Depende de visão, prática, entrada e temporização do navegador. A execução descreve escolhas observadas.",
+        "consent": "Autorizo salvar tentativas, contexto, categoria do dispositivo, eventos de interrupção e confiança quando eu a declarar.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [],
+          "experiment": "deteccao_visual"
+        }
+      }
+    },
+    {
+      "id": "descrever_agrado_e_ativacao",
+      "title": "Descrever como um episódio foi sentido",
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um episódio comum. Descreva agrado e ativação em campos separados.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "circumplexo-afetivo",
+      "protocol": {
+        "atlas_node": "hirs24-valencia-contextual",
+        "purpose": "Registrar duas descrições da experiência com o contexto.",
+        "completion": "Descrever um episódio, o grau de agrado em palavras próprias e a ativação percebida.",
+        "limitation": "As palavras podem expressar significados diferentes entre momentos.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que situação ocorreu o episódio?",
+              "observable": "Episódio"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Como você descreveria seu agrado ou desagrado?",
+              "observable": "Valência descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como descreveria sua ativação ou repouso naquele momento?",
+              "observable": "Ativação descrita"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relatar_barreira_acao",
+      "title": "Planejar uma ação e registrar uma barreira",
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Planeje uma ação breve e mantenha explícita sua expectativa sobre uma condição específica.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "ajzen-tpb-crencas",
+      "protocol": {
+        "atlas_node": "hirs24-barreira-prevista",
+        "purpose": "Observar o que a pessoa espera que facilite ou dificulte uma ação.",
+        "completion": "Registrar ação, situação e uma barreira ou um facilitador esperado.",
+        "limitation": "A expectativa descreve a perspectiva no momento do relato. A ocorrência futura exige registro próprio.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual ação pretende realizar?",
+              "observable": "Ação planejada"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Em que situação pretende realizá-la?",
+              "observable": "Condição e momento"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que pode facilitar ou dificultar sua execução?",
+              "observable": "Barreira ou facilitador declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "documentar_troca_regra",
+      "title": "Relatar uma mudança de regra",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um exemplo recente de classificação ou decisão em que a regra mudou.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "miyake-funcoes",
+      "protocol": {
+        "atlas_node": "hirs24-troca-regra",
+        "purpose": "Documentar uma troca de regra observada em situação cotidiana.",
+        "completion": "Registrar as duas condições, a pista e a primeira escolha após a mudança.",
+        "limitation": "O registro retrospectivo depende da lembrança da ocasião e da descrição da regra.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual regra você usava no começo?",
+              "observable": "Regra inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que indicou que a regra precisava mudar?",
+              "observable": "Pista e regra seguinte"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi sua primeira escolha após mudar de regra?",
+              "observable": "Escolha seguinte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_lembranca_apos_intervalo",
+      "title": "Recuperar material após um intervalo",
+      "level": 4,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use material próprio sem informações sensíveis. Anote a primeira tentativa e faça a segunda após um intervalo definido.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "rk-pratica-memoria",
+      "protocol": {
+        "atlas_node": "hirs24-segunda-recuperacao",
+        "purpose": "Documentar recuperação de material próprio com intervalo anotado.",
+        "completion": "Comparar duas tentativas registradas, identificando intervalo e consulta.",
+        "limitation": "O material, o contexto e o intervalo variam. Uma diferença entre tentativas tem interpretação descritiva.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual material próprio usou e o que recuperou na primeira tentativa?",
+              "observable": "Material e recuperação inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quanto tempo passou e houve nova consulta?",
+              "observable": "Intervalo e exposição"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que recuperou na segunda tentativa e quais elementos mudaram?",
+              "observable": "Correspondências, omissões ou acréscimos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "revisar_decisao_com_nova_informacao",
+      "title": "Reavaliar uma decisão com nova informação",
+      "level": 5,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Selecione uma decisão comum e reversível. Documente as duas etapas em ordem sem reescrever o registro inicial.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "mdmq-conflito",
+      "protocol": {
+        "atlas_node": "hirs24-revisao-decisao",
+        "purpose": "Acompanhar uma decisão de baixo risco e distinguir escolha, confiança e revisão.",
+        "completion": "Conservar a escolha inicial, o dado adicional e a decisão final.",
+        "limitation": "O desfecho observado depende da situação e da informação escolhida.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era sua escolha inicial, as alternativas e sua confiança?",
+              "observable": "Decisão inicial e confiança"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual nova informação examinou?",
+              "observable": "Informação e origem"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual decisão tomou depois e por quê?",
+              "observable": "Decisão final e revisão relatada"
+            }
+          ]
         }
       }
     }

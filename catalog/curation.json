@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -434,6 +434,24 @@
       "note": "Edição brasileira identificada. Revisão de direitos, finalidade e equivalência de aplicação pendente.",
       "construct_ids": [
         "sdt-regulacoes-intrinseca"
+      ]
+    },
+    {
+      "id": "mdmq-ptbr-2018",
+      "name": "MDMQ · adaptação brasileira de 18 itens",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0062",
+      "rights_source": "https://doi.org/10.1002/%28SICI%291099-0771%28199703%2910%3A1%3C1%3A%3AAID-BDM242%3E3.0.CO%3B2-X",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "O estudo identifica a forma brasileira de 18 itens. Revisão de direitos e do uso pretendido pendente.",
+      "construct_ids": [
+        "mdmq-vigilancia",
+        "mdmq-hipervigilancia",
+        "mdmq-procrastinacao",
+        "mdmq-transferencia"
       ]
     }
   ]

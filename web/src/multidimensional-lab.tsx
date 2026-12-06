@@ -23,7 +23,12 @@ type StructuralTrial = {
   fit: { paths: [number, number, number]; chain_holdout_rmse: number; direct_holdout_rmse: number } | null
   abstention: string | null
 }
-type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
+type Feasibility = { seed: number; design: string; cohort: number; cap_per_item: number; bank_per_axis: Pair;
+  curve: { items: number; capacity_needed_per_axis: number; exposure_capacity_per_axis: Pair; content_possible: boolean
+    exposure_content_possible: boolean; local_information: { theta: number; fisher_target_possible: boolean; information_by_axis: Pair | null }[]
+    strategies: { policy: string; completed: number; incomplete: number; marginal_coverage: Pair | null; rmse: Pair | null
+      tail_coverage: number | null; tail_axes: number; maximum_exposure: number }[] }[] }
+type Report = { design_feasibility: Feasibility[]; mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
 
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
@@ -50,6 +55,37 @@ function MetricsLine({ name, metrics }: { name: string; metrics: Metrics }) {
   return <p><strong>{name}</strong> · {metrics.people} pessoas simuladas · {format.format(metrics.mean_items)} itens em média ·
     Viés {pair(metrics.bias)} · RMSE {pair(metrics.rmse)} · Cobertura marginal {pair(metrics.coverage90, percent)} ·
     Cobertura simultânea {percent.format(metrics.joint_bonferroni)} · Desvio-padrão posterior {pair(metrics.mean_sd)}</p>
+}
+
+const designs: Record<string, string> = {
+  referencia: 'Banco de referência', dificuldades_centradas: 'Dificuldades centradas', discriminacao_baixa: 'Discriminação baixa',
+  prior_restrito: 'Prior restrito', incerteza_nos_itens: 'Parâmetros de itens perturbados', eixo_com_poucos_itens: 'Eixo com poucos itens',
+}
+const feasibilityPolicies: Record<string, string> = { fixa: 'Fixa', fisher: 'Informação de Fisher', sombra_com_teto: 'Montagem sombra com teto' }
+
+function FeasibilityCurves({ cases }: { cases: Feasibility[] }) {
+  return <details className="card panel">
+    <summary>Viabilidade e curvas por comprimento</summary>
+    <p>Mesmas respostas potenciais por participante e cenário, com cotas iguais nos dois eixos. Cobertura e RMSE são calculados nas formas completas. O envelope de Fisher é local.</p>
+    {cases.map((item) => <details key={item.design + ':' + item.seed}>
+      <summary>{designs[item.design]} · semente {item.seed}</summary>
+      <p>{item.cohort} pessoas simuladas · Banco por eixo {pair(item.bank_per_axis)} · Teto de {item.cap_per_item} usos por item na montagem sombra.</p>
+      {item.curve.map((length) => <details key={length.items}>
+        <summary>{length.items} itens · {length.exposure_content_possible ? 'Cotas e teto compatíveis' : 'Cotas e teto incompatíveis'}</summary>
+        <p>Usos requeridos por eixo {length.capacity_needed_per_axis} · Capacidade por eixo {pair(length.exposure_capacity_per_axis)}.
+          {!length.content_possible && ' As cotas já excedem o banco disponível para uma forma.'}</p>
+        <ul>{length.local_information.map((point) => <li key={point.theta}>Habilidade {format.format(point.theta)} ·
+          Informação máxima por eixo {point.information_by_axis ? pair(point.information_by_axis) : 'indisponível'} ·
+          {point.fisher_target_possible ? ' Meta local possível' : ' Meta local incompatível com o envelope'}
+        </li>)}</ul>
+        <ul>{length.strategies.map((policy) => <li key={policy.policy}>{feasibilityPolicies[policy.policy]} ·
+          {policy.completed} formas completas · {policy.incomplete} incompletas · Cobertura {policy.marginal_coverage ? pair(policy.marginal_coverage, percent) : 'indisponível'} ·
+          RMSE {policy.rmse ? pair(policy.rmse) : 'indisponível'} · Cobertura das extremidades {policy.tail_coverage === null ? 'indisponível' : percent.format(policy.tail_coverage)}
+          {' em '}{policy.tail_axes} medidas · Exposição máxima {percent.format(policy.maximum_exposure)}
+        </li>)}</ul>
+      </details>)}
+    </details>)}
+  </details>
 }
 
 export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean }) {
@@ -123,6 +159,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
         </details>
       </>}
       <h3>Comparação multidimensional de estratégias</h3>
+      <FeasibilityCurves cases={report.design_feasibility} />
       <p>Os valores separados por barra se referem aos dois eixos. As estratégias adaptativas exigem dois itens de cada grupo e testam a meta de desvio-padrão em ambos os eixos. A cobertura simultânea usa intervalos marginais de 95%.</p>
       {report.cat.map((trial) => <details className="card panel" key={trial.seed + ':' + trial.distribution + ':' + trial.points_per_axis}>
         <summary>{scenarios[trial.distribution]} · banco {banks[trial.bank]} · semente {trial.seed} · {trial.points_per_axis} pontos por eixo</summary>

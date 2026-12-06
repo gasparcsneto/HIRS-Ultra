@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 24);
+    assert_eq!(review["records"].as_array().unwrap().len(), 25);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -1446,7 +1446,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 32);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 38);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -1813,7 +1813,7 @@ async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion
     assert_eq!(revoked["report"]["observed_nodes"], 0);
     assert_eq!(revoked["report"]["reused"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
-    assert_eq!(export["schema_version"], "1.13.0");
+    assert_eq!(export["schema_version"], "1.14.0");
     assert!(
         !export["assessment"]
             .to_string()

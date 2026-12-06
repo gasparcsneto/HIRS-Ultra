@@ -553,6 +553,7 @@ pub struct LoadingReport {
     paired_calibration: Vec<PairedCalibration>,
     location_identification: Vec<LocationIdentification>,
     identification_trials: Vec<identification::Trial>,
+    support_sensitivity: Vec<identification::SupportSensitivity>,
 }
 
 #[derive(Serialize)]
@@ -876,7 +877,8 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.6.0",
+        version: "1.7.0",
+        support_sensitivity: identification::support_sensitivity(),
         identification_trials: identification::trials(),
         location_identification: [31, 56, 84]
             .into_iter()

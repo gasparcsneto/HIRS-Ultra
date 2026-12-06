@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "reviewed_on": "2026-12-06",
   "dossiers": [
     {
@@ -1570,6 +1570,69 @@
           "title": "Brazilian Portuguese Version of Intrinsic Motivation Inventory (IMI-Teq Br): Towards a Digital Well-Being Culture in Brazil",
           "url": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
           "doi": "10.5753/jbcs.2024.4305"
+        }
+      ]
+    },
+    {
+      "id": "mdmq-ptbr-2018",
+      "edition": "MDMQ · adaptação brasileira de 18 itens",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A adaptação de Cotrena, Branco e Fonseca relata quatro exclusões e aplicação da forma brasileira de 18 itens.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A edição original e a forma brasileira exigem verificação das condições de incorporação integral e aplicação digital. O dossiê contém apenas metadados.",
+          "source": "https://doi.org/10.1002/%28SICI%291099-0771%28199703%2910%3A1%3C1%3A%3AAID-BDM242%3E3.0.CO%3B2-X"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Confirmar itens, vinculação por subescala e regras para ausência de resposta com a edição de 18 itens.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo examinou a estrutura de quatro fatores em amostra com adultos saudáveis e grupos clínicos. A generalização e o uso individual proposto aguardam revisão.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo relata consistência interna por subescala e menor alfa na hipervigilância. Falta confirmar precisão para a finalidade individual.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma norma populacional incorporada. A pertinência de interpretação descritiva exige revisão científica e profissional.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada. A forma brasileira permanece como candidata em curadoria.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar enquadramento e modalidade de uso da edição exata.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar correspondência entre a aplicação do estudo e o fluxo digital pretendido.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0062"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A revisão da finalidade e das condições de aplicação requer profissional habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29211117/",
+          "doi": "10.1590/2237-6089-2017-0062"
         }
       ]
     }

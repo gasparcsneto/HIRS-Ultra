@@ -6,9 +6,11 @@ use serde::Serialize;
 use super::dpe::SyntheticRandom;
 
 mod adaptive_comparison;
+mod feasibility;
 mod measurement;
 pub mod multidimensional;
 pub mod polytomous;
+mod processes;
 mod reliability;
 
 const ITEMS: usize = 6;
@@ -325,10 +327,12 @@ pub struct Report {
     two_parameter: measurement::Experiment,
     omega_standardized: Vec<reliability::OmegaTrial>,
     unsupported_bank: &'static str,
+    cognitive_processes: processes::Report,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.2.0",
+    version: "1.3.0",
+    cognitive_processes: processes::report(),
     evidence: "simulacao_exclusiva",
     items: ITEMS,
     train: TRAIN,

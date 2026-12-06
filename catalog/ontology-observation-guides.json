@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "ontology_release": "0.17.0",
+  "version": "1.3.0",
+  "ontology_release": "0.18.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1525,6 +1525,102 @@
       "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
       "window": "Uma execução em atividade observada.",
       "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs24-deteccao-resposta": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-alarme": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-omissao": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-tempo": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-confianca": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-troca-regra": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-recall-verbal": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-intervalo-retencao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-segunda-recuperacao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-incentivo-acao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-valencia-contextual": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-ativacao-contextual": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-intencao-acao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-barreira-prevista": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-revisao-decisao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-alternativas-decisao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
     }
   }
 }

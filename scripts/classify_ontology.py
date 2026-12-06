@@ -108,6 +108,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ontology", type=Path)
     parser.add_argument("curation", type=Path)
+    parser.add_argument("--additional-curation", type=Path, action="append", default=[])
     parser.add_argument("--sources", type=Path)
     parser.add_argument("--release")
     args = parser.parse_args()
@@ -115,11 +116,19 @@ def main():
         parser.error("--sources e --release são usados juntos para gerar um lote")
     content = json.loads(args.ontology.read_text(encoding="utf-8"))
     if args.sources:
+        if args.additional_curation:
+            parser.error("gere um lote por folha de curadoria")
         sources = json.loads(args.sources.read_text(encoding="utf-8"))
         result = batch(content, args.curation, sources, args.release)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        result = manifest(content, overrides(args.curation))
+        curated = overrides(args.curation)
+        for path in args.additional_curation:
+            added = overrides(path)
+            if curated.keys() & added.keys():
+                parser.error("identificador repetido entre folhas de curadoria")
+            curated.update(added)
+        result = manifest(content, curated)
         nodes = result.pop("nodes")
         encode = lambda value: json.dumps(value, ensure_ascii=False)
         body = ",\n".join(f"    {encode(key)}: {encode(value)}" for key, value in nodes.items())

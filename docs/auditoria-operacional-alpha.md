@@ -169,3 +169,15 @@ para verificar o rótulo contextual.
 Nos testes de retomada, a recarga agora aguarda a confirmação
 visível da pausa. Isso evita interromper a requisição de pausa
 pela própria automação antes de conferir a persistência.
+
+## Consolidação posterior ao PR #23
+
+A revisão cumulativa parte de `377300f8a0f53767b51e62edfd2efb31673c5eb4`.
+Mantém os onze arquivos de migração SQLCipher, os procedimentos privados de
+instalação e atualização e a trilha de backup, restauração e recuperação.
+Os novos eventos do experimento são compatíveis com os registros antigos e
+usam o fluxo cifrado existente. A exportação 1.14.0 inclui a tarefa de
+formas e seus campos opcionais de interrupção. A consulta da branch `main` retornou HTTP 200
+com `protected: false` e a consulta administrativa retornou HTTP 403.
+A [configuração manual](engenharia-ci.md) e a revisão física em MacBook e
+iPhone continuam sob responsabilidade do operador.

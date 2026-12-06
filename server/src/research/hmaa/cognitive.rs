@@ -4,12 +4,14 @@ use serde::{Deserialize, Serialize};
 pub const REACTION_LIMIT_MS: u32 = 2_000;
 pub const REACTION_TRIALS: usize = 8;
 pub const MEMORY_TRIALS: usize = 4;
+pub const DETECTION_TRIALS: usize = 8;
 
 #[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
+    DeteccaoVisual,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -49,11 +51,39 @@ pub struct Memory {
     input: Input,
 }
 
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum InterruptionReason {
+    PaginaOculta,
+    PerdaDeFoco,
+    Manual,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct Interruption {
+    reason: InterruptionReason,
+    elapsed_ms: u32,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Detection {
+    signal_present: bool,
+    response: Option<bool>,
+    onset_ms: u32,
+    response_ms: Option<u32>,
+    frame_ms: u16,
+    input: Option<Input>,
+    confidence: Option<u8>,
+}
+
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
     MemoriaEspacial { trials: Vec<Memory> },
+    DeteccaoVisual { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -61,6 +91,8 @@ pub enum Block {
 pub struct Submission {
     device: Device,
     interruptions: u16,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    interruption_events: Vec<Interruption>,
     duration_ms: u32,
     block: Block,
 }
@@ -81,6 +113,17 @@ struct Summary {
     misplaced: usize,
     median_correct_latency_ms: Option<f64>,
     interpretation: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    detection: Option<DetectionCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct DetectionCounts {
+    hits: usize,
+    false_alarms: usize,
+    misses: usize,
+    correct_rejections: usize,
+    confidence_responses: usize,
 }
 
 fn unique_cells(cells: &[u8; 3]) -> bool {
@@ -92,7 +135,18 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 
 impl Submission {
     pub fn valid(&self, kind: Kind, complete: bool) -> bool {
-        if self.interruptions > 200 || self.duration_ms > 3_600_000 {
+        if self.interruptions > 200
+            || self.duration_ms > 3_600_000
+            || self.interruption_events.len() > usize::from(self.interruptions).min(12)
+            || self
+                .interruption_events
+                .iter()
+                .any(|event| event.elapsed_ms > self.duration_ms)
+            || !self
+                .interruption_events
+                .windows(2)
+                .all(|events| events[0].elapsed_ms <= events[1].elapsed_ms)
+        {
             return false;
         }
         let length = |observed: usize, target: usize| {
@@ -121,6 +175,33 @@ impl Submission {
                             && (1_500..=15_000).contains(&trial.presentation_ms)
                     })
             }
+            Block::DeteccaoVisual { trials } if kind == Kind::DeteccaoVisual => {
+                let present = trials.iter().filter(|trial| trial.signal_present).count();
+                length(trials.len(), DETECTION_TRIALS)
+                    && present <= DETECTION_TRIALS / 2
+                    && trials.len() - present <= DETECTION_TRIALS / 2
+                    && trials.iter().all(|trial| {
+                        (450..=10_000).contains(&trial.onset_ms)
+                            && trial.onset_ms <= self.duration_ms
+                            && (1..=2_000).contains(&trial.frame_ms)
+                            && match (
+                                trial.response,
+                                trial.response_ms,
+                                trial.input,
+                                trial.confidence,
+                            ) {
+                                (None, None, None, None) => true,
+                                (Some(_), Some(time), Some(_), confidence) => {
+                                    time <= self.duration_ms
+                                        && time.checked_sub(trial.onset_ms).is_some_and(|latency| {
+                                            (1..=REACTION_LIMIT_MS).contains(&latency)
+                                        })
+                                        && confidence.is_none_or(|value| (1..=3).contains(&value))
+                                }
+                                _ => false,
+                            }
+                    })
+            }
             _ => false,
         }
     }
@@ -129,6 +210,7 @@ impl Submission {
         let mut summary = Summary {
             trials: 0, exact: 0, omissions: 0, early: 0, long_frames: 0, misplaced: 0,
             median_correct_latency_ms: None,
+            detection: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -169,6 +251,34 @@ impl Submission {
                         );
                     }
                 }
+            }
+            Block::DeteccaoVisual { trials } => {
+                let mut counts = DetectionCounts::default();
+                summary.trials = trials.len();
+                for trial in trials {
+                    summary.long_frames += usize::from(trial.frame_ms > 50);
+                    counts.confidence_responses += usize::from(trial.confidence.is_some());
+                    let Some(response) = trial.response else {
+                        summary.omissions += 1;
+                        continue;
+                    };
+                    if trial
+                        .response_ms
+                        .unwrap_or(trial.onset_ms)
+                        .saturating_sub(trial.onset_ms)
+                        < 100
+                    {
+                        summary.early += 1;
+                    }
+                    match (trial.signal_present, response) {
+                        (true, true) => counts.hits += 1,
+                        (false, true) => counts.false_alarms += 1,
+                        (true, false) => counts.misses += 1,
+                        (false, false) => counts.correct_rejections += 1,
+                    }
+                }
+                summary.exact = counts.hits + counts.correct_rejections;
+                summary.detection = Some(counts);
             }
         }
         Report {
@@ -219,5 +329,56 @@ mod tests {
         assert!(!unique_cells(&[1, 1, 2]));
         let summary = import.report().summary;
         assert_eq!((summary.exact, summary.misplaced), (1, 2));
+    }
+    #[test]
+    fn detection_preserves_misses_omissions_and_software_timing_separately() {
+        let row = |signal_present, response: Option<bool>, time, confidence| {
+            json!({
+                "signal_present":signal_present, "response":response, "onset_ms":550,
+                "response_ms":time,"frame_ms":16,"input":response.map(|_|"teclado"),"confidence":confidence
+            })
+        };
+        let mut payload = json!({"device":"celular","interruptions":1,"duration_ms":6000,
+        "interruption_events":[{"reason":"pagina_oculta","elapsed_ms":1000}],
+        "block":{"kind":"deteccao_visual","trials":[
+            row(true,Some(true),Some(750),Some(2)), row(false,Some(true),Some(710),None),
+            row(true,Some(false),Some(880),None), row(false,Some(false),Some(640),None),
+            row(false,None,None,None)
+        ]}});
+        let submission: Submission = serde_json::from_value(payload.clone()).unwrap();
+        assert!(submission.valid(Kind::DeteccaoVisual, false));
+        assert!(!submission.valid(Kind::DeteccaoVisual, true));
+        let summary = submission.report().summary;
+        let detection = summary.detection.unwrap();
+        assert_eq!(
+            (
+                detection.hits,
+                detection.false_alarms,
+                detection.misses,
+                detection.correct_rejections
+            ),
+            (1, 1, 1, 1)
+        );
+        assert_eq!(
+            (
+                summary.omissions,
+                summary.early,
+                detection.confidence_responses
+            ),
+            (1, 1, 1)
+        );
+        payload["block"]["trials"][0]["response_ms"] = json!(400);
+        assert!(
+            !serde_json::from_value::<Submission>(payload.clone())
+                .unwrap()
+                .valid(Kind::DeteccaoVisual, false)
+        );
+        payload["block"]["trials"][0]["response_ms"] = json!(750);
+        payload["interruption_events"][0]["elapsed_ms"] = json!(6001);
+        assert!(
+            !serde_json::from_value::<Submission>(payload)
+                .unwrap()
+                .valid(Kind::DeteccaoVisual, false)
+        );
     }
 }

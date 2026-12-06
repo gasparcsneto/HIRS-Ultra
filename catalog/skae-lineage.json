@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -396,6 +396,162 @@
     "inst-tci-r": {
       "label": "Temperament and Character Inventory–Revised",
       "source": "https://doi.org/10.1016/j.jad.2009.11.007"
+    },
+    "inst-sdt-acta": {
+      "label": "Autonomy and Competence in Technology Adoption Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-and-competence-in-technology-adoption-questionnaire"
+    },
+    "inst-sdt-asq": {
+      "label": "Autonomy Support Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-support-questionnaire-asq"
+    },
+    "inst-sdt-brwq": {
+      "label": "Behavioural Regulations for Walking Questionnaire",
+      "source": "https://selfdeterminationtheory.org/behavioural-regulations-for-walking-questionnaire"
+    },
+    "inst-sdt-fms": {
+      "label": "Financial Motivations Scale",
+      "source": "https://selfdeterminationtheory.org/financial-motivations-scale-fms"
+    },
+    "inst-sdt-mcs": {
+      "label": "Motivation to Have a Child Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-have-a-child-scale-mcs"
+    },
+    "inst-sdt-mpam-r": {
+      "label": "Motives for Physical Activity Measure-Revised",
+      "source": "https://selfdeterminationtheory.org/motives-for-physical-activity-measure-revised"
+    },
+    "inst-sdt-mvs": {
+      "label": "Motivation to Volunteer Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-volunteer-scale"
+    },
+    "inst-sdt-mwms": {
+      "label": "Multidimensional Work Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/multidimensional-work-motivation-scale"
+    },
+    "inst-sdt-pcass": {
+      "label": "Perceived Choice and Awareness of Self Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-choice-and-awareness-of-self-scale"
+    },
+    "inst-sdt-pnsss": {
+      "label": "Psychological Need States in Sport Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-states-in-sport-scale"
+    },
+    "inst-sdt-pnsws": {
+      "label": "Psychological Need Satisfaction in Walking Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-satisfaction-in-walking-scale"
+    },
+    "inst-sdt-ppass": {
+      "label": "Perceived Parental Autonomy Support Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-parental-autonomy-support-scale"
+    },
+    "inst-sdt-rebs": {
+      "label": "Regulation of Eating Behavior Scale",
+      "source": "https://selfdeterminationtheory.org/regulation-of-eating-behavior-scale-rebs"
+    },
+    "inst-sdt-sms-ii": {
+      "label": "Sport Motivation Scale II",
+      "source": "https://selfdeterminationtheory.org/sport-motivation-scale-revised"
+    },
+    "inst-phenx-121002": {
+      "label": "Sleep Disturbance Scale for Children · 26 itens",
+      "source": "https://phenxtoolkit.org/protocols/view/121002"
+    },
+    "inst-phenx-121301": {
+      "label": "Kessler Psychological Distress Scale · K6",
+      "source": "https://phenxtoolkit.org/protocols/view/121301"
+    },
+    "inst-phenx-150402": {
+      "label": "PAR-Q+ · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/150402"
+    },
+    "inst-phenx-150702": {
+      "label": "Seven-Day Physical Activity Recall · entrevista PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/150702"
+    },
+    "inst-phenx-150703": {
+      "label": "CHAMPS Activities Questionnaire for Older Adults · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/150703"
+    },
+    "inst-phenx-150901": {
+      "label": "Stanford Brief Activity Survey · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/150901"
+    },
+    "inst-phenx-180801": {
+      "label": "Perceived Stress Scale · PSS-10 da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/180801"
+    },
+    "inst-phenx-181001": {
+      "label": "UCLA Loneliness Scale · forma de 20 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/181001"
+    },
+    "inst-phenx-181301": {
+      "label": "Chronic Stress Scale · entrevista de 51 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/181301"
+    },
+    "inst-phenx-201701": {
+      "label": "CAPE-V · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/201701"
+    },
+    "inst-phenx-230601": {
+      "label": "Night Eating Questionnaire · 14 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/230601"
+    },
+    "inst-phenx-231201": {
+      "label": "Dietary Screener Questionnaire · NHANES 2009–2010",
+      "source": "https://phenxtoolkit.org/protocols/view/231201"
+    },
+    "inst-phenx-291001": {
+      "label": "MAPS-Mini · auditoria de 15 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/291001"
+    },
+    "inst-phenx-291201": {
+      "label": "PANES · 17 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/291201"
+    },
+    "inst-phenx-510201": {
+      "label": "AUDIT · 10 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/510201"
+    },
+    "inst-phenx-51202": {
+      "label": "ASA24 · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/51202"
+    },
+    "inst-phenx-630501": {
+      "label": "MOS Social Support Survey · 19 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/630501"
+    },
+    "inst-phenx-650301": {
+      "label": "Child Eating Behavior Questionnaire · 35 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/650301"
+    },
+    "inst-phenx-650401": {
+      "label": "Brain-Body Center Sensory Scales · 67 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/650401"
+    },
+    "inst-phenx-710502": {
+      "label": "Reasons for Quitting · 20 itens da PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/710502"
+    },
+    "inst-phenx-91501": {
+      "label": "Berlin Questionnaire · implementação PhenX",
+      "source": "https://phenxtoolkit.org/protocols/view/91501"
+    },
+    "inst-atari-mfq2": {
+      "label": "Moral Foundations Questionnaire-2",
+      "source": "https://doi.org/10.1037/pspp0000470"
+    },
+    "inst-frederick-crt-2005": {
+      "label": "Cognitive Reflection Test · forma de três itens de Frederick",
+      "source": "https://doi.org/10.1257/089533005775196732"
+    },
+    "inst-ipip-ambi": {
+      "label": "Analog to Multiple Broadband Inventories · 181 itens",
+      "source": "https://doi.org/10.1016/j.jrp.2010.01.002"
+    },
+    "inst-mdmq": {
+      "label": "Melbourne Decision Making Questionnaire",
+      "source": "https://doi.org/10.1002/%28SICI%291099-0771%28199703%2910%3A1%3C1%3A%3AAID-BDM242%3E3.0.CO%3B2-X"
     }
   },
   "records": {
@@ -1138,6 +1294,240 @@
       "parent": "sdt-imi",
       "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
       "note": "Tradução brasileira da forma Task Evaluation Questionnaire de 22 itens. A pertinência se refere à experiência de tarefas de produtos interativos."
+    },
+    "sdt-acta": {
+      "canonical_id": "inst-sdt-acta",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/autonomy-and-competence-in-technology-adoption-questionnaire",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-asq": {
+      "canonical_id": "inst-sdt-asq",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/autonomy-support-questionnaire-asq",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-brwq": {
+      "canonical_id": "inst-sdt-brwq",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/behavioural-regulations-for-walking-questionnaire",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-fms": {
+      "canonical_id": "inst-sdt-fms",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/financial-motivations-scale-fms",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-mcs": {
+      "canonical_id": "inst-sdt-mcs",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/motivation-to-have-a-child-scale-mcs",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-mpam-r": {
+      "canonical_id": "inst-sdt-mpam-r",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/motives-for-physical-activity-measure-revised",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-mvs": {
+      "canonical_id": "inst-sdt-mvs",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/motivation-to-volunteer-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-mwms": {
+      "canonical_id": "inst-sdt-mwms",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/multidimensional-work-motivation-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-pcass": {
+      "canonical_id": "inst-sdt-pcass",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/perceived-choice-and-awareness-of-self-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-pnsss": {
+      "canonical_id": "inst-sdt-pnsss",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/psychological-need-states-in-sport-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-pnsws": {
+      "canonical_id": "inst-sdt-pnsws",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/psychological-need-satisfaction-in-walking-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-ppass": {
+      "canonical_id": "inst-sdt-ppass",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/perceived-parental-autonomy-support-scale",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-rebs": {
+      "canonical_id": "inst-sdt-rebs",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/regulation-of-eating-behavior-scale-rebs",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "sdt-sms-ii": {
+      "canonical_id": "inst-sdt-sms-ii",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/sport-motivation-scale-revised",
+      "note": "A ficha oficial do Center for Self-Determination Theory identifica a edição pelo título. Direitos, finalidade e versões em português brasileiro têm revisão própria."
+    },
+    "phenx-121002": {
+      "canonical_id": "inst-phenx-121002",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/121002",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-121301": {
+      "canonical_id": "inst-phenx-121301",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/121301",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-150402": {
+      "canonical_id": "inst-phenx-150402",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/150402",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-150702": {
+      "canonical_id": "inst-phenx-150702",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/150702",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-150703": {
+      "canonical_id": "inst-phenx-150703",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/150703",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-150901": {
+      "canonical_id": "inst-phenx-150901",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/150901",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-180801": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/180801",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-181001": {
+      "canonical_id": "inst-phenx-181001",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/181001",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-181301": {
+      "canonical_id": "inst-phenx-181301",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/181301",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-201701": {
+      "canonical_id": "inst-phenx-201701",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/201701",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-230601": {
+      "canonical_id": "inst-phenx-230601",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/230601",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-231201": {
+      "canonical_id": "inst-phenx-231201",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/231201",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-291001": {
+      "canonical_id": "inst-phenx-291001",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/291001",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-291201": {
+      "canonical_id": "inst-phenx-291201",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/291201",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-510201": {
+      "canonical_id": "inst-phenx-510201",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/510201",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-51202": {
+      "canonical_id": "inst-phenx-51202",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/51202",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-630501": {
+      "canonical_id": "inst-phenx-630501",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/630501",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-650301": {
+      "canonical_id": "inst-phenx-650301",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/650301",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-650401": {
+      "canonical_id": "inst-phenx-650401",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/650401",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-710502": {
+      "canonical_id": "inst-phenx-710502",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/710502",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "phenx-91501": {
+      "canonical_id": "inst-phenx-91501",
+      "relation": "implementacao",
+      "source": "https://phenxtoolkit.org/protocols/view/91501",
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+    },
+    "atari-mfq2": {
+      "canonical_id": "inst-atari-mfq2",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/pspp0000470",
+      "note": "O artigo primário identifica o MFQ-2 e desenvolve seis fundamentos. As fichas da versão original da família MFQ permanecem distintas."
+    },
+    "frederick-crt-2005": {
+      "canonical_id": "inst-frederick-crt-2005",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1257/089533005775196732",
+      "note": "O artigo primário identifica a primeira forma de três itens. Extensões posteriores não são esta edição."
+    },
+    "ipip-ambi": {
+      "canonical_id": "inst-ipip-ambi",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/j.jrp.2010.01.002",
+      "note": "O estudo de Yarkoni documenta o inventário de 181 itens do banco IPIP. As medidas que ele procura aproximar mantêm identidades próprias."
+    },
+    "mdmq-ptbr-2018": {
+      "canonical_id": "inst-mdmq",
+      "relation": "traducao_de_forma_curta",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0062",
+      "note": "O artigo de Cotrena, Branco e Fonseca documenta a forma adaptada de 18 itens após quatro exclusões. Não extrapolar resultados para a edição original de 22 itens."
     }
   }
 }

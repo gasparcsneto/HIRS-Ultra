@@ -636,3 +636,78 @@ test('registra latência do navegador, omissão e revogação do rascunho', asyn
   expect((await request.post('/api/personal/revoke', { headers, data: {} })).status()).toBe(204)
   expect((await (await request.get('/api/export')).json()).assessment.drafts).toEqual([])
 })
+
+test('registra detecção visual com marcas de software, consentimento e exclusão', async ({ page, request, baseURL }) => {
+  test.setTimeout(60_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
+  })
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('deteccao-de-sinais')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Identificar um triângulo/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  const start = experiment.getByRole('button', { name: 'Iniciar tentativa' })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  await start.click()
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
+  })
+  await expect(experiment.getByText(/1 interrupção/)).toBeVisible()
+  await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
+  for (let index = 0; index < 8; index++) {
+    await start.click()
+    const response = experiment.getByRole('button', { name: index < 4 ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
+    await response.waitFor()
+    if (index === 7) {
+      await expect(experiment.getByText(/8 de 8 tentativas/)).toBeVisible({ timeout: 6500 })
+    } else {
+      // Playwright's poll and the app's two frames exercise elapsed clock logic using synthetic input.
+      await expect(async () => {
+        if (await experiment.getByText('Quanta confiança você tem na resposta?').isVisible()) return
+        await response.click({ timeout: 300 })
+        await expect(experiment.getByText('Quanta confiança você tem na resposta?')).toBeVisible({ timeout: 200 })
+      }).toPass({ timeout: 1500 })
+      await experiment.getByRole('button', { name: index === 0 ? 'Média' : 'Prefiro pular' }).click()
+    }
+    if (index === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  const { draft, summary } = entry.experiment
+  expect(summary.omissions).toBe(1)
+  expect(summary.detection).toMatchObject({ hits: 4, correct_rejections: 3, confidence_responses: 1 })
+  expect(draft.interruption_events[0].reason).toBe('pagina_oculta')
+  expect(draft.block.trials[0].response_ms).toBeGreaterThan(draft.block.trials[0].onset_ms)
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByText(/Identificar um triângulo entre formas · /).click()
+  await expect(page.getByText(/4 detecções/)).toBeVisible()
+  await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  const evidence = await (await request.get('/api/personal/evidence/hirs24-deteccao-resposta')).json()
+  expect(evidence.links).toEqual([])
+})

@@ -225,9 +225,83 @@ pub(super) fn trials() -> Vec<Trial> {
         .collect()
 }
 
+#[derive(Serialize)]
+pub(super) struct SupportSensitivity {
+    method_counts: [usize; 2],
+    paired: usize,
+    external_count: usize,
+    structural_rank: usize,
+    minimum_curvature: f64,
+    trait_standard_error: Option<f64>,
+    abstention: Option<&'static str>,
+}
+
+pub(super) fn support_sensitivity() -> Vec<SupportSensitivity> {
+    let information = [0, 12, 40, 100].map(|n| (n, n));
+    let designs = information
+        .into_iter()
+        .chain([(100, 0), (100, 1), (100, 12)]);
+    designs
+        .flat_map(|(first, second)| {
+            [0, 4, 12, 24].map(move |external| {
+                let anchor_sd: f64 = 0.4;
+                let mut info = Matrix3::zeros();
+                for (method, count) in [first, second].into_iter().enumerate() {
+                    let design = measurement(method);
+                    info += design * design.transpose() * (count as f64 / NOISE[method].powi(2));
+                }
+                info[(1, 1)] += external as f64 / anchor_sd.powi(2);
+                let spectrum = curvature(DMatrix::from_column_slice(3, 3, info.as_slice()));
+                let rank = spectrum
+                    .iter()
+                    .filter(|&&eigenvalue| eigenvalue > 0.0)
+                    .count();
+                let minimum = spectrum[0];
+                SupportSensitivity {
+                    method_counts: [first, second],
+                    paired: first.min(second),
+                    external_count: external,
+                    structural_rank: rank,
+                    minimum_curvature: minimum,
+                    trait_standard_error: (first > 0 && external > 0).then(|| {
+                        (NOISE[0].powi(2) / first as f64 + anchor_sd.powi(2) / external as f64)
+                            .sqrt()
+                    }),
+                    abstention: if rank < 3 {
+                        Some("simetria_ou_metodo_ausente")
+                    } else if minimum < MIN_CURVATURE {
+                        Some("curvatura_pratica_insuficiente")
+                    } else {
+                        None
+                    },
+                }
+            })
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn independent_anchor_changes_rank_but_sparse_method_limits_practical_identification() {
+        let trials = support_sensitivity();
+        let study = |counts, external| {
+            trials
+                .iter()
+                .find(|row| row.method_counts == counts && row.external_count == external)
+                .unwrap()
+        };
+        assert_eq!(study([100, 100], 0).structural_rank, 2);
+        assert_eq!(study([100, 0], 24).structural_rank, 2);
+        assert_eq!(study([100, 1], 24).structural_rank, 3);
+        assert!(study([100, 1], 24).abstention.is_some());
+        assert!(study([100, 100], 24).abstention.is_none());
+        assert!(
+            study([100, 100], 24).trait_standard_error < study([100, 100], 4).trait_standard_error
+        );
+    }
 
     #[test]
     fn independent_calibration_changes_likelihood_rank_and_recovers_absolute_location() {

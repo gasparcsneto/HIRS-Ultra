@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.17.0",
+  "release": "0.18.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -16917,6 +16917,730 @@
         "runco-jaeger-2012"
       ],
       "operationalization": "Registrar quais restrições verificáveis são satisfeitas, a versão da proposta e o método de revisão."
+    },
+    {
+      "id": "atencao-redes",
+      "kind": "subdominio",
+      "label": "Redes atencionais",
+      "definition": "Componentes operacionais propostos para distinguir alerta, orientação e controle de conflito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "id": "fan-alerta",
+      "kind": "construto",
+      "label": "Alerta atencional",
+      "definition": "Manutenção ou preparação de prontidão para um sinal esperado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "id": "fan-orientacao",
+      "kind": "construto",
+      "label": "Orientação atencional",
+      "definition": "Priorização de uma localização ou fonte sensorial diante de pistas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "id": "fan-conflito",
+      "kind": "construto",
+      "label": "Controle de conflito atencional",
+      "definition": "Seleção da resposta pertinente quando pistas competem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "id": "deteccao-de-sinais",
+      "kind": "subdominio",
+      "label": "Detecção de sinais em tarefas",
+      "definition": "Quadro para distinguir estímulo apresentado, decisão e omissão sob condições explícitas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "id": "deteccao-discriminacao",
+      "kind": "construto",
+      "label": "Discriminação entre sinal e ausência",
+      "definition": "Distinção entre duas condições de estímulo em um desenho que registra o estado conhecido do sinal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "id": "deteccao-criterio",
+      "kind": "construto",
+      "label": "Critério de decisão na detecção",
+      "definition": "Componente que representa a propensão a declarar presença de sinal sob um modelo de detecção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "id": "hirs24-deteccao-resposta",
+      "kind": "indicador",
+      "label": "Resposta sobre presença de sinal",
+      "definition": "Pareamento entre condição sorteada e resposta explícita na tarefa de formas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Registrar presença, ausência e omissão separadamente por tentativa."
+    },
+    {
+      "id": "hirs24-deteccao-alarme",
+      "kind": "indicador",
+      "label": "Alarmes falsos na tarefa de formas",
+      "definition": "Respostas de presença em tentativas sem triângulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Contar as respostas de presença em ensaios sem triângulo. Manter o denominador de ensaios aplicáveis."
+    },
+    {
+      "id": "hirs24-deteccao-omissao",
+      "kind": "indicador",
+      "label": "Omissões na tarefa de formas",
+      "definition": "Tentativas válidas nas quais expirou o prazo sem resposta explícita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Contar as expirações. Manter as interrupções e os sinais perdidos após uma resposta de ausência em campos separados."
+    },
+    {
+      "id": "hirs24-deteccao-tempo",
+      "kind": "indicador",
+      "label": "Latência de software na tarefa de formas",
+      "definition": "Intervalo entre a marca de quadro do navegador e o registro da resposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "w3c-hr-time-3"
+      ],
+      "operationalization": "Subtrair tempo de apresentação do tempo de resposta no mesmo relógio monotônico. Estratificar por método de entrada."
+    },
+    {
+      "id": "hirs24-deteccao-confianca",
+      "kind": "indicador",
+      "label": "Confiança após decisão na tarefa de formas",
+      "definition": "Confiança opcional declarada depois de uma decisão explícita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Registrar a categoria ordinal declarada ou a ausência do registro. Conservar a decisão original."
+    },
+    {
+      "id": "miyake-funcoes",
+      "kind": "subdominio",
+      "label": "Unidade e diversidade executiva",
+      "definition": "Componentes executivos comparados no estudo de diferenças individuais de Miyake e colaboradores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "id": "miyake-alternancia",
+      "kind": "construto",
+      "label": "Alternância de conjunto mental",
+      "definition": "Mudar de regra ou foco de tarefa quando a demanda muda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "id": "miyake-atualizacao",
+      "kind": "construto",
+      "label": "Atualização e monitoramento executivo",
+      "definition": "Revisar a informação ativa à luz de uma entrada relevante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "id": "miyake-inibicao",
+      "kind": "construto",
+      "label": "Inibição de resposta prepotente",
+      "definition": "Suspender uma resposta dominante quando ela conflita com a regra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "id": "hirs24-troca-regra",
+      "kind": "indicador",
+      "label": "Troca de regra registrada",
+      "definition": "Mudança explicitamente relatada da regra usada para classificar ou decidir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Registrar a regra anterior, a pista e a primeira escolha após a mudança, preservando contexto."
+    },
+    {
+      "id": "baddeley-sistemas",
+      "kind": "subdominio",
+      "label": "Sistemas de memória de trabalho no modelo de Baddeley",
+      "definition": "Componentes propostos para armazenamento temporário, coordenação e integração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "baddeley-fonologico",
+      "kind": "construto",
+      "label": "Circuito fonológico",
+      "definition": "Manutenção temporária de material verbal e acústico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "baddeley-visuoespacial",
+      "kind": "construto",
+      "label": "Esboço visuoespacial",
+      "definition": "Manutenção e manipulação ativa de material visual e espacial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "baddeley-executivo",
+      "kind": "construto",
+      "label": "Executivo central de memória de trabalho",
+      "definition": "Coordenação de recursos atencionais para as demandas de memória de trabalho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "baddeley-episodico",
+      "kind": "construto",
+      "label": "Buffer episódico",
+      "definition": "Integração temporária de informações em representações multimodais coerentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "hirs24-recall-verbal",
+      "kind": "indicador",
+      "label": "Elementos recordados sem consulta",
+      "definition": "Correspondências verificáveis entre a lista original e a evocação registrada antes de revisitar a fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Conservar itens, ordem e intervalo. Contar correspondências e intrusões em separado."
+    },
+    {
+      "id": "rk-pratica-memoria",
+      "kind": "subdominio",
+      "label": "Prática de recuperação e retenção",
+      "definition": "Comparação entre oportunidades de recuperar e revisitar material, com diferentes intervalos de retenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "id": "rk-evocacao",
+      "kind": "construto",
+      "label": "Recuperação ativa",
+      "definition": "Recuperar material previamente estudado sem apresentar a versão original durante a tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "id": "rk-retencao",
+      "kind": "construto",
+      "label": "Retenção após intervalo",
+      "definition": "Disponibilidade do material em uma tentativa posterior com tempo desde a exposição definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "id": "rk-reestudo",
+      "kind": "construto",
+      "label": "Reestudo do material",
+      "definition": "Nova exposição ao material antes da tentativa de recuperação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "id": "hirs24-intervalo-retencao",
+      "kind": "indicador",
+      "label": "Intervalo até tentativa de recuperação",
+      "definition": "Duração entre a última exposição registrada e a evocação posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ],
+      "operationalization": "Registrar marcas de início e fim e se houve nova exposição no intervalo."
+    },
+    {
+      "id": "hirs24-segunda-recuperacao",
+      "kind": "indicador",
+      "label": "Informações recuperadas após intervalo",
+      "definition": "Elementos corretos, omitidos ou acrescentados na segunda recuperação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ],
+      "operationalization": "Comparar com a primeira recuperação e a referência guardada. Identificar alterações e consulta antes ou durante o registro."
+    },
+    {
+      "id": "bis-evitacao",
+      "kind": "subdominio",
+      "label": "Sensibilidade à ameaça no modelo BIS/BAS",
+      "definition": "Sistema motivacional descrito por respostas antecipatórias a sinais aversivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "bas-aproximacao",
+      "kind": "subdominio",
+      "label": "Sensibilidade à recompensa no modelo BIS/BAS",
+      "definition": "Facetas de aproximação a incentivos na operacionalização de Carver e White.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "cw-inibicao",
+      "kind": "construto",
+      "label": "Sensibilidade à punição no BIS",
+      "definition": "Disposição para reagir a sinais de possíveis consequências aversivas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "cw-responsividade",
+      "kind": "construto",
+      "label": "Responsividade à recompensa",
+      "definition": "Mudança afetiva diante de recompensa antecipada ou recebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "cw-impulso",
+      "kind": "construto",
+      "label": "Impulso de aproximação",
+      "definition": "Tendência a persistir na aproximação a objetivos desejados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "cw-novas-recompensas",
+      "kind": "construto",
+      "label": "Busca de recompensas novas",
+      "definition": "Inclinação a procurar experiências potencialmente recompensadoras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "id": "hirs24-incentivo-acao",
+      "kind": "indicador",
+      "label": "Incentivo antecipado e ação registrada",
+      "definition": "Autorrelato datado de incentivo percebido antes de iniciar ou abandonar uma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ],
+      "operationalization": "Registrar o incentivo em texto com contexto, ação observada e referência temporal. Não atribuir causalidade."
+    },
+    {
+      "id": "circumplexo-afetivo",
+      "kind": "subdominio",
+      "label": "Circumplexo do afeto",
+      "definition": "Organização de descrições afetivas em uma configuração bidimensional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "id": "russell-valencia",
+      "kind": "construto",
+      "label": "Valência afetiva",
+      "definition": "Grau de agrado ou desagrado na experiência afetiva em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "id": "russell-ativacao",
+      "kind": "construto",
+      "label": "Ativação afetiva",
+      "definition": "Grau de ativação ou sonolência na experiência afetiva em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "id": "hirs24-valencia-contextual",
+      "kind": "indicador",
+      "label": "Descrição de agrado no episódio",
+      "definition": "Palavras escolhidas pela pessoa para descrever agrado ou desagrado em um episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "russell-afeto-1980"
+      ],
+      "operationalization": "Registrar a descrição com episódio, contexto e momento. Manter texto original e permitir ausência."
+    },
+    {
+      "id": "hirs24-ativacao-contextual",
+      "kind": "indicador",
+      "label": "Descrição de ativação no episódio",
+      "definition": "Palavras escolhidas pela pessoa para descrever ativação, repouso ou sonolência em um episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "russell-afeto-1980"
+      ],
+      "operationalization": "Registrar a descrição em campo separado do agrado, com episódio, contexto e momento."
+    },
+    {
+      "id": "ajzen-tpb-crencas",
+      "kind": "subdominio",
+      "label": "Crenças sobre a conduta planejada",
+      "definition": "Crenças comportamentais, normativas e de controle no modelo de Ajzen.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "ajzen-tpb-proximais",
+      "kind": "subdominio",
+      "label": "Determinantes proximais do comportamento planejado",
+      "definition": "Atitude, norma, controle percebido e intenção aplicados a uma ação específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-crenca-comportamental",
+      "kind": "construto",
+      "label": "Crença comportamental",
+      "definition": "Expectativa sobre o que pode acontecer ao executar uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-crenca-normativa",
+      "kind": "construto",
+      "label": "Crença normativa",
+      "definition": "Expectativa sobre aprovação ou desaprovação de um referente social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-crenca-controle",
+      "kind": "construto",
+      "label": "Crença de controle",
+      "definition": "Expectativa de que uma condição facilite ou dificulte a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-atitude",
+      "kind": "construto",
+      "label": "Atitude perante ação específica",
+      "definition": "Avaliação favorável ou desfavorável de executar determinada ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-norma",
+      "kind": "construto",
+      "label": "Norma subjetiva",
+      "definition": "Pressão social percebida para praticar ou evitar determinada ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-controle",
+      "kind": "construto",
+      "label": "Controle comportamental percebido",
+      "definition": "Percepção de facilidade ou dificuldade em realizar a ação sob as condições presentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "tpb-intencao",
+      "kind": "construto",
+      "label": "Intenção comportamental",
+      "definition": "Disposição declarada de realizar uma ação em período e contexto definidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "id": "hirs24-intencao-acao",
+      "kind": "indicador",
+      "label": "Plano de ação declarado",
+      "definition": "Registro de uma intenção com ação, momento e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Registrar a intenção antes da data planejada e conservar revisões, sem inferir execução."
+    },
+    {
+      "id": "hirs24-barreira-prevista",
+      "kind": "indicador",
+      "label": "Barreira ou facilitador declarado",
+      "definition": "Condição declarada como capaz de dificultar ou facilitar determinada ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Guardar condição, ação planejada e contexto. Registrar ocorrência posterior em evento separado."
+    },
+    {
+      "id": "mdmq-conflito",
+      "kind": "subdominio",
+      "label": "Estratégias decisórias no MDMQ",
+      "definition": "Estratégias autodeclaradas no modelo de conflito de decisão investigado pela edição brasileira.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "id": "mdmq-vigilancia",
+      "kind": "construto",
+      "label": "Vigilância decisória",
+      "definition": "Busca sistemática e comparação deliberada das alternativas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "id": "mdmq-hipervigilancia",
+      "kind": "construto",
+      "label": "Hipervigilância decisória",
+      "definition": "Busca e seleção sob urgência percebida e pressão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "id": "mdmq-procrastinacao",
+      "kind": "construto",
+      "label": "Procrastinação decisória",
+      "definition": "Postergar a seleção quando a decisão já precisa ser considerada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "id": "mdmq-transferencia",
+      "kind": "construto",
+      "label": "Transferência da decisão",
+      "definition": "Passar a responsabilidade pela decisão a outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "id": "hirs24-revisao-decisao",
+      "kind": "indicador",
+      "label": "Revisão de escolha após nova evidência",
+      "definition": "Mudança ou manutenção documentada da escolha após informação adicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ],
+      "operationalization": "Registrar escolha e confiança inicial, informação apresentada e decisão final sem sobrescrever o primeiro registro."
+    },
+    {
+      "id": "hirs24-alternativas-decisao",
+      "kind": "indicador",
+      "label": "Alternativas consideradas na decisão",
+      "definition": "Conjunto de alternativas registradas antes do fechamento da decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ],
+      "operationalization": "Conservar as opções com critérios e contexto da situação, sem inferir qualidade normativa da decisão."
     }
   ],
   "relations": [
@@ -37532,6 +38256,907 @@
       "source_ids": [
         "runco-jaeger-2012"
       ]
+    },
+    {
+      "from": {
+        "id": "atencao-redes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fan-alerta",
+        "version": 1
+      },
+      "to": {
+        "id": "atencao-redes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fan-orientacao",
+        "version": 1
+      },
+      "to": {
+        "id": "atencao-redes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fan-orientacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-selecao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "fan-atencao-2002",
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "fan-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "atencao-redes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "deteccao-de-sinais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-de-sinais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "deteccao-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-de-sinais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-deteccao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-deteccao-alarme",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-criterio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-deteccao-omissao",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-deteccao-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "w3c-hr-time-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-deteccao-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-funcoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-atualizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-atualizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "miyake-executivas-2000",
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-inibicao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "miyake-inibicao",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "miyake-executivas-2000",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-troca-regra",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-sistemas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-sistemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-visuoespacial",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-sistemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-visuoespacial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-posicoes",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "baddeley-buffer-2000",
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-executivo",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-sistemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-sistemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-recall-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "rk-pratica-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "rk-evocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-pratica-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "rk-retencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-pratica-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "rk-reestudo",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-pratica-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-intervalo-retencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-retencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-segunda-recuperacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-retencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis-evitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "bas-aproximacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "cw-inibicao",
+        "version": 1
+      },
+      "to": {
+        "id": "bis-evitacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "cw-inibicao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "carver-white-1994",
+        "tci-cloninger-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "cw-responsividade",
+        "version": 1
+      },
+      "to": {
+        "id": "bas-aproximacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "cw-impulso",
+        "version": 1
+      },
+      "to": {
+        "id": "bas-aproximacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "cw-novas-recompensas",
+        "version": 1
+      },
+      "to": {
+        "id": "bas-aproximacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-incentivo-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "cw-impulso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "circumplexo-afetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "from": {
+        "id": "russell-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "circumplexo-afetivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "from": {
+        "id": "russell-ativacao",
+        "version": 1
+      },
+      "to": {
+        "id": "circumplexo-afetivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-valencia-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "russell-valencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-ativacao-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "russell-ativacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "russell-afeto-1980"
+      ]
+    },
+    {
+      "from": {
+        "id": "ajzen-tpb-crencas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "ajzen-tpb-proximais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-crenca-comportamental",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-crencas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-crencas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-crenca-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-crencas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-atitude",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-proximais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-norma",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-proximais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-proximais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "tpb-intencao",
+        "version": 1
+      },
+      "to": {
+        "id": "ajzen-tpb-proximais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-intencao-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-intencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-barreira-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-controle",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "mdmq-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "mdmq-vigilancia",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-conflito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "mdmq-hipervigilancia",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-conflito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "mdmq-procrastinacao",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-conflito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "mdmq-transferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-conflito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-revisao-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-vigilancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs24-alternativas-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-vigilancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mdmq-br-2017"
+      ]
     }
   ],
   "sources": [
@@ -37899,6 +39524,60 @@
       "id": "w3c-hr-time-3",
       "citation": "W3C. High Resolution Time Level 3. Relógio monotônico e redução de precisão no navegador.",
       "locator": "https://www.w3.org/TR/hr-time-3/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "fan-atencao-2002",
+      "citation": "Fan et al. (2002). Testing the efficiency and independence of attentional networks.",
+      "locator": "https://doi.org/10.1162/089892902317361886",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "miyake-executivas-2000",
+      "citation": "Miyake et al. (2000). The unity and diversity of executive functions.",
+      "locator": "https://doi.org/10.1006/cogp.1999.0734",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "baddeley-buffer-2000",
+      "citation": "Baddeley (2000). The episodic buffer: a new component of working memory?",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/11058819/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "roediger-karpicke-2006",
+      "citation": "Roediger e Karpicke (2006). Test-enhanced learning: taking memory tests improves long-term retention.",
+      "locator": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "carver-white-1994",
+      "citation": "Carver e White (1994). Behavioral inhibition, behavioral activation, and affective responses to impending reward and punishment.",
+      "locator": "https://doi.org/10.1037/0022-3514.67.2.319",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "russell-afeto-1980",
+      "citation": "Russell (1980). A circumplex model of affect.",
+      "locator": "https://doi.org/10.1037/h0077714",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "ajzen-planejado-1991",
+      "citation": "Ajzen (1991). The theory of planned behavior.",
+      "locator": "https://doi.org/10.1016/0749-5978(91)90020-T",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "hautus-deteccao-1995",
+      "citation": "Hautus (1995). Corrections for extreme proportions and their biasing effects on estimated values of dʹ.",
+      "locator": "https://doi.org/10.3758/BF03203619",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "mdmq-br-2017",
+      "citation": "Cotrena et al. (2018). Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/29211117/",
       "accessed_on": "2026-12-06"
     }
   ]

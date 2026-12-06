@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -150,6 +150,12 @@
       "query": "\"Brazilian Portuguese Version of Intrinsic Motivation Inventory (IMI-Teq Br): Towards a Digital Well-Being Culture in Brazil\"",
       "doi": [
         "10.5753/jbcs.2024.4305"
+      ]
+    },
+    "mdmq-ptbr-2018": {
+      "query": "\"Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese\"",
+      "doi": [
+        "10.1590/2237-6089-2017-0062"
       ]
     }
   }
