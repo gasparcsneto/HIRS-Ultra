@@ -1,0 +1,959 @@
+import { readFile } from 'node:fs/promises'
+import { expect, test as anonymous, type Page } from '@playwright/test'
+
+const test = anonymous.extend({
+  request: async ({ page }, use) => { await use(page.request) },
+})
+
+test.beforeEach(async ({ request, baseURL }) => {
+  const response = await request.post('/api/auth/login', {
+    headers: { Origin: baseURL! }, data: { secret: process.env.HIRS_E2E_ACCESS },
+  })
+  expect(response.status()).toBe(204)
+})
+
+anonymous('protege leituras e encerra a sessão local', async ({ page }) => {
+  expect((await page.request.get('/api/export')).status()).toBe(401)
+  await page.goto('/')
+  await page.getByLabel('Chave de acesso local').fill(process.env.HIRS_E2E_ACCESS!)
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await expect(page.getByRole('navigation')).toBeVisible()
+  expect((await page.request.get('/api/export')).status()).toBe(200)
+  await page.getByRole('button', { name: 'Sair', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Acesso ao HIRS Ultra' })).toBeVisible()
+  expect((await page.request.get('/api/export')).status()).toBe(401)
+})
+
+async function openPage(page: Page, link: string) {
+  const mobile = page.getByRole('navigation', { name: 'Navegação móvel' })
+  const desktop = page.getByRole('navigation', { name: 'Navegação principal' })
+  await expect(mobile.or(desktop)).toBeVisible()
+  if (await mobile.isVisible()) {
+    const labels: Record<string, string> = {
+      'Visão geral': 'Início', 'Avaliações modulares': 'Investigar',
+      'Human Identity Atlas': 'Atlas', 'Histórico e acompanhamento': 'Histórico',
+    }
+    if (labels[link]) {
+      await mobile.getByRole('link', { name: labels[link], exact: true }).click()
+      return
+    }
+    await mobile.getByRole('button', { name: 'Mais', exact: true }).click()
+    await page.getByRole('dialog', { name: 'Mais áreas' }).getByRole('link', { name: link, exact: true }).click()
+    return
+  }
+  await desktop.getByRole('link', { name: link, exact: true }).click()
+}
+
+async function visit(page: Page, link: string) {
+  await openPage(page, link)
+  await expect(page.getByRole('heading', { level: 1, name: link })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+}
+
+test('registra, persiste, exporta e exclui uma execução sintética', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Minha investigação/)
+  await visit(page, 'Registro de instrumentos')
+  await expect(page.getByRole('heading', { name: 'Índice de Bem-Estar da OMS (WHO-5)' })).toBeVisible()
+  await expect(page.getByText('Aplicação bloqueada', { exact: false })).toHaveCount(2)
+  await visit(page, 'Human Identity Atlas')
+  await expect(page.getByText('50 de 50 macrodomínios', { exact: false })).toBeVisible()
+  await page.getByRole('searchbox', { name: 'Buscar macrodomínios' }).fill('atencao')
+  await expect(page.getByRole('listitem')).toHaveText('Atenção')
+  await visit(page, 'HIRS Academy')
+  await expect(page.getByRole('heading', { name: 'Ética em pesquisa' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'WHOQOL-BREF · estudo de campo brasileiro' })).toBeVisible()
+  await page.getByRole('radio', { name: 'Os pares elegíveis do treino' }).check()
+  await page.getByRole('button', { name: 'Conferir resposta' }).click()
+  await expect(page.getByText('Correto. A escala calculada no treino', { exact: false })).toBeVisible()
+  await visit(page, 'Laboratório')
+  await expect(page.getByRole('button', { name: 'Registrar consentimento' })).toBeDisabled()
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Registrar consentimento' }).click()
+  await page.getByRole('button', { name: 'Iniciar tarefa' }).click()
+  await expect(page.getByRole('button', { name: 'Registrar respostas' })).toBeDisabled()
+
+  for (const [index, answer] of [2, 3, 1, 4].entries()) {
+    await page.getByRole('group', { name: 'Sequência ' + (index + 1) })
+      .getByRole('radio', { name: String(answer), exact: true }).check()
+  }
+  await page.getByRole('button', { name: 'Registrar respostas' }).click()
+  await expect(page.getByText('4 de 4 respostas exatas')).toBeVisible()
+  await page.reload()
+  await page.getByText('4 de 4 respostas exatas').click()
+  await expect(page.getByText('Observação descritiva em demonstração sintética')).toBeVisible()
+  await page.getByText('Conferir a pontuação por sequência', { exact: true }).click()
+  await expect(page.getByText('Resposta 2 · Esperado 2 · Exata')).toBeVisible()
+  await expect(page.getByText('Sem estimativa de erro de medida.', { exact: false })).toBeVisible()
+
+  await visit(page, 'Privacidade')
+  await page.getByRole('button', { name: 'Revogar consentimento' }).click()
+  await expect(page.getByText('Sem consentimento ativo.')).toBeVisible()
+  const saved = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Exportar JSON' }).click()
+  const download = await saved
+  const exported = JSON.parse(await readFile(await download.path(), 'utf8'))
+  expect(exported.runs).toHaveLength(1)
+  expect(exported.runs[0].exact_count).toBe(4)
+  expect(exported.consent_events.map((entry: { action: string }) => entry.action)).toEqual(['aceito', 'revogado'])
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir registros locais' }).click()
+  await expect(page.getByText('Registros locais excluídos.')).toBeVisible()
+  await visit(page, 'Laboratório')
+  await expect(page.getByText('As execuções concluídas aparecerão aqui.')).toBeVisible()
+})
+
+test('compara baselines do DCHIM em uma série sintética', async ({ page }) => {
+  test.setTimeout(65_000)
+  await page.goto('/')
+  await visit(page, 'Comparação de modelos')
+  await expect(page.getByRole('heading', { name: 'Série sintética' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Média gaussiana' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Contexto gaussiano' })).toBeVisible()
+  const lag = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Contexto e defasagem' }) })
+  await expect(lag.getByText('Log densidade média')).toBeVisible()
+  await lag.getByText('Parâmetros e diagnóstico').click()
+  await expect(lag.getByText('Defasagem padronizada')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Estabilidade preditiva' })).toBeVisible()
+  await page.getByText('Instantes 120 a 159', { exact: false }).click()
+  await expect(page.getByText(/RMSE.*Cobertura/).first()).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar experimento de estados' }).click()
+  await expect(page.getByText('Filtro de estados', { exact: true })).toBeVisible()
+  await expect(page.getByText('Erro do estado simulado')).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar ajuste bayesiano' }).click()
+  await expect(page.getByText('Modelo com dinâmica estimada')).toBeVisible()
+  await page.getByRole('button', { name: 'Executar demonstração psicométrica' }).click()
+  await expect(page.getByText('IRT de dois parâmetros e análise de itens', { exact: true })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('O banco sintético sem variação gerou abstenção por falta de suporte.')).toBeVisible()
+  await page.getByRole('button', { name: 'Executar ensaio politômico' }).click()
+  await page.getByText('Modelo de respostas graduadas (GRM) · Semente 47', { exact: true }).click()
+  await expect(page.getByRole('img', { name: /Probabilidade das categorias/ })).toBeVisible()
+  const viewport = page.viewportSize()!
+  await page.setViewportSize({ width: 320, height: viewport.height })
+  const probabilities = page.getByRole('table', { name: 'Probabilidades e informação do item em três pontos' })
+  expect(await probabilities.evaluate((table) => {
+    const panel = table.closest('.panel')!
+    return table.scrollWidth <= table.clientWidth &&
+      table.getBoundingClientRect().right <= panel.getBoundingClientRect().right
+  })).toBe(true)
+  await page.setViewportSize(viewport)
+  await page.getByRole('button', { name: 'Consultar modelo integrado' }).click()
+  await page.getByText('Sem suporte contextual', { exact: true }).click()
+  await expect(page.getByText('Semente 19 · Abstenção', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})
+
+test('consulta as revisões temporais das anotações do Atlas', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Human Identity Atlas')
+  await page.getByText('Grafo temporal sintético').click()
+  await page.getByRole('button', { name: 'Consultar recorte' }).click()
+  await expect(page.getByText('Hábitos e rotinas ↔ Bem-estar mental')).toBeVisible()
+  await page.getByLabel('Conhecido até o instante').fill('160')
+  await page.getByRole('button', { name: 'Consultar recorte' }).click()
+  await expect(page.getByText('Nenhuma anotação vigente neste recorte.')).toBeVisible()
+  await page.getByLabel('Conhecido até o instante').fill('170')
+  await page.getByRole('button', { name: 'Consultar recorte' }).click()
+  await expect(page.getByText('Sono e repouso ↔ Bem-estar mental')).toBeVisible()
+})
+
+test('importa somente com consentimento por fonte e permite revogar', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Observações digitais')
+  await page.getByLabel('Origem').selectOption('arquivo_txt')
+  const text = 'Lua azul, lua serena.'
+  await page.getByLabel('Arquivo TXT em UTF-8').setInputFiles({
+    name: 'sintetico.txt', mimeType: 'text/plain', buffer: Buffer.from(text),
+  })
+  await page.getByLabel('Contexto declarado').selectOption('estudo')
+  const submit = page.getByRole('button', { name: 'Registrar observação' })
+  await expect(submit).toBeDisabled()
+  await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
+  await submit.click()
+  await expect(page.getByText('Contexto Estudo.')).toBeVisible()
+  await expect(page.getByText(text, { exact: true })).toHaveCount(0)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Revogar fonte' }).click()
+  await expect(page.getByText('Consentimento revogado em', { exact: false })).toBeVisible()
+  await expect(page.getByText('Contexto Estudo.')).toHaveCount(0)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir fonte' }).click()
+  await expect(page.getByText('Nenhuma fonte registrada.')).toBeVisible()
+})
+
+test('registra, revisa e exclui uma investigação pessoal sintética', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByLabel('Apelido').fill('Perfil de teste')
+  const consent = page.getByRole('button', { name: 'Confirmar cadastro e consentimento' })
+  await expect(consent).toBeDisabled()
+  await page.getByRole('checkbox', { name: 'Aceito o registro local da pesquisa pessoal' }).check()
+  await consent.click()
+  await page.getByLabel('Título da sessão').fill('Avaliação planejada de teste')
+  await page.getByRole('combobox', { name: 'Tipo de sessão' }).selectOption('avaliacao')
+  await page.getByRole('button', { name: 'Planejar sessão' }).click()
+  await expect(page.getByText('Aguarda autorização de aplicação', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Encerrar sessão' })).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Atividade', exact: true }).selectOption('trajetoria')
+  await page.getByRole('combobox', { name: 'Contexto', exact: true }).selectOption('estudo')
+  await page.getByLabel('Meu registro').fill('Narrativa sintética para testar o diário.')
+  await page.getByRole('button', { name: 'Salvar registro' }).click()
+  await expect(page.getByText('1 registro local.', { exact: false })).toBeVisible()
+  await page.locator('summary').filter({ hasText: 'Entrevista autobiográfica' }).click()
+  await expect(page.getByText('Narrativa sintética para testar o diário.')).toBeVisible()
+
+  await visit(page, 'Human Identity Atlas')
+  await page.getByLabel('Buscar característica ou identificador').fill('rdoc-agencia')
+  await page.getByRole('combobox', { name: 'Característica', exact: true }).selectOption('rdoc-agencia')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByRole('combobox', { name: 'Registro local', exact: true }).selectOption('0')
+  await page.getByRole('combobox', { name: 'Interpretação declarada' }).selectOption('contraria')
+  await page.getByRole('checkbox', { name: 'Autorizo este vínculo local' }).check()
+  await page.getByRole('button', { name: 'Vincular registro' }).click()
+  await expect(page.getByRole('listitem').filter({ hasText: 'Contrária na opinião do participante' })).toBeVisible()
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await expect(page.getByText('1 vínculo(s) · 1 discordância(s)', { exact: false })).toBeVisible()
+  await page.getByText('Planejar pelo dossiê', { exact: true }).click()
+  await page.getByRole('button', { name: 'Propor etapa' }).click()
+  await expect(page.getByText('1 registro(s) marcado(s) como contrário(s)', { exact: false })).toBeVisible()
+  await expect(page.getByText('Há registros contrários ou inconclusivos', { exact: false })).toBeVisible()
+  await visit(page, 'Pesquisa pessoal')
+
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Revogar pesquisa pessoal' }).click()
+  await expect(page.getByRole('heading', { name: 'Renovar consentimento' })).toBeVisible()
+  const waitForDownload = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Exportar dados locais' }).click()
+  const download = await waitForDownload
+  const data = JSON.parse(await readFile(await download.path(), 'utf8'))
+  expect(data.personal_research.entries).toHaveLength(1)
+  expect(data.evidence_links).toHaveLength(1)
+  expect(data.personal_research.sessions[0].status).toBe('aguarda_autorizacao')
+  expect(data.personal_research.profile.active).toBe(false)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir pesquisa pessoal' }).click()
+  await expect(page.getByRole('heading', { name: 'Cadastro local' })).toBeVisible()
+})
+
+test('propõe e permite interromper uma etapa sem inferir características', async ({ page, request, baseURL }) => {
+  expect((await request.delete('/api/data', { headers: { Origin: baseURL! } })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByLabel('Apelido').fill('Planejamento sintético')
+  await page.getByRole('checkbox', { name: 'Aceito o registro local da pesquisa pessoal' }).check()
+  await page.getByRole('button', { name: 'Confirmar cadastro e consentimento' }).click()
+  await page.getByText('Planejamento individual pelo histórico', { exact: true }).click()
+  await page.getByLabel('Prioridade declarada').selectOption('experimento')
+  await page.getByRole('button', { name: 'Propor etapa' }).click()
+  await expect(page.getByText('Proposta · Experimento', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Recusar proposta' }).click()
+  await expect(page.getByText('Proposta recusada.')).toBeVisible()
+  await page.getByRole('button', { name: 'Propor etapa' }).click()
+  await page.getByRole('button', { name: 'Preparar sessão' }).click()
+  await expect(page.getByLabel('Tipo de sessão')).toHaveValue('experimento')
+  await page.getByLabel('Título da sessão').fill('Experimento sintético')
+  await page.getByRole('button', { name: 'Planejar sessão' }).click()
+  await page.getByRole('button', { name: 'Interromper sessão' }).click()
+  await expect(page.getByRole('button', { name: 'Interromper sessão' })).toHaveCount(0)
+})
+
+test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Registro de instrumentos')
+  await page.getByRole('button', { name: 'Consultar revisão de curadoria' }).click()
+  await page.getByLabel('Fila de decisões humanas').selectOption('digital')
+  const hexaco = page.getByText('HEXACO-PI-R · 60 itens', { exact: true })
+  const record = page.locator('details').filter({ has: hexaco })
+  await hexaco.click()
+  await expect(record.getByRole('heading', { name: 'Aplicação bloqueada' })).toBeVisible()
+  await expect(record.getByText('Revisão crítica v1.0.0', { exact: false })).toBeVisible()
+  const whoqol = page.getByText('WHOQOL-BREF · português brasileiro', { exact: true })
+  const dossier = page.locator('details').filter({ has: whoqol })
+  await whoqol.click()
+  await expect(dossier.getByText('10.1590/S0034-89102000000200012', { exact: false })).toBeVisible()
+  await expect(dossier.getByText('Equivalência digital', { exact: true })).toBeVisible()
+})
+
+test('expõe sensibilidade e intervalos completos do ensaio multivariado', async ({ page }) => {
+  // A primeira consulta calcula as grades no binário de depuração do servidor.
+  test.setTimeout(55000)
+  await page.goto('/')
+  await visit(page, 'Comparação de modelos')
+  await page.getByRole('button', { name: 'Consultar experimento multidimensional' }).click()
+  const alternative = page.getByText('Ruído de processo independente', { exact: true })
+  await expect(alternative).toBeVisible({ timeout: 42000 })
+  await alternative.click()
+  const fit = page.locator('details').filter({ has: alternative })
+  await expect(fit.getByText('Intervalos marginais de 90% no último vetor')).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar experimento multinível' }).click()
+  await expect(page.getByText('Compartilhamento com prior mais amplo')).toBeVisible()
+})
+
+test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ page, request, baseURL }) => {
+  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
+  expect(reset.status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Observações digitais')
+  await page.getByRole('combobox', { name: 'Origem' }).selectOption('arquivo_json')
+  await page.getByLabel('Arquivo JSON em UTF-8').setInputFiles({
+    name: 'sintetico.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify([{ texto: 'Marca sintética isolada' }, { texto: 'isolada!' }])),
+  })
+  await page.getByRole('combobox', { name: 'Tema declarado' }).selectOption('aprendizagem')
+  await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
+  await page.getByRole('button', { name: 'Registrar observação' }).click()
+  await expect(page.getByRole('heading', { name: 'Recorrência de temas declarados' })).toBeVisible()
+  await expect(page.getByText('Aprendizagem · 1 dia(s)', { exact: false })).toBeVisible()
+  await expect(page.getByText('Formas por palavra')).toBeVisible()
+  await expect(page.getByText('4 palavras nas fontes disponíveis', { exact: false })).toBeVisible()
+  await page.getByRole('combobox', { name: 'Filtrar histórico por contexto' }).selectOption('estudo')
+  await expect(page.getByText('Sem registros para este contexto.')).toBeVisible()
+  const exported = await request.get('/api/export')
+  const data = await exported.json()
+  expect(data.digital_sources[0].document_units).toBe(2)
+  expect(data.digital_sources[0].punctuation_marks).toBe(1)
+  expect(data.digital_sources[0].paragraph_blocks).toBe(1)
+  expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
+})
+
+test('compara escolhas de planejamento e abstenção na calibração', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Planejamento adaptativo')
+  await expect(page.getByText('Observação repetida', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Recusar plano' }).click()
+  await expect(page.getByText('Plano sintético recusado.')).toBeVisible()
+  await page.getByRole('combobox', { name: 'Preferência e orçamento' }).selectOption('preferencia_b')
+  await expect(page.getByText('Experimento de alternância', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Aceitar plano sintético' }).click()
+  await page.getByRole('button', { name: 'Interromper ensaio' }).click()
+  await expect(page.getByText('Ensaio interrompido a pedido do participante.')).toBeVisible()
+  await page.getByRole('combobox', { name: 'Preferência e orçamento' }).selectOption('tempo_insuficiente')
+  await expect(page.getByText('Nenhuma atividade elegível', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Executar comparação adaptativa sintética' }).click()
+  const seedLabel = page.getByText('Simulação com 192 pessoas · Semente 47', { exact: true })
+  const seedResult = page.locator('details').filter({ has: seedLabel })
+  await seedLabel.click()
+  await expect(seedResult.getByText('Adaptativa por informação de Fisher', { exact: true })).toBeVisible()
+  await expect(seedResult.getByText('Fixa com 15 itens', { exact: true })).toBeVisible()
+  await seedResult.getByText('Compromissos entre esforço, exposição e cobertura', { exact: true }).click()
+  await expect(seedResult.getByText(/Fixa com 15 itens · (Na fronteira observada|Superada por outra estratégia)/)).toBeVisible()
+  await visit(page, 'Comparação de modelos')
+  await page.getByRole('button', { name: 'Consultar diagnóstico de calibração' }).click()
+  await expect(page.getByText('Postos da calibração em cinco classes', { exact: false })).toBeVisible()
+  await page.getByText('Sem variação contextual', { exact: true }).click()
+  await expect(page.getByText('Abstenção por falta de variação contextual', { exact: false })).toHaveCount(8)
+  await page.getByRole('button', { name: 'Consultar transições contextuais' }).click()
+  await page.getByText('Contexto sem suporte', { exact: true }).click()
+  await expect(page.getByText('Abstenção por suporte insuficiente', { exact: false })).toHaveCount(6)
+})
+
+test('importa um resultado externo com origem declarada e permite exclusão', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByLabel('Arquivo de resultado JSON').setInputFiles({
+    name: 'resultado-sintetico.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+      instrument: 'Instrumento sintético', edition: 'teste', measure: 'Contagem', reported_value: 3,
+      unit: 'unidades', assessed_on: '2026-02-02', professional_reference: 'Referência sintética',
+    })),
+  })
+  await page.getByRole('checkbox', { name: 'Autorizo o armazenamento local cifrado deste resultado' }).check()
+  await page.getByRole('button', { name: 'Importar resultado', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Instrumento sintético · teste' })).toBeVisible()
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Excluir resultado' }).click()
+  await expect(page.getByRole('heading', { name: 'Instrumento sintético · teste' })).toHaveCount(0)
+})
+
+test('personaliza profundidade e retoma uma avaliação modular', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await expect(page.getByRole('link', { name: 'Abrir pesquisa pessoal e consentimento' })).toBeVisible()
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.reload()
+  const library = page.getByText('Biblioteca de protocolos originais', { exact: true })
+  await library.click()
+  await page.getByLabel('Nível mínimo do protocolo').selectOption('3')
+  await page.getByText('Contrastar ação e interpretação de um episódio', { exact: true }).click()
+  const protocol = page.getByRole('link', { name: 'Abrir característica no Atlas', exact: true })
+  await expect(protocol).toHaveAttribute('href', '#atlas?caracteristica=reese21-tempo-e-lugar')
+  await library.click()
+  const scope = 'rdoc-controle-cognitivo'
+  const source = '34c90633-e333-4d16-8a09-bdd36a62fcad'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação descritiva sintética para o Atlas.' },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: source, method: 'dpe', direction: 'relacionada', accepted: true,
+  } })).status()).toBe(204)
+  await page.getByLabel('Foco do planejamento').selectOption(scope)
+  await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
+  await page.getByLabel('Tempo por sessão em minutos').fill('12')
+  await page.getByLabel('Fuso do orçamento diário').selectOption('-180')
+  await page.getByLabel('Fuso horário IANA').fill('America/Sao_Paulo')
+  await page.getByLabel('Meta futura de erro-padrão').fill('0.4')
+  await page.getByLabel('Limite futuro de questões').fill('24')
+  await page.getByRole('checkbox', { name: 'Observação descritiva' }).uncheck()
+  await page.getByLabel('Temporalidade').selectOption('longitudinal')
+  await page.getByLabel('Intervalo mínimo em dias').fill('14')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório HIRS Essential' })).toBeVisible()
+  await page.getByRole('button', { name: /Iniciar Delimitar objetivo/ }).click()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Concluir atividade' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await page.getByLabel('Tempo utilizado em minutos').fill('4')
+  await page.getByRole('button', { name: 'Concluir atividade' }).click()
+  await expect(page.getByText(/1 de 1 protocolos/)).toBeVisible()
+  await expect(page.getByText(/Restam 8 min na sessão/)).toBeVisible()
+  await expect(page.getByText(/5 min estimados · 4 min realizados/)).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir nova sessão' }).click()
+  await expect(page.getByText(/Restam 12 min na sessão/)).toBeVisible()
+  await page.getByRole('button', { name: 'Selecionar próximo nível' }).click()
+  await expect(page.getByLabel('Perfil de profundidade')).toHaveValue('2')
+  await expect(page.getByLabel('Intervalo mínimo em dias')).toHaveValue('14')
+  await expect(page.getByRole('checkbox', { name: 'Observação descritiva' })).not.toBeChecked()
+  await expect(page.getByLabel('Tempo por sessão em minutos')).toHaveValue('12')
+  await page.getByLabel('Área para personalizar').selectOption(scope)
+  await page.getByLabel('Profundidade da área').selectOption('4')
+  await page.getByLabel('Tempo diário em minutos').fill('50')
+  await page.getByLabel('Orçamento diário de esforço').fill('8')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep' })).toBeVisible()
+  await page.getByText('Cobertura por nível e macrodomínio', { exact: true }).click()
+  await page.getByLabel('Nível da cobertura').selectOption('all')
+  await expect(page.getByText(/50 macrodomínios\. Áreas/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Temporalidade e discordâncias' })).toBeVisible()
+  const response = await request.get('/api/personal/hmaa?scope=' + scope)
+  const settings = (await response.json()).settings
+  expect(settings.temporality).toEqual({ mode: 'longitudinal', interval_days: 14 })
+  expect(settings.time_zone).toBe('America/Sao_Paulo')
+  expect(settings.utc_offset_minutes).toBe(-180)
+  expect(settings.target_standard_error).toBe(0.4)
+  expect(settings.max_questions).toBe(24)
+  await page.getByRole('link', { name: 'Inibição de resposta (RDoC)', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue('rdoc-inibicao-resposta')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Área para personalizar').selectOption(scope)
+  await expect(page.getByRole('button', { name: /Iniciar Delimitar objetivo/ })).toHaveCount(0)
+  await page.getByLabel('Profundidade da área').selectOption('0')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Relatório de área desativada' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})
+
+async function verifyWidths(page: Page, check: () => Promise<void>) {
+  const viewport = page.viewportSize()!
+  for (const font of ['', 'DejaVu Sans, sans-serif']) {
+    await page.evaluate((family) => {
+      document.documentElement.style.fontFamily = family
+      document.documentElement.style.setProperty('--serif', family)
+    }, font)
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: viewport.height })
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
+        document.documentElement.clientWidth), { message: `a página deve caber em ${width} px com ${font || 'a fonte padrão'}` }).toBeLessThanOrEqual(0)
+      const exit = await page.getByRole('button', { name: 'Sair', exact: true }).boundingBox()
+      expect(exit).not.toBeNull()
+      expect(exit!.x + exit!.width).toBeLessThanOrEqual(width + 0.5)
+      await check()
+    }
+  }
+  await page.evaluate(() => {
+    document.documentElement.style.removeProperty('font-family')
+    document.documentElement.style.removeProperty('--serif')
+  })
+  await page.setViewportSize(viewport)
+}
+
+test('mantém Atlas, catálogo e Academy acessíveis em telas estreitas com textos longos', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Human Identity Atlas')
+  const buscar = page.getByRole('searchbox', { name: 'Buscar macrodomínios' })
+  const text = 'Característica de investigação longitudinal em contextos alternados '.repeat(5).trim()
+  await buscar.fill(text)
+  await verifyWidths(page, async () => { await expect(buscar).toHaveValue(text) })
+  await visit(page, 'Registro de instrumentos')
+  await verifyWidths(page, async () => {
+    await expect(page.getByRole('heading', { name: 'Índice de Bem-Estar da OMS (WHO-5)' })).toBeVisible()
+  })
+  await visit(page, 'HIRS Academy')
+  await verifyWidths(page, async () => {
+    await expect(page.getByRole('heading', { level: 1, name: 'HIRS Academy' })).toBeVisible()
+  })
+})
+
+test('mantém o laboratório multidimensional utilizável em três larguras', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.goto('/')
+  await visit(page, 'Comparação de modelos')
+  await page.getByRole('button', { name: 'Executar ensaios multidimensionais' }).click()
+  const calibration = page.getByText('Calibração MIRT · semente 37', { exact: true })
+  await expect(calibration).toBeVisible({ timeout: 30_000 })
+  await calibration.click()
+  const table = page.getByRole('table', { name: 'Interceptos e cargas estimadas' })
+  await expect(table).toBeVisible()
+  await verifyWidths(page, async () => {
+    expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+  })
+  const optimizationLabel = page.getByText('Reserva de cotas e fronteira de Pareto', { exact: true })
+  await optimizationLabel.click()
+  const optimization = page.locator('details').filter({ has: optimizationLabel }).last()
+  const bank = optimization.getByText('Banco de referência · semente 37', { exact: true })
+  await bank.click()
+  const robust = optimization.locator('details').filter({
+    has: page.getByText('Banco de referência · semente 37', { exact: true }),
+  }).last()
+  await expect(robust.getByText('14 itens', { exact: true })).toBeVisible()
+  await expect(robust.getByText(/pelo menos 34 itens por eixo/)).toBeVisible()
+  await verifyWidths(page, async () => { await expect(robust).toBeVisible() })
+  const label = page.getByText('Normal correlacionada · banco distribuído · semente 80015 · 19 pontos por eixo', { exact: true })
+  const scenario = page.locator('details').filter({ has: label })
+  await label.click()
+  const policy = page.getByText('Ganho esperado de informação', { exact: true })
+  const results = scenario.locator('details').filter({ has: policy })
+  await results.getByText('Ganho esperado de informação', { exact: true }).click()
+  await expect(results.getByText('Extremidades', { exact: true })).toBeVisible()
+})
+
+test('salva e retoma roteiro e consulta o grafo sem divulgar a narrativa', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('reese-coerencia')
+  await page.getByLabel('Tempo diário em minutos').fill('95')
+  await page.getByLabel('Orçamento diário de esforço').fill('10')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Contrastar ação e interpretação/ }).click()
+  const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+  await guide.getByLabel('Contexto do roteiro').selectOption('cotidiano')
+  const responses = guide.getByRole('textbox')
+  await responses.nth(0).fill('Episódio sintético. ' + 'observacaodescricional'.repeat(24))
+  await guide.getByRole('checkbox').check()
+  await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
+  await page.reload()
+  await expect(guide.getByRole('button', { name: 'Salvar rascunho' })).toBeDisabled()
+  await expect(responses.nth(0)).toHaveValue(/Episódio sintético/)
+  await verifyWidths(page, async () => { await expect(guide).toBeVisible() })
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await responses.nth(1).fill('Ação sintética observada.')
+  await responses.nth(2).fill('Inferência provisória de demonstração.')
+  await guide.getByRole('checkbox').check()
+  await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+  await guide.getByRole('button', { name: 'Concluir roteiro salvo' }).click()
+  await expect(guide).toHaveCount(0)
+  await page.goto('/#atlas?caracteristica=reese21-tempo-e-lugar')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  await expect(page.getByText(/Inferência provisória de demonstração/)).toHaveCount(0)
+  await verifyWidths(page, async () => {
+    await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  })
+})
+
+test('retoma experimento de memória e abre suas evidências no Atlas', async ({ page, request, baseURL }) => {
+  test.setTimeout(60_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
+  })
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('rdoc23-espacial')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Recuperar três posições/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  const trial = async () => {
+    await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    for (const i of [1, 2, 3]) await experiment.getByRole('button', { name: 'Posição ' + i, exact: true }).click()
+  }
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByLabel('Tipo de dispositivo').selectOption('celular')
+  await experiment.getByRole('checkbox').check()
+  await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await expect(experiment.getByText(/1 interrupção/)).toBeVisible()
+  await trial()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
+  await page.reload()
+  await expect(experiment.getByText('1 de 4 tentativas registradas.', { exact: false })).toBeVisible()
+  await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await experiment.getByRole('checkbox').check()
+  for (let index = 0; index < 3; index++) await trial()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByText(/Recuperar três posições visuais · /).click()
+  await expect(page.getByText(/12 posições em ordem/)).toBeVisible()
+  await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  await page.getByText('Cobertura científica por classe', { exact: true }).click()
+  await page.getByLabel('Macrodomínio da cobertura').selectOption('macro-17')
+  await verifyWidths(page, async () => {
+    await expect(page.getByText('Capacidades cognitivas', { exact: true })).toBeVisible()
+  })
+})
+
+test('registra latência do navegador, omissão e revogação do rascunho', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('rdoc23-atencao')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Responder ao sinal visual/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+  await experiment.getByRole('checkbox').check()
+  await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  const stimulus = experiment.locator('.cognitive-cue')
+  await expect(stimulus).toBeVisible()
+  const side = await stimulus.getAttribute('aria-label')
+  await page.evaluate(() => new Promise<void>((resolve) => setTimeout(resolve, 160)))
+  await page.keyboard.press(side === 'Esquerda' ? 'ArrowLeft' : 'ArrowRight')
+  await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+  await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(experiment.getByText(/2 de 8 tentativas/)).toBeVisible({ timeout: 6_000 })
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  const state = await (await request.get('/api/personal/hmaa?scope=rdoc23-atencao')).json()
+  const observation = JSON.parse(state.running.draft.answers.observacao_experimental)
+  const [response, omission] = observation.block.trials
+  expect(response.input).toBe('teclado')
+  expect(response.latency_ms).toBeGreaterThan(0)
+  expect(response.latency_ms).toBeLessThanOrEqual(2000)
+  expect(response.frame_ms).toBeGreaterThan(0)
+  expect(omission.latency_ms).toBeNull()
+  expect(omission.choice).toBeNull()
+  expect((await request.post('/api/personal/revoke', { headers, data: {} })).status()).toBe(204)
+  expect((await (await request.get('/api/export')).json()).assessment.drafts).toEqual([])
+})
+
+test('registra detecção visual com marcas de software, consentimento e exclusão', async ({ page, request, baseURL }) => {
+  test.setTimeout(60_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
+  })
+  await page.goto('/')
+  await visit(page, 'Avaliações modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('deteccao-de-sinais')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Identificar um triângulo/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  const start = experiment.getByRole('button', { name: 'Iniciar tentativa' })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  await start.click()
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
+  })
+  await expect(experiment.getByText(/1 interrupção/)).toBeVisible()
+  await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
+  for (let index = 0; index < 8; index++) {
+    await start.click()
+    const response = experiment.getByRole('button', { name: index < 4 ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
+    await response.waitFor()
+    if (index === 7) {
+      await expect(experiment.getByText(/8 de 8 tentativas/)).toBeVisible({ timeout: 6500 })
+    } else {
+      // Playwright's poll and the app's two frames exercise elapsed clock logic using synthetic input.
+      await expect(async () => {
+        if (await experiment.getByText('Quanta confiança você tem na resposta?').isVisible()) return
+        await response.click({ timeout: 300 })
+        await expect(experiment.getByText('Quanta confiança você tem na resposta?')).toBeVisible({ timeout: 200 })
+      }).toPass({ timeout: 1500 })
+      await experiment.getByRole('button', { name: index === 0 ? 'Média' : 'Prefiro pular' }).click()
+    }
+    if (index === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  const { draft, summary } = entry.experiment
+  expect(summary.omissions).toBe(1)
+  expect(summary.detection).toMatchObject({ hits: 4, correct_rejections: 3, confidence_responses: 1 })
+  expect(draft.interruption_events[0].reason).toBe('pagina_oculta')
+  expect(draft.block.trials[0].response_ms).toBeGreaterThan(draft.block.trials[0].onset_ms)
+  await visit(page, 'Pesquisa pessoal')
+  await page.getByText(/Identificar um triângulo entre formas · /).click()
+  await expect(page.getByText(/4 detecções/)).toBeVisible()
+  await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  const evidence = await (await request.get('/api/personal/evidence/hirs24-deteccao-resposta')).json()
+  expect(evidence.links).toEqual([])
+})
+
+test('integra a tarefa original de palavras às seis perspectivas do Atlas', async ({ page, request, baseURL }) => {
+  test.setTimeout(65_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
+  })
+  await page.goto('/#atlas?caracteristica=verbal-serie&perspectiva=processual')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByRole('link', { name: 'Recuperar três palavras em ordem' }).click()
+  const protocol = page.locator('details.panel').filter({ has: page.locator('summary', { hasText: 'Recuperar três palavras em ordem' }) })
+  await expect(protocol.getByText('Critério de conclusão')).toBeVisible()
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('baddeley-manutencao-verbal')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  for (let i = 0; i < 4; i++) {
+    await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    for (const word of ['ponte', 'nuvem', 'vela']) {
+      await experiment.getByRole('button', { name: word, exact: true }).click()
+    }
+    if (i === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 4 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.summary.exact).toBe(12)
+  expect(entry.experiment.draft.block.trials[0].option_order).toHaveLength(9)
+  await page.goto('/#atlas?caracteristica=verbal-serie')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const view = page.getByLabel('Perspectiva científica')
+  for (const [id, title] of [
+    ['estrutural', 'Estrutural'], ['processual', 'Processual'], ['comportamental', 'Comportamental'],
+    ['contextual', 'Contextual'], ['temporal', 'Temporal'], ['integrativa', 'Integrativa'],
+  ]) {
+    await view.selectOption(id)
+    await expect(page.getByRole('region', { name: title, exact: true })).toBeVisible()
+  }
+  await view.selectOption('comportamental')
+  const section = page.getByRole('region', { name: 'Comportamental', exact: true })
+  const observation = section.getByRole('listitem').filter({ hasText: 'Caderno ou entrevista' })
+  await expect(observation.getByText('Experimento original', { exact: true })).toBeVisible()
+  await verifyWidths(page, async () => { await expect(section).toBeVisible() })
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  const dossier = await (await request.get('/api/personal/evidence/verbal-serie')).json()
+  expect(dossier.atlas_evidence.observations).toEqual([])
+})
+
+const participantJourneys = [
+  { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
+  { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },
+  { name: 'Advanced', protocol: 'Contrastar ação e interpretação de um episódio', node: 'reese21-tempo-e-lugar' },
+  { name: 'Deep', protocol: 'Conservar confiança e resultado antes de revisar', node: 'hirs25-pares-confianca-acerto' },
+  { name: 'Ultra', protocol: 'Registrar duas leituras de um episódio', node: 'hirs25-episodio-vinculo-eu' },
+]
+
+for (const [index, journey] of participantJourneys.entries()) {
+  const level = String(index + 1)
+  test(`percorre a investigação e o Atlas no HIRS ${journey.name}`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Minha investigação', exact: true })).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('main')).toBeFocused()
+    await visit(page, 'Biblioteca de atividades')
+    await page.getByLabel('Nível mínimo do protocolo').selectOption(level)
+    await page.getByText(journey.protocol, { exact: true }).click()
+    await page.getByRole('link', { name: 'Preparar atividade' }).click()
+    await page.getByRole('link', { name: 'Abrir pesquisa pessoal e consentimento' }).click()
+    await page.getByLabel('Apelido').fill('Perfil sintético de usabilidade')
+    await page.getByLabel('Aceito o registro local da pesquisa pessoal').check()
+    await page.getByRole('button', { name: 'Confirmar cadastro e consentimento' }).click()
+    await expect(page.getByRole('heading', { name: 'Novo registro' })).toBeVisible()
+    await page.getByRole('link', { name: 'Voltar ao meu plano' }).click()
+    await page.getByLabel('Perfil de profundidade').selectOption(level)
+    await expect(page.getByLabel('Foco do planejamento')).not.toHaveValue('')
+    await page.getByLabel('Tempo diário em minutos').fill('95')
+    await page.getByLabel('Orçamento diário de esforço').fill('10')
+    await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+    if (index === 0) {
+      await openPage(page, 'Visão geral')
+      await page.getByRole('link', { name: 'Ver atividade no plano' }).click()
+      await expect(page.getByRole('heading', { name: 'Plano de atividades' })).toBeFocused()
+    }
+    await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
+    const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+    await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
+    for (const textbox of await guide.getByRole('textbox').all()) await textbox.fill('Observação sintética de usabilidade.')
+    await guide.getByRole('checkbox').check()
+    await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+    await guide.getByRole('button', { name: 'Concluir roteiro salvo' }).click()
+    await expect(page.getByRole('heading', { name: `Relatório HIRS ${journey.name}` })).toBeVisible()
+    await visit(page, 'Histórico e acompanhamento')
+    await expect(page.getByText(journey.protocol, { exact: false })).toBeVisible()
+    await openPage(page, 'Visão geral')
+    await expect(page.getByRole('heading', { name: `HIRS ${journey.name}`, exact: true })).toBeVisible()
+    await page.getByRole('heading', { name: 'Evidências recentes' }).locator('..').getByRole('link').first().click()
+    await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
+    await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+    await expect(page.getByText('Grafo científico da característica', { exact: true })).toBeVisible()
+    await page.getByText('Relatórios sintéticos de demonstração', { exact: true }).click()
+    await page.getByLabel('Nível do relatório de demonstração').selectOption(level)
+    await expect(page.getByRole('heading', { name: `HIRS ${journey.name} · demonstração sintética` })).toBeVisible()
+    await verifyWidths(page, async () => {
+      await expect(page.getByLabel('Nível do relatório de demonstração')).toBeVisible()
+    })
+  })
+}
+
+test('mantém o painel à vista e oferece navegação compacta com teclado', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  const mobile = page.getByRole('navigation', { name: 'Navegação móvel' })
+  const main = page.getByRole('main')
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [844, 390]]) {
+    await page.setViewportSize({ width, height })
+    await expect(mobile).toBeVisible()
+    const rect = (await main.boundingBox())!
+    expect(rect.y).toBeLessThanOrEqual(90)
+    expect(rect.y).toBeGreaterThanOrEqual(0)
+    expect((await page.getByRole('heading', { name: 'Minha investigação' }).boundingBox())!.y).toBeLessThan(height / 2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    for (const name of ['Início', 'Investigar', 'Atlas', 'Histórico', 'Mais']) {
+      const item = mobile.getByRole(name === 'Mais' ? 'button' : 'link', { name, exact: true })
+      const box = (await item.boundingBox())!
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.y + box.height).toBeLessThanOrEqual(height + 1)
+    }
+  }
+
+  await page.setViewportSize({ width: 320, height: 568 })
+  const header = page.getByRole('banner')
+  await header.locator('.topbar-title').evaluate((brand) => {
+    brand.style.fontFamily = 'DejaVu Sans, sans-serif'
+    brand.style.fontSize = '2rem'
+  })
+  expect((await main.boundingBox())!.y).toBeLessThanOrEqual(90)
+  const exit = (await header.getByRole('button', { name: 'Sair', exact: true }).boundingBox())!
+  expect(exit.x + exit.width).toBeLessThanOrEqual(320)
+  await header.locator('.topbar-title').evaluate((brand) => {
+    brand.style.removeProperty('font-family')
+    brand.style.removeProperty('font-size')
+  })
+
+  const more = mobile.getByRole('button', { name: 'Mais', exact: true })
+  const contrast = await mobile.evaluate((bar) => {
+    function luminance(color: string) {
+      const values = color.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(Number).map((value) => {
+        const channel = value / 255
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4
+      })
+      return .2126 * values[0] + .7152 * values[1] + .0722 * values[2]
+    }
+    return Array.from(bar.querySelectorAll('a, button')).map((item) => {
+      const style = getComputedStyle(item)
+      const background = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(bar).backgroundColor : style.backgroundColor
+      const foreground = luminance(style.color)
+      const behind = luminance(background)
+      return (Math.max(foreground, behind) + .05) / (Math.min(foreground, behind) + .05)
+    })
+  })
+  expect(Math.min(...contrast)).toBeGreaterThanOrEqual(4.5)
+  await more.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Mais áreas' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Fechar menu' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(dialog.getByRole('link', { name: 'Pesquisa pessoal' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+  await expect(more).toBeFocused()
+  await visit(page, 'Privacidade')
+  await expect(main).toBeFocused()
+
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  const desktop = page.getByRole('navigation', { name: 'Navegação principal' })
+  await expect(desktop).toBeVisible()
+  const original = (await page.locator('.workspace').boundingBox())!.width
+  await page.getByRole('button', { name: 'Recolher menu lateral' }).click()
+  await expect(page.getByRole('button', { name: 'Expandir menu lateral' })).toHaveAttribute('aria-expanded', 'false')
+  expect((await page.locator('.workspace').boundingBox())!.width - original).toBeGreaterThan(100)
+  await visit(page, 'Human Identity Atlas')
+  await page.getByRole('button', { name: 'Expandir menu lateral' }).click()
+  await expect(page.getByRole('button', { name: 'Recolher menu lateral' })).toHaveAttribute('aria-expanded', 'true')
+})

@@ -1,0 +1,155 @@
+# Plano diretor
+
+A revisão de aceleração preserva o escopo global. Acrescenta a busca e
+revisão bibliográfica do SIRE, o ASIE para desenhos sintéticos e a
+calibração avançada do DCHIM. A catalogação em escala avança por lotes
+com proveniência e verificação humana. [Verificação](verificacao-aceleracao.md)
+
+O HIRS Ultra organiza perguntas e observações individuais ao longo do tempo.
+A unidade de análise futura pode ser uma resposta, sessão, evento ou série
+intraindividual, conforme a pergunta, o contexto e as condições de medida.
+
+| Catálogo | Meta de engenharia | Situação na Fase 0 |
+| --- | --- | --- |
+| Macrodomínios | 50 iniciais | 50 agrupamentos candidatos |
+| Subdomínios | Mais de 300 candidatos | Esquema disponível, curadoria pendente |
+| Construtos, facetas e nuances | Mais de 2.000 candidatos | Esquema e primeiro construto candidato, curadoria em andamento |
+| Indicadores | Mais de 10.000 potenciais | Esquema disponível, operacionalização pendente |
+| Instrumentos | Mais de 400 registros | Contrato disponível, duas fichas bibliográficas bloqueadas para aplicação |
+| Itens | Banco potencial de 30.000 | Desenho de armazenamento pendente de licenças e curadoria |
+
+Essas quantidades descrevem o tamanho planejado dos catálogos. Os catálogos podem
+conter sobreposições, relações muitos-para-muitos, conceitos rivais e lacunas.
+A dimensionalidade de um modelo específico depende de dados, identificação,
+amostragem e evidência adequada ao uso.
+
+## Núcleos transversais da arquitetura
+
+A psicologia digital orienta a definição de contexto, canal, método e qualidade
+nas observações. O DPE é a fronteira de preparação e validação de dados digitais.
+O DCHIM organiza a comparação entre modelos e separa traços, estados, contexto,
+histórico, grafo dinâmico e incerteza. A relação entre esses núcleos e os 24
+módulos está no [protocolo DPE e DCHIM](dpe-dchim.md). O tensor indexa os dados,
+com máscara de ausência e metadados. Cada modelo declara seu próprio mecanismo
+estatístico e os limites de interpretação.
+
+## Fronteiras dos módulos
+
+O manifesto [modules.json](../catalog/modules.json) atribui responsabilidades e
+estágio a CORE, ONTOLOGY, PSYCHOMETRICS, NUANCES, COGNITION, DIGITAL, LANGUAGE,
+BEHAVIOR, IDENTITY, EXPERIMENTS, GRAPH, BAYESIAN, DYNAMICS, CONTEXT, LONGITUDINAL,
+MULTIAGENT, VALIDATION, EVIDENCE, RESEARCH, ACADEMY, PRIVACY, AUDIT, REPORT e
+DASHBOARD. Um monólito modular implementa a fatia inicial, com contratos de
+catálogo, HTTP, persistência e apresentação. O Atlas navega por macrodomínios e consulta anotações temporais sintéticas
+com origem e revisão. A incorporação de relações de pesquisa depende de
+fontes e protocolo de validação. Python valida os catálogos na CI. R e
+processos científicos em Python entram quando houver método, dependência e
+protocolo reproduzível que os justifiquem.
+
+## Roteiro
+
+| Fase | Entrega incremental | Critério de passagem |
+| --- | --- | --- |
+| 0 · Fundação | Protocolos, ontologia e registro, consentimento, exercício, relatório, Academy introdutória e CI | Fluxo testado com dados sintéticos e limites documentados |
+| 0 · Extensão DPE/DCHIM | Fronteira digital sintética, arquitetura de comparação e baselines gaussianos de nível, contexto e defasagem | Recuperação de parâmetros, validação temporal, diagnóstico preditivo, abstenção e preservação do fluxo da Issue #1 |
+| 0 · Auditoria cumulativa | Verificação de CI por SHA, chave por arquivo privado, backup cifrado, ficha WHO-5, grafo sintético no Atlas, prática na Academy e filtro de estados | Regredir o fluxo original, testar restauração, checar cortes temporais e documentar limites de aplicação |
+| 0 · Consolidação | Histórico de remediação, texto voluntário, curadoria IPIP e estimação da dinâmica escalar | Garantir consentimento por fonte, migração, recuperação sintética e abstenção |
+| 0 · Prontidão pessoal e expansão | Caderno cifrado, autorreflexão, agentes locais de curadoria e DCHIM de dois estados | Aceite separado, regressão de migração, recuperação e sensibilidade do modelo |
+| 0 · Alpha operacional | Instalação local, SIRE, ontologia revisável, DPE estruturado, sessões e espaço de estados multinível | Verificar migração, recuperação cifrada, controles de origem e os ensaios sintéticos |
+| 0 · Engenharia preventiva e modelagem integrada | Preflight, memória das falhas, seleção rastreável de 100 instrumentos, ensaio de traço e estado ancorados e planejamento individual | Verificar as duas origens de CI por SHA, migração, consentimento e comparação temporal. Manter aplicação instrumental sob revisão |
+| 0 · Integração de identidade | Ontologia por fontes, HIIE, ASIE contextualizado e TPAE | Rastrear edições, direitos, consentimento, divergências e abstenção antes de considerar mensuração e aplicação |
+| 0 · Avaliações modulares | Cinco níveis cumulativos, escopos HIO e planejamento local HMAA | Reutilização auditável, relatórios proporcionais e bloqueio de instrumentos sem elegibilidade |
+| 0 · Psicometria computacional | Ampliação equilibrada da ontologia, bancada TPAE, HPCL binário e carga de método no HC3LM | Revisar direitos, testar identificação e abstenção, comparar resultados numéricos e preservar a instalação privada |
+| 1 · Curadoria | Revisão de subdomínios e construtos; inventário de fontes e permissões; primeiras avaliações do Atlas | Evidências e restrições revisadas para cada inclusão e uso proposto |
+| 2 · Laboratórios | Protocolos cognitivos e comportamentais, contexto, dados ausentes e repetições | Precisão temporal por dispositivo quando relevante e estudos de viabilidade |
+| 3 · Modelos | Mensuração hierárquica e espaço de estados de baixa dimensão. Famílias temporais e relacionais adicionais conforme desenho e evidência | Identificabilidade, recuperação, calibração, métricas temporais e ganho demonstrado frente aos baselines |
+| 4 · Integração | Multiagente supervisionado, Atlas em grafo e trilhas ampliadas da Academy | Revisões de privacidade, direitos, segurança, validade e supervisão |
+
+A ingestão de dados reais e a habilitação de itens dependem dos critérios de
+revisão documentados. As fases descrevem dependências técnicas e científicas, sem
+fixar datas de liberação.
+
+## Candidata 0.2.0-alpha
+
+A revisão acumula o histórico até o PR #19 e a expansão atual.
+O Atlas 0.14.0 mantém 50 macrodomínios e reúne 97 subdomínios,
+429 características e 40 indicadores candidatos. São 210 registros
+bibliográficos ou instrumentais, com famílias e versões em revisão.
+Os marcos intermediários de 100 subdomínios, 500 características,
+1.000 indicadores e 200 instrumentos distintos guiam a próxima
+curadoria. Permanecem as metas finais de 300+, 2.000+, 10.000+,
+400+ e capacidade potencial para 30.000 itens.
+[Revisão ontológica](revisao-ontologia.md) · [Cobertura instrumental](skae.md)
+
+A revisão operacional é de uma alpha descritiva e experimental,
+com verificações sintéticas e funções privadas. As decisões de
+elegibilidade instrumental e validade psicométrica são específicas
+de edição, finalidade, contexto e evidência.
+[Consolidação](alpha-operacao.md) · [Revisão dos instrumentos](prontidao-instrumental.md)
+
+## Escala de conteúdo e prontidão operacional
+
+A revisão amplia o Atlas para 135 subdomínios, 603 características
+e 75 indicadores candidatos, preservando os 50 macrodomínios. A
+próxima meta inclui 150 subdomínios, 750 características e 250
+indicadores observáveis. O catálogo contabiliza 205 identidades
+bibliograficamente rastreáveis, das quais 148 provisórias. O
+progresso de catalogação inclui reconciliação adicional antes de
+tratar as identidades como documentalmente confirmadas. Permanecem
+as metas finais de 300+, 2.000+, 10.000+ e 400+ instrumentos, além
+da capacidade potencial de 30.000 itens.
+[Atlas](revisao-ontologia.md) · [SKAE](skae.md)
+
+## Operacionalização científica e protocolos interativos
+
+O Atlas 0.16.0 alcança 152 subdomínios, 826 características
+candidatas e 283 indicadores nos 50 macrodomínios. A expansão
+numérica concentra-se no diário de uso do tempo. A edição
+mantém aberta a operacionalização dos demais domínios.
+O trabalho continua em direção a 300+ subdomínios, 2.000+
+características, 10.000+ indicadores e 400+ instrumentos,
+com capacidade de catálogo para 30.000 itens.
+[Revisão ontológica](revisao-ontologia.md)
+
+As prioridades de integração são o roteiro privado em todos os
+níveis do HMAA, a navegação entre protocolos e evidências no Atlas,
+a confirmação documental das identidades instrumentais provisórias
+e a verificação da alpha descritiva. A investigação matemática
+permanece organizada em torno dos modelos e referências existentes.
+[HMAA](hmaa.md) · [Integração de identidade](integracao-identidade.md) · [SKAE](skae.md)
+
+## Ontologia equilibrada, pesquisa cognitiva e identificação
+
+O próximo marco do Atlas é 200 subdomínios, 1.200 características,
+500 indicadores e 150 identidades instrumentais documentalmente
+confirmadas. A edição 0.17.0 alcança 166, 889, 294 e 99,
+respectivamente, com 50 macrodomínios. A classificação transversal
+separa classes de atividade, fenômenos, capacidade, medida e
+estado de revisão. A expansão prioriza lacunas de personalidade,
+temperamento, cognição, emoções, valores, identidade, decisão e
+comportamento interpessoal. As metas finais preservam 300+
+subdomínios, 2.000+ características, 10.000+ indicadores e 400+
+instrumentos.
+[Atlas](revisao-ontologia.md) · [Curadoria](skae.md) · [Protocolos](hmaa.md)
+
+### Cognitive Process Modeling, Scientific Coverage and Adaptive Testing Feasibility
+
+A etapa acrescenta detecção visual original, roteiros guiados, modelos sintéticos
+de difusão, detecção de sinal e aprendizagem, e análise de capacidade de formas
+adaptativas. A cobertura do Atlas mantém classes científicas distintas. A cadeia
+de revisão parte do PR #23 e mantém as onze migrações. O planejamento preserva
+os critérios de abstenção e os marcos de 200 subdomínios, 1.200 características
+candidatas, 500 indicadores candidatos, 150 identidades documentadas e 50
+protocolos originais. [Métodos e limites da etapa](processos-cognitivos.md)
+
+### Integrated Human Identity Atlas, Cognitive Research and Robust Assessment Optimization
+
+A etapa integra seis perspectivas do Atlas ao fluxo de evidências e relatórios modulares, com a profundidade do HMAA preservada como configuração independente. Introduz uma tarefa verbal original, aprendizagem bayesiana em regimes simulados, sensibilidade de transferência da calibração externa e reserva de cotas para alocação adaptativa sintética. O catálogo alcança os marcos de 200 subdomínios, 150 identidades documentadas e 50 protocolos. A expansão mantém as metas de características, indicadores e instrumentos. [Métodos e cobertura](atlas-integrado.md)
+
+### Prévia privada e experiência do participante
+
+O incremento acrescenta a visão geral da investigação, biblioteca e histórico com rotas próprias, preparação de protocolos e cinco exemplos fictícios de relatório. A revisão do Atlas mantém seis perspectivas independentes do HMAA e atualiza o catálogo de regulação emocional. O inventário cobre os 50 protocolos. As metas de 1.200 características, 500 indicadores e os marcos finais permanecem no plano. [Auditoria da prévia](auditoria-previa-alpha.md)
+
+### Experiência móvel e confiabilidade condicional
+
+A alpha móvel libera o topo para o plano e move os atalhos principais para uma barra inferior, com as áreas avançadas sob demanda. O catálogo amplia confiança organizacional e medidas de prática, retenção e transferência. A avaliação sintética de CAT e MCAT estratifica a cobertura e inclui sensibilidade pareada a priors e incerteza de itens. A abstenção permanece aplicável. [Relatório desta etapa](experiencia-movel-alpha.md)

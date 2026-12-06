@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Anotações sintéticas do grafo bitemporal do Atlas",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release", "max_tick", "source", "edges"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "release": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "max_tick": {"$ref": "#/$defs/tick"},
+    "source": {"type": "string", "minLength": 1},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "tick": {"type": "integer", "minimum": 0},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "from", "to", "predicate", "valid_from", "valid_until", "recorded_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"type": "integer", "minimum": 1},
+        "from": {"$ref": "#/$defs/node"},
+        "to": {"$ref": "#/$defs/node"},
+        "predicate": {"const": "coanotado"},
+        "valid_from": {"$ref": "#/$defs/tick"},
+        "valid_until": {"anyOf": [{"$ref": "#/$defs/tick"}, {"type": "null"}]},
+        "recorded_at": {"$ref": "#/$defs/tick"}
+      }
+    }
+  }
+}

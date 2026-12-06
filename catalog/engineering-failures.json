@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "pr": 3,
+      "failed_sha": "9943547e90e2566ef620f059804ffeedf0db7d17",
+      "resolved_sha": "79f19de1830704835e0a9c6feea15f4e9c608607",
+      "cause": "formato_checksum",
+      "job": "Varredura de segredos",
+      "step": "Gitleaks",
+      "runs": {"push": 47482076953, "pull_request": 47482095948},
+      "prevention": "tests/test_engineering_failure_memory.py",
+      "finding": "A verificação não encontrou linhas de checksum formatadas. O commit de correção trocou a emissão por printf, preservando o digest fixado."
+    },
+    {
+      "pr": 7,
+      "failed_sha": "144bfb8d0d8ab68e73a6ed48856ea26c29a18c4c",
+      "resolved_sha": "9f1df0e0016cf2949315905324e7e7c629e7f77b",
+      "cause": "fixture_diretorio_privado",
+      "job": "Testes sintéticos",
+      "step": "Rust e SQLCipher",
+      "runs": {"push": 47488151737, "pull_request": 47488179110},
+      "prevention": "scripts/preflight --permissions",
+      "finding": "A migração de consentimento usava diretório temporário sem modo privado explícito. O SQLCipher recusou o diretório."
+    },
+    {
+      "pr": 11,
+      "failed_sha": "e444c9543da5c651132a23ad4bdfd3178f10a5fe",
+      "resolved_sha": "4bef653c8a04de45685ec76002ad45f596ee7330",
+      "cause": "fixture_diretorio_privado",
+      "job": "Testes sintéticos",
+      "step": "Rust e SQLCipher",
+      "runs": {"push": 47497929685, "pull_request": 47497949931},
+      "prevention": "scripts/preflight --permissions",
+      "finding": "O teste de recuperação de acesso contava com o modo do diretório temporário. Criar a pasta das chaves com modo 0700 resolveu a falha."
+    },
+    {
+      "pr": 18,
+      "failed_sha": "79b06e9d61313b815d8d6337424829412642846e",
+      "resolved_sha": null,
+      "cause": "regressao",
+      "job": "Testes sintéticos",
+      "step": "Interface e navegadores",
+      "runs": {"push": 47578205192, "pull_request": 47578222071},
+      "prevention": "web/e2e/phase0.spec.ts",
+      "finding": "WebKit móvel na CI mediu 393 px de largura rolável para um viewport de 390 px após abrir as curvas politômicas. A tabela passou a ajustar as colunas e quebrar rótulos no espaço disponível. O teste também confere a tabela com viewport de 320 px."
+    },
+    {
+      "pr": 19,
+      "failed_sha": "5cde8e6e5d1018525f5b184db8c38946eb17f893",
+      "resolved_sha": null,
+      "cause": "regressao",
+      "job": "Testes sintéticos",
+      "step": "Interface e navegadores",
+      "runs": {"push": 47583348300, "pull_request": 47583367698},
+      "prevention": "web/e2e/phase0.spec.ts",
+      "finding": "A barra superior mantinha os três controles em uma linha. Com métricas de fonte mais largas em 320 px, o botão Sair chegou a 328 px nos dois navegadores. A barra agora quebra linha. O teste força a fonte alternativa antes de medir página e tabela."
+    },
+    {
+      "pr": 27,
+      "failed_sha": "c192f7a673838a00405f40afb4d93f35bcf0e55a",
+      "resolved_sha": null,
+      "cause": "regressao",
+      "job": "Testes sintéticos",
+      "step": "Interface e navegadores",
+      "runs": {"push": 47625747505, "pull_request": 47625764671},
+      "prevention": "web/e2e/phase0.spec.ts",
+      "finding": "O cabeçalho móvel em flex podia quebrar linha com métricas de fonte mais largas. Os dois runners mediram aproximadamente 94 px até o conteúdo, acima dos 90 px exigidos. A grade reserva colunas para versão e saída. A verificação força uma fonte e um tamanho maior no título a 320 px e mantém o limite de altura."
+    }
+  ]
+}

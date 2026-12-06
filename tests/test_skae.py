@@ -1,0 +1,159 @@
+import json
+import sqlite3
+import unittest
+from urllib.parse import parse_qs, urlsplit
+
+from scripts import sire_review, sire_search, skae, skae_ota
+
+
+class KnowledgeAcquisitionTest(unittest.TestCase):
+    def setUp(self):
+        self.conn = sqlite3.connect(":memory:")
+        self.addCleanup(self.conn.close)
+        self.conn.executescript(skae.SCHEMA)
+
+    def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
+        catalog = skae.catalog()
+        candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
+        self.assertEqual(len(catalog["plans"]), 250)
+        self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
+        self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
+        self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
+        self.assertEqual(catalog["plans"]["ipip-bfas"]["construct_ids"], ["bfas-aspectos"])
+        ota = sire_search.load(skae.ROOT / "catalog/skae-ota.json")["candidates"]
+        self.assertEqual(len({sire_search.title_key(row["title"]) for row in ota}), 100)
+        self.assertEqual(len({row["source"] for row in ota}), 100)
+        self.assertTrue(all(row["kind"] == "instrumento" for row in ota))
+        self.assertEqual(catalog["plans"]["ota-22435"]["construct_ids"], ["erq-regulacao-emocional"])
+        official = {key: plan for key, plan in catalog["plans"].items()
+                    if key.startswith(("nih-toolbox-", "phenx-"))}
+        self.assertEqual(len(official), 40)
+        self.assertEqual(len({plan["source"] for plan in official.values()}), len(official))
+        self.assertTrue(all(urlsplit(plan["source"]).hostname in {"nihtoolbox.org", "phenxtoolkit.org"}
+                            and plan["rights"] == "pendente" for plan in official.values()))
+        self.assertEqual(official["phenx-590101"]["kind"], "familia")
+        self.assertEqual(official["phenx-661901"]["kind"], "versao")
+        plans = catalog["plans"]
+        self.assertTrue(plans["rothbart-atq-standard"]["dossier"])
+        self.assertEqual(plans["rothbart-atq-standard"]["rights"], "pendente")
+        self.assertEqual(plans["rothbart-atq-short"]["kind"], "versao")
+        self.assertEqual(plans["rothbart-atq-short"]["source"], plans["rothbart-atq-standard"]["source"])
+        self.assertEqual(plans["parker-temperament-personality-ptbr"]["construct_ids"], [])
+
+
+    def test_reconciliation_preserves_editions_and_refuses_implicit_merges(self):
+        manifest = skae.catalog()
+        summary = manifest["reconciliation"]
+        records = summary["records"]
+        self.assertEqual(summary["distinct_traceable"], 211)
+        self.assertEqual(summary["documented_identities"], 158)
+        self.assertEqual(summary["provisional_identities"], 53)
+        self.assertEqual(records["ota-22435"]["canonical_id"], records["erq-ptbr"]["canonical_id"])
+        self.assertEqual(records["soto-john-bfi2-s"]["parent"], "soto-john-bfi2")
+        self.assertNotEqual(records["soto-john-bfi2-s"]["parent"], "bfi-original-ptbr-2022")
+        self.assertNotEqual(records["bfi-original-ptbr-2022"]["canonical_id"], records["ipip-bffm-50-en"]["canonical_id"])
+        self.assertIsNone(records["psytoolkit"]["canonical_id"])
+        self.assertEqual(records["sses-ptbr-2021"]["parent"], "ota-22295")
+        self.assertEqual(records["imi-teq-ptbr-2024"]["parent"], "sdt-imi")
+        self.assertEqual(records["imi-teq-ptbr-2024"]["canonical_id"], records["sdt-imi"]["canonical_id"])
+        self.assertEqual(records["nih-toolbox-ravlt"]["relation"], "implementacao")
+        self.assertEqual(records["phenx-180801"]["relation"], "implementacao")
+        self.assertEqual(records["ota-12937"]["canonical_id"], "inst-psq")
+        self.assertNotEqual(records["ota-12937"]["canonical_id"], records["phenx-180801"]["canonical_id"])
+        self.assertEqual(manifest["plans"]["ota-12937"]["rights"], "pendente")
+        self.assertEqual(records["mdmq-ptbr-2018"]["relation"], "traducao_de_forma_curta")
+        self.assertEqual(manifest["plans"]["mdmq-ptbr-2018"]["rights"], "pendente")
+        self.assertNotEqual(records["ipip-bfas"]["canonical_id"], records["soto-john-bfi2"]["canonical_id"])
+        self.assertEqual(records["sses-ptbr-2021"]["canonical_id"], records["ota-22295"]["canonical_id"])
+        self.assertNotEqual(records["ipip-mini-ipip6"]["canonical_id"], records["mini-ipip-20-en"]["canonical_id"])
+        self.assertNotEqual(records["ipip-via-r-core"]["canonical_id"], records["ipip-via-r"]["canonical_id"])
+        same_title = dict(kind="instrumento", edition="Título sintético")
+        empty = {"version": "1.0.0", "identities": {}, "records": {}}
+        duplicates = skae.reconciliation({"a": same_title, "b": same_title}, empty)
+        self.assertEqual(duplicates["possible_title_overlap"], [["a", "b"]])
+        self.assertEqual(duplicates["distinct_traceable"], 0)
+        lineage = sire_search.load(skae.ROOT / "catalog/skae-lineage.json")
+        lineage["records"]["soto-john-bfi2"]["parent"] = "soto-john-bfi2-s"
+        with self.assertRaisesRegex(ValueError, "ciclo"):
+            skae.reconciliation(manifest["plans"], lineage)
+
+    def test_review_priority_does_not_authorize_any_candidate(self):
+        plans = skae.catalog()["plans"]
+        priorities = skae.priorities(plans, {"macro-12"})
+        self.assertEqual(priorities[0]["id"], "rosenberg-epm-ptbr")
+        self.assertIn("ota-6555", {row["id"] for row in priorities})
+        self.assertTrue(all(row["application"] == "bloqueada" for row in priorities))
+
+    def test_datacite_intake_rejects_document_and_wrong_edition_metadata(self):
+        selected = {"repository": "gesis.psycharc", "candidates": [{
+            "source": "https://doi.org/10.23668/psycharchives.99999999",
+            "title": "Instrumento sintético", "language": "en", "publication_year": 2026,
+        }]}
+        record = {"id": "10.23668/psycharchives.99999999",
+                  "attributes": {"types": {"resourceType": "test"}, "titles": [{"title": "Instrumento sintético"}],
+                                 "language": "en", "publicationYear": 2026},
+                  "relationships": {"client": {"data": {"id": "gesis.psycharc"}}}}
+        self.assertEqual(skae_ota.compare(selected, [{"data": [record]}])["matched"], 1)
+        record["attributes"]["types"]["resourceType"] = "review"
+        with self.assertRaisesRegex(ValueError, "divergentes"):
+            skae_ota.compare(selected, [{"data": [record]}])
+
+    def test_page_cache_retries_after_provider_delay_and_resumes_at_cursor(self):
+        observed = []
+        clock = [100.0]
+
+        def sleep(delta):
+            clock[0] += delta
+
+        def fake_crossref(url):
+            cursor = parse_qs(urlsplit(url).query)["cursor"][0]
+            observed.append(cursor)
+            if observed == ["*", "proxima"]:
+                return 429, None, "7"
+            count = skae.PAGE_SIZE if cursor == "*" else 2
+            data = [{"DOI": f"10.99999/{i}", "title": [f"Artigo sintético {i}"]} for i in range(count)]
+            return 200, {"message": {"items": data, "next-cursor": "proxima"}}, None
+
+        collect = lambda: skae.collect(self.conn, "crossref", "fixture", "teste", 3,
+                                       get=fake_crossref, clock=lambda: clock[0], sleep=sleep)
+        pages, _, status = collect()
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(status, "falha_temporaria")
+        self.assertEqual(collect()[2], "aguarda_provedor")
+        self.assertEqual(observed, ["*", "proxima"])
+        clock[0] += 8
+        pages, items, status = collect()
+        self.assertEqual(status, "esgotado")
+        self.assertEqual(len(pages), 2)
+        self.assertEqual(len(sire_search.group_records(items)), skae.PAGE_SIZE)
+        collect()
+        self.assertEqual(observed, ["*", "proxima", "proxima"])
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM failures").fetchone()[0], 0)
+
+    def test_europe_pmc_cursor_and_review_queue_preserve_evidence(self):
+        def europe(url):
+            self.assertEqual(parse_qs(urlsplit(url).query)["cursorMark"], ["*"])
+            return 200, {"resultList": {"result": [{"source": "MED", "id": "0", "title": "Estudo teste"}]}}, None
+
+        _, records, _ = skae.collect(self.conn, "europe_pmc", "test2", "teste", 2, get=europe)
+        batch = {"manifest_sha256": "sintetico", "entries": [
+            {"instrument": "teste", "plan": {"edition": "Sintética", "dossier": True},
+             "references": sire_search.group_records(records)}
+        ]}
+        token = sire_search.digest(batch)
+        self.conn.execute("INSERT INTO batches VALUES (?,?)", (token, json.dumps(batch)))
+        form = skae.queue(self.conn, batch, token)
+        form["records"][0].update(
+            kind="primario", match="exata", match_reason="Caso simulado.",
+            methods={"design": "sintético", "sample": "simulada", "limitations": "fixture"},
+            qualified_review={"role": "metodologia", "identifier": "teste-aberto"},
+            evidence=[{"domain": "validade", "direction": direction, "locator": "Tabela",
+                       "finding": "Síntese sintética."} for direction in sorted(sire_review.DIRECTIONS)],
+        )
+        imported = skae.import_batch(self.conn, batch, token, form)
+        self.assertEqual(len(imported["records"][0]["evidence"]), 3)
+        self.assertEqual(skae.queue(self.conn, batch, token)["records"], [])
+        batch["entries"][0]["plan"]["dossier"] = False
+        form["snapshot_sha256"] = sire_search.digest(batch)
+        with self.assertRaisesRegex(ValueError, "dossiê"):
+            skae.import_batch(self.conn, batch, token, form)

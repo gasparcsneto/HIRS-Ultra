@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Verify synthetic regime forecasts and assessment capacity independently."""
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import scipy
+from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.sparse import lil_matrix
+from scipy.sparse.csgraph import maximum_flow
+from scipy.special import expit, softmax
+from scipy.stats import norm
+
+from compare_hpcl import SimulatedRandom
+
+
+def sequences(row):
+    rng = SimulatedRandom(row["seed"])
+    rate = row["generated_rate"]
+    emission = np.array(row["anchored_emissions"])
+    transition = np.array([[1 - rate, rate], [rate, 1 - rate]])
+    prediction = np.array([.5, .5])
+    state = False
+    sequence = []
+    for i in range(row["training"] + row["held_out"]):
+        state ^= rng.uniform() < (.5 if i == 0 else rate)
+        choice = rng.uniform() < expit(4 * (prediction[1] - .5))
+        observed = rng.uniform() < emission[int(state)]
+        time = -.35 + .42 * (1 - abs(2 * prediction[1] - 1)) + .18 * rng.normal()
+        sequence.append((observed, choice, time))
+        weight = prediction * (emission if observed else 1 - emission)
+        prediction = (weight / weight.sum()) @ transition
+    return emission, np.array(sequence)
+
+
+def regime_reference(row):
+    emission, data = sequences(row)
+    train = row["training"]
+
+    def forward(rates):
+        rates = np.asarray(rates)
+        transition = np.stack((np.stack((1-rates, rates), axis=1),
+                               np.stack((rates, 1-rates), axis=1)), axis=1)
+        probability = np.full((len(rates), 2), .5)
+        scores = np.zeros(len(rates))
+        path = []
+        for i, sample in enumerate(data):
+            path.append(probability[:, 1])
+            weight = probability * (emission if sample[0] else 1-emission)
+            magnitude = weight.sum(axis=1)
+            if i < train:
+                scores += np.log(magnitude)
+            probability = np.einsum("ni,nij->nj", weight / magnitude[:, None], transition)
+        return scores, np.array(path)
+
+    rates = np.arange(1, 50) / 100
+    scores, path = forward(rates)
+    weights = softmax(scores)
+    choice = expit(4*(path - .5)) @ weights
+    conflict = (1 - abs(2*path - 1)) @ weights
+    log_duration = data[:, 2]
+    mean = np.mean(log_duration[:train])
+    train_x = np.column_stack((np.ones(train), conflict[:train]))
+    slope = np.linalg.lstsq(train_x, log_duration[:train], rcond=None)[0]
+    timing = slope[0] + slope[1] * conflict
+    tail = slice(train, None)
+    mean_rate = rates @ weights
+    interval = rates[np.searchsorted(weights.cumsum(), [.05, .95])]
+    result = dict(
+        estimated_rate=mean_rate, interval_90=interval,
+        prior_shift=rates @ softmax(scores - 8*rates) - mean_rate,
+        grid_shift=rates[::4] @ softmax(scores[::4]) - mean_rate,
+        choice_brier=np.mean((choice[tail] - data[tail, 1])**2),
+        stationary_brier=np.mean((.5 - data[tail, 1])**2),
+        log_duration_rmse=np.sqrt(np.mean((timing[tail] - log_duration[tail])**2))
+        if conflict[:train].var() > .005 else None,
+        baseline_duration_rmse=np.sqrt(np.mean((mean - log_duration[tail])**2)),
+    )
+    return max(np.max(np.abs(np.asarray(estimate) - row["fit"][name]))
+               for name, estimate in result.items() if estimate is not None)
+
+
+def can_fill_with_flow(people, items, quota, cap):
+    """Each person requests quota items; each person-item edge has capacity one."""
+    sink = people + items + 1
+    graph = lil_matrix((sink+1, sink+1), dtype=int)
+    graph[0, 1:people+1] = quota
+    graph[1:people+1, people+1:sink] = 1
+    graph[people+1:sink, sink] = cap
+    return maximum_flow(graph.tocsr(), 0, sink).flow_value == people * quota
+
+
+def can_fill_with_binary_variables(people, items, quota, cap):
+    by_person = np.kron(np.eye(people), np.ones((1, items)))
+    by_item = np.tile(np.eye(items), people)
+    return milp(np.zeros(people * items),
+                integrality=np.ones(people * items),
+                bounds=Bounds(0, 1),
+                constraints=[LinearConstraint(by_person, quota, quota), LinearConstraint(by_item, 0, cap)]).success
+
+
+def verify_allocations(report):
+    optimized = {(row["seed"], row["design"]): row for row in report["design_optimization"]}
+    checks = 0
+    for original in report["design_feasibility"]:
+        opt = optimized[(original["seed"], original["design"])]
+        count = original["cohort"]
+        cap = original["cap_per_item"]
+        generated = {row["items"]: row for row in opt["evaluated"]}
+        for length in (4, 8, 12, 20, opt["longest_combinatorial"], opt["longest_combinatorial"] + 2):
+            possible = all(can_fill_with_flow(count, items, length//2, cap) for items in original["bank_per_axis"])
+            assert possible == (length <= opt["longest_combinatorial"])
+            if possible:
+                assert generated[length]["reserved_policy"]["completed"] == count
+            checks += 1
+    for prototype in [(5, 4, 2, 3), (5, 4, 3, 3), (5, 3, 4, 9)]:
+        assert can_fill_with_binary_variables(*prototype) == can_fill_with_flow(*prototype)
+    return checks
+
+
+def verify_anchors(report):
+    groups = {}
+    for row in report["calibration_transfer"]:
+        groups.setdefault((row["seed"], row["paired"]), []).append(row)
+        se = np.sqrt(.6**2 / row["paired"] + .4**2 / row["external_count"])
+        conditional = row["relative_location"] + norm.ppf([.05, .95]) * se
+        extra = row["assumed_maximum_anchor_shift"] * np.array([-1, 1])
+        np.testing.assert_allclose(conditional, row["conditional_interval_90"], atol=1e-12, rtol=0)
+        np.testing.assert_allclose(conditional+extra, row["sensitivity_interval_90"], atol=1e-12, rtol=0)
+    for rows in groups.values():
+        assert len({tuple(r["held_out_rmse"]) for r in rows}) == 1
+    return len(groups)
+
+
+def coverage_by_condition(adaptive, dchim):
+    groups = defaultdict(list)
+    for row in dchim["calibration_transfer"]:
+        groups[row["paired"], row["simulated_anchor_shift"]].append(row)
+    for (pairs, shift), rows in sorted(groups.items()):
+        conditional, sensitivity = [sum(row[interval][0] <= row["true_location"] <= row[interval][1]
+                                       for row in rows)
+                                    for interval in ("conditional_interval_90", "sensitivity_interval_90")]
+        print(f"Âncora · pares {pairs} · deslocamento {shift:+.2f} · inclusão condicional {conditional}/{len(rows)} e sensibilidade {sensitivity}/{len(rows)}")
+
+    supported = [(scenario["nominal_coverage"], row["reserved_policy"])
+                 for scenario in adaptive["design_optimization"] for row in scenario["evaluated"]
+                 if row["reserved_policy"] is not None]
+    marginal = [(nominal, fit) for nominal, fit in supported if min(fit["marginal_coverage"]) >= nominal]
+    print(f"CAT/MCAT · {len(marginal)}/{len(supported)} montagens com cobertura nominal marginal em ambos os eixos")
+    if marginal:
+        tails = [fit["tail_coverage"] for _, fit in marginal]
+        tail_passes = sum(fit["tail_coverage"] >= nominal for nominal, fit in marginal)
+        print(f"Extremidades nessas montagens · {min(tails):.1%} a {max(tails):.1%} · {tail_passes}/{len(tails)} na cobertura nominal")
+    diagnostics = [fit["conditional"] for _, fit in marginal if "conditional" in fit]
+    if diagnostics:
+        print("Ajustes pareados nas mesmas formas e respostas. Os denominadores incluem as mesmas pessoas em comprimentos diferentes.")
+        for index, name in enumerate(("cauda inferior", "centro", "cauda superior")):
+            regions = [axis[index] for row in diagnostics for axis in row["by_axis"] if axis[index] is not None]
+            summarize_regions(name, regions, diagnostics[0]["estimators"][:3])
+    perturbed = [fit["conditional"] for _, fit in supported
+                 if fit.get("conditional", {}).get("item_uncertainty_available")]
+    if perturbed:
+        regions = [axis[band] for row in perturbed for axis in row["by_axis"] for band in (0, 2) if axis[band] is not None]
+        summarize_regions("extremidades com itens perturbados", regions, perturbed[0]["estimators"], (0, 3))
+
+
+def summarize_regions(name, regions, estimators, indices=None):
+    if not regions:
+        return
+    weights = [region["cases"] for region in regions]
+    info = np.average([region["mean_information"] for region in regions], weights=weights)
+    print(f"{name} · {sum(weights)} observações eixo-forma · informação nominal no theta gerador {info:.2f}")
+    for i in (range(len(estimators)) if indices is None else indices):
+        coverage, bias, width = [np.average([region["fits"][i][field] for region in regions], weights=weights)
+                                 for field in ("coverage", "bias", "mean_interval_width")]
+        print(f"  {estimators[i]} · cobertura {coverage:.1%} · viés {bias:+.2f} · largura {width:.2f}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cognitive", type=Path)
+    parser.add_argument("adaptive", type=Path)
+    parser.add_argument("dchim", type=Path)
+    args = parser.parse_args()
+    row_data = json.loads(args.cognitive.read_text())["cognitive_processes"]["bayesian_regimes"]
+    assert sum(row["fit"] is None for row in row_data) == 3
+    deviation = max(regime_reference(row) for row in row_data if row["fit"])
+    assert deviation < 1e-9
+    print(f"NumPy {np.__version__} e SciPy {scipy.__version__}")
+    print(f"Regimes · maior divergência numérica {deviation:.3e}")
+    adaptive = json.loads(args.adaptive.read_text())
+    dchim = json.loads(args.dchim.read_text())
+    print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
+    print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
+    coverage_by_condition(adaptive, dchim)
+
+
+if __name__ == "__main__":
+    main()

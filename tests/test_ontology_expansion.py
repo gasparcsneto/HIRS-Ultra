@@ -1,0 +1,188 @@
+import unittest
+from unittest.mock import patch
+
+from scripts import acquire_ontology as acquire, atus_ontology as atus, classify_ontology as classes, review_ontology as review, tpae
+
+
+def preceding(release, batch):
+    return dict(release, release=batch["base_release"], **{
+        key: release[key][:-len(batch[key])] if batch[key] else release[key]
+        for key in ("nodes", "relations", "sources")
+    })
+
+
+class OntologyExpansionTest(unittest.TestCase):
+    def learning_base(self, catalog):
+        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-learning-trust-batch.json"))
+
+    def regulation_base(self, catalog):
+        return preceding(self.learning_base(catalog), review.load(catalog / "ontology-regulation-batch.json"))
+
+    def integration_base(self, catalog):
+        return preceding(self.regulation_base(catalog), review.load(catalog / "ontology-integrated-batch.json"))
+
+    def process_base(self, catalog):
+        return preceding(self.integration_base(catalog), review.load(catalog / "ontology-processes-batch.json"))
+
+    def test_imports_stable_source_hierarchy_and_ignores_occupational_rank_artifacts(self):
+        base = review.load(review.ROOT / "catalog/ontology.json")
+        base["sources"] = [source for source in base["sources"] if source["id"] != acquire.SOURCE["id"]]
+        base["nodes"] = [node for node in base["nodes"] if not node["id"].startswith("onet-")]
+        base["relations"] = [edge for edge in base["relations"] if not any(edge[side]["id"].startswith("onet-") for side in ("from", "to"))]
+        additions = {"base_release": base["release"], "release": "99.0.0", "sources": [], "nodes": [
+            {"id": "synth-indicador", "version": 1, "kind": "indicador", "label": "Indicador sintético de teste",
+             "language": "pt-BR", "status": "candidato", "source_ids": []}
+        ], "relations": []}
+        rows = [
+            {"Element ID": "1.B.1", "Element Name": "Group", "Description": "Synthetic"},
+            {"Element ID": "1.B.1.a", "Element Name": "A", "Description": "Description A"},
+            {"Element ID": "1.B.1.g", "Element Name": "Rank", "Description": "Classification artifact"},
+        ]
+        with patch.dict(acquire.GROUPS, {"1.B.1": ("Grupo sintético", "macro-07")}, clear=True):
+            batch, report = acquire.make_batch(base, rows, additions)
+            self.assertEqual([row["id"] for row in batch["nodes"]], [
+                "synth-indicador", "onet-1-b-1", "onet-1-b-1-a",
+            ])
+            self.assertEqual(report["revisoes_adicionadas"], 3)
+            with self.assertRaisesRegex(ValueError, "grupos ausentes"):
+                acquire.make_batch(base, [], additions)
+
+    def test_descriptor_batch_rebuilds_release_and_retains_operational_provenance(self):
+        catalog = review.ROOT / "catalog"
+        release = preceding(self.process_base(catalog), review.load(catalog / "ontology-balanced-batch.json"))
+        release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
+        extension = review.load(catalog / "ontology-observation-batch.json")
+        release = dict(release, release=extension["base_release"], **{
+            key: release[key][:-len(extension[key])] for key in ("nodes", "relations", "sources")
+        })
+        batch = review.load(catalog / "ontology-functioning-batch.json")
+        base = dict(release, release=batch["base_release"])
+        for key in ("nodes", "relations", "sources"):
+            base[key] = release[key][:-len(batch[key])]
+        sources = review.load(catalog / "sources/hio-funcionalidade-fontes.json")
+        text = (catalog / "sources/hio-funcionalidade.tsv").read_text(encoding="utf-8")
+        built = acquire.descriptor_batch(base, sources, text, release["release"])
+        self.assertEqual(built, batch)
+        self.assertEqual(review.expand_batch(base, built), release)
+        self.assertEqual(sum(node["kind"] == "indicador" for node in built["nodes"]), 22)
+        rating = review.assess(base, release)
+        self.assertGreater(len(rating["sobreposicoes_propostas"]), 0)
+        rows = text.splitlines(keepends=True)
+        with self.assertRaisesRegex(ValueError, "repetid"):
+            acquire.descriptor_batch(base, sources, text + rows[1], release["release"])
+        marker = next(row for row in rows if "\tindicador\t" in row)
+        incomplete = marker.rstrip("\n").rsplit("\t", 1)[0] + "\t\n"
+        with self.assertRaisesRegex(ValueError, "sem descrição operacional"):
+            acquire.descriptor_batch(base, sources, text.replace(marker, incomplete), release["release"])
+
+    def test_current_batch_and_operational_guides_are_reproducible(self):
+        catalog = review.ROOT / "catalog"
+        release = preceding(self.process_base(catalog), review.load(catalog / "ontology-balanced-batch.json"))
+        release = preceding(release, review.load(catalog / "ontology-observable-activities-batch.json"))
+        batch = review.load(catalog / "ontology-observation-batch.json")
+        base = dict(release, release=batch["base_release"])
+        for key in ("nodes", "relations", "sources"):
+            base[key] = release[key][:-len(batch[key])]
+        text = (catalog / "sources/hio-operacionalizacao.tsv").read_text(encoding="utf-8")
+        sources = review.load(catalog / "sources/hio-operacionalizacao-fontes.json")
+        built = acquire.descriptor_batch(base, sources, text, release["release"])
+        self.assertEqual(built, batch)
+        self.assertEqual(review.expand_batch(base, built), release)
+        guides = review.load(catalog / "ontology-observation-guides.json")
+        self.assertEqual(guides["ontology_release"], review.load(catalog / "ontology.json")["release"])
+        self.assertTrue({n["id"] for n in batch["nodes"] if n["kind"] == "indicador"} <= guides["indicators"].keys())
+        for item in guides["indicators"].values():
+            self.assertEqual(set(item), {"method", "context", "window", "limitation"})
+            self.assertTrue(all(value.strip() for value in item.values()))
+
+    def test_atlas_batch_matches_the_published_selection(self):
+        catalog = review.ROOT / "catalog"
+        release = preceding(self.process_base(catalog), review.load(catalog / "ontology-balanced-batch.json"))
+        batch = review.load(catalog / "ontology-observable-activities-batch.json")
+        prior = preceding(release, batch)
+        self.assertEqual(review.expand_batch(prior, batch), release)
+        review.assess(prior, release)
+        nodes = {node["id"]: node for node in batch["nodes"]}
+        indicators = {node["id"] for node in batch["nodes"] if node["kind"] == "indicador"}
+        self.assertEqual(indicators, {
+            f"atus24-{row['code']}-min" for row in atus.selection("hio-atus-2024.tsv") if not row["parent"]
+        })
+        self.assertGreaterEqual(len(indicators), 175)
+        self.assertTrue(all(nodes[node]["source_ids"] == [atus.ATUS["id"]] for node in indicators))
+
+    def test_scientific_classification_and_balanced_batch_are_reproducible(self):
+        catalog = review.ROOT / "catalog"
+        release = self.process_base(catalog)
+        batch = review.load(catalog / "ontology-balanced-batch.json")
+        prior = preceding(release, batch)
+        curated = catalog / "sources/hio-equilibrio.tsv"
+        sources = review.load(catalog / "sources/hio-equilibrio-fontes.json")
+        self.assertEqual(classes.batch(prior, curated, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(prior, batch), release)
+        review.assess(prior, release)
+        mapping = classes.overrides(curated)
+        current = self.integration_base(catalog)
+        sheet = catalog / "sources/hio-processos.tsv"
+        extension = review.load(catalog / "ontology-processes-batch.json")
+        self.assertEqual(classes.batch(release, sheet, review.load(catalog / "sources/hio-processos-fontes.json"), current["release"]), extension)
+        self.assertEqual(review.expand_batch(release, extension), current)
+        review.assess(release, current)
+        mapping.update(classes.overrides(sheet))
+        latest = self.regulation_base(catalog)
+        integrated = review.load(catalog / "ontology-integrated-batch.json")
+        integrated_sheet = catalog / "sources/hio-integrado.tsv"
+        self.assertEqual(classes.batch(current, integrated_sheet,
+                         review.load(catalog / "sources/hio-integrado-fontes.json"), latest["release"]), integrated)
+        self.assertEqual(review.expand_batch(current, integrated), latest)
+        review.assess(current, latest)
+        self.assertEqual(sum(node["kind"] == "subdominio" for node in latest["nodes"]), 200)
+        mapping.update(classes.overrides(integrated_sheet))
+        regulation = review.load(catalog / "ontology-regulation-batch.json")
+        regulation_sheet = catalog / "sources/hio-regulacao.tsv"
+        published = self.learning_base(catalog)
+        self.assertEqual(classes.batch(latest, regulation_sheet,
+                         review.load(catalog / "sources/hio-regulacao-fontes.json"), published["release"]), regulation)
+        self.assertEqual(review.expand_batch(latest, regulation), published)
+        review.assess(latest, published)
+        guides = review.load(catalog / "ontology-observation-guides.json")
+        self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(regulation_sheet))
+        latest = review.load(catalog / "ontology.json")
+        learning = review.load(catalog / "ontology-learning-trust-batch.json")
+        learning_sheet = catalog / "sources/hio-aprendizagem-confianca.tsv"
+        self.assertEqual(classes.batch(published, learning_sheet,
+                         review.load(catalog / "sources/hio-aprendizagem-confianca-fontes.json"), latest["release"]), learning)
+        self.assertEqual(review.expand_batch(published, learning), latest)
+        review.assess(published, latest)
+        self.assertTrue({node["id"] for node in learning["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(learning_sheet))
+        classified = classes.manifest(latest, mapping)
+        self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
+        expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
+                    "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
+                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca"}
+        self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
+        mapping["tci-dano"] = (1234, "traco_latente")
+        with self.assertRaisesRegex(ValueError, "revisão"):
+            classes.manifest(latest, mapping)
+
+    def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
+        episodes = [
+            {"start_minute": 0, "end_minute": 480, "code": "010101"},
+            {"start_minute": 480, "end_minute": 1400, "code": "outra"},
+            {"start_minute": 1400, "end_minute": 1440, "code": "010101"},
+        ]
+        totals = atus.minutes_in_diary(episodes)
+        self.assertEqual(totals["010101"], 520)
+        self.assertEqual(totals["130131"], 0)
+        self.assertIsNone(atus.minutes_in_diary(episodes[:2]))
+        for change in ({"start_minute": 470}, {"start_minute": 481}, {"code": "indeterminado"}):
+            self.assertIsNone(atus.minutes_in_diary([episodes[0], {**episodes[1], **change}, episodes[2]]))
+
+    def test_role_contracts_and_tpae_examples_refer_to_catalogued_editions(self):
+        chamber = review.load(review.ROOT / "catalog/scientific-roles.json")
+        self.assertEqual(len({row["id"] for row in chamber["roles"]}), 20)
+        self.assertTrue(all(row["stage"] == "contrato" for row in chamber["roles"] if row["kind"] == "humano_ou_ia"))
+        tpae_manifest = review.load(review.ROOT / "catalog/tpae.json")
+        self.assertTrue(all(row["use"] == "bloqueado" and row["id"] in tpae.known_ids()
+                            for row in tpae_manifest["examples"]))

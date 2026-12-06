@@ -1,0 +1,1836 @@
+{
+  "version": "1.6.0",
+  "ontology_release": "0.21.0",
+  "indicators": {
+    "chs-inducao-acertos": {
+      "method": "tarefa original",
+      "context": "Problema de padrões com uma regra declarada pelo autor",
+      "window": "Uma sessão e um conjunto de padrões",
+      "limitation": "Uma sequência finita pode admitir mais de uma regra. Não atribuir erro quando a solução alternativa satisfaz a condição registrada."
+    },
+    "chs-deducao-passo": {
+      "method": "inspeção de artefato",
+      "context": "Problema original com premissas escritas",
+      "window": "Uma resposta com versão datada",
+      "limitation": "Familiaridade com convenções de escrita influencia a quantidade de passos explícitos."
+    },
+    "chs-raciocinio-casos": {
+      "method": "tarefa original",
+      "context": "Problemas inéditos com unidade e resultado definidos",
+      "window": "Sessão com duração registrada",
+      "limitation": "Matemática aprendida e compreensão do enunciado influenciam o resultado."
+    },
+    "chs-amplitude-reproducao": {
+      "method": "tarefa original",
+      "context": "Elementos neutros e apresentação em ritmo fixo",
+      "window": "Imediatamente após apresentação",
+      "limitation": "A estratégia de agrupamento e o ritmo podem alterar a reprodução."
+    },
+    "chs-manipulacao-ordem": {
+      "method": "tarefa original",
+      "context": "Sequências próprias com regra de reordenação explícita",
+      "window": "Bloco com uma regra",
+      "limitation": "Conhecimento da regra e velocidade da resposta também afetam o desempenho."
+    },
+    "chs-palavras-lidas": {
+      "method": "cronometragem descritiva",
+      "context": "Leitura de texto próprio, informando leitura oral ou silenciosa",
+      "window": "Uma leitura integral",
+      "limitation": "Tipo de texto, idioma e estratégia podem alterar a taxa. Não inferir compreensão pela velocidade."
+    },
+    "chs-compreensao-evidencia": {
+      "method": "inspeção de artefato",
+      "context": "Texto autorizado e questão original após leitura",
+      "window": "Uma sessão com intervalo declarado",
+      "limitation": "O que pode ser recuperado depende das perguntas e do conhecimento prévio."
+    },
+    "chs-associacoes-lembradas": {
+      "method": "tarefa original",
+      "context": "Pares de símbolos ou palavras autorizados",
+      "window": "Janela de retenção registrada",
+      "limitation": "O material e a familiaridade dos pares afetam a recuperação."
+    },
+    "chs-elementos-livres": {
+      "method": "tarefa original",
+      "context": "Lista própria de elementos comuns",
+      "window": "Janela de recuperação declarada",
+      "limitation": "A organização intencional da lista pode aumentar o desempenho sem mudar uma característica geral."
+    },
+    "chs-fluencia-ideias": {
+      "method": "observação de produção",
+      "context": "Problema aberto próprio",
+      "window": "Uma janela fixada previamente",
+      "limitation": "Contagem varia conforme a regra de agrupamento e o conteúdo do problema."
+    },
+    "chs-fluencia-palavras": {
+      "method": "observação de produção",
+      "context": "Texto próprio, condição lexical explícita",
+      "window": "Janela fixa por tentativa",
+      "limitation": "Vocabulário, familiaridade e estratégia podem alterar o resultado."
+    },
+    "chs-reconhecimento-visual": {
+      "method": "tarefa original",
+      "context": "Formas geométricas produzidas para a sessão",
+      "window": "Intervalo visível entre estudo e resposta",
+      "limitation": "Discriminabilidade visual e iluminação influenciam a tarefa."
+    },
+    "chs-som-direcao": {
+      "method": "observação contextual",
+      "context": "Som ambiental comum, de intensidade confortável",
+      "window": "Um episódio sem modificar o ambiente",
+      "limitation": "Ambiente, reverberação e dispositivo podem favorecer pistas diferentes."
+    },
+    "chs-reacao-escolha": {
+      "method": "tarefa original",
+      "context": "Sinais visuais seguros e duas respostas definidas",
+      "window": "Repetições no mesmo teclado ou tela",
+      "limitation": "A latência de exibição e registro varia por dispositivo. Reportar o ambiente e usar comparações dentro dele."
+    },
+    "rdoc21-atraso-declarado": {
+      "method": "registro prospectivo",
+      "context": "Escolha própria simples, de baixo risco",
+      "window": "Antes e depois da decisão",
+      "limitation": "Custos, atratividade e disponibilidade das opções também influenciam a escolha."
+    },
+    "rdoc21-esforco-registrado": {
+      "method": "registro prospectivo",
+      "context": "Planejamento de uma atividade cotidiana",
+      "window": "Antes da escolha e na conclusão",
+      "limitation": "A unidade não capta todas as formas de esforço e varia com a tarefa."
+    },
+    "rdoc21-expectativa-observada": {
+      "method": "registro prospectivo",
+      "context": "Atividade simples com resultado verificável",
+      "window": "Expectativa antes e resultado depois",
+      "limitation": "Diferença em um episódio não identifica mecanismo de aprendizagem por reforço."
+    },
+    "rdoc21-acao-inferida": {
+      "method": "caderno reflexivo",
+      "context": "Situação cotidiana sem dados identificáveis de terceiros",
+      "window": "Um episódio retrospectivo",
+      "limitation": "Uma ação observada não confirma a intenção da outra pessoa."
+    },
+    "gross21-reconheceu-necessidade": {
+      "method": "caderno reflexivo",
+      "context": "Episódio afetivo escolhido voluntariamente",
+      "window": "Relato após a ocasião, com data",
+      "limitation": "Recordação pode mudar após o desfecho."
+    },
+    "gross21-estrategia-escolhida": {
+      "method": "caderno reflexivo",
+      "context": "Episódio cotidiano de regulação emocional",
+      "window": "Uma ocasião com distinção entre antes e depois",
+      "limitation": "O conjunto de alternativas lembradas pode ser incompleto."
+    },
+    "gross21-revisao-estrategia": {
+      "method": "registro contextual",
+      "context": "Episódio cotidiano com estratégia inicial definida",
+      "window": "Ao escolher e ao rever a estratégia",
+      "limitation": "A mudança da estratégia não revela se ela foi eficaz."
+    },
+    "reese21-tempo-e-lugar": {
+      "method": "inspeção de narrativa própria",
+      "context": "Episódio privado escolhido pelo participante",
+      "window": "Uma versão com data anotada",
+      "limitation": "Exatidão factual e qualidade geral da narrativa não decorrem da presença dessas menções."
+    },
+    "reese21-ordem-relato": {
+      "method": "inspeção de narrativa própria",
+      "context": "Relato original sem reprodução de entrevista publicada",
+      "window": "Uma versão, ou duas versões localmente comparáveis",
+      "limitation": "Ordem de apresentação pode diferir da ordem real dos eventos."
+    },
+    "reese21-topico-retomado": {
+      "method": "inspeção de narrativa própria",
+      "context": "Texto original sobre um episódio",
+      "window": "Uma versão do relato",
+      "limitation": "Tema, gênero textual e extensão alteram a oportunidade de retomadas."
+    },
+    "comb21-material-necessario": {
+      "method": "registro contextual",
+      "context": "Ação voluntária planejada em local habitual",
+      "window": "Antes de uma tentativa",
+      "limitation": "Disponibilidade do recurso não explica sozinha a ocorrência da ação."
+    },
+    "comb21-ajuda-disponivel": {
+      "method": "registro contextual",
+      "context": "Investigar uma ação cotidiana sem identificar terceiros",
+      "window": "Uma ocasião, registrando oportunidade antes da ação",
+      "limitation": "Apoio disponível e apoio percebido podem diferir."
+    },
+    "little21-proximo-passo": {
+      "method": "inspeção de caderno",
+      "context": "Projeto pessoal escolhido",
+      "window": "Ao registrar ou atualizar um plano",
+      "limitation": "O resultado depende da granularidade adotada para o plano."
+    },
+    "little21-passo-executado": {
+      "method": "registro contextual",
+      "context": "Projeto pessoal com etapização registrada",
+      "window": "No mesmo dia e em revisão posterior",
+      "limitation": "O próprio monitoramento pode alterar o ritmo de execução."
+    },
+    "bfi21-encontro-declarado": {
+      "method": "registro contextual",
+      "context": "Ocasião social voluntária",
+      "window": "Uma ocorrência, idealmente repetida em contextos diferentes",
+      "limitation": "Uma iniciativa só descreve um episódio, dada a oportunidade que existiu."
+    },
+    "bfi21-compromisso-proprio": {
+      "method": "registro prospectivo",
+      "context": "Compromisso voluntário e unilateral",
+      "window": "Registro inicial e verificação no prazo",
+      "limitation": "Oportunidade e tipo de tarefa influenciam o desfecho, sem caracterizar um traço."
+    },
+    "schwartz21-motivo-declarado": {
+      "method": "caderno reflexivo",
+      "context": "Escolha voluntária de pequena consequência",
+      "window": "Antes ou logo após a decisão, com indicação da ordem",
+      "limitation": "Uma menção não indica preferência relativa nem prioridade estável de valor."
+    },
+    "cope21-acao-registrada": {
+      "method": "caderno reflexivo",
+      "context": "Episódio cotidiano escolhido, evitando situações de risco",
+      "window": "Depois da ocasião, com estimativa de atraso do relato",
+      "limitation": "O relato não mede estilo disposicional de enfrentamento."
+    },
+    "cope21-ajuda-registrada": {
+      "method": "registro contextual",
+      "context": "Episódio cotidiano sem informações pessoais de terceiros",
+      "window": "Uma ocasião",
+      "limitation": "A ausência de pedido pode refletir ausência de oportunidade."
+    },
+    "frederick21-trocou-resposta": {
+      "method": "tarefa original",
+      "context": "Problema simples e verificável criado para a sessão",
+      "window": "Primeira resposta e nova resposta após revisão",
+      "limitation": "Mudança pode corrigir ou introduzir erro. O resultado não é um escore de reflexão cognitiva."
+    },
+    "hirs-acao-observada-interacao": {
+      "method": "caderno reflexivo",
+      "context": "Interação cotidiana com pessoas descritas de forma não identificável",
+      "window": "Uma ocasião e tempo de lembrança",
+      "limitation": "Consequência observada e atribuição de intenção são informações diferentes."
+    },
+    "atus24-010101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-010102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-010201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-010301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020302-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020303-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020502-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020601-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020602-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020701-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020801-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020901-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020902-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020903-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020904-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-020905-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030106-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030108-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030109-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030110-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030111-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030112-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030204-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030302-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030303-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030403-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030404-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030405-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030502-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-030503-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040106-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040108-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040109-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040110-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040112-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040404-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040502-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040503-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040504-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040505-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040506-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-040507-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050302-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050303-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050304-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050403-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-050404-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060302-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060303-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-060402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-070201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080403-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080601-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-080701-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-090501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-100101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-100102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-100103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-100201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-100304-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-110101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-110201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120303-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120304-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120305-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120306-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120307-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120308-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120309-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120310-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120311-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120312-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120313-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-120403-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130109-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130115-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130116-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130119-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130120-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130122-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130124-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130126-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130128-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130130-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130131-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130132-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130133-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130136-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130224-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-130301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-140101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-140102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-140105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150106-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150203-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150204-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150302-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150402-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-150501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160102-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160103-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160104-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160105-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160106-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160107-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-160108-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180504-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180601-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180602-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180701-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-180804-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181001-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181101-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181201-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181202-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181204-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181301-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181401-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "atus24-181501-min": {
+      "method": "diário de atividade principal com classificação ATUS 2024",
+      "context": "Uma classe de atividade e seus episódios codificados. Registrar o contexto separadamente.",
+      "window": "Janela completa de 24 horas corridas a partir do início declarado, sem sobreposição.",
+      "limitation": "Zero requer uma janela completa. Atividades simultâneas não são contadas em duplicidade. O tempo registrado não mede traços ou intensidade."
+    },
+    "hirs23-reacao-latencia": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-reacao-omissoes": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-reacao-acertos": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-memoria-ordem": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-memoria-deslocamentos": {
+      "method": "tarefa visual original",
+      "context": "Condição de execução e método de entrada declarados ou registrados na tarefa.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-ancora-estimativa": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-exemplos-lembrados": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-opcoes-identitarias": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-compromisso-relatado": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-alternativas-originalidade": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs23-criterios-produto": {
+      "method": "registro descritivo de uma ocorrência",
+      "context": "Descrição registrada da tarefa, do domínio e da finalidade.",
+      "window": "Uma execução em atividade observada.",
+      "limitation": "Uma ocorrência tem interpretação descritiva. A comparação exige critérios e condições de medida compatíveis."
+    },
+    "hirs24-deteccao-resposta": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-alarme": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-omissao": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-tempo": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-deteccao-confianca": {
+      "method": "Tarefa de formas no navegador",
+      "context": "Registrar contexto, dispositivo declarado e método de entrada.",
+      "window": "Uma execução na janela do protocolo.",
+      "limitation": "Contagem de tarefa original sem normas. Marcas de software não indicam atraso físico."
+    },
+    "hirs24-troca-regra": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-recall-verbal": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-intervalo-retencao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-segunda-recuperacao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-incentivo-acao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-valencia-contextual": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-ativacao-contextual": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-intencao-acao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-barreira-prevista": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-revisao-decisao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs24-alternativas-decisao": {
+      "method": "Registro descritivo estruturado",
+      "context": "Conservar ação ou situação, método e condições relevantes.",
+      "window": "Um episódio ou uma sequência explicitamente datada.",
+      "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs25-vigilancia-janelas": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-episodios-foco": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-tarefas-custo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pista-preparo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pausa-resposta": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-interferencia-procedimento": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-palavras-ordem": {
+      "method": "Tarefa original de palavras",
+      "context": "Registrar contexto, dispositivo declarado e entrada.",
+      "window": "Uma sequência após exposição breve.",
+      "limitation": "Escolha em conjunto fechado, sujeita a estratégia, língua, visão, dispositivo e condições de apresentação."
+    },
+    "hirs25-pista-confianca": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-decisao-reestudo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pares-confianca-acerto": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-intervalos-estudo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Duas ou mais ocasiões declaradas.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-ordem-materiais": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-autoexplicacao-etapa": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-resumo-referencia": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-regra-contraexemplo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-busca-parada": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pratica-repeticoes": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Série de repetições com intervalos declarados.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-retorno-previsto-recebido": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-narrativa-mudanca": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-episodio-vinculo-eu": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pista-pericia": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-interpretacao-propria": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-criatividade-regra": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs26-objetivo-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "O objetivo reconstruído depois do episódio pode divergir da intenção no momento."
+    },
+    "hirs26-estrategia-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "A lista de alternativas pode ser incompleta, mesmo com uma escolha explícita."
+    },
+    "hirs26-tatica-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "O registro da ação não estabelece efeito da estratégia sobre a emoção."
+    },
+    "hirs26-escolha-situacao": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "A disponibilidade de alternativas e os motivos podem mudar de um episódio para outro."
+    },
+    "hirs26-mudanca-situacao": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "Mudanças simultâneas impedem atribuir efeitos a uma única ação."
+    },
+    "hirs26-mudanca-foco": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "Autorrelato e rastreio ocular descrevem medidas diferentes."
+    },
+    "hirs27-acuracia-com-apoio": {
+      "method": "observação de tentativas",
+      "context": "Prática com apoio declarado",
+      "window": "Bloco de prática",
+      "limitation": "Uma melhora enquanto existe apoio pode desaparecer após a prática."
+    },
+    "hirs27-acuracia-transferencia": {
+      "method": "tarefa original com materiais novos",
+      "context": "Sondagem com diferenças de material registradas",
+      "window": "Primeira aplicação com os materiais novos",
+      "limitation": "A dificuldade dos materiais pode diferir. A proporção isolada não identifica transferência."
+    },
+    "hirs27-acuracia-retida": {
+      "method": "tarefa de recuperação original",
+      "context": "Sondagem sem apoio previamente definido",
+      "window": "Intervalo avaliado desde a prática",
+      "limitation": "Prática adicional ou mudança de contexto pode alterar o resultado."
+    },
+    "hirs27-habilidade-incidente": {
+      "method": "registro descritivo",
+      "context": "Relação organizacional no domínio declarado",
+      "window": "Um episódio datado",
+      "limitation": "Uma ação observada em um domínio não sustenta generalização para outros domínios."
+    },
+    "hirs27-benevolencia-incidente": {
+      "method": "registro descritivo",
+      "context": "Relação organizacional com interesse declarado",
+      "window": "Um episódio datado",
+      "limitation": "Motivações de outra pessoa não são observadas diretamente."
+    },
+    "hirs27-integridade-compromisso": {
+      "method": "registro contextual de compromisso",
+      "context": "Acordo voluntariamente relatado, sem identificação de terceiros",
+      "window": "Da data do compromisso à conferência do desfecho",
+      "limitation": "Impedimentos externos e divergências sobre a condição podem afetar o desfecho."
+    }
+  }
+}

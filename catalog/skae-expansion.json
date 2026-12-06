@@ -1,0 +1,1396 @@
+{
+  "version": "1.6.0",
+  "candidates": [
+    {
+      "id": "ota-4589",
+      "title": "GAINS - Goals Associated with Health Information Seeking",
+      "source": "https://doi.org/10.23668/psycharchives.4589",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-4545",
+      "title": "PGI - Personal Globe Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.4545",
+      "language": "en",
+      "publication_year": 2021,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-07"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-4434",
+      "title": "The Berlin Multi-Facet Personality Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.4434",
+      "language": "en",
+      "publication_year": 2020,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-3094",
+      "title": "Delta 9 Scale: English, German, and Serbian Versions",
+      "source": "https://doi.org/10.23668/psycharchives.3094",
+      "language": "en",
+      "publication_year": 2020,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-08"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-18873",
+      "title": "Personal Reputation Scale (English and Arabic version)",
+      "source": "https://doi.org/10.23668/psycharchives.18873",
+      "language": "en",
+      "publication_year": 2025,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-11"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-21878",
+      "title": "Intergroup Trust Scale",
+      "source": "https://doi.org/10.23668/psycharchives.21878",
+      "language": "en",
+      "publication_year": 2026,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-29"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "ota-22295",
+      "title": "Salzburg Stress Eating Scale (SSES)",
+      "source": "https://doi.org/10.23668/psycharchives.22295",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "metadados_do_repositorio"
+    },
+    {
+      "id": "rosenberg-epm-ptbr",
+      "title": "Escala de Autoestima de Rosenberg, adaptação EPM",
+      "source": "https://rbcp.org.br/details/322/pt-BR/adaptacao-cultural-e-validacao-da-versao-brasileira-da-escala-de-auto-estima-de-rosenberg",
+      "language": "pt-BR",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-12"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_brasileiro"
+    },
+    {
+      "id": "ocs-universitarios-ptbr",
+      "title": "Obsession with COVID-19 Scale, versão brasileira de universitários",
+      "source": "https://doi.org/10.1080/07481187.2021.1879319",
+      "language": "pt-BR",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_brasileiro"
+    },
+    {
+      "id": "gacs-24-en",
+      "title": "Global Assessment of Character Strengths (GACS-24)",
+      "source": "https://www.viacharacter.org/researchers/assessments/global-assessment-of-character-strengths-24",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "via-forcas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "documentacao_do_responsavel"
+    },
+    {
+      "id": "bpnsfs-portugal",
+      "title": "Basic Psychological Need Satisfaction and Frustration Scale, edição estudada em Portugal",
+      "source": "https://doi.org/10.5334/pb.252",
+      "language": "pt-PT",
+      "kind": "versao",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario_portugues"
+    },
+    {
+      "id": "nih-toolbox-dccs",
+      "title": "NIH Toolbox · Dimensional Change Card Sort Test",
+      "source": "https://nihtoolbox.org/test/dimensional-change-card-sort-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-19"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-fname",
+      "title": "NIH Toolbox · Face Name Associative Memory Exam Test",
+      "source": "https://nihtoolbox.org/test/face-name-associative-memory-exam-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-memoria-associacao-rosto-nome"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-flanker",
+      "title": "NIH Toolbox · Flanker Inhibitory Control and Attention Test",
+      "source": "https://nihtoolbox.org/test/flanker-inhibitory-control-and-attention-test-age-12/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-list-sorting",
+      "title": "NIH Toolbox · List Sorting Working Memory Test",
+      "source": "https://nihtoolbox.org/test/test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-17",
+        "nih-ordenacao-listas",
+        "nih-lista-ordenada-total"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-oral-reading",
+      "title": "NIH Toolbox · Oral Reading Recognition Test",
+      "source": "https://nihtoolbox.org/test/a-dummy-iq-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-24"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-oral-symbol-digit",
+      "title": "NIH Toolbox · Oral Symbol Digit Test",
+      "source": "https://nihtoolbox.org/test/oral-symbol-digit-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-velocidade-associacao-simbolo-digito",
+        "nih-simbolo-digito-acertos"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-pattern-comparison",
+      "title": "NIH Toolbox · Pattern Comparison Processing Speed Test",
+      "source": "https://nihtoolbox.org/test/pattern-comparison-processing-speed/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-velocidade-comparacao-visual"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-picture-sequence",
+      "title": "NIH Toolbox · Picture Sequence Memory Test",
+      "source": "https://nihtoolbox.org/test/picture-sequence-memory-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-memoria-sequencia-figuras",
+        "nih-psmt-pares-adjacentes"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-picture-vocabulary",
+      "title": "NIH Toolbox · Picture Vocabulary Test",
+      "source": "https://nihtoolbox.org/test/picture-vocabulary-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-24"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "nih-toolbox-ravlt",
+      "title": "NIH Toolbox · Rey Auditory Verbal Learning Test",
+      "source": "https://nihtoolbox.org/test/rey-auditory-verbal-learning-test/",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "nih-aprendizagem-lista-verbal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "catalogo_do_desenvolvedor"
+    },
+    {
+      "id": "phenx-51202",
+      "title": "ASA24 · Automated Self-Administered 24-Hour Dietary Assessment Tool",
+      "source": "https://phenxtoolkit.org/protocols/view/51202",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-ingestao-alimentar"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-231201",
+      "title": "Dietary Screener Questionnaire (NHANES 2009–2010)",
+      "source": "https://phenxtoolkit.org/protocols/view/231201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-ocorrencias-consumo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-230401",
+      "title": "Three-Factor Eating Questionnaire (TFEQ-18)",
+      "source": "https://phenxtoolkit.org/protocols/view/230401",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-650301",
+      "title": "Child Eating Behavior Questionnaire (CEBQ)",
+      "source": "https://phenxtoolkit.org/protocols/view/650301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-230601",
+      "title": "Night Eating Questionnaire (NEQ)",
+      "source": "https://phenxtoolkit.org/protocols/view/230601",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-661901",
+      "title": "International Physical Activity Questionnaire, forma curta (IPAQ-7)",
+      "source": "https://phenxtoolkit.org/protocols/view/661901",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150402",
+      "title": "Physical Activity Readiness Questionnaire for Everyone (PAR-Q+)",
+      "source": "https://phenxtoolkit.org/protocols/view/150402",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150702",
+      "title": "Seven-Day Physical Activity Recall (7 Day PAR)",
+      "source": "https://phenxtoolkit.org/protocols/view/150702",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150703",
+      "title": "CHAMPS Activities Questionnaire for Older Adults",
+      "source": "https://phenxtoolkit.org/protocols/view/150703",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-150901",
+      "title": "Stanford Brief Activity Survey",
+      "source": "https://phenxtoolkit.org/protocols/view/150901",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-291201",
+      "title": "Physical Activity Neighborhood Environment Survey (PANES)",
+      "source": "https://phenxtoolkit.org/protocols/view/291201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-49"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-291001",
+      "title": "Microscale Audit of Pedestrian Streetscapes (MAPS-Mini)",
+      "source": "https://phenxtoolkit.org/protocols/view/291001",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-49"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-590101",
+      "title": "NIH Toolbox Adult Relationship Scales",
+      "source": "https://phenxtoolkit.org/protocols/view/590101",
+      "language": "en",
+      "kind": "familia",
+      "construct_ids": [
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-630501",
+      "title": "Medical Outcomes Study Social Support Survey",
+      "source": "https://phenxtoolkit.org/protocols/view/630501",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "phenx-suporte-interpessoal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-181001",
+      "title": "UCLA Loneliness Scale",
+      "source": "https://phenxtoolkit.org/protocols/view/181001",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-32"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-180606",
+      "title": "NIH Toolbox Self-Efficacy Item Bank / Fixed Form, adultos v2.0",
+      "source": "https://phenxtoolkit.org/protocols/view/180606",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-13"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-180801",
+      "title": "Perceived Stress Scale (PSS)",
+      "source": "https://phenxtoolkit.org/protocols/view/180801",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-181301",
+      "title": "Chronic Stress Scale",
+      "source": "https://phenxtoolkit.org/protocols/view/181301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-91501",
+      "title": "Berlin Questionnaire",
+      "source": "https://phenxtoolkit.org/protocols/view/91501",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-121002",
+      "title": "Sleep Disturbance Scale for Children (SDSC)",
+      "source": "https://phenxtoolkit.org/protocols/view/121002",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-91502",
+      "title": "Pediatric Sleep Questionnaire (PSQ) · 070424",
+      "source": "https://phenxtoolkit.org/protocols/view/91502",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-41"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-660401",
+      "title": "Auditory Continuous Performance Test (ACPT) Battery",
+      "source": "https://phenxtoolkit.org/protocols/view/660401",
+      "language": "en",
+      "kind": "familia",
+      "construct_ids": [
+        "macro-15"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-201701",
+      "title": "Consensus Auditory-Perceptual Evaluation of Voice (CAPE-V)",
+      "source": "https://phenxtoolkit.org/protocols/view/201701",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-25"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-650401",
+      "title": "Brain-Body Center Sensory Scales (BBCSS)",
+      "source": "https://phenxtoolkit.org/protocols/view/650401",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-16"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-131501",
+      "title": "Behavior Rating Inventory of Executive Function, Adult Version (BRIEF-A)",
+      "source": "https://phenxtoolkit.org/protocols/view/131501",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-19"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-121301",
+      "title": "Kessler Psychological Distress Scale (K6)",
+      "source": "https://phenxtoolkit.org/protocols/view/121301",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-510201",
+      "title": "Alcohol Use Disorders Identification Test (AUDIT)",
+      "source": "https://phenxtoolkit.org/protocols/view/510201",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-38"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-520501",
+      "title": "Drinking Motives Questionnaire Revised (DMQ-R)",
+      "source": "https://phenxtoolkit.org/protocols/view/520501",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-710502",
+      "title": "Reasons for Quitting (RFQ) Questionnaire",
+      "source": "https://phenxtoolkit.org/protocols/view/710502",
+      "language": "en",
+      "kind": "instrumento",
+      "construct_ids": [
+        "macro-06"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "phenx-330901",
+      "title": "Partner Interaction Questionnaire (PIQ-20)",
+      "source": "https://phenxtoolkit.org/protocols/view/330901",
+      "language": "en",
+      "kind": "versao",
+      "construct_ids": [
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "indice_publico_de_protocolos"
+    },
+    {
+      "id": "psytoolkit-stroop",
+      "title": "Stroop de cores · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/stroop.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-flanker",
+      "title": "Eriksen Flanker · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/flanker.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-simon",
+      "title": "Simon · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/simon.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-inibicao-resposta",
+        "simon-contraste-latencia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "psytoolkit-stopsignal",
+      "title": "Stop Signal · implementação da biblioteca PsyToolkit",
+      "source": "https://www.psytoolkit.org/experiment-library/stopsignal.html",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "rdoc-respostas-interrompidas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-atq-standard",
+      "title": "Adult Temperament Questionnaire · forma padrão",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "parker-temperament-personality-ptbr",
+      "title": "Temperament & Personality Questionnaire · adaptação brasileira de Spanemberg e colaboradores",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "rothbart-ibq-r",
+      "title": "Infant Behavior Questionnaire-Revised (IBQ-R)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-infant-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-ecbq",
+      "title": "Early Childhood Behavior Questionnaire (ECBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-childhood-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-cbq",
+      "title": "Children’s Behavior Questionnaire (CBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-childrens-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-tmcq",
+      "title": "Temperament in Middle Childhood Questionnaire (TMCQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-eatq-r",
+      "title": "Early Adolescent Temperament Questionnaire-Revised (EATQ-R)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-adolescent-temperament-questionnaire/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-atq-short",
+      "title": "Adult Temperament Questionnaire · forma curta",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "atari-mfq2",
+      "title": "Moral Foundations Questionnaire-2",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37589704/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "mfq2-fundamentos"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "bruine-de-bruin-admc",
+      "title": "Adult Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "admc-enquadramento",
+        "admc-probabilidade",
+        "admc-regras-normas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "parker-youth-dmc",
+      "title": "Youth Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "admc-enquadramento",
+        "admc-probabilidade",
+        "admc-regras-normas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "decision-outcome-inventory",
+      "title": "Decision Outcome Inventory",
+      "source": "https://sjdm.org/dmidi/Decision_Outcome_Inventory.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-22"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "ocde-pisa-2022-creative-thinking",
+      "title": "PISA 2022 Creative Thinking assessment",
+      "source": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "ocde-criatividade-diversidade",
+        "ocde-criatividade-originalidade",
+        "ocde-criatividade-revisao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "sdt-aspirations",
+      "title": "Aspirations Index",
+      "source": "https://selfdeterminationtheory.org/aspirations-index",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-09",
+        "macro-08"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-acta",
+      "title": "Autonomy and Competence in Technology Adoption Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-and-competence-in-technology-adoption-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "macro-48"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-asq",
+      "title": "Autonomy Support Questionnaire",
+      "source": "https://selfdeterminationtheory.org/autonomy-support-questionnaire-asq",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-brwq",
+      "title": "Behavioural Regulations for Walking Questionnaire",
+      "source": "https://selfdeterminationtheory.org/behavioural-regulations-for-walking-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-eri",
+      "title": "Emotion Regulation Inventory",
+      "source": "https://selfdeterminationtheory.org/emotion-regulation-scales",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-04"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-fms",
+      "title": "Financial Motivations Scale",
+      "source": "https://selfdeterminationtheory.org/financial-motivations-scale-fms",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "cif-d8-economia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-gcos",
+      "title": "General Causality Orientations Scale",
+      "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes",
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-iaf",
+      "title": "Index of Autonomous Functioning",
+      "source": "https://selfdeterminationtheory.org/index-of-autonomous-functioning",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-01"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-imi",
+      "title": "Intrinsic Motivation Inventory",
+      "source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-lcq-15",
+      "title": "Learning Climate Questionnaire · 15 itens",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-47"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mcs",
+      "title": "Motivation to Have a Child Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-have-a-child-scale-mcs",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mlm",
+      "title": "Motivation for Learning Music",
+      "source": "https://selfdeterminationtheory.org/motivation-for-learning-music",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-18"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mvs",
+      "title": "Motivation to Volunteer Scale",
+      "source": "https://selfdeterminationtheory.org/motivation-to-volunteer-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-29"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mpam-r",
+      "title": "Motives for Physical Activity Measure-Revised",
+      "source": "https://selfdeterminationtheory.org/motives-for-physical-activity-measure-revised",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-06",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-mwms",
+      "title": "Multidimensional Work Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/multidimensional-work-motivation-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pcass",
+      "title": "Perceived Choice and Awareness of Self Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-choice-and-awareness-of-self-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-12"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-ppass",
+      "title": "Perceived Parental Autonomy Support Scale",
+      "source": "https://selfdeterminationtheory.org/perceived-parental-autonomy-support-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-28"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pnsws",
+      "title": "Psychological Need Satisfaction in Walking Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-satisfaction-in-walking-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-pnsss",
+      "title": "Psychological Need States in Sport Scale",
+      "source": "https://selfdeterminationtheory.org/psychological-need-states-in-sport-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-rebs",
+      "title": "Regulation of Eating Behavior Scale",
+      "source": "https://selfdeterminationtheory.org/regulation-of-eating-behavior-scale-rebs",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-43"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-sms-ii",
+      "title": "Sport Motivation Scale II",
+      "source": "https://selfdeterminationtheory.org/sport-motivation-scale-revised",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-42"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-svs",
+      "title": "Subjective Vitality Scales",
+      "source": "https://selfdeterminationtheory.org/subjective-vitality-scales",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-45"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-vccq",
+      "title": "Virtual Care Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/virtual-care-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-48"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-wcq",
+      "title": "Work Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/work-climate-questionnaire",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-weims",
+      "title": "Work Extrinsic and Intrinsic Motivation Scale",
+      "source": "https://selfdeterminationtheory.org/work-extrinsic-and-intrinsic-motivation-scale",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca",
+        "sdt-regulacoes-externa",
+        "sdt-regulacoes-identificada",
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-lcq-6",
+      "title": "Learning Climate Questionnaire · 6 itens",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "macro-47"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-maas",
+      "title": "Mindful Attention Awareness Scale",
+      "source": "https://selfdeterminationtheory.org/mindfulness-attention-awareness/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-15"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-hcsdtq",
+      "title": "Health-Care Self-Determination Theory Questionnaire (coleção)",
+      "source": "https://selfdeterminationtheory.org/health-care-self-determination-theory-questionnaire/",
+      "kind": "familia",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "sdt-bpnss",
+      "title": "Basic Psychological Need Satisfaction Scales (coleção)",
+      "source": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-scales/",
+      "kind": "familia",
+      "language": "en",
+      "construct_ids": [
+        "sdt-necessidades-autonomia",
+        "sdt-necessidades-competencia",
+        "sdt-necessidades-vinculo"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "soto-john-bfi2-s",
+      "title": "Big Five Inventory-2 Short Form (BFI-2-S)",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bfi2-sociabilidade",
+        "bfi2-assertividade",
+        "bfi2-energia",
+        "bfi2-compaixao",
+        "bfi2-respeito",
+        "bfi2-confianca",
+        "bfi2-organizacao",
+        "bfi2-produtividade",
+        "bfi2-responsabilidade",
+        "bfi2-ansiedade",
+        "bfi2-desanimo",
+        "bfi2-volatilidade",
+        "bfi2-curiosidade",
+        "bfi2-estetica",
+        "bfi2-imaginacao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "soto-john-bfi2-xs",
+      "title": "Big Five Inventory-2 Extra-Short Form (BFI-2-XS)",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "frederick-crt-2005",
+      "title": "Cognitive Reflection Test · forma original de Frederick",
+      "source": "https://doi.org/10.1257/089533005775196732",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "frederick21-revisao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario"
+    },
+    {
+      "id": "carver-brief-cope-en",
+      "title": "Brief COPE · forma de Carver de 1997",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16250744/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "cope21-distracao",
+        "cope21-ativo",
+        "cope21-negacao",
+        "cope21-substancias",
+        "cope21-emocional",
+        "cope21-instrumental",
+        "cope21-desengajamento",
+        "cope21-desabafo",
+        "cope21-reinterpretacao",
+        "cope21-planejamento",
+        "cope21-humor",
+        "cope21-aceitacao",
+        "cope21-religiao",
+        "cope21-autoculpa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "estudo_primario"
+    },
+    {
+      "id": "bfi-original-ptbr-2022",
+      "title": "Big Five Inventory original · adaptação brasileira de 2022",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/",
+      "kind": "versao",
+      "language": "pt-BR",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "soto-john-bfi2",
+      "title": "Big Five Inventory-2 · 60 itens",
+      "source": "https://www.ocf.berkeley.edu/~johnlab/bfi",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "bfi2-sociabilidade",
+        "bfi2-assertividade",
+        "bfi2-energia",
+        "bfi2-compaixao",
+        "bfi2-respeito",
+        "bfi2-confianca",
+        "bfi2-organizacao",
+        "bfi2-produtividade",
+        "bfi2-responsabilidade",
+        "bfi2-ansiedade",
+        "bfi2-desanimo",
+        "bfi2-volatilidade",
+        "bfi2-curiosidade",
+        "bfi2-estetica",
+        "bfi2-imaginacao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "cope-breve-ptbr-2016",
+      "title": "COPE Breve · adaptação brasileira de 2016",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/",
+      "kind": "versao",
+      "language": "pt-BR",
+      "construct_ids": [
+        "cope21-distracao",
+        "cope21-ativo",
+        "cope21-negacao",
+        "cope21-substancias",
+        "cope21-emocional",
+        "cope21-instrumental",
+        "cope21-desengajamento",
+        "cope21-desabafo",
+        "cope21-reinterpretacao",
+        "cope21-planejamento",
+        "cope21-humor",
+        "cope21-aceitacao",
+        "cope21-religiao",
+        "cope21-autoculpa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    }
+  ]
+}
