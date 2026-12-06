@@ -1072,3 +1072,32 @@ test('continuação numérica mostra a sequência e salva uma resposta voluntár
   await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
   await expect(experiment.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
+
+test('reconhecimento apresenta o par, oculta a exposição e retoma o registro cifrado', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('yonelinas-reconhecimento')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Reconhecer palavras de pares originais/ }).click()
+  const experiment = page.getByRole('group', { name: 'Reconhecimento original de palavras', exact: true })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(experiment.getByText('pera · figo', { exact: true })).toBeVisible()
+  await expect(experiment.getByText('figo', { exact: true })).toBeVisible()
+  await expect(experiment.getByText('pera · figo', { exact: true })).toHaveCount(0)
+  await experiment.getByRole('button', { name: 'Apareceu', exact: true }).click()
+  await experiment.getByRole('button', { name: 'Média', exact: true }).click()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await expect(experiment.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})

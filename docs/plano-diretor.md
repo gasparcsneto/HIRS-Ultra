@@ -172,3 +172,12 @@ dinâmica e por erro de previsão. A operação mantém o SHA do PR #27
 como referência estável. A expansão do SKAE segue para 300 e 400
 identidades distintas e rastreáveis. Os números são metas de catálogo.
 [Resultados e decisões documentais](modelagem-cognitiva-dinamica.md)
+
+### Cobertura operacional e confiabilidade
+
+Atlas 0.24.0, auditoria por macrodomínio e classe, 97 protocolos e
+comparações sob mudança de regime e erro de transferência. Os próximos
+marcos de 600 elementos com indicador, 250 com atividade e 500
+indicadores permanecem no plano. O proprietário tem uma fila explícita
+de decisões de direitos, edição, evidência, modalidade e enquadramento.
+[Auditoria e resultados](cobertura-operacional.md) · [Decisões para a bateria](../HUMAN_ACTION_REQUIRED.md)

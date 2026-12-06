@@ -35,11 +35,14 @@ static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::
 struct BinaryStimulus {
     condition: usize,
     expected: bool,
+    #[serde(default)]
+    preview: Vec<String>,
 }
 
 #[derive(Deserialize)]
 struct BinaryDesign {
-    labels: [String; 2],
+    labels: Vec<String>,
+    preview_step_ms: Option<u32>,
     limit_ms: u32,
     trials: Vec<BinaryStimulus>,
 }
@@ -59,6 +62,10 @@ pub enum Kind {
     EstruturaVisual,
     BuscaVisual,
     PadraoNumerico,
+    ReconhecimentoVerbal,
+    AtualizacaoMemoria,
+    TrocaRegra,
+    MonitoramentoSequencial,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -134,6 +141,8 @@ pub struct Detection {
     frame_ms: u16,
     input: Option<Input>,
     confidence: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    preview_ms: Option<u32>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -146,6 +155,10 @@ pub enum Block {
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
+    ReconhecimentoVerbal { trials: Vec<Detection> },
+    AtualizacaoMemoria { trials: Vec<Detection> },
+    TrocaRegra { trials: Vec<Detection> },
+    MonitoramentoSequencial { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -180,7 +193,7 @@ struct Summary {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     structure: Option<[VisualCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    conditions: Option<[ConditionResult; 2]>,
+    conditions: Option<Vec<ConditionResult>>,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -212,6 +225,11 @@ impl Block {
         let (trials, kind) = match self {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
+            Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
+            Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
+            Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
+            Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
+
             _ => return None,
         };
         Some((trials, &BINARY_DESIGNS[&kind], kind))
@@ -255,6 +273,19 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 }
 
 impl Detection {
+    fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
+        match (design.preview_step_ms, self.preview_ms) {
+            (None, None) => stimulus.preview.is_empty(),
+            (Some(step), Some(ms)) => {
+                let nominal = step * stimulus.preview.len() as u32;
+                !stimulus.preview.is_empty()
+                    && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
+                    && ms < self.onset_ms
+            }
+            _ => false,
+        }
+    }
+
     fn valid(&self, duration_ms: u32, limit_ms: u32) -> bool {
         (450..=10_000).contains(&self.onset_ms)
             && self.onset_ms <= duration_ms
@@ -297,6 +328,7 @@ impl Submission {
                 && length(trials.len(), design.trials.len())
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
                     trial.signal_present == stimulus.expected
+                        && trial.preview_matches(design, stimulus)
                         && trial.valid(self.duration_ms, design.limit_ms)
                 });
         }
@@ -342,9 +374,10 @@ impl Submission {
                 length(trials.len(), DETECTION_TRIALS)
                     && present <= DETECTION_TRIALS / 2
                     && trials.len() - present <= DETECTION_TRIALS / 2
-                    && trials
-                        .iter()
-                        .all(|trial| trial.valid(self.duration_ms, REACTION_LIMIT_MS))
+                    && trials.iter().all(|trial| {
+                        trial.preview_ms.is_none()
+                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS)
+                    })
             }
             Block::EstruturaVisual { trials } if kind == Kind::EstruturaVisual => {
                 length(trials.len(), STRUCTURE_TRIALS)
@@ -357,6 +390,7 @@ impl Submission {
                                 Focus::Local => stimulus.parts_cross,
                             };
                             trial.signal_present == expected
+                                && trial.preview_ms.is_none()
                                 && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS)
                         })
             }
@@ -446,12 +480,21 @@ impl Submission {
                 }
                 summary.structure = Some(conditions);
             }
-            Block::BuscaVisual { .. } | Block::PadraoNumerico { .. } => {
+            Block::BuscaVisual { .. }
+            | Block::PadraoNumerico { .. }
+            | Block::ReconhecimentoVerbal { .. }
+            | Block::AtualizacaoMemoria { .. }
+            | Block::TrocaRegra { .. }
+            | Block::MonitoramentoSequencial { .. } => {
                 let (trials, design, _) = self.block.binary().expect("protocolo binário");
-                let mut conditions = design.labels.each_ref().map(|label| ConditionResult {
-                    label: label.clone(),
-                    counts: VisualCounts::default(),
-                });
+                let mut conditions: Vec<_> = design
+                    .labels
+                    .iter()
+                    .map(|label| ConditionResult {
+                        label: label.clone(),
+                        counts: VisualCounts::default(),
+                    })
+                    .collect();
                 summary.trials = trials.len();
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
                     summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
@@ -586,6 +629,35 @@ mod tests {
                 .unwrap()
                 .valid(Kind::EstruturaVisual, true)
         );
+    }
+
+    #[test]
+    fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
+        for (kind, code) in [
+            (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
+            (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
+            (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
+        ] {
+            let d = &BINARY_DESIGNS[&kind];
+            let trial = &d.trials[0];
+            let nominal = d.preview_step_ms.unwrap() * trial.preview.len() as u32;
+            let record = json!({"device":"celular","interruptions":0,"duration_ms":7000,
+                "block":{"kind":code,"trials":[{"signal_present":trial.expected,"response":null,
+                    "onset_ms":nominal+700,"response_ms":null,"frame_ms":16,"input":null,"confidence":null}]}});
+            assert!(
+                !serde_json::from_value::<Submission>(record.clone())
+                    .unwrap()
+                    .valid(kind, false)
+            );
+            let mut recorded = record;
+            recorded["block"]["trials"][0]["preview_ms"] = json!(nominal);
+            let draft = serde_json::from_value::<Submission>(recorded).unwrap();
+            assert!(draft.valid(kind, false));
+            assert!(!draft.valid(kind, true));
+            let report = serde_json::to_value(draft.report()).unwrap();
+            assert_eq!(report["summary"]["omissions"], 1);
+            assert_eq!(report["draft"]["block"]["trials"][0]["preview_ms"], nominal);
+        }
     }
 
     #[test]

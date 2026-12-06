@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
-  "ontology_release": "0.23.0",
+  "version": "1.9.0",
+  "ontology_release": "0.24.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2113,6 +2113,222 @@
       "context": "Cenário fictício seguro para discussão de escolhas.",
       "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
       "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
+    },
+    "hirs30-reconhecimento-verbal": {
+      "method": "Experimento descritivo",
+      "context": "Tarefa original no navegador com instrução e estímulos versionados.",
+      "window": "Tentativas datadas e analisadas nas condições separadas.",
+      "limitation": "O desenho de pares breves não dissocia familiaridade e recordação."
+    },
+    "hirs30-atualizacao-execucao": {
+      "method": "Experimento descritivo",
+      "context": "Tarefa original no navegador com instrução e estímulos versionados.",
+      "window": "Tentativas datadas e analisadas nas condições separadas.",
+      "limitation": "Aritmética e leitura também influenciam as respostas."
+    },
+    "hirs30-troca-execucao": {
+      "method": "Experimento descritivo",
+      "context": "Tarefa original no navegador com instrução e estímulos versionados.",
+      "window": "Tentativas datadas e analisadas nas condições separadas.",
+      "limitation": "A tarefa tem intervalo autogerido entre tentativas. Diferenças de regra não isolam um custo causal de troca."
+    },
+    "hirs30-monitoramento-sequencial": {
+      "method": "Experimento descritivo",
+      "context": "Tarefa original no navegador com instrução e estímulos versionados.",
+      "window": "Tentativas datadas e analisadas nas condições separadas.",
+      "limitation": "Intervalos de segundos descrevem monitoramento breve. Comprimento e memória da sequência podem afetar a resposta."
+    },
+    "hirs30-evento-pista": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Origens retrospectivas e lembretes adicionais podem afetar o relato."
+    },
+    "hirs30-evento-execucao": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Este registro distingue ocorrência de execução sem estimar habilidade."
+    },
+    "hirs30-tempo-ocasiao": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Relógio consultado e lembretes alteram oportunidades de recordação."
+    },
+    "hirs30-tempo-consultas": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "O ato de registrar pode modificar as próprias consultas."
+    },
+    "hirs30-fonte-externa": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A comparação depende da disponibilidade de uma referência segura."
+    },
+    "hirs30-fonte-mental": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Uma atribuição de origem incerta não confirma nem invalida uma lembrança."
+    },
+    "hirs30-detalhe-contextual": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Uma declaração verbal não identifica isoladamente o processo latente."
+    },
+    "hirs30-retorno-previsto": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Diferenças de expectativa e retorno não identificam um mecanismo de aprendizagem."
+    },
+    "hirs30-inicio-projeto": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A ação inicial não representa persistência geral."
+    },
+    "hirs30-fim-projeto": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A situação informada é contextual."
+    },
+    "hirs30-proposta-criterio": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A adequação a um critério próprio não avalia originalidade normativa."
+    },
+    "hirs30-elementos-combinados": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A combinação é descrita sem classificar a criatividade geral."
+    },
+    "hirs30-organizacao-antes": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A oportunidade de preparar é contextual. Um episódio não estima conscienciosidade."
+    },
+    "hirs30-ativacao-episodio": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A latência observada também depende de recursos, agenda e exigências da tarefa."
+    },
+    "hirs30-previsao-de-si": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Uma previsão sobre uma situação não caracteriza autoconhecimento geral."
+    },
+    "hirs30-palavra-contexto": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "Familiaridade com os exemplos afeta o conteúdo. A atividade não estima vocabulário geral."
+    },
+    "hirs30-colaboracao-perspectiva": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "A confirmação é relato situado. Ausência de confirmação não discrimina capacidade."
+    },
+    "hirs30-recurso-ambiente": {
+      "method": "Registro descritivo situado",
+      "context": "Situação cotidiana voluntariamente escolhida, sem informação identificável de terceiros.",
+      "window": "Guardar as ocasiões declaradas em ordem e distinguir observação no momento de lembrança.",
+      "limitation": "O acesso em um episódio não representa um escore de qualidade de vida."
+    },
+    "hirs30-familiaridade-relatada": {
+      "method": "Registro descritivo situado",
+      "context": "Reconhecimento de material verbal próprio.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A declaração subjetiva não identifica um processo latente exclusivo."
+    },
+    "hirs30-origem-interna": {
+      "method": "Registro descritivo situado",
+      "context": "Rascunhos próprios anotados em ocasiões distintas.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A referência depende da precisão dos registros contemporâneos."
+    },
+    "hirs30-manutencao": {
+      "method": "Registro descritivo situado",
+      "context": "Condição de manutenção da atividade de números.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "Leitura e estratégias de repetição também afetam a execução."
+    },
+    "hirs30-interferencia-memoria": {
+      "method": "Registro descritivo situado",
+      "context": "Registro planejado de duas entradas concorrentes.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "É preciso controlar ordem e dificuldade antes de interpretar interferência."
+    },
+    "hirs30-pausa-antes-acao": {
+      "method": "Registro descritivo situado",
+      "context": "Atividade comum que admite pausa segura.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "Uma pausa não distingue, por si, contenção, indecisão e ocorrência externa."
+    },
+    "hirs30-falsa-confianca": {
+      "method": "Registro descritivo situado",
+      "context": "Tarefa com categoria de confiança observada.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "Escalas de confiança e dificuldade impedem comparações irrestritas."
+    },
+    "hirs30-confianca-acerto": {
+      "method": "Registro descritivo situado",
+      "context": "Atividade com chave previamente registrada.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A tabela contém observações. Amostras breves não estimam eficiência metacognitiva."
+    },
+    "hirs30-gatilho-contextual": {
+      "method": "Registro descritivo situado",
+      "context": "Atividade cotidiana com registro possível.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A sequência não estabelece que a pista causou a mudança."
+    },
+    "hirs30-rosto-distinguir": {
+      "method": "Registro descritivo situado",
+      "context": "Imagem autorizada ou cena fictícia.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "Sinais faciais não identificam sentimentos ou intenções de forma isolada."
+    },
+    "hirs30-sinal-nao-facial": {
+      "method": "Registro descritivo situado",
+      "context": "Cena autorizada, reconstrução ou ficção.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "Significado depende de contexto e cultura."
+    },
+    "hirs30-agencia-proposta": {
+      "method": "Registro descritivo situado",
+      "context": "Conversa comum em cenário próprio.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "O contexto de papéis modifica as oportunidades."
+    },
+    "hirs30-comunhao-apoio": {
+      "method": "Registro descritivo situado",
+      "context": "Registro de ação própria em episódio comum.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A forma de apoio pode variar entre contextos."
+    },
+    "hirs30-explicacao-contexto": {
+      "method": "Registro descritivo situado",
+      "context": "Narrativa breve de experiência segura escolhida.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A interpretação não comprova causalidade biográfica."
+    },
+    "hirs30-criterio-hipotese": {
+      "method": "Registro descritivo situado",
+      "context": "Rascunho de regra construída pelo participante.",
+      "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
+      "limitation": "A avaliação depende da clareza da regra e dos casos construídos."
     }
   }
 }

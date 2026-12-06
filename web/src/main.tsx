@@ -354,7 +354,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>
-        <p>O catálogo conta conceitos, vínculos operacionais, atividades disponíveis e estudos documentados em colunas lógicas distintas. Uma classe de atividade descreve episódios.</p>
+        <p>O catálogo conta conceitos, vínculos operacionais, atividades, experimentos e estudos documentados em colunas lógicas distintas. Uma classe de atividade descreve episódios.</p>
         <div className="digital-fields">
           <label>Macrodomínio da cobertura<select value={coverageScope} onChange={(event) => setCoverageScope(event.target.value)}>
             <option value="">Todos os macrodomínios (nós distintos)</option>
@@ -363,7 +363,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
         </div>
         <dl>{Object.entries(classCounts).map(([name, counts]) => <div key={name}>
           <dt>{coverage.labels[name]}</dt>
-          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador ligado · {counts.with_activity} com atividade · {counts.documented_psychometrics} com evidência de validade confirmada no SIRE</dd>
+          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador ligado · {counts.with_activity} com atividade · {counts.with_experiment} com experimento ({counts.with_automated_experiment} automatizado) · {counts.documented_psychometrics} com evidência de validade confirmada no SIRE</dd>
         </div>)}</dl>
         <h3>Indicadores vinculados a protocolos por método</h3>
         <p className="muted">Cada indicador conta uma vez no método. A ligação indica uma atividade disponível para investigação descritiva.</p>

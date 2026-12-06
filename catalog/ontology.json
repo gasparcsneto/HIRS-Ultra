@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.23.0",
+  "release": "0.24.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -20363,6 +20363,642 @@
         "blais-weber-dospert-2006"
       ],
       "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "yonelinas-reconhecimento",
+      "kind": "subdominio",
+      "label": "Processos no reconhecimento episódico",
+      "definition": "Distinção teórica entre recuperação de detalhes e sensação de familiaridade na identificação de material previamente apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-recolhimento",
+      "kind": "construto",
+      "label": "Recordação contextual no reconhecimento",
+      "definition": "Recuperação de detalhes sobre o encontro anterior com o estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-familiaridade",
+      "kind": "construto",
+      "label": "Familiaridade no reconhecimento",
+      "definition": "Sensação de encontro anterior que pode ocorrer sem recuperar detalhes do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-reconhecimento-verbal",
+      "kind": "construto",
+      "label": "Reconhecimento de material verbal apresentado",
+      "definition": "Classificação de um estímulo verbal como encontrado anteriormente sob condições de apresentação declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "einstein-prospectiva-evento",
+      "kind": "subdominio",
+      "label": "Memória prospectiva baseada em eventos",
+      "definition": "Execução de uma intenção adiada diante de evento especificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-intencao-evento",
+      "kind": "construto",
+      "label": "Recuperação de intenção diante de pista de evento",
+      "definition": "Retomar conteúdo de uma intenção quando ocorre a pista associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-acao-evento",
+      "kind": "construto",
+      "label": "Execução de ação prevista após evento",
+      "definition": "Realizar uma ação pretendida quando ocorre a condição previamente definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-prospectiva-tempo",
+      "kind": "subdominio",
+      "label": "Memória prospectiva baseada em tempo",
+      "definition": "Execução de uma intenção adiada em momento ou intervalo definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "einstein-intencao-tempo",
+      "kind": "construto",
+      "label": "Recuperação de intenção na ocasião temporal",
+      "definition": "Retomar o que se pretendia fazer no horário ou intervalo previsto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "einstein-pista-tempo",
+      "kind": "construto",
+      "label": "Monitoramento temporal em uma intenção futura",
+      "definition": "Verificar o tempo em relação à oportunidade de realizar a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "johnson-monitoramento-fonte",
+      "kind": "subdominio",
+      "label": "Monitoramento da fonte de lembranças",
+      "definition": "Processos de atribuição da origem de lembranças e informações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-fonte-externa",
+      "kind": "construto",
+      "label": "Discriminação entre fontes externas",
+      "definition": "Distinguir fontes externas de episódios ou informações recordados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-fonte-interna",
+      "kind": "construto",
+      "label": "Discriminação entre origens internas",
+      "definition": "Distinguir origens mentais de conteúdo, como atos de imaginar em ocasiões diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-monitoramento-realidade",
+      "kind": "construto",
+      "label": "Memória de origem percebida ou imaginada",
+      "definition": "Atribuir uma informação a uma experiência percebida ou a uma geração interna.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "hirs30-reconhecimento-verbal",
+      "kind": "indicador",
+      "label": "Resposta à palavra pela presença no par",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Registrar par, categoria, palavra apresentada para reconhecimento, resposta, omissão e confiança por tentativa."
+    },
+    {
+      "id": "hirs30-atualizacao-execucao",
+      "kind": "indicador",
+      "label": "Correspondência com valor mantido ou atualizado",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Apresentar dois valores. Conservar a operação de atualização ou a instrução de manutenção, o valor consultado, a resposta e as omissões."
+    },
+    {
+      "id": "hirs30-troca-execucao",
+      "kind": "indicador",
+      "label": "Correspondência com pista em repetição ou troca",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Conservar regra anterior e atual, número apresentado, resposta, omissão, janela de resposta e duração de software."
+    },
+    {
+      "id": "hirs30-monitoramento-sequencial",
+      "kind": "indicador",
+      "label": "Resposta à presença do alvo por janela de observação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Registrar os dígitos exibidos, o número de apresentações, a duração total de software e a presença declarada do alvo."
+    },
+    {
+      "id": "hirs30-evento-pista",
+      "kind": "indicador",
+      "label": "Lembrança declarada quando apareceu a pista",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Anotar a intenção e a pista antes do episódio. Depois registrar se houve oportunidade e se a intenção veio à mente."
+    },
+    {
+      "id": "hirs30-evento-execucao",
+      "kind": "indicador",
+      "label": "Ação observada depois da pista",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Guardar ação planejada, presença da pista e ação efetivamente realizada. Separar a falta de oportunidade da ação omitida."
+    },
+    {
+      "id": "hirs30-tempo-ocasiao",
+      "kind": "indicador",
+      "label": "Ação relatada na janela previamente escolhida",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ],
+      "operationalization": "Guardar horário previsto, horário observado, margem e ajuda disponível, com mesma zona horária."
+    },
+    {
+      "id": "hirs30-tempo-consultas",
+      "kind": "indicador",
+      "label": "Consultas ao relógio durante espera declarada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ],
+      "operationalization": "Anotar quais consultas foram registradas no momento ou relembradas depois e se havia aviso automático."
+    },
+    {
+      "id": "hirs30-fonte-externa",
+      "kind": "indicador",
+      "label": "Fonte externa indicada antes da conferência",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Guardar o trecho em palavras próprias, a fonte atribuída e o resultado da conferência independente."
+    },
+    {
+      "id": "hirs30-fonte-mental",
+      "kind": "indicador",
+      "label": "Distinção relatada entre observar e imaginar",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Distinguir a geração própria de informação, a observação direta e casos em que a origem ficou incerta."
+    },
+    {
+      "id": "hirs30-detalhe-contextual",
+      "kind": "indicador",
+      "label": "Detalhe contextual declarado em reconhecimento",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Anotar a resposta de reconhecimento e o detalhe contextual relatado, indicando se houve consulta."
+    },
+    {
+      "id": "hirs30-retorno-previsto",
+      "kind": "indicador",
+      "label": "Retorno antecipado antes de decisão",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ],
+      "operationalization": "Anotar a descrição do retorno esperado antes da escolha. Preservar separadamente o que ocorreu."
+    },
+    {
+      "id": "hirs30-inicio-projeto",
+      "kind": "indicador",
+      "label": "Ação inicial verificável de um projeto pessoal",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "little-projetos-1983"
+      ],
+      "operationalization": "Identificar a primeira ação concluída e o momento em relação à intenção declarada."
+    },
+    {
+      "id": "hirs30-fim-projeto",
+      "kind": "indicador",
+      "label": "Critério descrito para encerrar um projeto",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "little-projetos-1983"
+      ],
+      "operationalization": "Registrar a condição original de encerramento e o estado constatado no relato, distinguindo abandono e conclusão."
+    },
+    {
+      "id": "hirs30-proposta-criterio",
+      "kind": "indicador",
+      "label": "Correspondência declarada da proposta com a restrição",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Registrar um critério antes de elaborar e guardar versões que atendem ou não a ele, com justificativa."
+    },
+    {
+      "id": "hirs30-elementos-combinados",
+      "kind": "indicador",
+      "label": "Elementos de partida combinados em proposta",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Guardar componentes antes da combinação e identificar o que foi preservado ou alterado."
+    },
+    {
+      "id": "hirs30-organizacao-antes",
+      "kind": "indicador",
+      "label": "Preparação observada antes de atividade marcada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Registrar o material reunido, momento em relação à atividade e condição que motivou o preparo."
+    },
+    {
+      "id": "hirs30-ativacao-episodio",
+      "kind": "indicador",
+      "label": "Primeira ação observada em tarefa que exigiu iniciativa",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Conservar o momento em que a tarefa ficou disponível e a primeira ação. Anotar espera por recursos separadamente."
+    },
+    {
+      "id": "hirs30-previsao-de-si",
+      "kind": "indicador",
+      "label": "Comparação entre previsão própria e execução observada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar a previsão em palavras próprias antes da atividade e o que ocorreu na sessão, com incerteza em campos separados."
+    },
+    {
+      "id": "hirs30-palavra-contexto",
+      "kind": "indicador",
+      "label": "Interpretação de palavra em dois contextos próprios",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar a mesma palavra em dois exemplos autorais e a interpretação justificada em cada caso."
+    },
+    {
+      "id": "hirs30-colaboracao-perspectiva",
+      "kind": "indicador",
+      "label": "Perspectiva de outra parte descrita e conferida",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Registrar pistas disponíveis, uma interpretação inicial e a confirmação ou revisão declarada, evitando identidades de terceiros."
+    },
+    {
+      "id": "hirs30-recurso-ambiente",
+      "kind": "indicador",
+      "label": "Recurso ambiental disponível para uma atividade planejada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ],
+      "operationalization": "Descrever recurso concreto, acesso observado, barreira e data de observação."
+    },
+    {
+      "id": "hirs30-familiaridade-relatada",
+      "kind": "indicador",
+      "label": "Familiaridade declarada sem detalhe contextual",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Registrar resposta e, quando a pessoa disser lembrar, se trouxe uma pista contextual específica."
+    },
+    {
+      "id": "hirs30-origem-interna",
+      "kind": "indicador",
+      "label": "Distinção relatada entre duas origens imaginadas",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Comparar duas ocasiões de elaboração mental sem recorrer a fatos de terceiros; conservar atribuição e insegurança."
+    },
+    {
+      "id": "hirs30-manutencao",
+      "kind": "indicador",
+      "label": "Valor preservado na condição de manutenção",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar valores apresentados, valor consultado, exposição, resposta e omissão nas tentativas sem alteração."
+    },
+    {
+      "id": "hirs30-interferencia-memoria",
+      "kind": "indicador",
+      "label": "Respostas sobre o valor anterior após entrada concorrente",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Anotar valor anterior, entrada nova e se a resposta descreve o valor antigo, o atualizado ou outro."
+    },
+    {
+      "id": "hirs30-pausa-antes-acao",
+      "kind": "indicador",
+      "label": "Pausa voluntária antes de uma ação disponível",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Anotar possibilidade de agir, começo da pausa, ação efetiva e motivo relatado. Separar falta de oportunidade."
+    },
+    {
+      "id": "hirs30-falsa-confianca",
+      "kind": "indicador",
+      "label": "Frequência de confiança alta nas respostas declaradas",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Contar respostas de confiança alta e manter o denominador de respostas que tiveram confiança registrada por condição."
+    },
+    {
+      "id": "hirs30-confianca-acerto",
+      "kind": "indicador",
+      "label": "Tabela observada de confiança por resultado",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Contar níveis de confiança entre acertos e erros, preservando omissões e ausência de declaração em separado."
+    },
+    {
+      "id": "hirs30-gatilho-contextual",
+      "kind": "indicador",
+      "label": "Pista que precedeu uma correção em andamento",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ],
+      "operationalization": "Registrar condição imediatamente anterior à correção e a ação corrigida."
+    },
+    {
+      "id": "hirs30-rosto-distinguir",
+      "kind": "indicador",
+      "label": "Descrição textual de sinal facial exibido com permissão",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar a expressão descrita e distinguir traço visível de emoção atribuída."
+    },
+    {
+      "id": "hirs30-sinal-nao-facial",
+      "kind": "indicador",
+      "label": "Pista de gesto descrita numa interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar gesto observado e o significado que a pessoa atribuiu, sem identificar outras pessoas."
+    },
+    {
+      "id": "hirs30-agencia-proposta",
+      "kind": "indicador",
+      "label": "Proposta ou iniciativa descrita em interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ],
+      "operationalization": "Guardar a iniciativa, quem tinha oportunidade de falar e desfecho observável sem inferir disposições."
+    },
+    {
+      "id": "hirs30-comunhao-apoio",
+      "kind": "indicador",
+      "label": "Ação de apoio oferecida em interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ],
+      "operationalization": "Registrar a ação, ocasião e resposta observável, sem deduzir emoção de outra pessoa."
+    },
+    {
+      "id": "hirs30-explicacao-contexto",
+      "kind": "indicador",
+      "label": "Ligação autobiográfica declarada entre um episódio e uma interpretação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Guardar a descrição do episódio e a interpretação em campos separados, com data e fonte."
+    },
+    {
+      "id": "hirs30-criterio-hipotese",
+      "kind": "indicador",
+      "label": "Caso descrito como possível contraexemplo",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ],
+      "operationalization": "Registrar regra, caso escolhido e condição que poderia refutá-la."
     }
   ],
   "relations": [
@@ -45063,6 +45699,706 @@
       "source_ids": [
         "blais-weber-dospert-2006"
       ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-recolhimento",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-familiaridade",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-reconhecimento-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-intencao-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-intencao-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-pista-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-fonte-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-fonte-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-monitoramento-realidade",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-reconhecimento-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-atualizacao-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-troca-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-monitoramento-sequencial",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-tempo-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-evento-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-intencao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-evento-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-tempo-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-intencao-tempo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-tempo-consultas",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-pista-tempo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fonte-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fonte-mental",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-realidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-detalhe-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-recolhimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-retorno-previsto",
+        "version": 1
+      },
+      "to": {
+        "id": "retorno-previsto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-inicio-projeto",
+        "version": 1
+      },
+      "to": {
+        "id": "little21-inicio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "little-projetos-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fim-projeto",
+        "version": 1
+      },
+      "to": {
+        "id": "little21-termino",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "little-projetos-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-proposta-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-adequacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-elementos-combinados",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-combinatoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-organizacao-antes",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-organizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-ativacao-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-ativacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-previsao-de-si",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-conhecimento-si",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-palavra-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-vl",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-colaboracao-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-empatia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-recurso-ambiente",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-ambiente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-familiaridade-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-familiaridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-origem-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-interna",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-manutencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-manutencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-interferencia-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-interferencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-pausa-antes-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-adiamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-falsa-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-vies-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-confianca-acerto",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-discriminacao-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-gatilho-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "braver-reativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-rosto-distinguir",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-expressao-facial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-sinal-nao-facial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-sinais-nao-faciais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-agencia-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-comunhao-apoio",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-explicacao-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-criterio-hipotese",
+        "version": 1
+      },
+      "to": {
+        "id": "cond-testar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
     }
   ],
   "sources": [
@@ -45646,6 +46982,30 @@
       "id": "blais-weber-dospert-2006",
       "citation": "Blais, A.-R. e Weber, E. U. (2006). A Domain-Specific Risk-Taking (DOSPERT) scale for adult populations. Judgment and Decision Making, 1(1), 33–47.",
       "locator": "https://doi.org/10.1017/S1930297500000334",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "yonelinas-reconhecimento-2002",
+      "citation": "Yonelinas, A. P. (2002). The nature of recollection and familiarity: A review of 30 years of research. Journal of Memory and Language, 46(3), 441–517.",
+      "locator": "https://doi.org/10.1006/jmla.2002.2864",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "einstein-mcdaniel-prospectiva-1990",
+      "citation": "Einstein, G. O. e McDaniel, M. A. (1990). Normal aging and prospective memory. Journal of Experimental Psychology: Learning, Memory, and Cognition, 16(4), 717–726.",
+      "locator": "https://doi.org/10.1037/0278-7393.16.4.717",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "einstein-prospectiva-1995",
+      "citation": "Einstein, G. O., McDaniel, M. A., Richardson, S. L., Guynn, M. J. e Cunfer, A. R. (1995). Aging and prospective memory: Examining the influences of self-initiated retrieval processes. Journal of Experimental Psychology: Learning, Memory, and Cognition, 21(4), 996–1007.",
+      "locator": "https://doi.org/10.1037/0278-7393.21.4.996",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "johnson-monitoramento-fonte-1993",
+      "citation": "Johnson, M. K., Hashtroudi, S. e Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28.",
+      "locator": "https://doi.org/10.1037/0033-2909.114.1.3",
       "accessed_on": "2026-12-06"
     }
   ]

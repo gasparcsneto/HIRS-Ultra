@@ -50,6 +50,11 @@ def beliefs(response, discrimination, difficulty, anchor=None):
         anchored = shared_likelihood(response, p)
         models["ancora_externa"] = anchored + NORMAL
         models["ancora_externa_prior_amplo"] = anchored + BROAD
+        # Stress the same validation responses with a systematic error in transfer.
+        for suffix, error in (("positivo", .20), ("negativo", -.20)):
+            biased_shifts = shifts + 0.8 * error
+            biased = expit(discrimination * (GRID[None, :, None] - difficulty - biased_shifts[:, None, None]))
+            models["ancora_vies_" + suffix] = shared_likelihood(response, biased) + BROAD
     return models
 
 
@@ -57,10 +62,11 @@ def float_log_likelihood(response, p):
     return response @ np.log(p).T + (1 - response) @ np.log1p(-p).T
 
 
-def summaries(theta, log_mass, information):
+def summaries(theta, log_mass, information, sensitivity=0):
     posterior = np.exp(log_mass - logsumexp(log_mass, axis=1, keepdims=True))
     cumulative = np.cumsum(posterior, axis=1)
     bounds = np.array([np.interp((0.05, 0.95), row, GRID) for row in cumulative])
+    bounds += sensitivity * np.array([-1, 1])
     estimate = posterior @ GRID
     return np.column_stack((
         (bounds[:, 0] <= theta) & (theta <= bounds[:, 1]),
@@ -102,6 +108,12 @@ def run(seed, population, perturbation, n=600):
             result = beliefs(response[np.ix_(rows, item)], discrimination[item], difficulty[item], anchor)
             for method, log_mass in result.items():
                 results.setdefault(method, np.empty((n, 5)))[rows] = summaries(theta[rows], log_mass, info)
+            for suffix in ("positivo", "negativo"):
+                biased = result.get("ancora_vies_" + suffix)
+                if biased is not None:
+                    results.setdefault("sensibilidade_" + suffix, np.empty((n, 5)))[rows] = (
+                        summaries(theta[rows], biased, info, sensitivity=.20)
+                    )
         assert np.all(selected[:, :16].sum(axis=1) == length // 2)
         assert np.all(selected[:, 16:].sum(axis=1) == length // 2)
         yield length, theta, results, float(selected.mean(axis=0).max())

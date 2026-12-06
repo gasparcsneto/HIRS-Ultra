@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.special import betaln, logsumexp
-from scipy.stats import beta
+from scipy.stats import beta, norm
 
 from compare_hpcl import SimulatedRandom
 
@@ -122,14 +122,79 @@ def recovery():
     return rows
 
 
+DRIFT_SCALES = (0.025, 0.05, 0.10, 0.18)
+BLIND_DEVELOPMENT = (5501, 5507, 5519)
+BLIND_VALIDATION = (6607, 6619, 6637, 6653)
+
+
+def filter_grid(y, grid, transition, prior):
+    weights = prior / prior.sum()
+    forecast, interval = [], []
+    for observed in y:
+        forecast.append(weights @ grid)
+        interval.append(grid[np.minimum(np.searchsorted(np.cumsum(weights), [.05, .95]), len(grid)-1)])
+        posterior = weights * (grid if observed else 1 - grid)
+        weights = transition.T @ (posterior / posterior.sum())
+    return np.asarray(forecast), np.asarray(interval)
+
+
+def drift_grid(n, scale):
+    grid = np.linspace(.01, .99, n)
+    # Integrate Gaussian diffusion in each cell; boundary cells collect overflow.
+    edges = (grid[1:] + grid[:-1]) / 2
+    cdf = norm.cdf((edges[None, :] - grid[:, None]) / scale)
+    transition = np.diff(np.column_stack((np.zeros(n), cdf, np.ones(n))), axis=1)
+    assert np.allclose(transition.sum(axis=1), 1)
+    return grid, transition, beta.pdf(grid, 2, 2)
+
+
+def switching_grid(hazard):
+    # Early-stage anchored reference; emission locations come from the design.
+    return np.array([.2, .8]), np.array([[1-hazard, hazard], [hazard, 1-hazard]]), np.ones(2)
+
+
+def blind_model_comparison():
+    dev = [observations(s, seed)[1] for s in SCENARIOS for seed in BLIND_DEVELOPMENT]
+    def select(candidates, forecast):
+        return min(candidates, key=lambda choice: sum(log_loss(y, forecast(y, choice)) for y in dev))
+
+    hazard = select(HAZARDS, lambda y, h: dynamic(y, h)[0])
+    scale = select(DRIFT_SCALES, lambda y, d: filter_grid(y, *drift_grid(41, d))[0])
+    switching = select(HAZARDS, lambda y, h: filter_grid(y, *switching_grid(h))[0])
+    result = {}
+    for scenario in SCENARIOS:
+        batches = []
+        for seed in BLIND_VALIDATION:
+            p, y = observations(scenario, seed)
+            row = {}
+            for name, h in (("stationary", 0), ("change", hazard)):
+                forecast, rank = dynamic(y, h, p)
+                row[name] = stats(y, p, forecast, rank, 40)
+            for name, args in (("drift", drift_grid(41, scale)), ("drift_refined", drift_grid(81, scale)),
+                               ("anchored_switching", switching_grid(switching))):
+                forecast, interval = filter_grid(y, *args)
+                low, high = interval.T
+                row[name] = stats(y, p, forecast, None, 40)
+                row[name]["coverage_90"] = np.mean((low[40:] <= p[40:]+1e-12) & (p[40:] <= high[40:]+1e-12))
+            batches.append(row)
+        result[scenario] = {k: {metric: float(np.mean([r[k][metric] for r in batches]))
+                                for metric in batches[0][k]} for k in batches[0]}
+    return dict(seeds_development=BLIND_DEVELOPMENT, seeds_validation=BLIND_VALIDATION,
+                hazard=hazard, drift_scale=scale, switching_rate=switching, scores=result)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
-    data = json.loads(parser.parse_args().report.read_text())["cognitive_processes"]
+    parser.add_argument("--blind", action="store_true", help="inclui competição sem o rótulo do cenário no ajuste")
+    args = parser.parse_args()
+    data = json.loads(args.report.read_text())["cognitive_processes"]
     if data["evidence"] != "simulacao_exclusiva":
         parser.error("use exclusivamente o demonstrador sintético")
-    print(json.dumps(dict(max_abs_reference_error=reference(data["change_detection"]), recovery=recovery()),
-                     ensure_ascii=False, indent=2, allow_nan=False))
+    result = dict(max_abs_reference_error=reference(data["change_detection"]), recovery=recovery())
+    if args.blind:
+        result["blind_model_comparison"] = blind_model_comparison()
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

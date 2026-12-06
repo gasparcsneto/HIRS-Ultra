@@ -157,6 +157,35 @@ def independent_anchor_transfer():
     return result
 
 
+def transfer_compatibility():
+    """Two independent references test a relative discrepancy on an anchored scale."""
+    rng = np.random.default_rng(87619)
+    n = 8_000
+    check = norm.ppf(.975)
+    z = norm.ppf(.95)
+    results = []
+    for paired in (16, 64):
+        rel_se, anchor_se = .6 / np.sqrt(paired), .4 / np.sqrt(4 * paired)
+        relative = -.35 + rng.normal(0, rel_se, size=n)
+        primary = .35 + rng.normal(0, anchor_se, size=n)
+        secondary = .35 + rng.normal(0, anchor_se, size=n)
+        se = np.hypot(rel_se, anchor_se)
+        for label, error1, error2 in (("correta", 0, 0), ("diferencial", .20, 0), ("comum", .20, .20)):
+            anchor = primary + error1
+            independent = secondary + error2
+            abstain = abs(anchor - independent) > check * np.sqrt(2) * anchor_se
+            estimate = relative + anchor
+            covered = abs(estimate) <= z * se
+            partially_identified = abs(estimate) <= z * se + .20
+            retained = covered[~abstain]
+            results.append(dict(pairs=paired, error=label, abstention=float(abstain.mean()),
+                                nominal=float(covered.mean()),
+                                nominal_when_retained=float(retained.mean()) if retained.size >= 30 else None,
+                                retained=int(retained.size),
+                                sensitivity=float(partially_identified.mean())))
+    return results
+
+
 def coverage_by_condition(adaptive, dchim):
     groups = defaultdict(list)
     for row in dchim["calibration_transfer"]:
@@ -218,6 +247,12 @@ def main():
     print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
     print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
     coverage_by_condition(adaptive, dchim)
+    for row in transfer_compatibility():
+        coverage = ("indeterminada" if row["nominal_when_retained"] is None
+                    else f"{row['nominal_when_retained']:.1%}")
+        print(f"Cotejo de âncoras · pares {row['pairs']} · erro {row['error']} · "
+              f"abstenção {row['abstention']:.1%} · cobertura retida {coverage} ({row['retained']} réplicas) · "
+              f"cobertura com sensibilidade {row['sensitivity']:.1%}")
     for row in independent_anchor_transfer():
         print(f"Âncora independente · pares {row['paired']} · viés de transferência {row['transfer_bias']:+.2f} · "
               f"cobertura ajustada {row['coverage']:.1%} · cobertura sem ajuste {row['unadjusted_coverage']:.1%} · "

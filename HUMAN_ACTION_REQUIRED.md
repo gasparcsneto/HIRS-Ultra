@@ -1,0 +1,41 @@
+# Decisões humanas para a primeira bateria HIRS
+
+A finalidade candidata é a investigação descritiva individual, privada, de adultos em português brasileiro. Cada decisão vale para uma edição, população, modalidade e finalidade. Os instrumentos desta fila permanecem bloqueados. Use o SIRE para registrar a situação e o TPAE para manter recibos e pareceres privados. [Matriz SIRE](docs/modelagem-cognitiva-dinamica.md#decisões-para-a-primeira-bateria)
+
+| Prioridade e edição | Documentação disponível | Documentação faltante, direitos e equivalência digital | Responsáveis e ação do proprietário |
+| --- | --- | --- | --- |
+| 1 · IPIP Big-Five Factor Markers de **50 itens**, forma pt-BR atribuída a Keila Brockveld por Magalhães (2016) | Artigo com 848 participantes, cinco categorias e aplicação em papel e SurveyMonkey. O diretório IPIP documenta a forma de **100 itens** de Brockveld e separa a de 50 atribuída a Pontarolo. | Formulário exato de 50 usado no estudo, ordem, chave, reversões, regra para faltantes e origem da redação. O domínio público do material-fonte não resolve a situação da redação escolhida. A coleta mista não estabelece equivalência ou precisão individual no HIRS. | **Proprietário** confirma a finalidade e decide se enviará a minuta 1. **Autores e tradutora** identificam a forma e as condições da redação. **Curador e psicometrista** conferem a correspondência. **Psicólogo habilitado** determina o enquadramento. |
+| 2 · **BFI original**, adaptação brasileira publicada on-line em 2022, DOI 10.47626/2237-6089-2021-0458 | Estudo brasileiro e aplicação eletrônica relatada. Família e estudo distintos do BFI-2 e das formas abreviadas. | Edição datada, correspondência entre forma e chave, autorização de reprodução no software e condições de tradução e de adaptação de interface. Rever precisão, validade e comparabilidade digital para esta finalidade. | **Proprietário** designa curador e confirma o canal de recebimento de material controlado. **Titulares** esclarecem direitos. **Psicometrista e psicólogo** revisam qualidade, modalidade e finalidade. Minuta 2 disponível. |
+| 3 · **ERQ de dez itens**, adaptação de Boian, Soares e Lima de 2009 associada ao estudo DOI 10.47626/2237-6089-2020-0015 | Estudo brasileiro sobre estrutura e consistência. A documentação registra coleta on-line. | Identificar a forma aplicada e cotejar reavaliação e supressão, chave, interpretação e precisão. Confirmar autorização de incorporação digital para uso individual e equivalência no HIRS. | **Proprietário** designa psicometrista e psicólogo e decide se solicita esclarecimento de licença pela minuta 2. **Curador, autores e titular** documentam a edição. **Psicólogo habilitado** define o enquadramento. |
+| 4 · **WHO-5**, publicação em língua portuguesa da OMS, código WHO/UCN/MSD/MHE/2024.01 | Publicação portuguesa de 2024, sob CC BY-NC-SA 3.0 IGO conforme a publicação. Estudo brasileiro de edição anterior, DOI 10.1007/s00406-011-0255-x. | Cotejar redação, duração, escala e pontuação entre edições. Revisar o alcance da licença para reprodução, adaptação, atribuição e distribuição do software. Verificar precisão da edição para uso descritivo local. | **Proprietário** decide se prioriza esse cotejo antes dos contatos e designa revisão jurídica e profissional. **Curador** documenta diferenças. **Psicólogo habilitado** delibera sobre a finalidade. Consultar o titular se a documentação pública deixar dúvida substantiva. |
+
+[Estudo IPIP](https://doi.org/10.15689/ap.2016.1503.08) · [Permissões IPIP](https://ipip.ori.org/newPermission.htm) · [Diretório IPIP](https://ipip.ori.org/newItemTranslations.htm) · [Estudo BFI](https://doi.org/10.47626/2237-6089-2021-0458) · [Estudo ERQ](https://doi.org/10.47626/2237-6089-2020-0015) · [Publicação OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01)
+
+## Ordem de trabalho e responsabilidades
+
+1. O proprietário designa os responsáveis, confirma a finalidade descritiva local e identifica onde guardar documentos privados. Priorize o cotejo IPIP de 50 itens em paralelo ao cotejo documental do WHO-5. O proprietário decide cada envio. As duas minutas abaixo aguardam revisão e autorização.
+2. O agente pode conferir identificadores, fontes públicas, licenças publicadas, diferenças documentadas, duplicidades de edição e regras implementadas. Pode comparar a interface com as regras autorizadas e executar testes sintéticos de chave, reversões e faltantes. A identificação do formulário aplicado depende da documentação do autor ou de fonte equivalente.
+3. Titulares delimitam reprodução, tradução, apresentação digital e distribuição. Psicometristas e pesquisadores avaliam erros de medida, validade e equivalência. Psicólogo habilitado documenta o enquadramento, as restrições no Brasil e eventual necessidade de participação profissional. Consulta pública isolada ao SATEPSI não resolve o enquadramento. [CFP/SATEPSI](https://satepsi.cfp.org.br/faq.cfm) · [Aplicação informatizada e on-line](https://site.cfp.org.br/cfp-orienta-psicologas-sobre-o-uso-de-testes-psicologicos-nas-modalidades-informatizada-e-online/)
+
+## Critérios para propor liberação
+
+- Identificar edição, idioma, data, população, finalidade e modo. Vincular o estudo à forma exata por correspondência documental verificável.
+- Registrar autorização ou licença que cubra redação, apresentação e distribuição pretendidas. Guardar o recibo e materiais controlados fora do repositório.
+- Documentar evidência de validade e precisão da interpretação pretendida. Para dispensa de normas, registrar finalidade, justificativa e parecer profissional no dossiê da edição.
+- Verificar categorias, chave, reversões, tratamento de faltantes, equivalência digital, consentimento e controles de exclusão com revisão humana e testes sintéticos.
+- Registrar enquadramento profissional, restrições e responsável pela decisão. Exigir decisão final explícita antes de mudar o estado de aplicação.
+
+## Minutas para revisão do proprietário
+
+**1 · Identificação do formulário IPIP no estudo de 2016**
+
+> Prezada equipe, estamos verificando a edição de 50 itens utilizada no estudo DOI 10.15689/ap.2016.1503.08. Podem indicar a versão datada, a fonte da tradução, a chave e se houve diferenças entre a aplicação em papel e via SurveyMonkey? Se houver restrição, por favor indiquem um canal autorizado para cotejo técnico. Solicitamos documentação da forma, sem dados de participantes. A finalidade em análise é uma investigação descritiva local de adultos em português brasileiro, sujeita à revisão científica e profissional. Obrigado, [nome e vínculo].
+
+**2 · Direitos de edição brasileira para administração digital privada**
+
+> Prezada equipe, estamos avaliando a edição [nome, ano e DOI] para eventual uso descritivo individual em software local, com acesso privado. Podem indicar a forma oficial e esclarecer os termos de reprodução no software, administração digital, ajustes de interface e distribuição de código sem itens? Se outra pessoa detiver esses direitos, agradecemos a indicação do canal competente. Obrigado, [nome e vínculo].
+
+## Dependências operacionais do proprietário
+
+- Solicitar a um administrador do repositório a conferência da proteção e dos checks obrigatórios da branch main. O agente pode conferir a configuração visível e aplicar o procedimento com acesso administrativo. [Procedimento administrativo](docs/engenharia-ci.md)
+- Executar os testes físicos em MacBook e iPhone com perfil sintético, incluindo conexão privada, sessão, exportação, tela, entrada e instrumentação de latência quando aplicável. Registrar modelo, sistema, navegador e SHA. [Checklist do operador](docs/alpha-operacao.md)

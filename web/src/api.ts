@@ -1,6 +1,6 @@
 import type { Activity, Level } from './assessment'
 
-type CoverageCounts = { catalogued: number; operationalized: number; with_activity: number; documented_psychometrics: number }
+type CoverageCounts = { catalogued: number; operationalized: number; with_activity: number; with_experiment: number; with_automated_experiment: number; documented_psychometrics: number }
 
 export interface Foundation {
   app_version: string

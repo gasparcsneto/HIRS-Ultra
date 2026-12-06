@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1446,6 +1446,61 @@
       "status": "triagem_bibliografica",
       "kind": "versao",
       "language": "de"
+    },
+    {
+      "id": "ota-fahw-breve",
+      "title": "FAHW · bem-estar habitual, forma breve de 12 itens",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14690",
+      "construct_ids": [
+        "macro-45"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "de"
+    },
+    {
+      "id": "ota-satow-sds-breve",
+      "title": "Satow Depression Scale · formulário alemão, forma breve de 6 itens",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14203",
+      "construct_ids": [
+        "macro-05"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "de"
+    },
+    {
+      "id": "ota-isak-breve",
+      "title": "ISAK · condições de trabalho de médicos, forma breve de 30 itens",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6549",
+      "construct_ids": [
+        "macro-46"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "de"
+    },
+    {
+      "id": "troyer-rich-mmq-2002",
+      "title": "Multifactorial Memory Questionnaire, estudo de Troyer e Rich de 2002",
+      "source": "https://doi.org/10.1093/geronb/57.1.P19",
+      "construct_ids": [
+        "macro-17"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "gilewski-mfq-1990",
+      "title": "Memory Functioning Questionnaire, Gilewski, Zelinski e Schaie",
+      "source": "https://doi.org/10.1037/0882-7974.5.4.482",
+      "construct_ids": [
+        "macro-17"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
     }
   ]
 }

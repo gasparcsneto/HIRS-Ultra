@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -824,6 +824,26 @@
     "inst-sea-6890": {
       "label": "SEA e SEA-K · autoapresentação e desejabilidade social",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.6890"
+    },
+    "inst-fahw": {
+      "label": "FAHW · bem-estar habitual",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14690"
+    },
+    "inst-satow-sds": {
+      "label": "Satow Depression Scale · formulário alemão",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14203"
+    },
+    "inst-isak": {
+      "label": "ISAK · condições de trabalho de médicos",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6549"
+    },
+    "inst-troyer-rich-mmq-2002": {
+      "label": "Multifactorial Memory Questionnaire, estudo de Troyer e Rich de 2002",
+      "source": "https://doi.org/10.1093/geronb/57.1.P19"
+    },
+    "inst-gilewski-mfq-1990": {
+      "label": "Memory Functioning Questionnaire, Gilewski, Zelinski e Schaie",
+      "source": "https://doi.org/10.1037/0882-7974.5.4.482"
     }
   },
   "records": {
@@ -2222,6 +2242,57 @@
       "relation": "edicao",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.6890",
       "note": "O registro descreve a versão de sete itens e identifica a forma de dois em separado. Direitos de reprodução e adequação ao uso no Brasil permanecem em revisão."
+    },
+    "ota-14690": {
+      "canonical_id": "inst-fahw",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14690",
+      "note": "Depósito cita a forma alemã de 42 itens e distingue a forma breve. Direitos e adequação continuam pendentes."
+    },
+    "ota-fahw-breve": {
+      "canonical_id": "inst-fahw",
+      "relation": "forma_curta",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14690",
+      "parent": "ota-14690",
+      "note": "Forma breve de 12 itens identificada separadamente no depósito. Evidências e permissões são específicas da forma."
+    },
+    "ota-14203": {
+      "canonical_id": "inst-satow-sds",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14203",
+      "note": "Depósito cita a forma alemã de 16 itens e distingue a forma breve. Direitos e adequação continuam pendentes."
+    },
+    "ota-satow-sds-breve": {
+      "canonical_id": "inst-satow-sds",
+      "relation": "forma_curta",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14203",
+      "parent": "ota-14203",
+      "note": "Forma breve de 6 itens identificada separadamente no depósito. Evidências e permissões são específicas da forma."
+    },
+    "ota-6549": {
+      "canonical_id": "inst-isak",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6549",
+      "note": "Depósito cita a forma alemã de 84 itens e distingue a forma breve. Direitos e adequação continuam pendentes."
+    },
+    "ota-isak-breve": {
+      "canonical_id": "inst-isak",
+      "relation": "forma_curta",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6549",
+      "parent": "ota-6549",
+      "note": "Forma breve de 30 itens identificada separadamente no depósito. Evidências e permissões são específicas da forma."
+    },
+    "troyer-rich-mmq-2002": {
+      "canonical_id": "inst-troyer-rich-mmq-2002",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1093/geronb/57.1.P19",
+      "note": "Identidade da edição estudada em adultos mais velhos. Direitos e correspondência de versões brasileiras continuam pendentes."
+    },
+    "gilewski-mfq-1990": {
+      "canonical_id": "inst-gilewski-mfq-1990",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/0882-7974.5.4.482",
+      "note": "Referência primária à forma de autorrelato sobre funcionamento de memória. Direitos, edição brasileira e finalidade digital permanecem em revisão."
     }
   }
 }
