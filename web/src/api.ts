@@ -1,3 +1,5 @@
+import type { Activity, Level } from './assessment'
+
 export interface Foundation {
   app_version: string
   protocol: { version: string; text: string }
@@ -35,6 +37,13 @@ export interface Foundation {
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
   reading: { title: string; url: string; purpose: string }[]
+  hmaa_library: { levels: Level[]; protocols: Activity[] }
+}
+
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message)
+  }
 }
 
 export interface DiscoveryCandidate {
@@ -97,7 +106,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   if (!response.ok) {
     if (response.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('hirs-session-ended'))
     const details: { error?: string } = await response.json().catch(() => ({}))
-    throw new Error(details.error ?? 'Falha ao acessar o laboratório local.')
+    throw new ApiError(details.error ?? 'Falha ao acessar o laboratório local.', response.status)
   }
   return response.status === 204 ? undefined as T : response.json()
 }

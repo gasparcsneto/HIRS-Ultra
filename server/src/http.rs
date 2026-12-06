@@ -242,6 +242,11 @@ async fn foundation() -> Json<Value> {
         "modules": &*catalog::MODULES,
         "curriculum": &*catalog::CURRICULUM,
         "reading": &*catalog::READING,
+        "hmaa_library": {
+            "levels": crate::research::hmaa::LEVELS,
+            "protocols": crate::research::hmaa::ACTIVITIES.iter()
+                .filter(|activity| activity.protocol.is_some()).collect::<Vec<_>>()
+        },
         "digital_consent": &*digital::CONSENT,
         "personal_research": personal::protocol()
     }))
@@ -317,6 +322,7 @@ async fn individual_planning(
 #[derive(Deserialize)]
 struct AssessmentQuery {
     scope: Option<String>,
+    activity: Option<String>,
 }
 
 async fn assessment_snapshot(
@@ -324,7 +330,11 @@ async fn assessment_snapshot(
     Query(query): Query<AssessmentQuery>,
 ) -> Result<Json<Value>, ApiError> {
     database(db, move |store| {
-        Ok(Json(store.assessment(query.scope).map_err(personal_error)?))
+        Ok(Json(
+            store
+                .assessment(query.scope, query.activity)
+                .map_err(personal_error)?,
+        ))
     })
     .await
 }

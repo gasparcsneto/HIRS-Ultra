@@ -52,6 +52,15 @@ const decisions = {
 } as const
 type Decision = keyof typeof decisions
 
+const firstReviews = [
+  { id: 'ipip-bffm-50-en', next: 'Curadoria · cotejar a edição de 50 itens efetivamente usada no estudo brasileiro com o formulário, a chave e os direitos.' },
+  { id: 'bfi-original-ptbr-2022', next: 'Curadoria e titular · conferir correspondência do formulário brasileiro, direito de reprodução digital e finalidade de uso.' },
+  { id: 'erq-ptbr', next: 'Psicometria e curadoria · conferir correspondência da forma brasileira e avaliar a evidência para uso descritivo individual.' },
+]
+const followingReviews = ['mini-ipip-20-en', 'ipip-neo-120-johnson', 'ipip-neo-120-maples', 'ipip-neo-300-goldberg']
+const decisionPriorities = [...firstReviews.map((entry) => entry.id), ...followingReviews]
+const priorityOf = (id: string) => decisionPriorities.includes(id) ? decisionPriorities.indexOf(id) : decisionPriorities.length
+
 function pending(record: Review['records'][number], category: Decision) {
   const candidate = record.candidate
   const fields = record.dossier?.fields
@@ -80,6 +89,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     finally { setBusy(false) }
   }
   const rows = report?.records.filter((record) => !decisionFilter || pending(record, decisionFilter))
+    .sort((a, b) => priorityOf(a.candidate.id) - priorityOf(b.candidate.id))
   return <section className="history">
     <h2>Curadoria de instrumentos · SIRE</h2>
     <p>Agentes locais aplicam critérios de proveniência, método, conformidade e revisão crítica às fichas públicas.</p>
@@ -88,6 +98,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     {error && <p role="alert" className="alert">{error}</p>}
     {report && <>
       <p>SIRE {report.sire_version} · Catálogo {report.version} · Revisão {report.reviewed_on}</p>
+      <p>O início da fila reúne as verificações documentais da primeira bateria e as outras edições IPIP investigadas em paralelo.</p>
       <div className="digital-fields">
         <label>Fila de decisões humanas<select value={decisionFilter} onChange={(event) => setDecisionFilter(event.target.value as Decision | '')}>
           <option value="">Todos os dossiês</option>
@@ -98,9 +109,11 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
       {rows?.length === 0 && <p>Nenhum dossiê com esta pendência.</p>}
       {rows?.map((record) => {
         const { candidate, steps, decision, dossier } = record
+        const next = firstReviews.find((entry) => entry.id === candidate.id)?.next
         return <details className="card panel" key={candidate.id}>
         <summary>{candidate.name}</summary>
         <p>{candidate.note}</p>
+        {next && <p><strong>Próxima decisão. </strong>{next}</p>}
         <p>Decisões pendentes · {Object.entries(decisions).filter(([key]) => pending(record, key as Decision)).map(([, label]) => label).join(' · ') || 'Revisão humana final'}.</p>
         {candidate.construct_ids.length > 0 && <p>Construtos candidatos no Atlas. {candidate.construct_ids.map((id) =>
           nodes.find((node) => node.id === id)?.label ?? id).join(' · ')}</p>}

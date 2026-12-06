@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -600,6 +600,22 @@
     "inst-dpq-status": {
       "label": "Dominanz Prestige Fragebogen",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.22483"
+    },
+    "inst-evt-essverhalten": {
+      "label": "EVT - Essverhalten-Test",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6499"
+    },
+    "inst-fae-aggressive-einstellungen": {
+      "label": "FAE - Fragebogen zur Erfassung aggressiver Einstellungen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6501"
+    },
+    "inst-feas-empatia-social": {
+      "label": "FEAS - Fragebogen zur Erfassung von Empathie und angemessenem sozialem Verhalten",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6503"
+    },
+    "inst-gri-jug": {
+      "label": "GRI-JUG - Instrument zur Erfassung des Geschlechtsrollen-Selbstkonzepts im Jugendalter",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6540"
     }
   },
   "records": {
@@ -1648,6 +1664,30 @@
       "relation": "edicao",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.22483",
       "note": "O registro identifica o formulário alemão de 15 itens sobre dominância e prestígio. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6499": {
+      "canonical_id": "inst-evt-essverhalten",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6499",
+      "note": "O depósito descreve a edição alemã de 20 itens elaborada com base no BULIT. A relação declarada com o BULIT não prova equivalência de edição. Direitos, uso digital e interpretação no Brasil permanecem em revisão."
+    },
+    "ota-6501": {
+      "canonical_id": "inst-fae-aggressive-einstellungen",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6501",
+      "note": "O depósito distingue a edição alemã de 92 itens, incluindo 28 itens de preenchimento, e descreve suas categorias de vínculo interpessoal. Direitos, uso digital e interpretação no Brasil permanecem em revisão."
+    },
+    "ota-6503": {
+      "canonical_id": "inst-feas-empatia-social",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6503",
+      "note": "O depósito descreve a edição alemã de 15 situações para crianças e adolescentes com conjuntos distintos sobre empatia e comportamento social. Direitos, uso digital e interpretação no Brasil permanecem em revisão."
+    },
+    "ota-6540": {
+      "canonical_id": "inst-gri-jug",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6540",
+      "note": "O depósito documenta a forma alemã de 20 itens para idades de 12 a 18 anos sobre autoconceito de papéis de gênero. Direitos, uso digital e interpretação no Brasil permanecem em revisão."
     }
   }
 }

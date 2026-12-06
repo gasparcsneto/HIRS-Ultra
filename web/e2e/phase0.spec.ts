@@ -36,7 +36,7 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
   const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
   expect(reset.status()).toBe(204)
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Laboratório de\s*identidade humana/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Minha investigação/)
   await visit(page, 'Registro de instrumentos')
   await expect(page.getByRole('heading', { name: 'Índice de Bem-Estar da OMS (WHO-5)' })).toBeVisible()
   await expect(page.getByText('Aplicação bloqueada', { exact: false })).toHaveCount(2)
@@ -786,3 +786,62 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   const dossier = await (await request.get('/api/personal/evidence/verbal-serie')).json()
   expect(dossier.atlas_evidence.observations).toEqual([])
 })
+
+const participantJourneys = [
+  { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
+  { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },
+  { name: 'Advanced', protocol: 'Contrastar ação e interpretação de um episódio', node: 'reese21-tempo-e-lugar' },
+  { name: 'Deep', protocol: 'Conservar confiança e resultado antes de revisar', node: 'hirs25-pares-confianca-acerto' },
+  { name: 'Ultra', protocol: 'Registrar duas leituras de um episódio', node: 'hirs25-episodio-vinculo-eu' },
+]
+
+for (const [index, journey] of participantJourneys.entries()) {
+  const level = String(index + 1)
+  test(`percorre a investigação e o Atlas no HIRS ${journey.name}`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Minha investigação', exact: true })).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('main')).toBeFocused()
+    await visit(page, 'Biblioteca de atividades')
+    await page.getByLabel('Nível mínimo do protocolo').selectOption(level)
+    await page.getByText(journey.protocol, { exact: true }).click()
+    await page.getByRole('link', { name: 'Preparar atividade' }).click()
+    await page.getByRole('link', { name: 'Abrir pesquisa pessoal e consentimento' }).click()
+    await page.getByLabel('Apelido').fill('Perfil sintético de usabilidade')
+    await page.getByLabel('Aceito o registro local da pesquisa pessoal').check()
+    await page.getByRole('button', { name: 'Confirmar cadastro e consentimento' }).click()
+    await expect(page.getByRole('heading', { name: 'Novo registro' })).toBeVisible()
+    await page.getByRole('link', { name: 'Voltar ao meu plano' }).click()
+    await page.getByLabel('Perfil de profundidade').selectOption(level)
+    await expect(page.getByLabel('Foco do planejamento')).not.toHaveValue('')
+    await page.getByLabel('Tempo diário em minutos').fill('95')
+    await page.getByLabel('Orçamento diário de esforço').fill('10')
+    await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+    await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
+    const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+    await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
+    for (const textbox of await guide.getByRole('textbox').all()) await textbox.fill('Observação sintética de usabilidade.')
+    await guide.getByRole('checkbox').check()
+    await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+    await guide.getByRole('button', { name: 'Concluir roteiro salvo' }).click()
+    await expect(page.getByRole('heading', { name: `Relatório HIRS ${journey.name}` })).toBeVisible()
+    await visit(page, 'Histórico e acompanhamento')
+    await expect(page.getByText(journey.protocol, { exact: false })).toBeVisible()
+    await page.getByRole('navigation').getByRole('link', { name: 'Visão geral' }).click()
+    await expect(page.getByRole('heading', { name: `HIRS ${journey.name}`, exact: true })).toBeVisible()
+    await page.getByRole('heading', { name: 'Evidências recentes' }).locator('..').getByRole('link').first().click()
+    await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
+    await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+    await expect(page.getByText('Grafo científico da característica', { exact: true })).toBeVisible()
+    await page.getByText('Relatórios sintéticos de demonstração', { exact: true }).click()
+    await page.getByLabel('Nível do relatório de demonstração').selectOption(level)
+    await expect(page.getByRole('heading', { name: `HIRS ${journey.name} · demonstração sintética` })).toBeVisible()
+    await verifyWidths(page, async () => {
+      await expect(page.getByLabel('Nível do relatório de demonstração')).toBeVisible()
+    })
+  })
+}

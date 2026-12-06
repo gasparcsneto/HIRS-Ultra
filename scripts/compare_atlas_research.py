@@ -2,6 +2,7 @@
 """Verify synthetic regime forecasts and assessment capacity independently."""
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -133,6 +134,27 @@ def verify_anchors(report):
     return len(groups)
 
 
+def coverage_by_condition(adaptive, dchim):
+    groups = defaultdict(list)
+    for row in dchim["calibration_transfer"]:
+        groups[row["paired"], row["simulated_anchor_shift"]].append(row)
+    for (pairs, shift), rows in sorted(groups.items()):
+        conditional, sensitivity = [sum(row[interval][0] <= row["true_location"] <= row[interval][1]
+                                       for row in rows)
+                                    for interval in ("conditional_interval_90", "sensitivity_interval_90")]
+        print(f"Âncora · pares {pairs} · deslocamento {shift:+.2f} · inclusão condicional {conditional}/{len(rows)} e sensibilidade {sensitivity}/{len(rows)}")
+
+    supported = [(scenario["nominal_coverage"], row["reserved_policy"])
+                 for scenario in adaptive["design_optimization"] for row in scenario["evaluated"]
+                 if row["reserved_policy"] is not None]
+    marginal = [(nominal, fit) for nominal, fit in supported if min(fit["marginal_coverage"]) >= nominal]
+    print(f"CAT/MCAT · {len(marginal)}/{len(supported)} montagens com cobertura nominal marginal em ambos os eixos")
+    if marginal:
+        tails = [fit["tail_coverage"] for _, fit in marginal]
+        tail_passes = sum(fit["tail_coverage"] >= nominal for nominal, fit in marginal)
+        print(f"Extremidades nessas montagens · {min(tails):.1%} a {max(tails):.1%} · {tail_passes}/{len(tails)} na cobertura nominal")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cognitive", type=Path)
@@ -145,8 +167,11 @@ def main():
     assert deviation < 1e-9
     print(f"NumPy {np.__version__} e SciPy {scipy.__version__}")
     print(f"Regimes · maior divergência numérica {deviation:.3e}")
-    print(f"Alocação · {verify_allocations(json.loads(args.adaptive.read_text()))} verificações por fluxo e 3 por MIP")
-    print(f"Âncoras · {verify_anchors(json.loads(args.dchim.read_text()))} grupos temporais com intervalos reproduzidos")
+    adaptive = json.loads(args.adaptive.read_text())
+    dchim = json.loads(args.dchim.read_text())
+    print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
+    print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
+    coverage_by_condition(adaptive, dchim)
 
 
 if __name__ == "__main__":

@@ -12,8 +12,11 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def regulation_base(self, catalog):
+        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-regulation-batch.json"))
+
     def integration_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-integrated-batch.json"))
+        return preceding(self.regulation_base(catalog), review.load(catalog / "ontology-integrated-batch.json"))
 
     def process_base(self, catalog):
         return preceding(self.integration_base(catalog), review.load(catalog / "ontology-processes-batch.json"))
@@ -83,7 +86,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(built, batch)
         self.assertEqual(review.expand_batch(base, built), release)
         guides = review.load(catalog / "ontology-observation-guides.json")
-        self.assertEqual(guides["ontology_release"], "0.19.0")
+        self.assertEqual(guides["ontology_release"], review.load(catalog / "ontology.json")["release"])
         self.assertTrue({n["id"] for n in batch["nodes"] if n["kind"] == "indicador"} <= guides["indicators"].keys())
         for item in guides["indicators"].values():
             self.assertEqual(set(item), {"method", "context", "window", "limitation"})
@@ -122,7 +125,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(release, extension), current)
         review.assess(release, current)
         mapping.update(classes.overrides(sheet))
-        latest = review.load(catalog / "ontology.json")
+        latest = self.regulation_base(catalog)
         integrated = review.load(catalog / "ontology-integrated-batch.json")
         integrated_sheet = catalog / "sources/hio-integrado.tsv"
         self.assertEqual(classes.batch(current, integrated_sheet,
@@ -131,6 +134,17 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(current, latest)
         self.assertEqual(sum(node["kind"] == "subdominio" for node in latest["nodes"]), 200)
         mapping.update(classes.overrides(integrated_sheet))
+        regulation = review.load(catalog / "ontology-regulation-batch.json")
+        regulation_sheet = catalog / "sources/hio-regulacao.tsv"
+        published = review.load(catalog / "ontology.json")
+        self.assertEqual(classes.batch(latest, regulation_sheet,
+                         review.load(catalog / "sources/hio-regulacao-fontes.json"), published["release"]), regulation)
+        self.assertEqual(review.expand_batch(latest, regulation), published)
+        review.assess(latest, published)
+        guides = review.load(catalog / "ontology-observation-guides.json")
+        self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(regulation_sheet))
+        latest = published
         classified = classes.manifest(latest, mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

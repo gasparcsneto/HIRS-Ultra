@@ -4,7 +4,7 @@ import { PersonalPlanner } from './personal-planner'
 
 type Node = Foundation['ontology']['nodes'][number]
 type Observation = { method: string; id: string; context: string | null; observed_at: string; evidence: string }
-interface Coverage {
+export interface Coverage {
   node_id: string
   revision: number
   active_revision: boolean
@@ -20,11 +20,11 @@ type StudyNode = {
   id: string; label: string; version: number; kind: string; operation: string | null
   guide: { method: string; context: string; window: string; limitation: string } | null
 }
-const perspectives = {
+export const perspectives = {
   estrutural: 'Estrutural', processual: 'Processual', comportamental: 'Comportamental',
   contextual: 'Contextual', temporal: 'Temporal', integrativa: 'Integrativa',
 } as const
-type Perspective = keyof typeof perspectives
+export type Perspective = keyof typeof perspectives
 export function atlasHref(id: string, perspective: Perspective = 'integrativa') {
   const navigation = new URLSearchParams({ caracteristica: id })
   if (perspective !== 'integrativa') navigation.set('perspectiva', perspective)

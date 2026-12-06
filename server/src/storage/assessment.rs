@@ -17,7 +17,7 @@ use crate::research::hmaa::{
 
 use crate::research::hmaa::cognitive;
 
-const VERSION: &str = "1.8.0";
+const VERSION: &str = "1.9.0";
 const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
@@ -816,6 +816,7 @@ struct Snapshot<'a> {
     candidates: Vec<Candidate>,
     protocols: Vec<&'static Activity>,
     estimated_minutes: u16,
+    completed_activities: usize,
     session: Option<&'a Session>,
     running: Option<Running<'a>>,
     report: ReportDetail<'a>,
@@ -938,6 +939,7 @@ fn propose(
     settings: &Settings,
     scopes: &[ScopeReport],
     budget: &Budget,
+    preferred: Option<(&str, &str)>,
 ) -> (Vec<Candidate>, bool) {
     let mut candidates = Vec::new();
     let mut blocked_by_budget = false;
@@ -1032,8 +1034,10 @@ fn propose(
         }
     }
     candidates.sort_by(|a, b| {
-        b.priority
-            .cmp(&a.priority)
+        let requested = |item: &Candidate| preferred == Some((item.scope, item.activity.id));
+        requested(b)
+            .cmp(&requested(a))
+            .then(b.priority.cmp(&a.priority))
             .then(a.scope.cmp(b.scope))
             .then(a.activity.level.cmp(&b.activity.level))
     });
@@ -1172,7 +1176,11 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
     }
 }
 
-fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'a>, StoreError> {
+fn snapshot<'a>(
+    ctx: &'a Context,
+    selected: Option<String>,
+    preferred: Option<&str>,
+) -> Result<Snapshot<'a>, StoreError> {
     let settings = ctx.settings();
     let scopes = scope_reports(ctx, &settings);
     let selected = selected.or_else(|| settings.focus.clone());
@@ -1211,7 +1219,10 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
             },
         })
     });
-    let (mut candidates, blocked_by_budget) = propose(ctx, &settings, &scopes, &budget);
+    let preferred = preferred
+        .map(|id| (selected, id))
+        .filter(|(scope, id)| activity(id).is_some_and(|task| task.scope == Some(*scope)));
+    let (mut candidates, blocked_by_budget) = propose(ctx, &settings, &scopes, &budget, preferred);
     budget.can_open_session &= status == "ativo" && running.is_none() && settings.fatigue < 3;
     let stop_reason = match status {
         "sem_configuracao" => "salve_configuracao",
@@ -1237,6 +1248,11 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         stop_reason,
         budget,
         estimated_minutes: candidates.iter().map(|item| item.activity.minutes).sum(),
+        completed_activities: ctx
+            .events
+            .iter()
+            .filter(|event| event.event == "concluida" && has_grant(event, &ctx.profile))
+            .count(),
         candidates,
         protocols: ACTIVITIES
             .iter()
@@ -1389,9 +1405,14 @@ impl Store {
             .unwrap();
     }
 
-    pub fn assessment(&self, selected: Option<String>) -> Result<serde_json::Value, StoreError> {
+    pub fn assessment(
+        &self,
+        selected: Option<String>,
+        preferred: Option<String>,
+    ) -> Result<serde_json::Value, StoreError> {
         let ctx = Context::load(&self.conn)?;
-        serde_json::to_value(snapshot(&ctx, selected)?).map_err(|_| StoreError::Database)
+        serde_json::to_value(snapshot(&ctx, selected, preferred.as_deref())?)
+            .map_err(|_| StoreError::Database)
     }
 
     pub fn configure_assessment(&mut self, mut request: Configure) -> Result<(), StoreError> {
@@ -1653,11 +1674,15 @@ impl Store {
                 ref activity,
                 ..
             } if plan.status == "ativo" && running.is_none() && plan.settings.fatigue < 3 => {
+                let preferred = crate::research::hmaa::activity(activity)
+                    .filter(|task| task.scope == Some(scope))
+                    .map(|task| (scope.as_str(), task.id));
                 let (available, _) = propose(
                     &ctx,
                     &plan.settings,
                     &scope_reports(&ctx, &plan.settings),
                     &budget(&ctx, &plan.settings),
+                    preferred,
                 );
                 let selected = available
                     .into_iter()

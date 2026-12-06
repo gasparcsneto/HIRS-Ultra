@@ -145,3 +145,7 @@ protocolos originais. [Métodos e limites da etapa](processos-cognitivos.md)
 ### Integrated Human Identity Atlas, Cognitive Research and Robust Assessment Optimization
 
 A etapa integra seis perspectivas do Atlas ao fluxo de evidências e relatórios modulares, com a profundidade do HMAA preservada como configuração independente. Introduz uma tarefa verbal original, aprendizagem bayesiana em regimes simulados, sensibilidade de transferência da calibração externa e reserva de cotas para alocação adaptativa sintética. O catálogo alcança os marcos de 200 subdomínios, 150 identidades documentadas e 50 protocolos. A expansão mantém as metas de características, indicadores e instrumentos. [Métodos e cobertura](atlas-integrado.md)
+
+### Prévia privada e experiência do participante
+
+O incremento acrescenta a visão geral da investigação, biblioteca e histórico com rotas próprias, preparação de protocolos e cinco exemplos fictícios de relatório. A revisão do Atlas mantém seis perspectivas independentes do HMAA e atualiza o catálogo de regulação emocional. O inventário cobre os 50 protocolos. As metas de 1.200 características, 500 indicadores e os marcos finais permanecem no plano. [Auditoria da prévia](auditoria-previa-alpha.md)

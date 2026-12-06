@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.19.0",
+  "release": "0.20.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -18876,6 +18876,132 @@
         "boden-espacos-1998"
       ],
       "operationalization": "Conservar a regra anterior, a nova condição e as duas propostas em campos separados."
+    },
+    {
+      "id": "gross15-processo-estendido",
+      "kind": "subdominio",
+      "label": "Estágios do processo estendido de regulação emocional",
+      "definition": "Modelo processual que distingue a identificação da oportunidade de regular, a seleção de estratégia e sua implementação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "id": "gross15-identificacao",
+      "kind": "construto",
+      "label": "Identificação da oportunidade de regular uma emoção",
+      "definition": "Etapa que avalia se a resposta emocional presente ou esperada motiva uma tentativa de regulação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "id": "gross15-selecao",
+      "kind": "construto",
+      "label": "Seleção de estratégia de regulação emocional",
+      "definition": "Etapa que considera estratégias possíveis e elege uma estratégia para a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "id": "gross15-implementacao",
+      "kind": "construto",
+      "label": "Implementação da estratégia de regulação emocional",
+      "definition": "Etapa que traduz a estratégia escolhida em uma tática executável na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "id": "hirs26-objetivo-emocional",
+      "kind": "indicador",
+      "label": "Decisão relatada de regular a resposta emocional",
+      "definition": "Existência e direção de um objetivo regulatório explícito em uma ocasião declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Em um registro de episódio, transcrever o objetivo como relatado. Separar manter, alterar, nenhuma intenção declarada e informação ausente."
+    },
+    {
+      "id": "hirs26-estrategia-emocional",
+      "kind": "indicador",
+      "label": "Estratégia de regulação escolhida no episódio",
+      "definition": "Estratégia declarada entre as alternativas consideradas numa ocasião específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Registrar a alternativa escolhida e as demais alternativas mencionadas no episódio. Marcar escolha desconhecida quando o relato só apresentar a ação."
+    },
+    {
+      "id": "hirs26-tatica-emocional",
+      "kind": "indicador",
+      "label": "Tática de regulação realizada no episódio",
+      "definition": "Ação concreta relatada após a escolha da estratégia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Registrar a tática planejada e a ação realizada separadamente. Manter explícita a diferença entre não execução e falta de informação."
+    },
+    {
+      "id": "hirs26-escolha-situacao",
+      "kind": "indicador",
+      "label": "Escolha explícita de aproximação ou afastamento",
+      "definition": "Situação escolhida ou evitada por objetivo emocional relatado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ],
+      "operationalization": "Num diário de decisão, registrar situação, alternativas acessíveis, aproximação ou afastamento e motivo emocional explicitado. Não atribuir motivo quando omitido."
+    },
+    {
+      "id": "hirs26-mudanca-situacao",
+      "kind": "indicador",
+      "label": "Alteração relatada nas condições de um episódio",
+      "definition": "Mudança identificável nas condições externas já presentes no episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ],
+      "operationalization": "Descrever condições antes e depois de uma ação relatada. Marcar intervenções de terceiros separadamente e conservar a finalidade como declarada."
+    },
+    {
+      "id": "hirs26-mudanca-foco",
+      "kind": "indicador",
+      "label": "Alvos de atenção antes e depois de um redirecionamento",
+      "definition": "Par de alvos de atenção indicados pela pessoa na mesma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ],
+      "operationalization": "Registrar os dois alvos e a ordem relatada no mesmo episódio. Manter respostas vagas como vagas e não tomar lembrança por observação ocular."
     }
   ],
   "relations": [
@@ -41850,6 +41976,146 @@
       "source_ids": [
         "boden-espacos-1998"
       ]
+    },
+    {
+      "from": {
+        "id": "gross15-processo-estendido",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross15-identificacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-processo-estendido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross15-selecao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-processo-estendido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "gross15-implementacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-processo-estendido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-objetivo-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-identificacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-estrategia-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-selecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-tatica-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-implementacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-escolha-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-selecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-mudanca-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-modificacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs26-mudanca-foco",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-atencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-process-1998"
+      ]
     }
   ],
   "sources": [
@@ -42367,6 +42633,12 @@
       "id": "sutton-barto-2018",
       "citation": "Sutton e Barto (2018). Reinforcement Learning: An Introduction.",
       "locator": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "gross-extended-2015",
+      "citation": "Gross, J. J. (2015). Emotion Regulation: Current Status and Future Prospects. Psychological Inquiry, 26(1), 1–26.",
+      "locator": "https://doi.org/10.1080/1047840X.2014.940781",
       "accessed_on": "2026-12-06"
     }
   ]

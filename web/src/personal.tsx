@@ -16,7 +16,7 @@ interface Notebook {
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
-export function PersonalResearch({ protocol }: { protocol: Foundation['personal_research'] }) {
+export function PersonalResearch({ protocol, historyOnly = false }: { protocol: Foundation['personal_research']; historyOnly?: boolean }) {
   const [notebook, setNotebook] = useState<Notebook>()
   const [activityId, setActivityId] = useState(protocol.activities[0]?.id)
   const [consent, setConsent] = useState(false)
@@ -24,6 +24,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
   const [error, setError] = useState('')
   const [entryId, setEntryId] = useState<string>()
   const activity = protocol.activities.find(({ id }) => id === activityId)
+  const returnRoute = new URLSearchParams(location.hash.split('?')[1]).get('voltar') ?? ''
 
   async function load() {
     setNotebook(await api<Notebook>('/personal'))
@@ -83,12 +84,15 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
 
   return <>
     <div className="heading">
-      <h1>Pesquisa pessoal</h1>
-      <p>Faça registros voluntários e acompanhe sua investigação neste dispositivo.</p>
+      <h1>{historyOnly ? 'Histórico e acompanhamento' : 'Pesquisa pessoal'}</h1>
+      <p>{historyOnly ? 'Consulte sessões, registros descritivos e resultados externos com sua proveniência.' : 'Faça registros voluntários e acompanhe sua investigação neste dispositivo.'}</p>
     </div>
     {error && <p role="alert" className="alert">{error}</p>}
+    {notebook?.profile?.active && (returnRoute === '#avaliacoes-modulares' || returnRoute.startsWith('#avaliacoes-modulares?')) &&
+      <a className="button" href={returnRoute}>Voltar ao meu plano</a>}
     {!notebook && busy && <p role="status">Carregando registros…</p>}
-    {notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
+    {historyOnly && notebook && !notebook.profile && <p>O histórico aparece após o cadastro local. <a href="#pesquisa-pessoal">Abrir cadastro</a></p>}
+    {!historyOnly && notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
       <h2>{notebook.profile ? 'Renovar consentimento' : 'Cadastro local'}</h2>
       <p>{protocol.text}</p>
       <fieldset className="digital-fields" disabled={busy}>
@@ -101,7 +105,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
         <button className="button" disabled={!consent}>Confirmar cadastro e consentimento</button>
       </fieldset>
     </form>}
-    {notebook?.profile?.active && activity && <form className="card panel" onSubmit={record} onChange={() => setEntryId(undefined)}>
+    {!historyOnly && notebook?.profile?.active && activity && <form className="card panel" onSubmit={record} onChange={() => setEntryId(undefined)}>
       <h2>Novo registro</h2>
       <p>Atividades originais de autorrelato e autorreflexão, sem pontuação ou diagnóstico.</p>
       <fieldset className="digital-fields" disabled={busy}>
@@ -139,6 +143,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
       </section>
       <section className="history">
         <h2>Histórico pessoal</h2>
+        {notebook.entries.length === 0 && <p>Nenhum registro pessoal salvo.</p>}
         {notebook.entries.map((entry) => <details className="card panel" key={entry.id}>
           <summary>{entry.activity_label ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
           <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}
@@ -154,6 +159,7 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
       <div className="actions">
         <a className="button secondary" href="#dados-digitais">Importar texto voluntariamente</a>
         <a className="button secondary" href="#academy">Estudar na HIRS Academy</a>
+        {historyOnly && <a className="button secondary" href="#avaliacoes-modulares">Voltar às avaliações modulares</a>}
       </div>
     </section>
   </>

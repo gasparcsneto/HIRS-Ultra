@@ -2532,3 +2532,90 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
             .contains("retencao_espacial_original")
     );
 }
+
+#[tokio::test]
+async fn guided_library_runs_every_protocol_at_its_minimum_level() {
+    use crate::research::hmaa::ACTIVITIES;
+
+    let guided: Vec<_> = ACTIVITIES
+        .iter()
+        .filter_map(|activity| {
+            let protocol = activity.protocol.as_ref()?;
+            (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
+        })
+        .collect();
+    assert_eq!(guided.len(), 33);
+    for (activity, protocol) in guided {
+        let root = private_test_root();
+        let router = app(
+            Store::open(&root.path().join("data"), &key()).unwrap(),
+            &root,
+        );
+        let scope = activity.scope.unwrap();
+        let status = |request| async { local(&router, Method::POST, HMAA_ACTION, request).await.0 };
+        hmaa_profile(&router).await;
+        let mut settings = hmaa_get(&router).await["settings"].clone();
+        settings["level"] = json!(activity.level);
+        settings["focus"] = json!(scope);
+        settings["minutes"] = json!(95);
+        settings["effort"] = json!(10);
+        assert_eq!(
+            hmaa_config(&router, 0, settings).await,
+            StatusCode::NO_CONTENT,
+            "{}",
+            activity.id
+        );
+        assert_eq!(
+            status(json!({"action":"iniciar","revision":1,"scope":scope,"activity":activity.id}))
+                .await,
+            StatusCode::NO_CONTENT,
+            "{}",
+            activity.id
+        );
+        let answers: serde_json::Map<String, Value> = protocol
+            .execution
+            .steps
+            .iter()
+            .map(|step| {
+                (
+                    step.id.to_owned(),
+                    json!("Observação sintética de verificação."),
+                )
+            })
+            .collect();
+        assert_eq!(status(json!({"action":"salvar_roteiro","revision":2,"accepted":true,"context":"cotidiano","answers":answers})).await,
+            StatusCode::NO_CONTENT, "{}", activity.id);
+        assert_eq!(
+            status(json!({"action":"pausar","revision":3})).await,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(
+            hmaa_get(&router).await["running"]["draft"]["answers"],
+            json!(answers)
+        );
+        assert_eq!(
+            status(json!({"action":"retomar","revision":4})).await,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(status(json!({"action":"concluir_roteiro","revision":5,"accepted":true,"actual_minutes":activity.minutes})).await,
+            StatusCode::NO_CONTENT, "{}", activity.id);
+        let route = format!("/api/personal/evidence/{}", protocol.atlas_node);
+        let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+        assert_eq!(dossier["links"][0]["observation"]["evidence"], activity.id);
+        let result_kind = if activity.eligibility == "experimento_original_descritivo" {
+            "experimento_original"
+        } else {
+            "observacao_descritiva"
+        };
+        assert_eq!(
+            dossier["atlas_evidence"]["observations"][0]["result_kind"], result_kind,
+            "{}",
+            activity.id
+        );
+        assert!(
+            !dossier
+                .to_string()
+                .contains("Observação sintética de verificação.")
+        );
+    }
+}

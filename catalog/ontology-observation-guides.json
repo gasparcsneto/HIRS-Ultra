@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "ontology_release": "0.19.0",
+  "version": "1.5.0",
+  "ontology_release": "0.20.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1759,6 +1759,42 @@
       "context": "Registrar tarefa, condição e método declarados.",
       "window": "Um episódio previamente delimitado.",
       "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs26-objetivo-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "O objetivo reconstruído depois do episódio pode divergir da intenção no momento."
+    },
+    "hirs26-estrategia-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "A lista de alternativas pode ser incompleta, mesmo com uma escolha explícita."
+    },
+    "hirs26-tatica-emocional": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "O registro da ação não estabelece efeito da estratégia sobre a emoção."
+    },
+    "hirs26-escolha-situacao": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "A disponibilidade de alternativas e os motivos podem mudar de um episódio para outro."
+    },
+    "hirs26-mudanca-situacao": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "Mudanças simultâneas impedem atribuir efeitos a uma única ação."
+    },
+    "hirs26-mudanca-foco": {
+      "method": "registro descritivo de episódio",
+      "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
+      "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
+      "limitation": "Autorrelato e rastreio ocular descrevem medidas diferentes."
     }
   }
 }

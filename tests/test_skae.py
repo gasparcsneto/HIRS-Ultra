@@ -46,8 +46,8 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         summary = manifest["reconciliation"]
         records = summary["records"]
         self.assertEqual(summary["distinct_traceable"], 211)
-        self.assertEqual(summary["documented_identities"], 150)
-        self.assertEqual(summary["provisional_identities"], 61)
+        self.assertEqual(summary["documented_identities"], 154)
+        self.assertEqual(summary["provisional_identities"], 57)
         self.assertEqual(records["ota-22435"]["canonical_id"], records["erq-ptbr"]["canonical_id"])
         self.assertEqual(records["soto-john-bfi2-s"]["parent"], "soto-john-bfi2")
         self.assertNotEqual(records["soto-john-bfi2-s"]["parent"], "bfi-original-ptbr-2022")

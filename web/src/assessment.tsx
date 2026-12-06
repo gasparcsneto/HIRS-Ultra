@@ -31,8 +31,8 @@ type Scope = {
   candidate_indicators: number; observed_indicators: number
   protocol_count: number; reused: number; refused: number
 }
-type Level = { id: number; name: string; description: string; minutes: number; effort: number }
-type Activity = {
+export type Level = { id: number; name: string; description: string; minutes: number; effort: number }
+export type Activity = {
   id: string; title: string; level: number; minutes: number; effort: number; route: string
   instruction: string; edition: string; needs_observation: boolean
   method: Method
@@ -53,7 +53,7 @@ type Running = {
   activity: Activity
   evidence_options: { id: string; node: string; method: string; context: string; observed_at: string }[]
 }
-type Snapshot = {
+export type Snapshot = {
   revision: number
   settings: Settings
   levels: Level[]
@@ -67,6 +67,7 @@ type Snapshot = {
   candidates: Candidate[]
   protocols: Activity[]
   estimated_minutes: number
+  completed_activities: number
   running: Running | null
   report: {
     scope: string
@@ -84,7 +85,7 @@ type Snapshot = {
   }
 }
 
-const stopReasons: Record<string, string> = {
+export const stopReasons: Record<string, string> = {
   salve_configuracao: 'Salve a configuração para gerar atividades.',
   confirme_configuracao: 'Confirme a configuração com o consentimento atual.',
   em_pausa: 'A investigação está em pausa.',
@@ -110,7 +111,7 @@ const reasons: Record<string, string> = {
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
 }
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
-const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
+export const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
 
@@ -148,7 +149,9 @@ function disabledScope(id: string, scopes: Scope[], overrides: Settings['overrid
 }
 
 export function ModularAssessment() {
-  const protocolId = new URLSearchParams(location.hash.split('?')[1]).get('protocolo')
+  const route = new URLSearchParams(location.hash.split('?')[1])
+  const protocolId = route.get('protocolo')
+  const prepare = route.get('preparar') === '1'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
   const [editScope, setEditScope] = useState('')
@@ -171,20 +174,25 @@ export function ModularAssessment() {
     }
   }
 
-  async function reload(scope = reportScope, resetDraft = false) {
-    const result = await api<Snapshot>('/personal/hmaa' + (scope ? '?scope=' + encodeURIComponent(scope) : ''))
+  async function reload(scope = reportScope, resetDraft = false, prepareFocus = false) {
+    const query = new URLSearchParams()
+    if (scope) query.set('scope', scope)
+    if (prepare && protocolId) query.set('activity', protocolId)
+    const result = await api<Snapshot>('/personal/hmaa?' + query)
     setSnapshot(result)
     setReportScope(result.report.scope)
     setEditScope((current) => current || result.report.scope)
     if (resetDraft) {
-      setDraft(result.settings)
+      const ready = prepareFocus && result.protocols.some((item) => item.id === protocolId && item.scope === scope)
+        && !disabledScope(scope, result.scopes, result.settings.overrides)
+      setDraft(ready ? { ...result.settings, focus: scope } : result.settings)
       setEvidence('')
     }
   }
 
   useEffect(() => {
     const requested = new URLSearchParams(location.hash.split('?')[1]).get('escopo') ?? ''
-    void perform(() => reload(requested, true))
+    void perform(() => reload(requested, true, prepare))
   }, [])
 
   function update(patch: Partial<Settings>) {
@@ -221,11 +229,12 @@ export function ModularAssessment() {
       <h1>Avaliações modulares</h1>
       <p>Escolha a profundidade da sua investigação e acompanhe as atividades autorizadas.</p>
     </div>
+    {prepare && draft?.focus === reportScope && <p className="notice">Foco selecionado a partir da biblioteca. Confira o nível e salve para atualizar o plano.</p>}
     {error && <p className="alert" role="alert">{error}</p>}
     {notice && <p className="notice" role="status">{notice}</p>}
     {!snapshot || !draft ? (
       busy ? <p role="status">Carregando avaliações modulares…</p> :
-        <a className="button secondary" href="#pesquisa-pessoal">Abrir pesquisa pessoal e consentimento</a>
+        <a className="button secondary" href={'#pesquisa-pessoal?' + new URLSearchParams({ voltar: location.hash })}>Abrir pesquisa pessoal e consentimento</a>
     ) : <>
       <section className="card panel" aria-labelledby="hmaa-config">
         <h2 id="hmaa-config">Configuração da investigação</h2>
@@ -329,6 +338,9 @@ export function ModularAssessment() {
         {snapshot.budget.measured_activities > 0 && <p>{snapshot.budget.measured_activities} atividades com tempo declarado · {snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min realizados.</p>}
         {snapshot.candidates.length > 0 && <p>Duração estimada do plano atual de {snapshot.estimated_minutes} min.</p>}
         {stopReasons[snapshot.stop_reason] && <p>{stopReasons[snapshot.stop_reason]}</p>}
+        {prepare && protocolId && snapshot.status === 'ativo' && !snapshot.running &&
+          !snapshot.candidates.some(({ activity }) => activity.id === protocolId) &&
+          <p>A atividade da biblioteca ainda não cabe no plano atual. Confira foco, nível da área, método, temporalidade e orçamento.</p>}
         <div className="actions">
           {snapshot.budget.can_open_session && <button className="button secondary" disabled={busy}
             onClick={() => operate('nova_sessao')}>Abrir nova sessão</button>}
@@ -376,14 +388,13 @@ export function ModularAssessment() {
   </>
 }
 
-function ProtocolLibrary({ protocolId, activities, levels, scopes, chooseScope, enabled }: {
-  protocolId: string | null; activities: Activity[]; levels: Level[]; scopes: Scope[]
-  chooseScope: (scope: string) => void; enabled: (scope: string) => boolean
+export function ProtocolLibrary({ protocolId = null, activities, levels, scopes, chooseScope, enabled }: {
+  protocolId?: string | null; activities: Activity[]; levels: Level[]; scopes: { id: string; label: string }[]
+  chooseScope?: (scope: string) => void; enabled?: (scope: string) => boolean
 }) {
   const highlighted = activities.find((item) => item.id === protocolId)
   const [level, setLevel] = useState(highlighted?.level ?? 1)
-  return <details className="history" open={highlighted ? true : undefined}>
-    <summary>Biblioteca de protocolos originais</summary>
+  const contents = <>
     <label>Nível mínimo do protocolo<select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
       {levels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
     </select></label>
@@ -393,10 +404,14 @@ function ProtocolLibrary({ protocolId, activities, levels, scopes, chooseScope, 
         {task.eligibility === 'experimento_original_descritivo' ? ' Experimento descritivo' : ' Investigação descritiva'}</p>
       <p>{task.instruction}</p>
       {task.protocol && <ProtocolDetails protocol={task.protocol} />}
-      {task.scope && <button type="button" className="button secondary" disabled={!enabled(task.scope)}
-        onClick={() => chooseScope(task.scope!)}>Usar este foco na configuração</button>}
+      {task.scope && (chooseScope ? <button type="button" className="button secondary" disabled={!enabled?.(task.scope)}
+        onClick={() => chooseScope(task.scope!)}>Usar este foco na configuração</button> :
+        <a className="button secondary" href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: task.scope, protocolo: task.id, preparar: '1' })}>Preparar atividade</a>)}
     </details>)}
-  </details>
+  </>
+  return chooseScope ? <details className="history" open={highlighted ? true : undefined}>
+    <summary>Biblioteca de protocolos originais</summary>{contents}
+  </details> : <section className="card panel" aria-label="Protocolos originais">{contents}</section>
 }
 
 function ProtocolDetails({ protocol }: { protocol: NonNullable<Activity['protocol']> }) {

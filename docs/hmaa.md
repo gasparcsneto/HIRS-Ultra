@@ -364,3 +364,7 @@ intervalo acima de 50 ms. Este ensaio mede o ambiente de software.
 O atraso da tela e da entrada em MacBook e iPhone físicos precisa
 de verificação externa para comparações temporais.
 [W3C High Resolution Time](https://www.w3.org/TR/hr-time-3/)
+
+## Preparação pela biblioteca e progresso
+
+O HMAA 1.9.0 aceita uma atividade original preferida no recorte do plano. A priorização ocorre depois das verificações vigentes e antes da seleção sob orçamento. Escolher a ficha na biblioteca prepara o foco, que só passa a valer após salvar a configuração. As conclusões da visão geral são contadas sob o consentimento atual, separadamente da cobertura por vínculos e da duração declarada. [Jornada e auditoria](auditoria-previa-alpha.md)

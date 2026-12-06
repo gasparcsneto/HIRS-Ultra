@@ -1,10 +1,12 @@
 import { EvidenceIntegration } from './evidence-integration'
-import { ModularAssessment } from './assessment'
+import { ModularAssessment, ProtocolLibrary } from './assessment'
+import { ParticipantDashboard } from './participant-dashboard'
+import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDownToLine, ArrowRight, BookOpen, ChevronRight, CircleCheck, ClipboardList,
+  ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, ClipboardList, History, LibraryBig,
   ChartNoAxesCombined, Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
@@ -17,29 +19,39 @@ import { IdentityGraph } from './identity-graph'
 import { OwnerAccess } from './access'
 import './style.css'
 
-const navigation = [
-  { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
-  { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
-  { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
-  { id: 'avaliacoes-modulares', label: 'Avaliações modulares', icon: ClipboardList },
-  { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
-  { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
-  { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
-  { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
-  { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
-  { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
-  { id: 'privacidade', label: 'Privacidade', icon: ShieldCheck },
+const navigationGroups = [
+  { title: 'Minha investigação', pages: [
+    { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
+    { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
+    { id: 'avaliacoes-modulares', label: 'Avaliações modulares', icon: ClipboardList },
+    { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
+    { id: 'historico', label: 'Histórico e acompanhamento', icon: History },
+    { id: 'biblioteca', label: 'Biblioteca de atividades', icon: LibraryBig },
+  ] },
+  { title: 'Métodos e instrumentos', pages: [
+    { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
+    { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
+    { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
+    { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
+    { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
+  ] },
+  { title: 'Dados e segurança', pages: [
+    { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
+    { id: 'privacidade', label: 'Privacidade', icon: ShieldCheck },
+  ] },
 ] as const
 
+const navigation = navigationGroups.flatMap(({ pages }) => [...pages])
 type Page = typeof navigation[number]['id']
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
-function currentPage(): Page {
-  return navigation.find(({ id }) => location.hash.split('?')[0] === '#' + id)?.id ?? 'painel'
+function currentPage(route: string): Page {
+  return navigation.find(({ id }) => route.split('?')[0] === '#' + id)?.id ?? 'painel'
 }
 
 function App({ logout }: { logout: () => Promise<void> }) {
-  const [page, setPage] = useState(currentPage)
+  const [route, setRoute] = useState(() => location.hash)
+  const page = currentPage(route)
   const [foundation, setFoundation] = useState<Foundation>()
   const [session, setSession] = useState<Session>()
   const [busy, setBusy] = useState(false)
@@ -69,8 +81,12 @@ function App({ logout }: { logout: () => Promise<void> }) {
 
   useEffect(() => {
     void perform(load)
+    let displayedPage = currentPage(location.hash)
     function navigate() {
-      setPage(currentPage())
+      setRoute(location.hash)
+      const destination = currentPage(location.hash)
+      if (destination !== displayedPage) document.getElementById('principal')?.focus()
+      displayedPage = destination
       setNotice('')
       setError('')
     }
@@ -109,17 +125,20 @@ function App({ logout }: { logout: () => Promise<void> }) {
           <span>HIRS <strong>Ultra</strong><small>Laboratório individual</small></span>
         </a>
         <nav aria-label="Navegação principal">
-          {navigation.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
-              <Icon aria-hidden="true" size={19} /><span>{label}</span>
-            </a>
-          ))}
+          {navigationGroups.map(({ title, pages }) => <div key={title} className="navigation-group" role="group" aria-label={title}>
+            <p>{title}</p>
+            <div className="navigation-links">{pages.map(({ id, label, icon: Icon }) => (
+              <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
+                <Icon aria-hidden="true" size={19} /><span>{label}</span>
+              </a>
+            ))}</div>
+          </div>)}
         </nav>
         <div className="sidebar-footer"><Database size={16} aria-hidden="true" /> Ambiente local</div>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <span>Fundamentação científica</span>
+          <span>Laboratório privado</span>
           <span className="phase">{foundation ? `v${foundation.app_version}` : "Fase 0"}</span>
           <button className="button secondary" disabled={busy} onClick={() => void perform(logout)}>Sair</button>
         </header>
@@ -128,11 +147,16 @@ function App({ logout }: { logout: () => Promise<void> }) {
           {notice && <div className="notice" role="status">{notice}</div>}
           {foundation && session ? (
             <>
-              {page === 'painel' && <Dashboard foundation={foundation} session={session} />}
+              {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
               {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
-              {page === 'avaliacoes-modulares' && <ModularAssessment />}
+              {page === 'avaliacoes-modulares' && <ModularAssessment key={route} />}
+              {page === 'historico' && <PersonalResearch protocol={foundation.personal_research} historyOnly />}
+              {page === 'biblioteca' && <>
+                <Heading title="Biblioteca de atividades">Consulte os protocolos originais por nível mínimo antes de planejar uma atividade.</Heading>
+                <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
+              </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DchimComparison />}
               {page === 'planejamento' && <AdaptivePlanning />}
@@ -147,59 +171,6 @@ function App({ logout }: { logout: () => Promise<void> }) {
         </main>
       </div>
     </div>
-  )
-}
-
-function Dashboard({ foundation, session }: { foundation: Foundation; session: Session }) {
-  const counts = [
-    { label: 'Macrodomínios candidatos', value: foundation.ontology.nodes.filter((node) => node.kind === 'macrodominio').length, icon: Network, href: '#atlas' },
-    { label: 'Módulos no plano', value: foundation.modules.length, icon: Layers3, href: '#academy' },
-    { label: 'Execuções sintéticas', value: session.runs.length, icon: ClipboardList, href: '#laboratorio' },
-  ]
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-content">
-          <p className="eyebrow">Pesquisa longitudinal individual</p>
-          <h1>Laboratório de<br />identidade humana</h1>
-          <p>Explore a estrutura científica do HIRS Ultra e percorra um fluxo de pesquisa com dados sintéticos.</p>
-          <a className="button hero-button" href="#laboratorio">Abrir laboratório <ArrowRight size={18} aria-hidden="true" /></a>
-        </div>
-        <div className="rings" aria-hidden="true"><i /><i /><i /><i /><span /><span /></div>
-      </section>
-      <div className="metrics">
-        {counts.map(({ label, value, icon: Icon, href }) => (
-          <a className="metric card" href={href} key={label}>
-            <span className="tile-icon"><Icon size={21} aria-hidden="true" /></span>
-            <span><strong>{value}</strong><span>{label}</span></span>
-            <ChevronRight className="metric-arrow" size={17} aria-hidden="true" />
-          </a>
-        ))}
-      </div>
-      <section>
-        <h2>Explore a fundação</h2>
-        <div className="feature-grid">
-          <a className="card feature" href="#catalogo">
-            <ClipboardList size={23} aria-hidden="true" />
-            <h3>Registro de instrumentos</h3>
-            <p>Consulte a origem, a licença e as condições de aplicação da tarefa de desenvolvimento.</p>
-            <span>Consultar registro <ArrowRight size={16} aria-hidden="true" /></span>
-          </a>
-          <a className="card feature" href="#atlas">
-            <Network size={23} aria-hidden="true" />
-            <h3>Human Identity Atlas</h3>
-            <p>Navegue pelos macrodomínios candidatos da ontologia inicial.</p>
-            <span>Explorar a ontologia <ArrowRight size={16} aria-hidden="true" /></span>
-          </a>
-          <a className="card feature" href="#privacidade">
-            <ShieldCheck size={23} aria-hidden="true" />
-            <h3>Controle dos dados</h3>
-            <p>Gerencie o consentimento e os registros da demonstração.</p>
-            <span>Gerenciar privacidade <ArrowRight size={16} aria-hidden="true" /></span>
-          </a>
-        </div>
-      </section>
-    </>
   )
 }
 
@@ -242,7 +213,7 @@ function Lab({ session, foundation, busy, updateConsent, perform, refreshSession
       })
       await refreshSession()
       setTask(undefined)
-      document.getElementById('historico')?.focus()
+      document.getElementById('historico-laboratorio')?.focus()
     })
   }
 
@@ -294,7 +265,7 @@ function Lab({ session, foundation, busy, updateConsent, perform, refreshSession
         </section>
       )}
       <section className="history">
-        <h2 id="historico" tabIndex={-1}>Histórico local</h2>
+        <h2 id="historico-laboratorio" tabIndex={-1}>Histórico local</h2>
         {session.runs.length ? session.runs.map((report) => (
           <details className="card report" key={report.id}>
             <summary>
@@ -407,6 +378,8 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
+      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
+      <DemonstrationReports foundation={foundation} />
       <label className="search">
         <Search size={20} aria-hidden="true" />
         <input type="search" aria-label="Buscar macrodomínios" placeholder="Buscar macrodomínios" value={query}
@@ -434,7 +407,6 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
         </div>)}</dl>
       </details>
-      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )
