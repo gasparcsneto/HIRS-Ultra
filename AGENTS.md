@@ -88,3 +88,16 @@ reenfileirar, registre a tentativa com `--remediation correcao` ou
 retomar o trabalho. Use o mesmo histórico para o SHA sucessor e respeite o
 limite persistente de três reservas por incidente. O registro fica no
 diretório Git comum; outra instalação precisa receber o mesmo histórico.
+
+### Supervisão HAES
+
+No HAES, use o Developer Agent para implementação e o Strategic
+Review Agent para mudanças científicas, de arquitetura ou de
+segurança. Preserve o perfil equilibrado como padrão. Entregue
+apenas referências públicas de engenharia, diffs do escopo e
+resultados sintéticos ao coordenador. Deixe os limites e ações
+de CI com o supervisor determinístico. Respeite o SHA, o PR e
+a reserva de cada ação. Confirme o executor antes de anunciar
+continuidade fora da sessão. Mudanças nos próprios gates
+exigem validação humana em ambiente confiável.
+[Operação e limites do HAES](docs/haes.md)

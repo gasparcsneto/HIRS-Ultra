@@ -181,3 +181,13 @@ marcos de 600 elementos com indicador, 250 com atividade e 500
 indicadores permanecem no plano. O proprietário tem uma fila explícita
 de decisões de direitos, edição, evidência, modalidade e enquadramento.
 [Auditoria e resultados](cobertura-operacional.md) · [Decisões para a bateria](../HUMAN_ACTION_REQUIRED.md)
+
+## Engenharia autônoma eficiente
+
+O HAES atua sobre as entregas do plano em dois papéis de IA.
+A implementação científica e a revisão crítica compartilham
+uma fila autorizada e memória de evidências. Testes, CI,
+auditoria de dependências, persistência, classificação de
+arquivos e limites de recurso ficam com o supervisor
+determinístico e o EFM.
+[Operação, limites e revisão do HAES](haes.md)

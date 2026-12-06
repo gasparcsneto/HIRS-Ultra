@@ -68,15 +68,19 @@ def confirm_head(pr, sha):
     return head["ref"]
 
 
-def inspect(event, sha, branch, pr, memory=None):
+def inspect(event, sha, branch, pr, memory=None, evidence=None):
     query = urlencode({"event": event, "head_sha": sha, "branch": branch, "per_page": 100})
     runs = api(f"actions/workflows/ci.yml/runs?{query}")["workflow_runs"]
     run = latest_run(runs, event, sha, branch, pr)
+    snapshot = {"state": "ausente"}
+    if evidence is not None:
+        evidence[event] = snapshot
     if run is None:
         return "ausente", (f"{event}: execução ausente",)
     run_id = run["id"]
     attempt = run["run_attempt"]
     status = f"{event}: {run['status']}/{run['conclusion'] or '—'} · {run['html_url']} · tentativa {attempt}"
+    snapshot.update(run=run_id, attempt=attempt, state="pendente")
     if run["status"] != "completed":
         return "pendente", (status,)
     jobs = api(f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")["jobs"]
@@ -91,6 +95,9 @@ def inspect(event, sha, branch, pr, memory=None):
         if job["conclusion"] in ("failure", "cancelled", "timed_out"):
             details.append(f"    gh run view {run_id} --repo {REPOSITORY} --job {job['id']} --log-failed")
     state = verdict(run, jobs)
+    snapshot.update(state=state, jobs=[
+        {key: job[key] for key in ("name", "status", "conclusion")} for job in jobs
+    ])
     if state == "falha" and memory is not None:
         memory.observe(pr, run, jobs)
     return state, (f"{status} · {state}", *details)
@@ -102,6 +109,7 @@ def main():
     parser.add_argument("--pr", type=int, required=True)
     parser.add_argument("--timeout", type=int, default=600, help="Limite de monitoramento em segundos")
     parser.add_argument("--ledger", type=Path, help="Caminho do histórico SQLite local")
+    parser.add_argument("--json", action="store_true", help="Emita o comprovante estruturado da verificação")
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--remediation", choices=("correcao", "reexecucao"))
     options.add_argument("--history", action="store_true")
@@ -110,6 +118,7 @@ def main():
         parser.error("Use SHA completo, PR positivo e timeout entre 0 e 1800.")
     deadline = time.monotonic() + args.timeout
     previous = None
+    output = sys.stderr if args.json else sys.stdout
     try:
         ledger = Ledger(args.ledger or default_path())
         memory = FailureMemory(ledger)
@@ -131,24 +140,31 @@ def main():
             return 0
         while True:
             branch = confirm_head(args.pr, args.sha)
-            results = [inspect(event, args.sha, branch, args.pr, memory) for event in EVENTS]
+            evidence = {}
+            results = [inspect(event, args.sha, branch, args.pr, memory, evidence) for event in EVENTS]
             if results != previous:
                 for _, lines in results:
-                    print(*lines, sep="\n", flush=True)
+                    print(*lines, sep="\n", flush=True, file=output)
                 previous = results
             states = [state for state, _ in results]
             if "falha" in states:
                 confirm_head(args.pr, args.sha)
                 ledger.failure(args.pr, args.sha)
+                if args.json:
+                    print(json.dumps({"sha": args.sha, "pr": args.pr, "events": evidence}))
                 return 1
             if states == ["aprovado", "aprovado"]:
                 confirm_head(args.pr, args.sha)
                 ledger.resolve(args.pr, args.sha)
                 memory.resolve(args.pr, args.sha)
-                print(f"SHA confirmado: {args.sha}", flush=True)
+                if args.json:
+                    print(json.dumps({"sha": args.sha, "pr": args.pr, "events": evidence}))
+                print(f"SHA confirmado: {args.sha}", flush=True, file=output)
                 return 0
             remaining = deadline - time.monotonic()
             if remaining <= 0:
+                if args.json:
+                    print(json.dumps({"sha": args.sha, "pr": args.pr, "events": evidence}))
                 print("Verificação incompleta no limite de tempo.", file=sys.stderr, flush=True)
                 return 2
             time.sleep(min(20, remaining))

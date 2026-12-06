@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.verify_ci import ApiUnavailable, REQUIRED_JOBS, confirm_head, latest_run, verdict
+from scripts.verify_ci import ApiUnavailable, REQUIRED_JOBS, confirm_head, inspect, latest_run, verdict
 
 SHA = "a" * 40
 BRANCH = "feat/verification"
@@ -49,6 +49,16 @@ class VerificationTest(unittest.TestCase):
         self.assertEqual(verdict(run(), jobs()), "aprovado")
         self.assertEqual(verdict(run(), jobs()[:-1]), "ausente")
         self.assertEqual(verdict(run(), jobs() + jobs()[:1]), "ausente")
+
+    @patch("scripts.verify_ci.api")
+    def test_structured_evidence_retains_attempt_and_sanitized_required_jobs(self, api):
+        sensors = {}
+        remote_jobs = [{**row, "private_fixture": "ignored"} for row in jobs()]
+        api.side_effect = [{"workflow_runs": [run(id=991, run_attempt=2, html_url="https://github.com/run")]},
+                           {"jobs": remote_jobs}]
+        decision, _ = inspect("pull_request", SHA, BRANCH, 42, evidence=sensors)
+        self.assertEqual(decision, "aprovado")
+        self.assertEqual(sensors["pull_request"], {"run": 991, "attempt": 2, "state": "aprovado", "jobs": jobs()})
 
     @patch("scripts.verify_ci.api")
     def test_head_must_be_open_and_from_this_repository(self, api):
