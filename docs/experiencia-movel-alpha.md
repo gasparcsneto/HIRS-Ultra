@@ -22,6 +22,7 @@ Na primeira rodada da matriz, o seletor do diário também encontrava os rótulo
 O teste da tarefa de palavras confere o tipo de resultado e o método no mesmo registro visual após a separação dos rótulos no Atlas.
 No WebKit, o teste passou a esperar a navegação aparecer depois da autenticação antes de escolher a variante móvel ou desktop. Sem essa espera, alguns ensaios procuravam o menu desktop durante o carregamento da aplicação móvel.
 O teste do DCHIM aguarda a primeira computação psicométrica quando o servidor ainda está frio. A asserção continua exigindo a saída do modelo na interface.
+Na primeira CI do PR #27, as fontes dos runners levaram o início do conteúdo a aproximadamente 94 px em ambos os navegadores, acima do limite de 90 px. O cabeçalho móvel usa agora colunas fixas para a versão e a saída, com o espaço restante destinado ao título. A regressão foi registrada no EFM e a asserção também passa a testar um título em fonte maior a 320 px. Em paisagem baixa, o espaçamento foi reduzido para aproximar o atalho da primeira tela. [Registro EFM](../catalog/engineering-failures.json)
 
 ## Tarefas e expansão científica
 

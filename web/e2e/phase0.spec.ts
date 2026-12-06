@@ -901,6 +901,20 @@ test('mantém o painel à vista e oferece navegação compacta com teclado', asy
     }
   }
 
+  await page.setViewportSize({ width: 320, height: 568 })
+  const header = page.getByRole('banner')
+  await header.locator('.topbar-title').evaluate((brand) => {
+    brand.style.fontFamily = 'DejaVu Sans, sans-serif'
+    brand.style.fontSize = '2rem'
+  })
+  expect((await main.boundingBox())!.y).toBeLessThanOrEqual(90)
+  const exit = (await header.getByRole('button', { name: 'Sair', exact: true }).boundingBox())!
+  expect(exit.x + exit.width).toBeLessThanOrEqual(320)
+  await header.locator('.topbar-title').evaluate((brand) => {
+    brand.style.removeProperty('font-family')
+    brand.style.removeProperty('font-size')
+  })
+
   const more = mobile.getByRole('button', { name: 'Mais', exact: true })
   const contrast = await mobile.evaluate((bar) => {
     function luminance(color: string) {
