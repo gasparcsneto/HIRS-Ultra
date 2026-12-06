@@ -151,3 +151,15 @@ Anote versões de macOS, iOS, navegador e SHA em uma cópia privada.
 A instalação, migrações, exportação e recuperação verificadas nesta
 sessão ocorreram em Linux. Safari no iPhone físico, macOS e a rede
 privada do operador permanecem por verificar.
+
+## Verificação do roteiro e do Atlas na instalação privada
+
+Após a atualização, inicie o laboratório uma vez para aplicar a
+migração 0011. Faça login com um perfil sintético, abra Avaliações
+modulares, escolha um foco com roteiro, salve um rascunho e pause.
+Feche e reabra Safari no iPhone para conferir a retomada. Conclua o
+roteiro e veja o registro no diário e os metadados do vínculo no Atlas.
+Confira a exportação 1.12.0 e exclua o perfil sintético. Faça uma cópia
+cifrada e valide a restauração em uma pasta privada separada.
+O percurso Linux e os navegadores automatizados cobrem a revisão.
+MacBook, iPhone e a rede privada física exigem a conferência do operador.

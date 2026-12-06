@@ -549,6 +549,7 @@ pub struct LoadingReport {
     method_offset_trials: Vec<OffsetTrial>,
     context_overlap: Vec<ContextOverlap>,
     paired_calibration: Vec<PairedCalibration>,
+    location_identification: Vec<LocationIdentification>,
 }
 
 #[derive(Serialize)]
@@ -810,6 +811,49 @@ fn paired_calibration(seed: u64, load: f64, shift: f64, missing: bool) -> Paired
     trial
 }
 
+#[derive(Serialize)]
+struct LocationIdentification {
+    seed: u64,
+    shift: f64,
+    max_train_log_score_difference: f64,
+    max_holdout_log_score_difference: f64,
+    paired_holdout_by_context_and_gap: [[usize; 3]; 2],
+    decision: &'static str,
+}
+
+fn location_identification(seed: u64, shift: f64) -> LocationIdentification {
+    let rows = simulate(seed, RATE, true, 0.4);
+    let mut baseline = Filter::new(ANCHORED);
+    let mut shifted = Filter::new(Design {
+        offsets: OFFSET.map(|intercept| intercept - shift),
+        ..ANCHORED
+    });
+    shifted.mean[0] = shift;
+    let mut result = LocationIdentification {
+        seed,
+        shift,
+        max_train_log_score_difference: 0.0,
+        max_holdout_log_score_difference: 0.0,
+        paired_holdout_by_context_and_gap: [[0; 3]; 2],
+        decision: "abstencao_sem_ancora_de_localizacao",
+    };
+    for (index, row) in rows.iter().enumerate() {
+        let delta = (baseline.observe(row).0 - shifted.observe(row).0).abs();
+        if index < TRAIN {
+            result.max_train_log_score_difference =
+                result.max_train_log_score_difference.max(delta);
+        } else {
+            result.max_holdout_log_score_difference =
+                result.max_holdout_log_score_difference.max(delta);
+            if row.observations.iter().all(Option::is_some) {
+                result.paired_holdout_by_context_and_gap[row.context][row.elapsed as usize - 1] +=
+                    1;
+            }
+        }
+    }
+    result
+}
+
 pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
     let trials = [-0.65, -0.90]
         .into_iter()
@@ -829,7 +873,11 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.4.0",
+        version: "1.5.0",
+        location_identification: [31, 56, 84]
+            .into_iter()
+            .map(|seed| location_identification(seed, 0.8))
+            .collect(),
         paired_calibration: [31, 56, 84]
             .into_iter()
             .flat_map(|seed| {
@@ -868,6 +916,22 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn common_trait_location_and_method_intercepts_are_invariant_without_an_anchor() {
+        for seed in [31, 56, 84] {
+            let result = location_identification(seed, 2.0);
+            assert!(result.max_train_log_score_difference < 1e-12);
+            assert!(result.max_holdout_log_score_difference < 1e-12);
+            assert!(
+                result
+                    .paired_holdout_by_context_and_gap
+                    .iter()
+                    .flatten()
+                    .all(|&count| count > 0)
+            );
+        }
+    }
 
     #[test]
     fn paired_calibration_separates_context_shift_and_requires_each_context() {

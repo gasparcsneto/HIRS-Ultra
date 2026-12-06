@@ -68,12 +68,28 @@ impl Method {
 }
 
 #[derive(Deserialize, Serialize)]
+pub struct GuideStep {
+    pub id: &'static str,
+    pub prompt: &'static str,
+    pub observable: &'static str,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct Execution {
+    pub version: &'static str,
+    pub mode: &'static str,
+    pub reason: &'static str,
+    pub steps: Vec<GuideStep>,
+}
+
+#[derive(Deserialize, Serialize)]
 pub struct Protocol {
     pub atlas_node: &'static str,
     pub purpose: &'static str,
     pub completion: &'static str,
     pub limitation: &'static str,
     pub consent: &'static str,
+    pub execution: Execution,
     #[serde(default, skip_serializing)]
     pub require_diary: bool,
 }

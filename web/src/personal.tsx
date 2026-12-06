@@ -8,7 +8,7 @@ interface Notebook {
   sessions: SessionPlan[]
   profile: { alias: string; active: boolean; revoked_at: string | null } | null
   entries: {
-    id: string; activity_id: string; activity_version: string; context: Context | null
+    id: string; activity_id: string; activity_label: string | null; activity_version: string; protocol_guide_version: string | null; context: Context | null
     recorded_at: string; narrative: string
   }[]
 }
@@ -139,8 +139,9 @@ export function PersonalResearch({ protocol }: { protocol: Foundation['personal_
       <section className="history">
         <h2>Histórico pessoal</h2>
         {notebook.entries.map((entry) => <details className="card panel" key={entry.id}>
-          <summary>{protocol.activities.find(({ id }) => id === entry.activity_id)?.name ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
-          <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}</p>
+          <summary>{entry.activity_label ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
+          <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}
+            {entry.protocol_guide_version && ` · Roteiro ${entry.protocol_guide_version}`}</p>
           <p className="narrative">{entry.narrative}</p>
           <button className="button secondary" disabled={busy}
             onClick={() => remove('/personal/entries/' + entry.id, 'Excluir este registro de pesquisa?')}>Excluir registro</button>

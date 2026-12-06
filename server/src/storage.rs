@@ -208,35 +208,10 @@ impl Store {
         if !((1..=SCHEMA_VERSION).contains(&version) || create && version == 0) {
             return Err("versão de banco incompatível".into());
         }
-        if create && version < 1 {
-            tx.execute_batch(include_str!("../migrations/0001_foundation.sql"))?;
-        }
-        if create && version < 2 {
-            tx.execute_batch(include_str!("../migrations/0002_digital_sources.sql"))?;
-        }
-        if create && version < 3 {
-            tx.execute_batch(include_str!("../migrations/0003_personal_research.sql"))?;
-        }
-        if create && version < 4 {
-            tx.execute_batch(include_str!("../migrations/0004_operations.sql"))?;
-        }
-        if create && version < 5 {
-            tx.execute_batch(include_str!("../migrations/0005_external_results.sql"))?;
-        }
-        if create && version < 6 {
-            tx.execute_batch(include_str!("../migrations/0006_planning_and_text.sql"))?;
-        }
-        if create && version < 7 {
-            tx.execute_batch(include_str!("../migrations/0007_evidence_and_text.sql"))?;
-        }
-        if create && version < 8 {
-            tx.execute_batch(include_str!("../migrations/0008_hmaa.sql"))?;
-        }
-        if create && version < 9 {
-            tx.execute_batch(include_str!("../migrations/0009_assessment_sessions.sql"))?;
-        }
-        if create && version < 10 {
-            tx.execute_batch(include_str!("../migrations/0010_assessment_time.sql"))?;
+        if create && version < SCHEMA_VERSION {
+            for migration in &MIGRATIONS[version as usize..] {
+                tx.execute_batch(migration)?;
+            }
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -352,7 +327,7 @@ impl Store {
         let assessment = assessment::export(&tx)?;
         tx.commit()?;
         Ok(Export {
-            schema_version: "1.11.0",
+            schema_version: "1.12.0",
             consent_events,
             runs,
             digital_sources,
@@ -374,7 +349,20 @@ impl Store {
     }
 }
 
-const SCHEMA_VERSION: i64 = 10;
+pub(crate) const MIGRATIONS: [&str; 11] = [
+    include_str!("../migrations/0001_foundation.sql"),
+    include_str!("../migrations/0002_digital_sources.sql"),
+    include_str!("../migrations/0003_personal_research.sql"),
+    include_str!("../migrations/0004_operations.sql"),
+    include_str!("../migrations/0005_external_results.sql"),
+    include_str!("../migrations/0006_planning_and_text.sql"),
+    include_str!("../migrations/0007_evidence_and_text.sql"),
+    include_str!("../migrations/0008_hmaa.sql"),
+    include_str!("../migrations/0009_assessment_sessions.sql"),
+    include_str!("../migrations/0010_assessment_time.sql"),
+    include_str!("../migrations/0011_guided_assessment.sql"),
+];
+const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
@@ -416,6 +404,32 @@ fn verify_schema(conn: &Connection) -> StartupResult<i64> {
         (5, "SELECT punctuation_marks FROM digital_sources WHERE 0"),
         (6, "SELECT paragraph_blocks FROM digital_sources WHERE 0"),
         (6, "SELECT stopped FROM research_sessions WHERE 0"),
+        (
+            7,
+            "SELECT id, node_id, node_version, consent_accepted_at FROM evidence_links WHERE 0",
+        ),
+        (
+            7,
+            "SELECT method, context, observed_at FROM hiie_sources WHERE 0",
+        ),
+        (
+            8,
+            "SELECT revision, objective_revision, settings_json FROM hmaa_plan WHERE 0",
+        ),
+        (
+            8,
+            "SELECT id, activity_edition, evidence_id FROM hmaa_events WHERE 0",
+        ),
+        (9, "SELECT revision, opened_at FROM hmaa_sessions WHERE 0"),
+        (10, "SELECT actual_minutes FROM hmaa_events WHERE 0"),
+        (
+            11,
+            "SELECT protocol_guide_version FROM personal_entries WHERE 0",
+        ),
+        (
+            11,
+            "SELECT start_id, guide_version, answers_json FROM hmaa_drafts WHERE 0",
+        ),
     ] {
         if version >= since {
             conn.prepare(query)?;

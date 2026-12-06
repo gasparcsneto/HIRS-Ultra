@@ -150,3 +150,33 @@ diretório SDT. As páginas dos desenvolvedores comprovam a existência
 da ficha e sua origem. As finalidades dos instrumentos e as condições
 específicas para aplicação permanecem vinculadas à edição.
 [Diretório oficial SDT](https://selfdeterminationtheory.org/questionnaires/)
+
+## Identidades documentadas na integração com o Atlas
+
+O SKAE reúne 247 registros e 209 identidades rastreáveis,
+com 65 documentadas e 144 provisórias. Quatro registros
+provisórios ganharam identidade documental por correspondência
+entre metadados DataCite e o estudo primário. São SSES, GAINS,
+Personal Globe Inventory e Berlin Multi-Facet Personality
+Inventory. O DataCite identifica no depósito a licença de uso
+científico restrito para SSES, CC BY-SA 4.0 para GAINS e PGI
+e CC BY 4.0 para o inventário de Berlim. O alcance desses termos
+por arquivo, idioma, método e uso precisa de revisão.
+[DataCite SSES](https://api.datacite.org/dois/10.23668/psycharchives.22295) · [DataCite GAINS](https://api.datacite.org/dois/10.23668/psycharchives.4589) · [DataCite PGI](https://api.datacite.org/dois/10.23668/psycharchives.4545) · [DataCite Berlim](https://api.datacite.org/dois/10.23668/psycharchives.4434)
+
+Quatro registros IPIP antes sem identidade canônica receberam fichas
+pela documentação oficial. O Mini-IPIP6 de 24 itens, com domínio
+de Honestidade–Humildade, tem identidade própria. As formas VIA-R
+de 24 escalas, Core Strengths de três escalas e a seleção Rasch
+continuam distintas no catálogo. Derivação e semelhança de nomes
+são evidências de linhagem, com equivalência psicométrica ainda
+pendente por edição.
+[Mini-IPIP6](https://ipip.ori.org/MiniIPIP6Table.htm) · [IPIP-VIA-R](https://ipip.ori.org/IPIP-VIA-R_Table.html) · [Core Strengths](https://ipip.ori.org/IPIP-VIA-R-core-strengths_Table.html) · [Rasch VIA](https://ipip.ori.org/RaschVIATable.htm)
+
+O SIRE passa a 22 dossiês. A adaptação brasileira da SSES publicada
+em 2021 foi registrada como tradução com procedência do depósito
+em inglês e estudo de adaptação. O SIRE conserva o delineamento da
+amostra brasileira e as pendências de confiabilidade para o uso
+individual, edição, chave, direitos, modalidade digital e revisão
+profissional. A autorização de aplicação permanece bloqueada.
+[Estudo original](https://doi.org/10.1016/j.appet.2017.10.003) · [Adaptação brasileira](https://doi.org/10.1590/0102-311X00025321)

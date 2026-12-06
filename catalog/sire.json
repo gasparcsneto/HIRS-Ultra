@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "reviewed_on": "2026-12-06",
   "dossiers": [
     {
@@ -1376,6 +1376,74 @@
           "title": "You want to measure coping but your protocol is too long: consider the Brief COPE",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16250744/",
           "doi": "10.1207/s15327558ijbm0401_6"
+        }
+      ]
+    },
+    {
+      "id": "sses-ptbr-2021",
+      "edition": "SSES · adaptação brasileira de 2021",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo de adaptação apresenta a forma em português brasileiro, a partir da versão em inglês, com pré-teste brasileiro.",
+          "source": "https://doi.org/10.1590/0102-311x00025321"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O DataCite identifica licença de uso científico e acesso restrito no depósito de origem. Confirmar a cadeia de direitos da edição traduzida e a permissão específica de aplicação digital com os titulares.",
+          "source": "https://api.datacite.org/dois/10.23668/psycharchives.22295"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo descreve a interpretação direcional da escala. Conferir versão, chave completa, opções de resposta e tratamento de omissões para a finalidade do HIRS.",
+          "source": "https://doi.org/10.1590/0102-311x00025321"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo fornece evidência da adaptação em 1.030 adultos, com média de 25,5 anos, em uma amostra de adultos jovens. Transferência a outros públicos e uso individual exigem revisão.",
+          "source": "https://doi.org/10.1590/0102-311x00025321"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Solicitar revisão das estimativas reportadas para o uso individual pretendido e de sua incerteza. Consistência em uma amostra tem escopo delimitado.",
+          "source": "https://doi.org/10.1590/0102-311x00025321"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A proposta bibliográfica é de investigação descritiva sem comparação normativa. A revisão qualificada ainda deve confirmar a finalidade.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Permanece em curadoria. Não disponibilizar formulário, aplicação ou pontuação antes da revisão documental e profissional.",
+          "source": "https://api.datacite.org/dois/10.23668/psycharchives.22295"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Confirmar o enquadramento da edição e da finalidade da aplicação no Brasil com profissional habilitado.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Identificar o modo e o contexto de aplicação do estudo e avaliar a equivalência do fluxo digital pretendido.",
+          "source": "https://doi.org/10.1590/0102-311x00025321"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Responsável habilitado deve revisar pertinência, direitos, uso individual e necessidade de supervisão.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Adaptação transcultural e investigação psicométrica da Escala de Estresse na Alimentação de Salzburg (SSES) para uma amostra de adultos brasileiros",
+          "url": "https://doi.org/10.1590/0102-311x00025321",
+          "doi": "10.1590/0102-311x00025321"
+        },
+        {
+          "title": "Development and preliminary validation of the Salzburg Stress Eating Scale",
+          "url": "https://doi.org/10.1016/j.appet.2017.10.003",
+          "doi": "10.1016/j.appet.2017.10.003"
         }
       ]
     }

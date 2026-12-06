@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from './api'
+import { AdaptiveContrasts, type AdaptiveContrast } from './adaptive-contrasts'
 
 type Item = { family: string; slope: number; steps: number[] }
 type Curve = { theta: number; probabilities: number[]; information: number }
@@ -18,7 +19,7 @@ type Comparison = {
     measurement_se: number; covered: number; stopping: string
   }
 }
-type Trial = { seed: number; people: number; strategies: Comparison[]; distribution: string; weak_bank: boolean }
+type Trial = { seed: number; people: number; strategies: Comparison[]; paired: AdaptiveContrast[]; distribution: string; weak_bank: boolean }
 type Report = {
   calibrations: Calibration[]; cat: Trial[]; cat_stress: Trial[]; target_posterior_sd: number
 }
@@ -100,6 +101,7 @@ export function PolytomousLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean
           {trial.distribution === 'caudas_ampliadas' && ' · Caudas ampliadas'}
           {trial.distribution === 'media_deslocada' && ' · Média deslocada'}
           {trial.weak_bank && ' · Banco de baixa discriminação'}</summary>
+        <AdaptiveContrasts rows={trial.paired} labels={strategies} />
         <ul>{trial.strategies.map((result) => <li key={result.strategy}>
           <strong>{strategies[result.strategy]}</strong>
           <p>{format.format(result.mean_items)} itens em média · RMSE {format.format(result.rmse)} · Cobertura do intervalo de 90% {percent.format(result.coverage90)} · Cobertura de conteúdo {percent.format(result.content_coverage)}</p>

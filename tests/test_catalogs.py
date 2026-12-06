@@ -58,6 +58,16 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(nodes[protocol["atlas_node"]]["kind"], "indicador")
             self.assertTrue(contains(row["scope"], protocol["atlas_node"]), row["id"])
             self.assertTrue(all(protocol[k].strip() for k in ("purpose", "completion", "limitation", "consent")))
+            guide = protocol["execution"]
+            self.assertTrue(guide["reason"].strip())
+            self.assertEqual(guide["version"], "1.0.0")
+            if guide["mode"] == "orientado":
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
+                self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
+            else:
+                self.assertEqual(guide["mode"], "externo")
+                self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
 

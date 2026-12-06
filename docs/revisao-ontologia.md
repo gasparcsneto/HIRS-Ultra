@@ -171,3 +171,48 @@ O SHA256 do par base e proposta é
 `b6d09a2ef1741937f18a7c5f89d3aca2ac1cce2c91e6dc1f473505ee873a3f3b`.
 Os testes recompõem ambos os lotes e verificam os 35 guias e o
 vínculo indicador–escopo na biblioteca de protocolos.
+
+## Atlas 0.16.0 e indicadores de uso do tempo
+
+| Unidade do catálogo | 0.15.0 | 0.16.0 | Meta final |
+| --- | ---: | ---: | ---: |
+| Macrodomínios | 50 | 50 | 50 |
+| Subdomínios | 135 | 152 | 300+ |
+| Características candidatas | 603 | 826 | 2.000+ |
+| Indicadores candidatos | 75 | 283 | 10.000+ |
+
+O lote alcança os marcos intermediários de 150, 750 e 250. Ele
+adiciona 17 subdomínios e 208 classes de atividades principais
+extraídas do léxico ATUS 2024, além de 15 descritores funcionais
+da CIF. As classes entram como facetas descritivas de uso do tempo.
+Elas cobrem trabalho, educação, lazer, participação cívica,
+autocuidado, comunicação, alimentação, cuidado de outras pessoas
+e outros domínios de atividade. Os descritores da CIF ampliam
+a cobertura de sono, atenção, memória, emoção, linguagem e
+funcionamento sensorial e motor. As quatro sobreposições explícitas
+entre CIF e RDoC são propostas de curadoria.
+[Léxico ATUS 2024](https://www.bls.gov/tus/lexicons/lexiconnoex2024.pdf) · [Variáveis ATUS](https://www.bls.gov/tus/other-documentation/howto.htm) · [CIF, lista de verificação 2.1a](https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf)
+
+O acréscimo dos 208 indicadores compartilha uma operação de medida.
+Cada um agrega a variável de duração dos episódios principais
+(`TUACTDUR24`) para um código distinto. A receita local usa janelas
+contíguas de 1.440 minutos. Um zero significa ausência da categoria
+em um diário completo. Lacunas, sobreposição ou códigos
+indeterminados impedem a totalização. O marcador `outra` representa
+um episódio classificado fora da seleção. As contagens não
+estabelecem dimensionalidade, intensidade psicológica, diagnóstico,
+adequação cultural da classificação ou normas brasileiras.
+A ATUS concentra o crescimento desta edição. A cobertura de
+construtos psicológicos permanece desigual entre os 50 domínios.
+
+A receita confere o digest de cada PDF, valida códigos na edição
+fixada, exige proveniência e rejeita identificadores ou rótulos
+redundantes. As traduções curtas dos rótulos e o mapeamento aos
+macrodomínios são decisões editoriais do HIRS. O digest da revisão
+é `4661cd3fddb04600c7777796bcbb939f3e8a29cc6fbfae383bd0eb214426de82`.
+
+```sh
+git show b279753d88188829d3af49fcd537ce2d4f171617:catalog/ontology.json > /tmp/hirs-ontology-0.15.0.json
+python3 scripts/atus_ontology.py /tmp/hirs-ontology-0.15.0.json /pasta/atus-2024.pdf /pasta/cif.pdf > /tmp/hirs-ontology-0.16.0-batch.json
+python3 scripts/review_ontology.py /tmp/hirs-ontology-0.16.0-batch.json --base /tmp/hirs-ontology-0.15.0.json --batch
+```

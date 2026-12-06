@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20,7 +20,13 @@
         "purpose": "Identificar um episódio que mereça investigação.",
         "completion": "Registrar episódio, contexto e uma pergunta com redação própria.",
         "limitation": "O relato retrospectivo pode omitir detalhes.",
-        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro."
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A autorreflexão livre permanece disponível como atividade de entrada sem obrigar um vínculo.",
+          "steps": []
+        }
       }
     },
     {
@@ -42,7 +48,13 @@
         "purpose": "Documentar uma condição sensorial enquanto uma atividade acontece.",
         "completion": "Registrar a ocasião e vincular no Atlas a iluminação ou fonte sonora observada.",
         "limitation": "Iluminação e som relatados dependem das condições locais e do método de registro.",
-        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro."
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O acompanhamento é feito no ambiente e permite relacionar luz ou som, conforme a ocorrência.",
+          "steps": []
+        }
       }
     },
     {
@@ -64,7 +76,13 @@
         "purpose": "Distinguir sequência de uma troca e explicação do seu desfecho.",
         "completion": "Anotar a situação, a ação, o que foi observado e uma explicação alternativa.",
         "limitation": "O próprio relato não confirma intenções de outras pessoas.",
-        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro."
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A entrevista de entrada permanece aberta e admite omissões sem obrigar um vínculo.",
+          "steps": []
+        }
       }
     },
     {
@@ -86,7 +104,13 @@
         "purpose": "Comparar o registro de execução de duas ordens de ações.",
         "completion": "Anotar ordem, duração e desvios e vincular um registro contextual no Atlas.",
         "limitation": "Prática e ordem podem influenciar a diferença.",
-        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro."
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A duração pertence ao ambiente da execução e às repetições registradas no caderno.",
+          "steps": []
+        }
       }
     },
     {
@@ -108,7 +132,13 @@
         "purpose": "Revisar como as fontes registram apoio em duas ocasiões.",
         "completion": "Revisar as fontes e registrar lacunas e discordâncias, com um vínculo no Atlas.",
         "limitation": "Relatos de contextos diferentes podem ter oportunidades diferentes de apoio.",
-        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro."
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O protocolo exige consulta a fontes em dois contextos e permanece ligado à revisão no Atlas.",
+          "steps": []
+        }
       }
     },
     {
@@ -131,7 +161,29 @@
         "completion": "Conservar a categoria e o episódio em um registro do caderno vinculado ao Atlas.",
         "limitation": "Uma ocorrência é insuficiente para estimar a frequência de um hábito.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que atividade habitual você realizou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que estava acontecendo imediatamente antes?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Em que ocasião aconteceu, sem identificar outras pessoas?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -154,7 +206,29 @@
         "completion": "Registrar motivo e ocasião no caderno e selecionar seu vínculo no Atlas.",
         "limitation": "Uma frase pode reunir razões diferentes e não identifica uma regulação latente.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual tarefa você iniciou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que razão você daria para ter começado naquele momento?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Essa razão veio de um registro imediato ou de sua lembrança?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -177,7 +251,29 @@
         "completion": "Vincular ao Atlas o registro contextual contendo ação e consequência.",
         "limitation": "O autorrelato é reconstruído e pode omitir ações de outras pessoas.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que parte do episódio você observou diretamente?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação você realizou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que aconteceu depois da sua ação?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -200,7 +296,29 @@
         "completion": "Vincular o registro da ocasião a uma obrigação descrita no Atlas.",
         "limitation": "Exigências registradas representam a situação relatada pelo participante.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual responsabilidade estava presente?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Como você soube dessa responsabilidade?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que era explícito e o que você precisou interpretar?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -223,7 +341,29 @@
         "completion": "Guardar regra, alternativas e escolha no caderno e vincular a anotação.",
         "limitation": "Preferências relevantes podem ficar fora da regra escolhida.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais eram as alternativas da decisão simples?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual regra você registrou antes de escolher?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi a escolha e como ela se relaciona com a regra?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -246,7 +386,29 @@
         "completion": "Vincular um episódio com horário e critério de início ao Atlas.",
         "limitation": "O próprio ato de acompanhar o horário pode alterar a rotina.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que você considerou como início da prática?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual foi o horário local com fuso e data?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como você verificou o horário ou fez a estimativa?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -269,7 +431,29 @@
         "completion": "Guardar duração e regra sobre pausas no caderno e vincular o registro.",
         "limitation": "Duração observada não mede aprendizagem nem qualidade de estudo.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi a atividade e quando começou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quantos minutos durou de acordo com o registro?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como você tratou as pausas e interrupções?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -292,7 +476,29 @@
         "completion": "Guardar data, contexto e ação no caderno e vincular a observação.",
         "limitation": "A quantidade de ajuda pode refletir necessidades diferentes entre episódios.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual ação concreta de apoio aconteceu?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "A ajuda foi solicitada, oferecida ou sua origem é incerta?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Em que tipo de situação ela ocorreu?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -315,7 +521,29 @@
         "completion": "Vincular o registro com alternativas e regra de distinção.",
         "limitation": "A contagem depende da regra de agrupamento e do conteúdo da tarefa.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual objetivo de aprendizagem orientou o exercício?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais três estratégias você registrou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual diferença observável existe entre elas?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -338,7 +566,29 @@
         "completion": "Vincular a anotação contextual ao indicador de som.",
         "limitation": "Uma descrição de som não substitui medição de intensidade.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual tarefa você realizava e em que horário?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual som você percebeu?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "A fonte foi observada ou apenas inferida?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -361,7 +611,29 @@
         "completion": "Vincular a sequência com data e indicação de trechos incertos.",
         "limitation": "Ordem relatada pode divergir do que ocorreu e não estabelece causalidade.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que aconteceu antes do evento principal?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que aconteceu depois e como você recorda essa ordem?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual transição é incerta ou não lembrada?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -384,7 +656,29 @@
         "completion": "Vincular o relato contextual ao registro de razões declaradas.",
         "limitation": "Razões podem mudar com as opções e o momento da pergunta.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual meta voluntária você escolheu e por que começou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual parte manteria sem incentivo externo?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que restrição afeta a meta nesta ocasião?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -407,7 +701,29 @@
         "completion": "Vincular no Atlas o relato que distingue ação e interpretação.",
         "limitation": "Uma interpretação retrospectiva pode mudar com a formulação da pergunta.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que lugar e momento geral ocorreu o episódio?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação você lembra como própria?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que significado atribui a ela e qual seria outra leitura possível?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -430,7 +746,29 @@
         "completion": "Vincular a previsão datada, ainda que o desfecho permaneça pendente.",
         "limitation": "Um único desfecho não estima calibração da confiança.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual é a previsão trivial e verificável?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual a confiança declarada antes do desfecho e em que unidade?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi o prazo e como o desfecho poderá ser verificado?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -453,7 +791,13 @@
         "completion": "Vincular uma anotação com os dois modos e trechos comparáveis.",
         "limitation": "Esforço, revisão e ordem diferem entre escrita e fala espontânea.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "As duas produções precisam ser feitas ou comparadas em seus meios originais.",
+          "steps": []
+        }
       }
     },
     {
@@ -476,7 +820,13 @@
         "completion": "Guardar condições, ordem e duração no caderno e vincular uma observação ao Atlas.",
         "limitation": "Locais diferem em diversos aspectos. Medidas descritivas não isolam o efeito da luz.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A execução envolve locais físicos e uma segunda ocasião. Conserve a comparabilidade do material.",
+          "steps": []
+        }
       }
     },
     {
@@ -499,7 +849,29 @@
         "completion": "Vincular o registro com alternativas, regras, ordem e saídas observadas.",
         "limitation": "A primeira aplicação pode influenciar a segunda e o ensaio não generaliza para escolhas importantes.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais eram as mesmas alternativas para as duas regras?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que ordem você usou e como a definiu?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Quais saídas cada regra produziu e onde discordaram?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -522,7 +894,13 @@
         "completion": "Vincular no Atlas a anotação que identifica as duas versões e a mudança.",
         "limitation": "A revisão pode depender de familiaridade e de tempo disponível, além da estratégia escolhida.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O protocolo depende de dois artefatos em datas distintas. Preservar os dois exemplares originais.",
+          "steps": []
+        }
       }
     },
     {
@@ -545,7 +923,13 @@
         "completion": "Vincular uma observação e registrar separadamente as datas e durações das duas ocasiões.",
         "limitation": "Um par de dias pode não representar a rotina. Intervalo e periodicidade ficam declarados.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Um registro de uma única data não substitui duas ocasiões comparáveis. Usar o fluxo de acompanhamento longitudinal.",
+          "steps": []
+        }
       }
     },
     {
@@ -568,7 +952,13 @@
         "completion": "Vincular uma observação. Identificar os dois contextos no caderno com a mesma regra de registro.",
         "limitation": "As oportunidades e necessidades podem diferir e não tornam as observações intercambiáveis.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O método requer duas observações em contextos diferentes e a manutenção de medidas separadas.",
+          "steps": []
+        }
       }
     },
     {
@@ -591,7 +981,13 @@
         "completion": "Vincular a síntese e guardar o número de registros verificados e pendentes.",
         "limitation": "O processo de verificação pode selecionar os casos mais simples e distorcer resumos.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A auditoria depende do conjunto de previsões existente, incluindo as pendentes e as suas datas.",
+          "steps": []
+        }
       }
     },
     {
@@ -614,7 +1010,29 @@
         "completion": "Vincular a síntese, registrar as duas fontes e marcar pelo menos a limitação principal.",
         "limitation": "Relatos escritos pela mesma pessoa podem compartilhar as mesmas omissões.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que duas versões próprias você leu e de que datas são?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que coincide e o que diverge entre as duas?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que limite impede uma interpretação única?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -637,7 +1055,13 @@
         "completion": "Guardar condição de comparabilidade, datas e regra aplicada. Vincular a síntese.",
         "limitation": "Diferenças de unidade, pausas e datas podem invalidar comparações quantitativas.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Requer registros de dois contextos e verificação documental de comparabilidade.",
+          "steps": []
+        }
       }
     },
     {
@@ -660,7 +1084,29 @@
         "completion": "Vincular a síntese com as duas regras, contagens e exemplo de discordância.",
         "limitation": "Categorias dependem da interpretação e não definem capacidade criativa.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais propostas você reuniu no conjunto original?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que duas regras de agrupamento aplicou e quantos grupos cada uma gerou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Onde as duas classificações divergiram?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
       }
     },
     {
@@ -683,7 +1129,13 @@
         "completion": "Vincular a síntese ao Atlas e documentar discrepâncias e dados ausentes.",
         "limitation": "Diferenças no registro podem explicar parte da mudança relatada.",
         "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
-        "require_diary": true
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Requer três ocasiões e registro de ausências para evitar reconstrução retrospectiva.",
+          "steps": []
+        }
       }
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -131,6 +131,13 @@
       "doi": [
         "10.1371/journal.pone.0152233",
         "10.1207/s15327558ijbm0401_6"
+      ]
+    },
+    "sses-ptbr-2021": {
+      "query": "\"Salzburg Stress Eating Scale\" \"Santos\"",
+      "doi": [
+        "10.1590/0102-311x00025321",
+        "10.1016/j.appet.2017.10.003"
       ]
     }
   }

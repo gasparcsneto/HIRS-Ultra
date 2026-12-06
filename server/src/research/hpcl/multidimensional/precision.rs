@@ -2,7 +2,10 @@ use std::array;
 
 use serde::Serialize;
 
-use crate::research::hpcl::{exposure_mask, shadow_item};
+use crate::research::hpcl::{
+    adaptive_comparison::{Outcome, Paired, compare},
+    exposure_mask, shadow_item,
+};
 
 use super::{RHO, SyntheticRandom, dot, factors, logistic};
 
@@ -339,6 +342,7 @@ pub(super) struct Scenario {
     points_per_axis: usize,
     target_sd_each_axis: f64,
     strategies: Vec<Comparison>,
+    paired: Vec<Paired<Strategy, 2>>,
 }
 
 fn scenario(
@@ -388,7 +392,7 @@ fn scenario(
             (theta, bank.map(|item| rng.uniform() < item.prob(theta)))
         })
         .collect();
-    let strategies: Vec<_> = [
+    let evaluated: Vec<_> = [
         Strategy::FixedShort,
         Strategy::FixedFull,
         Strategy::Fisher,
@@ -422,6 +426,7 @@ fn scenario(
         let mut central = Totals::default();
         let mut tails = Totals::default();
         let mut exposures = [0; BANK];
+        let mut outcomes = Vec::with_capacity(participants);
         let mut precision_stops = 0;
         let mut covered = 0;
         let mut infeasible = 0;
@@ -432,13 +437,24 @@ fn scenario(
             infeasible += usize::from(run.infeasible);
             excluded += run.exclusions;
             all.add(theta, &run);
-            if theta.iter().any(|x| x.abs() >= 1.5) {
+            let tail = theta.iter().any(|x| x.abs() >= 1.5);
+            if tail {
                 tails.add(theta, &run);
             } else {
                 central.add(theta, &run);
             }
             let even = run.used.iter().filter(|&&i| i % 2 == 0).count();
-            covered += usize::from(even >= 2 && run.used.len() - even >= 2);
+            let content = even >= 2 && run.used.len() - even >= 2;
+            covered += usize::from(content);
+            outcomes.push(Outcome {
+                covered: array::from_fn(|axis| {
+                    (run.intervals[axis][0]..=run.intervals[axis][1]).contains(&theta[axis])
+                }),
+                squared_error: array::from_fn(|axis| (run.mean[axis] - theta[axis]).powi(2)),
+                items: run.used.len(),
+                content,
+                tail,
+            });
             precision_stops += usize::from(run.stopped_by_precision);
             for item in run.used {
                 exposures[item] += 1;
@@ -448,28 +464,51 @@ fn scenario(
         let coverage_mc_se = all
             .coverage90
             .map(|p| (p * (1.0 - p) / participants as f64).sqrt());
-        Comparison {
-            policy,
-            all,
-            central: (central.n > 0).then(|| central.report()),
-            tails: (tails.n > 0).then(|| tails.report()),
-            precision_stops,
-            shadow_infeasible: infeasible,
-            mean_excluded_items: excluded as f64 / participants as f64,
-            max_item_exposure: *exposures.iter().max().unwrap() as f64 / participants as f64,
-            content_coverage: covered as f64 / participants as f64,
-            coverage_mc_se,
-            posterior_heavy_component: heavy.then_some(heavy_posterior / participants as f64),
-        }
+        (
+            Comparison {
+                policy,
+                all,
+                central: (central.n > 0).then(|| central.report()),
+                tails: (tails.n > 0).then(|| tails.report()),
+                precision_stops,
+                shadow_infeasible: infeasible,
+                mean_excluded_items: excluded as f64 / participants as f64,
+                max_item_exposure: *exposures.iter().max().unwrap() as f64 / participants as f64,
+                content_coverage: covered as f64 / participants as f64,
+                coverage_mc_se,
+                posterior_heavy_component: heavy.then_some(heavy_posterior / participants as f64),
+            },
+            outcomes,
+        )
     })
     .collect();
+    let contrasts = if robust {
+        &[(5, 3), (6, 5), (7, 5), (7, 6), (7, 0)][..]
+    } else {
+        &[(2, 0), (3, 0), (4, 3)][..]
+    };
+    let paired = contrasts
+        .iter()
+        .map(|&(a, b)| {
+            let (new, people) = &evaluated[a];
+            let (reference, paired_people) = &evaluated[b];
+            compare(
+                new.policy,
+                reference.policy,
+                people,
+                paired_people,
+                new.max_item_exposure - reference.max_item_exposure,
+            )
+        })
+        .collect();
     Scenario {
         seed,
         distribution,
         bank: bank_kind,
         points_per_axis: points,
         target_sd_each_axis: TARGET,
-        strategies,
+        strategies: evaluated.into_iter().map(|(summary, _)| summary).collect(),
+        paired,
     }
 }
 

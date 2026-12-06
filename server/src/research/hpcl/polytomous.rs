@@ -3,6 +3,8 @@ use std::{array, sync::LazyLock};
 
 use serde::Serialize;
 
+use super::adaptive_comparison::{Outcome, Paired, compare};
+
 use super::{SyntheticRandom, exposure_mask, logistic, shadow_item};
 
 const GRID: usize = 61;
@@ -542,6 +544,7 @@ struct CatTrial {
     distribution: &'static str,
     weak_bank: bool,
     strategies: Vec<Comparison>,
+    paired: Vec<Paired<Strategy, 1>>,
 }
 
 fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress: bool) -> CatTrial {
@@ -574,11 +577,12 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
             Strategy::Shadow,
         ]);
     }
-    let strategies = strategies
+    let evaluated: Vec<_> = strategies
         .into_iter()
         .map(|strategy| {
             let (mut count, mut bias, mut content, mut precision) = (0, 0.0, 0, 0);
             let mut exposure = [0; BANK];
+            let mut outcomes = Vec::with_capacity(n);
             let mut infeasible = 0;
             let mut excluded = 0;
             let (mut all, mut central, mut tails) =
@@ -593,38 +597,69 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
                 count += run.trace.len();
                 bias += error;
                 all.add(error, covered);
-                if theta.abs() <= 1.5 {
+                let tail = theta.abs() > 1.5;
+                if !tail {
                     central.add(error, covered);
                 } else {
                     tails.add(error, covered);
                 }
-                content += usize::from(run.covered == 3);
+                let complete = run.covered == 3;
+                content += usize::from(complete);
+                outcomes.push(Outcome {
+                    covered: [covered],
+                    squared_error: [error.powi(2)],
+                    items: run.trace.len(),
+                    content: complete,
+                    tail,
+                });
                 precision += usize::from(run.stopping == "precisao_e_cobertura");
                 for row in &run.trace {
                     exposure[row.item - 1] += 1;
                 }
             }
             let all = all.summarize();
-            Comparison {
-                strategy,
-                mean_items: count as f64 / n as f64,
-                rmse: all.rmse.expect("coorte sintética não vazia"),
-                coverage90: all.coverage90.expect("coorte sintética não vazia"),
-                content_coverage: content as f64 / n as f64,
-                precision_stops: precision,
-                shadow_infeasible: infeasible,
-                mean_excluded_items: excluded as f64 / n as f64,
-                bias: bias / n as f64,
-                max_item_exposure: exposure.into_iter().max().unwrap_or(0) as f64 / n as f64,
-                central: central.summarize(),
-                tails: tails.summarize(),
-                example: assessment(
-                    &bank,
-                    people[0].1,
+            (
+                Comparison {
                     strategy,
-                    &mut SyntheticRandom(seed + 100_000),
-                ),
-            }
+                    mean_items: count as f64 / n as f64,
+                    rmse: all.rmse.expect("coorte sintética não vazia"),
+                    coverage90: all.coverage90.expect("coorte sintética não vazia"),
+                    content_coverage: content as f64 / n as f64,
+                    precision_stops: precision,
+                    shadow_infeasible: infeasible,
+                    mean_excluded_items: excluded as f64 / n as f64,
+                    bias: bias / n as f64,
+                    max_item_exposure: exposure.into_iter().max().unwrap_or(0) as f64 / n as f64,
+                    central: central.summarize(),
+                    tails: tails.summarize(),
+                    example: assessment(
+                        &bank,
+                        people[0].1,
+                        strategy,
+                        &mut SyntheticRandom(seed + 100_000),
+                    ),
+                },
+                outcomes,
+            )
+        })
+        .collect();
+    let contrasts = if stress {
+        &[(4, 3), (5, 4), (6, 4), (6, 5), (6, 0)][..]
+    } else {
+        &[(2, 0), (3, 0)][..]
+    };
+    let paired = contrasts
+        .iter()
+        .map(|&(a, b)| {
+            let (new, people) = &evaluated[a];
+            let (reference, paired_people) = &evaluated[b];
+            compare(
+                new.strategy,
+                reference.strategy,
+                people,
+                paired_people,
+                new.max_item_exposure - reference.max_item_exposure,
+            )
         })
         .collect();
     CatTrial {
@@ -632,7 +667,8 @@ fn cat(seed: u64, distribution: &'static str, n: usize, weak_bank: bool, stress:
         people: n,
         distribution,
         weak_bank,
-        strategies,
+        strategies: evaluated.into_iter().map(|(summary, _)| summary).collect(),
+        paired,
     }
 }
 
@@ -648,7 +684,7 @@ pub struct Report {
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.2.0",
+    version: "1.3.0",
     evidence: "simulacao_exclusiva",
     training_anchor: "theta_conhecido_no_treino_sintetico",
     calibrations: [Family::Grm, Family::Pcm, Family::Gpcm]

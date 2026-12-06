@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -228,6 +228,38 @@
     "inst-ota-22766": {
       "label": "Savoring Beliefs Inventory",
       "source": "https://doi.org/10.23668/psycharchives.22766"
+    },
+    "inst-sses": {
+      "label": "Salzburg Stress Eating Scale",
+      "source": "https://doi.org/10.1016/j.appet.2017.10.003"
+    },
+    "inst-berlin-mfp": {
+      "label": "Berlin Multi-Facet Personality Inventory",
+      "source": "https://doi.org/10.1027/2698-1866/a000021"
+    },
+    "inst-pgi": {
+      "label": "Personal Globe Inventory",
+      "source": "https://doi.org/10.1006/jvbe.2001.1817"
+    },
+    "inst-gains": {
+      "label": "Goals Associated with Health Information Seeking",
+      "source": "https://doi.org/10.1080/08870446.2019.1644336"
+    },
+    "inst-mini-ipip6": {
+      "label": "Mini-IPIP6 de 24 itens",
+      "source": "https://www.ipip.ori.org/MiniIPIP6Table.htm"
+    },
+    "inst-ipip-via-r": {
+      "label": "IPIP-VIA-R de 24 escalas",
+      "source": "https://www.ipip.ori.org/IPIP-VIA-R_Table.html"
+    },
+    "inst-ipip-via-r-core": {
+      "label": "IPIP-VIA-R Core Strengths",
+      "source": "https://www.ipip.ori.org/IPIP-VIA-R-core-strengths_Table.html"
+    },
+    "inst-ipip-via-rasch": {
+      "label": "IPIP-VIA selecionado por Rasch",
+      "source": "https://www.ipip.ori.org/RaschVIATable.htm"
     }
   },
   "records": {
@@ -704,6 +736,61 @@
       "relation": "traducao",
       "source": "https://doi.org/10.23668/psycharchives.22766",
       "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22295": {
+      "canonical_id": "inst-sses",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22295",
+      "note": "Depósito em inglês com licença de uso científico e acesso restrito no DataCite. O artigo primário tem o mesmo título instrumental."
+    },
+    "ota-4434": {
+      "canonical_id": "inst-berlin-mfp",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.4434",
+      "note": "Depósito com declaração CC BY 4.0. O título instrumental coincide com o estudo primário."
+    },
+    "ota-4545": {
+      "canonical_id": "inst-pgi",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.4545",
+      "note": "Depósito com declaração CC BY-SA 4.0. A identidade geral corresponde ao estudo de Tracey, com comparabilidade de formulários ainda sob revisão."
+    },
+    "ota-4589": {
+      "canonical_id": "inst-gains",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.4589",
+      "note": "Depósito com declaração CC BY-SA 4.0. O estudo de Chasiotis e colaboradores corresponde ao instrumento, e a equivalência por idioma continua em revisão."
+    },
+    "ipip-mini-ipip6": {
+      "canonical_id": "inst-mini-ipip6",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/MiniIPIP6Table.htm",
+      "note": "A tabela IPIP distingue seis domínios e inclui Honestidade–Humildade. O Mini-IPIP de 20 itens continua registrado separadamente."
+    },
+    "ipip-via-r": {
+      "canonical_id": "inst-ipip-via-r",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/IPIP-VIA-R_Table.html",
+      "note": "Revisão documentada por Bluemke e colaboradores. Preserva identidade distinta do inventário VIA-IS proprietário."
+    },
+    "ipip-via-r-core": {
+      "canonical_id": "inst-ipip-via-r-core",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/IPIP-VIA-R-core-strengths_Table.html",
+      "note": "Partsch e colaboradores definem três escalas globais derivadas. A forma permanece distinta das 24 escalas de origem."
+    },
+    "ipip-via-rasch": {
+      "canonical_id": "inst-ipip-via-rasch",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/RaschVIATable.htm",
+      "note": "Seleção pela modelagem Rasch documentada na fonte da edição. Chaves distintas permanecem separadas."
+    },
+    "sses-ptbr-2021": {
+      "canonical_id": "inst-sses",
+      "relation": "traducao",
+      "parent": "ota-22295",
+      "source": "https://doi.org/10.1590/0102-311x00025321",
+      "note": "Adaptação brasileira da escala em inglês identificada em artigo primário. Ancoragem e formato de aplicação exigem revisão específica."
     }
   }
 }

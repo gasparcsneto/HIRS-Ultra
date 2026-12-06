@@ -105,3 +105,30 @@ no endpoint de proteção e a consulta de regras retornou lista vazia.
 A preparação para revisão humana não altera `main`. A limitação é
 administrativa e está descrita junto aos checks obrigatórios.
 [Proteção da main](engenharia-ci.md) · [Manual e checklist físico](alpha-operacao.md)
+
+## Revisão posterior ao PR #20 e atualização para o esquema 11
+
+A nova branch parte do SHA `b279753d88188829d3af49fcd537ce2d4f171617`
+do PR #21. A comparação proposta usa o head `a7612e250759df0d229ca800cbe3f301fd59f680`
+do PR #20, para revisar conjuntamente os dois lotes posteriores.
+A revisão preserva suas histórias e as migrações 0001 a 0010.
+[PR #20](https://github.com/gasparcsneto/HIRS-Ultra/pull/20) · [PR #21](https://github.com/gasparcsneto/HIRS-Ultra/pull/21)
+
+Em Linux, o procedimento oficial de atualização copiou uma
+instalação sintética com esquema 10. Após a primeira inicialização,
+o esquema 11 preservou o perfil, o plano HMAA e o fuso IANA.
+A exportação 1.12.0 foi conferida pela API autenticada. As cópias
+antes e depois da atualização foram restauradas separadamente e
+inspecionadas com `doctor`. O teste efetuou rotação da chave de
+acesso, login na cópia restaurada e exclusão em cascata. Somente
+a chave de acesso foi rotacionada.
+
+O primeiro ensaio de atualização detectou que a nova migração
+estava dentro do ramo condicional do esquema 10. A correção usa
+a ordem das migrações para selecionar as ainda pendentes. O caso
+`database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_drafts`
+recria um banco SQLCipher de versão 10 com dados sintéticos. Ele
+confere a leitura após a migração 11 e participa da matriz de três
+umasks pelo preflight. A instalação de atualização acima passou
+após a correção.
+[Checklist de operação física](alpha-operacao.md)

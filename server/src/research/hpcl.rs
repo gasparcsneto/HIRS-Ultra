@@ -5,6 +5,7 @@ use serde::Serialize;
 
 use super::dpe::SyntheticRandom;
 
+mod adaptive_comparison;
 mod measurement;
 pub mod multidimensional;
 pub mod polytomous;

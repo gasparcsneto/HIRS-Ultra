@@ -21,6 +21,12 @@ type StudyNode = {
   guide: { method: string; context: string; window: string; limitation: string } | null
 }
 const atlasHref = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
+type Graph = {
+  version: string; ontology_release: string; root: string; coverage: string[]; inference: string
+  nodes: Record<string, { kind: string; label: string; revision: string; reference: string | null }>
+  edges: { from: string; to: string; relation: string; provenance: string[]; assertion: string }[]
+}
+
 interface Dossier {
   node: Node
   sources: { id: string; citation: string; locator: string }[]
@@ -30,6 +36,7 @@ interface Dossier {
     related: { predicate: string; direction: string; node: StudyNode }[]
     protocols: { id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string }[]
   }
+  graph: Graph
   links: { id: string; node_version: number; direction: string; observation: Observation }[]
   available: Observation[]
   uncertainty: string
@@ -61,10 +68,11 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
   nodes.forEach((item) => {
     if (!latest.has(item.id) || item.version > latest.get(item.id)!.version) latest.set(item.id, item)
   })
-  const candidates = [...latest.values()].filter((item) => item.kind !== 'macrodominio' && item.status !== 'descontinuado')
+  const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
+  const investigable = candidates.filter((item) => item.kind !== 'macrodominio')
   const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
   const results = candidates.filter((item) => fold(item.label + ' ' + item.id).includes(fold(query.trim()))
-    && (filter !== 'lacunas' || !covered.has(item.id))).slice(0, 30)
+    && (filter !== 'lacunas' || (item.kind !== 'macrodominio' && !covered.has(item.id)))).slice(0, 30)
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
   const selected = candidates.find((item) => item.id === node)
@@ -104,7 +112,7 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
       })}>{coverage ? 'Atualizar cobertura' : 'Ver cobertura local'}</button>
       {coverage && <div>
         <h3>Cobertura da investigação</h3>
-        <p>{covered.size} características com vínculos na edição atual · {candidates.length - covered.size} lacunas de registro</p>
+        <p>{covered.size} características com vínculos na edição atual · {investigable.length - covered.size} lacunas de registro</p>
         <label>Filtrar cobertura<select value={filter} onChange={(event) => {
           setFilter(event.target.value); setNode(''); setDossier(undefined)
         }}>
@@ -147,6 +155,9 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
             {item.lineage?.canonical_id && <> · Linhagem {item.lineage.canonical_id} ({item.lineage.relation.replaceAll('_', ' ')})</>}
           </li>)}
         </ul>
+        <ScientificGraph key={dossier.graph.root} graph={dossier.graph} navigate={(id) => {
+          setQuery(id); setNode(id); void run(() => refresh(id))
+        }} />
         <h4>Histórico vinculado</h4>
         <details className="panel">
           <summary>Operacionalização da característica</summary>
@@ -180,7 +191,7 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
             await refresh(dossier.node.id)
           })}>Remover vínculo</button>
         </li>)}</ul>
-        {dossier.available.length > 0 && <form onSubmit={(event) => link(event, dossier)}>
+        {dossier.node.kind !== 'macrodominio' && dossier.available.length > 0 && <form onSubmit={(event) => link(event, dossier)}>
           <fieldset className="digital-fields" disabled={busy}>
             <legend>Vincular um registro recente</legend>
             <label>Registro local<select name="source" required defaultValue="">
@@ -197,8 +208,59 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
         </form>}
         <h4>Próxima atividade</h4>
         <p>{dossier.next_activity}</p>
-        <PersonalPlanner key={dossier.node.id + dossier.links.map((entry) => entry.id + entry.direction).join()} nodeId={dossier.node.id} />
+        {dossier.node.kind !== 'macrodominio' && <PersonalPlanner key={dossier.node.id + dossier.links.map((entry) => entry.id + entry.direction).join()} nodeId={dossier.node.id} />}
       </>}
     </div>
   </section>
+}
+
+
+const coverageLabels: Record<string, string> = {
+  catalogada: 'Catalogada', operacionalizada: 'Com operacionalização candidata',
+  observada: 'Com observação vinculada', evidencias_contraditorias: 'Com evidências declaradas em direções contraditórias',
+  evidencia_insuficiente_para_inferencia: 'Evidência insuficiente para inferência psicológica',
+}
+
+const relationshipLabels: Record<string, string> = {
+  parte_de: 'Parte de', sobrepoe: 'Sobreposição candidata', relacionado: 'Associação catalogada',
+  equivalencia_candidata: 'Equivalência candidata', operacionaliza: 'Operacionalização candidata',
+  cita: 'Cita a fonte', propoe_metodo: 'Método proposto', propoe_contexto: 'Contexto proposto',
+  propoe_janela: 'Janela proposta', instrumento_candidato: 'Instrumento candidato',
+  protocolo_observa: 'Protocolo registra', usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
+  registrada_em: 'Data de registro', contexto_declarado: 'Contexto declarado', ...directions,
+}
+
+function ScientificGraph({ graph, navigate }: { graph: Graph; navigate: (id: string) => void }) {
+  const [filter, setFilter] = useState('')
+  const [limit, setLimit] = useState(12)
+  const types = [...new Set(graph.edges.map((edge) => edge.relation))].sort()
+  const edges = graph.edges.filter((edge) => !filter || edge.relation === filter)
+  const endpoint = (key: string) => {
+    const entry = graph.nodes[key]
+    if (!entry) return key
+    if (key.startsWith('hio:') && key !== graph.root && entry.reference) {
+      const id = entry.reference
+      return <button type="button" onClick={() => navigate(id)}>{entry.label}</button>
+    }
+    if (entry.reference?.startsWith('https://')) {
+      return <a href={entry.reference} target="_blank" rel="noreferrer">{entry.label}</a>
+    }
+    return entry.label
+  }
+  return <details className="panel">
+    <summary>Grafo científico da característica</summary>
+    <p>{graph.coverage.map((status) => coverageLabels[status] ?? status).join(' · ')}.</p>
+    <p>Ontologia {graph.ontology_release} · Grafo {graph.version} · {graph.edges.length} relações documentadas.
+      Relações catalogadas orientam a navegação e a investigação. A aplicação instrumental segue revisão específica.</p>
+    <label>Tipo de relação<select value={filter} onChange={(event) => { setFilter(event.target.value); setLimit(12) }}>
+      <option value="">Todas as relações</option>
+      {types.map((type) => <option key={type} value={type}>{relationshipLabels[type] ?? type}</option>)}
+    </select></label>
+    <ul>{edges.slice(0, limit).map((edge) => <li key={edge.from + edge.to + edge.relation}>
+      {endpoint(edge.from)} · {relationshipLabels[edge.relation] ?? edge.relation} · {endpoint(edge.to)}
+      <small> · Proveniência {edge.provenance.join(', ')}</small>
+    </li>)}</ul>
+    {edges.length > limit && <button className="button secondary" type="button"
+      onClick={() => setLimit((current) => current + 12)}>Mostrar mais relações</button>}
+  </details>
 }

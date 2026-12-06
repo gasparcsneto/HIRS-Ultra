@@ -37,10 +37,16 @@ type Activity = {
   reuse_days: number
   scope: string | null
   eligibility: string
-  protocol: { atlas_node: string; purpose: string; completion: string; limitation: string; consent: string } | null
+  protocol: { atlas_node: string; purpose: string; completion: string; limitation: string; consent: string; execution: Execution } | null
 }
+type Execution = { version: string; mode: 'orientado' | 'externo'; reason: string
+  steps: { id: string; prompt: string; observable: string }[]
+}
+type GuideInput = { context: ObservationContext; answers: Record<string, string>; accepted: boolean }
 type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
 type Running = {
+  start_id: number
+  draft: { context: ObservationContext; answers: Record<string, string>; updated_at: string } | null
   scope: string
   activity: Activity
   evidence_options: { id: string; node: string; method: string; context: string; observed_at: string }[]
@@ -194,13 +200,13 @@ export function ModularAssessment() {
     })
   }
 
-  function operate(action: string, fields: { scope?: string; activity?: string; evidence_id?: string; actual_minutes?: number } = {}) {
+  function operate(action: string, fields: Record<string, unknown> = {}) {
     if (!snapshot) return
-    void perform(async () => {
+    return perform(async () => {
       await send('/personal/hmaa/operate', { action, revision: snapshot.revision, ...fields })
       await reload()
       setEvidence('')
-      setNotice('Progresso atualizado.')
+      setNotice(action === 'salvar_roteiro' ? 'Rascunho salvo neste laboratório.' : 'Progresso atualizado.')
     })
   }
 
@@ -326,7 +332,9 @@ export function ModularAssessment() {
           {['ativo', 'pausado'].includes(snapshot.status) && <button className="button secondary" disabled={busy}
             onClick={() => operate('interromper')}>Interromper investigação</button>}
         </div>
-        {snapshot.running && <RunningActivity running={snapshot.running} scopes={snapshot.scopes}
+        {snapshot.running && <RunningActivity key={snapshot.running.start_id} running={snapshot.running} scopes={snapshot.scopes}
+          context={snapshot.settings.context} saveGuide={(values) => operate('salvar_roteiro', values)}
+          finishGuide={(minutes) => operate('concluir_roteiro', { actual_minutes: minutes, accepted: true })}
           active={snapshot.status === 'ativo'} busy={busy} evidence={evidence} selectEvidence={setEvidence}
           complete={(minutes) => operate('concluir', { evidence_id: evidence || undefined, actual_minutes: minutes })} />}
         {snapshot.candidates.length > 0 && <ul className="hmaa-activities">
@@ -390,14 +398,16 @@ function ProtocolDetails({ protocol }: { protocol: NonNullable<Activity['protoco
       <dt>Critério de conclusão</dt><dd>{protocol.completion}</dd>
       <dt>Limitação</dt><dd>{protocol.limitation}</dd>
       <dt>Consentimento</dt><dd>{protocol.consent}</dd>
+      <dt>Execução</dt><dd>{protocol.execution.mode === 'orientado' ? 'Roteiro no laboratório. ' : 'Registro de atividade externa. '}{protocol.execution.reason}</dd>
     </dl>
     <p><a href={atlasLink(protocol.atlas_node)}>Abrir característica no Atlas</a></p>
   </>
 }
 
-function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete }: {
+function RunningActivity({ running, scopes, active, busy, evidence, selectEvidence, complete, context, saveGuide, finishGuide }: {
   running: Running; scopes: Scope[]; active: boolean; busy: boolean
   evidence: string; selectEvidence: (id: string) => void; complete: (minutes?: number) => void
+  context: ObservationContext | null; saveGuide: (values: GuideInput) => void; finishGuide: (minutes?: number) => void
 }) {
   const [duration, setDuration] = useState('')
   const minutes = duration === '' ? undefined : Number(duration)
@@ -408,6 +418,10 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
     <p>{running.activity.instruction}</p>
     <p><a href={running.activity.route}>Abrir ambiente da atividade</a></p>
     {running.activity.protocol && <ProtocolDetails protocol={running.activity.protocol} />}
+    {running.activity.protocol?.execution.mode === 'orientado' && <GuidedActivity
+      execution={running.activity.protocol.execution} consent={running.activity.protocol.consent}
+      draft={running.draft} fixedContext={context} disabled={busy || !active}
+      validDuration={validDuration} save={saveGuide} finish={() => finishGuide(minutes)} />}
     {running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
@@ -421,6 +435,45 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
     <button className="button" disabled={busy || !active || !validDuration || (running.activity.needs_observation && !evidence)}
       onClick={() => complete(minutes)}>Concluir atividade</button>
   </div>
+}
+
+const contextNames: Record<ObservationContext, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+
+function GuidedActivity({ execution, consent, draft, fixedContext, disabled, validDuration, save, finish }: {
+  execution: Execution; consent: string; draft: Running['draft']; fixedContext: ObservationContext | null
+  disabled: boolean; validDuration: boolean; save: (input: GuideInput) => void; finish: () => void
+}) {
+  const [context, setContext] = useState<ObservationContext | ''>(draft?.context ?? fixedContext ?? '')
+  const [answers, setAnswers] = useState(draft?.answers ?? {})
+  const [accepted, setAccepted] = useState(false)
+  const bounded = Object.values(answers).every((answer) => new TextEncoder().encode(answer).length <= 640)
+  const complete = execution.steps.every((step) => answers[step.id]?.trim())
+  const saved = draft?.context === context && execution.steps.every(
+    (step) => (draft?.answers[step.id] ?? '') === (answers[step.id]?.trim() ? answers[step.id] : ''),
+  )
+  return <fieldset disabled={disabled}>
+    <legend>Roteiro guiado</legend>
+    <label>Contexto do roteiro<select value={context} disabled={fixedContext !== null}
+      onChange={(event) => setContext(event.target.value as ObservationContext | '')}>
+      <option value="">Selecione o contexto</option>
+      {Object.entries(contextNames).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+    </select></label>
+    {execution.steps.map((step) => <label key={step.id}>{step.prompt}
+      <textarea rows={3} maxLength={640} value={answers[step.id] ?? ''}
+        onChange={(event) => setAnswers({ ...answers, [step.id]: event.target.value })} />
+      <small>Registro esperado · {step.observable}</small>
+    </label>)}
+    {!bounded && <p role="alert">Reduza o texto. Cada resposta pode ocupar até 640 bytes.</p>}
+    <label className="checkbox"><input type="checkbox" checked={accepted}
+      onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+    <p>Ao concluir, o laboratório salva um registro no diário e o vincula ao indicador do protocolo no Atlas.</p>
+    <div className="actions">
+      <button className="button secondary" disabled={!context || !bounded || !accepted}
+        onClick={() => { if (context) save({ context, answers, accepted }) }}>Salvar rascunho</button>
+      <button className="button" disabled={!accepted || !complete || !bounded || !saved || !validDuration}
+        onClick={finish}>Concluir roteiro salvo</button>
+    </div>
+  </fieldset>
 }
 
 function CoverageByLevel({ levels, scopes }: { levels: Level[]; scopes: Scope[] }) {

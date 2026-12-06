@@ -393,6 +393,8 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
   const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
+  const initialNode = new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''
+  const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
@@ -402,15 +404,14 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           onChange={(event) => setQuery(event.target.value)} />
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
-      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}>{label}</li>)}</ul>
+      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
       <details className="card panel">
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
         <ul>{foundation.ontology.nodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
-          <li key={node.id}>{node.label} · {node.kind}</li>
+          <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
         )}</ul>
       </details>
-      <EvidenceIntegration nodes={foundation.ontology.nodes}
-        initialNode={new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''} />
+      <EvidenceIntegration key={initialNode} nodes={foundation.ontology.nodes} initialNode={initialNode} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )

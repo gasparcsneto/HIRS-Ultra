@@ -49,3 +49,25 @@ A auditoria do npm retornou zero vulnerabilidades nas dependências
 consultadas. O cargo-audit examinou 159 dependências com a base local de
 avisos e sinalizou `paste 1.0.15` como descontinuado, sem upgrade
 corretivo disponível. [RUSTSEC-2024-0436](https://rustsec.org/advisories/RUSTSEC-2024-0436)
+
+## Identificabilidade de localização e pareamento temporal
+
+Considere a observação de método `m` como
+`y[m,t] = a[m] + T + lambda[m] * S[t] + e[m,t]`, com traço
+constante `T`, estado transitório `S[t]` e intercepto `a[m]`.
+O deslocamento `T + c` e `a[m] - c`, incluindo o deslocamento
+coerente do centro a priori de `T`, preserva a verossimilhança
+preditiva. Ancorar a escala em uma carga resolve uma restrição
+diferente. O novo ensaio repete essa transformação em três
+sementes, acompanha a diferença máxima de log-densidade em treino
+e teste temporal e tabula os pares de métodos por contexto e
+intervalo. A decisão é abstenção sobre a localização do traço
+sem uma âncora documentada. As checagens anteriores de priors,
+missingness, pareamento, estabilidade e desempenho das referências
+permanecem no relatório.
+
+Nas sementes 31, 56 e 84, com deslocamento de 0,8, a diferença
+máxima foi de aproximadamente 1,33 × 10⁻¹⁴ no período reservado.
+O resultado preserva as previsões dentro da precisão numérica
+e reproduz a falta de identificação separada dos interceptos e
+da localização do traço.

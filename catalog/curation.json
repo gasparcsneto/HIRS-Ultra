@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.9.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -383,6 +383,21 @@
         "cope21-aceitacao",
         "cope21-religiao",
         "cope21-autoculpa"
+      ]
+    },
+    {
+      "id": "sses-ptbr-2021",
+      "name": "SSES · adaptação brasileira de 2021",
+      "source": "https://doi.org/10.1590/0102-311x00025321",
+      "rights_source": "https://api.datacite.org/dois/10.23668/psycharchives.22295",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Forma brasileira identificada. A associação com ingestão alimentar é temática. Revisão de direitos, uso profissional e equivalência digital pendente.",
+      "construct_ids": [
+        "phenx-ingestao-alimentar"
       ]
     }
   ]

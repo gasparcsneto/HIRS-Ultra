@@ -246,3 +246,47 @@ longitudinal do HMAA continua exigindo nova observação e o intervalo
 configurado. A comparação multimétodo requer método elegível e
 comparável. Como os novos protocolos exigem caderno, o motor não
 substitui essa evidência por uma fonte digital.
+
+## Execução guiada e resultados descritivos
+
+Os 30 protocolos existentes foram revisados pela forma de execução.
+Dezessete possuem um roteiro privado de três etapas nos cinco
+níveis. Os outros 13 registram na biblioteca por que seu desenho
+requer uma atividade fora do formulário, como repetição em datas
+diferentes, avaliação das condições físicas ou um método externo.
+Cada roteiro explicita o que observar, a duração, o contexto,
+os critérios de conclusão, o consentimento e as limitações.
+Enunciados originais não trazem normas, escores ou diagnóstico.
+
+| Nível | Guiados | Registro externo |
+| --- | ---: | ---: |
+| Essential | 5 | 1 |
+| Standard | 5 | 1 |
+| Advanced | 4 | 2 |
+| Deep | 1 | 5 |
+| Ultra | 2 | 4 |
+
+Escolha o nível e o foco, salve a configuração e inicie uma atividade
+elegível. No roteiro, declare o contexto, preencha as etapas e
+escolha **Salvar rascunho**. É possível fechar o navegador e retomar
+depois. A conclusão usa as respostas salvas após confirmação de
+consentimento e revalida condições de contexto, temporalidade e
+reutilização. Ela cria simultaneamente um registro no diário e um
+vínculo inconclusivo ao indicador no Atlas. Para ler o texto, abra
+o histórico do diário. Para consultar contexto, método e
+proveniência, abra o indicador no Atlas.
+
+A pausa preserva o rascunho. A interrupção, a revogação e a exclusão
+descartam respostas ainda em rascunho. O participante continua
+podendo exportar ou excluir registros concluídos. A conclusão
+remove a cópia do rascunho. Os dados locais continuam sujeitos à
+política de cópias de segurança. As atividades conduzidas fora
+do roteiro preservam o fluxo de registro e vínculo manual.
+
+Os experimentos de atenção e memória requerem controle de
+estímulos, ordem, intervalos, familiaridade e acessibilidade.
+A biblioteca conserva os protocolos de comparação e os
+observáveis existentes. As respostas livres dos roteiros não
+fornecem latência, desempenho cognitivo normativo ou evidência de
+efeito causal. A coleta controlada desses resultados permanece
+fora desta revisão.

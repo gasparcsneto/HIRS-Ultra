@@ -99,3 +99,21 @@ tratar as identidades como documentalmente confirmadas. Permanecem
 as metas finais de 300+, 2.000+, 10.000+ e 400+ instrumentos, além
 da capacidade potencial de 30.000 itens.
 [Atlas](revisao-ontologia.md) · [SKAE](skae.md)
+
+## Operacionalização científica e protocolos interativos
+
+O Atlas 0.16.0 alcança 152 subdomínios, 826 características
+candidatas e 283 indicadores nos 50 macrodomínios. A expansão
+numérica concentra-se no diário de uso do tempo. A edição
+mantém aberta a operacionalização dos demais domínios.
+O trabalho continua em direção a 300+ subdomínios, 2.000+
+características, 10.000+ indicadores e 400+ instrumentos,
+com capacidade de catálogo para 30.000 itens.
+[Revisão ontológica](revisao-ontologia.md)
+
+As prioridades de integração são o roteiro privado em todos os
+níveis do HMAA, a navegação entre protocolos e evidências no Atlas,
+a confirmação documental das identidades instrumentais provisórias
+e a verificação da alpha descritiva. A investigação matemática
+permanece organizada em torno dos modelos e referências existentes.
+[HMAA](hmaa.md) · [Integração de identidade](integracao-identidade.md) · [SKAE](skae.md)

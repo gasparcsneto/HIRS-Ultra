@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from './api'
+import { AdaptiveContrasts, type AdaptiveContrast } from './adaptive-contrasts'
 
 type Pair = [number, number]
 type FactorFit = { model: string; loadings: Pair[] | null; factor_correlation: number | null; rotation_degrees: number | null; holdout_residual: number | null; abstention: string | null }
@@ -15,7 +16,7 @@ type Policy = {
   policy: string; all: Metrics; central: Metrics | null; tails: Metrics | null
   precision_stops: number; shadow_infeasible: number; mean_excluded_items: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
 }
-type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[] }
+type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[]; paired: AdaptiveContrast[] }
 type GroupComparison = { seed: number; simulated_loading_shift: number; pooled_holdout_residual: Pair | null; separate_holdout_residual: Pair | null; estimated_loading_shift: number | null; abstention: string | null }
 type StructuralTrial = {
   seed: number; simulated_direct_path: number
@@ -126,6 +127,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
       {report.cat.map((trial) => <details className="card panel" key={trial.seed + ':' + trial.distribution + ':' + trial.points_per_axis}>
         <summary>{scenarios[trial.distribution]} · banco {banks[trial.bank]} · semente {trial.seed} · {trial.points_per_axis} pontos por eixo</summary>
         <p>Meta de desvio-padrão posterior por eixo {format.format(trial.target_sd_each_axis)}.</p>
+        <AdaptiveContrasts rows={trial.paired} labels={strategies} />
         {trial.strategies.map((item) => <details key={item.policy}>
           <summary>{strategies[item.policy]}</summary>
           <MetricsLine name="Amostra completa" metrics={item.all} />
