@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import { api } from './api'
 
+type ChangeMetrics = { log_loss: number; brier: number; probability_rmse: number; coverage_90: number | null }
+const changeScenarios: Record<string, string> = {
+  estavel: 'Estável', abrupto: 'Mudança abrupta', gradual: 'Mudança gradual', recorrente: 'Mudanças recorrentes',
+}
 type Diffusion = { drift: number; half_boundary: number; nondecision_seconds: number }
 interface Report {
   cognitive_processes: {
+    change_detection: { scenario: string; seed: number; selected_hazard: number; selected_delta: number;
+      stationary: ChangeMetrics; dynamic: ChangeMetrics; delta: ChangeMetrics; lower_hazard: ChangeMetrics; higher_hazard: ChangeMetrics }[]
     bayesian_regimes: { seed: number; generated_rate: number; anchored_emissions: [number, number]; training: number; held_out: number
       fit: { estimated_rate: number; interval_90: [number, number]; prior_shift: number; grid_shift: number
         choice_brier: number; stationary_brier: number; log_duration_rmse: number | null; baseline_duration_rmse: number } | null }[]
@@ -116,6 +122,23 @@ export function PsychometricLab() {
             {' · RMSE logarítmico da duração '}{show(row.fit.log_duration_rmse)}{' · Referência '}{show(row.fit.baseline_duration_rmse)}
           </> : ' Abstenção com emissões indistinguíveis'}
         </li>)}</ul>
+      </details>
+      <details>
+        <summary>Mudanças na aprendizagem probabilística</summary>
+        <p>Em séries sintéticas independentes, cada previsão antecede o retorno da tentativa. A taxa de reinício é escolhida no desenvolvimento. Os intervalos de 90% descrevem incerteza sobre a probabilidade geradora simulada. A taxa de reinício é um parâmetro do modelo. Uma mudança de regime exige evidência independente para ser interpretada.</p>
+        {report.cognitive_processes.change_detection.map((row) => <details key={row.scenario + ':' + row.seed}>
+          <summary>{changeScenarios[row.scenario]} · Semente {row.seed}</summary>
+          <p>Taxa selecionada de reinício {show(row.selected_hazard)} · Taxa delta {show(row.selected_delta)}</p>
+          <dl>{([
+            ['Beta estacionária', row.stationary], ['Mudança bayesiana', row.dynamic],
+            ['Metade da taxa de reinício', row.lower_hazard], ['Dobro da taxa de reinício', row.higher_hazard],
+            ['Erro de previsão', row.delta],
+          ] as const).map(([label, metrics]) => <div key={label} className="parameter-row">
+            <dt>{label}</dt>
+            <dd>Perda logarítmica {show(metrics.log_loss)} · Brier {show(metrics.brier)} · RMSE {show(metrics.probability_rmse)}
+              {metrics.coverage_90 !== null && <> · Cobertura {show(100 * metrics.coverage_90)}%</>}</dd>
+          </div>)}</dl>
+        </details>)}
       </details>
       <p>O banco sintético sem variação gerou abstenção por falta de suporte.</p>
       <details>

@@ -22,22 +22,35 @@ LENGTHS = (8, 16)
 PERTURBATIONS = ("nominal", "independente", "deslocamento_compartilhado")
 
 
-def beliefs(response, discrimination, difficulty):
+def shared_likelihood(response, probabilities):
+    return logsumexp(np.stack([float_log_likelihood(response, node) for node in probabilities])
+                     + LOG_WEIGHTS[:, None, None], axis=0)
+
+
+def beliefs(response, discrimination, difficulty, anchor=None):
     # Likelihoods over the common theta grid at all shift quadrature nodes.
     p = expit(discrimination * (GRID[None, :, None] - difficulty - SHIFTS[:, None, None]))
     baseline = float_log_likelihood(response, p[len(SHIFTS) // 2])
     averaged = np.einsum("q,qgi->gi", np.exp(LOG_WEIGHTS), p)
     independent = float_log_likelihood(response, averaged)
-    shared = logsumexp(np.stack([float_log_likelihood(response, node) for node in p])
-                       + LOG_WEIGHTS[:, None, None], axis=0)
-    return {
+    models = {
         "normal": baseline + NORMAL,
         "amplo": baseline + BROAD,
         "student_t3": baseline + T3,
         "mistura": baseline + MIXTURE,
         "itens_independentes": independent + NORMAL,
-        "deslocamento_compartilhado": shared + NORMAL,
+        "deslocamento_compartilhado": shared_likelihood(response, p) + NORMAL,
     }
+    if anchor is not None:
+        # One external observation measures the common shift with known SE 0.20.
+        # Update N(0, 0.40²) conjugately before using any participant response.
+        mean, scale = 0.8 * anchor, np.sqrt(0.032)
+        shifts = mean + scale * np.sqrt(2) * POINTS
+        p = expit(discrimination * (GRID[None, :, None] - difficulty - shifts[:, None, None]))
+        anchored = shared_likelihood(response, p)
+        models["ancora_externa"] = anchored + NORMAL
+        models["ancora_externa_prior_amplo"] = anchored + BROAD
+    return models
 
 
 def float_log_likelihood(response, p):
@@ -59,9 +72,9 @@ def summaries(theta, log_mass, information):
 
 
 def run(seed, population, perturbation, n=600):
-    # Person, bank and response randomness have independent streams.
-    ability_rng, item_rng, response_rng = (
-        np.random.default_rng(stream) for stream in np.random.SeedSequence(seed).spawn(3)
+    # Preserve the three established streams and add independent calibration noise.
+    ability_rng, item_rng, response_rng, calibration_rng = (
+        np.random.default_rng(stream) for stream in np.random.SeedSequence(seed).spawn(4)
     )
     theta = (ability_rng.normal(size=n) if population == "normal"
              else ability_rng.standard_t(4, size=n) / np.sqrt(2))
@@ -73,6 +86,7 @@ def run(seed, population, perturbation, n=600):
         perturb = item_rng.normal(0, 0.40)
     else:
         perturb = 0
+    anchor = float(perturb + calibration_rng.normal(0, .20)) if perturbation == "deslocamento_compartilhado" else None
     p = expit(discrimination * (theta[:, None] - difficulty - perturb))
     response = (response_rng.uniform(size=p.shape) < p).astype(float)
     panel_order = np.stack([item_rng.permutation(16), item_rng.permutation(16) + 16])
@@ -85,7 +99,8 @@ def run(seed, population, perturbation, n=600):
             item = panel_order[:, (np.arange(length // 2) + 4 * panel) % 16].ravel()
             selected[np.ix_(rows, item)] = True
             info = ((discrimination[item] ** 2) * p[np.ix_(rows, item)] * (1 - p[np.ix_(rows, item)])).sum(axis=1)
-            for method, log_mass in beliefs(response[np.ix_(rows, item)], discrimination[item], difficulty[item]).items():
+            result = beliefs(response[np.ix_(rows, item)], discrimination[item], difficulty[item], anchor)
+            for method, log_mass in result.items():
                 results.setdefault(method, np.empty((n, 5)))[rows] = summaries(theta[rows], log_mass, info)
         assert np.all(selected[:, :16].sum(axis=1) == length // 2)
         assert np.all(selected[:, 16:].sum(axis=1) == length // 2)

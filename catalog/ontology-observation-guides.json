@@ -1,6 +1,6 @@
 {
-  "version": "1.7.0",
-  "ontology_release": "0.22.0",
+  "version": "1.8.0",
+  "ontology_release": "0.23.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1963,6 +1963,156 @@
       "context": "Cenário fictício, sem reproduzir itens do instrumento.",
       "window": "Uma ocasião por cenário, com a formulação preservada.",
       "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs29-busca-objetivo": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-busca-saliencia": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-busca-historico": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-busca-recompensa": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-busca-cena": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-busca-alvo": {
+      "method": "Busca visual com instrução explícita",
+      "context": "Arranjo visual ou cena registrada, condição listada por tentativa.",
+      "window": "Uma tentativa ou par de tentativas com ordem registrada.",
+      "limitation": "Estratégia, condições visuais, dispositivo e ordem podem alterar a observação."
+    },
+    "hirs29-cerq-autoculpa": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-aceitacao": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-ruminacao": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-foco-positivo": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-planejamento": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-reavaliacao": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-perspectiva": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-catastrofizacao": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-cerq-culpa-outros": {
+      "method": "Autorrelato em palavras próprias",
+      "context": "Contratempo cotidiano voluntariamente escolhido.",
+      "window": "Uma situação, uma ocasião, conforme data declarada.",
+      "limitation": "A descrição depende do contexto e da lembrança. A ausência de menção permanece indeterminada."
+    },
+    "hirs29-gdms-racional": {
+      "method": "Autorrelato situado",
+      "context": "Escolha cotidiana de baixo risco.",
+      "window": "Registrar durante ou logo após a escolha.",
+      "limitation": "Uma ocasião descreve uma abordagem possível; padrões entre situações exigem observações comparáveis."
+    },
+    "hirs29-gdms-intuitivo": {
+      "method": "Autorrelato situado",
+      "context": "Escolha cotidiana de baixo risco.",
+      "window": "Registrar durante ou logo após a escolha.",
+      "limitation": "Uma ocasião descreve uma abordagem possível; padrões entre situações exigem observações comparáveis."
+    },
+    "hirs29-gdms-dependente": {
+      "method": "Autorrelato situado",
+      "context": "Escolha cotidiana de baixo risco.",
+      "window": "Registrar durante ou logo após a escolha.",
+      "limitation": "Uma ocasião descreve uma abordagem possível; padrões entre situações exigem observações comparáveis."
+    },
+    "hirs29-gdms-evitativo": {
+      "method": "Autorrelato situado",
+      "context": "Escolha cotidiana de baixo risco.",
+      "window": "Registrar durante ou logo após a escolha.",
+      "limitation": "Uma ocasião descreve uma abordagem possível; padrões entre situações exigem observações comparáveis."
+    },
+    "hirs29-gdms-espontaneo": {
+      "method": "Autorrelato situado",
+      "context": "Escolha cotidiana de baixo risco.",
+      "window": "Registrar durante ou logo após a escolha.",
+      "limitation": "Uma ocasião descreve uma abordagem possível; padrões entre situações exigem observações comparáveis."
+    },
+    "hirs29-risco-etico": {
+      "method": "Descrição em cenário próprio",
+      "context": "Cenário fictício seguro para discussão de escolhas.",
+      "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
+      "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
+    },
+    "hirs29-risco-financeiro": {
+      "method": "Descrição em cenário próprio",
+      "context": "Cenário fictício seguro para discussão de escolhas.",
+      "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
+      "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
+    },
+    "hirs29-risco-saude": {
+      "method": "Descrição em cenário próprio",
+      "context": "Cenário fictício seguro para discussão de escolhas.",
+      "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
+      "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
+    },
+    "hirs29-risco-recreativo": {
+      "method": "Descrição em cenário próprio",
+      "context": "Cenário fictício seguro para discussão de escolhas.",
+      "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
+      "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
+    },
+    "hirs29-risco-social": {
+      "method": "Descrição em cenário próprio",
+      "context": "Cenário fictício seguro para discussão de escolhas.",
+      "window": "Uma ocasião por cenário, anterior ao desfecho se houver.",
+      "limitation": "A atividade não solicita decisão arriscada. A estimativa relatada não é uma probabilidade observada."
     }
   }
 }

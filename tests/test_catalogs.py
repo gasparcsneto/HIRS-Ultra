@@ -48,11 +48,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 60)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 42)
+        self.assertEqual(len({row["id"] for row in protocols}), 75)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 55)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 10, 2: 15, 3: 14, 4: 11, 5: 10}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 12, 2: 20, 3: 18, 4: 13, 5: 12}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -68,7 +68,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual"})
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "busca_visual", "padrao_numerico"})
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -76,6 +76,31 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
+
+    def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
+        fixtures = read("catalog/hmaa-binary-stimuli.json")
+        activities = read("catalog/hmaa-protocols.json")["activities"]
+        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico"})
+        for name, fixture in fixtures.items():
+            trials = fixture["trials"]
+            self.assertEqual(len(trials), 8)
+            self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)
+            for condition in (0, 1):
+                self.assertEqual(sum(row["expected"] and row["condition"] == condition for row in trials), 2)
+            protocol = next(x["protocol"] for x in activities if x["protocol"]["execution"].get("experiment") == name)
+            self.assertEqual(protocol["atlas_node"], fixture["indicator"])
+            for trial in trials:
+                if name == "busca_visual":
+                    cells = trial["display"].split()
+                    self.assertEqual(len(cells), (6, 12)[trial["condition"]])
+                    self.assertEqual("△" in cells, trial["expected"])
+                else:
+                    examples, proposed = trial["display"].split(" → ")
+                    numbers = list(map(int, examples.split(", ")))
+                    increments = [b - a for a, b in zip(numbers, numbers[1:])]
+                    self.assertEqual(increments[0], increments[2])
+                    self.assertEqual(increments[0] != increments[1], bool(trial["condition"]))
+                    self.assertEqual(numbers[-1] + increments[1] == int(proposed), trial["expected"])
 
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")

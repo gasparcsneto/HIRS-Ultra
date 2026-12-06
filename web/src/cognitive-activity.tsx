@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
+import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual'
+type BinaryKind = keyof typeof binaryDesigns
+
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
@@ -15,22 +18,28 @@ type Detection = { signal_present: boolean; response: boolean | null; onset_ms: 
   frame_ms: number; input: Input | null; confidence: number | null }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
-type Block = { kind: 'deteccao_visual' | 'estrutura_visual'; trials: Detection[] } | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
+type Block = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] } | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
 export type ExperimentReport = {
   draft: Observation
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
+    conditions?: { label: string; counts: VisualCounts }[]
     detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
 }
 
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
-const trialLimit = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8, estrutura_visual: visualStimuli.length }
+const trialLimit = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8, estrutura_visual: visualStimuli.length, busca_visual: binaryDesigns.busca_visual.trials.length,
+  padrao_numerico: binaryDesigns.padrao_numerico.trials.length }
 const displayMillis = 650
 const durationCap = 3_600_000
+
+export function binaryDesign(kind: CognitiveKind) {
+  return kind === 'busca_visual' || kind === 'padrao_numerico' ? binaryDesigns[kind] : undefined
+}
 
 function randomIndex(size: number) {
   return crypto.getRandomValues(new Uint32Array(1))[0] % size
@@ -51,7 +60,7 @@ function inputFor(event: MouseEvent): Input {
 type Screen =
   | { view: 'pronta' | 'aguarde' }
   | { view: 'escolha'; target: number }
-  | { view: 'deteccao'; signalPresent: boolean }
+  | { view: 'deteccao'; signalPresent: boolean; ready?: boolean }
   | { view: 'confianca'; trial: Detection }
   | { view: 'exibicao'; cell: number }
   | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
@@ -74,7 +83,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   consent: string; disabled: boolean; validDuration: boolean; finish: () => void
   save: (context: Context, observation: Observation) => void
 }) {
-  const answerMillis = kind === 'estrutura_visual' ? 4_000 : 2_000
+  const design = binaryDesign(kind)
+  const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
   const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
   const [accepted, setAccepted] = useState(false)
@@ -138,7 +148,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
         : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
           ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
-          : 'signal_present' in trial && (current.block.kind === 'deteccao_visual' || current.block.kind === 'estrutura_visual')
+          : 'signal_present' in trial && (current.block.kind === 'deteccao_visual' || current.block.kind === 'estrutura_visual' || current.block.kind === 'busca_visual' || current.block.kind === 'padrao_numerico')
             ? { kind: current.block.kind, trials: [...current.block.trials, trial] } : current.block,
     }))
   }
@@ -154,14 +164,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     const schedule = (ms: number, callback: () => void) => {
       timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
     }
-    if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual' || observation.block.kind === 'estrutura_visual') {
+    if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual' || observation.block.kind === 'estrutura_visual' || design) {
       const block = observation.block
       const target = randomIndex(2)
       const shown = block.kind === 'deteccao_visual' ? block.trials.filter((trial) => trial.signal_present).length : 0
       const stimulus = block.kind === 'estrutura_visual' ? visualStimuli[block.trials.length] : null
-      const signalPresent = stimulus
+      const fixed = design?.trials[block.trials.length]
+      const signalPresent = fixed?.expected ?? (stimulus
         ? stimulus.focus === 'global' ? stimulus.whole_cross : stimulus.parts_cross
-        : block.kind === 'deteccao_visual' && randomIndex(8 - block.trials.length) < 4 - shown
+        : block.kind === 'deteccao_visual' && randomIndex(8 - block.trials.length) < 4 - shown)
       schedule(500 + randomIndex(700), () => {
         setScreen(block.kind === 'escolha_visual' ? { view: 'escolha', target } : { view: 'deteccao', signalPresent })
         requestAnimationFrame((previous) => requestAnimationFrame((current) => {
@@ -169,6 +180,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           timing.current.frame = Math.max(1, Math.round(current - previous))
           timing.current.signal = current
           if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interrupt()
+          if (fixed) setScreen({ view: 'deteccao', signalPresent, ready: true })
           schedule(answerMillis, () => {
             if (block.kind === 'escolha_visual') {
               keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null })
@@ -247,6 +259,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   }
 
   const total = observation.block.trials.length
+  const fixed = design?.trials[total]
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
   const isRunning = screen.view !== 'pronta'
   const complete = total === trialLimit[kind]
@@ -286,7 +299,14 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           onClick={(event) => chooseSide(index, inputFor(event))}>{name}</button>)}</div>
       </>}
       {screen.view === 'deteccao' && <>
-        {visual ? <>
+        {fixed && design ? <>
+          <p>{design.prompt}</p>
+          {kind === 'busca_visual'
+            ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
+              {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
+            </div>
+            : <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
+        </> : visual ? <>
           <p><strong>{visual.focus === 'global' ? 'Olhe a figura inteira.' : 'Olhe os símbolos pequenos.'}</strong> A forma pedida é uma cruz?</p>
           <div role="img" aria-label="Estímulo visual composto" className="cognitive-grid structure-stimulus">
             {Array.from({ length: 9 }, (_, index) => <span key={index} aria-hidden="true">
@@ -297,8 +317,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
         </p>}
         <div className="actions">
-          <button type="button" className="button secondary" onClick={(event) => chooseDetection(true, inputFor(event))}>{visual ? 'É uma cruz' : 'Vi um triângulo'}</button>
-          <button type="button" className="button secondary" onClick={(event) => chooseDetection(false, inputFor(event))}>{visual ? 'É um quadrado' : 'Não vi um triângulo'}</button>
+          <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(true, inputFor(event))}>{design?.yes ?? (visual ? 'É uma cruz' : 'Vi um triângulo')}</button>
+          <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(false, inputFor(event))}>{design?.no ?? (visual ? 'É um quadrado' : 'Não vi um triângulo')}</button>
         </div>
       </>}
       {screen.view === 'confianca' && <>

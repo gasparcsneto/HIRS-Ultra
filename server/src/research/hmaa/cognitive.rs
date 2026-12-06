@@ -1,5 +1,5 @@
 //! Original descriptive browser tasks. Timings are client observations.
-use std::sync::LazyLock;
+use std::{collections::BTreeMap, sync::LazyLock};
 
 use serde::{Deserialize, Serialize};
 
@@ -31,7 +31,25 @@ static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::
     .expect("sequência original de estrutura visual")
 });
 
-#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
+#[derive(Deserialize)]
+struct BinaryStimulus {
+    condition: usize,
+    expected: bool,
+}
+
+#[derive(Deserialize)]
+struct BinaryDesign {
+    labels: [String; 2],
+    limit_ms: u32,
+    trials: Vec<BinaryStimulus>,
+}
+
+static BINARY_DESIGNS: LazyLock<BTreeMap<Kind, BinaryDesign>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../../catalog/hmaa-binary-stimuli.json"))
+        .expect("estímulos binários originais")
+});
+
+#[derive(Clone, Copy, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
@@ -39,6 +57,8 @@ pub enum Kind {
     MemoriaVerbal,
     DeteccaoVisual,
     EstruturaVisual,
+    BuscaVisual,
+    PadraoNumerico,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -124,6 +144,8 @@ pub enum Block {
     MemoriaVerbal { trials: Vec<VerbalMemory> },
     DeteccaoVisual { trials: Vec<Detection> },
     EstruturaVisual { trials: Vec<Detection> },
+    BuscaVisual { trials: Vec<Detection> },
+    PadraoNumerico { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -157,6 +179,8 @@ struct Summary {
     detection: Option<DetectionCounts>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     structure: Option<[VisualCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    conditions: Option<[ConditionResult; 2]>,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -168,6 +192,12 @@ struct VisualCounts {
     confidence_responses: usize,
 }
 
+#[derive(Deserialize, Serialize)]
+struct ConditionResult {
+    label: String,
+    counts: VisualCounts,
+}
+
 #[derive(Default, Deserialize, Serialize)]
 struct DetectionCounts {
     hits: usize,
@@ -177,7 +207,35 @@ struct DetectionCounts {
     confidence_responses: usize,
 }
 
+impl Block {
+    fn binary(&self) -> Option<(&[Detection], &BinaryDesign, Kind)> {
+        let (trials, kind) = match self {
+            Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
+            Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
+            _ => return None,
+        };
+        Some((trials, &BINARY_DESIGNS[&kind], kind))
+    }
+}
+
 impl Summary {
+    fn record_binary(&mut self, counts: &mut VisualCounts, trial: &Detection) {
+        counts.trials += 1;
+        self.long_frames += usize::from(trial.frame_ms > 50);
+        counts.confidence_responses += usize::from(trial.confidence.is_some());
+        match trial.response {
+            None => {
+                counts.omissions += 1;
+                self.omissions += 1;
+            }
+            Some(response) if response == trial.signal_present => {
+                counts.correct += 1;
+                self.exact += 1;
+            }
+            Some(_) => counts.errors += 1,
+        }
+    }
+
     fn record_memory<'a>(&mut self, trials: impl Iterator<Item = (&'a [u8; 3], &'a [u8; 3])>) {
         for (target, choice) in trials {
             self.trials += 1;
@@ -234,6 +292,14 @@ impl Submission {
         let length = |observed: usize, target: usize| {
             observed <= target && (!complete || observed == target)
         };
+        if let Some((trials, design, expected_kind)) = self.block.binary() {
+            return kind == expected_kind
+                && length(trials.len(), design.trials.len())
+                && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
+                    trial.signal_present == stimulus.expected
+                        && trial.valid(self.duration_ms, design.limit_ms)
+                });
+        }
         match &self.block {
             Block::EscolhaVisual { trials } if kind == Kind::EscolhaVisual => {
                 length(trials.len(), REACTION_TRIALS)
@@ -304,6 +370,7 @@ impl Submission {
             median_correct_latency_ms: None,
             detection: None,
             structure: None,
+            conditions: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -372,23 +439,24 @@ impl Submission {
                 let mut conditions = [VisualCounts::default(), VisualCounts::default()];
                 summary.trials = trials.len();
                 for (trial, stimulus) in trials.iter().zip(&*VISUAL_STIMULI) {
-                    let counts = &mut conditions[usize::from(stimulus.focus == Focus::Local)];
-                    counts.trials += 1;
-                    summary.long_frames += usize::from(trial.frame_ms > 50);
-                    counts.confidence_responses += usize::from(trial.confidence.is_some());
-                    match trial.response {
-                        None => {
-                            counts.omissions += 1;
-                            summary.omissions += 1;
-                        }
-                        Some(response) if response == trial.signal_present => {
-                            counts.correct += 1;
-                            summary.exact += 1;
-                        }
-                        Some(_) => counts.errors += 1,
-                    }
+                    summary.record_binary(
+                        &mut conditions[usize::from(stimulus.focus == Focus::Local)],
+                        trial,
+                    );
                 }
                 summary.structure = Some(conditions);
+            }
+            Block::BuscaVisual { .. } | Block::PadraoNumerico { .. } => {
+                let (trials, design, _) = self.block.binary().expect("protocolo binário");
+                let mut conditions = design.labels.each_ref().map(|label| ConditionResult {
+                    label: label.clone(),
+                    counts: VisualCounts::default(),
+                });
+                summary.trials = trials.len();
+                for (trial, stimulus) in trials.iter().zip(&design.trials) {
+                    summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
+                }
+                summary.conditions = Some(conditions);
             }
         }
         Report {

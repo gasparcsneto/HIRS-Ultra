@@ -134,6 +134,29 @@ def verify_anchors(report):
     return len(groups)
 
 
+def independent_anchor_transfer():
+    """Location contrast for paired observations under known Gaussian scales."""
+    generator = np.random.default_rng(86753)
+    result = []
+    z = norm.ppf(.95)
+    for paired in (16, 64):
+        anchor_n = 4 * paired
+        sample_size = 4_000
+        noise_relative = generator.normal(0, .6 / np.sqrt(paired), size=sample_size)
+        noise_anchor = generator.normal(0, .4 / np.sqrt(anchor_n), size=sample_size)
+        se = np.hypot(.6 / np.sqrt(paired), .4 / np.sqrt(anchor_n))
+        present = .35
+        relative = -present + noise_relative
+        for transfer_bias in (0, .20):
+            external = present + transfer_bias + noise_anchor
+            estimate = relative + external
+            result.append(dict(paired=paired, external=anchor_n, transfer_bias=transfer_bias,
+                               unadjusted_coverage=float(np.mean(abs(relative) <= z * .6 / np.sqrt(paired))),
+                               coverage=float(np.mean(abs(estimate) <= z * se)),
+                               rmse=float(np.sqrt(np.mean(estimate**2)))))
+    return result
+
+
 def coverage_by_condition(adaptive, dchim):
     groups = defaultdict(list)
     for row in dchim["calibration_transfer"]:
@@ -195,6 +218,10 @@ def main():
     print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
     print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
     coverage_by_condition(adaptive, dchim)
+    for row in independent_anchor_transfer():
+        print(f"Âncora independente · pares {row['paired']} · viés de transferência {row['transfer_bias']:+.2f} · "
+              f"cobertura ajustada {row['coverage']:.1%} · cobertura sem ajuste {row['unadjusted_coverage']:.1%} · "
+              f"RMSE {row['rmse']:.3f}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1391,6 +1391,61 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "cerq-en-2001",
+      "title": "Cognitive Emotion Regulation Questionnaire, forma de 36 itens",
+      "source": "https://doi.org/10.1016/S0191-8869(00)00113-6",
+      "construct_ids": [
+        "cerq-repertorio-cognitivo"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "cerq-short-en-2006",
+      "title": "Cognitive Emotion Regulation Questionnaire Short, 18 itens",
+      "source": "https://doi.org/10.1016/j.paid.2006.04.010",
+      "construct_ids": [
+        "cerq-repertorio-cognitivo"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "en"
+    },
+    {
+      "id": "gdms-en-1995",
+      "title": "General Decision-Making Styles, Scott e Bruce",
+      "source": "https://doi.org/10.1177/0013164495055005017",
+      "construct_ids": [
+        "gdms-estilos-decisao"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "dospert-adult-2006",
+      "title": "Domain-Specific Risk-Taking, forma adulta revisada de 2006",
+      "source": "https://doi.org/10.1017/S1930297500000334",
+      "construct_ids": [
+        "dospert-contextos"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "ota-sea-k-6890",
+      "title": "SEA-K, forma breve de dois itens em alemão",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6890",
+      "construct_ids": [
+        "macro-25"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "de"
     }
   ]
 }
