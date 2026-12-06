@@ -153,6 +153,29 @@ def coverage_by_condition(adaptive, dchim):
         tails = [fit["tail_coverage"] for _, fit in marginal]
         tail_passes = sum(fit["tail_coverage"] >= nominal for nominal, fit in marginal)
         print(f"Extremidades nessas montagens · {min(tails):.1%} a {max(tails):.1%} · {tail_passes}/{len(tails)} na cobertura nominal")
+    diagnostics = [fit["conditional"] for _, fit in marginal if "conditional" in fit]
+    if diagnostics:
+        print("Ajustes pareados nas mesmas formas e respostas. Os denominadores incluem as mesmas pessoas em comprimentos diferentes.")
+        for index, name in enumerate(("cauda inferior", "centro", "cauda superior")):
+            regions = [axis[index] for row in diagnostics for axis in row["by_axis"] if axis[index] is not None]
+            summarize_regions(name, regions, diagnostics[0]["estimators"][:3])
+    perturbed = [fit["conditional"] for _, fit in supported
+                 if fit.get("conditional", {}).get("item_uncertainty_available")]
+    if perturbed:
+        regions = [axis[band] for row in perturbed for axis in row["by_axis"] for band in (0, 2) if axis[band] is not None]
+        summarize_regions("extremidades com itens perturbados", regions, perturbed[0]["estimators"], (0, 3))
+
+
+def summarize_regions(name, regions, estimators, indices=None):
+    if not regions:
+        return
+    weights = [region["cases"] for region in regions]
+    info = np.average([region["mean_information"] for region in regions], weights=weights)
+    print(f"{name} · {sum(weights)} observações eixo-forma · informação nominal no theta gerador {info:.2f}")
+    for i in (range(len(estimators)) if indices is None else indices):
+        coverage, bias, width = [np.average([region["fits"][i][field] for region in regions], weights=weights)
+                                 for field in ("coverage", "bias", "mean_interval_width")]
+        print(f"  {estimators[i]} · cobertura {coverage:.1%} · viés {bias:+.2f} · largura {width:.2f}")
 
 
 def main():

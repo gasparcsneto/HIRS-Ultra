@@ -34,6 +34,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
   const gaps = configured && snapshot.status === 'ativo' ? macros.filter((scope) => scope.candidate_indicators > 0 && scope.observed_indicators === 0) : []
   const currentEvidence = evidence.filter((entry) => entry.active_revision)
   const atlasRoot = focus?.id ?? ''
+  const next = snapshot?.running ?? snapshot?.candidates[0]
 
   return <>
     <div className="heading">
@@ -46,6 +47,11 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       <h2>Começar pelo cadastro local</h2>
       <p>Use um apelido e revise o consentimento antes de registrar uma atividade.</p>
       <a className="button" href="#pesquisa-pessoal">Abrir cadastro e consentimento</a>
+    </section>}
+    {configured && next && <section className="card panel next-activity" aria-labelledby="next-activity-title">
+      <h2 id="next-activity-title">{snapshot.running ? 'Continue sua atividade' : 'Próxima atividade sugerida'}</h2>
+      <p><strong>{next.activity.title}</strong> · {next.activity.minutes} min estimados</p>
+      <a className="button" href="#avaliacoes-modulares?ir=atividade">{snapshot.running ? 'Abrir atividade em andamento' : 'Ver atividade no plano'}</a>
     </section>}
     {snapshot && <div className="participant-grid">
       <section className="card panel">
@@ -65,7 +71,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
           <h2>Próximas atividades</h2>
           {snapshot.running && <p>Em andamento · {snapshot.running.activity.title} · {snapshot.running.activity.minutes} min estimados.</p>}
           {snapshot.candidates.length > 0 ? <>
-            <p>{snapshot.candidates.length} sugestões · {snapshot.estimated_minutes} min estimados no total.</p>
+            <p>{snapshot.candidates.length} {snapshot.candidates.length === 1 ? 'sugestão' : 'sugestões'} · {snapshot.estimated_minutes} min estimados no total.</p>
             <ol>{snapshot.candidates.slice(0, 3).map(({ activity, scope, scope_label }) =>
               <li key={scope + activity.id}>{activity.title} · {scope_label} · {activity.minutes} min</li>)}</ol>
           </> : <p>{stopReasons[snapshot.stop_reason]}</p>}
@@ -73,8 +79,8 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
         </section>
         <section className="card panel">
           <h2>Progresso de execução</h2>
-          <p>{snapshot.completed_activities} conclusões registradas sob o consentimento vigente.</p>
-          <p>{snapshot.budget.measured_activities} atividades da janela diária com tempo declarado.</p>
+          <p>Conclusões sob o consentimento vigente · {snapshot.completed_activities}</p>
+          <p>Atividades com tempo declarado hoje · {snapshot.budget.measured_activities}</p>
           <p>{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados.</p>
           <p>As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
           <a href="#historico">Abrir histórico e acompanhamento</a>

@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -616,6 +616,22 @@
     "inst-gri-jug": {
       "label": "GRI-JUG - Instrument zur Erfassung des Geschlechtsrollen-Selbstkonzepts im Jugendalter",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.6540"
+    },
+    "inst-ivs-confianca": {
+      "label": "IVS - Interpersonelle Vertrauensskala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6550"
+    },
+    "inst-kve-adulto": {
+      "label": "KVE - Kurzfragebogen zur Verspieltheit im Erwachsenenalter",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6553"
+    },
+    "inst-fne": {
+      "label": "SANB5 - Skala Angst vor negativer Bewertung-5",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6571"
+    },
+    "inst-cfi": {
+      "label": "Cognitive Flexibility Inventory (CFI)",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22433"
     }
   },
   "records": {
@@ -1688,6 +1704,30 @@
       "relation": "edicao",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.6540",
       "note": "O depósito documenta a forma alemã de 20 itens para idades de 12 a 18 anos sobre autoconceito de papéis de gênero. Direitos, uso digital e interpretação no Brasil permanecem em revisão."
+    },
+    "ota-6550": {
+      "canonical_id": "inst-ivs-confianca",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6550",
+      "note": "O depósito identifica uma forma alemã com 19 itens que distingue previsibilidade e confiabilidade atribuídas numa relação. Direitos e elegibilidade de aplicação continuam em revisão."
+    },
+    "ota-6553": {
+      "canonical_id": "inst-kve-adulto",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6553",
+      "note": "O depósito distingue a forma breve alemã de cinco itens relativa à ludicidade em adultos. Direitos e elegibilidade de aplicação continuam em revisão."
+    },
+    "ota-6571": {
+      "canonical_id": "inst-fne",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6571",
+      "note": "O depósito identifica a adaptação alemã de cinco itens da Fear of Negative Evaluation Scale de Watson e Friend. Direitos e elegibilidade de aplicação continuam em revisão."
+    },
+    "ota-22433": {
+      "canonical_id": "inst-cfi",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22433",
+      "note": "O depósito nomeia o Cognitive Flexibility Inventory e descreve as dimensões de alternativas e controle. A ficha não estabelece correspondência de uma tradução brasileira. A edição é distinta da Cognitive Flexibility Scale. Direitos e elegibilidade de aplicação continuam em revisão."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.20.0",
+  "release": "0.21.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -19002,6 +19002,168 @@
         "gross-process-1998"
       ],
       "operationalization": "Registrar os dois alvos e a ordem relatada no mesmo episódio. Manter respostas vagas como vagas e não tomar lembrança por observação ocular."
+    },
+    {
+      "id": "soderstrom-medidas-aprendizagem",
+      "kind": "subdominio",
+      "label": "Indicadores de aprendizagem para além da prática",
+      "definition": "Desenhos que comparam o desempenho durante a prática a medidas posteriores sob condições de retenção ou de transferência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "id": "soderstrom-fluencia-aquisicao",
+      "kind": "construto",
+      "label": "Fluência de execução durante a aquisição",
+      "definition": "Facilidade ou rapidez observada enquanto as condições de aquisição ainda estão em vigor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "id": "soderstrom-transferencia-tarefa",
+      "kind": "construto",
+      "label": "Transferência para tarefa com elementos novos",
+      "definition": "Desempenho no uso do que foi praticado em outra configuração, com mudanças declaradas nas exigências ou nos materiais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "id": "hirs27-acuracia-com-apoio",
+      "kind": "indicador",
+      "label": "Respostas corretas durante prática com apoio",
+      "definition": "Contagem de respostas corretas enquanto há exemplos ou retorno disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ],
+      "operationalization": "Registrar tentativas, acertos e apoio disponível antes de cada tentativa. Manter omissões em contagem separada."
+    },
+    {
+      "id": "hirs27-acuracia-transferencia",
+      "kind": "indicador",
+      "label": "Respostas corretas com materiais novos",
+      "definition": "Contagem e denominador de respostas corretas quando o material de aplicação difere do material praticado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ],
+      "operationalization": "Definir antecipadamente o que muda em relação à prática, registrar o intervalo e conservar tentativas não concluídas."
+    },
+    {
+      "id": "hirs27-acuracia-retida",
+      "kind": "indicador",
+      "label": "Respostas corretas em sondagem posterior sem apoio",
+      "definition": "Contagem e denominador de respostas corretas em uma ocasião após a prática sob condições declaradas de recuperação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ],
+      "operationalization": "Registrar data da prática, data da sondagem, regra de resposta, itens omitidos e qualquer prática entre as datas."
+    },
+    {
+      "id": "mayer-confianca-organizacional",
+      "kind": "subdominio",
+      "label": "Confiança em relações organizacionais",
+      "definition": "Modelo distingue julgamentos sobre a outra parte, disposição para confiar e aceitação de vulnerabilidade no trabalho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "id": "mayer-habilidade-percebida",
+      "kind": "construto",
+      "label": "Habilidade atribuída à outra parte em um domínio",
+      "definition": "Percepção de que a outra parte possui competências para agir no domínio relevante à relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "id": "mayer-benevolencia-percebida",
+      "kind": "construto",
+      "label": "Benevolência atribuída à outra parte na organização",
+      "definition": "Crença de que a outra parte considera o interesse de quem confia para além de seu ganho imediato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "id": "mayer-integridade-percebida",
+      "kind": "construto",
+      "label": "Integridade atribuída à outra parte na organização",
+      "definition": "Crença de que a outra parte segue princípios considerados aceitáveis por quem avalia a relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "id": "hirs27-habilidade-incidente",
+      "kind": "indicador",
+      "label": "Episódio citado como indício de competência",
+      "definition": "Ocasião identificada pelo participante como fundamento de seu julgamento de competência em um domínio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ],
+      "operationalization": "Conservar domínio, ação observada, fonte e justificativa como partes distintas. Marcar relatos indiretos."
+    },
+    {
+      "id": "hirs27-benevolencia-incidente",
+      "kind": "indicador",
+      "label": "Ação citada como consideração do interesse de outra parte",
+      "definition": "Ação específica invocada pela pessoa como indício de consideração por seu interesse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ],
+      "operationalization": "Registrar ação, contexto e interpretação declarada. Manter interpretações alternativas quando disponíveis."
+    },
+    {
+      "id": "hirs27-integridade-compromisso",
+      "kind": "indicador",
+      "label": "Cumprimento relatado de compromisso explícito",
+      "definition": "Episódio em que uma promessa com condição definida foi comparada ao que ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ],
+      "operationalization": "Registrar compromisso, prazo, desfecho e oportunidade de observação. Separar cumprimento, descumprimento e desfecho desconhecido."
     }
   ],
   "relations": [
@@ -42116,6 +42278,218 @@
       "source_ids": [
         "gross-process-1998"
       ]
+    },
+    {
+      "from": {
+        "id": "soderstrom-medidas-aprendizagem",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "soderstrom-fluencia-aquisicao",
+        "version": 1
+      },
+      "to": {
+        "id": "soderstrom-medidas-aprendizagem",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "soderstrom-fluencia-aquisicao",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-curva-pratica",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soderstrom-bjork-2015",
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "soderstrom-transferencia-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "soderstrom-medidas-aprendizagem",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-acuracia-com-apoio",
+        "version": 1
+      },
+      "to": {
+        "id": "soderstrom-fluencia-aquisicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-acuracia-transferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "soderstrom-transferencia-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-acuracia-retida",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-retencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soderstrom-bjork-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "mayer-confianca-organizacional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "mayer-habilidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-confianca-organizacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "mayer-benevolencia-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-confianca-organizacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "mayer-benevolencia-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "meti-benevolencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mayer-davis-schoorman-1995",
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "mayer-integridade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-confianca-organizacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-habilidade-incidente",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-habilidade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-benevolencia-incidente",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-benevolencia-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs27-integridade-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "mayer-integridade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mayer-davis-schoorman-1995"
+      ]
     }
   ],
   "sources": [
@@ -42639,6 +43013,18 @@
       "id": "gross-extended-2015",
       "citation": "Gross, J. J. (2015). Emotion Regulation: Current Status and Future Prospects. Psychological Inquiry, 26(1), 1–26.",
       "locator": "https://doi.org/10.1080/1047840X.2014.940781",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "soderstrom-bjork-2015",
+      "citation": "Soderstrom, N. C. e Bjork, R. A. (2015). Learning versus performance: An integrative review. Perspectives on Psychological Science, 10(2), 176–199.",
+      "locator": "https://doi.org/10.1177/1745691615569000",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "mayer-davis-schoorman-1995",
+      "citation": "Mayer, R. C., Davis, J. H. e Schoorman, F. D. (1995). An integrative model of organizational trust. Academy of Management Review, 20(3), 709–734.",
+      "locator": "https://doi.org/10.5465/amr.1995.9508080335",
       "accessed_on": "2026-12-06"
     }
   ]

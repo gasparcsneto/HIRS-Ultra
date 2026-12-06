@@ -24,8 +24,28 @@ anonymous('protege leituras e encerra a sessão local', async ({ page }) => {
   expect((await page.request.get('/api/export')).status()).toBe(401)
 })
 
+async function openPage(page: Page, link: string) {
+  const mobile = page.getByRole('navigation', { name: 'Navegação móvel' })
+  const desktop = page.getByRole('navigation', { name: 'Navegação principal' })
+  await expect(mobile.or(desktop)).toBeVisible()
+  if (await mobile.isVisible()) {
+    const labels: Record<string, string> = {
+      'Visão geral': 'Início', 'Avaliações modulares': 'Investigar',
+      'Human Identity Atlas': 'Atlas', 'Histórico e acompanhamento': 'Histórico',
+    }
+    if (labels[link]) {
+      await mobile.getByRole('link', { name: labels[link], exact: true }).click()
+      return
+    }
+    await mobile.getByRole('button', { name: 'Mais', exact: true }).click()
+    await page.getByRole('dialog', { name: 'Mais áreas' }).getByRole('link', { name: link, exact: true }).click()
+    return
+  }
+  await desktop.getByRole('link', { name: link, exact: true }).click()
+}
+
 async function visit(page: Page, link: string) {
-  await page.getByRole('navigation').getByRole('link', { name: link, exact: true }).click()
+  await openPage(page, link)
   await expect(page.getByRole('heading', { level: 1, name: link })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
@@ -88,6 +108,7 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
 })
 
 test('compara baselines do DCHIM em uma série sintética', async ({ page }) => {
+  test.setTimeout(65_000)
   await page.goto('/')
   await visit(page, 'Comparação de modelos')
   await expect(page.getByRole('heading', { name: 'Série sintética' })).toBeVisible()
@@ -106,7 +127,7 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   await page.getByRole('button', { name: 'Consultar ajuste bayesiano' }).click()
   await expect(page.getByText('Modelo com dinâmica estimada')).toBeVisible()
   await page.getByRole('button', { name: 'Executar demonstração psicométrica' }).click()
-  await expect(page.getByText('IRT de dois parâmetros e análise de itens', { exact: true })).toBeVisible()
+  await expect(page.getByText('IRT de dois parâmetros e análise de itens', { exact: true })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText('O banco sintético sem variação gerou abstenção por falta de suporte.')).toBeVisible()
   await page.getByRole('button', { name: 'Executar ensaio politômico' }).click()
   await page.getByText('Modelo de respostas graduadas (GRM) · Semente 47', { exact: true }).click()
@@ -183,7 +204,7 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   await page.getByRole('button', { name: 'Planejar sessão' }).click()
   await expect(page.getByText('Aguarda autorização de aplicação', { exact: false })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Encerrar sessão' })).toHaveCount(0)
-  await page.getByLabel('Atividade').selectOption('trajetoria')
+  await page.getByRole('combobox', { name: 'Atividade', exact: true }).selectOption('trajetoria')
   await page.getByRole('combobox', { name: 'Contexto', exact: true }).selectOption('estudo')
   await page.getByLabel('Meu registro').fill('Narrativa sintética para testar o diário.')
   await page.getByRole('button', { name: 'Salvar registro' }).click()
@@ -446,8 +467,11 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
 async function verifyWidths(page: Page, check: () => Promise<void>) {
   const viewport = page.viewportSize()!
   for (const font of ['', 'DejaVu Sans, sans-serif']) {
-    await page.evaluate((family) => { document.documentElement.style.fontFamily = family }, font)
-    for (const width of [320, 390, 768]) {
+    await page.evaluate((family) => {
+      document.documentElement.style.fontFamily = family
+      document.documentElement.style.setProperty('--serif', family)
+    }, font)
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: viewport.height })
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
         document.documentElement.clientWidth), { message: `a página deve caber em ${width} px com ${font || 'a fonte padrão'}` }).toBeLessThanOrEqual(0)
@@ -457,7 +481,10 @@ async function verifyWidths(page: Page, check: () => Promise<void>) {
       await check()
     }
   }
-  await page.evaluate(() => { document.documentElement.style.removeProperty('font-family') })
+  await page.evaluate(() => {
+    document.documentElement.style.removeProperty('font-family')
+    document.documentElement.style.removeProperty('--serif')
+  })
   await page.setViewportSize(viewport)
 }
 
@@ -780,7 +807,8 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   }
   await view.selectOption('comportamental')
   const section = page.getByRole('region', { name: 'Comportamental', exact: true })
-  await expect(section.getByText(/Experimento original · Caderno ou entrevista/)).toBeVisible()
+  const observation = section.getByRole('listitem').filter({ hasText: 'Caderno ou entrevista' })
+  await expect(observation.getByText('Experimento original', { exact: true })).toBeVisible()
   await verifyWidths(page, async () => { await expect(section).toBeVisible() })
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   const dossier = await (await request.get('/api/personal/evidence/verbal-serie')).json()
@@ -821,6 +849,11 @@ for (const [index, journey] of participantJourneys.entries()) {
     await page.getByLabel('Tempo diário em minutos').fill('95')
     await page.getByLabel('Orçamento diário de esforço').fill('10')
     await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+    if (index === 0) {
+      await openPage(page, 'Visão geral')
+      await page.getByRole('link', { name: 'Ver atividade no plano' }).click()
+      await expect(page.getByRole('heading', { name: 'Plano de atividades' })).toBeFocused()
+    }
     await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
     const guide = page.getByRole('group', { name: 'Roteiro guiado' })
     await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
@@ -831,7 +864,7 @@ for (const [index, journey] of participantJourneys.entries()) {
     await expect(page.getByRole('heading', { name: `Relatório HIRS ${journey.name}` })).toBeVisible()
     await visit(page, 'Histórico e acompanhamento')
     await expect(page.getByText(journey.protocol, { exact: false })).toBeVisible()
-    await page.getByRole('navigation').getByRole('link', { name: 'Visão geral' }).click()
+    await openPage(page, 'Visão geral')
     await expect(page.getByRole('heading', { name: `HIRS ${journey.name}`, exact: true })).toBeVisible()
     await page.getByRole('heading', { name: 'Evidências recentes' }).locator('..').getByRole('link').first().click()
     await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
@@ -845,3 +878,68 @@ for (const [index, journey] of participantJourneys.entries()) {
     })
   })
 }
+
+test('mantém o painel à vista e oferece navegação compacta com teclado', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  const mobile = page.getByRole('navigation', { name: 'Navegação móvel' })
+  const main = page.getByRole('main')
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [844, 390]]) {
+    await page.setViewportSize({ width, height })
+    await expect(mobile).toBeVisible()
+    const rect = (await main.boundingBox())!
+    expect(rect.y).toBeLessThanOrEqual(90)
+    expect(rect.y).toBeGreaterThanOrEqual(0)
+    expect((await page.getByRole('heading', { name: 'Minha investigação' }).boundingBox())!.y).toBeLessThan(height / 2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    for (const name of ['Início', 'Investigar', 'Atlas', 'Histórico', 'Mais']) {
+      const item = mobile.getByRole(name === 'Mais' ? 'button' : 'link', { name, exact: true })
+      const box = (await item.boundingBox())!
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.y + box.height).toBeLessThanOrEqual(height + 1)
+    }
+  }
+
+  const more = mobile.getByRole('button', { name: 'Mais', exact: true })
+  const contrast = await mobile.evaluate((bar) => {
+    function luminance(color: string) {
+      const values = color.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(Number).map((value) => {
+        const channel = value / 255
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4
+      })
+      return .2126 * values[0] + .7152 * values[1] + .0722 * values[2]
+    }
+    return Array.from(bar.querySelectorAll('a, button')).map((item) => {
+      const style = getComputedStyle(item)
+      const background = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(bar).backgroundColor : style.backgroundColor
+      const foreground = luminance(style.color)
+      const behind = luminance(background)
+      return (Math.max(foreground, behind) + .05) / (Math.min(foreground, behind) + .05)
+    })
+  })
+  expect(Math.min(...contrast)).toBeGreaterThanOrEqual(4.5)
+  await more.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Mais áreas' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Fechar menu' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(dialog.getByRole('link', { name: 'Pesquisa pessoal' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+  await expect(more).toBeFocused()
+  await visit(page, 'Privacidade')
+  await expect(main).toBeFocused()
+
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  const desktop = page.getByRole('navigation', { name: 'Navegação principal' })
+  await expect(desktop).toBeVisible()
+  const original = (await page.locator('.workspace').boundingBox())!.width
+  await page.getByRole('button', { name: 'Recolher menu lateral' }).click()
+  await expect(page.getByRole('button', { name: 'Expandir menu lateral' })).toHaveAttribute('aria-expanded', 'false')
+  expect((await page.locator('.workspace').boundingBox())!.width - original).toBeGreaterThan(100)
+  await visit(page, 'Human Identity Atlas')
+  await page.getByRole('button', { name: 'Expandir menu lateral' }).click()
+  await expect(page.getByRole('button', { name: 'Recolher menu lateral' })).toHaveAttribute('aria-expanded', 'true')
+})

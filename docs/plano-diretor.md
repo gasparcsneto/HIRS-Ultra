@@ -149,3 +149,7 @@ A etapa integra seis perspectivas do Atlas ao fluxo de evidências e relatórios
 ### Prévia privada e experiência do participante
 
 O incremento acrescenta a visão geral da investigação, biblioteca e histórico com rotas próprias, preparação de protocolos e cinco exemplos fictícios de relatório. A revisão do Atlas mantém seis perspectivas independentes do HMAA e atualiza o catálogo de regulação emocional. O inventário cobre os 50 protocolos. As metas de 1.200 características, 500 indicadores e os marcos finais permanecem no plano. [Auditoria da prévia](auditoria-previa-alpha.md)
+
+### Experiência móvel e confiabilidade condicional
+
+A alpha móvel libera o topo para o plano e move os atalhos principais para uma barra inferior, com as áreas avançadas sob demanda. O catálogo amplia confiança organizacional e medidas de prática, retenção e transferência. A avaliação sintética de CAT e MCAT estratifica a cobertura e inclui sensibilidade pareada a priors e incerteza de itens. A abstenção permanece aplicável. [Relatório desta etapa](experiencia-movel-alpha.md)

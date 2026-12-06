@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
-  "ontology_release": "0.20.0",
+  "version": "1.6.0",
+  "ontology_release": "0.21.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1795,6 +1795,42 @@
       "context": "Situação cotidiana escolhida pelo participante, com motivo e condições declarados",
       "window": "Uma ocasião, com indicação de registro contemporâneo ou retrospectivo",
       "limitation": "Autorrelato e rastreio ocular descrevem medidas diferentes."
+    },
+    "hirs27-acuracia-com-apoio": {
+      "method": "observação de tentativas",
+      "context": "Prática com apoio declarado",
+      "window": "Bloco de prática",
+      "limitation": "Uma melhora enquanto existe apoio pode desaparecer após a prática."
+    },
+    "hirs27-acuracia-transferencia": {
+      "method": "tarefa original com materiais novos",
+      "context": "Sondagem com diferenças de material registradas",
+      "window": "Primeira aplicação com os materiais novos",
+      "limitation": "A dificuldade dos materiais pode diferir. A proporção isolada não identifica transferência."
+    },
+    "hirs27-acuracia-retida": {
+      "method": "tarefa de recuperação original",
+      "context": "Sondagem sem apoio previamente definido",
+      "window": "Intervalo avaliado desde a prática",
+      "limitation": "Prática adicional ou mudança de contexto pode alterar o resultado."
+    },
+    "hirs27-habilidade-incidente": {
+      "method": "registro descritivo",
+      "context": "Relação organizacional no domínio declarado",
+      "window": "Um episódio datado",
+      "limitation": "Uma ação observada em um domínio não sustenta generalização para outros domínios."
+    },
+    "hirs27-benevolencia-incidente": {
+      "method": "registro descritivo",
+      "context": "Relação organizacional com interesse declarado",
+      "window": "Um episódio datado",
+      "limitation": "Motivações de outra pessoa não são observadas diretamente."
+    },
+    "hirs27-integridade-compromisso": {
+      "method": "registro contextual de compromisso",
+      "context": "Acordo voluntariamente relatado, sem identificação de terceiros",
+      "window": "Da data do compromisso à conferência do desfecho",
+      "limitation": "Impedimentos externos e divergências sobre a condição podem afetar o desfecho."
     }
   }
 }

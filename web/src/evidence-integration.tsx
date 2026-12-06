@@ -256,9 +256,12 @@ function PerspectiveView({ dossier, perspective, label }: {
   const records = dossier.atlas_evidence
   const study = dossier.study
   const observationRow = (entry: AtlasObservation) => <li key={entry.link_id}>
-    <a href={atlasHref(entry.node, perspective)}>{label(entry.node)}</a> · Revisão {entry.revision} ·
-    {' '}{resultKinds[entry.result_kind]} · {methods[entry.method]} · {directions[entry.direction]}
-    {' · '}{entry.observed_at.slice(0, 10)} · {entry.context ? contexts[entry.context] : 'Contexto indisponível'}
+    <div className="observation-kind">{resultKinds[entry.result_kind]}</div>
+    <a href={atlasHref(entry.node, perspective)}>{label(entry.node)}</a> · Revisão {entry.revision}
+    <div className="observation-meta">{methods[entry.method]} · {directions[entry.direction]}</div>
+    <div className="observation-meta"><time dateTime={entry.observed_at.slice(0, 10)}>
+      {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
+      {' · '}{entry.context ? contexts[entry.context] : 'Contexto indisponível'}</div>
   </li>
   const empty = <p>Sem vínculos vigentes nesta edição e nos indicadores diretamente associados.</p>
   const groups = [...Object.keys(contexts), 'ausente']
@@ -282,7 +285,7 @@ function PerspectiveView({ dossier, perspective, label }: {
     </>}
     {perspective === 'comportamental' && <>
       <p>Registros autorizados por tipo de resultado. A existência de um registro não estabelece precisão psicométrica.</p>
-      {records.observations.length ? <ul>{records.observations.map(observationRow)}</ul> : empty}
+      {records.observations.length ? <ul className="observation-list">{records.observations.map(observationRow)}</ul> : empty}
       {(dossier.graph.evaluated_psychometrically)
         ? <p>Avaliação psicométrica autorizada registrada.</p> : <p>Avaliação psicométrica autorizada indisponível.</p>}
     </>}
@@ -291,13 +294,13 @@ function PerspectiveView({ dossier, perspective, label }: {
       {records.observations.length ? groups.map((group) => {
         const entries = records.observations.filter((row) => (row.context ?? 'ausente') === group)
         return entries.length ? <details key={group}><summary>{contexts[group] ?? 'Contexto indisponível'} · {entries.length}</summary>
-          <ul>{entries.map(observationRow)}</ul></details> : null
+          <ul className="observation-list">{entries.map(observationRow)}</ul></details> : null
       }) : empty}
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.context}</p>)}
     </>}
     {perspective === 'temporal' && <>
       <p>Datas de observação em ordem cronológica. A sequência preserva as diferenças de contexto e método.</p>
-      {records.observations.length ? <ol>{[...records.observations].sort((a, b) => a.observed_at.localeCompare(b.observed_at)).map(observationRow)}</ol> : empty}
+      {records.observations.length ? <ol className="observation-list timeline">{[...records.observations].sort((a, b) => a.observed_at.localeCompare(b.observed_at)).map(observationRow)}</ol> : empty}
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.window}</p>)}
     </>}
     {perspective === 'integrativa' && <>

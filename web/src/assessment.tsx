@@ -152,6 +152,7 @@ export function ModularAssessment() {
   const route = new URLSearchParams(location.hash.split('?')[1])
   const protocolId = route.get('protocolo')
   const prepare = route.get('preparar') === '1'
+  const jumpToPlan = route.get('ir') === 'atividade'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
   const [editScope, setEditScope] = useState('')
@@ -195,6 +196,11 @@ export function ModularAssessment() {
     void perform(() => reload(requested, true, prepare))
   }, [])
 
+  const planLoaded = snapshot !== undefined && draft !== undefined
+  useEffect(() => {
+    if (jumpToPlan && planLoaded) document.getElementById('hmaa-plan')?.focus()
+  }, [jumpToPlan, planLoaded])
+
   function update(patch: Partial<Settings>) {
     setDraft((current) => current && { ...current, ...patch })
   }
@@ -229,7 +235,8 @@ export function ModularAssessment() {
       <h1>Avaliações modulares</h1>
       <p>Escolha a profundidade da sua investigação e acompanhe as atividades autorizadas.</p>
     </div>
-    {prepare && draft?.focus === reportScope && <p className="notice">Foco selecionado a partir da biblioteca. Confira o nível e salve para atualizar o plano.</p>}
+    {prepare && draft?.focus === reportScope && draft.focus !== snapshot?.settings.focus &&
+      <p className="notice">Foco selecionado a partir da biblioteca. Confira o nível e salve para atualizar o plano.</p>}
     {error && <p className="alert" role="alert">{error}</p>}
     {notice && <p className="notice" role="status">{notice}</p>}
     {!snapshot || !draft ? (
@@ -332,7 +339,7 @@ export function ModularAssessment() {
         </form>
       </section>
       <section className="card panel" aria-labelledby="hmaa-plan">
-        <h2 id="hmaa-plan">Plano de atividades</h2>
+        <h2 id="hmaa-plan" tabIndex={-1}>Plano de atividades</h2>
         <p>Saldo diário em {snapshot.settings.time_zone ?? utcLabel(snapshot.settings.utc_offset_minutes)} de {snapshot.budget.remaining_daily_minutes} min e {snapshot.budget.remaining_effort} unidades de esforço.
           {snapshot.budget.remaining_session_minutes !== null && ` Restam ${snapshot.budget.remaining_session_minutes} min na sessão.`}</p>
         {snapshot.budget.measured_activities > 0 && <p>{snapshot.budget.measured_activities} atividades com tempo declarado · {snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min realizados.</p>}

@@ -136,6 +136,61 @@ struct TrialBank {
     available: [bool; ITEMS],
     likelihood: Likelihoods,
     prior: [f64; GRID],
+    broad_prior: [f64; GRID],
+    heavy_tail_prior: [f64; GRID],
+    uncertain_likelihood: Option<Likelihoods>,
+}
+
+#[derive(Default)]
+struct Region {
+    count: usize,
+    information: f64,
+    results: [RegionalFit; 4],
+}
+
+#[derive(Default)]
+struct RegionalFit {
+    hits: usize,
+    error: f64,
+    squared_error: f64,
+    width: f64,
+}
+
+#[derive(Serialize)]
+struct RegionalSummary {
+    cases: usize,
+    mean_information: f64,
+    fits: [FitSummary; 4],
+}
+
+#[derive(Serialize)]
+struct FitSummary {
+    coverage: f64,
+    bias: f64,
+    rmse: f64,
+    mean_interval_width: f64,
+}
+
+fn regional_summary(region: Region) -> Option<RegionalSummary> {
+    let n = region.count as f64;
+    (n > 0.0).then(|| RegionalSummary {
+        cases: region.count,
+        mean_information: region.information / n,
+        fits: region.results.map(|fit| FitSummary {
+            coverage: fit.hits as f64 / n,
+            bias: fit.error / n,
+            rmse: (fit.squared_error / n).sqrt(),
+            mean_interval_width: fit.width / n,
+        }),
+    })
+}
+
+#[derive(Serialize)]
+struct ConditionalCoverage {
+    estimators: [&'static str; 4],
+    regions: [&'static str; 3],
+    by_axis: [[Option<RegionalSummary>; 3]; AXES],
+    item_uncertainty_available: bool,
 }
 
 #[derive(Default)]
@@ -157,11 +212,54 @@ struct Outcome {
     tail_axes: usize,
     rmse: Option<[f64; AXES]>,
     maximum_exposure: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    conditional: Option<ConditionalCoverage>,
+}
+
+fn score_region(
+    region: &mut Region,
+    ability: f64,
+    observed: &[bool; ITEMS],
+    used: &[bool; ITEMS],
+    axis: usize,
+    baseline: (f64, [f64; 2]),
+    bank: &TrialBank,
+) {
+    let mut alternatives = [bank.broad_prior, bank.heavy_tail_prior, bank.prior];
+    for i in (axis..ITEMS).step_by(AXES).filter(|&i| used[i]) {
+        region.information += bank.items[i].information(ability);
+        let uncertain = bank
+            .uncertain_likelihood
+            .as_ref()
+            .unwrap_or(&bank.likelihood);
+        for (weights, likelihood) in
+            alternatives
+                .iter_mut()
+                .zip([bank.likelihood[i], bank.likelihood[i], uncertain[i]])
+        {
+            for (weight, p) in weights.iter_mut().zip(likelihood) {
+                *weight *= if observed[i] { p } else { 1.0 - p };
+            }
+        }
+    }
+    region.count += 1;
+    for (fit, (mean, [low, high])) in region
+        .results
+        .iter_mut()
+        .zip(std::iter::once(baseline).chain(alternatives.map(|weights| estimate(&weights))))
+    {
+        let error = mean - ability;
+        fit.hits += usize::from((low..=high).contains(&ability));
+        fit.error += error;
+        fit.squared_error += error.powi(2);
+        fit.width += high - low;
+    }
 }
 
 fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: usize) -> Outcome {
     let mut exposed = [0; ITEMS];
     let mut scores = Scores::default();
+    let mut by_axis: [[Region; 3]; AXES] = Default::default();
     for (index, person) in people.iter().enumerate() {
         let mut used = [false; ITEMS];
         let mut posterior = [bank.prior; AXES];
@@ -245,6 +343,18 @@ fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: 
                 scores.tail_cases += 1;
                 scores.tail_hits += contains;
             }
+            if matches!(policy, Policy::SombraComReserva) {
+                let band = usize::from(ability >= -1.5) + usize::from(ability > 1.5);
+                score_region(
+                    &mut by_axis[i][band],
+                    ability,
+                    &person.responses,
+                    &used,
+                    i,
+                    (mean, [low, high]),
+                    bank,
+                );
+            }
         }
     }
     let n = scores.completed as f64;
@@ -258,6 +368,17 @@ fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: 
         tail_axes: scores.tail_cases,
         rmse: (n > 0.0).then(|| scores.squared_errors.map(|x| (x / n).sqrt())),
         maximum_exposure: *exposed.iter().max().unwrap() as f64 / people.len() as f64,
+        conditional: matches!(policy, Policy::SombraComReserva).then(|| ConditionalCoverage {
+            estimators: [
+                "normal_nominal",
+                "normal_ampliada",
+                "student_t3",
+                "itens_integrados",
+            ],
+            regions: ["theta_menor_que_menos_1_5", "centro", "theta_maior_que_1_5"],
+            by_axis: by_axis.map(|axis| axis.map(regional_summary)),
+            item_uncertainty_available: bank.uncertain_likelihood.is_some(),
+        }),
     }
 }
 
@@ -513,7 +634,36 @@ fn analyze(seed: u64, design: Design, optimize: bool) -> (Case, Option<Optimizat
         items,
         available,
         prior: distribution(sd),
+        broad_prior: distribution(3.0_f64.sqrt() * sd),
+        heavy_tail_prior: array::from_fn(|i| (1.0 + (point(i) / sd).powi(2) / 3.0).powi(-2)),
         likelihood: items.map(|item| array::from_fn(|i| item.p(point(i)))),
+        uncertain_likelihood: matches!(design, Design::IncertezaNosItens).then(|| {
+            items.map(|item| {
+                // Three-point Gauss–Hermite for each independent standardized error.
+                let nodes = [-3.0_f64.sqrt(), 0.0, 3.0_f64.sqrt()];
+                let quadrature = [1.0 / 6.0, 2.0 / 3.0, 1.0 / 6.0];
+                array::from_fn(|index| {
+                    nodes
+                        .into_iter()
+                        .zip(quadrature)
+                        .map(|(a, wa)| {
+                            nodes
+                                .into_iter()
+                                .zip(quadrature)
+                                .map(|(b, wb)| {
+                                    wa * wb
+                                        * Item {
+                                            a: item.a * (0.20 * a).exp(),
+                                            b: item.b + 0.40 * b,
+                                        }
+                                        .p(point(index))
+                                })
+                                .sum::<f64>()
+                        })
+                        .sum()
+                })
+            })
+        }),
     };
     let mut rng = SyntheticRandom(seed);
     let simulated_items = design.draw_items(items, &mut SyntheticRandom(seed + 41_000));
@@ -655,6 +805,34 @@ mod tests {
                 if let Some(fit) = row.reserved_policy {
                     assert_eq!(fit.completed, COHORT);
                     assert!(fit.maximum_exposure <= EXPOSURE);
+                    let conditional = fit.conditional.unwrap();
+                    let mut tail_cases = 0;
+                    let mut tail_hits = 0.0;
+                    for (axis, regions) in conditional.by_axis.iter().enumerate() {
+                        let cases = regions
+                            .iter()
+                            .flatten()
+                            .map(|region| region.cases)
+                            .sum::<usize>();
+                        let hits = regions
+                            .iter()
+                            .flatten()
+                            .map(|region| region.cases as f64 * region.fits[0].coverage)
+                            .sum::<f64>();
+                        assert_eq!(cases, COHORT);
+                        assert!(
+                            (fit.marginal_coverage.unwrap()[axis] - hits / cases as f64).abs()
+                                < 1e-12
+                        );
+                        for region in [&regions[0], &regions[2]].into_iter().flatten() {
+                            tail_cases += region.cases;
+                            tail_hits += region.cases as f64 * region.fits[0].coverage;
+                        }
+                    }
+                    assert_eq!(tail_cases, fit.tail_axes);
+                    assert!(
+                        (fit.tail_coverage.unwrap() - tail_hits / tail_cases as f64).abs() < 1e-12
+                    );
                 } else {
                     assert!(!row.allocation_possible);
                 }

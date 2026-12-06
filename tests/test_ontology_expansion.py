@@ -12,8 +12,11 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def learning_base(self, catalog):
+        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-learning-trust-batch.json"))
+
     def regulation_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-regulation-batch.json"))
+        return preceding(self.learning_base(catalog), review.load(catalog / "ontology-regulation-batch.json"))
 
     def integration_base(self, catalog):
         return preceding(self.regulation_base(catalog), review.load(catalog / "ontology-integrated-batch.json"))
@@ -136,7 +139,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(integrated_sheet))
         regulation = review.load(catalog / "ontology-regulation-batch.json")
         regulation_sheet = catalog / "sources/hio-regulacao.tsv"
-        published = review.load(catalog / "ontology.json")
+        published = self.learning_base(catalog)
         self.assertEqual(classes.batch(latest, regulation_sheet,
                          review.load(catalog / "sources/hio-regulacao-fontes.json"), published["release"]), regulation)
         self.assertEqual(review.expand_batch(latest, regulation), published)
@@ -144,7 +147,15 @@ class OntologyExpansionTest(unittest.TestCase):
         guides = review.load(catalog / "ontology-observation-guides.json")
         self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(regulation_sheet))
-        latest = published
+        latest = review.load(catalog / "ontology.json")
+        learning = review.load(catalog / "ontology-learning-trust-batch.json")
+        learning_sheet = catalog / "sources/hio-aprendizagem-confianca.tsv"
+        self.assertEqual(classes.batch(published, learning_sheet,
+                         review.load(catalog / "sources/hio-aprendizagem-confianca-fontes.json"), latest["release"]), learning)
+        self.assertEqual(review.expand_batch(published, learning), latest)
+        review.assess(published, latest)
+        self.assertTrue({node["id"] for node in learning["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(learning_sheet))
         classified = classes.manifest(latest, mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

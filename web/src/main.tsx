@@ -1,13 +1,13 @@
 import { EvidenceIntegration } from './evidence-integration'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
+import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, ClipboardList, History, LibraryBig,
-  ChartNoAxesCombined, Database, FlaskConical, Layers3, LayoutGrid, Network, Search, ShieldCheck,
+  ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
 } from 'lucide-react'
 import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
@@ -19,39 +19,12 @@ import { IdentityGraph } from './identity-graph'
 import { OwnerAccess } from './access'
 import './style.css'
 
-const navigationGroups = [
-  { title: 'Minha investigação', pages: [
-    { id: 'painel', label: 'Visão geral', icon: LayoutGrid },
-    { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
-    { id: 'avaliacoes-modulares', label: 'Avaliações modulares', icon: ClipboardList },
-    { id: 'atlas', label: 'Human Identity Atlas', icon: Network },
-    { id: 'historico', label: 'Histórico e acompanhamento', icon: History },
-    { id: 'biblioteca', label: 'Biblioteca de atividades', icon: LibraryBig },
-  ] },
-  { title: 'Métodos e instrumentos', pages: [
-    { id: 'laboratorio', label: 'Laboratório', icon: FlaskConical },
-    { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
-    { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
-    { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
-    { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
-  ] },
-  { title: 'Dados e segurança', pages: [
-    { id: 'dados-digitais', label: 'Observações digitais', icon: Database },
-    { id: 'privacidade', label: 'Privacidade', icon: ShieldCheck },
-  ] },
-] as const
-
-const navigation = navigationGroups.flatMap(({ pages }) => [...pages])
-type Page = typeof navigation[number]['id']
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
-
-function currentPage(route: string): Page {
-  return navigation.find(({ id }) => route.split('?')[0] === '#' + id)?.id ?? 'painel'
-}
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
   const page = currentPage(route)
+  const [collapsed, setCollapsed] = useState(false)
   const [foundation, setFoundation] = useState<Foundation>()
   const [session, setSession] = useState<Session>()
   const [busy, setBusy] = useState(false)
@@ -117,28 +90,12 @@ function App({ logout }: { logout: () => Promise<void> }) {
   }
 
   return (
-    <div className="shell">
+    <div className={collapsed ? "shell sidebar-collapsed" : "shell"}>
       <a className="skip" href="#principal" onClick={(event) => { event.preventDefault(); document.getElementById('principal')?.focus() }}>Pular para o conteúdo</a>
-      <aside className="sidebar">
-        <a className="brand" href="#painel" aria-label="HIRS Ultra · Visão geral">
-          <span className="brand-icon"><Network aria-hidden="true" size={22} /></span>
-          <span>HIRS <strong>Ultra</strong><small>Laboratório individual</small></span>
-        </a>
-        <nav aria-label="Navegação principal">
-          {navigationGroups.map(({ title, pages }) => <div key={title} className="navigation-group" role="group" aria-label={title}>
-            <p>{title}</p>
-            <div className="navigation-links">{pages.map(({ id, label, icon: Icon }) => (
-              <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
-                <Icon aria-hidden="true" size={19} /><span>{label}</span>
-              </a>
-            ))}</div>
-          </div>)}
-        </nav>
-        <div className="sidebar-footer"><Database size={16} aria-hidden="true" /> Ambiente local</div>
-      </aside>
+      <DesktopNavigation page={page} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       <div className="workspace">
         <header className="topbar">
-          <span>Laboratório privado</span>
+          <span className="topbar-title">HIRS <strong>Ultra</strong></span>
           <span className="phase">{foundation ? `v${foundation.app_version}` : "Fase 0"}</span>
           <button className="button secondary" disabled={busy} onClick={() => void perform(logout)}>Sair</button>
         </header>
@@ -170,6 +127,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
             : <button className="button" onClick={() => void perform(load)}>Tentar novamente</button>}
         </main>
       </div>
+      <MobileNavigation page={page} />
     </div>
   )
 }

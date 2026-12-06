@@ -269,6 +269,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           chooseSide(event.key === 'ArrowLeft' ? 0 : 1, 'teclado')
         }
       }}>
+      <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit[kind]} />
       <p role="status">{total} de {trialLimit[kind]} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
       {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
       {kind === 'escolha_visual' && screen.view === 'escolha' && <>

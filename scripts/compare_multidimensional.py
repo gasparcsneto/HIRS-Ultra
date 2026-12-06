@@ -200,7 +200,7 @@ def main():
     parser.add_argument("--cat-original", type=Path)
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
-    if report.get("evidence") != "simulacao_exclusiva" or report.get("version") not in {"1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"}:
+    if report.get("evidence") != "simulacao_exclusiva" or report.get("version") not in {"1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0"}:
         parser.error("use o relatório multidimensional sintético")
     comparison = np.max([mirt(row, report) for row in report["mirt"]], axis=0)
     factor_difference = verify_factorial(report["factorial"])

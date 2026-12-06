@@ -495,7 +495,7 @@ pub struct Report {
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
     let (design_feasibility, design_optimization) = super::feasibility::cases();
     Report {
-        version: "1.6.0",
+        version: "1.7.0",
         evidence: "simulacao_exclusiva",
         train: TRAIN,
         holdout: HOLDOUT,
