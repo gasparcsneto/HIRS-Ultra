@@ -49,11 +49,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 97)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 73)
+        self.assertEqual(len({row["id"] for row in protocols}), 119)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 92)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 14, 2: 27, 3: 25, 4: 17, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 33, 3: 34, 4: 22, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -69,7 +69,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "busca_visual", "padrao_numerico", "reconhecimento_verbal", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial"})
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -81,10 +81,16 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial"})
+        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name != "troca_regra":
+            if name == "previsao_com_retorno":
+                self.assertEqual(len(trials), 16)
+                for condition, circles in enumerate((6, 2)):
+                    group = [row for row in trials if row["condition"] == condition]
+                    self.assertEqual(len(group), 8)
+                    self.assertEqual(sum(row["expected"] for row in group), circles)
+            elif name != "troca_regra":
                 self.assertEqual(len(trials), 8)
                 self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)
                 for condition in (0, 1):
@@ -117,6 +123,20 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual(int(trial["display"][-1]) % divisor == 0, trial["expected"])
                     self.assertEqual(trial["condition"], 0 if trial is trials[0] else 1 + (previous != divisor))
                     previous = divisor
+                elif name == "conflito_simbolico":
+                    left = "←" in trial["display"]
+                    self.assertEqual(left, trial["expected"])
+                    self.assertEqual(left != ("«" in trial["display"]), bool(trial["condition"]))
+                elif name == "previsao_com_retorno":
+                    self.assertEqual(trial["display"], ("Caixa A", "Caixa B")[trial["condition"]])
+                elif name == "confianca_logica":
+                    rules, start, goal = re.fullmatch(r"(.+)\. Partindo de ([A-Z]), pode chegar a ([A-Z])\?", trial["display"]).groups()
+                    edges = [edge.split(" → ") for edge in rules.split("; ")]
+                    self.assertEqual(len(edges), 2 + trial["condition"])
+                    reachable = {start}
+                    for _ in edges:
+                        reachable |= {end for origin, end in edges if origin in reachable}
+                    self.assertEqual(goal in reachable, trial["expected"])
                 else:
                     values = {letter: int(value) for letter, value in re.findall(r"([AB]) vale (\d+)", trial["preview"][0])}
                     if trial["condition"]:

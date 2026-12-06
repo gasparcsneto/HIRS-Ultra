@@ -1101,3 +1101,32 @@ test('reconhecimento apresenta o par, oculta a exposição e retoma o registro c
   await page.getByRole('button', { name: 'Retomar investigação' }).click()
   await expect(experiment.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
+
+test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares?escopo=aprendizagem-retorno-sequencial&protocolo=previsao_com_retorno&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('4')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Prever o resultado de duas caixas/ }).click()
+  const task = page.getByRole('group', { name: 'Prever figuras com retorno' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText('Caixa A', { exact: true })).toBeVisible()
+  await expect(task.getByText('Na tentativa anterior', { exact: false })).toHaveCount(0)
+  await task.getByRole('button', { name: 'Quadrado', exact: true }).click()
+  await expect(task.getByText('Na tentativa anterior', { exact: false })).toHaveCount(0)
+  await task.getByRole('button', { name: 'Alta', exact: true }).click()
+  await expect(task.getByText('Na tentativa anterior apareceu um círculo.')).toBeVisible()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByText('Na tentativa anterior apareceu um círculo.')).toBeVisible()
+})

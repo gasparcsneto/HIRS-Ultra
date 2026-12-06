@@ -1,6 +1,6 @@
 {
-  "version": "1.9.0",
-  "ontology_release": "0.24.0",
+  "version": "1.10.0",
+  "ontology_release": "0.25.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2329,6 +2329,138 @@
       "context": "Rascunho de regra construída pelo participante.",
       "window": "Uma sessão declarada ou duas ocasiões registradas separadamente.",
       "limitation": "A avaliação depende da clareza da regra e dos casos construídos."
+    },
+    "hirs31-humor-episodio": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "A interpretação da intenção e da reação pode ser incompleta."
+    },
+    "hirs31-interesse-busca": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Tempo e recursos disponíveis influenciam se uma busca acontece."
+    },
+    "hirs31-grupo-centralidade": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Importância declarada pode mudar com o grupo e a situação."
+    },
+    "hirs31-eficacia-previa": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Uma ocasião não estabelece competência ou expectativa estável."
+    },
+    "hirs31-problema-criterio": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Um relato situado não é avaliação clínica de funcionamento."
+    },
+    "hirs31-conflito-integracao": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Reconstrução própria pode omitir perspectivas. Use ficção se preferir."
+    },
+    "hirs31-cultura-participacao": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Participação depende do acesso e da oportunidade. O relato não representa toda a cultura."
+    },
+    "hirs31-pertencimento-situado": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Participação observada não significa que a pessoa se sentiu pertencente."
+    },
+    "hirs31-estetica-episodio": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Mudanças podem vir do tempo, das expectativas ou do contexto."
+    },
+    "hirs31-sentido-busca": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "O relato autobiográfico é situado e pode mudar sem alteração estável de identidade."
+    },
+    "hirs31-plano-motor": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "O registro não estima destreza, força ou comprometimento."
+    },
+    "hirs31-rotina-sinal": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Sequência observada não estabelece automaticidade nem causalidade."
+    },
+    "hirs31-sono-descritor": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Horários lembrados são aproximados. A atividade não diagnostica transtornos do sono."
+    },
+    "hirs31-movimento-contexto": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "A atividade não prescreve exercício nem compara capacidade corporal."
+    },
+    "hirs31-ingestao-contexto": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "O registro não estima necessidades nutricionais ou consumo habitual."
+    },
+    "hirs31-enfrentamento-plano": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Uma estratégia relatada não demonstra eficácia ou adequação clínica."
+    },
+    "hirs31-trabalho-oportunidade": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "O registro descreve uma ocasião e não avalia empregabilidade ou desempenho geral."
+    },
+    "hirs31-notificacao-retomada": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "Outras interrupções e a dificuldade da tarefa podem explicar diferenças."
+    },
+    "hirs31-propostas-divergentes": {
+      "method": "Roteiro descritivo individual",
+      "context": "Situação voluntária de baixo risco, real ou explicitamente fictícia conforme o roteiro.",
+      "window": "Uma ocasião ou duas identificadas separadamente no roteiro.",
+      "limitation": "O exercício não mede criatividade geral, originalidade normativa ou produção sob pressão."
+    },
+    "hirs31-resposta-conflito": {
+      "method": "Experimento descritivo automatizado",
+      "context": "Sessão individual com estímulos originais no navegador.",
+      "window": "Tentativas versionadas com janela de resposta; separar interrupções.",
+      "limitation": "A escolha entre direções investiga interferência no desenho. Não mede cancelamento motor ou inibição clínica."
+    },
+    "hirs31-previsao-simbolo": {
+      "method": "Experimento descritivo automatizado",
+      "context": "Sessão individual com estímulos originais no navegador.",
+      "window": "Tentativas versionadas com janela de resposta; separar interrupções.",
+      "limitation": "Os retornos são fixos e as frequências diferem por caixa. A série breve não identifica uma taxa individual de aprendizagem."
+    },
+    "hirs31-probabilidade-acerto": {
+      "method": "Experimento descritivo automatizado",
+      "context": "Sessão individual com estímulos originais no navegador.",
+      "window": "Tentativas versionadas com janela de resposta; separar interrupções.",
+      "limitation": "O erro quadrático descreve as respostas nesta execução. Poucas tentativas e cobertura restrita impedem inferência de calibração estável."
     }
   }
 }

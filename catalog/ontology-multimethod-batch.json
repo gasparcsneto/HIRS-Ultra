@@ -1,0 +1,1400 @@
+{
+  "base_release": "0.24.0",
+  "release": "0.25.0",
+  "nodes": [
+    {
+      "id": "formas-humor",
+      "kind": "subdominio",
+      "label": "Usos interpessoais e pessoais do humor",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "id": "humor-afiliativo",
+      "kind": "construto",
+      "label": "Uso afiliativo do humor",
+      "definition": "Uso do humor para facilitar interações e fortalecer vínculos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "id": "humor-autoaprimoramento",
+      "kind": "construto",
+      "label": "Humor como perspectiva diante de dificuldades",
+      "definition": "Manutenção de uma perspectiva humorística diante de experiências difíceis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "id": "humor-agressivo",
+      "kind": "construto",
+      "label": "Uso depreciativo do humor",
+      "definition": "Uso de piadas ou sarcasmo de modo prejudicial a terceiros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "id": "humor-autodepreciativo",
+      "kind": "construto",
+      "label": "Uso autodepreciativo do humor",
+      "definition": "Uso da própria depreciação para divertir outras pessoas ou buscar aceitação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "id": "identificacao-grupal",
+      "kind": "subdominio",
+      "label": "Identificação com grupos",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "grupo-centralidade",
+      "kind": "construto",
+      "label": "Centralidade de uma pertença",
+      "definition": "Importância subjetiva de pertencer ao grupo para a definição de si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "grupo-solidariedade",
+      "kind": "construto",
+      "label": "Solidariedade com integrantes do grupo",
+      "definition": "Sentimento de vínculo e compromisso com outros integrantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "grupo-satisfacao",
+      "kind": "construto",
+      "label": "Satisfação com a pertença grupal",
+      "definition": "Avaliação positiva de pertencer ao grupo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "grupo-autodefinicao",
+      "kind": "construto",
+      "label": "Autodefinição por características grupais",
+      "definition": "Uso de atributos considerados típicos do grupo para se descrever.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "grupo-homogeneidade",
+      "kind": "construto",
+      "label": "Homogeneidade grupal percebida",
+      "definition": "Semelhança percebida entre integrantes do grupo de pertença.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "eficacia-situada",
+      "kind": "subdominio",
+      "label": "Expectativas situadas de eficácia",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "id": "eficacia-capacidade-prevista",
+      "kind": "construto",
+      "label": "Expectativa de conseguir executar uma ação",
+      "definition": "Crença de poder realizar o comportamento requerido em condições específicas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "id": "eficacia-distincao-resultado",
+      "kind": "construto",
+      "label": "Expectativa de consequência da ação",
+      "definition": "Expectativa sobre o que pode acontecer caso o comportamento seja executado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "id": "apreciacao-estetica",
+      "kind": "subdominio",
+      "label": "Processamento em episódios estéticos",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "id": "estetica-interpretacao",
+      "kind": "construto",
+      "label": "Interpretação de características da obra",
+      "definition": "Elaboração de uma interpretação dos elementos percebidos na obra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "id": "estetica-julgamento",
+      "kind": "construto",
+      "label": "Julgamento estético situado",
+      "definition": "Avaliação estética declarada, incluindo critérios aplicados à obra naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "id": "estetica-emocao",
+      "kind": "construto",
+      "label": "Resposta afetiva no episódio estético",
+      "definition": "Experiência afetiva evocada durante a apreciação em condições específicas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "id": "sentido-presenca-busca",
+      "kind": "subdominio",
+      "label": "Presença e busca de sentido",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "id": "sentido-presenca",
+      "kind": "construto",
+      "label": "Sentido de vida percebido",
+      "definition": "Percepção de que a própria vida tem significado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "id": "sentido-busca",
+      "kind": "construto",
+      "label": "Busca declarada de sentido",
+      "definition": "Esforços para estabelecer ou ampliar significado na própria vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "id": "conflito-abordagens",
+      "kind": "subdominio",
+      "label": "Abordagens a divergências interpessoais",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "id": "conflito-integracao",
+      "kind": "construto",
+      "label": "Integração de preocupações em divergência",
+      "definition": "Explicitação de perspectivas e investigação de uma solução que considere interesses de ambos os lados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "id": "conflito-evitacao",
+      "kind": "construto",
+      "label": "Evitação da discussão",
+      "definition": "Adiamento ou afastamento diante da oportunidade de abordar a divergência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "id": "conflito-compromisso",
+      "kind": "construto",
+      "label": "Negociação por concessões",
+      "definition": "Ajuste das propostas mediante concessões recíprocas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "id": "interrupcoes-digitais",
+      "kind": "subdominio",
+      "label": "Interrupções em atividades mediadas por dispositivos",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "id": "notificacao-retomada",
+      "kind": "construto",
+      "label": "Retomada observada após aviso digital",
+      "definition": "Retorno à atividade de origem após o recebimento de um aviso em dispositivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "id": "ideias-divergentes-situadas",
+      "kind": "subdominio",
+      "label": "Geração de alternativas sob um objetivo",
+      "definition": "Recorte conceitual para distinguir processos, crenças e manifestações situadas descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "divergencia-abordagens",
+      "kind": "construto",
+      "label": "Diversidade de abordagens em um problema aberto",
+      "definition": "Variar o princípio usado para propor soluções que satisfaçam um objetivo explicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "hirs31-humor-episodio",
+      "kind": "indicador",
+      "label": "Recordar um uso do humor em conversa",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-interesse-busca",
+      "kind": "indicador",
+      "label": "Registrar uma busca que nasceu de uma dúvida",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-grupo-centralidade",
+      "kind": "indicador",
+      "label": "Explorar a importância de uma pertença",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-eficacia-previa",
+      "kind": "indicador",
+      "label": "Comparar capacidade esperada com uma ação tentada",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-problema-criterio",
+      "kind": "indicador",
+      "label": "Comparar duas maneiras de resolver um problema cotidiano",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-conflito-integracao",
+      "kind": "indicador",
+      "label": "Reconstruir uma divergência de baixo risco",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-cultura-participacao",
+      "kind": "indicador",
+      "label": "Registrar uma experiência cultural escolhida",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-pertencimento-situado",
+      "kind": "indicador",
+      "label": "Descrever participação em uma ocasião comunitária",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-estetica-episodio",
+      "kind": "indicador",
+      "label": "Explorar uma experiência estética em dois momentos",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-sentido-busca",
+      "kind": "indicador",
+      "label": "Revisitar uma busca pessoal de sentido",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "steger-sentido-2006"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-plano-motor",
+      "kind": "indicador",
+      "label": "Registrar o planejamento de um movimento cotidiano",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-rotina-sinal",
+      "kind": "indicador",
+      "label": "Acompanhar o sinal que antecede uma rotina",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-sono-descritor",
+      "kind": "indicador",
+      "label": "Descrever tentativas de adormecer em noites distintas",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-movimento-contexto",
+      "kind": "indicador",
+      "label": "Registrar condições de um deslocamento a pé habitual",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-ingestao-contexto",
+      "kind": "indicador",
+      "label": "Descrever a ocasião de uma refeição voluntária",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-enfrentamento-plano",
+      "kind": "indicador",
+      "label": "Descrever um plano diante de uma dificuldade comum",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-trabalho-oportunidade",
+      "kind": "indicador",
+      "label": "Registrar oportunidades e obstáculos em uma tarefa de trabalho",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-notificacao-retomada",
+      "kind": "indicador",
+      "label": "Observar uma retomada após aviso de dispositivo",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-propostas-divergentes",
+      "kind": "indicador",
+      "label": "Propor abordagens diferentes para organizar uma troca de livros",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
+    },
+    {
+      "id": "hirs31-resposta-conflito",
+      "kind": "indicador",
+      "label": "Responder à regra com símbolos concorrentes",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Guardar direção correta, resposta, condição congruente ou incongruente, latência, omissão e confiança."
+    },
+    {
+      "id": "hirs31-previsao-simbolo",
+      "kind": "indicador",
+      "label": "Prever o resultado de duas caixas",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ],
+      "operationalization": "Guardar previsão, retorno, caixa, ocasião, confiança e omissões sem inferir aprendizagem individual."
+    },
+    {
+      "id": "hirs31-probabilidade-acerto",
+      "kind": "indicador",
+      "label": "Comparar confiança declarada e respostas lógicas",
+      "definition": "Registro candidato da operação descrita, condicionado ao contexto e à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Guardar escolha, probabilidade declarada antes da devolutiva, chave, omissão e erro quadrático nas respostas com probabilidade."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "formas-humor",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-05",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "humor-afiliativo",
+        "version": 1
+      },
+      "to": {
+        "id": "formas-humor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "humor-autoaprimoramento",
+        "version": 1
+      },
+      "to": {
+        "id": "formas-humor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "humor-agressivo",
+        "version": 1
+      },
+      "to": {
+        "id": "formas-humor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "humor-autodepreciativo",
+        "version": 1
+      },
+      "to": {
+        "id": "formas-humor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-11",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-centralidade",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-solidariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-satisfacao",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-autodefinicao",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-homogeneidade",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "eficacia-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-13",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-situada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "eficacia-distincao-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-situada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "apreciacao-estetica",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-interpretacao",
+        "version": 1
+      },
+      "to": {
+        "id": "apreciacao-estetica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-julgamento",
+        "version": 1
+      },
+      "to": {
+        "id": "apreciacao-estetica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-emocao",
+        "version": 1
+      },
+      "to": {
+        "id": "apreciacao-estetica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "sentido-presenca-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-36",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "sentido-presenca",
+        "version": 1
+      },
+      "to": {
+        "id": "sentido-presenca-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "sentido-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "sentido-presenca-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "conflito-abordagens",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-30",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "conflito-integracao",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-abordagens",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "conflito-evitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-abordagens",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "conflito-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-abordagens",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "interrupcoes-digitais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "notificacao-retomada",
+        "version": 1
+      },
+      "to": {
+        "id": "interrupcoes-digitais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "ideias-divergentes-situadas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "divergencia-abordagens",
+        "version": 1
+      },
+      "to": {
+        "id": "ideias-divergentes-situadas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-humor-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-afiliativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-interesse-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-curiosidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-grupo-centralidade",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-centralidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-eficacia-previa",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-problema-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d175",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-conflito-integracao",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-integracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-cultura-participacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d920",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-pertencimento-situado",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d910",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-estetica-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-julgamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-sentido-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "sentido-busca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-plano-motor",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-rotina-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-habito-motor",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-sono-descritor",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-sono-inicio-manutencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-movimento-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d450",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-ingestao-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-ingestao-alimentar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-enfrentamento-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "cope21-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-trabalho-oportunidade",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d850",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-notificacao-retomada",
+        "version": 1
+      },
+      "to": {
+        "id": "notificacao-retomada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-propostas-divergentes",
+        "version": 1
+      },
+      "to": {
+        "id": "divergencia-abordagens",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-resposta-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-inibicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-previsao-simbolo",
+        "version": 1
+      },
+      "to": {
+        "id": "retorno-previsto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs31-probabilidade-acerto",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "martin-usos-humor-2003",
+      "citation": "Martin et al. (2003). Individual differences in uses of humor and their relation to psychological well-being.",
+      "locator": "https://doi.org/10.1016/S0092-6566(02)00534-2",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "leach-identificacao-2008",
+      "citation": "Leach et al. (2008). Group-level self-definition and self-investment: A hierarchical multicomponent model of in-group identification.",
+      "locator": "https://doi.org/10.1037/0022-3514.95.1.144",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "bandura-autoeficacia-1977",
+      "citation": "Bandura (1977). Self-efficacy: Toward a unifying theory of behavioral change.",
+      "locator": "https://doi.org/10.1037/0033-295X.84.2.191",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "leder-apreciacao-2004",
+      "citation": "Leder et al. (2004). A model of aesthetic appreciation and aesthetic judgments.",
+      "locator": "https://doi.org/10.1348/0007126042369811",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "stothart-notificacao-2015",
+      "citation": "Stothart, Mitchum e Yehnert (2015). The attentional cost of receiving a cell phone notification.",
+      "locator": "https://doi.org/10.1037/xhp0000100",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "steger-sentido-2006",
+      "citation": "Steger et al. (2006). The Meaning in Life Questionnaire: Assessing the presence of and search for meaning in life.",
+      "locator": "https://doi.org/10.1037/0022-0167.53.1.80",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "rahim-conflito-1983",
+      "citation": "Rahim (1983). A measure of styles of handling interpersonal conflict.",
+      "locator": "https://doi.org/10.2307/255985",
+      "accessed_on": "2026-12-06"
+    }
+  ]
+}

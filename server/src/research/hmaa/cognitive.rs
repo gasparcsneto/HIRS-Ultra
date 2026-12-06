@@ -66,6 +66,9 @@ pub enum Kind {
     AtualizacaoMemoria,
     TrocaRegra,
     MonitoramentoSequencial,
+    ConflitoSimbolico,
+    PrevisaoComRetorno,
+    ConfiancaLogica,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -159,6 +162,9 @@ pub enum Block {
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
     MonitoramentoSequencial { trials: Vec<Detection> },
+    ConflitoSimbolico { trials: Vec<Detection> },
+    PrevisaoComRetorno { trials: Vec<Detection> },
+    ConfiancaLogica { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -194,6 +200,34 @@ struct Summary {
     structure: Option<[VisualCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     conditions: Option<Vec<ConditionResult>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    confidence_accuracy: Option<ConfidenceAccuracy>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ConfidenceAccuracy {
+    stated: usize,
+    missing_among_answers: usize,
+    brier: Option<f64>,
+}
+
+fn confidence_accuracy(trials: &[Detection]) -> ConfidenceAccuracy {
+    let mut result = ConfidenceAccuracy::default();
+    let mut sum = 0.;
+    for trial in trials {
+        if let Some(choice) = trial.response {
+            if let Some(probability) = trial.confidence {
+                let probability = (f64::from(probability) * 20. + 30.) / 100.;
+                let correct = f64::from(u8::from(choice == trial.signal_present));
+                sum += (probability - correct).powi(2);
+                result.stated += 1;
+            } else {
+                result.missing_among_answers += 1;
+            }
+        }
+    }
+    result.brier = (result.stated > 0).then(|| sum / result.stated as f64);
+    result
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -229,6 +263,9 @@ impl Block {
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
             Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
+            Self::ConflitoSimbolico { trials } => (trials, Kind::ConflitoSimbolico),
+            Self::PrevisaoComRetorno { trials } => (trials, Kind::PrevisaoComRetorno),
+            Self::ConfiancaLogica { trials } => (trials, Kind::ConfiancaLogica),
 
             _ => return None,
         };
@@ -405,6 +442,7 @@ impl Submission {
             detection: None,
             structure: None,
             conditions: None,
+            confidence_accuracy: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -485,8 +523,11 @@ impl Submission {
             | Block::ReconhecimentoVerbal { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
-            | Block::MonitoramentoSequencial { .. } => {
-                let (trials, design, _) = self.block.binary().expect("protocolo binário");
+            | Block::MonitoramentoSequencial { .. }
+            | Block::ConflitoSimbolico { .. }
+            | Block::PrevisaoComRetorno { .. }
+            | Block::ConfiancaLogica { .. } => {
+                let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
                     .iter()
@@ -500,6 +541,9 @@ impl Submission {
                     summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
                 }
                 summary.conditions = Some(conditions);
+                if kind == Kind::ConfiancaLogica {
+                    summary.confidence_accuracy = Some(confidence_accuracy(trials));
+                }
             }
         }
         Report {

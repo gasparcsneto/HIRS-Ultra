@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 260)
+        self.assertEqual(len(catalog["plans"]), 263)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -45,10 +45,12 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         manifest = skae.catalog()
         summary = manifest["reconciliation"]
         records = summary["records"]
-        self.assertEqual(summary["distinct_traceable"], 216)
-        self.assertEqual(summary["documented_identities"], 211)
-        self.assertEqual(summary["provisional_identities"], 5)
+        self.assertEqual(summary["distinct_traceable"], 218)
+        self.assertEqual(summary["documented_identities"], 218)
+        self.assertEqual(summary["provisional_identities"], 0)
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
+        self.assertIsNone(records["ota-6575"]["canonical_id"])
+        self.assertEqual(records["ota-3094"]["canonical_id"], "inst-delta-9")
         self.assertEqual(manifest["plans"]["troyer-rich-mmq-2002"]["rights"], "pendente")
         self.assertEqual(records["cerq-short-en-2006"]["parent"], "cerq-en-2001")
         self.assertEqual(records["ota-sea-k-6890"]["parent"], "ota-6890")

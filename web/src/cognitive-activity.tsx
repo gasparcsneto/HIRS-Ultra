@@ -33,6 +33,7 @@ export type ExperimentReport = {
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
     conditions?: { label: string; counts: VisualCounts }[]
+    confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
 }
 
@@ -53,6 +54,10 @@ function hasDetectionTrials(block: Block): block is DetectionBlock {
 
 export function binaryDesign(kind: CognitiveKind) {
   return isBinaryKind(kind) ? designs[kind] : undefined
+}
+
+export function confidenceLabels(kind: CognitiveKind) {
+  return kind === 'confianca_logica' ? ['50%', '70%', '90%'] : ['Baixa', 'Média', 'Alta']
 }
 
 function trialLimit(kind: CognitiveKind) {
@@ -333,6 +338,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit(kind)} />
       <p role="status">{total} de {trialLimit(kind)} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
       {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
+      {kind === 'previsao_com_retorno' && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
+        <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
       {screen.view === 'antecedente' && <p className="cognitive-cue numerical-stimulus" role="status">{screen.shown}</p>}
       {kind === 'escolha_visual' && screen.view === 'escolha' && <>
         <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
@@ -363,9 +370,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </div>
       </>}
       {screen.view === 'confianca' && <>
-        <p>Quanta confiança você tem na resposta?</p>
+        <p>{kind === 'confianca_logica' ? 'Qual a chance de sua resposta estar certa?' : 'Quanta confiança você tem na resposta?'}</p>
         <div className="actions">
-          {['Baixa', 'Média', 'Alta'].map((label, index) => <button type="button" key={label} className="button secondary"
+          {confidenceLabels(kind).map((label, index) => <button type="button" key={label} className="button secondary"
             onClick={() => keep({ ...screen.trial, confidence: index + 1 })}>{label}</button>)}
           <button type="button" className="button secondary" onClick={() => keep(screen.trial)}>Prefiro pular</button>
         </div>

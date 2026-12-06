@@ -460,5 +460,207 @@
     ],
     "preview_step_ms": 650,
     "legend": "Monitoramento visual breve"
+  },
+  "conflito_simbolico": {
+    "labels": [
+      "Pista e símbolos apontam à mesma direção",
+      "Pista e símbolos apontam a direções diferentes"
+    ],
+    "indicator": "hirs31-resposta-conflito",
+    "prompt": "Use apenas a seta da regra. Ela aponta para a esquerda?",
+    "yes": "Esquerda",
+    "no": "Direita",
+    "limit_ms": 4500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Regra ←   Símbolos « « «",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Regra →   Símbolos « « «",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Regra ←   Símbolos » » »",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Regra →   Símbolos » » »",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Regra →   Símbolos « « «",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Regra ←   Símbolos « « «",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Regra →   Símbolos » » »",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Regra ←   Símbolos » » »",
+        "expected": true
+      }
+    ],
+    "legend": "Escolher pela seta da regra"
+  },
+  "previsao_com_retorno": {
+    "labels": [
+      "Caixa A",
+      "Caixa B"
+    ],
+    "indicator": "hirs31-previsao-simbolo",
+    "prompt": "Que figura vai aparecer desta caixa?",
+    "yes": "Círculo",
+    "no": "Quadrado",
+    "limit_ms": 7000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "Caixa B",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Caixa A",
+        "expected": true
+      }
+    ],
+    "legend": "Prever figuras com retorno"
+  },
+  "confianca_logica": {
+    "labels": [
+      "Dois elos",
+      "Três elos"
+    ],
+    "indicator": "hirs31-probabilidade-acerto",
+    "prompt": "A conclusão segue as regras mostradas?",
+    "yes": "Segue",
+    "no": "Não segue",
+    "limit_ms": 12000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "P → Q; Q → R. Partindo de P, pode chegar a R?",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "A → B; B → C; D → C. Partindo de A, pode chegar a D?",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "G → H; G → J. Partindo de H, pode chegar a J?",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "L → M; M → N; N → O. Partindo de L, pode chegar a O?",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "U → V; V → X; X → Z. Partindo de V, pode chegar a Z?",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "D → E; F → E. Partindo de D, pode chegar a F?",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "M → C; C → N. Partindo de M, pode chegar a N?",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "T → H; H → K; P → T. Partindo de T, pode chegar a P?",
+        "expected": false
+      }
+    ],
+    "legend": "Declarar confiança em conclusões"
   }
 }

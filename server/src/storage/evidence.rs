@@ -377,6 +377,12 @@ struct AtlasConvergence {
 }
 
 #[derive(Serialize)]
+struct AtlasMethodGroup {
+    method: String,
+    records: usize,
+}
+
+#[derive(Serialize)]
 struct AtlasEvidence {
     observations: Vec<AtlasObservation>,
     declared_agreement: Vec<AtlasConvergence>,
@@ -384,6 +390,8 @@ struct AtlasEvidence {
     contrary: usize,
     inconclusive: usize,
     missing_context: usize,
+    source_groups: Vec<AtlasMethodGroup>,
+    independence: &'static str,
 }
 
 fn atlas_evidence(
@@ -394,10 +402,15 @@ fn atlas_evidence(
 ) -> AtlasEvidence {
     let current: Vec<_> = current_links(selected, study, consent, links).collect();
     let mut related_by_node = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut records_by_method = BTreeMap::<String, BTreeSet<&str>>::new();
     let observations: Vec<_> = current
         .iter()
         .map(|link| {
             let observation = &link.observation;
+            records_by_method
+                .entry(observation.method.clone())
+                .or_default()
+                .insert(&observation.id);
             if link.direction == "relacionada" {
                 related_by_node
                     .entry((link.node_id.as_str(), link.node_version))
@@ -442,6 +455,14 @@ fn atlas_evidence(
         })
         .collect();
     AtlasEvidence {
+        independence: "nao_estabelecida_pela_proveniencia",
+        source_groups: records_by_method
+            .into_iter()
+            .map(|(method, ids)| AtlasMethodGroup {
+                method,
+                records: ids.len(),
+            })
+            .collect(),
         supporting: observations
             .iter()
             .filter(|row| row.direction == "relacionada")

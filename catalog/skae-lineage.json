@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -844,6 +844,34 @@
     "inst-gilewski-mfq-1990": {
       "label": "Memory Functioning Questionnaire, Gilewski, Zelinski e Schaie",
       "source": "https://doi.org/10.1037/0882-7974.5.4.482"
+    },
+    "inst-ota-18873": {
+      "label": "Personal Reputation Scale",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.18873"
+    },
+    "inst-ota-6590": {
+      "label": "Trierer Inventar zur Lehrevaluation (TRIL)",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6590"
+    },
+    "inst-ota-7774": {
+      "label": "Verb-Interessentest (VIT)",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.7774"
+    },
+    "inst-martin-hsq-en-2003": {
+      "label": "Humor Styles Questionnaire (HSQ), publicação original em inglês",
+      "source": "https://doi.org/10.1016/S0092-6566(02)00534-2"
+    },
+    "inst-steger-mlq-en-2006": {
+      "label": "Meaning in Life Questionnaire (MLQ), publicação original em inglês",
+      "source": "https://doi.org/10.1037/0022-0167.53.1.80"
+    },
+    "inst-rahim-rocii-en-1983": {
+      "label": "Rahim Organizational Conflict Inventory–II (ROCI-II), estudo original",
+      "source": "https://doi.org/10.2307/255985"
+    },
+    "inst-delta-9": {
+      "label": "Delta 9 Scale (DELTA)",
+      "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904"
     }
   },
   "records": {
@@ -2293,6 +2321,54 @@
       "relation": "edicao",
       "source": "https://doi.org/10.1037/0882-7974.5.4.482",
       "note": "Referência primária à forma de autorrelato sobre funcionamento de memória. Direitos, edição brasileira e finalidade digital permanecem em revisão."
+    },
+    "ota-18873": {
+      "canonical_id": "inst-ota-18873",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.18873",
+      "note": "O depósito identifica um instrumento de 26 itens e contém duas formas linguísticas, árabe e inglesa. O estudo de validação e a aptidão para a finalidade candidata ainda não foram confirmados."
+    },
+    "ota-6590": {
+      "canonical_id": "inst-ota-6590",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6590",
+      "note": "O depósito técnico identifica a edição com 42 itens de avaliação de ensino do ponto de vista de estudantes. Registros de subescalas não são identidades autônomas."
+    },
+    "ota-7774": {
+      "canonical_id": "inst-ota-7774",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.7774",
+      "note": "O depósito descreve três variantes Klassisch, Balanciert e IRT do mesmo instrumento de interesses. Conservar as variantes sem tratá-las como instrumentos autônomos."
+    },
+    "ota-6575": {
+      "canonical_id": null,
+      "relation": "familia",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6575",
+      "note": "Documentação de uma coleção de 23 escalas ou conjuntos de itens derivados de vários instrumentos. A coleção permanece consultável e a reconciliação individual das formas permanece aberta."
+    },
+    "martin-hsq-en-2003": {
+      "canonical_id": "inst-martin-hsq-en-2003",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/S0092-6566(02)00534-2",
+      "note": "O artigo primário diferencia quatro usos do humor. Direitos de reprodução, edição brasileira e equivalência digital permanecem em curadoria."
+    },
+    "steger-mlq-en-2006": {
+      "canonical_id": "inst-steger-mlq-en-2006",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/0022-0167.53.1.80",
+      "note": "O estudo original descreve presença e busca de sentido. Não reúne autorização ou revisão da finalidade candidata."
+    },
+    "rahim-rocii-en-1983": {
+      "canonical_id": "inst-rahim-rocii-en-1983",
+      "relation": "edicao",
+      "source": "https://doi.org/10.2307/255985",
+      "note": "O estudo primário diferencia estilos de lidar com conflitos interpessoais. Formas, direitos e aplicações possíveis exigem revisão por edição."
+    },
+    "ota-3094": {
+      "canonical_id": "inst-delta-9",
+      "relation": "edicao",
+      "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904",
+      "note": "Depósito de Knežević, Savić, Kutlešić e Opačić com versões em inglês, alemão e sérvio. O depósito relaciona o estudo DOI 10.1016/j.jrp.2017.06.001. Identidade documentada, sem presumir equivalência das versões ou elegibilidade."
     }
   }
 }

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import minimize
 from scipy.special import betaln, logsumexp
 from scipy.stats import beta, norm
 
@@ -183,10 +184,54 @@ def blind_model_comparison():
                 hazard=hazard, drift_scale=scale, switching_rate=switching, scores=result)
 
 
+def estimated_regimes():
+    dev = (7559, 7573, 7577, 7583)
+    verify = (8609, 8623, 8627, 8629)
+    hazard_grid = (.005, .025, .06, .12, .22, .35)
+    grid = [(lo, hi, h) for lo in (.1, .2, .35, .45) for hi in (.55, .65, .8, .9) for h in hazard_grid]
+
+    def sample(seed, low, high, switching, length):
+        rng = np.random.default_rng(seed)
+        state = np.logical_xor.accumulate(rng.random(length) < switching)
+        truth = np.where(state, high, low)
+        return truth, (rng.random(length) < truth).astype(int)
+
+    def forecast(y, parameters):
+        lo, hi, h = parameters
+        grid = np.array([lo, hi])
+        return filter_grid(y, grid, np.array([[1-h, h], [h, 1-h]]), np.ones(2))[0]
+
+    rows = []
+    for lo, hi, h in ((.2, .8, .06), (.35, .65, .12), (.45, .55, .22)):
+        train = [sample(seed, lo, hi, h, 200)[1] for seed in dev]
+
+        def objective(parameters):
+            return sum(log_loss(y, forecast(y, parameters)) for y in train)
+
+        ordered = sorted(grid, key=objective)
+        fit = minimize(objective, ordered[0], bounds=[(.01, .49), (.51, .99), (.001, .49)])
+        estimates = {"grade": ordered[0], "continuo": fit.x.tolist() if fit.success else None,
+                     "ancoras_anteriores": (.2, .8, .06)}
+        by_seed = []
+        for seed in verify:
+            p, y = sample(seed, lo, hi, h, 200)
+            candidates = {key: forecast(y, params) for key, params in estimates.items() if params is not None}
+            candidates["reinicios"] = dynamic(y, .025)[0]
+            candidates["estacionario"] = dynamic(y, 0)[0]
+            by_seed.append({key: stats(y, p, prediction, None, 40) for key, prediction in candidates.items()})
+        rows.append(dict(planted=[lo, hi, h], fit=estimates, converged=bool(fit.success),
+                         near_grid_minimum=int(sum((objective(x) - objective(ordered[0])) / len(dev) < .002 for x in grid)),
+                         held_out={key: {metric: float(np.mean([r[key][metric] for r in by_seed]))
+                                         for metric in ("log_loss", "brier", "probability_rmse")}
+                                   for key in by_seed[0]}))
+    return dict(development=dev, validation=verify, results=rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("--blind", action="store_true", help="inclui competição sem o rótulo do cenário no ajuste")
+    parser.add_argument("--unknown-regimes", action="store_true", help="estima as emissões e a transição no conjunto de desenvolvimento")
     args = parser.parse_args()
     data = json.loads(args.report.read_text())["cognitive_processes"]
     if data["evidence"] != "simulacao_exclusiva":
@@ -194,6 +239,8 @@ def main():
     result = dict(max_abs_reference_error=reference(data["change_detection"]), recovery=recovery())
     if args.blind:
         result["blind_model_comparison"] = blind_model_comparison()
+    if args.unknown_regimes:
+        result["estimated_regimes"] = estimated_regimes()
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
 
 

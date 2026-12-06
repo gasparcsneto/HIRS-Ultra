@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Paired synthetic validation on fixed, content-balanced forms. No participant inputs."""
 
+import argparse
 import json
 
 import numpy as np
@@ -27,7 +28,7 @@ def shared_likelihood(response, probabilities):
                      + LOG_WEIGHTS[:, None, None], axis=0)
 
 
-def beliefs(response, discrimination, difficulty, anchor=None):
+def beliefs(response, discrimination, difficulty, anchor=None, bridge_noise=None):
     # Likelihoods over the common theta grid at all shift quadrature nodes.
     p = expit(discrimination * (GRID[None, :, None] - difficulty - SHIFTS[:, None, None]))
     baseline = float_log_likelihood(response, p[len(SHIFTS) // 2])
@@ -55,6 +56,17 @@ def beliefs(response, discrimination, difficulty, anchor=None):
             biased_shifts = shifts + 0.8 * error
             biased = expit(discrimination * (GRID[None, :, None] - difficulty - biased_shifts[:, None, None]))
             models["ancora_vies_" + suffix] = shared_likelihood(response, biased) + BROAD
+            if bridge_noise is not None:
+                # In 16 independent pairs the observed contrast has SD .30.
+                # The bridge estimates the transfer error against a matched scale.
+                raw_anchor = anchor + error
+                offset_estimate = error + bridge_noise
+                variance = .20**2 + .30**2 / 16
+                posterior_variance = 1 / (1 / .40**2 + 1 / variance)
+                matched = posterior_variance / variance * (raw_anchor - offset_estimate)
+                nodes = matched + np.sqrt(2 * posterior_variance) * POINTS
+                p = expit(discrimination * (GRID[None, :, None] - difficulty - nodes[:, None, None]))
+                models["ponte_" + suffix] = shared_likelihood(response, p) + BROAD
     return models
 
 
@@ -77,7 +89,7 @@ def summaries(theta, log_mass, information, sensitivity=0):
     ))
 
 
-def run(seed, population, perturbation, n=600):
+def run(seed, population, perturbation, n=600, bridge=False):
     # Preserve the three established streams and add independent calibration noise.
     ability_rng, item_rng, response_rng, calibration_rng = (
         np.random.default_rng(stream) for stream in np.random.SeedSequence(seed).spawn(4)
@@ -93,6 +105,8 @@ def run(seed, population, perturbation, n=600):
     else:
         perturb = 0
     anchor = float(perturb + calibration_rng.normal(0, .20)) if perturbation == "deslocamento_compartilhado" else None
+    bridge_noise = (np.random.default_rng(np.random.SeedSequence(seed).spawn(5)[4]).normal(0, .30 / np.sqrt(16))
+                    if bridge and anchor is not None else None)
     p = expit(discrimination * (theta[:, None] - difficulty - perturb))
     response = (response_rng.uniform(size=p.shape) < p).astype(float)
     panel_order = np.stack([item_rng.permutation(16), item_rng.permutation(16) + 16])
@@ -105,7 +119,7 @@ def run(seed, population, perturbation, n=600):
             item = panel_order[:, (np.arange(length // 2) + 4 * panel) % 16].ravel()
             selected[np.ix_(rows, item)] = True
             info = ((discrimination[item] ** 2) * p[np.ix_(rows, item)] * (1 - p[np.ix_(rows, item)])).sum(axis=1)
-            result = beliefs(response[np.ix_(rows, item)], discrimination[item], difficulty[item], anchor)
+            result = beliefs(response[np.ix_(rows, item)], discrimination[item], difficulty[item], anchor, bridge_noise)
             for method, log_mass in result.items():
                 results.setdefault(method, np.empty((n, 5)))[rows] = summaries(theta[rows], log_mass, info)
             for suffix in ("positivo", "negativo"):
@@ -135,13 +149,16 @@ def aggregate(blocks):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bridge", action="store_true", help="acrescenta calibração por contraste externo")
+    args = parser.parse_args()
     groups = []
     for phase, seeds in SEEDS.items():
         for population in ("normal", "t4"):
             for perturbation in PERTURBATIONS:
                 blocks = {length: [] for length in LENGTHS}
                 for seed in seeds:
-                    for length, theta, results, exposure in run(seed, population, perturbation):
+                    for length, theta, results, exposure in run(seed, population, perturbation, bridge=args.bridge):
                         blocks[length].append((theta, results, exposure))
                 groups.extend(dict(phase=phase, population=population, perturbation=perturbation,
                                    length=length, **aggregate(rows)) for length, rows in blocks.items())

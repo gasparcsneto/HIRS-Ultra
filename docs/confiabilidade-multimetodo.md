@@ -1,0 +1,155 @@
+# Cobertura operacional e confiabilidade multimétodo
+
+## Atlas 0.25.0
+
+O lote versionado acrescenta descritores sobre humor, identificação
+grupal, autoeficácia situada, apreciação estética, busca de sentido,
+divergências interpessoais, interrupções digitais e geração de
+alternativas. Referências, definições, métodos, janelas de observação e
+limitações acompanham os novos relacionamentos. Os 18 macrodomínios
+sem atividade na versão anterior ganharam ao menos um vínculo
+descritivo. Essa cobertura nominal por macrodomínio ainda pode
+representar uma única ocasião ou um único método.
+
+| Medida | 0.24.0 | 0.25.0 | Marco intermediário |
+| --- | ---: | ---: | ---: |
+| Macrodomínios | 50 | 50 | 50 |
+| Subdomínios | 215 | 223 | 250 |
+| Características candidatas | 1.035 | 1.056 | 1.200 |
+| Indicadores candidatos | 428 | 450 | 500 |
+| Elementos distintos | 1.728 | 1.779 | — |
+| Elementos com indicador diretamente ligado | 412 | 429 | 600 |
+| Elementos com atividade associada | 172 | 214 | 250 |
+| Elementos com associação experimental | 28 | 34 | — |
+| Elementos com associação a experimento automatizado | 22 | 28 | — |
+| Elementos com validade confirmada por edição no SIRE | 0 | 0 | — |
+| Macrodomínios sem atividade associada | 18 | 0 | 0 |
+
+A cobertura operacional inclui 208 classes de atividade com
+indicadores da taxonomia de uso do tempo. Em capacidades cognitivas,
+53 de 108 registros têm indicador direto, 27 têm atividade e 11
+têm vínculo com automação. Contagens de catálogo e vínculos não
+estimam precisão, confiabilidade e validade de medidas individuais.
+A tabela original 0.24.0 está preservada. Use
+`python3 scripts/audit_scientific_coverage.py FUNDACAO.json`
+sobre a resposta autenticada de uma instância sintética para
+reproduzir o CSV. [CSV 0.25.0](auditoria-cobertura-atlas-0.25.0.csv) · [Lote científico](../catalog/sources/hio-multimetodo.tsv)
+
+## Protocolos e Atlas individual
+
+A biblioteca inclui 119 protocolos, dos quais 106 originais
+(92 roteiros e 14 experimentos automatizados) e 13 externos. A
+produção divergente segue um roteiro livre com contexto,
+restrições, alternativas e justificativas. Para automação dessa
+atividade, ainda seria necessário um desenho que preserve
+respostas abertas e critérios de avaliação auditáveis.
+
+Os três experimentos novos são escolha de direção sob conflito
+simbólico, previsão com retorno e confiança em decisões lógicas.
+A escolha com conflito mede respostas em condições congruentes e
+incongruentes nesta sequência. Cancelamento motor pede desenho
+próprio. A previsão registra previsão, condição, omissão, confiança
+e retorno apresentado depois da resposta. A frequência é fixa
+nesta edição, com oito tentativas por caixa e proporções 6/8 e 2/8
+de círculos. No experimento lógico, 50%, 70% e 90% são probabilidades
+de acerto declaradas. A média do erro quadrático, ou Brier, usa
+somente respostas com probabilidade. Respostas sem confiança e
+omissões ficam em contagens próprias. Nenhuma dessas tarefas
+estima um traço ou fornece uma avaliação clínica.
+
+O Atlas agrupa registros distintos por tipo, mantendo as direções
+declaradas, a revisão da ontologia e as restrições de consentimento.
+Uma modalidade repetida torna visível a possibilidade de origem
+comum. Modalidades diferentes podem compartilhar pessoa, ambiente,
+informação e instrumento. A independência permanece indeterminada
+pelos metadados disponíveis. O sistema se abstém de confirmar
+características por concordância. Os cinco níveis e as seis
+perspectivas continuam independentes. [Fundamento MTMM](https://doi.org/10.1037/h0046016)
+
+## Experimento sintético MTMM
+
+O ensaio tem dois traços em escala unitária, dois métodos com um
+fator de erro comum e uma referência externa somente na amostra
+pareada. As cargas e a covariância residuais são conhecidas por
+desenho. O ajuste usa mínimos quadrados generalizados. A solução
+com Cholesky e pseudoinversa SVD reproduziu os pesos da solução
+por sistema linear com tolerância de 10⁻¹². A referência mede
+os mesmos dois componentes, com variância conhecida. O contraste
+pareado ajusta o deslocamento e propaga a variância de calibração.
+O limite de sensibilidade de 0,20 vale somente sob a hipótese
+de que o erro residual de transferência esteja dentro do limite.
+
+Na validação independente de 4.800 réplicas por cenário com 64
+pares, presumir independência rendeu 82,3% e 83,3% de cobertura
+nominal de 90% sem viés. Usar a covariância conhecida elevou
+a cobertura para 89,6% e 89,3%. Sob viés comum aos dois métodos,
+a cobertura com covariância conhecida caiu a 71,3% e 71,8%.
+O contraste externo compatível recuperou 89,7% e 89,9%.
+Quando a referência externa sofreu o mesmo viés, as coberturas
+do contraste ficaram em 72,0% e 72,1%. O teste acusou
+incompatibilidade em 5,0% das réplicas desse caso, a mesma taxa
+observada sob compatibilidade. O limite de sensibilidade
+produziu 94,9% e 97,2%, com aumento de 0,40 na largura. O resultado
+ilustra identificação parcial e justifica a abstenção sem
+referência comparável. Nenhum modelo de erros foi estimado para
+registros de participantes. [Ensaio e reprodução](../scripts/compare_atlas_research.py)
+
+## Regimes cognitivos e CAT/MCAT
+
+O filtro Beta–Bernoulli continuou equivalente à referência
+independente em SciPy, com divergência máxima de 6,66 × 10⁻¹⁶.
+Os resultados do demonstrador HPCL mantiveram igualdade no
+JSON comparado. O novo ensaio de regimes separa quatro sementes
+de ajuste de quatro sementes de validação. Com emissões
+geradoras 0,20 e 0,80 e transição 0,06, a grade recuperou os
+três valores. Com emissões 0,45 e 0,55 e transição 0,22, a
+solução contínua atribuiu taxa 0,003 apesar de convergir
+numericamente. Nesse caso, o modelo estacionário obteve RMSE
+0,074, e o contínuo, 0,103. A ordem e a separação das duas emissões
+em torno de 0,50 foram fixadas pelo desenho. Recuperação fraca em
+emissões próximas impede interpretar a mudança individual.
+[Comparação de reinícios, deriva e regimes](../scripts/compare_dynamic_learning.py)
+
+CAT/MCAT conserva os resultados anteriores. No braço t4 com
+16 itens e viés de transferência de −0,20, ampliar o intervalo
+elevou a cobertura da cauda superior de 75,5% a 83,0% com RMSE
+0,865 e largura 2,479. Acrescentar um contraste externo
+independente em 16 pares resultou em 80,2% na mesma cauda,
+largura 2,077, viés −0,368 e RMSE 0,780. A cobertura marginal
+subiu a 90,1%, com exposição máxima de 50% e a informação
+preservada pelo pareamento. A cauda inclui 106 observações
+sintéticas e permanece abaixo do alvo. O custo de 16 pares
+pertence à calibração externa. Preservam-se os conjuntos e
+bloqueios de aplicação. [Comparação por cauda](../scripts/compare_tail_calibration.py)
+
+Os três ensaios são reproduzíveis em NumPy e SciPy usando
+`compare_atlas_research.py --multimethod SAIDA` com as
+entradas sintéticas indicadas pelo utilitário,
+`compare_dynamic_learning.py HPCL.json --unknown-regimes`
+e `compare_tail_calibration.py --bridge`. HGF, LBA, modelos
+de corrida, IRT temporal, ESEM, MIRT plenamente bayesiana e
+MTMM com cargas e erros desconhecidos permanecem investigações.
+
+## Curadoria e operação
+
+O SKAE reúne 218 identidades instrumentais documentadas.
+A curadoria resolveu as cinco provisórias com quatro vínculos
+a instrumentos documentados e uma correção de coleção (SD:PZVS).
+Somaram-se HSQ, MLQ e ROCI-II com seus estudos primários.
+O depósito VIT preserva a identificação das três variantes
+como formas do instrumento. A comprovação documental de
+identidade não aprova aplicação. [Linhagem SKAE](../catalog/skae-lineage.json) · [Primeira bateria e decisões humanas](../HUMAN_ACTION_REQUIRED.md)
+
+A prévia autenticada permanece no SHA do PR #27,
+`1b19ef39aaa82bb8b7fc5f3eabd48ebdbf03cc68`, com armazenamento
+sintético isolado. A candidata consolida os commits experimentais
+para revisão humana. Em cópia sintética Linux, o instalador
+atualizou do Atlas 0.24.0 para 0.25.0. Backup e restauração foram
+verificados na candidata. A reversão iniciou a edição 0.24.0 com
+cópia anterior restaurada em diretório separado. As duas versões
+abriram o esquema SQLCipher 11 e a exportação 1.15.0. Login, sessão,
+proteção de exportação e exclusão, logout e recuperação do acesso
+foram verificados. Na recuperação, o teste aguardou o limite de
+login antes de usar a nova chave. Os testes físicos e a decisão
+sobre proteção administrativa da main dependem do proprietário.
+[Operação privada](alpha-operacao.md) · [Proteção da main](engenharia-ci.md)

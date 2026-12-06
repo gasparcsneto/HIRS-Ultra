@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { binaryDesign, verbalWords, type ExperimentReport } from './cognitive-activity'
+import { binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -182,23 +182,27 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
     {conditions ? <dl>{conditions.map(({ label, counts: condition }) => <div key={label}>
       <dt>{label}</dt>
-      <dd>{condition.correct} respostas esperadas · {condition.errors} divergências · {condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
+      <dd>{condition.correct} {draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · {condition.errors} divergências · {condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
     </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
       : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`
       : `${summary.exact} posições em ordem · ${summary.misplaced} posições lembradas fora da ordem`}</p>}
     {reaction && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
       ? 'indisponível' : ms.format(summary.median_correct_latency_ms) + ' ms'}.</p>}
+    {summary.confidence_accuracy && <p>Confiança registrada em {summary.confidence_accuracy.stated} respostas.
+      {' '}{summary.confidence_accuracy.missing_among_answers} respostas sem confiança declarada.
+      {' '}Erro quadrático médio das probabilidades de acerto nesta execução (Brier)
+      {' '}{summary.confidence_accuracy.brier === null ? 'indisponível' : new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(summary.confidence_accuracy.brier)}.</p>}
     <details>
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => <li key={index}>
         {'latency_ms' in trial
           ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
           : 'signal_present' in trial
-            ? `${design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].preview?.join(' / ') ? 'Material apresentado ' + design.trials[index].preview?.join(' / ') + ' · ' : ''}${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu sim' : 'Respondeu não'}`
+            ? `${design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].preview?.join(' / ') ? 'Material apresentado ' + design.trials[index].preview?.join(' / ') + ' · ' : ''}${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? design.yes : design.no}${draft.block.kind === 'previsao_com_retorno' ? ' · Retorno ' + (trial.signal_present ? 'círculo' : 'quadrado') : ''}`
               : structure
               ? `${visualStimuli[index].focus === 'global' ? 'Figura inteira' : 'Símbolos pequenos'} · Forma pedida ${trial.signal_present ? 'cruz' : 'quadrado'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu cruz' : 'Respondeu quadrado'}`
-              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · Exposição anterior ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : ['baixa', 'média', 'alta'][trial.confidence - 1]}`
+              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · Exposição anterior ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : confidenceLabels(draft.block.kind)[trial.confidence - 1]}`
           : 'recall_ms' in trial
             ? `Palavras ${trial.target.map((i) => verbalWords[i]).join(', ')} · Resposta ${trial.choice.map((i) => verbalWords[i]).join(', ')} · Ordem das opções ${trial.option_order.map((i) => verbalWords[i]).join(', ')} · Exposição ${trial.presentation_ms} ms · Seleção ${trial.recall_ms} ms`
           : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}

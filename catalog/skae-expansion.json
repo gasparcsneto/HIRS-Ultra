@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1501,6 +1501,45 @@
       "status": "triagem_bibliografica",
       "kind": "instrumento",
       "language": "en"
+    },
+    {
+      "id": "martin-hsq-en-2003",
+      "title": "Humor Styles Questionnaire (HSQ), publicação original em inglês",
+      "source": "https://doi.org/10.1016/S0092-6566(02)00534-2",
+      "language": "en",
+      "publication_year": 2003,
+      "kind": "instrumento",
+      "construct_ids": [
+        "formas-humor"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "steger-mlq-en-2006",
+      "title": "Meaning in Life Questionnaire (MLQ), publicação original em inglês",
+      "source": "https://doi.org/10.1037/0022-0167.53.1.80",
+      "language": "en",
+      "publication_year": 2006,
+      "kind": "instrumento",
+      "construct_ids": [
+        "sentido-presenca-busca"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "rahim-rocii-en-1983",
+      "title": "Rahim Organizational Conflict Inventory–II (ROCI-II), estudo original",
+      "source": "https://doi.org/10.2307/255985",
+      "language": "en",
+      "publication_year": 1983,
+      "kind": "instrumento",
+      "construct_ids": [
+        "conflito-abordagens"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
     }
   ]
 }

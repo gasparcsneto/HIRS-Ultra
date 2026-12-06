@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -3985,6 +3985,951 @@
           "reason": "A tarefa registra condições versionadas e evidências descritivas.",
           "steps": [],
           "experiment": "monitoramento_sequencial"
+        }
+      }
+    },
+    {
+      "id": "registro_humor_episodio",
+      "title": "Recordar um uso do humor em conversa",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "formas-humor",
+      "protocol": {
+        "atlas_node": "hirs31-humor-episodio",
+        "purpose": "Recordar um uso do humor em conversa",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "A interpretação da intenção e da reação pode ser incompleta.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era a situação sem identificar ninguém?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Descreva a ação humorística com palavras próprias.",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi a reação observável e o que ficou incerto?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_interesse_busca",
+      "title": "Registrar uma busca que nasceu de uma dúvida",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 1,
+      "minutes": 7,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "sses-abertura",
+      "protocol": {
+        "atlas_node": "hirs31-interesse-busca",
+        "purpose": "Registrar uma busca que nasceu de uma dúvida",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Tempo e recursos disponíveis influenciam se uma busca acontece.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual pergunta surgiu?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual foi a primeira ação de busca?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual pista foi encontrada ou ficou faltando?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_grupo_centralidade",
+      "title": "Explorar a importância de uma pertença",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "identificacao-grupal",
+      "protocol": {
+        "atlas_node": "hirs31-grupo-centralidade",
+        "purpose": "Explorar a importância de uma pertença",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Importância declarada pode mudar com o grupo e a situação.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que tipo de grupo você escolheu, sem identificá-lo?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Narre uma situação em que a pertença foi relevante.",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que outras pertenças estavam presentes ou ausentes na situação?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_eficacia_previa",
+      "title": "Comparar capacidade esperada com uma ação tentada",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "eficacia-situada",
+      "protocol": {
+        "atlas_node": "hirs31-eficacia-previa",
+        "purpose": "Comparar capacidade esperada com uma ação tentada",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Uma ocasião não estabelece competência ou expectativa estável.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que ação específica você pretende tentar e sob quais condições?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Antes de tentar, que parte parece viável e que ajuda pode precisar?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Depois, o que conseguiu fazer e quais condições mudaram?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_problema_criterio",
+      "title": "Comparar duas maneiras de resolver um problema cotidiano",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cif-d1-aplicacao",
+      "protocol": {
+        "atlas_node": "hirs31-problema-criterio",
+        "purpose": "Comparar duas maneiras de resolver um problema cotidiano",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Um relato situado não é avaliação clínica de funcionamento.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual é o objetivo e qual restrição precisa respeitar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais duas alternativas considerou?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como verificou a alternativa tentada ou por que não pôde verificar?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_conflito_integracao",
+      "title": "Reconstruir uma divergência de baixo risco",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "conflito-abordagens",
+      "protocol": {
+        "atlas_node": "hirs31-conflito-integracao",
+        "purpose": "Reconstruir uma divergência de baixo risco",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Reconstrução própria pode omitir perspectivas. Use ficção se preferir.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era o ponto de divergência, sem nomes?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais preocupações foram ditas e quais você apenas supôs?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Foi registrada alguma proposta que atendesse a mais de uma preocupação?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_cultura_participacao",
+      "title": "Registrar uma experiência cultural escolhida",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cif-d9-lazer",
+      "protocol": {
+        "atlas_node": "hirs31-cultura-participacao",
+        "purpose": "Registrar uma experiência cultural escolhida",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Participação depende do acesso e da oportunidade. O relato não representa toda a cultura.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que atividade cultural escolheu?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que parte observou ou realizou e em qual contexto?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que condição facilitou ou limitou sua participação?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_pertencimento_situado",
+      "title": "Descrever participação em uma ocasião comunitária",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cif-d9-comunidade",
+      "protocol": {
+        "atlas_node": "hirs31-pertencimento-situado",
+        "purpose": "Descrever participação em uma ocasião comunitária",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Participação observada não significa que a pessoa se sentiu pertencente.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que tipo de atividade comunitária participou?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que ação sua foi observável?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Separadamente, como descreve a sensação de pertencimento nessa ocasião?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_estetica_episodio",
+      "title": "Explorar uma experiência estética em dois momentos",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "apreciacao-estetica",
+      "protocol": {
+        "atlas_node": "hirs31-estetica-episodio",
+        "purpose": "Explorar uma experiência estética em dois momentos",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Mudanças podem vir do tempo, das expectativas ou do contexto.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Escolha uma obra de acesso autorizado e registre o que primeiro percebeu.",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que comparação ou interpretação surgiu ao observar de novo?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual critério sustentou seu julgamento e o que permaneceu aberto?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_sentido_busca",
+      "title": "Revisitar uma busca pessoal de sentido",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "sentido-presenca-busca",
+      "protocol": {
+        "atlas_node": "hirs31-sentido-busca",
+        "purpose": "Revisitar uma busca pessoal de sentido",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "O relato autobiográfico é situado e pode mudar sem alteração estável de identidade.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que questão de significado decidiu explorar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que ação de exploração fez e em que ocasião?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que mudou na interpretação e o que segue sem resposta?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_plano_motor",
+      "title": "Registrar o planejamento de um movimento cotidiano",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "rdoc-acao-motora",
+      "protocol": {
+        "atlas_node": "hirs31-plano-motor",
+        "purpose": "Registrar o planejamento de um movimento cotidiano",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "O registro não estima destreza, força ou comprometimento.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que ação leve e familiar escolheu?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais passos previu antes de começar?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que sequência realizou e que adaptação fez?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_rotina_sinal",
+      "title": "Acompanhar o sinal que antecede uma rotina",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "rdoc20-habitos",
+      "protocol": {
+        "atlas_node": "hirs31-rotina-sinal",
+        "purpose": "Acompanhar o sinal que antecede uma rotina",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Sequência observada não estabelece automaticidade nem causalidade.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual ação cotidiana e qual sinal você quer acompanhar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Em duas ocasiões, anote se o sinal e a ação ocorreram.",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Houve planejamento deliberado, interrupção ou ausência de oportunidade?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_sono_descritor",
+      "title": "Descrever tentativas de adormecer em noites distintas",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "promis-experiencia-sono",
+      "protocol": {
+        "atlas_node": "hirs31-sono-descritor",
+        "purpose": "Descrever tentativas de adormecer em noites distintas",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Horários lembrados são aproximados. A atividade não diagnostica transtornos do sono.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em quais noites voluntariamente escolhidas tentou adormecer?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que horários consegue registrar ou estimar?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que despertares ou lacunas lembra, com o grau de certeza?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_movimento_contexto",
+      "title": "Registrar condições de um deslocamento a pé habitual",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 1,
+      "minutes": 7,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cif-d4-deslocamento",
+      "protocol": {
+        "atlas_node": "hirs31-movimento-contexto",
+        "purpose": "Registrar condições de um deslocamento a pé habitual",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "A atividade não prescreve exercício nem compara capacidade corporal.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual percurso habitual já faria normalmente?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual tempo aproximado e quais pausas observou?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que condições do trajeto devem acompanhar o registro?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_ingestao_contexto",
+      "title": "Descrever a ocasião de uma refeição voluntária",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "phenx-padroes-ingestao",
+      "protocol": {
+        "atlas_node": "hirs31-ingestao-contexto",
+        "purpose": "Descrever a ocasião de uma refeição voluntária",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "O registro não estima necessidades nutricionais ou consumo habitual.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quando ocorreu a ocasião que deseja registrar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais alimentos ou bebidas consegue descrever sem calcular quantidades?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que itens ficaram desconhecidos ou foram lembrados depois?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_enfrentamento_plano",
+      "title": "Descrever um plano diante de uma dificuldade comum",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cope-breve-estrategias",
+      "protocol": {
+        "atlas_node": "hirs31-enfrentamento-plano",
+        "purpose": "Descrever um plano diante de uma dificuldade comum",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Uma estratégia relatada não demonstra eficácia ou adequação clínica.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual situação de baixo impacto decidiu observar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação foi planejada e o que precisava para fazê-la?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual etapa ocorreu e qual ficou pendente?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_trabalho_oportunidade",
+      "title": "Registrar oportunidades e obstáculos em uma tarefa de trabalho",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cif-participacao-trabalho",
+      "protocol": {
+        "atlas_node": "hirs31-trabalho-oportunidade",
+        "purpose": "Registrar oportunidades e obstáculos em uma tarefa de trabalho",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "O registro descreve uma ocasião e não avalia empregabilidade ou desempenho geral.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que atividade de trabalho escolheu, sem nomes ou dados da organização?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que recurso estava disponível quando tentou a atividade?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual etapa fez e qual barreira observou?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_notificacao_retomada",
+      "title": "Observar uma retomada após aviso de dispositivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "interrupcoes-digitais",
+      "protocol": {
+        "atlas_node": "hirs31-notificacao-retomada",
+        "purpose": "Observar uma retomada após aviso de dispositivo",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "Outras interrupções e a dificuldade da tarefa podem explicar diferenças.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que ação estava realizando antes do aviso, sem guardar o conteúdo da notificação?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quando percebeu o aviso e quando conseguiu retomar?",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que intervalo é observado ou aproximado e que outras condições mudaram?",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registro_propostas_divergentes",
+      "title": "Propor abordagens diferentes para organizar uma troca de livros",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Avance pelas três etapas. Registre o que observou com suas próprias palavras e indique o que ficou incerto.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "ideias-divergentes-situadas",
+      "protocol": {
+        "atlas_node": "hirs31-propostas-divergentes",
+        "purpose": "Propor abordagens diferentes para organizar uma troca de livros",
+        "completion": "Registrar as três etapas ou indicar a informação ausente.",
+        "limitation": "O exercício não mede criatividade geral, originalidade normativa ou produção sob pressão.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual restrição do cenário fictício você escolhe preservar?",
+              "observable": "Condição e objetivo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Escreva três propostas baseadas em princípios diferentes, como encontro de horários ou organização do espaço.",
+              "observable": "Evento ou ação descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Identifique o princípio de cada proposta e uma limitação, mantendo as versões.",
+              "observable": "Verificação, lacuna ou interpretação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflito_simbolico",
+      "title": "Responder à regra com símbolos concorrentes",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Responda à direção da seta ao lado de Regra. Ignore os símbolos ao lado. Você pode declarar confiança em seguida.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "miyake-funcoes",
+      "protocol": {
+        "atlas_node": "hirs31-resposta-conflito",
+        "purpose": "Responder à regra com símbolos concorrentes",
+        "completion": "Salvar todas as tentativas previstas, inclusive omissões.",
+        "limitation": "A escolha entre direções investiga interferência no desenho. Não mede cancelamento motor ou inibição clínica.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [],
+          "experiment": "conflito_simbolico"
+        }
+      }
+    },
+    {
+      "id": "previsao_com_retorno",
+      "title": "Prever o resultado de duas caixas",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Preveja círculo ou quadrado. Após a tentativa, observe o retorno da caixa. A sequência foi fixada para esta edição.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "aprendizagem-retorno-sequencial",
+      "protocol": {
+        "atlas_node": "hirs31-previsao-simbolo",
+        "purpose": "Prever o resultado de duas caixas",
+        "completion": "Salvar todas as tentativas previstas, inclusive omissões.",
+        "limitation": "Os retornos são fixos e as frequências diferem por caixa. A série breve não identifica uma taxa individual de aprendizagem.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [],
+          "experiment": "previsao_com_retorno"
+        }
+      }
+    },
+    {
+      "id": "confianca_logica",
+      "title": "Comparar confiança declarada e respostas lógicas",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Cada seta permite seguir em um sentido. Indique se o caminho existe e declare a probabilidade de estar certo antes da devolutiva.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "fleming-calibracao",
+      "protocol": {
+        "atlas_node": "hirs31-probabilidade-acerto",
+        "purpose": "Comparar confiança declarada e respostas lógicas",
+        "completion": "Salvar todas as tentativas previstas, inclusive omissões.",
+        "limitation": "O erro quadrático descreve as respostas nesta execução. Poucas tentativas e cobertura restrita impedem inferência de calibração estável.",
+        "consent": "Autorizo guardar o registro desta atividade no laboratório cifrado. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Registro descritivo das condições e respostas previstas.",
+          "steps": [],
+          "experiment": "confianca_logica"
         }
       }
     }

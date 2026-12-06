@@ -2,18 +2,27 @@
 
 A finalidade candidata é a investigação descritiva individual, privada, de adultos em português brasileiro. Cada decisão vale para uma edição, população, modalidade e finalidade. Os instrumentos desta fila permanecem bloqueados. Use o SIRE para registrar a situação e o TPAE para manter recibos e pareceres privados. [Matriz SIRE](docs/modelagem-cognitiva-dinamica.md#decisões-para-a-primeira-bateria)
 
+O cotejo confirmou a presença dos 50 marcadores curtos na coluna
+inglesa da forma de 100 de Brockveld e esclareceu a procedência
+da edição portuguesa do WHO-5 disponibilizada em 2024.
+O formulário brasileiro localizado na UFRGS em uma dissertação
+de 2016 apresenta diferenças de redação e ordem. Sua relação com
+o formulário administrado no estudo de 2012 ainda depende de cotejo. Aplique
+os encaminhamentos por responsável antes de propor qualquer
+mudança de elegibilidade. [Cotejo WHO-5, IPIP-50, BFI e ERQ](docs/primeira-bateria-cotejo.md)
+
 | Prioridade e edição | Documentação disponível | Documentação faltante, direitos e equivalência digital | Responsáveis e ação do proprietário |
 | --- | --- | --- | --- |
 | 1 · IPIP Big-Five Factor Markers de **50 itens**, forma pt-BR atribuída a Keila Brockveld por Magalhães (2016) | Artigo com 848 participantes, cinco categorias e aplicação em papel e SurveyMonkey. O diretório IPIP documenta a forma de **100 itens** de Brockveld e separa a de 50 atribuída a Pontarolo. | Formulário exato de 50 usado no estudo, ordem, chave, reversões, regra para faltantes e origem da redação. O domínio público do material-fonte não resolve a situação da redação escolhida. A coleta mista não estabelece equivalência ou precisão individual no HIRS. | **Proprietário** confirma a finalidade e decide se enviará a minuta 1. **Autores e tradutora** identificam a forma e as condições da redação. **Curador e psicometrista** conferem a correspondência. **Psicólogo habilitado** determina o enquadramento. |
 | 2 · **BFI original**, adaptação brasileira publicada on-line em 2022, DOI 10.47626/2237-6089-2021-0458 | Estudo brasileiro e aplicação eletrônica relatada. Família e estudo distintos do BFI-2 e das formas abreviadas. | Edição datada, correspondência entre forma e chave, autorização de reprodução no software e condições de tradução e de adaptação de interface. Rever precisão, validade e comparabilidade digital para esta finalidade. | **Proprietário** designa curador e confirma o canal de recebimento de material controlado. **Titulares** esclarecem direitos. **Psicometrista e psicólogo** revisam qualidade, modalidade e finalidade. Minuta 2 disponível. |
 | 3 · **ERQ de dez itens**, adaptação de Boian, Soares e Lima de 2009 associada ao estudo DOI 10.47626/2237-6089-2020-0015 | Estudo brasileiro sobre estrutura e consistência. A documentação registra coleta on-line. | Identificar a forma aplicada e cotejar reavaliação e supressão, chave, interpretação e precisão. Confirmar autorização de incorporação digital para uso individual e equivalência no HIRS. | **Proprietário** designa psicometrista e psicólogo e decide se solicita esclarecimento de licença pela minuta 2. **Curador, autores e titular** documentam a edição. **Psicólogo habilitado** define o enquadramento. |
-| 4 · **WHO-5**, publicação em língua portuguesa da OMS, código WHO/UCN/MSD/MHE/2024.01 | Publicação portuguesa de 2024, sob CC BY-NC-SA 3.0 IGO conforme a publicação. Estudo brasileiro de edição anterior, DOI 10.1007/s00406-011-0255-x. | Cotejar redação, duração, escala e pontuação entre edições. Revisar o alcance da licença para reprodução, adaptação, atribuição e distribuição do software. Verificar precisão da edição para uso descritivo local. | **Proprietário** decide se prioriza esse cotejo antes dos contatos e designa revisão jurídica e profissional. **Curador** documenta diferenças. **Psicólogo habilitado** delibera sobre a finalidade. Consultar o titular se a documentação pública deixar dúvida substantiva. |
+| 4 · **WHO-5**, publicação em língua portuguesa da OMS, código WHO/UCN/MSD/MHE/2024.01 | Publicação portuguesa de 2024 com formulário anterior creditado ao centro dinamarquês. A edição inglesa da OMS informa CC BY-NC-SA 3.0 IGO. Estudo brasileiro de edição anterior, DOI 10.1007/s00406-011-0255-x. | Obter a forma brasileira exata para finalizar o cotejo de instruções, redação e rótulos intermediários. Revisar a licença por artefato para reprodução, adaptação e distribuição do software. Verificar precisão da edição para uso descritivo local. | **Proprietário** decide se prioriza esse cotejo antes dos contatos e designa revisão jurídica e profissional. **Curador** documenta diferenças. **Psicólogo habilitado** delibera sobre a finalidade. Consultar o titular se a documentação pública deixar dúvida substantiva. |
 
 [Estudo IPIP](https://doi.org/10.15689/ap.2016.1503.08) · [Permissões IPIP](https://ipip.ori.org/newPermission.htm) · [Diretório IPIP](https://ipip.ori.org/newItemTranslations.htm) · [Estudo BFI](https://doi.org/10.47626/2237-6089-2021-0458) · [Estudo ERQ](https://doi.org/10.47626/2237-6089-2020-0015) · [Publicação OMS](https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01)
 
 ## Ordem de trabalho e responsabilidades
 
-1. O proprietário designa os responsáveis, confirma a finalidade descritiva local e identifica onde guardar documentos privados. Priorize o cotejo IPIP de 50 itens em paralelo ao cotejo documental do WHO-5. O proprietário decide cada envio. As duas minutas abaixo aguardam revisão e autorização.
+1. O proprietário designa os responsáveis, confirma a finalidade descritiva local e identifica onde guardar documentos privados. Em paralelo, encaminha ao curador a obtenção da forma brasileira do WHO-5 e decide se autoriza a consulta sobre o formulário de 50 itens do IPIP. Cada envio depende de decisão própria.
 2. O agente pode conferir identificadores, fontes públicas, licenças publicadas, diferenças documentadas, duplicidades de edição e regras implementadas. Pode comparar a interface com as regras autorizadas e executar testes sintéticos de chave, reversões e faltantes. A identificação do formulário aplicado depende da documentação do autor ou de fonte equivalente.
 3. Titulares delimitam reprodução, tradução, apresentação digital e distribuição. Psicometristas e pesquisadores avaliam erros de medida, validade e equivalência. Psicólogo habilitado documenta o enquadramento, as restrições no Brasil e eventual necessidade de participação profissional. Consulta pública isolada ao SATEPSI não resolve o enquadramento. [CFP/SATEPSI](https://satepsi.cfp.org.br/faq.cfm) · [Aplicação informatizada e on-line](https://site.cfp.org.br/cfp-orienta-psicologas-sobre-o-uso-de-testes-psicologicos-nas-modalidades-informatizada-e-online/)
 
@@ -34,6 +43,10 @@ A finalidade candidata é a investigação descritiva individual, privada, de ad
 **2 · Direitos de edição brasileira para administração digital privada**
 
 > Prezada equipe, estamos avaliando a edição [nome, ano e DOI] para eventual uso descritivo individual em software local, com acesso privado. Podem indicar a forma oficial e esclarecer os termos de reprodução no software, administração digital, ajustes de interface e distribuição de código sem itens? Se outra pessoa detiver esses direitos, agradecemos a indicação do canal competente. Obrigado, [nome e vínculo].
+
+**3 · WHO-5 brasileiro e condições de apresentação**
+
+> Prezada equipe, estamos identificando o formulário utilizado no estudo DOI 10.1007/s00406-011-0255-x. Podem indicar uma cópia autorizada com instruções, rótulos e pontuação, ou informar o acervo que a mantém? Para uma eventual aplicação privada e descritiva em software local, podem também indicar a quem cabe esclarecer os direitos sobre a redação brasileira? Buscamos somente documentação de edição, sem dados de participantes. Obrigado, [nome e vínculo].
 
 ## Dependências operacionais do proprietário
 
