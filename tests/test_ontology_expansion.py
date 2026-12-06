@@ -12,8 +12,11 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def integration_base(self, catalog):
+        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-integrated-batch.json"))
+
     def process_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-processes-batch.json"))
+        return preceding(self.integration_base(catalog), review.load(catalog / "ontology-processes-batch.json"))
 
     def test_imports_stable_source_hierarchy_and_ignores_occupational_rank_artifacts(self):
         base = review.load(review.ROOT / "catalog/ontology.json")
@@ -80,7 +83,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(built, batch)
         self.assertEqual(review.expand_batch(base, built), release)
         guides = review.load(catalog / "ontology-observation-guides.json")
-        self.assertEqual(guides["ontology_release"], "0.18.0")
+        self.assertEqual(guides["ontology_release"], "0.19.0")
         self.assertTrue({n["id"] for n in batch["nodes"] if n["kind"] == "indicador"} <= guides["indicators"].keys())
         for item in guides["indicators"].values():
             self.assertEqual(set(item), {"method", "context", "window", "limitation"})
@@ -112,14 +115,23 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(prior, batch), release)
         review.assess(prior, release)
         mapping = classes.overrides(curated)
-        current = review.load(catalog / "ontology.json")
+        current = self.integration_base(catalog)
         sheet = catalog / "sources/hio-processos.tsv"
         extension = review.load(catalog / "ontology-processes-batch.json")
         self.assertEqual(classes.batch(release, sheet, review.load(catalog / "sources/hio-processos-fontes.json"), current["release"]), extension)
         self.assertEqual(review.expand_batch(release, extension), current)
         review.assess(release, current)
         mapping.update(classes.overrides(sheet))
-        classified = classes.manifest(current, mapping)
+        latest = review.load(catalog / "ontology.json")
+        integrated = review.load(catalog / "ontology-integrated-batch.json")
+        integrated_sheet = catalog / "sources/hio-integrado.tsv"
+        self.assertEqual(classes.batch(current, integrated_sheet,
+                         review.load(catalog / "sources/hio-integrado-fontes.json"), latest["release"]), integrated)
+        self.assertEqual(review.expand_batch(current, integrated), latest)
+        review.assess(current, latest)
+        self.assertEqual(sum(node["kind"] == "subdominio" for node in latest["nodes"]), 200)
+        mapping.update(classes.overrides(integrated_sheet))
+        classified = classes.manifest(latest, mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
@@ -127,7 +139,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
-            classes.manifest(current, mapping)
+            classes.manifest(latest, mapping)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

@@ -7,7 +7,7 @@ interface Review {
   sire_version: string
   reviewed_on: string
   records: {
-    candidate: { id: string; name: string; source: string; rights_source: string; note: string; construct_ids: string[] }
+    candidate: { id: string; name: string; source: string; rights_source: string; note: string; construct_ids: string[]; rights: string; edition_match: string; scoring: string; validation: string; regulatory: string }
     steps: { role: string; rule_version: string; findings: string[] }[]
     decision: 'bloqueado' | 'aguarda_revisao_humana'
     dossier: {
@@ -46,10 +46,32 @@ const fieldLabels: Record<string, string> = {
   digital_equivalence: 'Equivalência digital', psychologist: 'Participação profissional',
 }
 
+const decisions = {
+  rights: 'Direitos e reprodução', edition: 'Edição e correspondência documental',
+  evidence: 'Evidência e pontuação', digital: 'Modalidade digital', professional: 'Enquadramento profissional',
+} as const
+type Decision = keyof typeof decisions
+
+function pending(record: Review['records'][number], category: Decision) {
+  const candidate = record.candidate
+  const fields = record.dossier?.fields
+  const unresolved = (key: string) => !fields || !['confirmado', 'nao_aplicavel'].includes(fields[key]?.status)
+  switch (category) {
+    case 'rights': return candidate.rights !== 'confirmado' || unresolved('reproduction')
+    case 'edition': return candidate.edition_match !== 'confirmado' || unresolved('pt_br')
+    case 'evidence': return candidate.validation !== 'confirmado' || candidate.scoring !== 'confirmado'
+      || ['validity', 'reliability', 'scoring', 'population_norms'].some(unresolved)
+    case 'digital': return unresolved('digital_equivalence')
+    case 'professional': return candidate.regulatory !== 'confirmado'
+      || ['application', 'brazilian_regulation', 'psychologist'].some(unresolved)
+  }
+}
+
 export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes'] }) {
   const [report, setReport] = useState<Review>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [decisionFilter, setDecisionFilter] = useState<Decision | ''>('')
   async function review() {
     setBusy(true)
     setError('')
@@ -57,6 +79,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     catch (failure) { setError(failure instanceof Error ? failure.message : 'Curadoria indisponível.') }
     finally { setBusy(false) }
   }
+  const rows = report?.records.filter((record) => !decisionFilter || pending(record, decisionFilter))
   return <section className="history">
     <h2>Curadoria de instrumentos · SIRE</h2>
     <p>Agentes locais aplicam critérios de proveniência, método, conformidade e revisão crítica às fichas públicas.</p>
@@ -65,9 +88,20 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     {error && <p role="alert" className="alert">{error}</p>}
     {report && <>
       <p>SIRE {report.sire_version} · Catálogo {report.version} · Revisão {report.reviewed_on}</p>
-      {report.records.map(({ candidate, steps, decision, dossier }) => <details className="card panel" key={candidate.id}>
+      <div className="digital-fields">
+        <label>Fila de decisões humanas<select value={decisionFilter} onChange={(event) => setDecisionFilter(event.target.value as Decision | '')}>
+          <option value="">Todos os dossiês</option>
+          {Object.entries(decisions).map(([key, label]) =>
+            <option value={key} key={key}>{label} · {report.records.filter((row) => pending(row, key as Decision)).length}</option>)}
+        </select></label>
+      </div>
+      {rows?.length === 0 && <p>Nenhum dossiê com esta pendência.</p>}
+      {rows?.map((record) => {
+        const { candidate, steps, decision, dossier } = record
+        return <details className="card panel" key={candidate.id}>
         <summary>{candidate.name}</summary>
         <p>{candidate.note}</p>
+        <p>Decisões pendentes · {Object.entries(decisions).filter(([key]) => pending(record, key as Decision)).map(([, label]) => label).join(' · ') || 'Revisão humana final'}.</p>
         {candidate.construct_ids.length > 0 && <p>Construtos candidatos no Atlas. {candidate.construct_ids.map((id) =>
           nodes.find((node) => node.id === id)?.label ?? id).join(' · ')}</p>}
         <p><a href={candidate.source}>Fonte científica</a> · <a href={candidate.rights_source}>Condições de uso</a></p>
@@ -85,7 +119,7 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
         <ul>{steps.map((step) => <li key={step.role}>
           {roles[step.role] ?? step.role} v{step.rule_version} · {step.findings.map((code) => findings[code] ?? code).join(' · ') || 'Sem pendências neste passo'}
         </li>)}</ul>
-      </details>)}
+      </details>})}
     </>}
   </section>
 }

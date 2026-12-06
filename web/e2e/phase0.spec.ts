@@ -250,6 +250,7 @@ test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
   await page.goto('/')
   await visit(page, 'Registro de instrumentos')
   await page.getByRole('button', { name: 'Consultar revisão de curadoria' }).click()
+  await page.getByLabel('Fila de decisões humanas').selectOption('digital')
   const hexaco = page.getByText('HEXACO-PI-R · 60 itens', { exact: true })
   const record = page.locator('details').filter({ has: hexaco })
   await hexaco.click()
@@ -490,6 +491,17 @@ test('mantém o laboratório multidimensional utilizável em três larguras', as
   await verifyWidths(page, async () => {
     expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
   })
+  const optimizationLabel = page.getByText('Reserva de cotas e fronteira de Pareto', { exact: true })
+  await optimizationLabel.click()
+  const optimization = page.locator('details').filter({ has: optimizationLabel }).last()
+  const bank = optimization.getByText('Banco de referência · semente 37', { exact: true })
+  await bank.click()
+  const robust = optimization.locator('details').filter({
+    has: page.getByText('Banco de referência · semente 37', { exact: true }),
+  }).last()
+  await expect(robust.getByText('14 itens', { exact: true })).toBeVisible()
+  await expect(robust.getByText(/pelo menos 34 itens por eixo/)).toBeVisible()
+  await verifyWidths(page, async () => { await expect(robust).toBeVisible() })
   const label = page.getByText('Normal correlacionada · banco distribuído · semente 80015 · 19 pontos por eixo', { exact: true })
   const scenario = page.locator('details').filter({ has: label })
   await label.click()
@@ -710,4 +722,67 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   const evidence = await (await request.get('/api/personal/evidence/hirs24-deteccao-resposta')).json()
   expect(evidence.links).toEqual([])
+})
+
+test('integra a tarefa original de palavras às seis perspectivas do Atlas', async ({ page, request, baseURL }) => {
+  test.setTimeout(65_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
+  })
+  await page.goto('/#atlas?caracteristica=verbal-serie&perspectiva=processual')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await page.getByRole('link', { name: 'Recuperar três palavras em ordem' }).click()
+  const protocol = page.locator('details.panel').filter({ has: page.locator('summary', { hasText: 'Recuperar três palavras em ordem' }) })
+  await expect(protocol.getByText('Critério de conclusão')).toBeVisible()
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('baddeley-manutencao-verbal')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  for (let i = 0; i < 4; i++) {
+    await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    for (const word of ['ponte', 'nuvem', 'vela']) {
+      await experiment.getByRole('button', { name: word, exact: true }).click()
+    }
+    if (i === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 4 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.summary.exact).toBe(12)
+  expect(entry.experiment.draft.block.trials[0].option_order).toHaveLength(9)
+  await page.goto('/#atlas?caracteristica=verbal-serie')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const view = page.getByLabel('Perspectiva científica')
+  for (const [id, title] of [
+    ['estrutural', 'Estrutural'], ['processual', 'Processual'], ['comportamental', 'Comportamental'],
+    ['contextual', 'Contextual'], ['temporal', 'Temporal'], ['integrativa', 'Integrativa'],
+  ]) {
+    await view.selectOption(id)
+    await expect(page.getByRole('region', { name: title, exact: true })).toBeVisible()
+  }
+  await view.selectOption('comportamental')
+  const section = page.getByRole('region', { name: 'Comportamental', exact: true })
+  await expect(section.getByText(/Experimento original · Caderno ou entrevista/)).toBeVisible()
+  await verifyWidths(page, async () => { await expect(section).toBeVisible() })
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  const dossier = await (await request.get('/api/personal/evidence/verbal-serie')).json()
+  expect(dossier.atlas_evidence.observations).toEqual([])
 })

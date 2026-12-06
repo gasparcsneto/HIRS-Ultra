@@ -1238,6 +1238,15 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
     assert_eq!(dossier["links"].as_array().unwrap().len(), 1);
     assert_eq!(dossier["links"][0]["direction"], "contraria");
+    assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "observacao_descritiva"
+    );
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["context"],
+        "estudo"
+    );
     let (_, coverage) = local(
         &router,
         Method::GET,
@@ -1282,6 +1291,7 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
     assert_eq!(dossier["links"], json!([]));
     assert_eq!(dossier["available"], json!([]));
+    assert_eq!(dossier["atlas_evidence"]["observations"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(export["evidence_links"], json!([]));
     assert!(export["digital_sources"][0]["mattr20"].is_null());
@@ -1446,7 +1456,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 38);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 50);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -1813,7 +1823,7 @@ async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion
     assert_eq!(revoked["report"]["observed_nodes"], 0);
     assert_eq!(revoked["report"]["reused"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
-    assert_eq!(export["schema_version"], "1.14.0");
+    assert_eq!(export["schema_version"], "1.15.0");
     assert!(
         !export["assessment"]
             .to_string()
@@ -2466,6 +2476,11 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
     let route = "/api/personal/evidence/hirs23-memoria-ordem";
     let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
     assert_eq!(dossier["links"][0]["direction"], "inconclusiva");
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
     assert!(!dossier.to_string().contains("presentation_ms"));
     let (_, exported) = local(&router, Method::GET, "/api/export", Value::Null).await;
     let entry = &exported["personal_research"]["entries"][0];

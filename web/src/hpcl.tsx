@@ -4,6 +4,10 @@ import { api } from './api'
 type Diffusion = { drift: number; half_boundary: number; nondecision_seconds: number }
 interface Report {
   cognitive_processes: {
+    bayesian_regimes: { seed: number; generated_rate: number; anchored_emissions: [number, number]; training: number; held_out: number
+      fit: { estimated_rate: number; interval_90: [number, number]; prior_shift: number; grid_shift: number
+        choice_brier: number; stationary_brier: number; log_duration_rmse: number | null; baseline_duration_rmse: number } | null }[]
+
     diffusion: { seed: number; generated: Diffusion; estimated: Diffusion | null; training: { observations: number }
       held_out: number; predictive_interval_90_coverage: number | null; time_crps_seconds: number | null; empirical_train_crps_seconds: number; abstention: string | null }[]
     detection: { seed: number; generated: { d_prime: number; criterion: number }; estimate: { d_prime: number; criterion: number } | null
@@ -98,6 +102,19 @@ export function PsychometricLab() {
           Semente {row.seed} · Taxa gerada {show(row.generated_alpha)} · Taxa estimada {show(row.fitted_alpha)} ·
           Grade grossa {show(row.coarse_grid_alpha)} · Perda logarítmica do ajuste {show(row.delta_log_loss)} ·
           Referência beta estacionária {show(row.stationary_bayes_log_loss)} · Referência constante {show(row.constant_log_loss)}
+        </li>)}</ul>
+      </details>
+      <details>
+        <summary>Aprendizagem bayesiana em dois regimes</summary>
+        <p>Simulação com emissões ancoradas. A distribuição da transição é ajustada no treino e propagada para previsões de escolha e duração.</p>
+        <ul>{report.cognitive_processes.bayesian_regimes.map((row) => <li key={row.seed + ':' + row.generated_rate + ':' + row.anchored_emissions.join(':')}>
+          Semente {row.seed} · {row.training} no treino e {row.held_out} na avaliação · Taxa geradora {show(row.generated_rate)} ·
+          {row.fit ? <>
+            {' '}Taxa média {show(row.fit.estimated_rate)} · Intervalo de 90% {row.fit.interval_90.map(show).join(' a ')}
+            {' · Mudança com prior '}{show(row.fit.prior_shift)}{' · Mudança com grade '}{show(row.fit.grid_shift)}
+            {' · Brier de escolha '}{show(row.fit.choice_brier)}{' · Referência '}{show(row.fit.stationary_brier)}
+            {' · RMSE logarítmico da duração '}{show(row.fit.log_duration_rmse)}{' · Referência '}{show(row.fit.baseline_duration_rmse)}
+          </> : ' Abstenção com emissões indistinguíveis'}
         </li>)}</ul>
       </details>
       <p>O banco sintético sem variação gerou abstenção por falta de suporte.</p>

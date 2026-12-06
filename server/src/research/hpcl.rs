@@ -331,7 +331,7 @@ pub struct Report {
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.3.0",
+    version: "1.4.0",
     cognitive_processes: processes::report(),
     evidence: "simulacao_exclusiva",
     items: ITEMS,

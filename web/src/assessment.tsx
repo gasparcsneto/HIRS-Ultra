@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
+import { atlasHref } from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
@@ -111,7 +112,7 @@ const reasons: Record<string, string> = {
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
 const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
-const atlasLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
+const atlasLink = (id: string) => atlasHref(id, 'integrativa')
 
 const ianaZones = ['America/Sao_Paulo', 'America/Manaus', 'America/Rio_Branco', 'America/Cuiaba',
   'America/Recife', 'Atlantic/Noronha', 'Europe/Lisbon', 'America/New_York', 'UTC']
@@ -147,6 +148,7 @@ function disabledScope(id: string, scopes: Scope[], overrides: Settings['overrid
 }
 
 export function ModularAssessment() {
+  const protocolId = new URLSearchParams(location.hash.split('?')[1]).get('protocolo')
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
   const [editScope, setEditScope] = useState('')
@@ -180,7 +182,10 @@ export function ModularAssessment() {
     }
   }
 
-  useEffect(() => { void perform(() => reload('', true)) }, [])
+  useEffect(() => {
+    const requested = new URLSearchParams(location.hash.split('?')[1]).get('escopo') ?? ''
+    void perform(() => reload(requested, true))
+  }, [])
 
   function update(patch: Partial<Settings>) {
     setDraft((current) => current && { ...current, ...patch })
@@ -355,7 +360,7 @@ export function ModularAssessment() {
           ))}
         </ul>}
         <p><a href="#planejamento">Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
-        <ProtocolLibrary activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
+        <ProtocolLibrary protocolId={protocolId} activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
           chooseScope={(scope) => update({ focus: scope })}
           enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />
       </section>
@@ -371,17 +376,18 @@ export function ModularAssessment() {
   </>
 }
 
-function ProtocolLibrary({ activities, levels, scopes, chooseScope, enabled }: {
-  activities: Activity[]; levels: Level[]; scopes: Scope[]
+function ProtocolLibrary({ protocolId, activities, levels, scopes, chooseScope, enabled }: {
+  protocolId: string | null; activities: Activity[]; levels: Level[]; scopes: Scope[]
   chooseScope: (scope: string) => void; enabled: (scope: string) => boolean
 }) {
-  const [level, setLevel] = useState(1)
-  return <details className="history">
+  const highlighted = activities.find((item) => item.id === protocolId)
+  const [level, setLevel] = useState(highlighted?.level ?? 1)
+  return <details className="history" open={highlighted ? true : undefined}>
     <summary>Biblioteca de protocolos originais</summary>
     <label>Nível mínimo do protocolo<select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
       {levels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
     </select></label>
-    {activities.filter((task) => task.level === level).map((task) => <details className="panel" key={task.id}>
+    {activities.filter((task) => task.level === level).map((task) => <details className="panel" key={task.id} open={highlighted?.id === task.id ? true : undefined}>
       <summary>{task.title}</summary>
       <p>{scopes.find((scope) => scope.id === task.scope)?.label} · {planningMethods[task.method]} · {task.minutes} min ·
         {task.eligibility === 'experimento_original_descritivo' ? ' Experimento descritivo' : ' Investigação descritiva'}</p>
@@ -507,6 +513,8 @@ function AssessmentReport({ data }: { data: Snapshot }) {
     <h2 id="hmaa-report">{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
+      <p><a href={atlasHref(scope.id, 'estrutural')}>Abrir este escopo no Atlas</a>
+        {' · '}<a href={atlasHref(scope.id, 'temporal')}>Consultar a perspectiva temporal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
       <p>{scope.observed_indicators} de {scope.candidate_indicators} indicadores candidatos com vínculo no escopo.</p>

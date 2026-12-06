@@ -280,6 +280,73 @@ pub(super) fn support_sensitivity() -> Vec<SupportSensitivity> {
         .collect()
 }
 
+#[derive(Serialize)]
+pub(super) struct AnchorTransfer {
+    seed: u64,
+    paired: usize,
+    external_count: usize,
+    simulated_anchor_shift: f64,
+    assumed_maximum_anchor_shift: f64,
+    relative_location: f64,
+    true_location: f64,
+    conditional_interval_90: [f64; 2],
+    sensitivity_interval_90: [f64; 2],
+    held_out_rmse: [f64; 2],
+    abstention: &'static str,
+}
+
+fn anchor_transfer(seed: u64, paired: usize, shifts: [f64; 3]) -> [AnchorTransfer; 3] {
+    let max_shift = 0.35;
+    let mut rng = SyntheticRandom(seed + 6010);
+    let train = observations(&sample(&mut rng, paired, false));
+    let holdout = sample(&mut rng, HOLDOUT, false);
+    let anchor_sd: f64 = 0.4;
+    let calibrated = (0..CALIBRATION)
+        .map(|_| TRUTH[1] + anchor_sd * rng.normal())
+        .sum::<f64>()
+        / CALIBRATION as f64;
+    let margin = 1.644_853_626_951_472_2
+        * (NOISE[0].powi(2) / paired as f64 + anchor_sd.powi(2) / CALIBRATION as f64).sqrt();
+    let rmse = std::array::from_fn(|method| {
+        (holdout
+            .iter()
+            .map(|row| (row[method].unwrap() - train.means[method].unwrap()).powi(2))
+            .sum::<f64>()
+            / HOLDOUT as f64)
+            .sqrt()
+    });
+    shifts.map(|shift| {
+        let relative_location = train.means[0].unwrap() - (calibrated + shift);
+        AnchorTransfer {
+            seed,
+            paired,
+            external_count: CALIBRATION,
+            simulated_anchor_shift: shift,
+            assumed_maximum_anchor_shift: max_shift,
+            relative_location,
+            true_location: TRUTH[0],
+            conditional_interval_90: [relative_location - margin, relative_location + margin],
+            sensitivity_interval_90: [
+                relative_location - margin - max_shift,
+                relative_location + margin + max_shift,
+            ],
+            held_out_rmse: rmse,
+            abstention: "localizacao_absoluta_depende_da_transferencia_da_ancora",
+        }
+    })
+}
+
+pub(super) fn calibration_transfer() -> Vec<AnchorTransfer> {
+    [31, 56, 84]
+        .into_iter()
+        .flat_map(|seed| {
+            [12, 100]
+                .into_iter()
+                .flat_map(move |paired| anchor_transfer(seed, paired, [-0.35, 0.0, 0.35]))
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -340,6 +407,17 @@ mod tests {
                 external.absolute_abstention,
                 Some("curvatura_pratica_insuficiente")
             );
+        }
+    }
+    #[test]
+    fn transferable_anchor_is_required_even_when_prediction_is_unchanged() {
+        let [low, mid, high] = anchor_transfer(31, 100, [-0.35, 0.0, 0.35]);
+        assert!((low.relative_location - high.relative_location - 0.70).abs() < 1e-12);
+        assert_eq!(low.held_out_rmse, high.held_out_rmse);
+        assert_eq!(mid.held_out_rmse, high.held_out_rmse);
+        for row in [low, mid, high] {
+            assert!(row.sensitivity_interval_90[0] < row.conditional_interval_90[0]);
+            assert!(row.sensitivity_interval_90[1] > row.conditional_interval_90[1]);
         }
     }
 }

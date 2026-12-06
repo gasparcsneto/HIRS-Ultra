@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "ontology_release": "0.18.0",
+  "version": "1.4.0",
+  "ontology_release": "0.19.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1621,6 +1621,144 @@
       "context": "Conservar ação ou situação, método e condições relevantes.",
       "window": "Um episódio ou uma sequência explicitamente datada.",
       "limitation": "O registro descreve a ocorrência e não estabelece validade de medida ou causalidade."
+    },
+    "hirs25-vigilancia-janelas": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-episodios-foco": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-tarefas-custo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pista-preparo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pausa-resposta": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-interferencia-procedimento": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-palavras-ordem": {
+      "method": "Tarefa original de palavras",
+      "context": "Registrar contexto, dispositivo declarado e entrada.",
+      "window": "Uma sequência após exposição breve.",
+      "limitation": "Escolha em conjunto fechado, sujeita a estratégia, língua, visão, dispositivo e condições de apresentação."
+    },
+    "hirs25-pista-confianca": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-decisao-reestudo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pares-confianca-acerto": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-intervalos-estudo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Duas ou mais ocasiões declaradas.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-ordem-materiais": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-autoexplicacao-etapa": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-resumo-referencia": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-regra-contraexemplo": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-busca-parada": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pratica-repeticoes": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Série de repetições com intervalos declarados.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-retorno-previsto-recebido": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-narrativa-mudanca": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-episodio-vinculo-eu": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-pista-pericia": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-interpretacao-propria": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
+    },
+    "hirs25-criatividade-regra": {
+      "method": "Registro guiado original",
+      "context": "Registrar tarefa, condição e método declarados.",
+      "window": "Um episódio previamente delimitado.",
+      "limitation": "Interpretação descritiva condicionada ao registro e ao procedimento."
     }
   }
 }

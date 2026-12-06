@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.18.0",
+  "release": "0.19.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -17641,6 +17641,1241 @@
         "mdmq-br-2017"
       ],
       "operationalization": "Conservar as opções com critérios e contexto da situação, sem inferir qualidade normativa da decisão."
+    },
+    {
+      "id": "vigilancia-prolongada",
+      "kind": "subdominio",
+      "label": "Vigilância em observação prolongada",
+      "definition": "Monitoramento de condições com eventos esparsos e duração definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "id": "vig-monitoramento",
+      "kind": "construto",
+      "label": "Monitoramento sustentado de eventos esparsos",
+      "definition": "Manter a busca de um evento definido ao longo de um intervalo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "id": "vig-tempo-tarefa",
+      "kind": "construto",
+      "label": "Variação do desempenho ao longo da tarefa",
+      "definition": "Mudança de detecções e omissões entre partes de uma mesma exposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "id": "vig-frequencia",
+      "kind": "construto",
+      "label": "Frequência de ocorrência do alvo",
+      "definition": "Proporção de oportunidades em que o evento de interesse está presente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "id": "atencao-tarefa-interna",
+      "kind": "subdominio",
+      "label": "Desvinculação da atenção da tarefa",
+      "definition": "Investigação de pensamentos que ocorrem enquanto outra atividade constitui a meta corrente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "id": "mente-pensamento-alheio",
+      "kind": "construto",
+      "label": "Pensamento alheio à tarefa corrente",
+      "definition": "Conteúdo mental que deixa de se referir à tarefa definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "id": "mente-foco-interno",
+      "kind": "construto",
+      "label": "Deslocamento para foco interno",
+      "definition": "Mudança em que a pessoa passa a acompanhar conteúdo gerado internamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "id": "dupla-tarefa-simultanea",
+      "kind": "subdominio",
+      "label": "Coordenação de tarefas simultâneas",
+      "definition": "Interferência observada quando duas tarefas exigem respostas em intervalos próximos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "id": "pt-dual-intervalo",
+      "kind": "construto",
+      "label": "Intervalo entre estímulos de duas tarefas",
+      "definition": "Separação temporal observável entre os estímulos das duas tarefas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "id": "pt-dual-custo",
+      "kind": "construto",
+      "label": "Custo observado de dupla tarefa",
+      "definition": "Diferença descritiva de desempenho entre apresentação simultânea e isolada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "id": "controle-dual-braver",
+      "kind": "subdominio",
+      "label": "Modos temporais de controle cognitivo",
+      "definition": "Distinção entre preparo antecipado e mobilização reativa de controle.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "id": "braver-proativo",
+      "kind": "construto",
+      "label": "Modo de controle proativo",
+      "definition": "Manutenção antecipada de metas e informação pertinente antes da demanda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "id": "braver-reativo",
+      "kind": "construto",
+      "label": "Modo de controle reativo",
+      "definition": "Reativação de metas após um evento relevante ou conflito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "id": "diamond-inibicao-resposta",
+      "kind": "subdominio",
+      "label": "Controle de impulsos de resposta",
+      "definition": "Suspensão de respostas dominantes sob condições que exigem alternativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "diamond-acao",
+      "kind": "construto",
+      "label": "Controle inibitório da ação",
+      "definition": "Interrupção ou retenção de ação inadequada para a meta corrente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "diamond-adiamento",
+      "kind": "construto",
+      "label": "Adiamento de resposta imediata",
+      "definition": "Espera deliberada por uma oportunidade, condição ou consequência posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "diamond-interferencia",
+      "kind": "subdominio",
+      "label": "Controle de interferência",
+      "definition": "Seleção de informação pertinente frente a distrações externas ou lembranças concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "diamond-interferencia-externa",
+      "kind": "construto",
+      "label": "Seleção frente a interferência perceptiva",
+      "definition": "Priorizar o estímulo relevante quando competidores estão presentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "diamond-interferencia-interna",
+      "kind": "construto",
+      "label": "Inibição de interferência interna",
+      "definition": "Suspender o uso de representações concorrentes inadequadas para uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "id": "baddeley-manutencao-verbal",
+      "kind": "subdominio",
+      "label": "Manutenção serial verbal",
+      "definition": "Investigação da conservação de elementos verbais e de sua ordem em intervalo breve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "verbal-serie",
+      "kind": "construto",
+      "label": "Manutenção da ordem verbal recente",
+      "definition": "Conservar a posição relativa de palavras apresentadas sucessivamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "verbal-repeticao",
+      "kind": "construto",
+      "label": "Repetição de material verbal",
+      "definition": "Repetir verbal ou mentalmente material recente durante sua manutenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "id": "koriat-pistas",
+      "kind": "subdominio",
+      "label": "Pistas de julgamento de aprendizagem",
+      "definition": "Tipos de informação usados ao prever a recordação posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "id": "koriat-intrinseca",
+      "kind": "construto",
+      "label": "Pista intrínseca de aprendizagem",
+      "definition": "Informação sobre propriedades do próprio material, como sua familiaridade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "id": "koriat-extrinseca",
+      "kind": "construto",
+      "label": "Pista extrínseca de aprendizagem",
+      "definition": "Informação sobre as condições externas de estudo, como quantidade de exposições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "id": "koriat-mnemonica",
+      "kind": "construto",
+      "label": "Pista mnemônica de aprendizagem",
+      "definition": "Sinal de acessibilidade, facilidade ou dificuldade percebida ao tentar recuperar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "id": "nelson-controle-memoria",
+      "kind": "subdominio",
+      "label": "Monitoramento e controle da memória",
+      "definition": "Intercâmbio proposto entre operações de memória e julgamento sobre elas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "id": "nelson-monitoramento",
+      "kind": "construto",
+      "label": "Monitoramento metacognitivo",
+      "definition": "Atualização de um juízo sobre disponibilidade ou progresso de uma operação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "id": "nelson-controle",
+      "kind": "construto",
+      "label": "Controle metacognitivo da prática",
+      "definition": "Escolha de manter, interromper ou alterar a estratégia com base no monitoramento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "id": "fleming-calibracao",
+      "kind": "subdominio",
+      "label": "Propriedades do julgamento de confiança",
+      "definition": "Distinção entre confiança média, discriminação e relação com o desempenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "id": "meta-ajuste-calibracao",
+      "kind": "construto",
+      "label": "Calibração entre confiança e proporção correta",
+      "definition": "Correspondência entre probabilidades declaradas e frequências de acerto em condições definidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "id": "meta-discriminacao-confianca",
+      "kind": "construto",
+      "label": "Sensibilidade metacognitiva",
+      "definition": "Distinção da confiança entre decisões corretas e incorretas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "id": "meta-vies-confianca",
+      "kind": "construto",
+      "label": "Propensão a declarar confiança elevada",
+      "definition": "Tendência de resposta na escala, distinguível da sensibilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "id": "dunlosky-distribuida",
+      "kind": "subdominio",
+      "label": "Organização espaçada da prática",
+      "definition": "Distribuição de exposições e recuperações ao longo de períodos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-pratica-distribuida",
+      "kind": "construto",
+      "label": "Prática distribuída",
+      "definition": "Separar repetições de uma atividade por intervalos definidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-pratica-massiva",
+      "kind": "construto",
+      "label": "Prática concentrada",
+      "definition": "Executar repetições em sequência contínua ou com intervalos comparativamente curtos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dunlosky-intercalada",
+      "kind": "subdominio",
+      "label": "Ordem de materiais durante a prática",
+      "definition": "Comparação de exemplos agrupados por categoria com exemplos de categorias alternadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-mistura",
+      "kind": "construto",
+      "label": "Prática intercalada",
+      "definition": "Alternar categorias de problemas ou materiais durante a mesma sessão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-blocos",
+      "kind": "construto",
+      "label": "Prática em blocos homogêneos",
+      "definition": "Concentrar exemplos de um tipo antes de mudar para outro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dunlosky-explicacao",
+      "kind": "subdominio",
+      "label": "Práticas de explicação e elaboração",
+      "definition": "Procedimentos que exigem produzir relações ou justificativas durante o estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-pergunta",
+      "kind": "construto",
+      "label": "Interrogação elaborativa",
+      "definition": "Formular uma explicação para um fato apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-autoexplica",
+      "kind": "construto",
+      "label": "Autoexplicação de procedimento",
+      "definition": "Descrever como se chegou a uma etapa e como ela se relaciona ao conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dunlosky-apoio-leitura",
+      "kind": "subdominio",
+      "label": "Organização da informação durante a leitura",
+      "definition": "Procedimentos de apoio à codificação de leitura comparados na revisão de técnicas de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-resumo",
+      "kind": "construto",
+      "label": "Produção de resumo",
+      "definition": "Condensar em linguagem própria unidades relevantes de um material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-destaque",
+      "kind": "construto",
+      "label": "Marcação de passagens",
+      "definition": "Realçar trechos selecionados enquanto o material está disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "dun-releitura",
+      "kind": "construto",
+      "label": "Releitura de material",
+      "definition": "Realizar uma nova leitura após a primeira exposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "id": "wason-condicional",
+      "kind": "subdominio",
+      "label": "Verificação de condicionais",
+      "definition": "Investigação de seleção de exemplos e contraexemplos para avaliar uma relação condicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "id": "cond-testar",
+      "kind": "construto",
+      "label": "Seleção de casos pertinentes para verificar regra",
+      "definition": "Determinar quais casos podem fornecer informação sobre uma regra declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "id": "cond-contraexemplo",
+      "kind": "construto",
+      "label": "Reconhecimento de contraexemplo",
+      "definition": "Identificar uma combinação de fatos que falsificaria a proposição condicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "id": "simon-busca-limitada",
+      "kind": "subdominio",
+      "label": "Busca sob restrições de decisão",
+      "definition": "Organização das alternativas examinadas com informação, tempo e recursos limitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "id": "simon-criterio",
+      "kind": "construto",
+      "label": "Limiar de aceitação de alternativa",
+      "definition": "Critério previamente assumido para que uma opção seja suficiente para encerrar a busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "id": "simon-parada",
+      "kind": "construto",
+      "label": "Encerramento da busca por suficiência",
+      "definition": "Selecionar uma alternativa que satisfaça o limiar declarado e parar de procurar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "id": "newell-pratica-desempenho",
+      "kind": "subdominio",
+      "label": "Trajetória de desempenho na prática",
+      "definition": "Mudança no desempenho em repetições de uma tarefa especificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "id": "newell-curva-pratica",
+      "kind": "construto",
+      "label": "Curva de prática de uma tarefa",
+      "definition": "Relação entre número de exposições e medida de desempenho ao longo de repetições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "id": "newell-ganho-repeticao",
+      "kind": "construto",
+      "label": "Ganho observado entre repetições",
+      "definition": "Diferença no desempenho registrado em duas repetições comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "id": "aprendizagem-retorno-sequencial",
+      "kind": "subdominio",
+      "label": "Aprendizagem em trajetórias de retorno",
+      "definition": "Atualização sequencial de previsões diante de retornos observados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "id": "retorno-previsto",
+      "kind": "construto",
+      "label": "Expectativa de retorno",
+      "definition": "Previsão explícita que representa o retorno esperado em determinada situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "id": "retorno-erro",
+      "kind": "construto",
+      "label": "Erro de previsão de retorno",
+      "definition": "Diferença entre um retorno registrado e a previsão anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "id": "retorno-atualiza",
+      "kind": "construto",
+      "label": "Atualização após retorno",
+      "definition": "Mudança de previsão após disponibilização de informação sobre o retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "id": "narrativa-transformacoes",
+      "kind": "subdominio",
+      "label": "Transformações afetivas na narrativa",
+      "definition": "Mudanças de valência atribuídas a partes de uma sequência autobiográfica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "ni-redencao",
+      "kind": "construto",
+      "label": "Sequência narrativa de transformação positiva",
+      "definition": "Narrativa que atribui desfecho favorável a um episódio inicialmente desfavorável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "ni-contaminacao",
+      "kind": "construto",
+      "label": "Sequência narrativa de transformação negativa",
+      "definition": "Narrativa que atribui desfecho desfavorável a uma situação inicialmente favorável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "narrativa-conexoes-eu",
+      "kind": "subdominio",
+      "label": "Conexões entre acontecimento e identidade",
+      "definition": "Construção narrativa de relações entre acontecimentos e formas declaradas de compreender a si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "ni-vinculo-eu",
+      "kind": "construto",
+      "label": "Vínculo narrativo entre evento e autoconceito",
+      "definition": "Conexão explicitada entre um episódio e uma percepção da própria identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "ni-significado",
+      "kind": "construto",
+      "label": "Elaboração de sentido autobiográfico",
+      "definition": "Formulação de significado atribuído ao episódio pela própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "id": "confianca-epistemica",
+      "kind": "subdominio",
+      "label": "Confiança epistêmica percebida",
+      "definition": "Dimensões de julgamento de confiança de leigos sobre uma fonte especializada no METI.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "id": "meti-pericia",
+      "kind": "construto",
+      "label": "Perícia atribuída à fonte",
+      "definition": "Conhecimento e capacidade atribuído à fonte sobre o assunto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "id": "meti-integridade",
+      "kind": "construto",
+      "label": "Integridade atribuída à fonte",
+      "definition": "Coerência e honestidade percebidas na comunicação da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "id": "meti-benevolencia",
+      "kind": "construto",
+      "label": "Benevolência atribuída à fonte",
+      "definition": "Atenção aos interesses alheios que a pessoa atribui à fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "id": "criatividade-quatro-c",
+      "kind": "subdominio",
+      "label": "Níveis de expressão criativa no modelo dos quatro C",
+      "definition": "Quadro que distingue significado pessoal, criatividade cotidiana, profissional e eminente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "id": "kb-mini",
+      "kind": "construto",
+      "label": "Criatividade interpretativa pessoal",
+      "definition": "Geração de uma interpretação nova e significativa para quem aprende.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "id": "kb-little",
+      "kind": "construto",
+      "label": "Criatividade cotidiana",
+      "definition": "Produção criativa situada em problemas ordinários.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "id": "kb-pro",
+      "kind": "construto",
+      "label": "Criatividade no trabalho especializado",
+      "definition": "Produção criativa sustentada por domínio técnico e prática profissional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "id": "kb-big",
+      "kind": "construto",
+      "label": "Criatividade eminente",
+      "definition": "Contribuição criativa com reconhecimento amplo, na classificação teórica dos autores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "id": "criatividade-espacos-boden",
+      "kind": "subdominio",
+      "label": "Operações em espaços conceituais",
+      "definition": "Processos de combinação, exploração e transformação de possibilidades conceituais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "id": "boden-combinatoria",
+      "kind": "construto",
+      "label": "Criatividade combinatória",
+      "definition": "Combinar ideias familiares em uma nova configuração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "id": "boden-exploratoria",
+      "kind": "construto",
+      "label": "Criatividade exploratória",
+      "definition": "Gerar possibilidades dentro de regras de um espaço conceitual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "id": "boden-transformacional",
+      "kind": "construto",
+      "label": "Criatividade transformacional",
+      "definition": "Alterar uma regra do espaço conceitual para criar possibilidades antes excluídas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "id": "hirs25-vigilancia-janelas",
+      "kind": "indicador",
+      "label": "Eventos detectados por janela",
+      "definition": "Contagem de eventos observados em segmentos sucessivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Definir janelas iguais e anotar eventos de interesse, detectados e não verificados. Manter separados os casos em que não houve oportunidade de observar."
+    },
+    {
+      "id": "hirs25-episodios-foco",
+      "kind": "indicador",
+      "label": "Atenção declarada no momento de uma pausa",
+      "definition": "Estado declarado na ocasião de uma pausa voluntária durante uma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ],
+      "operationalization": "Marcar a ocasião, a meta vigente e se o conteúdo relatado dizia respeito a ela."
+    },
+    {
+      "id": "hirs25-tarefas-custo",
+      "kind": "indicador",
+      "label": "Desvios em duas demandas sobrepostas",
+      "definition": "Diferenças de erros declarados com duas demandas concomitantes e em separado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ],
+      "operationalization": "Registrar as demandas e manter condições comparáveis ou descrever as diferenças."
+    },
+    {
+      "id": "hirs25-pista-preparo",
+      "kind": "indicador",
+      "label": "Pista identificada antes da ação",
+      "definition": "Pista registrada antes de iniciar a atividade sobre a qual se quer manter o foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ],
+      "operationalization": "Registrar qual pista preparou a pessoa e se ela foi apresentada antes da demanda."
+    },
+    {
+      "id": "hirs25-pausa-resposta",
+      "kind": "indicador",
+      "label": "Interrupção de ação planejada em ocasião",
+      "definition": "Ação imaginada, interrompida ou substituída após perceber uma condição de espera.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Anotar condição, ação inicialmente preparada e o que de fato ocorreu."
+    },
+    {
+      "id": "hirs25-interferencia-procedimento",
+      "kind": "indicador",
+      "label": "Distração nomeada durante uma ação",
+      "definition": "Fonte concorrente registrada enquanto uma ação voluntária estava em andamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Anotar a fonte e a ação interrompida. Manter a descrição em campo diferente da interpretação."
+    },
+    {
+      "id": "hirs25-palavras-ordem",
+      "kind": "indicador",
+      "label": "Palavras escolhidas em ordem",
+      "definition": "Correspondências entre posições de uma sequência verbal original e a ordem selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Comparar os três identificadores por tentativa e contar correspondências de posição e elementos presentes fora da ordem."
+    },
+    {
+      "id": "hirs25-pista-confianca",
+      "kind": "indicador",
+      "label": "Pista de confiança antes de recuperar",
+      "definition": "Justificativa registrada antes da tentativa de evocar uma informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Guardar a previsão, a pista descrita e o resultado de uma tentativa subsequente."
+    },
+    {
+      "id": "hirs25-decisao-reestudo",
+      "kind": "indicador",
+      "label": "Decisão de estudar novamente",
+      "definition": "Escolha explícita de preservar ou modificar a próxima oportunidade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nelson-narens-1990"
+      ],
+      "operationalization": "Registrar o resultado anterior, a estratégia próxima e o motivo informado."
+    },
+    {
+      "id": "hirs25-pares-confianca-acerto",
+      "kind": "indicador",
+      "label": "Pares de confiança declarada e resultado",
+      "definition": "Pares de categoria subjetiva e classificação observada na mesma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Conservar pares válidos e ausências de modo separado. Não ajustar parâmetros com poucos registros."
+    },
+    {
+      "id": "hirs25-intervalos-estudo",
+      "kind": "indicador",
+      "label": "Intervalos entre práticas registradas",
+      "definition": "Diferença temporal entre duas exposições declaradas para um material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Registrar o início de cada prática, o material e nova exposição no intervalo."
+    },
+    {
+      "id": "hirs25-ordem-materiais",
+      "kind": "indicador",
+      "label": "Ordem das categorias praticadas",
+      "definition": "Sequência de categorias de exemplos em uma sessão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Registrar cada categoria na ordem e marcar mudanças entre categorias."
+    },
+    {
+      "id": "hirs25-autoexplicacao-etapa",
+      "kind": "indicador",
+      "label": "Justificativa registrada de uma etapa",
+      "definition": "Explicação proposta pela pessoa para um passo escolhido do próprio procedimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Guardar a etapa, justificativa inicial e revisão posterior com seus horários."
+    },
+    {
+      "id": "hirs25-resumo-referencia",
+      "kind": "indicador",
+      "label": "Correspondência declarada entre resumo e fonte",
+      "definition": "Trechos sintetizados e passagens de referência identificados pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Guardar apenas material próprio ou autorizado e registrar a ordem de consulta."
+    },
+    {
+      "id": "hirs25-regra-contraexemplo",
+      "kind": "indicador",
+      "label": "Contraexemplo proposto para regra explícita",
+      "definition": "Caso apresentado pela pessoa e comparação com a regra que deveria valer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ],
+      "operationalization": "Conservar regra, caso e justificativa com relação antecedente e consequente."
+    },
+    {
+      "id": "hirs25-busca-parada",
+      "kind": "indicador",
+      "label": "Alternativas antes da interrupção da busca",
+      "definition": "Alternativas e limiar declarado na ocasião em que a pessoa encerrou uma busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "simon-limitada-1955"
+      ],
+      "operationalization": "Registrar critérios antes da escolha, alternativas examinadas e motivo do encerramento."
+    },
+    {
+      "id": "hirs25-pratica-repeticoes",
+      "kind": "indicador",
+      "label": "Desempenho descritivo por repetição",
+      "definition": "Valores da mesma medida declarada para as repetições de uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ],
+      "operationalization": "Usar a mesma unidade e relatar mudanças em tarefa, equipamento e descanso."
+    },
+    {
+      "id": "hirs25-retorno-previsto-recebido",
+      "kind": "indicador",
+      "label": "Par de retorno previsto e observado",
+      "definition": "Comparação da previsão registrada antes e do retorno registrado depois do evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ],
+      "operationalization": "Conservar previsão, retorno, unidades e condições antes de descrever a diferença."
+    },
+    {
+      "id": "hirs25-narrativa-mudanca",
+      "kind": "indicador",
+      "label": "Mudança de valência atribuída no relato",
+      "definition": "Trajetória afetiva descrita pela pessoa antes e depois de uma mudança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Anotar início, desfecho e valência declarada em cada momento. Permitir mudança positiva, negativa ou nenhuma."
+    },
+    {
+      "id": "hirs25-episodio-vinculo-eu",
+      "kind": "indicador",
+      "label": "Conexão entre episódio e sentido de si",
+      "definition": "Relação explicitada entre um evento recordado e uma interpretação sobre si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Guardar a fala do participante sobre o vínculo e o episódio, sem codificar qualidade da identidade."
+    },
+    {
+      "id": "hirs25-pista-pericia",
+      "kind": "indicador",
+      "label": "Indícios de perícia atribuídos a uma fonte",
+      "definition": "Aspectos citados para atribuir ou questionar perícia em um assunto delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ],
+      "operationalization": "Listar indícios públicos consultados e indicar separadamente as lacunas."
+    },
+    {
+      "id": "hirs25-interpretacao-propria",
+      "kind": "indicador",
+      "label": "Interpretação nova para a própria pessoa",
+      "definition": "Interpretação que a pessoa distingue de sua formulação inicial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ],
+      "operationalization": "Conservar formulações inicial e revisada e o critério pessoal informado."
+    },
+    {
+      "id": "hirs25-criatividade-regra",
+      "kind": "indicador",
+      "label": "Mudança de restrição entre duas versões",
+      "definition": "Diferença explícita entre as regras usadas para gerar duas propostas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Conservar a regra anterior, a nova condição e as duas propostas em campos separados."
     }
   ],
   "relations": [
@@ -39157,6 +40392,1464 @@
       "source_ids": [
         "mdmq-br-2017"
       ]
+    },
+    {
+      "from": {
+        "id": "vigilancia-prolongada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "vig-monitoramento",
+        "version": 1
+      },
+      "to": {
+        "id": "vigilancia-prolongada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "vig-tempo-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "vigilancia-prolongada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "vig-frequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "vigilancia-prolongada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "atencao-tarefa-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "mente-pensamento-alheio",
+        "version": 1
+      },
+      "to": {
+        "id": "atencao-tarefa-interna",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "mente-foco-interno",
+        "version": 1
+      },
+      "to": {
+        "id": "atencao-tarefa-interna",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dupla-tarefa-simultanea",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "pt-dual-intervalo",
+        "version": 1
+      },
+      "to": {
+        "id": "dupla-tarefa-simultanea",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "pt-dual-custo",
+        "version": 1
+      },
+      "to": {
+        "id": "dupla-tarefa-simultanea",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "controle-dual-braver",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "braver-proativo",
+        "version": 1
+      },
+      "to": {
+        "id": "controle-dual-braver",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "braver-reativo",
+        "version": 1
+      },
+      "to": {
+        "id": "controle-dual-braver",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-inibicao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-inibicao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "diamond-executivas-2013",
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-adiamento",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-interferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-interferencia-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-interferencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-interferencia-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-selecao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "diamond-executivas-2013",
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "diamond-interferencia-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-interferencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "baddeley-manutencao-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "verbal-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-manutencao-verbal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "verbal-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "verbal-repeticao",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-manutencao-verbal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "koriat-pistas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "koriat-intrinseca",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-pistas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "koriat-extrinseca",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-pistas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "koriat-mnemonica",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-pistas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "nelson-controle-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "nelson-monitoramento",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-controle-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "nelson-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-controle-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "fleming-calibracao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "to": {
+        "id": "fleming-calibracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "meta-discriminacao-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "fleming-calibracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "meta-vies-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "fleming-calibracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "dunlosky-distribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-pratica-distribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-distribuida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-pratica-massiva",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-distribuida",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dunlosky-intercalada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-mistura",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-intercalada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-intercalada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dunlosky-explicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-pergunta",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-explicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-autoexplica",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-explicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dunlosky-apoio-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-resumo",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-apoio-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-destaque",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-apoio-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "dun-releitura",
+        "version": 1
+      },
+      "to": {
+        "id": "dunlosky-apoio-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "wason-condicional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "from": {
+        "id": "cond-testar",
+        "version": 1
+      },
+      "to": {
+        "id": "wason-condicional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "from": {
+        "id": "cond-contraexemplo",
+        "version": 1
+      },
+      "to": {
+        "id": "wason-condicional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "from": {
+        "id": "simon-busca-limitada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "from": {
+        "id": "simon-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "simon-busca-limitada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "from": {
+        "id": "simon-parada",
+        "version": 1
+      },
+      "to": {
+        "id": "simon-busca-limitada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "from": {
+        "id": "newell-pratica-desempenho",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "newell-curva-pratica",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-pratica-desempenho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "newell-ganho-repeticao",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-pratica-desempenho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "aprendizagem-retorno-sequencial",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "retorno-previsto",
+        "version": 1
+      },
+      "to": {
+        "id": "aprendizagem-retorno-sequencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "retorno-erro",
+        "version": 1
+      },
+      "to": {
+        "id": "aprendizagem-retorno-sequencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "retorno-atualiza",
+        "version": 1
+      },
+      "to": {
+        "id": "aprendizagem-retorno-sequencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-transformacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ni-redencao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-transformacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ni-contaminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-transformacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-conexoes-eu",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ni-vinculo-eu",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-conexoes-eu",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ni-significado",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-conexoes-eu",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "confianca-epistemica",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "meti-pericia",
+        "version": 1
+      },
+      "to": {
+        "id": "confianca-epistemica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "meti-integridade",
+        "version": 1
+      },
+      "to": {
+        "id": "confianca-epistemica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "meti-benevolencia",
+        "version": 1
+      },
+      "to": {
+        "id": "confianca-epistemica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kb-mini",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kb-little",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kb-pro",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kb-big",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "criatividade-espacos-boden",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-34",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "boden-combinatoria",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-espacos-boden",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "boden-exploratoria",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-espacos-boden",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "boden-transformacional",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-espacos-boden",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-vigilancia-janelas",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-monitoramento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-episodios-foco",
+        "version": 1
+      },
+      "to": {
+        "id": "mente-pensamento-alheio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-tarefas-custo",
+        "version": 1
+      },
+      "to": {
+        "id": "pt-dual-custo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pista-preparo",
+        "version": 1
+      },
+      "to": {
+        "id": "braver-proativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pausa-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-interferencia-procedimento",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-interferencia-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-palavras-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "verbal-serie",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pista-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-mnemonica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-decisao-reestudo",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-controle",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pares-confianca-acerto",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-intervalos-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-pratica-distribuida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-ordem-materiais",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-mistura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-autoexplicacao-etapa",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-autoexplica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-resumo-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-resumo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-regra-contraexemplo",
+        "version": 1
+      },
+      "to": {
+        "id": "cond-contraexemplo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-busca-parada",
+        "version": 1
+      },
+      "to": {
+        "id": "simon-parada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "simon-limitada-1955"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pratica-repeticoes",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-ganho-repeticao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-retorno-previsto-recebido",
+        "version": 1
+      },
+      "to": {
+        "id": "retorno-erro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-narrativa-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-redencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-episodio-vinculo-eu",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-vinculo-eu",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-pista-pericia",
+        "version": 1
+      },
+      "to": {
+        "id": "meti-pericia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-interpretacao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "kb-mini",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs25-criatividade-regra",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-transformacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
     }
   ],
   "sources": [
@@ -39578,6 +42271,102 @@
       "id": "mdmq-br-2017",
       "citation": "Cotrena et al. (2018). Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese.",
       "locator": "https://pubmed.ncbi.nlm.nih.gov/29211117/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "diamond-executivas-2013",
+      "citation": "Diamond (2013). Executive functions.",
+      "locator": "https://doi.org/10.1146/annurev-psych-113011-143750",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "dunlosky-aprendizagem-2013",
+      "citation": "Dunlosky et al. (2013). Improving Students’ Learning With Effective Learning Techniques.",
+      "locator": "https://doi.org/10.1177/1529100612453266",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "koriat-pistas-1997",
+      "citation": "Koriat (1997). Monitoring one’s own knowledge during study.",
+      "locator": "https://doi.org/10.1037/0096-3445.126.4.349",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "kaufman-beghetto-2009",
+      "citation": "Kaufman e Beghetto (2009). Beyond Big and Little: The Four C Model of Creativity.",
+      "locator": "https://doi.org/10.1037/a0013688",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "braver-controle-2012",
+      "citation": "Braver (2012). The variable nature of cognitive control: A dual mechanisms framework.",
+      "locator": "https://doi.org/10.1016/j.tics.2011.12.010",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "smallwood-schooler-2006",
+      "citation": "Smallwood e Schooler (2006). The restless mind.",
+      "locator": "https://doi.org/10.1037/0033-2909.132.6.946",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "pashler-interferencia-1994",
+      "citation": "Pashler (1994). Dual-task interference in simple tasks: data and theory.",
+      "locator": "https://doi.org/10.1037/0033-2909.116.2.220",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "nelson-narens-1990",
+      "citation": "Nelson e Narens (1990). Metamemory: A theoretical framework and new findings.",
+      "locator": "https://doi.org/10.1016/S0079-7421(08)60053-5",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "fleming-lau-2014",
+      "citation": "Fleming e Lau (2014). How to measure metacognition.",
+      "locator": "https://doi.org/10.3389/fnhum.2014.00443",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "mackworth-vigilancia-1948",
+      "citation": "Mackworth (1948). The breakdown of vigilance during prolonged visual search.",
+      "locator": "https://doi.org/10.1080/17470214808416738",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "wason-regra-1968",
+      "citation": "Wason (1968). Reasoning about a rule.",
+      "locator": "https://doi.org/10.1080/14640746808400161",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "boden-espacos-1998",
+      "citation": "Boden (1998). Creativity and artificial intelligence.",
+      "locator": "https://doi.org/10.1016/S0004-3702(98)00055-1",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "hendriks-meti-2015",
+      "citation": "Hendriks, Kienhues e Bromme (2015). Measuring Laypeople’s Trust in Experts.",
+      "locator": "https://doi.org/10.1371/journal.pone.0139309",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "newell-rosenbloom-1981",
+      "citation": "Newell e Rosenbloom (1981). Mechanisms of skill acquisition and the law of practice.",
+      "locator": "https://iiif.library.cmu.edu/file/Newell_box00089_fld06179_doc0001/Newell_box00089_fld06179_doc0001.pdf",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "simon-limitada-1955",
+      "citation": "Simon (1955). A Behavioral Model of Rational Choice.",
+      "locator": "https://doi.org/10.2307/1884852",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "sutton-barto-2018",
+      "citation": "Sutton e Barto (2018). Reinforcement Learning: An Introduction.",
+      "locator": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
       "accessed_on": "2026-12-06"
     }
   ]

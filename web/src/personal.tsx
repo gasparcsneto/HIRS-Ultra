@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import type { ExperimentReport } from './cognitive-activity'
+import { verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -164,13 +164,15 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const { draft, summary } = report
   const reaction = draft.block.kind === 'escolha_visual'
   const detection = summary.detection
-  const node = reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : 'hirs23-memoria-ordem'
+  const verbal = draft.block.kind === 'memoria_verbal'
+  const node = reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem'
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
     <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
+      : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`
       : `${summary.exact} posições em ordem · ${summary.misplaced} posições lembradas fora da ordem`}</p>
     {reaction && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
       ? 'indisponível' : ms.format(summary.median_correct_latency_ms) + ' ms'}.</p>}
@@ -181,6 +183,8 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
           ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
           : 'signal_present' in trial
             ? `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'} · Apresentação de software ${trial.onset_ms} ms · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : ['baixa', 'média', 'alta'][trial.confidence - 1]}`
+          : 'recall_ms' in trial
+            ? `Palavras ${trial.target.map((i) => verbalWords[i]).join(', ')} · Resposta ${trial.choice.map((i) => verbalWords[i]).join(', ')} · Ordem das opções ${trial.option_order.map((i) => verbalWords[i]).join(', ')} · Exposição ${trial.presentation_ms} ms · Seleção ${trial.recall_ms} ms`
           : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}
         {trial.input && ' · ' + inputs[trial.input]}
       </li>)}</ol>

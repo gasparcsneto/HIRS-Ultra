@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual'
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal'
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 type Cells = [number, number, number]
 type Reaction = { target: number; choice: number | null; latency_ms: number | null; frame_ms: number; input: Input | null }
 type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
+type VerbalMemory = Memory & { recall_ms: number; option_order: number[] }
+export const verbalWords = ['ponte', 'nuvem', 'vela', 'pote', 'vento', 'folha', 'mola', 'casca', 'lua']
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
-type Block = { kind: 'deteccao_visual'; trials: Detection[] } | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+type Block = { kind: 'deteccao_visual'; trials: Detection[] } | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
 export type ExperimentReport = {
   draft: Observation
@@ -22,7 +24,7 @@ export type ExperimentReport = {
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
-const trialLimit = { escolha_visual: 8, memoria_espacial: 4, deteccao_visual: 8 }
+const trialLimit = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8 }
 const displayMillis = 650
 const answerMillis = 2_000
 const durationCap = 3_600_000
@@ -31,10 +33,9 @@ function randomIndex(size: number) {
   return crypto.getRandomValues(new Uint32Array(1))[0] % size
 }
 
-function uniqueSequence(): Cells {
-  const available = Array.from({ length: 9 }, (_, index) => index)
-  const pick = () => available.splice(randomIndex(available.length), 1)[0]
-  return [pick(), pick(), pick()]
+function shufflePositions(): number[] {
+  const remaining = Array.from({ length: 9 }, (_, index) => index)
+  return Array.from({ length: 9 }, () => remaining.splice(randomIndex(remaining.length), 1)[0])
 }
 
 function inputFor(event: MouseEvent): Input {
@@ -50,7 +51,7 @@ type Screen =
   | { view: 'deteccao'; signalPresent: boolean }
   | { view: 'confianca'; trial: Detection }
   | { view: 'exibicao'; cell: number }
-  | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null }
+  | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
 
 function initial(kind: CognitiveKind, saved?: string): Observation {
   if (saved) {
@@ -118,7 +119,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | Memory | Detection) {
+  function keep(trial: Reaction | Memory | VerbalMemory | Detection) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
     stop()
@@ -129,6 +130,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
       block: 'latency_ms' in trial && current.block.kind === 'escolha_visual'
         ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
+        : 'recall_ms' in trial && current.block.kind === 'memoria_verbal'
+          ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
         : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
           ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
           : 'signal_present' in trial && current.block.kind === 'deteccao_visual'
@@ -147,7 +150,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     const schedule = (ms: number, callback: () => void) => {
       timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
     }
-    if (observation.block.kind !== 'memoria_espacial') {
+    if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual') {
       const block = observation.block
       const target = randomIndex(2)
       const shown = block.kind === 'deteccao_visual' ? block.trials.filter((trial) => trial.signal_present).length : 0
@@ -169,14 +172,16 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         }))
       })
     } else {
-      const target = uniqueSequence()
+      const positions = shufflePositions()
+      const target: Cells = [positions[0], positions[1], positions[2]]
+      const order = kind === 'memoria_verbal' ? shufflePositions() : Array.from({ length: 9 }, (_, index) => index)
       schedule(450, () => {
         const began = performance.now()
         const show = (index: number) => {
           if (index === target.length) {
             const display = Math.round(performance.now() - began)
             if (display > 15_000) return interrupt()
-            setScreen({ view: 'recuperacao', target, display, choices: [], input: null })
+            setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
             return
           }
           setScreen({ view: 'exibicao', cell: target[index] })
@@ -224,8 +229,14 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     if (screen.view !== 'recuperacao' || !running.current || screen.choices.includes(cell)) return
     const choices = [...screen.choices, cell]
     const modality = screen.input && screen.input !== input ? 'outro' : input
-    if (choices.length === 3) keep({ target: screen.target, presentation_ms: screen.display, choice: [choices[0], choices[1], choices[2]], input: modality })
-    else setScreen({ ...screen, choices, input: modality })
+    if (choices.length < 3) {
+      setScreen({ ...screen, choices, input: modality })
+      return
+    }
+    const memory: Memory = { target: screen.target, presentation_ms: screen.display, choice: [choices[0], choices[1], choices[2]], input: modality }
+    keep(kind === 'memoria_verbal' ? {
+      ...memory, recall_ms: Math.max(0, Math.round(performance.now() - screen.recallStart)), option_order: screen.order,
+    } : memory)
   }
 
   const total = observation.block.trials.length
@@ -233,7 +244,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const complete = total === trialLimit[kind]
   const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
   return <fieldset className="cognitive-task" disabled={disabled}>
-    <legend>Tarefa visual original</legend>
+    <legend>{kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original'}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
     <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
       onChange={(event) => setContext(event.target.value as Context | '')}>
@@ -281,6 +292,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             onClick={() => keep({ ...screen.trial, confidence: index + 1 })}>{label}</button>)}
           <button type="button" className="button secondary" onClick={() => keep(screen.trial)}>Prefiro pular</button>
         </div>
+      </>}
+      {kind === 'memoria_verbal' && screen.view === 'exibicao' &&
+        <p className="cognitive-cue">{verbalWords[screen.cell]}</p>}
+      {kind === 'memoria_verbal' && screen.view === 'recuperacao' && <>
+        <p>Selecione as palavras na ordem em que apareceram.</p>
+        <div className="actions">{screen.order.map((i) => <button key={i} type="button" className="button secondary"
+          disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}>{verbalWords[i]}</button>)}</div>
       </>}
       {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
         <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>

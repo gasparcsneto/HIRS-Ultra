@@ -141,3 +141,7 @@ de revisão parte do PR #23 e mantém as onze migrações. O planejamento preser
 os critérios de abstenção e os marcos de 200 subdomínios, 1.200 características
 candidatas, 500 indicadores candidatos, 150 identidades documentadas e 50
 protocolos originais. [Métodos e limites da etapa](processos-cognitivos.md)
+
+### Integrated Human Identity Atlas, Cognitive Research and Robust Assessment Optimization
+
+A etapa integra seis perspectivas do Atlas ao fluxo de evidências e relatórios modulares, com a profundidade do HMAA preservada como configuração independente. Introduz uma tarefa verbal original, aprendizagem bayesiana em regimes simulados, sensibilidade de transferência da calibração externa e reserva de cotas para alocação adaptativa sintética. O catálogo alcança os marcos de 200 subdomínios, 150 identidades documentadas e 50 protocolos. A expansão mantém as metas de características, indicadores e instrumentos. [Métodos e cobertura](atlas-integrado.md)

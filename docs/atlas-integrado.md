@@ -1,0 +1,103 @@
+# Atlas integrado, pesquisa cognitiva e montagem adaptativa
+
+## Perspectivas da investigação
+
+O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação independentes do nível, dos métodos, do orçamento e da temporalidade selecionados no HMAA.
+
+| Perspectiva | Conteúdo |
+| --- | --- |
+| Estrutural | Definições, classes científicas, hierarquia e relações candidatas |
+| Processual | Indicadores operacionais, protocolos, métodos, condições e limitações |
+| Comportamental | Registros descritivos, experimentos originais e resultados externos com proveniência declarada |
+| Contextual | Observações agrupadas pelo contexto declarado, com categoria para contexto indisponível |
+| Temporal | Sequência observada, método, contexto e janela operacional |
+| Integrativa | Concordâncias declaradas entre fontes distintas, discordâncias, lacunas, proveniência e planejamento |
+
+As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos duas fontes distintas ligadas ao mesmo nó e à mesma revisão. A interface mantém a contagem de métodos independente da contagem de fontes. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
+
+A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
+
+## Cobertura e curadoria
+
+A classificação transversal conserva traços, estados, capacidades, atividades, contextos, parâmetros e indicadores em classes próprias. O lote curado acrescenta 23 subdomínios, 55 construtos e 23 indicadores. Os agrupamentos incluem controle executivo, monitoramento de aprendizagem, raciocínio condicional, busca de decisão, valência narrativa, confiança epistêmica e criatividade. As relações de sobreposição são candidatas. As fontes, definições, critérios operacionais e revisões acompanham os registros.
+
+| Marco | Atlas 0.19.0 | Meta intermediária |
+| --- | ---: | ---: |
+| Macrodomínios | 50 | 50 |
+| Subdomínios | 200 | 200 |
+| Construtos, facetas e nuances candidatos | 976 | 1.200 |
+| Indicadores candidatos | 333 | 500 |
+| Identidades instrumentais documentadas | 150 | 150 |
+| Protocolos originais | 50 | 50 |
+
+As metas finais de 300+ subdomínios, 2.000+ características, 10.000+ indicadores e 400+ instrumentos permanecem no plano diretor. [Lote e proveniência](../catalog/ontology-integrated-batch.json)
+
+O SKAE mantém 211 identidades rastreáveis, das quais 61 são provisórias. A revisão de 12 entradas do Open Test Archive conferiu a correspondência entre o título, o tipo de recurso, a descrição da edição e a origem DataCite. Um exemplo é o PSQ arquivado, cuja descrição distingue as formas de 30 e 20 itens. Ele mantém uma identidade diferente do PSS. A documentação do depósito é um estágio de curadoria. A fila SIRE oferece filtros por direitos, edição, evidência e pontuação, modalidade digital e enquadramento profissional. Ela herda as pendências dos dossiês e não libera instrumentos. A bancada e os rascunhos privados do TPAE continuam sob seus controles anteriores. [Linhagem instrumental](../catalog/skae-lineage.json)
+
+## Protocolos e condições
+
+A biblioteca inclui 11 novos roteiros originais e uma quarta tarefa automatizada. Os roteiros cobrem atenção e vigilância, controle de ação, mudança de regra, raciocínio condicional, prática distribuída, confiança, criatividade e identidade narrativa. O participante conserva os relatos e a proveniência de suas observações. Roteiros retrospectivos têm alcance descritivo.
+
+A tarefa de palavras apresenta quatro sequências de três palavras num conjunto fechado de nove. As palavras aparecem no centro, uma por vez, e as opções surgem em ordem sorteada. O registro conserva sequência apresentada, resposta, ordem das opções, exposição, tempo de seleção, contexto, tipo declarado de dispositivo e método de entrada. A posição da escolha, os elementos lembrados fora de ordem e as interrupções são medidas descritivas da tarefa. O uso do português, a estratégia, a prática e as condições de exibição afetam o resultado. A medição ocorre no relógio do navegador. [Calibração física e limites](processos-cognitivos.md)
+
+## Modelagem sintética
+
+O HPCL preserva os ensaios de difusão, detecção de sinal e aprendizagem por erro de previsão. Acrescenta um HMM de dois regimes com emissão binária ancorada e probabilidade simétrica de troca desconhecida. O filtro atualiza o estado após cada retorno. O treino de 360 observações determina os pesos posteriores da taxa de transição. A predição de 180 observações futuras mantém esses pesos e usa somente o histórico disponível antes de cada resposta. O desenho compara escolha e log da duração a referências estacionária e de média de treino, respectivamente. A regressão de duração usa a ambiguidade prevista e inclui abstenção se ela variar pouco. São avaliadas duas resoluções da grade, um prior alternativo e três sementes. Emissões iguais dão abstenção por simetria do desenho. A propagação é condicional às emissões ancoradas e à relação de escolha estipulada. LBA, modelos de corrida e IRT de tempo de resposta seguem em investigação. [Rabiner, filtro de Markov oculto](https://doi.org/10.1109/5.18626)
+
+O HC3LM avalia a transferência da calibração independente em 18 braços sintéticos. Desloca a âncora em −0,35, zero ou +0,35 sem modificar os pares de treino e de avaliação. Com cargas e variâncias fixas, a localização relativa acompanha o deslocamento inverso da âncora. As predições por método permanecem iguais. Ao intervalo normal condicional de 90% soma-se uma faixa explícita de sensibilidade para a hipótese de erro sistemático limitado. Sem sustentação para a transferência entre métodos e contextos, continua a abstenção sobre a localização absoluta. A análise conserva o contraste entre identificabilidade prática, desempenho preditivo e validade psicológica.
+
+## Viabilidade antes da montagem adaptativa
+
+A análise acrescenta uma montagem com reserva de cotas aos 24 cenários adaptativos e às 48 combinações de capacidade anteriores. Para cada eixo, cada pessoa exige (q) itens distintos. Com (N) pessoas e capacidade residual (r_i) por item, a alocação simétrica exige (sum_i min(r_i,N) ge Nq). Na rede bipartida o lado das pessoas é homogêneo, de modo que o teste para o maior subconjunto implica os testes dos subconjuntos menores. Durante a montagem, uma escolha só é elegível quando existe um complemento da forma atual que conserve capacidade para todas as pessoas seguintes. Entre itens elegíveis, a política usa informação de Fisher.
+
+A análise exibe o maior comprimento combinatoriamente viável, o menor comprimento com suporte local nos pontos −2, 0 e 2 e uma testemunha conservadora de informação numa mesma forma. A testemunha usa a soma dos menores valores por item nesses pontos. Ela se refere à informação nos pontos analisados, sem certificar que toda a coorte possa receber a mesma forma sob o teto de exposição. A análise também registra o menor comprimento testado que atingiu cobertura marginal de 90% nos dois eixos, quando observado. A fronteira de Pareto compara exclusivamente as alocações simuladas completas, usando comprimento, erro médio, déficit de cobertura e exposição máxima.
+
+Nos casos incompatíveis, o sistema exibe o tamanho mínimo de banco mantendo o teto ou o teto mínimo mantendo o banco. São alternativas de desenho. As restrições aplicadas ao experimento permanecem intactas. A prova se restringe ao banco sintético de eixos independentes e cotas simétricas. Bancos reais, pré-requisitos individuais, sobreposição de conteúdos, calibração e restrições probabilísticas conjuntas exigem outro desenho. [Cenários anteriores](processos-cognitivos.md)
+
+O script `scripts/compare_atlas_research.py` confere a atualização bayesiana com NumPy e SciPy, reconstrói a alocação via fluxo máximo, compara três instâncias com variáveis binárias via MIP e verifica as faixas de sensibilidade do HC3LM. A comparação recebe os relatórios sintéticos de `hpcl-demo`, `multidimensional-psychometrics-demo` e `context-loading-demo`. CAT e MCAT permanecem sintéticos.
+
+## Operação privada
+
+A candidata mantém a aplicação v0.2.0-alpha com onze migrações SQLCipher e exportação 1.15.0. A revisão consolida a cadeia do PR #24 contra a `main`, com o histórico preservado para decisão humana. A operação de referência usa acesso local e dados sintéticos, com backup anterior e posterior, restauração em diretórios distintos, recuperação da chave de acesso, exportação e exclusão. As verificações físicas em MacBook e iPhone são etapas do operador. A consulta pública da `main` indicou `protected: false`, e a consulta administrativa retornou HTTP 403. [Operação privada](alpha-operacao.md) · [Proteção administrativa](engenharia-ci.md)
+
+## Resultados do incremento
+
+A montagem com reserva completou as 128 formas previstas em cada uma das
+74 alocações combinatoriamente viáveis. No banco de 24 itens por eixo, o
+maior comprimento foi 14 itens sob o teto de 38 usos por item. No banco
+com sete itens em um eixo, foi de quatro. Uma forma de 20 itens com o
+banco maior exigiria pelo menos 34 itens em cada eixo sob o teto de 38,
+ou pelo menos 54 usos por item com o banco atual. As alternativas não foram
+aplicadas. Nenhuma condição apresentou uma testemunha robusta de informação
+dentro da cota. Cinco das doze condições alcançaram 90% de cobertura
+marginal nos dois eixos em pelo menos um comprimento. As cinco ocorreram
+na mesma semente. A maior capacidade de montar formas não implicou
+calibração generalizável. Os 24 cenários e as 48 combinações anteriores
+foram reproduzidos com resultados idênticos.
+
+Na aprendizagem em dois regimes, as previsões fora da amostra superaram as
+referências de escolha e de duração nos seis casos com emissões separadas.
+O intervalo de 90% incluiu a taxa geradora em cinco. Na semente 103, a taxa
+de 0,04 ficou abaixo do intervalo de 0,06 a 0,14. Os três casos sem
+separação das emissões geraram abstenção. A comparação independente
+divergiu no máximo em `5,6e-16`. Ela também conferiu 72 alocações por
+fluxo máximo e três problemas reduzidos de restrições por MIP.
+
+Nos 18 braços HC3LM de transferência, o intervalo condicional incluiu a
+localização geradora em sete. A faixa de sensibilidade incluiu a
+localização em 17. As contagens são resultados da simulação e incluem
+cenários pareados. O RMSE dos métodos foi invariante ao deslocamento da
+âncora dentro de cada grupo. Os intervalos de seis grupos foram
+reproduzidos por implementação independente.
+
+A execução de palavras, as seis perspectivas, a pausa, a retomada, a
+exclusão do registro e a fila de curadoria foram verificadas em Chromium e
+em WebKit com perfil móvel. A atualização em loopback preservou o perfil
+sintético e verificou o esquema SQLCipher 11, a exportação 1.15.0,
+a restauração de backups cifrados, a rotação da chave de acesso e a exclusão.
+
+O preflight inicial apontou a mudança na URL padrão de um vínculo existente
+e um seletor relativo incompleto no teste do painel de alocação. A URL sem
+parâmetro de perspectiva voltou a abrir a integração por padrão. O teste
+do painel passou a localizar o cenário na seção correta, preservando a
+asserção numérica e a matriz responsiva.

@@ -43,6 +43,10 @@ type IdentificationTrial = {
 }
 type Support = { method_counts: number[]; paired: number; external_count: number; structural_rank: number
   minimum_curvature: number; trait_standard_error: number | null; abstention: string | null }
+type AnchorTransfer = {
+  seed: number; paired: number; external_count: number; simulated_anchor_shift: number; assumed_maximum_anchor_shift: number
+  relative_location: number; conditional_interval_90: [number, number]; sensitivity_interval_90: [number, number]; held_out_rmse: number[]
+}
 const strategies: Record<string, string> = {
   livre: 'Verossimilhança livre', intercepto_fixo: 'Intercepto de referência fixo',
   interceptos_centrados: 'Interceptos centrados', calibracao_externa: 'Calibração externa simulada',
@@ -62,13 +66,14 @@ export function LoadingComparison() {
   const [identification, setIdentification] = useState<LocationIdentification[]>([])
   const [diagnostics, setDiagnostics] = useState<IdentificationTrial[]>([])
   const [support, setSupport] = useState<Support[]>([])
+  const [transfer, setTransfer] = useState<AnchorTransfer[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[]; identification_trials: IdentificationTrial[]; support_sensitivity: Support[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[]; location_identification: LocationIdentification[]; identification_trials: IdentificationTrial[]; support_sensitivity: Support[]; calibration_transfer: AnchorTransfer[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
       setOverlap(report.context_overlap)
@@ -76,6 +81,7 @@ export function LoadingComparison() {
       setIdentification(report.location_identification)
       setDiagnostics(report.identification_trials)
       setSupport(report.support_sensitivity)
+      setTransfer(report.calibration_transfer)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -166,6 +172,17 @@ export function LoadingComparison() {
         Posto {row.structural_rank} · Curvatura mínima {number.format(row.minimum_curvature)} ·
         Erro-padrão da localização {row.trait_standard_error === null ? 'indisponível' : number.format(row.trait_standard_error)}
         {row.abstention && ' · Abstenção por ' + (row.abstention === 'simetria_ou_metodo_ausente' ? 'simetria ou método ausente' : 'curvatura prática insuficiente')}
+      </li>)}</ul>
+    </details>}
+    {transfer.length > 0 && <details className="card panel">
+      <summary>Transferência da calibração independente</summary>
+      <p>Os ensaios simulam deslocamentos da âncora. A identificação de localização absoluta depende da comparabilidade entre a calibração e o método observado.</p>
+      <ul>{transfer.map((row) => <li key={row.seed + ':' + row.paired + ':' + row.simulated_anchor_shift}>
+        Semente {row.seed} · {row.paired} pares · {row.external_count} medidas externas · Deslocamento {number.format(row.simulated_anchor_shift)}
+        {' · Localização condicional '}{number.format(row.relative_location)}
+        {' · Intervalo condicional '}{row.conditional_interval_90.map(number.format).join(' a ')}
+        {' · Faixa de sensibilidade '}{row.sensitivity_interval_90.map(number.format).join(' a ')}
+        {' · RMSE temporal '}{row.held_out_rmse.map(number.format).join(' / ')}
       </li>)}</ul>
     </details>}
   </section>

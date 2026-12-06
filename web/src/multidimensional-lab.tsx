@@ -28,7 +28,15 @@ type Feasibility = { seed: number; design: string; cohort: number; cap_per_item:
     exposure_content_possible: boolean; local_information: { theta: number; fisher_target_possible: boolean; information_by_axis: Pair | null }[]
     strategies: { policy: string; completed: number; incomplete: number; marginal_coverage: Pair | null; rmse: Pair | null
       tail_coverage: number | null; tail_axes: number; maximum_exposure: number }[] }[] }
-type Report = { design_feasibility: Feasibility[]; mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
+type Optimization = {
+  seed: number; design: string; longest_combinatorial: number; shortest_pointwise_information: number | null
+  shortest_robust_witness: number | null; shortest_observed_marginal_coverage: number | null; nominal_coverage: number
+  alternatives: { items: number; minimum_bank_per_axis_at_current_cap: number; minimum_cap_at_current_bank: number | null }[]
+  evaluated: { items: number; allocation_possible: boolean; pointwise_information_possible: boolean; robust_witness: boolean
+    reserved_policy: { completed: number; marginal_coverage: Pair | null; rmse: Pair | null; maximum_exposure: number } | null }[]
+  pareto_lengths: number[]
+}
+type Report = { design_feasibility: Feasibility[]; design_optimization: Optimization[]; mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
 
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
@@ -84,6 +92,38 @@ function FeasibilityCurves({ cases }: { cases: Feasibility[] }) {
           {' em '}{policy.tail_axes} medidas · Exposição máxima {percent.format(policy.maximum_exposure)}
         </li>)}</ul>
       </details>)}
+    </details>)}
+  </details>
+}
+
+function OptimizationCurves({ cases }: { cases: Optimization[] }) {
+  const length = (count: number | null) => count === null ? 'Indisponível' : `${count} itens`
+  return <details className="card panel">
+    <summary>Reserva de cotas e fronteira de Pareto</summary>
+    <p>A reserva protege as vagas restantes antes de cada escolha. A viabilidade das cotas, o envelope local de Fisher e a cobertura observada são verificações distintas.</p>
+    {cases.map((item) => <details key={item.design + ':' + item.seed}>
+      <summary>{designs[item.design]} · semente {item.seed}</summary>
+      <dl>
+        <dt>Maior comprimento com alocação possível</dt><dd>{length(item.longest_combinatorial)}</dd>
+        <dt>Menor comprimento com suporte local de informação</dt><dd>{length(item.shortest_pointwise_information)}</dd>
+        <dt>Menor comprimento com cota e limite robusto de informação por forma</dt><dd>{length(item.shortest_robust_witness)}</dd>
+        <dt>Menor comprimento com cobertura marginal observada de {percent.format(item.nominal_coverage)} em ambos os eixos</dt>
+        <dd>{length(item.shortest_observed_marginal_coverage)}</dd>
+        <dt>Comprimentos na fronteira de Pareto</dt><dd>{item.pareto_lengths.join(', ') || 'Indisponíveis'}</dd>
+      </dl>
+      <ul>{item.alternatives.map((alternative) => <li key={alternative.items}>
+        Forma de {alternative.items} itens · Manter o teto exigiria pelo menos {alternative.minimum_bank_per_axis_at_current_cap} itens por eixo.
+        {' '}{alternative.minimum_cap_at_current_bank === null ? 'O banco atual não cobre a cota de uma forma.' :
+          `Manter o banco exigiria teto de ${alternative.minimum_cap_at_current_bank} usos por item.`}
+      </li>)}</ul>
+      <details><summary>Resultados por comprimento</summary>
+        <ul>{item.evaluated.filter((row) => row.allocation_possible).map((row) => <li key={row.items}>
+          {row.items} itens · {row.reserved_policy?.completed} formas completas ·
+          Cobertura {row.reserved_policy?.marginal_coverage ? pair(row.reserved_policy.marginal_coverage, percent) : 'indisponível'} ·
+          RMSE {row.reserved_policy?.rmse ? pair(row.reserved_policy.rmse) : 'indisponível'}
+          {' · Exposição máxima '}{row.reserved_policy ? percent.format(row.reserved_policy.maximum_exposure) : 'indisponível'}
+        </li>)}</ul>
+      </details>
     </details>)}
   </details>
 }
@@ -160,6 +200,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
       </>}
       <h3>Comparação multidimensional de estratégias</h3>
       <FeasibilityCurves cases={report.design_feasibility} />
+      <OptimizationCurves cases={report.design_optimization} />
       <p>Os valores separados por barra se referem aos dois eixos. As estratégias adaptativas exigem dois itens de cada grupo e testam a meta de desvio-padrão em ambos os eixos. A cobertura simultânea usa intervalos marginais de 95%.</p>
       {report.cat.map((trial) => <details className="card panel" key={trial.seed + ':' + trial.distribution + ':' + trial.points_per_axis}>
         <summary>{scenarios[trial.distribution]} · banco {banks[trial.bank]} · semente {trial.seed} · {trial.points_per_axis} pontos por eixo</summary>

@@ -94,6 +94,7 @@ enum Policy {
     Fixa,
     Fisher,
     SombraComTeto,
+    SombraComReserva,
 }
 
 fn point(index: usize) -> f64 {
@@ -161,7 +162,7 @@ struct Outcome {
 fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: usize) -> Outcome {
     let mut exposed = [0; ITEMS];
     let mut scores = Scores::default();
-    for person in people {
+    for (index, person) in people.iter().enumerate() {
         let mut used = [false; ITEMS];
         let mut posterior = [bank.prior; AXES];
         let mut completed = true;
@@ -181,6 +182,30 @@ fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: 
                         length / AXES,
                         priority,
                     )
+                }
+                Policy::SombraComReserva => {
+                    let residual = array::from_fn(|i| {
+                        if bank.available[i] {
+                            cap.saturating_sub(exposed[i])
+                        } else {
+                            0
+                        }
+                    });
+                    let remaining = length / AXES - step / AXES;
+                    (group..ITEMS)
+                        .step_by(AXES)
+                        .filter(|&item| {
+                            preserves_completion(
+                                &residual,
+                                &used,
+                                item,
+                                people.len() - index - 1,
+                                remaining,
+                            )
+                        })
+                        .max_by(|&a, &b| {
+                            priority(a).total_cmp(&priority(b)).then_with(|| b.cmp(&a))
+                        })
                 }
                 Policy::Fixa | Policy::Fisher => (group..ITEMS)
                     .step_by(AXES)
@@ -236,6 +261,199 @@ fn run(policy: Policy, length: usize, bank: &TrialBank, people: &[Person], cap: 
     }
 }
 
+// The cohort has identical quotas, complete compatibility within each axis, and at
+// most one use of an item per person. A feasible current subset must leave enough
+// capped capacity for the future symmetric bipartite assignment.
+fn preserves_completion(
+    residual: &[usize; ITEMS],
+    used: &[bool; ITEMS],
+    item: usize,
+    future: usize,
+    remaining: usize,
+) -> bool {
+    if used[item] || residual[item] == 0 {
+        return false;
+    }
+    let quota = used
+        .iter()
+        .enumerate()
+        .filter(|&(i, selected)| *selected && i % AXES == item % AXES)
+        .count()
+        + remaining;
+    let capacity: usize = (item % AXES..ITEMS)
+        .step_by(AXES)
+        .map(|i| (residual[i] - usize::from(i == item)).min(future))
+        .sum();
+    if capacity < future * quota {
+        return false;
+    }
+    let mut free = 0;
+    let mut candidates = 0;
+    for i in (item % AXES..ITEMS).step_by(AXES) {
+        if i != item && !used[i] && residual[i] > 0 {
+            candidates += 1;
+            free += usize::from(residual[i] > future);
+        }
+    }
+    candidates >= remaining - 1 && capacity - future * quota >= (remaining - 1).saturating_sub(free)
+}
+
+#[derive(Serialize)]
+pub(super) struct Optimization {
+    seed: u64,
+    design: Design,
+    longest_combinatorial: usize,
+    shortest_pointwise_information: Option<usize>,
+    shortest_robust_witness: Option<usize>,
+    shortest_observed_marginal_coverage: Option<usize>,
+    nominal_coverage: f64,
+    required_information: f64,
+    alternatives: Vec<Alternative>,
+    evaluated: Vec<OptimizationLength>,
+    pareto_lengths: Vec<usize>,
+}
+
+#[derive(Serialize)]
+struct Alternative {
+    items: usize,
+    minimum_bank_per_axis_at_current_cap: usize,
+    minimum_cap_at_current_bank: Option<usize>,
+}
+
+#[derive(Serialize)]
+struct OptimizationLength {
+    items: usize,
+    allocation_possible: bool,
+    pointwise_information_possible: bool,
+    robust_witness: bool,
+    reserved_policy: Option<Outcome>,
+}
+
+const ANCHORS: [f64; 3] = [-2., 0., 2.];
+
+fn robust_witness(bank: &TrialBank, quota: usize, required: f64) -> bool {
+    (0..AXES).all(|axis| {
+        let mut values: Vec<_> = (axis..ITEMS)
+            .step_by(AXES)
+            .filter(|&i| bank.available[i])
+            .map(|i| {
+                ANCHORS
+                    .map(|theta| bank.items[i].information(theta))
+                    .into_iter()
+                    .fold(f64::INFINITY, f64::min)
+            })
+            .collect();
+        values.sort_by(|a, b| b.total_cmp(a));
+        values
+            .get(..quota)
+            .is_some_and(|v| v.iter().sum::<f64>() >= required)
+    })
+}
+
+fn optimization(
+    seed: u64,
+    design: Design,
+    bank: &TrialBank,
+    people: &[Person],
+    cap: usize,
+    bank_per_axis: [usize; AXES],
+    required: f64,
+) -> Optimization {
+    const NOMINAL: f64 = 0.90;
+    let fewest = *bank_per_axis.iter().min().unwrap();
+    let longest = AXES * fewest.min(fewest * cap / people.len());
+    let alternatives = LENGTHS
+        .into_iter()
+        .filter(|&length| length > longest)
+        .map(|items| {
+            let quota = items / AXES;
+            let requests = quota * people.len();
+            Alternative {
+                items,
+                minimum_bank_per_axis_at_current_cap: quota.max(requests.div_ceil(cap)),
+                minimum_cap_at_current_bank: (fewest >= quota).then(|| requests.div_ceil(fewest)),
+            }
+        })
+        .collect();
+    let mut evaluated: Vec<_> = (AXES..=AXES * fewest)
+        .step_by(AXES)
+        .map(|items| {
+            let quota = items / AXES;
+            OptimizationLength {
+                items,
+                allocation_possible: items <= longest,
+                pointwise_information_possible: ANCHORS.into_iter().all(|theta| {
+                    information_bound(bank, theta, quota, required).fisher_target_possible
+                }),
+                robust_witness: robust_witness(bank, quota, required),
+                reserved_policy: None,
+            }
+        })
+        .collect();
+    let shortest_pointwise_information = evaluated
+        .iter()
+        .find(|row| row.allocation_possible && row.pointwise_information_possible)
+        .map(|row| row.items);
+    let shortest_robust_witness = evaluated
+        .iter()
+        .find(|row| row.allocation_possible && row.robust_witness)
+        .map(|row| row.items);
+    for row in &mut evaluated {
+        if row.allocation_possible {
+            row.reserved_policy = Some(run(Policy::SombraComReserva, row.items, bank, people, cap));
+        }
+    }
+    let shortest_observed_marginal_coverage = evaluated
+        .iter()
+        .find(|row| {
+            row.reserved_policy.as_ref().is_some_and(|fit| {
+                fit.completed == people.len()
+                    && fit
+                        .marginal_coverage
+                        .is_some_and(|values| values.into_iter().all(|value| value >= NOMINAL))
+            })
+        })
+        .map(|row| row.items);
+    let objectives = |row: &OptimizationLength| {
+        let fit = row.reserved_policy.as_ref()?;
+        if fit.completed != people.len() {
+            return None;
+        }
+        let coverage = fit.marginal_coverage?.into_iter().fold(1.0, f64::min);
+        let rmse = fit.rmse?.into_iter().sum::<f64>() / AXES as f64;
+        Some([
+            row.items as f64,
+            rmse,
+            (NOMINAL - coverage).max(0.0),
+            fit.maximum_exposure,
+        ])
+    };
+    let pareto_lengths = evaluated
+        .iter()
+        .filter_map(|row| {
+            let values = objectives(row)?;
+            let dominated = evaluated.iter().filter_map(objectives).any(|candidate| {
+                candidate.iter().zip(values).all(|(a, b)| *a <= b)
+                    && candidate.iter().zip(values).any(|(a, b)| *a < b)
+            });
+            (!dominated).then_some(row.items)
+        })
+        .collect();
+    Optimization {
+        seed,
+        design,
+        longest_combinatorial: longest,
+        shortest_pointwise_information,
+        shortest_robust_witness,
+        shortest_observed_marginal_coverage,
+        nominal_coverage: NOMINAL,
+        required_information: required,
+        alternatives,
+        evaluated,
+        pareto_lengths,
+    }
+}
+
 #[derive(Serialize)]
 struct Bound {
     theta: f64,
@@ -288,7 +506,7 @@ pub(super) struct Case {
     curve: Vec<Length>,
 }
 
-fn analyze(seed: u64, design: Design) -> Case {
+fn analyze(seed: u64, design: Design, optimize: bool) -> (Case, Option<Optimization>) {
     let (items, available) = design.bank();
     let sd = design.prior_sd();
     let bank = TrialBank {
@@ -339,19 +557,33 @@ fn analyze(seed: u64, design: Design) -> Case {
             }
         })
         .collect();
-    Case {
-        seed,
-        design,
-        cohort: COHORT,
-        bank_per_axis,
-        prior_sd: sd,
-        cap_per_item: cap,
-        target_local_information: information,
-        curve,
-    }
+    let optimized = optimize.then(|| {
+        optimization(
+            seed,
+            design,
+            &bank,
+            &people,
+            cap,
+            bank_per_axis,
+            information,
+        )
+    });
+    (
+        Case {
+            seed,
+            design,
+            cohort: COHORT,
+            bank_per_axis,
+            prior_sd: sd,
+            cap_per_item: cap,
+            target_local_information: information,
+            curve,
+        },
+        optimized,
+    )
 }
 
-pub(super) fn cases() -> Vec<Case> {
+pub(super) fn cases() -> (Vec<Case>, Vec<Optimization>) {
     [37, 91]
         .into_iter()
         .flat_map(|seed| {
@@ -363,9 +595,10 @@ pub(super) fn cases() -> Vec<Case> {
                 Design::IncertezaNosItens,
                 Design::EixoComPoucosItens,
             ]
-            .map(|design| analyze(seed, design))
+            .map(|design| analyze(seed, design, true))
         })
-        .collect()
+        .map(|(case, optimization)| (case, optimization.expect("otimização solicitada")))
+        .unzip()
 }
 
 #[cfg(test)]
@@ -374,7 +607,7 @@ mod tests {
 
     #[test]
     fn exposes_exact_capacity_impossibility_and_preserves_caps() {
-        let failed = analyze(37, Design::Referencia);
+        let failed = analyze(37, Design::Referencia, false).0;
         assert!(failed.curve[1].exposure_content_possible);
         let impossible = &failed.curve[3];
         assert!(impossible.content_possible);
@@ -382,7 +615,7 @@ mod tests {
         assert!(impossible.strategies[2].incomplete > 0);
         assert!(impossible.strategies[2].maximum_exposure <= EXPOSURE);
         assert_eq!(impossible.strategies[0].completed, COHORT);
-        let sparse = analyze(37, Design::EixoComPoucosItens);
+        let sparse = analyze(37, Design::EixoComPoucosItens, false).0;
         assert!(!sparse.curve[3].content_possible);
         assert!(
             sparse.curve[3]
@@ -394,8 +627,8 @@ mod tests {
 
     #[test]
     fn low_discrimination_reduces_the_exact_local_information_envelope() {
-        let reference = analyze(37, Design::Referencia);
-        let weak = analyze(37, Design::DiscriminacaoBaixa);
+        let reference = analyze(37, Design::Referencia, false).0;
+        let weak = analyze(37, Design::DiscriminacaoBaixa, false).0;
         let center = reference.curve[2].local_information[1]
             .information_by_axis
             .unwrap();
@@ -404,5 +637,29 @@ mod tests {
             .unwrap();
         assert_eq!(center[0], other[0]);
         assert!(other[1] < 0.45 * center[1]);
+    }
+    #[test]
+    fn exact_reserve_completes_entire_cohort_without_weakening_constraints() {
+        for design in [Design::Referencia, Design::EixoComPoucosItens] {
+            let (historical, study) = analyze(37, design, true);
+            let study = study.unwrap();
+            assert_eq!(
+                study.longest_combinatorial,
+                if historical.bank_per_axis[1] < 24 {
+                    4
+                } else {
+                    14
+                }
+            );
+            for row in study.evaluated {
+                if let Some(fit) = row.reserved_policy {
+                    assert_eq!(fit.completed, COHORT);
+                    assert!(fit.maximum_exposure <= EXPOSURE);
+                } else {
+                    assert!(!row.allocation_possible);
+                }
+            }
+            assert!(!study.pareto_lengths.is_empty());
+        }
     }
 }

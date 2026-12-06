@@ -391,12 +391,18 @@ function Registry({ foundation }: { foundation: Foundation }) {
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
   const [coverageScope, setCoverageScope] = useState('')
+  const [atlasHash, setAtlasHash] = useState(() => location.hash)
+  useEffect(() => {
+    const refresh = () => setAtlasHash(location.hash)
+    window.addEventListener('hashchange', refresh)
+    return () => window.removeEventListener('hashchange', refresh)
+  }, [])
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
   const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
-  const initialNode = new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''
+  const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
   const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
     <>
@@ -428,7 +434,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
         </div>)}</dl>
       </details>
-      <EvidenceIntegration key={initialNode} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
+      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )

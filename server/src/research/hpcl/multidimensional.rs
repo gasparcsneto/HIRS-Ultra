@@ -489,20 +489,25 @@ pub struct Report {
     structural: Vec<factor::StructuralTrial>,
     cat: Vec<precision::Scenario>,
     design_feasibility: Vec<super::feasibility::Case>,
+    design_optimization: Vec<super::feasibility::Optimization>,
 }
 
-pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.5.0",
-    evidence: "simulacao_exclusiva",
-    train: TRAIN,
-    holdout: HOLDOUT,
-    generating_model: TRUTH,
-    mirt: [37, 91].map(trial).into(),
-    factorial: factor::trial(),
-    metric_comparison: factor::compare_measurement(),
-    structural: factor::structural_trials(),
-    cat: precision::scenarios(),
-    design_feasibility: super::feasibility::cases(),
+pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
+    let (design_feasibility, design_optimization) = super::feasibility::cases();
+    Report {
+        version: "1.6.0",
+        evidence: "simulacao_exclusiva",
+        train: TRAIN,
+        holdout: HOLDOUT,
+        generating_model: TRUTH,
+        mirt: [37, 91].map(trial).into(),
+        factorial: factor::trial(),
+        metric_comparison: factor::compare_measurement(),
+        structural: factor::structural_trials(),
+        cat: precision::scenarios(),
+        design_feasibility,
+        design_optimization,
+    }
 });
 
 #[cfg(test)]

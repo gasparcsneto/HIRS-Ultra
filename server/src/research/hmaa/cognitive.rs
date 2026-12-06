@@ -11,6 +11,7 @@ pub const DETECTION_TRIALS: usize = 8;
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
+    MemoriaVerbal,
     DeteccaoVisual,
 }
 
@@ -51,6 +52,17 @@ pub struct Memory {
     input: Input,
 }
 
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct VerbalMemory {
+    target: [u8; 3],
+    choice: [u8; 3],
+    presentation_ms: u32,
+    recall_ms: u32,
+    option_order: [u8; 9],
+    input: Input,
+}
+
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum InterruptionReason {
@@ -83,6 +95,7 @@ pub struct Detection {
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
     MemoriaEspacial { trials: Vec<Memory> },
+    MemoriaVerbal { trials: Vec<VerbalMemory> },
     DeteccaoVisual { trials: Vec<Detection> },
 }
 
@@ -124,6 +137,18 @@ struct DetectionCounts {
     misses: usize,
     correct_rejections: usize,
     confidence_responses: usize,
+}
+
+impl Summary {
+    fn record_memory<'a>(&mut self, trials: impl Iterator<Item = (&'a [u8; 3], &'a [u8; 3])>) {
+        for (target, choice) in trials {
+            self.trials += 1;
+            for (index, word) in choice.iter().enumerate() {
+                self.exact += usize::from(*word == target[index]);
+                self.misplaced += usize::from(*word != target[index] && target.contains(word));
+            }
+        }
+    }
 }
 
 fn unique_cells(cells: &[u8; 3]) -> bool {
@@ -173,6 +198,20 @@ impl Submission {
                         unique_cells(&trial.target)
                             && unique_cells(&trial.choice)
                             && (1_500..=15_000).contains(&trial.presentation_ms)
+                    })
+            }
+            Block::MemoriaVerbal { trials } if kind == Kind::MemoriaVerbal => {
+                length(trials.len(), MEMORY_TRIALS)
+                    && trials.iter().all(|trial| {
+                        let mut options = trial.option_order;
+                        options.sort_unstable();
+                        unique_cells(&trial.target)
+                            && unique_cells(&trial.choice)
+                            && options == [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            && (1_500..=15_000).contains(&trial.presentation_ms)
+                            && trial.recall_ms <= self.duration_ms
+                            && trial.presentation_ms.saturating_add(trial.recall_ms)
+                                <= self.duration_ms
                     })
             }
             Block::DeteccaoVisual { trials } if kind == Kind::DeteccaoVisual => {
@@ -242,15 +281,10 @@ impl Submission {
                 }
             }
             Block::MemoriaEspacial { trials } => {
-                summary.trials = trials.len();
-                for trial in trials {
-                    for (index, choice) in trial.choice.iter().enumerate() {
-                        summary.exact += usize::from(*choice == trial.target[index]);
-                        summary.misplaced += usize::from(
-                            *choice != trial.target[index] && trial.target.contains(choice),
-                        );
-                    }
-                }
+                summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));
+            }
+            Block::MemoriaVerbal { trials } => {
+                summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));
             }
             Block::DeteccaoVisual { trials } => {
                 let mut counts = DetectionCounts::default();
@@ -379,6 +413,31 @@ mod tests {
             !serde_json::from_value::<Submission>(payload)
                 .unwrap()
                 .valid(Kind::DeteccaoVisual, false)
+        );
+    }
+    #[test]
+    fn verbal_memory_requires_the_observed_display_order_and_compatible_timestamps() {
+        let mut record = json!({"device":"celular","interruptions":0,"duration_ms":3500,
+        "block":{"kind":"memoria_verbal","trials":[{
+            "target":[0,1,2],"choice":[0,2,1],"presentation_ms":2100,
+            "recall_ms":850,"option_order":[2,0,1,8,6,4,5,7,3],"input":"toque"
+        }]}});
+        let accepted: Submission = serde_json::from_value(record.clone()).unwrap();
+        assert!(accepted.valid(Kind::MemoriaVerbal, false));
+        assert!(!accepted.valid(Kind::MemoriaEspacial, false));
+        assert_eq!(accepted.report().summary.misplaced, 2);
+        record["block"]["trials"][0]["option_order"][0] = json!(3);
+        assert!(
+            !serde_json::from_value::<Submission>(record.clone())
+                .unwrap()
+                .valid(Kind::MemoriaVerbal, false)
+        );
+        record["block"]["trials"][0]["option_order"][0] = json!(2);
+        record["block"]["trials"][0]["recall_ms"] = json!(2500);
+        assert!(
+            !serde_json::from_value::<Submission>(record)
+                .unwrap()
+                .valid(Kind::MemoriaVerbal, false)
         );
     }
 }

@@ -181,3 +181,15 @@ formas e seus campos opcionais de interrupção. A consulta da branch `main` ret
 com `protected: false` e a consulta administrativa retornou HTTP 403.
 A [configuração manual](engenharia-ci.md) e a revisão física em MacBook e
 iPhone continuam sob responsabilidade do operador.
+
+## Candidata posterior ao PR #24
+
+A candidata incorpora a cadeia do PR #24 sobre a `main` verificada no SHA
+`a95afffb48f13db735de6941111cc95d0702367e`. O novo contrato da exportação
+1.15.0 identifica a tarefa verbal e seus metadados. O esquema permanece
+na migração 0011. Os vínculos das perspectivas derivam dos mesmos consentimentos
+e revisões da integração local. O procedimento de instalação, restauração
+e verificação física permanece aplicável. A consulta à proteção da `main`
+indicou ausência de proteção confirmada e a integração recebeu HTTP 403
+no endpoint administrativo. [Atlas integrado](atlas-integrado.md) ·
+[Operação e revisão física](alpha-operacao.md)

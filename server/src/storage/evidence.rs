@@ -137,6 +137,7 @@ struct ProtocolReference {
     scope: &'static str,
     edition: &'static str,
     method: crate::research::hmaa::Method,
+    result_kind: &'static str,
     atlas_node: &'static str,
 }
 
@@ -200,6 +201,11 @@ fn study(selected: &'static Value) -> Study {
                 scope: item.scope.expect("área de protocolo"),
                 edition: item.edition,
                 method: item.method,
+                result_kind: if item.eligibility == "experimento_original_descritivo" {
+                    "experimento_original"
+                } else {
+                    "observacao_descritiva"
+                },
                 atlas_node: protocol.atlas_node,
             })
         })
@@ -331,6 +337,130 @@ fn value_string(value: &Value) -> String {
     value
         .as_str()
         .map_or_else(|| value.to_string(), str::to_owned)
+}
+
+fn current_links<'a>(
+    selected: &'a Value,
+    study: &'a Study,
+    consent: &'a personal::Profile,
+    links: &'a [Link],
+) -> impl Iterator<Item = &'a Link> {
+    links.iter().filter(move |link| {
+        link.consent_accepted_at == consent.accepted_at
+            && link.consent_version == consent.consent_version
+            && ((selected["id"] == link.node_id && selected["version"] == link.node_version)
+                || study
+                    .indicators
+                    .iter()
+                    .any(|node| node.id == link.node_id && *node.version == link.node_version))
+    })
+}
+
+#[derive(Serialize)]
+struct AtlasObservation {
+    link_id: String,
+    node: String,
+    revision: i64,
+    method: String,
+    direction: String,
+    context: Option<String>,
+    observed_at: String,
+    result_kind: &'static str,
+}
+
+#[derive(Serialize)]
+struct AtlasConvergence {
+    node: String,
+    revision: i64,
+    distinct_sources: usize,
+    methods: usize,
+}
+
+#[derive(Serialize)]
+struct AtlasEvidence {
+    observations: Vec<AtlasObservation>,
+    declared_agreement: Vec<AtlasConvergence>,
+    supporting: usize,
+    contrary: usize,
+    inconclusive: usize,
+    missing_context: usize,
+}
+
+fn atlas_evidence(
+    selected: &Value,
+    study: &Study,
+    consent: &personal::Profile,
+    links: &[Link],
+) -> AtlasEvidence {
+    let current: Vec<_> = current_links(selected, study, consent, links).collect();
+    let mut related_by_node = BTreeMap::<_, BTreeSet<_>>::new();
+    let observations: Vec<_> = current
+        .iter()
+        .map(|link| {
+            let observation = &link.observation;
+            if link.direction == "relacionada" {
+                related_by_node
+                    .entry((link.node_id.as_str(), link.node_version))
+                    .or_default()
+                    .insert((observation.method.as_str(), observation.id.as_str()));
+            }
+            let result_kind = match observation.method.as_str() {
+                "avaliacao_externa" => "resultado_externo_declarado",
+                "caderno"
+                    if crate::research::hmaa::activity(&observation.evidence).is_some_and(
+                        |activity| activity.eligibility == "experimento_original_descritivo",
+                    ) =>
+                {
+                    "experimento_original"
+                }
+                _ => "observacao_descritiva",
+            };
+            AtlasObservation {
+                link_id: link.id.clone(),
+                node: link.node_id.clone(),
+                revision: link.node_version,
+                method: observation.method.clone(),
+                direction: link.direction.clone(),
+                context: observation.context.clone(),
+                observed_at: observation.observed_at.clone(),
+                result_kind,
+            }
+        })
+        .collect();
+    let declared_agreement = related_by_node
+        .into_iter()
+        .filter(|(_, sources)| sources.len() >= 2)
+        .map(|((node, revision), sources)| AtlasConvergence {
+            node: node.into(),
+            revision,
+            distinct_sources: sources.len(),
+            methods: sources
+                .into_iter()
+                .map(|(method, _)| method)
+                .collect::<BTreeSet<_>>()
+                .len(),
+        })
+        .collect();
+    AtlasEvidence {
+        supporting: observations
+            .iter()
+            .filter(|row| row.direction == "relacionada")
+            .count(),
+        contrary: observations
+            .iter()
+            .filter(|row| row.direction == "contraria")
+            .count(),
+        inconclusive: observations
+            .iter()
+            .filter(|row| row.direction == "inconclusiva")
+            .count(),
+        missing_context: observations
+            .iter()
+            .filter(|row| row.context.is_none())
+            .count(),
+        observations,
+        declared_agreement,
+    }
 }
 
 fn scientific_graph(
@@ -498,19 +628,10 @@ fn scientific_graph(
             "protocolo_original",
         );
     }
-    let current = links.iter().filter(|link| {
-        link.consent_accepted_at == consent.accepted_at
-            && link.consent_version == consent.consent_version
-            && ((selected["id"] == link.node_id && selected["version"] == link.node_version)
-                || study
-                    .indicators
-                    .iter()
-                    .any(|n| n.id == link.node_id && *n.version == link.node_version))
-    });
     let mut observed = false;
     let mut contrary = false;
     let mut related = false;
-    for link in current {
+    for link in current_links(selected, study, consent, links) {
         let Some(target) = latest_node(&link.node_id, Some(link.node_version)) else {
             continue;
         };
@@ -612,6 +733,7 @@ pub struct Dossier {
     instruments: Vec<Instrument<'static>>,
     study: Study,
     graph: Graph,
+    atlas_evidence: AtlasEvidence,
     links: Vec<Link>,
     available: Vec<Observation>,
     judgment: &'static str,
@@ -839,6 +961,7 @@ impl Store {
         let study = study(node);
         let instruments = instrument_matches(&node["id"]);
         let graph = scientific_graph(node, &study, &instruments, &consent, &all_links);
+        let atlas_evidence = atlas_evidence(node, &study, &consent, &all_links);
         let linked: Vec<_> = all_links
             .into_iter()
             .filter(|link| link.node_id == id)
@@ -855,12 +978,13 @@ impl Store {
             "Confira a redundância. Uma observação em outra ocasião ou por outro método pode ampliar a cobertura."
         };
         Ok(Dossier {
-            version: "1.2.0",
+            version: "1.3.0",
             node,
             sources,
             instruments,
             study,
             graph,
+            atlas_evidence,
             links: linked,
             available,
             judgment: "abstencao_sem_modelo_de_medicao_autorizado",

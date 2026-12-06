@@ -1,4 +1,6 @@
 //! Small cognitive-process models fitted to synthetic data only.
+mod regimes;
+
 use serde::Serialize;
 
 use super::{SyntheticRandom, logistic};
@@ -388,6 +390,7 @@ pub(super) struct Report {
     diffusion: Vec<DiffusionTrial>,
     detection: Vec<DetectionTrial>,
     learning: Vec<LearningTrial>,
+    bayesian_regimes: Vec<regimes::Trial>,
 }
 
 pub(super) fn report() -> Report {
@@ -433,6 +436,7 @@ pub(super) fn report() -> Report {
         diffusion,
         detection,
         learning,
+        bayesian_regimes: regimes::trials(),
     }
 }
 

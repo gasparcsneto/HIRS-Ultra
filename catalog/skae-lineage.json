@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -552,6 +552,54 @@
     "inst-mdmq": {
       "label": "Melbourne Decision Making Questionnaire",
       "source": "https://doi.org/10.1002/%28SICI%291099-0771%28199703%2910%3A1%3C1%3A%3AAID-BDM242%3E3.0.CO%3B2-X"
+    },
+    "inst-psq": {
+      "label": "Perceived Stress Questionnaire",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12937"
+    },
+    "inst-krantz-health-opinion": {
+      "label": "Krantz Health Opinion Survey",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22710"
+    },
+    "inst-meti": {
+      "label": "Muenster Epistemic Trustworthiness Inventory",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6557"
+    },
+    "inst-phophikat": {
+      "label": "PhoPhiKat-45",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6562"
+    },
+    "inst-social-responsibility-sv": {
+      "label": "Skala der sozialen Verantwortung",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6586"
+    },
+    "inst-ugts": {
+      "label": "Ungewissheitstoleranzskala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6592"
+    },
+    "inst-hswbs": {
+      "label": "Habituelle subjektive Wohlbefindensskala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6545"
+    },
+    "inst-imet": {
+      "label": "Index zur Messung von Einschränkungen der Teilhabe",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6548"
+    },
+    "inst-sek-es": {
+      "label": "Emotionsspezifische Selbsteinschätzung emotionaler Kompetenzen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6577"
+    },
+    "inst-fragen": {
+      "label": "Fragebogen zur Generativität",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6504"
+    },
+    "inst-klse": {
+      "label": "Fragebogen zu Konfliktlösungsstilen im Elternhaus",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6552"
+    },
+    "inst-dpq-status": {
+      "label": "Dominanz Prestige Fragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22483"
     }
   },
   "records": {
@@ -1528,6 +1576,78 @@
       "relation": "traducao_de_forma_curta",
       "source": "https://doi.org/10.1590/2237-6089-2017-0062",
       "note": "O artigo de Cotrena, Branco e Fonseca documenta a forma adaptada de 18 itens após quatro exclusões. Não extrapolar resultados para a edição original de 22 itens."
+    },
+    "ota-12937": {
+      "canonical_id": "inst-psq",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12937",
+      "note": "O depósito identifica as formas de 30 e 20 itens. A ficha arquivada abrange ambas e não estabelece equivalência de formulários. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-22710": {
+      "canonical_id": "inst-krantz-health-opinion",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22710",
+      "note": "O repositório identifica o formulário e vincula o artigo primário de Krantz, Baum e Wideman sobre preferências em cuidados de saúde. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6557": {
+      "canonical_id": "inst-meti",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6557",
+      "note": "O registro confirma a edição alemã de 14 itens com perícia, integridade e benevolência. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6562": {
+      "canonical_id": "inst-phophikat",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6562",
+      "note": "O registro distingue três disposições com 15 itens cada na versão adulta e menciona outras versões com populações diferentes. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6586": {
+      "canonical_id": "inst-social-responsibility-sv",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6586",
+      "note": "O registro identifica a edição alemã derivada de Berkowitz e Daniels e a forma completa de 22 itens. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6592": {
+      "canonical_id": "inst-ugts",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6592",
+      "note": "O registro confirma o formulário alemão de oito itens sobre valoração de situações incertas. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6545": {
+      "canonical_id": "inst-hswbs",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6545",
+      "note": "O registro identifica a forma de 13 itens para satisfação com a vida e componente afetivo habitual. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6548": {
+      "canonical_id": "inst-imet",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6548",
+      "note": "O registro identifica o índice alemão de nove áreas de participação baseado na CIF. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6577": {
+      "canonical_id": "inst-sek-es",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6577",
+      "note": "O registro identifica uma adaptação que avalia emoções separadamente e distingue o SEK-ES do SEK-27. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6504": {
+      "canonical_id": "inst-fragen",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6504",
+      "note": "O registro distingue as três partes FraGen-L, FraGen-E e FraGen-G. A identidade refere-se ao conjunto arquivado. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-6552": {
+      "canonical_id": "inst-klse",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6552",
+      "note": "O registro identifica a forma alemã de 11 itens com três escalas de resolução de conflitos familiares. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
+    },
+    "ota-22483": {
+      "canonical_id": "inst-dpq-status",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22483",
+      "note": "O registro identifica o formulário alemão de 15 itens sobre dominância e prestígio. Direitos de uso, modalidade e evidências específicas seguem sob revisão."
     }
   }
 }
