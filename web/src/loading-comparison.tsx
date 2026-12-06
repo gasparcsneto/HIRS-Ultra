@@ -20,18 +20,25 @@ const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 type OffsetSensitivity = { prior_sd: number; loading: number; estimated_offset: number; holdout_gain: number }
 type OffsetTrial = { paired_mean_difference: number | null; paired_state_mean: number | null; sensitivity: OffsetSensitivity[]; seed: number; simulated_offset: number; paired_support: number; estimated_offset: number | null; holdout_gain: number | null; decision: string }
 
+type ContextOverlap = {
+  seed: number; second_method_shift_in_context_one: number; pairing: [number, number]
+  difference_by_context: [number | null, number | null]; pooled_decision: string; pooled_holdout_gain: number | null
+}
+
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
   const [offsets, setOffsets] = useState<OffsetTrial[]>([])
+  const [overlap, setOverlap] = useState<ContextOverlap[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
+      setOverlap(report.context_overlap)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -63,6 +70,16 @@ export function LoadingComparison() {
             Dispersão a priori {number.format(fit.prior_sd)} · Carga {number.format(fit.loading)} · Intercepto {number.format(fit.estimated_offset)} · Ganho temporal {number.format(fit.holdout_gain)}
           </li>)}</ul>
         </details>}
+      </li>)}</ul>
+    </details>}
+    {overlap.length > 0 && <details className="card panel">
+      <summary>Pareamento entre métodos por contexto</summary>
+      <p>Diferenças observadas nos pares do simulador e desempenho de um intercepto comum no período reservado.</p>
+      <ul>{overlap.map((trial) => <li key={trial.seed + ':' + trial.second_method_shift_in_context_one + ':' + trial.pairing.join('/')}>
+        Semente {trial.seed} · Deslocamento simulado {number.format(trial.second_method_shift_in_context_one)} · Pares {trial.pairing.join(' / ')} ·
+        Diferenças por contexto {trial.difference_by_context.map((v) => v === null ? 'Sem pares' : number.format(v)).join(' / ')} ·
+        Ganho no período reservado {trial.pooled_holdout_gain === null ? 'Indisponível' : number.format(trial.pooled_holdout_gain)} ·
+        {trial.pooled_decision === 'ganho_condicional' ? 'Apoio condicional' : 'Abstenção'}
       </li>)}</ul>
     </details>}
   </section>

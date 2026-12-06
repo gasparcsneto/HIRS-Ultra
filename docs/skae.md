@@ -102,3 +102,23 @@ entrada pelo identificador conciliado. O SIRE totaliza 16 dossiês.
 O catálogo de descoberta vincula quatro candidatos a indicadores
 operacionais do Atlas. A meta de 200 instrumentos distintos
 continua em aberto. [Revisão humana do IPIP](revisao-humana-ipip.md)
+
+
+## Expansão da curadoria na v0.2.0-alpha
+
+O manifesto passa de 197 para **210 registros rastreáveis**. A
+classificação publicada contém 156 registros com tipo instrumento,
+24 versões, 16 famílias e 14 dossiês sem tipo explícito. Alguns
+registros podem cobrir o mesmo instrumento por fontes diferentes, a
+exemplo do ERQ. O marco de 200 instrumentos distintos depende da
+reconciliação de edição, títulos, fonte e família. As 100 entradas
+do Open Test Archive foram preservadas.
+
+Os 13 registros novos incluem ATQ padrão e forma curta, T&P,
+cinco instrumentos de desenvolvimento do temperamento, MFQ-2,
+A-DMC, Youth-DMC, Decision Outcome Inventory e o protocolo de
+pensamento criativo do PISA 2022. O ATQ padrão e o T&P receberam
+dossiês individuais. Idade e finalidade de aplicação continuam
+vinculadas à edição. A triagem infantil e escolar amplia o
+catálogo e fica fora da aplicação individual adulta.
+[Diretório Rothbart](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/) · [T&P](https://pubmed.ncbi.nlm.nih.gov/27001022/) · [MFQ-2](https://pubmed.ncbi.nlm.nih.gov/37589704/) · [A-DMC](https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html) · [Youth-DMC](https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html) · [Decision Outcome Inventory](https://sjdm.org/dmidi/Decision_Outcome_Inventory.html) · [PISA](https://www.oecd.org/en/topics/sub-issues/creative-thinking/pisa-2022-creative-thinking.html)

@@ -433,25 +433,54 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   )
 })
 
+async function verifyWidths(page: Page, check: () => Promise<void>) {
+  const viewport = page.viewportSize()!
+  for (const font of ['', 'DejaVu Sans, sans-serif']) {
+    await page.evaluate((family) => { document.documentElement.style.fontFamily = family }, font)
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: viewport.height })
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
+        document.documentElement.clientWidth), { message: `a página deve caber em ${width} px com ${font || 'a fonte padrão'}` }).toBeLessThanOrEqual(0)
+      const exit = await page.getByRole('button', { name: 'Sair', exact: true }).boundingBox()
+      expect(exit).not.toBeNull()
+      expect(exit!.x + exit!.width).toBeLessThanOrEqual(width + 0.5)
+      await check()
+    }
+  }
+  await page.evaluate(() => { document.documentElement.style.removeProperty('font-family') })
+  await page.setViewportSize(viewport)
+}
+
+test('mantém Atlas, catálogo e Academy acessíveis em telas estreitas com textos longos', async ({ page }) => {
+  await page.goto('/')
+  await visit(page, 'Human Identity Atlas')
+  const buscar = page.getByRole('searchbox', { name: 'Buscar macrodomínios' })
+  const text = 'Característica de investigação longitudinal em contextos alternados '.repeat(5).trim()
+  await buscar.fill(text)
+  await verifyWidths(page, async () => { await expect(buscar).toHaveValue(text) })
+  await visit(page, 'Registro de instrumentos')
+  await verifyWidths(page, async () => {
+    await expect(page.getByRole('heading', { name: 'Índice de Bem-Estar da OMS (WHO-5)' })).toBeVisible()
+  })
+  await visit(page, 'HIRS Academy')
+  await verifyWidths(page, async () => {
+    await expect(page.getByRole('heading', { level: 1, name: 'HIRS Academy' })).toBeVisible()
+  })
+})
+
 test('mantém o laboratório multidimensional utilizável em três larguras', async ({ page }) => {
+  test.setTimeout(60_000)
   await page.goto('/')
   await visit(page, 'Comparação de modelos')
   await page.getByRole('button', { name: 'Executar ensaios multidimensionais' }).click()
   const calibration = page.getByText('Calibração MIRT · semente 37', { exact: true })
-  await expect(calibration).toBeVisible({ timeout: 20_000 })
+  await expect(calibration).toBeVisible({ timeout: 30_000 })
   await calibration.click()
   const table = page.getByRole('table', { name: 'Interceptos e cargas estimadas' })
   await expect(table).toBeVisible()
-  const viewport = page.viewportSize()!
-  await page.evaluate(() => { document.documentElement.style.fontFamily = 'DejaVu Sans, sans-serif' })
-  for (const width of [320, 390, 768]) {
-    await page.setViewportSize({ width, height: viewport.height })
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
-      document.documentElement.clientWidth), { message: `a página deve caber em ${width} px` }).toBeLessThanOrEqual(0)
+  await verifyWidths(page, async () => {
     expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-  }
-  await page.evaluate(() => { document.documentElement.style.removeProperty('font-family') })
-  await page.setViewportSize(viewport)
+  })
   const label = page.getByText('Normal correlacionada · banco distribuído · semente 80015 · 19 pontos por eixo', { exact: true })
   const scenario = page.locator('details').filter({ has: label })
   await label.click()

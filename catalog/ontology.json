@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.13.0",
+  "release": "0.14.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -5061,6 +5061,2212 @@
       "source_ids": [
         "psytoolkit-simon-saidas"
       ]
+    },
+    {
+      "id": "cif-d1-aprender",
+      "kind": "subdominio",
+      "label": "Aprender habilidades formais (CIF d1)",
+      "definition": "Práticas de aquisição de leitura, escrita e cálculo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d140",
+      "kind": "construto",
+      "label": "Aprender a ler (d140)",
+      "definition": "Aquisição de procedimentos que permitem interpretar material escrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d145",
+      "kind": "construto",
+      "label": "Aprender a escrever (d145)",
+      "definition": "Aquisição dos procedimentos para produzir registros escritos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d150",
+      "kind": "construto",
+      "label": "Aprender a calcular (d150)",
+      "definition": "Aquisição de procedimentos de cálculo aritmético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d1-exploracao",
+      "kind": "subdominio",
+      "label": "Exploração sensorial intencional (CIF d1)",
+      "definition": "Uso da percepção para buscar informação em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d110",
+      "kind": "construto",
+      "label": "Observar intencionalmente (d110)",
+      "definition": "Uso dirigido da visão para acompanhar algo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d115",
+      "kind": "construto",
+      "label": "Escutar intencionalmente (d115)",
+      "definition": "Uso dirigido da audição para acompanhar algo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d1-aplicacao",
+      "kind": "subdominio",
+      "label": "Aplicação de conhecimento em problemas (CIF d1)",
+      "definition": "Uso de conhecimento para lidar com uma situação concreta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d175",
+      "kind": "construto",
+      "label": "Resolver problemas na situação (d175)",
+      "definition": "Buscar uma solução e revisar seu efeito na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d2-tarefas",
+      "kind": "subdominio",
+      "label": "Organização de tarefas (CIF d2)",
+      "definition": "Preparação e condução de tarefas simples ou acumuladas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d210",
+      "kind": "construto",
+      "label": "Realizar uma tarefa (d210)",
+      "definition": "Preparar, desenvolver e terminar uma atividade delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d220",
+      "kind": "construto",
+      "label": "Realizar múltiplas tarefas (d220)",
+      "definition": "Organizar e executar tarefas simultâneas ou sequenciais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d3-recepcao",
+      "kind": "subdominio",
+      "label": "Recepção de mensagens (CIF d3)",
+      "definition": "Compreensão de mensagens em diferentes canais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d310",
+      "kind": "construto",
+      "label": "Recepção de fala (d310)",
+      "definition": "Compreender mensagens apresentadas pela fala.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d315",
+      "kind": "construto",
+      "label": "Recepção de mensagens não verbais (d315)",
+      "definition": "Compreender mensagens veiculadas sem fala.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d3-expressao",
+      "kind": "subdominio",
+      "label": "Produção e troca de mensagens (CIF d3)",
+      "definition": "Formas de expressar mensagens e conduzir trocas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d330",
+      "kind": "construto",
+      "label": "Expressão pela fala (d330)",
+      "definition": "Produzir uma mensagem por recursos vocais da linguagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d335",
+      "kind": "construto",
+      "label": "Expressão não verbal (d335)",
+      "definition": "Comunicar uma mensagem por gestos, sinais ou representações não verbais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d350",
+      "kind": "construto",
+      "label": "Conduzir uma conversa (d350)",
+      "definition": "Iniciar, manter ou concluir uma troca comunicativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d4-manipulacao",
+      "kind": "subdominio",
+      "label": "Manipulação de objetos (CIF d4)",
+      "definition": "Movimentar objetos com o corpo e com as mãos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d430",
+      "kind": "construto",
+      "label": "Erguer e transportar objetos (d430)",
+      "definition": "Levantar ou levar um objeto de um lugar a outro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d440",
+      "kind": "construto",
+      "label": "Manipulação fina com as mãos (d440)",
+      "definition": "Segurar, pegar ou mover objetos mediante coordenação de mãos e dedos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d4-deslocamento",
+      "kind": "subdominio",
+      "label": "Deslocamento corporal (CIF d4)",
+      "definition": "Mover-se no ambiente com ou sem apoio de equipamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d450",
+      "kind": "construto",
+      "label": "Deslocar-se a pé (d450)",
+      "definition": "Percorrer um trajeto a pé.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d465",
+      "kind": "construto",
+      "label": "Deslocar-se com equipamento (d465)",
+      "definition": "Percorrer um trajeto com dispositivo que auxilia a mobilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d4-transporte",
+      "kind": "subdominio",
+      "label": "Mobilidade por transporte (CIF d4)",
+      "definition": "Deslocar-se como passageiro ou condutor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d470",
+      "kind": "construto",
+      "label": "Utilizar transporte como passageiro (d470)",
+      "definition": "Usar um meio de transporte sem conduzi-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d475",
+      "kind": "construto",
+      "label": "Conduzir um meio de transporte (d475)",
+      "definition": "Operar um veículo ou outro meio de transporte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d5-autocuidado",
+      "kind": "subdominio",
+      "label": "Tarefas de autocuidado (CIF d5)",
+      "definition": "Práticas correntes de higiene, vestuário e cuidado da saúde.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d510",
+      "kind": "construto",
+      "label": "Lavar-se (d510)",
+      "definition": "Realizar etapas usuais de lavagem e secagem do corpo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d520",
+      "kind": "construto",
+      "label": "Cuidar de partes do corpo (d520)",
+      "definition": "Realizar cuidados com partes do corpo, como higiene bucal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d530",
+      "kind": "construto",
+      "label": "Usar instalações sanitárias (d530)",
+      "definition": "Cuidar das necessidades de eliminação e higiene associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d540",
+      "kind": "construto",
+      "label": "Vestir-se (d540)",
+      "definition": "Selecionar, colocar ou retirar vestuário e calçados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d570",
+      "kind": "construto",
+      "label": "Cuidar da própria saúde (d570)",
+      "definition": "Realizar ações de proteção ou manutenção da saúde no cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d5-consumo",
+      "kind": "subdominio",
+      "label": "Atos de alimentação e hidratação (CIF d5)",
+      "definition": "Atividades de consumo e manuseio durante refeições e hidratação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d550",
+      "kind": "construto",
+      "label": "Comer em uma ocasião (d550)",
+      "definition": "Realizar as ações necessárias ao consumo de alimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d560",
+      "kind": "construto",
+      "label": "Beber em uma ocasião (d560)",
+      "definition": "Realizar as ações necessárias para ingerir líquidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d6-domestica",
+      "kind": "subdominio",
+      "label": "Organização da vida doméstica (CIF d6)",
+      "definition": "Atividades de provisão, preparo e manutenção no domicílio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d620",
+      "kind": "construto",
+      "label": "Obter bens ou serviços (d620)",
+      "definition": "Adquirir ou providenciar bens e serviços para uso cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d630",
+      "kind": "construto",
+      "label": "Preparar refeições (d630)",
+      "definition": "Planejar e preparar alimentos para consumo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d640",
+      "kind": "construto",
+      "label": "Executar tarefas domésticas (d640)",
+      "definition": "Realizar atividades de manutenção corrente da casa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d6-assistencia",
+      "kind": "subdominio",
+      "label": "Assistência no cotidiano (CIF d6)",
+      "definition": "Atividades que ajudam outra pessoa a realizar uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d660",
+      "kind": "construto",
+      "label": "Prestar auxílio a outra pessoa (d660)",
+      "definition": "Ajudar alguém a satisfazer uma necessidade ou completar uma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d7-interacao",
+      "kind": "subdominio",
+      "label": "Interações entre pessoas (CIF d7)",
+      "definition": "Demandas comuns e complexas da interação direta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d710",
+      "kind": "construto",
+      "label": "Interações interpessoais básicas (d710)",
+      "definition": "Responder a normas cotidianas de cortesia e contato durante uma troca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d720",
+      "kind": "construto",
+      "label": "Interações interpessoais complexas (d720)",
+      "definition": "Regular interações em que papéis, distância social ou regras precisam ser ajustados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d730",
+      "kind": "construto",
+      "label": "Relacionar-se com desconhecidos (d730)",
+      "definition": "Estabelecer contato breve com pessoas fora da rede habitual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d7-relacoes",
+      "kind": "subdominio",
+      "label": "Relações em diferentes papéis (CIF d7)",
+      "definition": "Formação e manutenção de relações formais, informais, familiares e íntimas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d740",
+      "kind": "construto",
+      "label": "Relações em papéis formais (d740)",
+      "definition": "Lidar com relações definidas por papéis institucionais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d750",
+      "kind": "construto",
+      "label": "Relações sociais informais (d750)",
+      "definition": "Manter vínculos com amigos, pares ou conhecidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d760",
+      "kind": "construto",
+      "label": "Relações familiares (d760)",
+      "definition": "Conduzir relações no contexto familiar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d770",
+      "kind": "construto",
+      "label": "Relações íntimas (d770)",
+      "definition": "Estabelecer ou manter relações íntimas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d8-economia",
+      "kind": "subdominio",
+      "label": "Participação econômica cotidiana (CIF d8)",
+      "definition": "Atividades econômicas práticas e acesso a recursos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d860",
+      "kind": "construto",
+      "label": "Efetuar transações básicas (d860)",
+      "definition": "Realizar trocas econômicas de pequena complexidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d870",
+      "kind": "construto",
+      "label": "Manter recursos para subsistência (d870)",
+      "definition": "Dispor de recursos para lidar com necessidades econômicas correntes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d9-comunidade",
+      "kind": "subdominio",
+      "label": "Participação comunitária (CIF d9)",
+      "definition": "Participação em práticas e redes da comunidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d910",
+      "kind": "construto",
+      "label": "Participar da vida comunitária (d910)",
+      "definition": "Tomar parte de grupos, associações ou atividades comunitárias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d9-lazer",
+      "kind": "subdominio",
+      "label": "Participação cultural e recreativa (CIF d9)",
+      "definition": "Atividades de lazer, recreação e práticas culturais ou espirituais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d920",
+      "kind": "construto",
+      "label": "Participar de recreação e lazer (d920)",
+      "definition": "Tomar parte de atividades escolhidas em tempo de lazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d930",
+      "kind": "construto",
+      "label": "Participar de práticas religiosas ou espirituais (d930)",
+      "definition": "Tomar parte de práticas ou grupos religiosos ou espirituais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d9-civica",
+      "kind": "subdominio",
+      "label": "Participação cívica (CIF d9)",
+      "definition": "Condições de exercício de direitos e de participação política.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d940",
+      "kind": "construto",
+      "label": "Exercer direitos humanos (d940)",
+      "definition": "Acessar oportunidades para exercer direitos no ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d950",
+      "kind": "construto",
+      "label": "Participar da vida política e cidadã (d950)",
+      "definition": "Participar de atividades e processos cívicos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e1-tecnologia",
+      "kind": "subdominio",
+      "label": "Produtos e tecnologias do ambiente (CIF e1)",
+      "definition": "Recursos materiais e tecnológicos que podem alterar as atividades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e110",
+      "kind": "construto",
+      "label": "Produtos de consumo pessoal (e110)",
+      "definition": "Disponibilidade de produtos de consumo que alteram condições da atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e115",
+      "kind": "construto",
+      "label": "Tecnologias de uso diário (e115)",
+      "definition": "Recursos tecnológicos usados em tarefas de vida diária.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e120",
+      "kind": "construto",
+      "label": "Tecnologias de mobilidade (e120)",
+      "definition": "Produtos que apoiam deslocamento e transporte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e125",
+      "kind": "construto",
+      "label": "Tecnologias de comunicação (e125)",
+      "definition": "Produtos e recursos que apoiam a comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e150",
+      "kind": "construto",
+      "label": "Acessibilidade de prédios públicos (e150)",
+      "definition": "Características de espaços públicos que afetam sua utilização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e155",
+      "kind": "construto",
+      "label": "Acessibilidade de prédios privados (e155)",
+      "definition": "Características de espaços privados que afetam sua utilização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e2-fisico",
+      "kind": "subdominio",
+      "label": "Condições do ambiente físico (CIF e2)",
+      "definition": "Condições físicas presentes durante a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e225",
+      "kind": "construto",
+      "label": "Condições climáticas (e225)",
+      "definition": "Condições de clima relevantes à ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e240",
+      "kind": "construto",
+      "label": "Condições de iluminação (e240)",
+      "definition": "Iluminação disponível no local da atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e250",
+      "kind": "construto",
+      "label": "Condições acústicas (e250)",
+      "definition": "Sons do local que ajudam ou dificultam a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e3-apoio",
+      "kind": "subdominio",
+      "label": "Redes de apoio no ambiente (CIF e3)",
+      "definition": "Pessoas e relações que podem alterar as condições da atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e310",
+      "kind": "construto",
+      "label": "Apoio da família próxima (e310)",
+      "definition": "Participação de familiares próximos como condição externa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e320",
+      "kind": "construto",
+      "label": "Apoio de amizades (e320)",
+      "definition": "Participação de amigos como condição externa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e325",
+      "kind": "construto",
+      "label": "Apoio de pares e conhecidos (e325)",
+      "definition": "Participação de colegas, vizinhos ou outros conhecidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e330",
+      "kind": "construto",
+      "label": "Apoio de pessoas em autoridade (e330)",
+      "definition": "Participação de pessoas em posição de autoridade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e340",
+      "kind": "construto",
+      "label": "Apoio de assistentes pessoais (e340)",
+      "definition": "Disponibilidade de cuidado ou assistência pessoal no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e355",
+      "kind": "construto",
+      "label": "Apoio de profissionais de saúde (e355)",
+      "definition": "Participação de profissionais de saúde como condição do ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e360",
+      "kind": "construto",
+      "label": "Apoio de profissionais de áreas relacionadas (e360)",
+      "definition": "Participação de profissionais de áreas ligadas ao cuidado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e4-atitudes",
+      "kind": "subdominio",
+      "label": "Atitudes e normas do ambiente (CIF e4)",
+      "definition": "Atitudes alheias e padrões de convivência como condições externas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e410",
+      "kind": "construto",
+      "label": "Atitudes da família próxima (e410)",
+      "definition": "Atitudes observadas no convívio com familiares próximos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e420",
+      "kind": "construto",
+      "label": "Atitudes de amizades (e420)",
+      "definition": "Atitudes observadas no convívio com amigos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e440",
+      "kind": "construto",
+      "label": "Atitudes de assistentes pessoais (e440)",
+      "definition": "Atitudes observadas na assistência cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e450",
+      "kind": "construto",
+      "label": "Atitudes de profissionais de saúde (e450)",
+      "definition": "Atitudes observadas na interação com profissionais de saúde.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e455",
+      "kind": "construto",
+      "label": "Atitudes de profissionais de áreas relacionadas (e455)",
+      "definition": "Atitudes observadas na interação com outros profissionais ligados à saúde.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e460",
+      "kind": "construto",
+      "label": "Atitudes no meio social (e460)",
+      "definition": "Atitudes coletivas presentes no contexto social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e465",
+      "kind": "construto",
+      "label": "Normas e práticas no meio social (e465)",
+      "definition": "Convenções e práticas compartilhadas que moldam a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e5-servicos",
+      "kind": "subdominio",
+      "label": "Serviços e sistemas do ambiente (CIF e5)",
+      "definition": "Recursos institucionais presentes ou ausentes na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e525",
+      "kind": "construto",
+      "label": "Sistemas de habitação (e525)",
+      "definition": "Condições institucionais de acesso à moradia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e535",
+      "kind": "construto",
+      "label": "Sistemas de comunicação (e535)",
+      "definition": "Condições institucionais de acesso à comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e540",
+      "kind": "construto",
+      "label": "Sistemas de transporte (e540)",
+      "definition": "Condições institucionais de acesso ao transporte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e550",
+      "kind": "construto",
+      "label": "Sistemas jurídicos (e550)",
+      "definition": "Condições institucionais de acesso a serviços jurídicos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e570",
+      "kind": "construto",
+      "label": "Sistemas de proteção social (e570)",
+      "definition": "Condições institucionais de acesso à proteção social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e575",
+      "kind": "construto",
+      "label": "Serviços de apoio social geral (e575)",
+      "definition": "Disponibilidade de apoio organizado por serviços sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e580",
+      "kind": "construto",
+      "label": "Sistemas de saúde (e580)",
+      "definition": "Condições institucionais de acesso à saúde.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e585",
+      "kind": "construto",
+      "label": "Sistemas de educação e formação (e585)",
+      "definition": "Condições institucionais de acesso à educação e formação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-e590",
+      "kind": "construto",
+      "label": "Sistemas de trabalho e emprego (e590)",
+      "definition": "Condições institucionais de acesso às atividades de trabalho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "cif-d810",
+      "kind": "construto",
+      "label": "Educação informal (d810)",
+      "definition": "Aquisição de conhecimentos fora de programas educacionais formais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "id": "atq-esforcado",
+      "kind": "subdominio",
+      "label": "Controle esforçado (ATQ)",
+      "definition": "Regulação voluntária de atenção e ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-atencional",
+      "kind": "construto",
+      "label": "Controle da atenção (ATQ)",
+      "definition": "Dirigir ou redirecionar a atenção conforme a intenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-inibitorio",
+      "kind": "construto",
+      "label": "Controle inibitório temperamental (ATQ)",
+      "definition": "Conter uma aproximação quando as condições a tornam inadequada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-ativacao",
+      "kind": "construto",
+      "label": "Controle de ativação (ATQ)",
+      "definition": "Iniciar ou manter uma ação diante de tendência a evitá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-negativo",
+      "kind": "subdominio",
+      "label": "Afeto negativo temperamental (ATQ)",
+      "definition": "Diferenças em respostas a ameaça, perda, impedimento e estímulos desagradáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-medo",
+      "kind": "construto",
+      "label": "Medo antecipatório (ATQ)",
+      "definition": "Resposta afetiva à perspectiva de sofrimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-tristeza",
+      "kind": "construto",
+      "label": "Tristeza temperamental (ATQ)",
+      "definition": "Resposta afetiva a perda ou desânimo em ocasiões adversas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-desconforto",
+      "kind": "construto",
+      "label": "Desconforto sensorial (ATQ)",
+      "definition": "Afeto desagradável associado a propriedades do estímulo sensorial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-frustracao",
+      "kind": "construto",
+      "label": "Frustração temperamental (ATQ)",
+      "definition": "Resposta afetiva diante de objetivo interrompido ou impedido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-surgencia",
+      "kind": "subdominio",
+      "label": "Extroversão e surgência (ATQ)",
+      "definition": "Diferenças em sociabilidade e experiência de prazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-sociabilidade",
+      "kind": "construto",
+      "label": "Sociabilidade temperamental (ATQ)",
+      "definition": "Apreciação da convivência e de trocas sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-positivo",
+      "kind": "construto",
+      "label": "Afeto positivo temperamental (ATQ)",
+      "definition": "Variação na ocorrência, intensidade e duração de prazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-prazer-intenso",
+      "kind": "construto",
+      "label": "Prazer sob estimulação intensa (ATQ)",
+      "definition": "Prazer em situações intensas, novas ou complexas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-orientacao",
+      "kind": "subdominio",
+      "label": "Sensibilidade de orientação (ATQ)",
+      "definition": "Diferenças na detecção de estímulos sutis e em associações espontâneas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-perceptiva-neutra",
+      "kind": "construto",
+      "label": "Sensibilidade perceptual neutra (ATQ)",
+      "definition": "Identificar eventos sutis do ambiente ou do próprio corpo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-perceptiva-afetiva",
+      "kind": "construto",
+      "label": "Sensibilidade perceptual afetiva (ATQ)",
+      "definition": "Ter pensamentos com tonalidade afetiva após estimulação sutil.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "atq-associativa",
+      "kind": "construto",
+      "label": "Sensibilidade associativa (ATQ)",
+      "definition": "Ter associações espontâneas que a situação imediata não sugere diretamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "id": "rdoc20-memoria-declarativa",
+      "kind": "subdominio",
+      "label": "Memória declarativa (RDoC)",
+      "definition": "Processos relativos ao armazenamento e acesso a fatos e eventos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-memoria-semantica",
+      "kind": "construto",
+      "label": "Conhecimento semântico (RDoC)",
+      "definition": "Acesso a conhecimento sobre fatos e conceitos, abstraído de episódios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-memoria-episodica",
+      "kind": "construto",
+      "label": "Recordação episódica (RDoC)",
+      "definition": "Acesso a acontecimentos vividos em seu contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-memoria-trabalho",
+      "kind": "subdominio",
+      "label": "Mecanismos de memória de trabalho (RDoC)",
+      "definition": "Operações de curto prazo sobre informação relevante para uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-trabalho-manutencao",
+      "kind": "construto",
+      "label": "Manutenção ativa (RDoC)",
+      "definition": "Sustentar informação disponível durante um breve intervalo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-trabalho-atualizacao",
+      "kind": "construto",
+      "label": "Atualização de informação (RDoC)",
+      "definition": "Inserir informação nova e substituir representaçōes preexistentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-trabalho-capacidade",
+      "kind": "construto",
+      "label": "Capacidade limitada (RDoC)",
+      "definition": "Quantidade de informação que se mantém acessível conforme a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-trabalho-interferencia",
+      "kind": "construto",
+      "label": "Controle de interferência na memória (RDoC)",
+      "definition": "Proteger material relevante contra entradas concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-afiliacao",
+      "kind": "subdominio",
+      "label": "Afiliação e apego (RDoC)",
+      "definition": "Processos de aproximação social e formação de vínculos seletivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-vinculo-afiliativo",
+      "kind": "construto",
+      "label": "Comportamento afiliativo (RDoC)",
+      "definition": "Comportamentos que aproximam ou preservam contato social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-habitos",
+      "kind": "subdominio",
+      "label": "Hábitos no RDoC (RDoC)",
+      "definition": "Padrões adquiridos cuja execução é evocada por pistas e rotinas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-habito-recompensa",
+      "kind": "construto",
+      "label": "Hábito vinculado à aprendizagem de recompensa (RDoC)",
+      "definition": "Aprendizagem de uma resposta que se tornou relativamente independente do valor imediato da recompensa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "rdoc20-habito-motor",
+      "kind": "construto",
+      "label": "Hábito sensório-motor (RDoC)",
+      "definition": "Sequências de ação recorrentes que se tornam prontamente evocadas em contexto conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "id": "atus-diario-episodios",
+      "kind": "subdominio",
+      "label": "Diário de atividades por episódio (ATUS)",
+      "definition": "Estrutura de registro de eventos de uso do tempo em sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "id": "atus-diario-registro-temporal",
+      "kind": "construto",
+      "label": "Estrutura temporal de episódios",
+      "definition": "Atributos que identificam a posição e a extensão de uma atividade no diário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "id": "atus-episodio-inicio",
+      "kind": "indicador",
+      "label": "Horário de início do episódio",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar hora local de início e data. Marcar se observado ou lembrado."
+    },
+    {
+      "id": "atus-episodio-duracao",
+      "kind": "indicador",
+      "label": "Duração do episódio",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar a duração em minutos entre início e término. Manter horários desconhecidos como ausentes."
+    },
+    {
+      "id": "atus-episodio-sequencia",
+      "kind": "indicador",
+      "label": "Sequência de episódios",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar a ordem cronológica dos episódios em janela identificada."
+    },
+    {
+      "id": "atus-episodio-local",
+      "kind": "indicador",
+      "label": "Local do episódio",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar categoria do local declarada pelo participante, sem endereço."
+    },
+    {
+      "id": "atus-episodio-companhia",
+      "kind": "indicador",
+      "label": "Companhia no episódio",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar se a atividade ocorreu só ou em companhia e a categoria da relação, sem nomes de terceiros."
+    },
+    {
+      "id": "atus-episodio-categoria",
+      "kind": "indicador",
+      "label": "Categoria de atividade do episódio",
+      "definition": "Campo observável por episódio inspirado na estrutura do diário ATUS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bls-atus-diario"
+      ],
+      "operationalization": "Registrar a ação principal declarada e manter a categoria vinculada ao protocolo empregado."
+    },
+    {
+      "id": "hirs-realizou-tarefa",
+      "kind": "indicador",
+      "label": "Realização observada de tarefa",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar o episódio e a situação. Distinguir observação direta, relato e tarefa não observada; não inferir capacidade."
+    },
+    {
+      "id": "hirs-acesso-transporte",
+      "kind": "indicador",
+      "label": "Acesso observado a transporte",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Anotar a ocorrência em que um meio estava disponível e foi usado, sem inferir independência funcional."
+    },
+    {
+      "id": "hirs-escolha-recreativa",
+      "kind": "indicador",
+      "label": "Atividade recreativa registrada",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar categoria e duração do episódio opcional de lazer. A ausência de registro não indica ausência de atividade."
+    },
+    {
+      "id": "hirs-condicao-luminosa",
+      "kind": "indicador",
+      "label": "Iluminação registrada em episódio",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar presença de luz natural ou artificial conforme observação, sem estimativa em lux."
+    },
+    {
+      "id": "hirs-condicao-acustica",
+      "kind": "indicador",
+      "label": "Fonte sonora no episódio",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar se houve e qual foi a origem do som perceptível, sem inferir efeito psicológico."
+    },
+    {
+      "id": "hirs-apoio-episodio",
+      "kind": "indicador",
+      "label": "Apoio recebido no episódio",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar presença e tipo declarado do apoio, sem classificar incapacidade."
+    },
+    {
+      "id": "hirs-equipamento-mobilidade",
+      "kind": "indicador",
+      "label": "Apoio de equipamento ao deslocamento",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Anotar uso explícito de equipamento no trecho observado. Manter contexto e fonte do registro."
+    },
+    {
+      "id": "hirs-modo-comunicacao",
+      "kind": "indicador",
+      "label": "Modo de comunicação observado",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar fala ou modo não verbal conforme a ocasião, mantendo campo desconhecido."
+    },
+    {
+      "id": "hirs-episodio-domestico",
+      "kind": "indicador",
+      "label": "Duração de tarefa doméstica observada",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar minutos do episódio de manutenção doméstica. Diferenciar estimativa de medição."
+    },
+    {
+      "id": "hirs-episodio-preparo",
+      "kind": "indicador",
+      "label": "Duração de preparo de refeição",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Medir minutos do episódio de preparo separadamente de consumo."
+    },
+    {
+      "id": "hirs-recurso-barreira",
+      "kind": "indicador",
+      "label": "Registro de barreira ou facilitador",
+      "definition": "Operacionalização descritiva original, vinculada à categoria CIF e ao contexto do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Descrever o recurso presente no contexto e a percepção declarada pela pessoa. O registro não usa os qualificadores clínicos da CIF."
+    },
+    {
+      "id": "mfq2-fundamentos",
+      "kind": "subdominio",
+      "label": "Fundações do juízo moral (MFQ-2)",
+      "definition": "Família de preocupações propostas para descrever julgamentos morais em contextos culturais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-cuidado",
+      "kind": "faceta",
+      "label": "Cuidado no juízo moral",
+      "definition": "Preocupação com sofrer dano ou proteger outros de dano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-igualdade",
+      "kind": "faceta",
+      "label": "Igualdade no juízo moral",
+      "definition": "Preocupação com tratamentos ou repartições iguais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-proporcionalidade",
+      "kind": "faceta",
+      "label": "Proporcionalidade no juízo moral",
+      "definition": "Avaliar a correspondência entre contribuições, consequências e retribuições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-lealdade",
+      "kind": "faceta",
+      "label": "Lealdade no juízo moral",
+      "definition": "Ponderar obrigações associadas ao compromisso com grupos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-autoridade",
+      "kind": "faceta",
+      "label": "Autoridade no juízo moral",
+      "definition": "Ponderar obrigações decorrentes de posições hierárquicas e autoridade reconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "mfq2-pureza",
+      "kind": "faceta",
+      "label": "Pureza no juízo moral",
+      "definition": "Ponderar ideias de pureza corporal, simbólica ou ritual no julgamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "id": "admc-enquadramento",
+      "kind": "subdominio",
+      "label": "Enquadramento e investimento prévio (A-DMC)",
+      "definition": "Consistência de escolhas diante de descrições e investimentos que não alteram os retornos futuros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-enquadrar",
+      "kind": "faceta",
+      "label": "Resistência ao enquadramento (A-DMC)",
+      "definition": "Manter escolhas coerentes com a equivalência de alternativas apresentadas como ganhos ou perdas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-custo-irrecuperavel",
+      "kind": "faceta",
+      "label": "Resistência a custos irrecuperáveis (A-DMC)",
+      "definition": "Distinguir um investimento que já não pode ser recuperado das consequências futuras da escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-probabilidade",
+      "kind": "subdominio",
+      "label": "Consistência e confiança no julgamento (A-DMC)",
+      "definition": "Propriedades de julgamentos de risco e da relação entre confiança registrada e acertos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-risco",
+      "kind": "faceta",
+      "label": "Consistência de probabilidades (A-DMC)",
+      "definition": "Manter julgamentos compatíveis com relações lógicas entre eventos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-confianca",
+      "kind": "faceta",
+      "label": "Calibração da confiança (A-DMC)",
+      "definition": "Correspondência entre confiança declarada e acertos observados em respostas com critério.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-regras-normas",
+      "kind": "subdominio",
+      "label": "Aplicação de regras e reconhecimento social (A-DMC)",
+      "definition": "Uso de regras explícitas e reconhecimento de respostas normativas de um grupo. São componentes distintos na bateria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-regras",
+      "kind": "faceta",
+      "label": "Aplicação de regras de escolha (A-DMC)",
+      "definition": "Selecionar opções de acordo com a regra de comparação fornecida na tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "admc-normas",
+      "kind": "faceta",
+      "label": "Reconhecimento de normas do grupo (A-DMC)",
+      "definition": "Reconhecer quais respostas são percebidas como aceitas no grupo de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "id": "hirs-previsao-confianca",
+      "kind": "indicador",
+      "label": "Confiança declarada em cada previsão",
+      "definition": "Registro numérico anterior à verificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Em previsões próprias que tenham desfecho verificável, registrar a previsão, probabilidade entre zero e um, prazo e desfecho. Distinguir não resolvida de erro e preservar o contexto."
+    },
+    {
+      "id": "hirs-coerencia-eventos",
+      "kind": "indicador",
+      "label": "Violação de inclusão entre eventos",
+      "definition": "Ordem declarada das probabilidades em dois eventos cujo encadeamento foi descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Usar um exemplo original em que A implique B. Registrar as duas estimativas e marcar se a probabilidade atribuída a A excede B. Conservar enunciado e data, sem agregado normativo."
+    },
+    {
+      "id": "hirs-regras-explicitas",
+      "kind": "indicador",
+      "label": "Concordância com regra explícita",
+      "definition": "Comparação da escolha feita com a saída de uma regra definida de antemão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Guardar alternativas, regra e escolha numa situação original simples. Antes de interpretar, verificar se a regra determina resultado único."
+    },
+    {
+      "id": "ocde-criatividade-diversidade",
+      "kind": "subdominio",
+      "label": "Produção de ideias diversas (PISA)",
+      "definition": "Produção de mais de uma resposta claramente distinta para um problema aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-distincao",
+      "kind": "faceta",
+      "label": "Distinção entre propostas",
+      "definition": "Diferença qualitativa entre alternativas formuladas para uma mesma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-originalidade",
+      "kind": "subdominio",
+      "label": "Produção de ideias criativas (PISA)",
+      "definition": "Formulação de uma resposta pouco comum e adequada à situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-adequacao",
+      "kind": "faceta",
+      "label": "Adequação da proposta criativa",
+      "definition": "Atender ao objetivo e às restrições relevantes da situação proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-revisao",
+      "kind": "subdominio",
+      "label": "Avaliação e melhoria de ideias (PISA)",
+      "definition": "Examinar uma proposta inicial e alterá-la para enfrentar uma limitação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-melhoria",
+      "kind": "faceta",
+      "label": "Revisão motivada de uma proposta",
+      "definition": "Modificar uma solução com uma razão explícita e verificável no artefato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-contextos",
+      "kind": "subdominio",
+      "label": "Contextos do pensamento criativo (PISA)",
+      "definition": "Ambientes de aplicação do modelo, com demandas e evidências distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-escrita",
+      "kind": "faceta",
+      "label": "Criação por expressão escrita",
+      "definition": "Uso de texto para expressar uma proposta ou interpretação imaginativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-visual",
+      "kind": "faceta",
+      "label": "Criação por expressão visual",
+      "definition": "Uso de produções visuais para expressar uma ideia ou dar forma a uma solução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-social",
+      "kind": "faceta",
+      "label": "Criação em problemas sociais",
+      "definition": "Elaboração de propostas para uma situação que afeta pessoas ou coletivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "ocde-criatividade-cientifica",
+      "kind": "faceta",
+      "label": "Criação em problemas científicos",
+      "definition": "Elaboração de ideias sobre observações, explicações ou testes em uma situação científica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "id": "hirs-distincao-alternativas",
+      "kind": "indicador",
+      "label": "Alternativas descritas para um objetivo",
+      "definition": "Registro das propostas e de suas diferenças explícitas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Para um problema próprio, guardar as alternativas escritas e uma descrição da diferença proposta. Reportar contagem de alternativas registradas e a regra de agrupamento, sem julgar originalidade populacional."
+    },
+    {
+      "id": "hirs-revisao-de-ideia",
+      "kind": "indicador",
+      "label": "Alteração entre versões de uma proposta",
+      "definition": "Mudança observável afirmada pelo participante e vinculada a um objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Arquivar as duas versões e descrever modificações e razões. Registrar se o objetivo foi mantido e a data de cada versão."
     }
   ],
   "relations": [
@@ -10809,6 +13015,2792 @@
       "source_ids": [
         "psytoolkit-simon-saidas"
       ]
+    },
+    {
+      "from": {
+        "id": "cif-d1-aprender",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d140",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-aprender",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d145",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-aprender",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d150",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-aprender",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d1-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d110",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-exploracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d110",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d115",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-exploracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d115",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d1-aplicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d175",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d1-aplicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d175",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-2",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d2-tarefas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d210",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d2-tarefas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d220",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d2-tarefas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d3-recepcao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d310",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-recepcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d315",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-recepcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d315",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-sinais-nao-faciais",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d3-expressao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d330",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-expressao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d335",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-expressao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d335",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-producao-sinais-nao-faciais",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d350",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-expressao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d4-manipulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d430",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-manipulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d440",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-manipulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d4-deslocamento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d450",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-deslocamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d465",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-deslocamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d4-transporte",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d470",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-transporte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d475",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d4-transporte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d510",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d520",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d530",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d540",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d570",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-autocuidado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d5-consumo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-43",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d550",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-consumo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d560",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d5-consumo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d6-domestica",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d620",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d6-domestica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d630",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d6-domestica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d640",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d6-domestica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d6-assistencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-29",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d660",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d6-assistencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d7-interacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d710",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-interacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d720",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-interacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d730",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-interacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d7-relacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d740",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-relacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d750",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-relacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d760",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-relacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d770",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d7-relacoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d8-economia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d860",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d8-economia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d870",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d8-economia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d9-comunidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-32",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d910",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d9-comunidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d9-lazer",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-31",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d920",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d9-lazer",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d930",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d9-lazer",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d9-civica",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-31",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d940",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d9-civica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d950",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d9-civica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-49",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e110",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e115",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e120",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e125",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e150",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e155",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e2-fisico",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-49",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e225",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e2-fisico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e240",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e2-fisico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e250",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e2-fisico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e310",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e320",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e325",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e330",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e340",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e355",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e360",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-31",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e410",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e420",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e440",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e450",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e455",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e460",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e465",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e4-atitudes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-49",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e525",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e535",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e540",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e550",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e570",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e575",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e580",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e585",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-e590",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e5-servicos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-d810",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-participacao-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-esforcado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-esforcado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-esforcado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-ativacao",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-esforcado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-medo",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-medo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-tristeza",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-tristeza",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-perda",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-desconforto",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-frustracao",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-frustracao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-surgencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-surgencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-surgencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-prazer-intenso",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-surgencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-orientacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-perceptiva-neutra",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-orientacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-perceptiva-afetiva",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-orientacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-associativa",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-orientacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-memoria-semantica",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-memoria-episodica",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-memoria-episodica",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-sequencia-figuras",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-memoria-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-trabalho-manutencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-trabalho-manutencao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-executivo-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-trabalho-capacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-trabalho-interferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-trabalho",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-afiliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-vinculo-afiliativo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-afiliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-vinculo-afiliativo",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-sociabilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-habitos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-39",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-habito-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-habitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-habito-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-habito-motor",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-habitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc20-habito-motor",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-diario-episodios",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-40",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-diario-registro-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "atus-diario-episodios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "atus-diario-registro-temporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-duracao",
+        "version": 1
+      },
+      "to": {
+        "id": "atus-diario-registro-temporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-sequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "atus-diario-registro-temporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-local",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e2-fisico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-companhia",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "atus-episodio-categoria",
+        "version": 1
+      },
+      "to": {
+        "id": "atus-diario-episodios",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bls-atus-diario"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-realizou-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d210",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-acesso-transporte",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d470",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-escolha-recreativa",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d920",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-condicao-luminosa",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e240",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-condicao-acustica",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e250",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-apoio-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e3-apoio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-equipamento-mobilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d465",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-modo-comunicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d3-expressao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-episodio-domestico",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d640",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-episodio-preparo",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d630",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-recurso-barreira",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e1-tecnologia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-08",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-cuidado",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-igualdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-proporcionalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-lealdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-autoridade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "mfq2-pureza",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-fundamentos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-enquadramento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-enquadrar",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-enquadramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-custo-irrecuperavel",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-enquadramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-probabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-risco",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-probabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-probabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-regras-normas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-regras",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-regras-normas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "admc-normas",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-regras-normas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-previsao-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-coerencia-eventos",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-risco",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-regras-explicitas",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-regras",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-diversidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-distincao",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-diversidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-distincao",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b-1",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-originalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-adequacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-originalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-revisao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-melhoria",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-revisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-escrita",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-social",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "ocde-criatividade-cientifica",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-distincao-alternativas",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-distincao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs-revisao-de-ideia",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-melhoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
     }
   ],
   "sources": [
@@ -11021,6 +16013,48 @@
       "citation": "PsyToolkit. Simon task. Condições e saídas da implementação pública.",
       "locator": "https://www.psytoolkit.org/experiment-library/simon.html",
       "accessed_on": "2026-12-05"
+    },
+    {
+      "id": "oms-cif-lista-2-1a",
+      "citation": "Organização Mundial da Saúde. ICF Checklist, edição 2.1a, setembro de 2003, categorias d1–d9 e e1–e5. Código preservado no identificador ou rótulo. Definições próprias do Atlas.",
+      "locator": "https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "rothbart-atq-temperamento",
+      "citation": "Evans e Rothbart. Developing a model for adult temperament (2007), DOI 10.1016/j.jrp.2006.11.002. Hierarquia descrita no diretório oficial do ATQ.",
+      "locator": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "nimh-rdoc-matriz-definicoes",
+      "citation": "NIMH. Definitions of the RDoC Domains and Constructs, matriz pública consultada em 6 de dezembro de 2026.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "bls-atus-diario",
+      "citation": "Bureau of Labor Statistics. American Time Use Survey User's Guide. Estrutura do diário por episódio, duração e contexto.",
+      "locator": "https://www.bls.gov/tus/atususersguide.pdf",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "atari-mfq2",
+      "citation": "Atari e colaboradores. Morality beyond the WEIRD (2023). DOI 10.1037/pspp0000470. Estrutura revista em seis fundamentos.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/37589704/",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "bruine-de-bruin-admc",
+      "citation": "Bruine de Bruin, Parker e Fischhoff. Individual differences in adult decision-making competence (2007). DOI 10.1037/0022-3514.92.5.938. Componentes e tarefas no repositório da Society for Judgment and Decision Making.",
+      "locator": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "ocde-pisa-criatividade",
+      "citation": "OCDE. PISA 2022 Assessment and Analytical Framework, capítulo sobre pensamento criativo (2023). Processos e contextos de aplicação.",
+      "locator": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html",
+      "accessed_on": "2026-12-06"
     }
   ]
 }

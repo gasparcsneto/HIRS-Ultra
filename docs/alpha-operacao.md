@@ -1,11 +1,12 @@
-# HIRS Ultra v0.1.0-alpha · Personal Research Laboratory
+# HIRS Ultra v0.2.0-alpha · Personal Research Laboratory
 
-A alpha é uma versão local para revisão humana. O PR #11 consolida a
-cadeia #3 → #5 → #6 → #7 → #8 → #9 → #10. A revisão preventiva parte do
-head aprovado do #11 e preserva seus commits e migrações. Depois da revisão
-e eventual integração manual do #11, a base da revisão preventiva pode ser
-alterada para a main, com nova verificação dos checks e do delta.
-[Procedimento da cadeia](integracao-empilhada.md)
+Esta revisão reúne a cadeia do PR #19 e as novas alterações da
+v0.2.0-alpha para revisão humana contra a `main`. O SHA
+`1cdf05989b850f026b6f5b5b99248e6b031deb47` é ancestral da entrega.
+O histórico, os identificadores publicados e as dez migrações são
+preservados. A alpha oferece atividades descritivas privadas e um
+laboratório experimental com dados sintéticos.
+[Comparação acumulada](https://github.com/gasparcsneto/HIRS-Ultra/compare/main...feat/scientific-expansion-robust-alpha)
 
 ## Instalar e iniciar no MacBook
 
@@ -91,26 +92,15 @@ emulado. MacBook e iPhone físicos e uma tailnet real exigem verificação
 no ambiente do operador. A alpha continua restrita à operação privada
 e não ativa escalas psicométricas. [Modelo de ameaças](privacidade-seguranca.md)
 
-## Revisão consolidada após o PR #14
+## Revisão consolidada da v0.2.0-alpha
 
-A revisão consolidada parte do SHA aprovado
-`621476bff4bf304bf0942b2cf54665413542066a` do PR #18.
-Os PRs #15, #16 e #17 introduziram, em ordem, as migrações
-0008, 0009 e 0010. O PR #18 preservou o esquema 10 e esta etapa
-lê as configurações anteriores com as novas preferências opcionais.
-O PR desta etapa usa #18 como base para mostrar o delta isolado.
-Para conferir as entregas cumulativas, use a comparação acumulada.
-A base de uma integração por revisão humana deverá passar novamente
-pelos checks do SHA em que for consolidada.
-[PR #18](https://github.com/gasparcsneto/HIRS-Ultra/pull/18) · [Comparação acumulada](https://github.com/gasparcsneto/HIRS-Ultra/compare/main...feat/multidimensional-adaptive-precision)
-
-A atualização de uma cópia sintética da instalação do PR #18 foi
-exercitada em Linux. O banco preservou SQLCipher no esquema 10 e
-o perfil e plano legados. Foram verificados autenticação,
-gravação das preferências, exportação 1.11.0, restauração das
-cópias anterior e posterior, e recuperação de acesso. A operação
-pode prosseguir à revisão privada. A decisão de etiquetar a
-v0.2.0-alpha aguarda verificação física e revisão humana.
+A comparação inclui os 27 commits anteriores à entrega desta etapa
+que já estavam no PR #19 e ainda não estavam na `main` na abertura
+da revisão. Os PRs #15, #16 e #17 introduziram as migrações 0008,
+0009 e 0010. A candidata preserva o esquema SQLCipher 10 e a exportação
+1.11.0. A revisão humana inclui os checks da CI nos eventos
+`push` e `pull_request` para o SHA publicado.
+[PR #19](https://github.com/gasparcsneto/HIRS-Ultra/pull/19) · [Auditoria operacional](auditoria-operacional-alpha.md)
 
 ### Instalação privada e teste físico pelo operador
 

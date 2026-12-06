@@ -194,3 +194,27 @@ a cobertura por grupo e uma meta de desvio-padrão posterior por eixo.
 Esse desvio-padrão depende do modelo e do prior. O erro-padrão de
 medição é uma quantidade distinta. A interface guarda a meta futura
 de erro-padrão sem aplicá-la ao ensaio ou às observações pessoais.
+
+
+## Protocolos originais por área
+
+O planejamento 1.5 incorpora cinco protocolos locais na configuração
+de foco. Orçamento, seleção de método, consentimento, recusa e
+configuração de profundidade também se aplicam. A atividade pode
+começar antes do primeiro registro. Nos protocolos que exigem
+observação, a conclusão continua condicionada à vinculação vigente
+no Atlas. O planejamento de novas observações comparáveis conserva
+a verificação de método, contexto e intervalo programado.
+
+| Profundidade mínima | Subdomínio | Protocolo e destino |
+| --- | --- | --- |
+| Essential | Diário de episódios (ATUS) | Registro de um episódio e de uma pergunta no diário. |
+| Standard | Ambiente físico (CIF) | Descrição de luz ou som no local de uma atividade e vínculo no Atlas. |
+| Advanced | Interação interpessoal (CIF) | Entrevista de autorreflexão sobre situação, observação e explicação alternativa. |
+| Deep | Organização de tarefas (CIF) | Comparação descritiva de duas ordens de ações seguras, com registro de duração e inversão da ordem. |
+| Ultra | Apoio e relacionamentos (CIF) | Revisão de registros de apoio em dois contextos, com fontes, lacunas e discordâncias. |
+
+Os protocolos registram episódios, métodos e proveniência. As medidas
+dos protocolos seguem descritivas. O ganho esperado de informação
+individual e a precisão psicométrica continuam indisponíveis sem
+estudo de medição aplicável e autorização.

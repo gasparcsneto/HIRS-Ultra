@@ -78,3 +78,17 @@ Brockveld, a forma examinada por Magalhães e as demais edições IPIP.
 Ela registra os documentos faltantes, os responsáveis, o cotejo
 privado e as minutas de contato para aprovação.
 [Pacote de revisão humana](revisao-humana-ipip.md)
+
+
+## Frentes da v0.2.0-alpha
+
+| Frente | Achado | Decisão pendente e responsável |
+| --- | --- | --- |
+| Edições brasileiras existentes | A forma padrão brasileira do ATQ está no diretório dos responsáveis. O estudo do T&P descreve adaptação brasileira para uma finalidade de pesquisa associada a estilos em depressão. São instrumentos distintos. | O curador precisa confirmar os formulários e as chaves exatas. Desenvolvedores e titulares devem confirmar as condições de reprodução digital. Psicometrista e profissional habilitado revisam evidência, equivalência e adequação à finalidade individual brasileira. [ATQ](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/) · [T&P](https://doi.org/10.1590/2237-6089-2014-1007) |
+| Adaptação autorizada | O pacote IPIP e a rota privada do TPAE continuam disponíveis para a revisão de edição e direitos. O rascunho privado do Mini-IPIP não foi manuseado nesta etapa. | O curador deve confrontar as versões existentes e obter a documentação dos titulares. Revisores independentes conduzem reconciliação e retrotradução quando a adaptação for autorizada. A forma curta do ATQ permanece uma edição separada em triagem. [Revisão IPIP](revisao-humana-ipip.md) · [TPAE](tpae.md) · [Solicitação ATQ](https://research.bowdoin.edu/rothbart-temperament-questionnaires/request-forms/) |
+| Protocolos originais do HIRS | Cinco atividades de investigação pessoal em níveis cumulativos. O participante escolhe o domínio, o método e o orçamento. | O uso atual é descritivo. A revisão de um protocolo empírico futuro deve estabelecer desenho, viés, repetibilidade e finalidade antes de qualquer mensuração. [HMAA](hmaa.md) |
+
+Os 18 dossiês mantêm bloqueio de aplicação. A equipe não contatou
+autores ou titulares nesta etapa. Os candidatos bibliográficos seguem
+disponíveis para revisão interna, inclusive quando o instrumento é
+restrito por idade, idioma, finalidade ou direito.

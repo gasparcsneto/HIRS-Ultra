@@ -90,6 +90,7 @@ const reasons: Record<string, string> = {
   lacuna_de_registro: 'Escopo sem vínculos de evidência',
   evita_repeticao: 'Preserva atividades concluídas',
   observacao_contextual_disponivel: 'Observação contextual disponível',
+  coletar_primeira_observacao: 'Coletar a primeira observação e vinculá-la no Atlas',
   discordancia_a_investigar: 'Há uma discordância declarada',
   retorno_longitudinal: 'Retorno com nova observação compatível',
   comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
@@ -252,7 +253,7 @@ export function ModularAssessment() {
               </select></label>
               <label>Foco do planejamento<select value={draft.focus ?? ''} onChange={(event) => update({ focus: event.target.value || null })}>
                 <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
-              </select></label>
+              </select><small>Escolha uma área para incluir os protocolos originais ligados a ela.</small></label>
               <label>Temporalidade<select value={draft.temporality.mode}
                 onChange={(event) => {
                   const mode = event.target.value as Temporality['mode']

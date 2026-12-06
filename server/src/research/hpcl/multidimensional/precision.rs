@@ -18,6 +18,8 @@ enum Strategy {
     Fisher,
     Variance,
     Information,
+    VarianceRobust,
+    VarianceRobustRandomesque,
 }
 
 #[derive(Clone, Copy)]
@@ -35,10 +37,11 @@ impl Item {
 struct Point {
     theta: [f64; 2],
     weight: f64,
+    heavy_share: f64,
     probability: [f64; BANK],
 }
 
-fn grid(bank: &[Item; BANK], points: usize) -> Vec<Point> {
+fn grid(bank: &[Item; BANK], points: usize, heavy_prior: f64) -> Vec<Point> {
     let radius = 5.4;
     let axis = |i| -radius + 2.0 * radius * i as f64 / (points - 1) as f64;
     let mut grid: Vec<_> = (0..points)
@@ -48,9 +51,15 @@ fn grid(bank: &[Item; BANK], points: usize) -> Vec<Point> {
                 let energy = (theta[0].powi(2) + theta[1].powi(2)
                     - 2.0 * RHO * theta[0] * theta[1])
                     / (1.0 - RHO.powi(2));
+                // In two dimensions the t4 and Gaussian share the same
+                // normalizing constant before truncation on this grid.
+                let gaussian = (1.0 - heavy_prior) * (-0.5 * energy).exp();
+                let heavy = heavy_prior * (1.0 + energy / 4.0).powf(-3.0);
+                let mass = gaussian + heavy;
                 Point {
                     theta,
-                    weight: (-0.5 * energy).exp(),
+                    weight: mass,
+                    heavy_share: heavy / mass,
                     probability: bank.map(|item| item.prob(theta)),
                 }
             })
@@ -109,6 +118,7 @@ struct Estimate {
     intervals: [[f64; 2]; 2],
     simultaneous: [[f64; 2]; 2],
     stopped_by_precision: bool,
+    heavy_posterior: f64,
 }
 
 fn assess(
@@ -117,6 +127,7 @@ fn assess(
     grid: &[Point],
     points: usize,
     responses: [bool; BANK],
+    random: &mut SyntheticRandom,
 ) -> Estimate {
     let mut posterior: Vec<_> = grid.iter().map(|x| x.weight).collect();
     let mut used = Vec::new();
@@ -148,18 +159,22 @@ fn assess(
                         let odds = p * (1.0 - p);
                         return odds * (pa * pa + pb * pb) / (1.0 + odds * (pa * a + pb * b));
                     }
+                    let information = matches!(criterion, Strategy::Information);
                     let mut expected_positive = 0.0;
                     let mut expected_entropy = 0.0;
                     let mut cross = [0.0; 2];
                     for (point, &weight) in grid.iter().zip(&posterior) {
                         let p = point.probability[item];
                         expected_positive += weight * p;
-                        expected_entropy += weight * entropy(p);
-                        for i in 0..2 {
-                            cross[i] += weight * p * (point.theta[i] - mean[i]);
+                        if information {
+                            expected_entropy += weight * entropy(p);
+                        } else {
+                            for i in 0..2 {
+                                cross[i] += weight * p * (point.theta[i] - mean[i]);
+                            }
                         }
                     }
-                    if matches!(criterion, Strategy::Information) {
+                    if information {
                         entropy(expected_positive) - expected_entropy
                     } else {
                         dot(cross, cross)
@@ -167,12 +182,20 @@ fn assess(
                     }
                 };
                 let under_covered = per_content.iter().any(|n| *n < 2);
-                (0..BANK)
+                let ranking = (0..BANK)
                     .filter(|&i| !seen[i] && (!under_covered || per_content[i % 2] < 2))
-                    .map(|i| (i, priority(i)))
-                    .max_by(|a, b| a.1.total_cmp(&b.1))
-                    .expect("itens suficientes para cobertura")
-                    .0
+                    .map(|i| (i, priority(i)));
+                if matches!(criterion, Strategy::VarianceRobustRandomesque) {
+                    let mut candidates: Vec<_> = ranking.collect();
+                    candidates.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| b.0.cmp(&a.0)));
+                    let length = candidates.len().min(3);
+                    candidates[(random.uniform() * length as f64) as usize].0
+                } else {
+                    ranking
+                        .max_by(|a, b| a.1.total_cmp(&b.1))
+                        .expect("itens suficientes para cobertura")
+                        .0
+                }
             }
         };
         used.push(next);
@@ -204,6 +227,11 @@ fn assess(
         intervals: array::from_fn(|i| interval(i, 0.05)),
         simultaneous: array::from_fn(|i| interval(i, 0.025)),
         stopped_by_precision,
+        heavy_posterior: grid
+            .iter()
+            .zip(&posterior)
+            .map(|(p, w)| p.heavy_share * w)
+            .sum(),
     }
 }
 
@@ -268,6 +296,7 @@ struct Comparison {
     max_item_exposure: f64,
     content_coverage: f64,
     coverage_mc_se: [f64; 2],
+    posterior_heavy_component: Option<f64>,
 }
 
 #[derive(Serialize)]
@@ -277,7 +306,7 @@ pub(super) struct Scenario {
     bank: &'static str,
     points_per_axis: usize,
     target_sd_each_axis: f64,
-    strategies: [Comparison; 5],
+    strategies: Vec<Comparison>,
 }
 
 fn scenario(
@@ -285,6 +314,8 @@ fn scenario(
     distribution: &'static str,
     bank_kind: &'static str,
     points: usize,
+    participants: usize,
+    robust: bool,
 ) -> Scenario {
     let bank = array::from_fn(|i| {
         let axis = i % 2;
@@ -304,9 +335,10 @@ fn scenario(
             b: if bank_kind == "centrado" { b * 0.35 } else { b },
         }
     });
-    let grid = grid(&bank, points);
+    let normal = grid(&bank, points, 0.0);
+    let mixture = robust.then(|| grid(&bank, points, 0.35));
     let mut rng = SyntheticRandom(seed);
-    let people: Vec<_> = (0..PEOPLE)
+    let people: Vec<_> = (0..participants)
         .map(|i| {
             let mut theta = factors([rng.normal(), rng.normal()], RHO);
             match distribution {
@@ -322,14 +354,35 @@ fn scenario(
             (theta, bank.map(|item| rng.uniform() < item.prob(theta)))
         })
         .collect();
-    let strategies = [
+    let strategies: Vec<_> = [
         Strategy::FixedShort,
         Strategy::FixedFull,
         Strategy::Fisher,
         Strategy::Variance,
         Strategy::Information,
     ]
+    .into_iter()
+    .chain(
+        robust
+            .then_some([
+                Strategy::VarianceRobust,
+                Strategy::VarianceRobustRandomesque,
+            ])
+            .into_iter()
+            .flatten(),
+    )
     .map(|policy| {
+        let heavy = matches!(
+            policy,
+            Strategy::VarianceRobust | Strategy::VarianceRobustRandomesque
+        );
+        let grid = if heavy {
+            mixture.as_ref().expect("grade de mistura")
+        } else {
+            &normal
+        };
+        let mut random = SyntheticRandom(seed + 711_000);
+        let mut heavy_posterior = 0.0;
         let mut all = Totals::default();
         let mut central = Totals::default();
         let mut tails = Totals::default();
@@ -337,7 +390,8 @@ fn scenario(
         let mut precision_stops = 0;
         let mut covered = 0;
         for &(theta, responses) in &people {
-            let run = assess(policy, &bank, &grid, points, responses);
+            let run = assess(policy, &bank, grid, points, responses, &mut random);
+            heavy_posterior += run.heavy_posterior;
             all.add(theta, &run);
             if theta.iter().any(|x| x.abs() >= 1.5) {
                 tails.add(theta, &run);
@@ -354,18 +408,20 @@ fn scenario(
         let all = all.report();
         let coverage_mc_se = all
             .coverage90
-            .map(|p| (p * (1.0 - p) / PEOPLE as f64).sqrt());
+            .map(|p| (p * (1.0 - p) / participants as f64).sqrt());
         Comparison {
             policy,
             all,
             central: (central.n > 0).then(|| central.report()),
             tails: (tails.n > 0).then(|| tails.report()),
             precision_stops,
-            max_item_exposure: *exposures.iter().max().unwrap() as f64 / PEOPLE as f64,
-            content_coverage: covered as f64 / PEOPLE as f64,
+            max_item_exposure: *exposures.iter().max().unwrap() as f64 / participants as f64,
+            content_coverage: covered as f64 / participants as f64,
             coverage_mc_se,
+            posterior_heavy_component: heavy.then_some(heavy_posterior / participants as f64),
         }
-    });
+    })
+    .collect();
     Scenario {
         seed,
         distribution,
@@ -395,17 +451,37 @@ pub(super) fn scenarios() -> Vec<Scenario> {
                     "distribuido"
                 },
                 POINTS,
+                PEOPLE,
+                false,
             )
         })
     })
     .collect();
-    trials.push(scenario(80_015, "normal_correlacionada", "distribuido", 29));
+    trials.push(scenario(
+        80_015,
+        "normal_correlacionada",
+        "distribuido",
+        29,
+        PEOPLE,
+        false,
+    ));
     trials.push(scenario(
         80_015,
         "normal_correlacionada",
         "baixa_discriminacao",
         POINTS,
+        PEOPLE,
+        false,
     ));
+    // Paired outcomes isolate the prior change, then the selection change.
+    for (seed, distribution, bank, people) in [
+        (81_109, "caudas_ampliadas", "distribuido", 256),
+        (81_110, "media_deslocada", "distribuido", 256),
+        (81_111, "normal_correlacionada", "centrado", 256),
+        (81_112, "caudas_ampliadas", "baixa_discriminacao", 360),
+    ] {
+        trials.push(scenario(seed, distribution, bank, POINTS, people, true));
+    }
     trials
 }
 
@@ -414,8 +490,28 @@ mod tests {
     use super::*;
 
     #[test]
+    fn robust_prior_and_randomesque_are_reproducible_without_losing_coverage() {
+        let result = scenario(81_109, "caudas_ampliadas", "distribuido", POINTS, 96, true);
+        let paired = scenario(81_109, "caudas_ampliadas", "distribuido", POINTS, 96, true);
+        let varied = &result.strategies[6];
+        assert_eq!(varied.content_coverage, 1.0);
+        assert!(varied.all.mean_items <= CAP as f64);
+        assert!(varied.max_item_exposure < 1.0);
+        assert_eq!(varied.all.coverage90, paired.strategies[6].all.coverage90);
+        assert!((0.0..=1.0).contains(&varied.posterior_heavy_component.unwrap()));
+        assert!(result.strategies[3].posterior_heavy_component.is_none());
+    }
+
+    #[test]
     fn adaptation_enforces_coverage_and_reports_exposure_and_precision_by_region() {
-        let trial = scenario(80015, "normal_correlacionada", "distribuido", POINTS);
+        let trial = scenario(
+            80015,
+            "normal_correlacionada",
+            "distribuido",
+            POINTS,
+            PEOPLE,
+            false,
+        );
         for result in trial.strategies {
             assert_eq!(result.all.people, PEOPLE);
             assert_eq!(result.content_coverage, 1.0);
@@ -435,6 +531,8 @@ mod tests {
             "normal_correlacionada",
             "baixa_discriminacao",
             POINTS,
+            PEOPLE,
+            false,
         );
         assert!(
             hard.strategies[2..]

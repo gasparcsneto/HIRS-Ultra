@@ -103,3 +103,25 @@ reincidência. As verificações continuam a exigir largura da página
 e da tabela dentro do viewport. Os dois eventos foram registrados
 como uma regressão do mesmo SHA, com uma tentativa reservada.
 [Push original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47583348300) · [PR original](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/47583367698)
+
+
+## Matriz responsiva da v0.2.0-alpha
+
+Reprodução de #18 e #19 orientou a matriz de preflight. Chromium e
+WebKit móvel conferem larguras de 320, 390 e 768 px com fonte padrão
+e DejaVu Sans. A matriz exige que o documento e o botão de saída
+caibam na janela. Confere a tabela MIRT aberta e navega pelo Atlas,
+registro de instrumentos e Academy. A busca usa uma expressão
+sintética longa. O ensaio politômico conserva a verificação da
+tabela aberta a 320 px.
+
+Na verificação local, o primeiro protocolo de observação ficou
+ausente quando ainda não havia vínculo no Atlas. A composição agora
+permite iniciar a primeira coleta e conserva a exigência de vínculo
+para conclusão. O teste cobre os cinco protocolos em seus respectivos
+escopos e a tentativa de concluir sem vínculo.
+
+O preflight detectou vínculos do ATQ do tipo subdomínio onde
+SIRE exige construtos medidos. O catálogo agora vincula as treze
+subescalas como construtos e preserva os quatro grupos do ATQ como
+subdomínios. A asserção original de integridade foi mantida.

@@ -13,7 +13,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, digital, evidence, personal, planning};
 use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
 
-const VERSION: &str = "1.4.0";
+const VERSION: &str = "1.5.0";
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -755,7 +755,7 @@ fn scope_reports(ctx: &Context, settings: &Settings) -> Vec<ScopeReport> {
                 .len();
             let eligible: Vec<_> = ACTIVITIES
                 .iter()
-                .filter(|task| task.level <= level)
+                .filter(|task| task.level <= level && task.scope.is_none_or(|id| id == scope.id))
                 .collect();
             ScopeReport {
                 id: scope.id,
@@ -851,17 +851,27 @@ fn propose(
     for scope in scopes.iter().filter(|scope| {
         scope.level > 0 && settings.focus.as_deref().is_none_or(|id| id == scope.id)
     }) {
-        for task in ACTIVITIES
-            .iter()
-            .filter(|task| task.level <= scope.level && settings.methods.contains(&task.method))
-        {
+        for task in ACTIVITIES.iter().filter(|task| {
+            task.level <= scope.level
+                && settings.methods.contains(&task.method)
+                && task
+                    .scope
+                    .is_none_or(|id| id == scope.id && settings.focus.as_deref() == Some(id))
+        }) {
             let anchor = ctx.comparison_anchor(scope.id, task, settings);
             if (anchor.is_none() && ctx.reused(scope.id, task, settings).is_some())
                 || ctx.refused(scope.id, task, settings)
             {
                 continue;
             }
-            if task.needs_observation && ctx.options(scope.id, task, settings).is_empty() {
+            let has_observation =
+                task.needs_observation && !ctx.options(scope.id, task, settings).is_empty();
+            // An original protocol can collect its first observation during the activity.
+            // A staged follow-up still requires a comparable observation.
+            if task.needs_observation
+                && !has_observation
+                && (task.scope.is_none() || anchor.is_some())
+            {
                 continue;
             }
             if !planning::fits_budget(
@@ -889,7 +899,11 @@ fn propose(
                 reasons.push("evita_repeticao");
             }
             if task.needs_observation {
-                reasons.push("observacao_contextual_disponivel");
+                reasons.push(if has_observation {
+                    "observacao_contextual_disponivel"
+                } else {
+                    "coletar_primeira_observacao"
+                });
                 if scope.contrary > 0 {
                     reasons.push("discordancia_a_investigar");
                 }
@@ -1204,6 +1218,9 @@ impl Store {
             && (plan.objective_revision != old.objective_revision
                 || plan.settings.level(scope) < task.level
                 || !plan.settings.methods.contains(&task.method)
+                || task
+                    .scope
+                    .is_some_and(|id| plan.settings.focus.as_deref() != Some(id))
                 || (task.needs_observation
                     && (plan.settings.context != old.settings.context
                         || plan.settings.temporality != old.settings.temporality))

@@ -7,22 +7,28 @@ type Calibration = {
   seed: number; simulated: Item; estimated: Item | null; iterations: number | null; abstention: string | null
   validation_log_loss: number | null; reference_log_loss: number; curve: Curve[]; observed_category_counts: number[]
 }
+type Region = { people: number; coverage90: number | null; rmse: number | null }
 type Comparison = {
   strategy: string; mean_items: number; rmse: number; coverage90: number; content_coverage: number; precision_stops: number
+  bias: number; max_item_exposure: number; central: Region; tails: Region
   example: {
     trace: { item: number; content: number; response: number; posterior_sd: number }[]
     estimate: number; posterior_sd: number; interval90: number[]; information_at_estimate: number
     measurement_se: number; covered: number; stopping: string
   }
 }
+type Trial = { seed: number; people: number; strategies: Comparison[]; distribution: string; weak_bank: boolean }
 type Report = {
-  calibrations: Calibration[]; cat: { seed: number; people: number; strategies: Comparison[] }[]; target_posterior_sd: number
+  calibrations: Calibration[]; cat: Trial[]; cat_stress: Trial[]; target_posterior_sd: number
 }
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
 const strategies: Record<string, string> = {
   fixed_short: 'Fixa com 6 itens', fixed_full: 'Fixa com 15 itens',
   fisher: 'Adaptativa por informação de Fisher', posterior_reduction: 'Adaptativa por redução de variância',
+  robust_reduction: 'Redução de variância com prior robusto',
+  robust_randomesque: 'Prior robusto e seleção entre os três melhores',
+
 }
 const families: Record<string, string> = {
   grm: 'Modelo de respostas graduadas (GRM)', pcm: 'Modelo de crédito parcial (PCM)',
@@ -88,11 +94,18 @@ export function PolytomousLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean
       </>}
       <h3>Baterias fixas e adaptativas</h3>
       <p>As estratégias adaptativas param após pelo menos quatro itens, cobertura dos três grupos e desvio-padrão posterior de até {format.format(report.target_posterior_sd)}, ou ao atingir 12 itens.</p>
-      {report.cat.map((trial) => <details key={trial.seed}>
-        <summary>Simulação com {trial.people} pessoas · Semente {trial.seed}</summary>
+      {[...report.cat, ...report.cat_stress].map((trial) => <details key={trial.seed}>
+        <summary>Simulação com {trial.people} pessoas · Semente {trial.seed}
+          {trial.distribution === 'caudas_ampliadas' && ' · Caudas ampliadas'}
+          {trial.distribution === 'media_deslocada' && ' · Média deslocada'}
+          {trial.weak_bank && ' · Banco de baixa discriminação'}</summary>
         <ul>{trial.strategies.map((result) => <li key={result.strategy}>
           <strong>{strategies[result.strategy]}</strong>
           <p>{format.format(result.mean_items)} itens em média · RMSE {format.format(result.rmse)} · Cobertura do intervalo de 90% {percent.format(result.coverage90)} · Cobertura de conteúdo {percent.format(result.content_coverage)}</p>
+          <p>Viés {format.format(result.bias)} · Maior exposição de um item {percent.format(result.max_item_exposure)}</p>
+          {([['Centro', result.central], ['Extremidades', result.tails]] as const).map(([label, region]) => region.coverage90 !== null && <p key={label}>
+            {label} · {region.people} pessoas · Cobertura {percent.format(region.coverage90)} · RMSE {format.format(region.rmse!)}
+          </p>)}
           <details><summary>Trajetória de uma pessoa sintética</summary>
             <p>Habilidade estimada {format.format(result.example.estimate)} · Desvio-padrão posterior {format.format(result.example.posterior_sd)} · Informação do teste {format.format(result.example.information_at_estimate)} · Erro-padrão de medição {format.format(result.example.measurement_se)}</p>
             <ol>{result.example.trace.map((row) => <li key={row.item}>

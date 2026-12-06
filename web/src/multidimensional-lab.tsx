@@ -8,20 +8,24 @@ type MirtFit = {
   loading_rmse: number; heldout_log_loss: number; pure_reference_log_loss: number | null
   grid_max_shift: number | null; penalty_max_shift: number | null
   smallest_information_eigenvalue: number; example_eap: Pair
+  item_uncertainty: { conditional_sd: Pair; total_sd: Pair; between_variance: Pair } | null
 }
 type Metrics = { people: number; mean_items: number; bias: Pair; rmse: Pair; coverage90: Pair; joint_bonferroni: number; mean_sd: Pair }
 type Policy = {
   policy: string; all: Metrics; central: Metrics | null; tails: Metrics | null
-  precision_stops: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair
+  precision_stops: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
 }
 type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[] }
-type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; cat: Scenario[] }
+type GroupComparison = { seed: number; simulated_loading_shift: number; pooled_holdout_residual: Pair | null; separate_holdout_residual: Pair | null; estimated_loading_shift: number | null; abstention: string | null }
+type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; cat: Scenario[] }
 
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
 const strategies: Record<string, string> = {
   fixed_short: 'Fixa com 8 itens', fixed_full: 'Fixa com 16 itens', fisher: 'Informação de Fisher',
   variance: 'Redução de variância', information: 'Ganho esperado de informação',
+  variance_robust: 'Redução de variância com prior robusto',
+  variance_robust_randomesque: 'Prior robusto e seleção entre os três melhores',
 }
 const factors: Record<string, string> = {
   efa_eixos_principais_varimax: 'EFA de eixos principais com Varimax',
@@ -70,6 +74,9 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
               Menor autovalor da informação {format.format(fit.smallest_information_eigenvalue)}</p>
             <p>Perda fora da amostra {format.format(fit.heldout_log_loss)} · Referência com cargas cruzadas fixadas em zero {value(fit.pure_reference_log_loss)}</p>
             <p>Maior alteração na escala dos parâmetros do ajuste · Grade {value(fit.grid_max_shift)} · Penalização {value(fit.penalty_max_shift)}</p>
+            {fit.item_uncertainty ? <p>Desvio-padrão com itens fixos {pair(fit.item_uncertainty.conditional_sd)} ·
+              Com incerteza dos itens {pair(fit.item_uncertainty.total_sd)} · Variância entre calibrações {pair(fit.item_uncertainty.between_variance)}</p>
+              : <p>Abstenção na propagação da incerteza dos itens.</p>}
             <table className="ordinal-values">
               <caption>Interceptos e cargas estimadas</caption>
               <thead><tr><th scope="col">Item</th><th scope="col">Intercepto</th><th scope="col">Carga 1</th><th scope="col">Carga 2</th></tr></thead>
@@ -87,6 +94,16 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
             <ol>{fit.loadings.map((load, i) => <li key={i}>Cargas {pair(load)}</li>)}</ol>
           </> : <p>Abstenção · {fit.abstention?.replaceAll('_', ' ')}</p>}
         </details>)}
+        <details className="card panel">
+          <summary>Comparação de cargas entre dois grupos</summary>
+          <p>O ensaio fixa a escala dos fatores, usa a mesma estrutura nos dois grupos e compara resíduos em amostras independentes.</p>
+          {report.metric_comparison.map((trial) => <div key={trial.seed + ':' + trial.simulated_loading_shift}>
+            <p>Semente {trial.seed} · Mudança simulada {format.format(trial.simulated_loading_shift)} · Mudança estimada {value(trial.estimated_loading_shift)}</p>
+            {trial.pooled_holdout_residual && trial.separate_holdout_residual
+              ? <p>Resíduo com ajuste compartilhado {pair(trial.pooled_holdout_residual)} · Com ajustes separados {pair(trial.separate_holdout_residual)}</p>
+              : <p>Abstenção · {trial.abstention?.replaceAll('_', ' ')}</p>}
+          </div>)}
+        </details>
       </>}
       <h3>Comparação multidimensional de estratégias</h3>
       <p>Os valores separados por barra se referem aos dois eixos. As estratégias adaptativas exigem dois itens de cada grupo e testam a meta de desvio-padrão em ambos os eixos. A cobertura simultânea usa intervalos marginais de 95%.</p>
@@ -100,6 +117,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
           {item.tails && <MetricsLine name="Extremidades" metrics={item.tails} />}
           <p>Cobertura de conteúdo {percent.format(item.content_coverage)} · Exposição máxima de um item {percent.format(item.max_item_exposure)} ·
             Paradas por precisão {item.precision_stops} · Erro Monte Carlo da cobertura {pair(item.coverage_mc_se, percent)}</p>
+          {item.posterior_heavy_component !== null && <p>Peso posterior médio do componente de cauda pesada {percent.format(item.posterior_heavy_component)}.</p>}
         </details>)}
       </details>)}
     </>}

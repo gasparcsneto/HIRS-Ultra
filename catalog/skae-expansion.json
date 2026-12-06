@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -674,6 +674,180 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "biblioteca_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-atq-standard",
+      "title": "Adult Temperament Questionnaire · forma padrão",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "parker-temperament-personality-ptbr",
+      "title": "Temperament & Personality Questionnaire · adaptação brasileira de Spanemberg e colaboradores",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "rothbart-ibq-r",
+      "title": "Infant Behavior Questionnaire-Revised (IBQ-R)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-infant-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-ecbq",
+      "title": "Early Childhood Behavior Questionnaire (ECBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-childhood-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-cbq",
+      "title": "Children’s Behavior Questionnaire (CBQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-childrens-behavior-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-tmcq",
+      "title": "Temperament in Middle Childhood Questionnaire (TMCQ)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/",
+      "kind": "instrumento",
+      "language": "pt-BR",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-eatq-r",
+      "title": "Early Adolescent Temperament Questionnaire-Revised (EATQ-R)",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-early-adolescent-temperament-questionnaire/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "rothbart-atq-short",
+      "title": "Adult Temperament Questionnaire · forma curta",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "kind": "versao",
+      "language": "en",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "diretorio_do_desenvolvedor"
+    },
+    {
+      "id": "atari-mfq2",
+      "title": "Moral Foundations Questionnaire-2",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37589704/",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "mfq2-fundamentos"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "bruine-de-bruin-admc",
+      "title": "Adult Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "admc-enquadramento",
+        "admc-probabilidade",
+        "admc-regras-normas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "parker-youth-dmc",
+      "title": "Youth Decision-Making Competence",
+      "source": "https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "admc-enquadramento",
+        "admc-probabilidade",
+        "admc-regras-normas"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "decision-outcome-inventory",
+      "title": "Decision Outcome Inventory",
+      "source": "https://sjdm.org/dmidi/Decision_Outcome_Inventory.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "macro-22"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
+    },
+    {
+      "id": "ocde-pisa-2022-creative-thinking",
+      "title": "PISA 2022 Creative Thinking assessment",
+      "source": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html",
+      "kind": "instrumento",
+      "language": "en",
+      "construct_ids": [
+        "ocde-criatividade-diversidade",
+        "ocde-criatividade-originalidade",
+        "ocde-criatividade-revisao"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "referencia_primaria_ou_diretorio_cientifico"
     }
   ]
 }

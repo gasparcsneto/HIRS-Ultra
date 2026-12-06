@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -99,6 +99,18 @@
       "query": "Maples 120 item IPIP NEO item response theory Brazilian Portuguese validation",
       "doi": [
         "10.1037/pas0000004"
+      ]
+    },
+    "rothbart-atq-standard": {
+      "query": "\"Adult Temperament Questionnaire\" Brazil Linhares Rothbart",
+      "doi": [
+        "10.1016/j.jrp.2006.11.002"
+      ]
+    },
+    "parker-temperament-personality-ptbr": {
+      "query": "\"Temperament & Personality Questionnaire\" Spanemberg Parker Brazilian",
+      "doi": [
+        "10.1590/2237-6089-2014-1007"
       ]
     }
   }

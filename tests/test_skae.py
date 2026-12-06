@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 197)
+        self.assertEqual(len(catalog["plans"]), 210)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -33,6 +33,13 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
                             and plan["rights"] == "pendente" for plan in official.values()))
         self.assertEqual(official["phenx-590101"]["kind"], "familia")
         self.assertEqual(official["phenx-661901"]["kind"], "versao")
+        plans = catalog["plans"]
+        self.assertTrue(plans["rothbart-atq-standard"]["dossier"])
+        self.assertEqual(plans["rothbart-atq-standard"]["rights"], "pendente")
+        self.assertEqual(plans["rothbart-atq-short"]["kind"], "versao")
+        self.assertEqual(plans["rothbart-atq-short"]["source"], plans["rothbart-atq-standard"]["source"])
+        self.assertEqual(plans["parker-temperament-personality-ptbr"]["construct_ids"], [])
+
 
     def test_review_priority_does_not_authorize_any_candidate(self):
         plans = skae.catalog()["plans"]

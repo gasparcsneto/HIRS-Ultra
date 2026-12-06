@@ -547,6 +547,7 @@ pub struct LoadingReport {
     evidence: &'static str,
     trials: Vec<LoadTrial>,
     method_offset_trials: Vec<OffsetTrial>,
+    context_overlap: Vec<ContextOverlap>,
 }
 
 #[derive(Serialize)]
@@ -660,6 +661,48 @@ fn compare_offset(seed: u64, simulated_offset: f64, rows: &[Row]) -> OffsetTrial
     trial
 }
 
+#[derive(Serialize)]
+struct ContextOverlap {
+    seed: u64,
+    second_method_shift_in_context_one: f64,
+    pairing: [usize; 2],
+    difference_by_context: [Option<f64>; 2],
+    pooled_decision: &'static str,
+    pooled_holdout_gain: Option<f64>,
+}
+
+fn context_overlap(seed: u64, shift: f64, missing: bool) -> ContextOverlap {
+    let mut rows = simulate(seed, RATE, true, 0.4);
+    for row in &mut rows {
+        if row.context == 1 {
+            row.observations[1] = if missing {
+                None
+            } else {
+                row.observations[1].map(|reading| reading + shift)
+            };
+        }
+    }
+    let mut pairing = [0; 2];
+    let mut sums = [0.0; 2];
+    for row in &rows[..TRAIN] {
+        if let [Some(first), Some(second)] = row.observations {
+            pairing[row.context] += 1;
+            sums[row.context] += second - first;
+        }
+    }
+    let pooled = compare_offset(seed, OFFSET[1], &rows);
+    ContextOverlap {
+        seed,
+        second_method_shift_in_context_one: shift,
+        pairing,
+        difference_by_context: std::array::from_fn(|i| {
+            (pairing[i] > 0).then(|| sums[i] / pairing[i] as f64)
+        }),
+        pooled_decision: pooled.decision,
+        pooled_holdout_gain: pooled.holdout_gain,
+    }
+}
+
 pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
     let trials = [-0.65, -0.90]
         .into_iter()
@@ -679,9 +722,16 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.2.0",
+        version: "1.3.0",
         evidence: "simulacao",
         trials,
+        context_overlap: [31, 84]
+            .into_iter()
+            .flat_map(|seed| {
+                [(0.0, false), (0.65, false), (0.65, true)]
+                    .map(|(shift, missing)| context_overlap(seed, shift, missing))
+            })
+            .collect(),
         method_offset_trials: [0.3, 0.8]
             .into_iter()
             .flat_map(|offset| {
@@ -704,6 +754,23 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn context_dependent_missingness_destroys_overlap_but_shift_does_not() {
+        let ordinary = context_overlap(84, 0.0, false);
+        let differential = context_overlap(84, 0.65, false);
+        assert_eq!(ordinary.pairing, differential.pairing);
+        assert!(
+            (differential.difference_by_context[1].unwrap()
+                - ordinary.difference_by_context[1].unwrap()
+                - 0.65)
+                .abs()
+                < 1e-12
+        );
+        let missing = context_overlap(84, 0.65, true);
+        assert_eq!(missing.pairing[1], 0);
+        assert!(missing.pooled_holdout_gain.is_none());
+    }
 
     #[test]
     fn method_offset_is_training_only_and_requires_paired_methods() {

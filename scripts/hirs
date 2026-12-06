@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 
-version=0.1.0-alpha
+version=0.2.0-alpha
 root=${HIRS_HOME:-"$HOME/.hirs-ultra"}
 case "$root" in /*) ;; *) echo "HIRS_HOME precisa ser um caminho absoluto." >&2; exit 2;; esac
 command=${1:-help}

@@ -18,6 +18,7 @@ const CROSS: [f64; 2] = [0.62, -0.54];
 const INTERCEPT: [f64; ITEMS] = [-0.9, 0.3, 0.65, -0.2, -0.7, 0.45, 0.8, 0.12];
 const MAX_RHO: f64 = 0.9;
 type Parameters = SVector<f64, PARAMETERS>;
+type Information = SMatrix<f64, PARAMETERS, PARAMETERS>;
 type Correlation = SMatrix<f64, ITEMS, ITEMS>;
 type Loadings = SMatrix<f64, ITEMS, 2>;
 type Counts = [usize; PATTERNS];
@@ -262,10 +263,15 @@ fn log_loss(model: ItemModel, holdout: &Counts) -> f64 {
         / holdout.iter().sum::<usize>() as f64
 }
 
-fn eap(model: ItemModel, order: usize, pattern: usize) -> [f64; 2] {
+fn conditional_moments(
+    model: ItemModel,
+    grid: &[([f64; 2], f64)],
+    pattern: usize,
+) -> (f64, [f64; 2], [f64; 2]) {
     let mut mass = 0.0;
     let mut expectation = [0.0; 2];
-    for (z, weight) in quadrature(order) {
+    let mut second = [0.0; 2];
+    for &(z, weight) in grid {
         let theta = factors(z, model.rho);
         let likelihood = model
             .probabilities(theta)
@@ -275,11 +281,94 @@ fn eap(model: ItemModel, order: usize, pattern: usize) -> [f64; 2] {
             .product::<f64>()
             * weight;
         mass += likelihood;
-        for (m, value) in expectation.iter_mut().zip(theta) {
-            *m += value * likelihood;
+        for i in 0..2 {
+            expectation[i] += theta[i] * likelihood;
+            second[i] += theta[i].powi(2) * likelihood;
         }
     }
-    expectation.map(|value| value / mass)
+    let mean = expectation.map(|value| value / mass);
+    (
+        mass,
+        mean,
+        array::from_fn(|i| (second[i] / mass - mean[i].powi(2)).max(0.0)),
+    )
+}
+
+#[derive(Serialize)]
+struct Uncertainty {
+    points: usize,
+    mean: [f64; 2],
+    conditional_sd: [f64; 2],
+    total_sd: [f64; 2],
+    within_variance: [f64; 2],
+    between_variance: [f64; 2],
+}
+
+fn propagate(
+    x: Parameters,
+    precision: Information,
+    grid: &[([f64; 2], f64)],
+    pattern: usize,
+) -> Option<Uncertainty> {
+    // Symmetric positive-weight points with the covariance of the local
+    // Laplace approximation. Reweight each point by the new response.
+    let eigen = SymmetricEigen::new(precision);
+    if eigen.eigenvalues.min() < 1e-4 || eigen.eigenvalues.max() / eigen.eigenvalues.min() > 1e6 {
+        return None;
+    }
+    let center = 1.0 / (PARAMETERS + 1) as f64;
+    let mut points = vec![(x, center)];
+    for i in 0..PARAMETERS {
+        let step = eigen.eigenvectors.column(i) * (1.0 / (center * eigen.eigenvalues[i])).sqrt();
+        points.extend([(x - step, center / 2.0), (x + step, center / 2.0)]);
+    }
+    if points.iter().any(|(p, _)| {
+        p.rows(0, ITEMS).amax() >= 4.0
+            || p.rows(ITEMS, ITEMS).amax() >= 1.4
+            || p.rows(16, 2).amax() >= 2.0
+            || p[18].abs() >= 2.0
+    }) {
+        return None;
+    }
+    let (_, _, fixed_variance) = conditional_moments(ItemModel::new(&x), grid, pattern);
+    let mut entries = Vec::with_capacity(points.len());
+    let mut total = 0.0;
+    for (theta, weight) in points {
+        let (likelihood, mean, variance) =
+            conditional_moments(ItemModel::new(&theta), grid, pattern);
+        let mass = likelihood * weight;
+        total += mass;
+        entries.push((mass, mean, variance));
+    }
+    let mean: [f64; 2] = array::from_fn(|i| {
+        entries
+            .iter()
+            .map(|(weight, mean, _)| weight * mean[i])
+            .sum::<f64>()
+            / total
+    });
+    let within_variance: [f64; 2] = array::from_fn(|i| {
+        entries
+            .iter()
+            .map(|(weight, _, var)| weight * var[i])
+            .sum::<f64>()
+            / total
+    });
+    let between_variance: [f64; 2] = array::from_fn(|i| {
+        entries
+            .iter()
+            .map(|(weight, point_mean, _)| weight * (point_mean[i] - mean[i]).powi(2))
+            .sum::<f64>()
+            / total
+    });
+    Some(Uncertainty {
+        points: entries.len(),
+        mean,
+        conditional_sd: fixed_variance.map(f64::sqrt),
+        total_sd: array::from_fn(|i| (within_variance[i] + between_variance[i]).sqrt()),
+        within_variance,
+        between_variance,
+    })
 }
 
 #[derive(Serialize)]
@@ -294,6 +383,7 @@ struct Fit {
     penalty_max_shift: Option<f64>,
     smallest_information_eigenvalue: f64,
     example_eap: [f64; 2],
+    item_uncertainty: Option<Uncertainty>,
 }
 
 #[derive(Serialize)]
@@ -311,7 +401,7 @@ fn trial(seed: u64) -> MirtTrial {
     let calibration = fitted.ok().map(|(x, iterations)| {
         let model = ItemModel::new(&x);
         let grid = quadrature(9);
-        let hessian: SMatrix<f64, PARAMETERS, PARAMETERS> = SMatrix::from_columns(
+        let hessian: Information = SMatrix::from_columns(
             &(0..PARAMETERS)
                 .map(|i| {
                     let mut left = x;
@@ -334,6 +424,15 @@ fn trial(seed: u64) -> MirtTrial {
             };
             data_information[(i, i)] -= remaining_penalty / TRAIN as f64;
         }
+        let mut precision = data_information * TRAIN as f64;
+        for i in 0..PARAMETERS {
+            precision[(i, i)] += match i {
+                0..8 => 1.0 / 9.0,
+                16..18 => 4.0,
+                _ => 1.0,
+            };
+        }
+        let prediction_grid = quadrature(13);
         Fit {
             model,
             iterations,
@@ -363,7 +462,8 @@ fn trial(seed: u64) -> MirtTrial {
             smallest_information_eigenvalue: SymmetricEigen::new(data_information)
                 .eigenvalues
                 .min(),
-            example_eap: eap(model, 13, 0b10110101),
+            example_eap: conditional_moments(model, &prediction_grid, 0b10110101).1,
+            item_uncertainty: propagate(x, precision, &prediction_grid, 0b10110101),
         }
     });
     MirtTrial {
@@ -385,17 +485,19 @@ pub struct Report {
     generating_model: ItemModel,
     mirt: Vec<MirtTrial>,
     factorial: factor::FactorTrial,
+    metric_comparison: Vec<factor::GroupComparison>,
     cat: Vec<precision::Scenario>,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.0.0",
+    version: "1.1.0",
     evidence: "simulacao_exclusiva",
     train: TRAIN,
     holdout: HOLDOUT,
     generating_model: TRUTH,
     mirt: [37, 91].map(trial).into(),
     factorial: factor::trial(),
+    metric_comparison: factor::compare_measurement(),
     cat: precision::scenarios(),
 });
 
@@ -440,6 +542,21 @@ mod tests {
             assert!(fit.grid_max_shift.unwrap() < 0.15);
             assert!(fit.heldout_log_loss.is_finite() && fit.pure_reference_log_loss.is_some());
             assert!(fit.example_eap.iter().all(|x| x.is_finite()));
+            let uncertainty = fit
+                .item_uncertainty
+                .as_ref()
+                .expect("propagação identificável");
+            assert_eq!(uncertainty.points, PARAMETERS * 2 + 1);
+            for i in 0..2 {
+                assert!(uncertainty.between_variance[i] > 0.0);
+                assert!(
+                    (uncertainty.total_sd[i].powi(2)
+                        - uncertainty.within_variance[i]
+                        - uncertainty.between_variance[i])
+                        .abs()
+                        < 1e-12
+                );
+            }
         }
     }
 }

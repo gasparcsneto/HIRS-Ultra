@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "reviewed_on": "2026-12-05",
+  "version": "1.7.0",
+  "reviewed_on": "2026-12-06",
   "dossiers": [
     {
       "id": "ipip-bffm-50-en",
@@ -1050,6 +1050,132 @@
         "psychologist": {
           "status": "pendente",
           "detail": "Profissional habilitado deve revisar o escopo e o enquadramento antes da aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      }
+    },
+    {
+      "id": "rothbart-atq-standard",
+      "edition": "Adult Temperament Questionnaire · forma padrão",
+      "references": [
+        {
+          "title": "Developing a model for adult temperament",
+          "url": "https://doi.org/10.1016/j.jrp.2006.11.002",
+          "doi": "10.1016/j.jrp.2006.11.002"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O diretório dos responsáveis pela escala lista a forma padrão em português brasileiro, atribuída a Linhares, Gracioli, Klein e Almeida. O formulário correspondente ainda precisa ser confrontado com a edição operacional.",
+          "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O site mantém solicitação de acesso. Confirmar com os titulares as condições para reprodução digital da versão brasileira e a finalidade individual.",
+          "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/request-forms/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Obter a chave vinculada ao formulário brasileiro e conferir inversões, tratamento de omissões e cálculo com material autorizado.",
+          "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O desenvolvimento original testa uma estrutura de temperamento adulto. Falta vincular evidências da forma brasileira à finalidade e à aplicação pretendidas.",
+          "source": "https://doi.org/10.1016/j.jrp.2006.11.002"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Confirmar estimativas com amostra, idioma e condições de aplicação compatíveis com a finalidade pretendida.",
+          "source": "https://doi.org/10.1016/j.jrp.2006.11.002"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Se a finalidade descritiva dispensar normas populacionais, registrar a justificativa e submetê-la à revisão profissional.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Candidato adulto para revisão. Obter manifestação documentada de direitos e revisão da adequação brasileira.",
+          "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento brasileiro da edição, finalidade e modalidade.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A correspondência entre a aplicação do estudo e a modalidade pretendida no HIRS precisa ser examinada.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar a adequação da edição e as restrições antes da aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      }
+    },
+    {
+      "id": "parker-temperament-personality-ptbr",
+      "edition": "Temperament & Personality Questionnaire · adaptação brasileira de Spanemberg e colaboradores",
+      "references": [
+        {
+          "title": "Translation and cross-cultural adaptation of the Temperament & Personality Questionnaire into Brazilian Portuguese.",
+          "url": "https://doi.org/10.1590/2237-6089-2014-1007",
+          "doi": "10.1590/2237-6089-2014-1007"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O estudo primário descreve a tradução e adaptação brasileira. A edição é distinta do Adult Temperament Questionnaire.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo informa disponibilidade sem cobrança. Ainda é necessário confirmar permissão para disponibilização digital e as condições para reproduzir a versão brasileira.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Obter a chave vinculada ao formulário brasileiro e conferir inversões, tratamento de omissões e cálculo com material autorizado.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo examina tradução e adaptação cultural para estilos associados à depressão. A extrapolação para uma bateria descritiva geral exige investigação separada.",
+          "source": "https://doi.org/10.1590/2237-6089-2014-1007"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Confirmar estimativas com amostra, idioma e condições de aplicação compatíveis com a finalidade pretendida.",
+          "source": "https://doi.org/10.1590/2237-6089-2014-1007"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Se a finalidade descritiva dispensar normas populacionais, registrar a justificativa e submetê-la à revisão profissional.",
+          "source": null
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Finalidade original ligada a pesquisa clínica. A adequação à investigação individual geral e o enquadramento profissional permanecem pendentes.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento brasileiro da edição, finalidade e modalidade.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A correspondência entre a aplicação do estudo e a modalidade pretendida no HIRS precisa ser examinada.",
+          "source": null
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Profissional habilitado deve revisar a adequação da edição e as restrições antes da aplicação.",
           "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
         }
       }

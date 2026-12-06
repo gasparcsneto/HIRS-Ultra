@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 16);
+    assert_eq!(review["records"].as_array().unwrap().len(), 18);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -1340,6 +1340,82 @@ async fn hmaa_action(
         body["scope"] = json!(HMAA_SCOPE);
     }
     local(router, Method::POST, HMAA_ACTION, body).await.0
+}
+
+#[tokio::test]
+async fn hmaa_original_protocols_require_their_area_and_level() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["minutes"] = json!(95);
+    settings["effort"] = json!(10);
+    settings["methods"] = json!(["reflexao", "observacao"]);
+    let protocols = [
+        ("atus-diario-episodios", "diario_episodio_relevante", 1),
+        ("cif-e2-fisico", "observar_condicoes_do_local", 2),
+        ("cif-d7-interacao", "entrevista_sobre_interacao", 3),
+        (
+            "cif-d2-tarefas",
+            "comparar_execucao_com_e_sem_alternancia",
+            4,
+        ),
+        ("cif-e3-apoio", "revisar_evidencias_de_apoio", 5),
+    ];
+    for (revision, (scope, protocol, level)) in protocols.into_iter().enumerate() {
+        settings["level"] = json!(level);
+        settings["focus"] = json!(scope);
+        assert_eq!(
+            hmaa_config(&router, revision as u64, settings.clone()).await,
+            StatusCode::NO_CONTENT
+        );
+        let snapshot = |area| format!("{HMAA}?scope={area}");
+        let (status, focused) = local(&router, Method::GET, &snapshot(scope), Value::Null).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(
+            focused["candidates"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|entry| entry["activity"]["id"] == protocol),
+            "protocolo {protocol} ausente",
+        );
+        assert_eq!(
+            focused["eligibility"]["psychometric_stopping"],
+            "indisponivel_sem_banco_calibrado_e_autorizado"
+        );
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                HMAA_ACTION,
+                json!({"revision":revision + 1,
+                "action":"iniciar","scope":HMAA_SCOPE,"activity":protocol})
+            )
+            .await
+            .0,
+            StatusCode::UNPROCESSABLE_ENTITY,
+        );
+    }
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":5,
+            "action":"iniciar","scope":"cif-e3-apoio","activity":"revisar_evidencias_de_apoio"})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+    assert_eq!(
+        hmaa_action(&router, 6, "concluir", None).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
 }
 
 #[tokio::test]

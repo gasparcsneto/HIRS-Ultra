@@ -68,3 +68,21 @@ protocolo reproduzível que os justifiquem.
 A ingestão de dados reais e a habilitação de itens dependem dos critérios de
 revisão documentados. As fases descrevem dependências técnicas e científicas, sem
 fixar datas de liberação.
+
+## Candidata 0.2.0-alpha
+
+A revisão acumula o histórico até o PR #19 e a expansão atual.
+O Atlas 0.14.0 mantém 50 macrodomínios e reúne 97 subdomínios,
+429 características e 40 indicadores candidatos. São 210 registros
+bibliográficos ou instrumentais, com famílias e versões em revisão.
+Os marcos intermediários de 100 subdomínios, 500 características,
+1.000 indicadores e 200 instrumentos distintos guiam a próxima
+curadoria. Permanecem as metas finais de 300+, 2.000+, 10.000+,
+400+ e capacidade potencial para 30.000 itens.
+[Revisão ontológica](revisao-ontologia.md) · [Cobertura instrumental](skae.md)
+
+A revisão operacional é de uma alpha descritiva e experimental,
+com verificações sintéticas e funções privadas. As decisões de
+elegibilidade instrumental e validade psicométrica são específicas
+de edição, finalidade, contexto e evidência.
+[Consolidação](alpha-operacao.md) · [Revisão dos instrumentos](prontidao-instrumental.md)

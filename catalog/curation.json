@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -268,6 +268,46 @@
         "bffm-estabilidade",
         "bffm-intelecto"
       ]
+    },
+    {
+      "id": "rothbart-atq-standard",
+      "name": "Adult Temperament Questionnaire · forma padrão",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "rights_source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/request-forms/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Candidato adulto para revisão. Obter manifestação documentada de direitos e revisão da adequação brasileira.",
+      "construct_ids": [
+        "atq-atencional",
+        "atq-inibitorio",
+        "atq-ativacao",
+        "atq-medo",
+        "atq-tristeza",
+        "atq-desconforto",
+        "atq-frustracao",
+        "atq-sociabilidade",
+        "atq-positivo",
+        "atq-prazer-intenso",
+        "atq-perceptiva-neutra",
+        "atq-perceptiva-afetiva",
+        "atq-associativa"
+      ]
+    },
+    {
+      "id": "parker-temperament-personality-ptbr",
+      "name": "Temperament & Personality Questionnaire · adaptação brasileira de Spanemberg e colaboradores",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "rights_source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Finalidade original ligada a pesquisa clínica. A adequação à investigação individual geral e o enquadramento profissional permanecem pendentes.",
+      "construct_ids": []
     }
   ]
 }

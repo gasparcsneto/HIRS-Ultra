@@ -1,4 +1,4 @@
-# HIRS Ultra v0.1.0-alpha
+# HIRS Ultra v0.2.0-alpha
 
 O Human Identity Research System é um laboratório local de investigação individual
 voluntária, longitudinal, psicológica, psicométrica, neurocognitiva e

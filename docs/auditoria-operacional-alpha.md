@@ -1,6 +1,6 @@
 # Auditoria operacional da alpha
 
-A revisão parte do PR #9, no SHA `b29a572`. Os PRs anteriores permanecem
+Na auditoria histórica, a revisão parte do PR #9, no SHA `b29a572`. Os PRs anteriores permanecem
 empilhados e as quatro migrações publicadas continuam na mesma ordem.
 A revisão acrescenta verificações de integridade sem alterar a versão
 do esquema. [Integração](integracao-empilhada.md)
@@ -30,3 +30,36 @@ A alpha segue adequada a ensaios sintéticos e revisão individual do
 fluxo de operação. A operação com dados de participantes exige validar
 a fronteira de acesso no ambiente final, definir guarda de chaves e
 aprovar os protocolos científicos aplicáveis.
+
+## Reavaliação consolidada da candidata 0.2.0-alpha
+
+O quadro anterior documenta a alpha anterior à autenticação local.
+Na candidata atual, o servidor exige sessão nas APIs privadas. O
+teste cobre entrada, recusa sem credencial e após sair. A origem
+canônica acompanha a proteção por sessão. A camada de
+armazenamento verifica consentimento e elegibilidade no servidor.
+A CI usa exclusivamente dados sintéticos.
+
+A atualização instalada da cópia cifrada do PR #19 em Linux
+preservou a chave SQLCipher, o esquema 10, o perfil e o histórico.
+Foram executados `doctor`, backup anterior e posterior,
+restauração em destinos separados e rotação exclusiva da chave de
+acesso. A cópia restaurada abriu com a chave de acesso renovada.
+Os testes confirmaram gravação do fuso IANA, exportação 1.11.0 e
+exclusão em cascata. A instalação seguiu por loopback e a
+restauração nunca apontou para um banco real.
+
+Os lockfiles preservam SQLCipher com OpenSSL empacotado, nalgebra
+0.35 e simba 0.10.2. A auditoria Cargo e a auditoria npm retornaram
+zero vulnerabilidades conhecidas no momento da consulta. A matriz
+de permissões mantém caminhos com espaços e Unicode e três
+configurações de umask. Permissões administrativas da branch
+continuam sujeitas à configuração do titular.
+[Operação privada e checklist físico](alpha-operacao.md) · [Proteção da branch](engenharia-ci.md)
+
+A candidata tem prontidão operacional demonstrada em Linux e
+verificação de interface nos dois motores do preflight. A
+instalação física no MacBook, o Safari no iPhone e o controle da
+rede privada real dependem do operador. A prontidão psicométrica
+depende dos instrumentos e casos de uso, sujeitos à curadoria e
+revisão especializada. [Prontidão instrumental](prontidao-instrumental.md)

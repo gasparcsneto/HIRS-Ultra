@@ -77,3 +77,44 @@ A revisão incremental conferiu cinco nós e nenhuma sobreposição
 nova. O Atlas chega a **50 macrodomínios, 56 subdomínios,
 310 características e 18 indicadores candidatos**.
 [NIH Toolbox—List Sorting](https://pmc.ncbi.nlm.nih.gov/articles/PMC4426848/) · [Memória de sequências](https://pmc.ncbi.nlm.nih.gov/articles/PMC3950959/) · [Símbolo–dígito](https://nihtoolbox.org/test/oral-symbol-digit-test/) · [PsyToolkit Simon](https://www.psytoolkit.org/experiment-library/simon.html)
+
+
+## Lote 0.14.0
+
+A ficha do lote acrescenta 182 nós candidatos. O Atlas chega a
+**50 macrodomínios, 97 subdomínios, 429 características e 40
+indicadores candidatos**. São 41 novos subdomínios, 100 construtos,
+19 facetas e 22 indicadores. A revisão declarou 17 vínculos de
+sobreposição. A CIF dá suporte à cobertura de atividades,
+participação e ambiente. O ATQ amplia temperamento, o RDoC amplia
+memória, afiliação e hábitos e o ATUS informa a estrutura de
+diário por episódio. Os componentes do A-DMC, o MFQ-2 e o
+quadro PISA ampliam decisão, juízo moral e criatividade.
+[CIF 2.1a](https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf) · [ATQ](https://doi.org/10.1016/j.jrp.2006.11.002) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [ATUS](https://www.bls.gov/tus/atususersguide.pdf) · [A-DMC](https://doi.org/10.1037/0022-3514.92.5.938) · [MFQ-2](https://doi.org/10.1037/pspp0000470) · [PISA](https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html)
+
+Os indicadores são propostas observáveis com procedimento de registro
+e preservam o contexto do episódio. Incluem medidas descritivas de
+duração e ambiente, registro prospectivo de confiança e comparação
+entre duas versões de um artefato. Sobreposição exige revisão
+conceitual antes de qualquer equivalência. A aquisição usa metadados,
+códigos e definições em redação própria. As dimensões do MFQ-2
+têm correspondência com o estudo original e a curadoria registra
+resultados estruturais divergentes na replicação. Indicadores locais
+continuam sujeitos a verificação de repetibilidade e adequação.
+[Replicação independente do MFQ-2](https://doi.org/10.1016/j.paid.2023.112339)
+
+Para reproduzir o lote a partir da edição 0.13.0, use o catálogo de
+base em arquivo separado e confira o JSON e o digest da revisão.
+
+```sh
+git show 1cdf05989b850f026b6f5b5b99248e6b031deb47:catalog/ontology.json > /tmp/hirs-ontology-0.13.0.json
+python3 scripts/acquire_ontology.py --base /tmp/hirs-ontology-0.13.0.json   --descriptors catalog/sources/hio-funcionalidade.tsv   --sources catalog/sources/hio-funcionalidade-fontes.json --release 0.14.0
+python3 scripts/review_ontology.py catalog/ontology-functioning-batch.json   --base /tmp/hirs-ontology-0.13.0.json --batch
+```
+
+O SHA256 do par base e proposta é
+`0aa5715053b62d3e45b24d8e246c11f7bd71d492506557e64cd6422322e4d8af`.
+O teste recompõe o lote integral e recusa identificador repetido ou
+indicador sem descrição operacional. Os marcos de 100, 500 e 1.000
+ainda estão abertos. Têm prioridade a operacionalização e o equilíbrio
+em inteligência, neuropsicologia, motivação, identidade e valores.

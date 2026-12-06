@@ -277,3 +277,77 @@ estruturais, modelos bifatoriais e hierárquicos, MIRT plenamente
 bayesiana e IRT dinâmica continuam como desenhos experimentais
 a comparar. O ensaio atual não habilita modelos psicométricos
 para uso pessoal. [Preferências e elegibilidade](hmaa.md)
+
+## Robustez, propagação e comparação entre grupos
+
+O relatório multidimensional 1.1 usa uma aproximação local de Laplace
+sobre os 19 parâmetros livres do MIRT marginal já identificado. A
+matriz de precisão combina curvatura da verossimilhança total e
+penalização explícita. Uma cubatura simétrica de 39 pontos de peso
+positivo representa sua covariância. As massas são atualizadas pela
+verossimilhança do padrão de resposta novo antes da composição da
+distribuição de habilidade. A variância total soma a variância
+condicional média e a variância das médias condicionais. Há abstenção
+se a precisão não for positiva e bem condicionada ou se a cubatura
+ultrapassar a região admissível do ajuste.
+
+A variância entre calibrações ficou entre 0,00107 e 0,00169 nos
+quatro pares de semente e eixo do exemplo. A comparação com
+SciPy/NumPy reestimou separadamente a curvatura por diferenças
+centrais no objetivo. A maior diferença para média e componentes
+da variância foi 2,97 × 10⁻¹⁰. A comparação anterior preservou as
+diferenças máximas de 2,02 × 10⁻⁶ nos parâmetros MIRT e
+2,46 × 10⁻⁷ na covariância comum EFA/CFA. A propagação é uma
+aproximação local em um exemplo sintético e ainda não integra
+a seleção adaptativa de itens ou uma cadeia MCMC.
+
+A comparação fatorial de dois grupos fixa a escala das variáveis
+latentes, a estrutura de zeros e o sinal das cargas principais.
+Compara ajuste compartilhado e ajuste separado usando covariâncias
+fora da amostra. Para uma mudança simulada de 0,25, estimou
+0,274 e 0,230 em duas sementes. Sem mudança, os contrastes foram
+0,023 e −0,019. Em uma das sementes sem mudança, o ajuste separado
+melhorou o resíduo em um grupo e piorou no outro. O ensaio é uma
+triagem métrica com âncoras conhecidas. Invariância configural,
+escalar e residual, ESEM, SEM estrutural, modelos bifatoriais,
+hierárquicos e dinâmicos continuam em investigação.
+
+### CAT e MCAT sob deslocamento, caudas e baixa discriminação
+
+Os novos ensaios comparam um prior normal com uma mistura fixa de
+65% normal e 35% Student t de quatro graus de liberdade na grade.
+O MCAT registra o peso posterior do componente de cauda pesada.
+A seleção determinística por redução esperada de variância é
+comparada com um sorteio uniforme entre até três itens elegíveis.
+Todos os métodos compartilham as respostas potenciais dentro de
+cada cenário. As regras de parada e os requisitos de cobertura de
+conteúdo são preservados. A exposição é a proporção de pessoas que
+receberam um item. A seleção aleatória é um controle brando. Limites
+duros de exposição e Shadow Testing permanecem pendentes.
+
+| Estudo e condição | Cobertura nominal 90%, estratégia normal | Com prior robusto | Com prior robusto e sorteio | Exposição máxima, normal → sorteio |
+| --- | --- | --- | --- | --- |
+| CAT, caudas ampliadas, n=256 | 83,2% | 86,3% | 83,2% | 100% → 88,3% |
+| CAT, média deslocada, n=256 | 85,2% | 87,5% | 91,0% | 100% → 89,1% |
+| CAT, banco de baixa discriminação, n=320 | 89,1% | 89,7% | 89,4% | 100% → 99,4% |
+| MCAT, caudas ampliadas, n=256 | 85,5% / 84,4% | 85,9% / 86,3% | 86,3% / 87,1% | 100% → 91,4% |
+| MCAT, média deslocada, n=256 | 84,0% / 86,7% | 87,1% / 91,4% | 87,9% / 86,7% | 100% → 89,5% |
+| MCAT, banco centrado, n=256 | 92,2% / 89,1% | 94,1% / 89,8% | 92,6% / 90,6% | 100% → 84,4% |
+| MCAT, banco de baixa discriminação, n=360 | 85,3% / 86,4% | 89,4% / 90,8% | 89,7% / 91,7% | 100% → 98,9% |
+
+No CAT com caudas ampliadas, a cobertura nas extremidades passou
+de 60,3% a 76,7% com o prior robusto e ficou em 74,0% com sorteio.
+O MCAT nesse cenário passou de 4,54 para 7,76 itens em média com
+prior robusto e sorteio. Em baixa discriminação, o MCAT chegou ao
+limite de 12 itens. Os relatórios mantêm cobertura fixa de
+referência, viés, RMSE, erros ou desvios posteriores, comprimento e
+resultados do centro e das caudas. Esses resultados deixam abertos
+calibração simulada em mais bancos e sementes, sensibilidade a
+grades mais amplas sob caudas pesadas e impacto da incerteza da
+calibração na política adaptativa. As avaliações pessoais não usam
+parâmetros sintéticos.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multidimensional.py relatorio-mirt.json --cat-original relatorio-cat.json
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_polytomous.py relatorio-cat.json
+```

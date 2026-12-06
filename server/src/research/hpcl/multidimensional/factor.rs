@@ -8,8 +8,10 @@ use super::{
 
 type Parameters = SVector<f64, STRUCTURE_PARAMETERS>;
 
-fn correlation(seed: u64, n: usize) -> Correlation {
-    let a = loadings(PRIMARY.map(|x| x * 0.42), CROSS.map(|x| x * 0.42));
+fn sample_covariance(seed: u64, n: usize, loading_shift: f64) -> Correlation {
+    let mut primary = PRIMARY.map(|x| x * 0.42);
+    primary[2] += loading_shift;
+    let a = loadings(primary, CROSS.map(|x| x * 0.42));
     let mut rng = SyntheticRandom(seed);
     let mut mean = SVector::<f64, ITEMS>::zeros();
     let mut second = Correlation::zeros();
@@ -21,7 +23,11 @@ fn correlation(seed: u64, n: usize) -> Correlation {
         second += row * row.transpose();
     }
     mean /= n as f64;
-    let covariance = second / n as f64 - mean * mean.transpose();
+    second / n as f64 - mean * mean.transpose()
+}
+
+fn correlation(seed: u64, n: usize) -> Correlation {
+    let covariance = sample_covariance(seed, n, 0.0);
     Correlation::from_fn(|i, j| {
         covariance[(i, j)] / (covariance[(i, i)] * covariance[(j, j)]).sqrt()
     })
@@ -119,7 +125,11 @@ fn cfa(observed: Correlation, cross: bool) -> Result<(Loadings, f64), &'static s
         |x| {
             let (a, rho) = loadings_from(x);
             x.iter().all(|v| v.is_finite() && v.abs() < 3.0)
-                && covariance(a, rho).diagonal().max() < 0.995
+                && covariance(a, rho)
+                    .diagonal()
+                    .component_div(&observed.diagonal())
+                    .max()
+                    < 0.995
         },
     )?;
     Ok(loadings_from(&x))
@@ -190,9 +200,71 @@ pub(super) fn trial() -> FactorTrial {
     }
 }
 
+#[derive(Serialize)]
+pub(super) struct GroupComparison {
+    seed: u64,
+    simulated_loading_shift: f64,
+    pooled_holdout_residual: Option<[f64; 2]>,
+    separate_holdout_residual: Option<[f64; 2]>,
+    estimated_loading_shift: Option<f64>,
+    abstention: Option<&'static str>,
+}
+
+fn compare_groups(seed: u64, shift: f64) -> GroupComparison {
+    let training = [
+        sample_covariance(seed, 2200, 0.0),
+        sample_covariance(seed + 9_000, 2200, shift),
+    ];
+    let holdout = [
+        sample_covariance(seed + 20_000, 1400, 0.0),
+        sample_covariance(seed + 29_000, 1400, shift),
+    ];
+    let fit = (|| {
+        let pooled = cfa((training[0] + training[1]) * 0.5, true)?;
+        let separate = [cfa(training[0], true)?, cfa(training[1], true)?];
+        Ok::<_, &'static str>((pooled, separate))
+    })();
+    let abstention = fit.as_ref().err().copied();
+    let fitted = fit.ok();
+    GroupComparison {
+        seed,
+        simulated_loading_shift: shift,
+        pooled_holdout_residual: fitted.map(|(pooled, _)| {
+            holdout.map(|group| residual(group, covariance(pooled.0, pooled.1)))
+        }),
+        separate_holdout_residual: fitted.map(|(_, separate)| {
+            std::array::from_fn(|i| residual(holdout[i], covariance(separate[i].0, separate[i].1)))
+        }),
+        estimated_loading_shift: fitted
+            .map(|(_, separate)| separate[1].0[(2, 0)] - separate[0].0[(2, 0)]),
+        abstention,
+    }
+}
+
+pub(super) fn compare_measurement() -> Vec<GroupComparison> {
+    [46_021, 46_032]
+        .into_iter()
+        .flat_map(|seed| [0.0, 0.25].map(|shift| compare_groups(seed, shift)))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn anchored_metric_comparison_recovers_loading_shift() {
+        for run in compare_measurement() {
+            let shift = run.estimated_loading_shift.unwrap();
+            assert!((shift - run.simulated_loading_shift).abs() < 0.1);
+            if run.simulated_loading_shift != 0.0 {
+                assert!(
+                    run.separate_holdout_residual.unwrap().iter().sum::<f64>()
+                        < run.pooled_holdout_residual.unwrap().iter().sum::<f64>()
+                );
+            }
+        }
+    }
 
     #[test]
     fn continuous_factor_models_recover_correlated_structure_and_preserve_rotation() {

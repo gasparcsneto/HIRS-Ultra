@@ -97,3 +97,9 @@ Um administrador do repositório pode aplicar a proteção manualmente:
    administrativa. O merge depende da revisão humana.
 
 [Regras de status do GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+
+Na consolidação da v0.2.0-alpha, a leitura de `branches/main`
+retornou `protected: false` e a leitura administrativa de proteção
+clássica continuou restrita por HTTP 403. O procedimento manual
+acima segue aplicável. O PR consolidado preserva a revisão humana
+e apresenta as duas execuções verificadas por SHA.

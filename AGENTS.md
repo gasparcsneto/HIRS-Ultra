@@ -14,7 +14,9 @@
   hipótese. Proíba diagnóstico autônomo, inferência causal por correlação,
   estimação normativa inventada e teste adaptativo sem calibração.
 - Mantenha a interface em português brasileiro, com navegação por teclado e
-  layout testável em Chromium e WebKit móvel.
+  layout testável em Chromium e WebKit móvel. Preserve as checagens com fonte
+  padrão e alternativa em 320, 390 e 768 px, incluindo tabelas abertas,
+  cabeçalho e texto extenso.
 - Valide consentimento e restrições no servidor. Mantenha o acesso local por
   padrão e sem telemetria. Qualquer proposta de IA externa exige revisão de
   privacidade e consentimento específico antes da transferência.

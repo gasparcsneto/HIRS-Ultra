@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Prepare a reviewable HIO batch from a versioned O*NET Content Model archive."""
+"""Prepare reviewable HIO batches from source archives or curated descriptors."""
 import argparse
 import csv
 import hashlib
 import io
 import json
+import unicodedata
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -103,13 +104,76 @@ def make_batch(base, data, extra):
     return batch, review.assess(base, proposed)
 
 
+DESCRIPTOR_COLUMNS = ["id", "kind", "label", "definition", "parent", "source", "overlaps", "operationalization"]
+
+
+def descriptor_batch(base, sources, text, release):
+    reader = csv.DictReader(io.StringIO(text), delimiter="\t")
+    if reader.fieldnames != DESCRIPTOR_COLUMNS:
+        raise ValueError("colunas da ficha taxonômica divergentes")
+    records = []
+    for line in reader:
+        if None in line or any(value is None for value in line.values()):
+            raise ValueError("linha incompleta da ficha taxonômica")
+        records.append({
+            key: unicodedata.normalize("NFC", " ".join(value.split()))
+            for key, value in line.items()
+        })
+    existing = {}
+    for node in base["nodes"]:
+        existing[node["id"]] = max(existing.get(node["id"], 0), node["version"])
+    identifiers = review.index(records, lambda row: row["id"], "fichas")
+    if identifiers.keys() & existing.keys():
+        raise ValueError("identificador publicado repetido na ficha")
+    revisions = {**existing, **dict.fromkeys(identifiers, 1)}
+    known_sources = {source["id"] for source in base["sources"] + sources}
+    nodes, relations = [], []
+    for row in records:
+        key = row["id"]
+        if not row["definition"] or row["source"] not in known_sources or row["parent"] not in revisions:
+            raise ValueError(f"definição, fonte ou pai ausente: {key}")
+        node = {name: row[name] for name in ("id", "kind", "label", "definition")}
+        node.update(version=1, language="pt-BR", status="candidato", source_ids=[row["source"]])
+        if row["kind"] == "indicador":
+            if not row["operationalization"]:
+                raise ValueError(f"indicador sem descrição operacional: {key}")
+            node["operationalization"] = row["operationalization"]
+        nodes.append(node)
+        targets = [(row["parent"], "operacionaliza" if row["kind"] == "indicador" else "parte_de")]
+        targets.extend((target, "sobrepoe") for target in row["overlaps"].split())
+        for target, predicate in targets:
+            if target not in revisions or key == target:
+                raise ValueError(f"vínculo taxonômico inválido: {key} → {target}")
+            relations.append({
+                "from": {"id": key, "version": 1},
+                "to": {"id": target, "version": revisions[target]},
+                "predicate": predicate,
+                "source_ids": [row["source"]],
+            })
+    batch = dict(base_release=base["release"], release=release, nodes=nodes, relations=relations, sources=sources)
+    review.assess(base, review.expand_batch(base, batch))
+    return batch
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("--sha256", required=True, help="Digest do arquivo da receita aprovada")
+    parser.add_argument("archive", type=Path, nargs="?")
+    parser.add_argument("--sha256", help="Digest do arquivo da receita aprovada")
     parser.add_argument("--base", type=Path, default=review.ROOT / "catalog/ontology.json")
-    parser.add_argument("--additions", type=Path, required=True)
+    parser.add_argument("--additions", type=Path)
+    parser.add_argument("--descriptors", type=Path)
+    parser.add_argument("--sources", type=Path)
+    parser.add_argument("--release")
     args = parser.parse_args()
+    if args.descriptors:
+        if args.archive or args.additions or args.sha256 or not (args.sources and args.release):
+            parser.error("use --descriptors com --sources e --release")
+        batch = descriptor_batch(review.load(args.base), review.load(args.sources),
+                                 args.descriptors.read_text(encoding="utf-8"), args.release)
+        print(json.dumps(batch, ensure_ascii=False, indent=2))
+        return
+    if not (args.archive and args.sha256 and args.additions) or args.sources or args.release:
+        parser.error("use o arquivo O*NET com --sha256 e --additions")
     archive = args.archive.read_bytes()
     if hashlib.sha256(archive).hexdigest() != args.sha256:
         parser.error("O digest do arquivo difere da versão indicada.")

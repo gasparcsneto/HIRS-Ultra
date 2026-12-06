@@ -9,7 +9,7 @@ class OntologyExpansionTest(unittest.TestCase):
         base = review.load(review.ROOT / "catalog/ontology.json")
         base["sources"] = [source for source in base["sources"] if source["id"] != acquire.SOURCE["id"]]
         base["nodes"] = [node for node in base["nodes"] if not node["id"].startswith("onet-")]
-        base["relations"] = [edge for edge in base["relations"] if not edge["from"]["id"].startswith("onet-")]
+        base["relations"] = [edge for edge in base["relations"] if not any(edge[side]["id"].startswith("onet-") for side in ("from", "to"))]
         additions = {"base_release": base["release"], "release": "99.0.0", "sources": [], "nodes": [
             {"id": "synth-indicador", "version": 1, "kind": "indicador", "label": "Indicador sintético de teste",
              "language": "pt-BR", "status": "candidato", "source_ids": []}
@@ -27,6 +27,29 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(report["revisoes_adicionadas"], 3)
             with self.assertRaisesRegex(ValueError, "grupos ausentes"):
                 acquire.make_batch(base, [], additions)
+
+    def test_descriptor_batch_rebuilds_release_and_retains_operational_provenance(self):
+        catalog = review.ROOT / "catalog"
+        release = review.load(catalog / "ontology.json")
+        batch = review.load(catalog / "ontology-functioning-batch.json")
+        base = dict(release, release=batch["base_release"])
+        for key in ("nodes", "relations", "sources"):
+            base[key] = release[key][:-len(batch[key])]
+        sources = review.load(catalog / "sources/hio-funcionalidade-fontes.json")
+        text = (catalog / "sources/hio-funcionalidade.tsv").read_text(encoding="utf-8")
+        built = acquire.descriptor_batch(base, sources, text, release["release"])
+        self.assertEqual(built, batch)
+        self.assertEqual(review.expand_batch(base, built), release)
+        self.assertEqual(sum(node["kind"] == "indicador" for node in built["nodes"]), 22)
+        rating = review.assess(base, release)
+        self.assertGreater(len(rating["sobreposicoes_propostas"]), 0)
+        rows = text.splitlines(keepends=True)
+        with self.assertRaisesRegex(ValueError, "repetid"):
+            acquire.descriptor_batch(base, sources, text + rows[1], release["release"])
+        marker = next(row for row in rows if "\tindicador\t" in row)
+        incomplete = marker.rstrip("\n").rsplit("\t", 1)[0] + "\t\n"
+        with self.assertRaisesRegex(ValueError, "sem descrição operacional"):
+            acquire.descriptor_batch(base, sources, text.replace(marker, incomplete), release["release"])
 
     def test_role_contracts_and_tpae_examples_refer_to_catalogued_editions(self):
         chamber = review.load(review.ROOT / "catalog/scientific-roles.json")

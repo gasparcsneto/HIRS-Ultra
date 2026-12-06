@@ -502,3 +502,25 @@ da especificação das cargas, do suporte e do deslocamento
 verdadeiro. Os diagnósticos do estado verdadeiro são exclusivos
 da simulação e não entram no ajuste. A regra original permanece
 como referência de comparação, sem reclassificar os cenários.
+
+### Intercepto do método e suporte contextual no HC3LM
+
+O diagnóstico 1.3.0 mantém o simulador, o modelo de referência, a
+janela de treino e avaliação temporal e o limiar prévio de ganho
+0,002. Em duas sementes, compara pareamento completo disponível,
+um deslocamento de +0,65 no segundo método em um contexto e o
+mesmo deslocamento com o segundo método ausente nesse contexto.
+O contraste pareado recupera a alteração de 0,65 sob os mesmos
+choques. Os contrastes brutos de referência podem variar entre
+contextos mesmo sem deslocamento, porque a diferença de carga ainda
+multiplica o estado. O contraste pareado é diagnóstico de suporte,
+sem interpretação de efeito causal.
+
+O ajuste de um intercepto comum teve ganho condicional em um dos
+quatro ensaios com suporte (0,00517). Nos dois ensaios com ausência
+contextual houve zero pares no contexto afetado e abstenção. Os
+ganhos sem deslocamento foram 0,00082 e −0,00103. Os resultados
+sustentam investigar separadamente calibração entre métodos,
+variabilidade do estado e cobertura contextual antes de ajustar
+mais coeficientes. Identificação conjunta de diversos efeitos e
+equivalência entre métodos permanecem questões empíricas.
