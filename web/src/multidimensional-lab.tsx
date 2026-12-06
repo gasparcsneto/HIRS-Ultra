@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from './api'
+import { AdaptiveContrasts, AdaptiveTradeoffs, type AdaptiveContrast, type Tradeoffs } from './adaptive-contrasts'
 
 type Pair = [number, number]
 type FactorFit = { model: string; loadings: Pair[] | null; factor_correlation: number | null; rotation_degrees: number | null; holdout_residual: number | null; abstention: string | null }
@@ -13,11 +14,16 @@ type MirtFit = {
 type Metrics = { people: number; mean_items: number; bias: Pair; rmse: Pair; coverage90: Pair; joint_bonferroni: number; mean_sd: Pair }
 type Policy = {
   policy: string; all: Metrics; central: Metrics | null; tails: Metrics | null
-  precision_stops: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
+  precision_stops: number; shadow_infeasible: number; mean_excluded_items: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
 }
-type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[] }
+type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[]; paired: AdaptiveContrast[]; tradeoffs: Tradeoffs }
 type GroupComparison = { seed: number; simulated_loading_shift: number; pooled_holdout_residual: Pair | null; separate_holdout_residual: Pair | null; estimated_loading_shift: number | null; abstention: string | null }
-type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; cat: Scenario[] }
+type StructuralTrial = {
+  seed: number; simulated_direct_path: number
+  fit: { paths: [number, number, number]; chain_holdout_rmse: number; direct_holdout_rmse: number } | null
+  abstention: string | null
+}
+type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
 
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
@@ -26,6 +32,7 @@ const strategies: Record<string, string> = {
   variance: 'Redução de variância', information: 'Ganho esperado de informação',
   variance_robust: 'Redução de variância com prior robusto',
   variance_robust_randomesque: 'Prior robusto e seleção entre os três melhores',
+  shadow: 'Forma sombra com admissão probabilística',
 }
 const factors: Record<string, string> = {
   efa_eixos_principais_varimax: 'EFA de eixos principais com Varimax',
@@ -35,7 +42,7 @@ const factors: Record<string, string> = {
 const scenarios: Record<string, string> = {
   normal_correlacionada: 'Normal correlacionada', caudas_ampliadas: 'Caudas ampliadas', media_deslocada: 'Média deslocada',
 }
-const banks: Record<string, string> = { centrado: "centrado", distribuido: "distribuído", baixa_discriminacao: "de baixa discriminação" }
+const banks: Record<string, string> = { centrado: "centrado", distribuido: "distribuído", baixa_discriminacao: "de baixa discriminação", banco_heterogeneo: "heterogêneo" }
 const pair = (values: Pair, fmt = format) => values.map(fmt.format).join(' / ')
 const value = (estimate: number | null) => estimate === null ? 'Indisponível' : format.format(estimate)
 
@@ -104,12 +111,24 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
               : <p>Abstenção · {trial.abstention?.replaceAll('_', ' ')}</p>}
           </div>)}
         </details>
+        <details className="card panel">
+          <summary>SEM estrutural com três fatores ancorados</summary>
+          <p>Comparação de uma cadeia e um caminho direto em covariâncias fora da amostra. Os três fatores têm três indicadores cada no simulador.</p>
+          {report.structural.map((trial) => <div key={trial.seed + ':' + trial.simulated_direct_path}>
+            <p>Semente {trial.seed} · Caminho direto simulado {format.format(trial.simulated_direct_path)}</p>
+            {trial.fit ? <p>Caminho direto estimado {format.format(trial.fit.paths[2])} · RMSE da cadeia {format.format(trial.fit.chain_holdout_rmse)}
+              {' · RMSE com caminho direto '}{format.format(trial.fit.direct_holdout_rmse)}</p>
+              : <p>Abstenção · {trial.abstention?.replaceAll('_', ' ')}</p>}
+          </div>)}
+        </details>
       </>}
       <h3>Comparação multidimensional de estratégias</h3>
       <p>Os valores separados por barra se referem aos dois eixos. As estratégias adaptativas exigem dois itens de cada grupo e testam a meta de desvio-padrão em ambos os eixos. A cobertura simultânea usa intervalos marginais de 95%.</p>
       {report.cat.map((trial) => <details className="card panel" key={trial.seed + ':' + trial.distribution + ':' + trial.points_per_axis}>
         <summary>{scenarios[trial.distribution]} · banco {banks[trial.bank]} · semente {trial.seed} · {trial.points_per_axis} pontos por eixo</summary>
         <p>Meta de desvio-padrão posterior por eixo {format.format(trial.target_sd_each_axis)}.</p>
+        <AdaptiveContrasts rows={trial.paired} labels={strategies} />
+        <AdaptiveTradeoffs data={trial.tradeoffs} labels={strategies} />
         {trial.strategies.map((item) => <details key={item.policy}>
           <summary>{strategies[item.policy]}</summary>
           <MetricsLine name="Amostra completa" metrics={item.all} />
@@ -117,6 +136,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
           {item.tails && <MetricsLine name="Extremidades" metrics={item.tails} />}
           <p>Cobertura de conteúdo {percent.format(item.content_coverage)} · Exposição máxima de um item {percent.format(item.max_item_exposure)} ·
             Paradas por precisão {item.precision_stops} · Erro Monte Carlo da cobertura {pair(item.coverage_mc_se, percent)}</p>
+          {item.policy === 'shadow' && <p>{format.format(item.mean_excluded_items)} itens excluídos em média · {item.shadow_infeasible} formas inviáveis</p>}
           {item.posterior_heavy_component !== null && <p>Peso posterior médio do componente de cauda pesada {percent.format(item.posterior_heavy_component)}.</p>}
         </details>)}
       </details>)}

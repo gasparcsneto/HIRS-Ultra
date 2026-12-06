@@ -248,9 +248,133 @@ pub(super) fn compare_measurement() -> Vec<GroupComparison> {
         .collect()
 }
 
+const SEM_INDICATORS: usize = 9;
+type SemCovariance = nalgebra::SMatrix<f64, SEM_INDICATORS, SEM_INDICATORS>;
+
+#[derive(Serialize)]
+pub(super) struct StructuralTrial {
+    seed: u64,
+    simulated_direct_path: f64,
+    train: [[f64; SEM_INDICATORS]; SEM_INDICATORS],
+    holdout: [[f64; SEM_INDICATORS]; SEM_INDICATORS],
+    fit: Option<StructuralFit>,
+    abstention: Option<&'static str>,
+}
+
+#[derive(Serialize)]
+struct StructuralFit {
+    paths: [f64; 3],
+    chain_holdout_rmse: f64,
+    direct_holdout_rmse: f64,
+}
+
+fn structural_data(seed: u64, n: usize, direct: f64) -> SemCovariance {
+    let mut rng = SyntheticRandom(seed);
+    let mut mean = SVector::<f64, SEM_INDICATORS>::zeros();
+    let mut second = SemCovariance::zeros();
+    for _ in 0..n {
+        let a = rng.normal();
+        let b = 0.55 * a + 0.835 * rng.normal();
+        let c = direct * a + 0.50 * b + 0.73 * rng.normal();
+        let factors = [a, b, c];
+        let row =
+            SVector::<f64, SEM_INDICATORS>::from_fn(|i, _| factors[i / 3] + 0.65 * rng.normal());
+        mean += row;
+        second += row * row.transpose();
+    }
+    mean /= n as f64;
+    second / n as f64 - mean * mean.transpose()
+}
+
+fn structural_fit(
+    train: SemCovariance,
+    holdout: SemCovariance,
+) -> Result<StructuralFit, &'static str> {
+    // Three independent readouts per factor anchored at unit loading.
+    // Off-diagonal covariance identifies latent covariance free of diagonal error.
+    let latent = nalgebra::Matrix3::<f64>::from_fn(|i, j| {
+        let pairs = (0..3)
+            .flat_map(|a| (0..3).map(move |b| (a, b)))
+            .filter(|(a, b)| i != j || a != b);
+        pairs
+            .map(|(a, b)| train[(3 * i + a, 3 * j + b)])
+            .sum::<f64>()
+            / if i == j { 6.0 } else { 9.0 }
+    });
+    if latent.symmetric_eigen().eigenvalues.min() < 0.03
+        || (0..SEM_INDICATORS).any(|i| train[(i, i)] <= latent[(i / 3, i / 3)])
+    {
+        return Err("variancia_ou_identificacao_insuficiente");
+    }
+    let predictors = latent.fixed_view::<2, 2>(0, 0).into_owned();
+    let coefficients = predictors
+        .cholesky()
+        .ok_or("preditores_colineares")?
+        .solve(&latent.fixed_view::<2, 1>(0, 2).into_owned());
+    let mut chain = latent;
+    chain[(0, 2)] = latent[(0, 1)] * latent[(1, 2)] / latent[(1, 1)];
+    chain[(2, 0)] = chain[(0, 2)];
+    let error = |covariance: nalgebra::Matrix3<f64>| {
+        let sum = (0..SEM_INDICATORS)
+            .flat_map(|i| (0..i).map(move |j| (i, j)))
+            .map(|(i, j)| (holdout[(i, j)] - covariance[(i / 3, j / 3)]).powi(2))
+            .sum::<f64>();
+        (sum / 36.0).sqrt()
+    };
+    Ok(StructuralFit {
+        paths: [
+            latent[(0, 1)] / latent[(0, 0)],
+            coefficients[1],
+            coefficients[0],
+        ],
+        chain_holdout_rmse: error(chain),
+        direct_holdout_rmse: error(latent),
+    })
+}
+
+pub(super) fn structural_trials() -> Vec<StructuralTrial> {
+    [71_025, 71_084]
+        .into_iter()
+        .flat_map(|seed| {
+            [0.0, 0.28].map(|direct| {
+                let train = structural_data(seed, 2600, direct);
+                let holdout = structural_data(seed + 9000, 1600, direct);
+                let result = structural_fit(train, holdout);
+                let abstention = result.as_ref().err().copied();
+                StructuralTrial {
+                    seed,
+                    simulated_direct_path: direct,
+                    train: std::array::from_fn(|i| std::array::from_fn(|j| train[(i, j)])),
+                    holdout: std::array::from_fn(|i| std::array::from_fn(|j| holdout[(i, j)])),
+                    fit: result.ok(),
+                    abstention,
+                }
+            })
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn anchored_sem_recovers_paths_and_abstains_on_singular_readouts() {
+        for run in structural_trials() {
+            let fit = run.fit.unwrap();
+            for (path, truth) in fit
+                .paths
+                .into_iter()
+                .zip([0.55, 0.5, run.simulated_direct_path])
+            {
+                assert!((path - truth).abs() < 0.09);
+            }
+            if run.simulated_direct_path > 0.0 {
+                assert!(fit.direct_holdout_rmse < fit.chain_holdout_rmse);
+            }
+        }
+        assert!(structural_fit(SemCovariance::zeros(), SemCovariance::zeros()).is_err());
+    }
 
     #[test]
     fn anchored_metric_comparison_recovers_loading_shift() {

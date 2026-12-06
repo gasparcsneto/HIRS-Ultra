@@ -86,3 +86,48 @@ com verificações sintéticas e funções privadas. As decisões de
 elegibilidade instrumental e validade psicométrica são específicas
 de edição, finalidade, contexto e evidência.
 [Consolidação](alpha-operacao.md) · [Revisão dos instrumentos](prontidao-instrumental.md)
+
+## Escala de conteúdo e prontidão operacional
+
+A revisão amplia o Atlas para 135 subdomínios, 603 características
+e 75 indicadores candidatos, preservando os 50 macrodomínios. A
+próxima meta inclui 150 subdomínios, 750 características e 250
+indicadores observáveis. O catálogo contabiliza 205 identidades
+bibliograficamente rastreáveis, das quais 148 provisórias. O
+progresso de catalogação inclui reconciliação adicional antes de
+tratar as identidades como documentalmente confirmadas. Permanecem
+as metas finais de 300+, 2.000+, 10.000+ e 400+ instrumentos, além
+da capacidade potencial de 30.000 itens.
+[Atlas](revisao-ontologia.md) · [SKAE](skae.md)
+
+## Operacionalização científica e protocolos interativos
+
+O Atlas 0.16.0 alcança 152 subdomínios, 826 características
+candidatas e 283 indicadores nos 50 macrodomínios. A expansão
+numérica concentra-se no diário de uso do tempo. A edição
+mantém aberta a operacionalização dos demais domínios.
+O trabalho continua em direção a 300+ subdomínios, 2.000+
+características, 10.000+ indicadores e 400+ instrumentos,
+com capacidade de catálogo para 30.000 itens.
+[Revisão ontológica](revisao-ontologia.md)
+
+As prioridades de integração são o roteiro privado em todos os
+níveis do HMAA, a navegação entre protocolos e evidências no Atlas,
+a confirmação documental das identidades instrumentais provisórias
+e a verificação da alpha descritiva. A investigação matemática
+permanece organizada em torno dos modelos e referências existentes.
+[HMAA](hmaa.md) · [Integração de identidade](integracao-identidade.md) · [SKAE](skae.md)
+
+## Ontologia equilibrada, pesquisa cognitiva e identificação
+
+O próximo marco do Atlas é 200 subdomínios, 1.200 características,
+500 indicadores e 150 identidades instrumentais documentalmente
+confirmadas. A edição 0.17.0 alcança 166, 889, 294 e 99,
+respectivamente, com 50 macrodomínios. A classificação transversal
+separa classes de atividade, fenômenos, capacidade, medida e
+estado de revisão. A expansão prioriza lacunas de personalidade,
+temperamento, cognição, emoções, valores, identidade, decisão e
+comportamento interpessoal. As metas finais preservam 300+
+subdomínios, 2.000+ características, 10.000+ indicadores e 400+
+instrumentos.
+[Atlas](revisao-ontologia.md) · [Curadoria](skae.md) · [Protocolos](hmaa.md)

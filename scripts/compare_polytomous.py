@@ -87,7 +87,7 @@ def main():
     parser.add_argument("report", type=Path)
     path = parser.parse_args().report
     report = json.loads(path.read_text())
-    if report.get("version") not in {"1.0.0", "1.1.0"} or report.get("training_anchor") != "theta_conhecido_no_treino_sintetico":
+    if report.get("version") not in {"1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0"} or report.get("training_anchor") != "theta_conhecido_no_treino_sintetico":
         parser.error("use o relatório sintético de modelos politômicos")
     maxima = np.max([check_ordinal(row) for row in report["calibrations"]], axis=0)
     trace = max(check_trace(strategy["example"]) for run in report["cat"] for strategy in run["strategies"])

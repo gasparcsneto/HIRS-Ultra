@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "2.0.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -308,6 +308,133 @@
       "regulatory": "pendente",
       "note": "Finalidade original ligada a pesquisa clínica. A adequação à investigação individual geral e o enquadramento profissional permanecem pendentes.",
       "construct_ids": []
+    },
+    {
+      "id": "bfi-original-ptbr-2022",
+      "name": "Big Five Inventory original · adaptação brasileira de 2022",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Identificar direitos e forma operacional antes de qualquer aplicação.",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ]
+    },
+    {
+      "id": "soto-john-bfi2",
+      "name": "Big Five Inventory-2 · 60 itens",
+      "source": "https://www.ocf.berkeley.edu/~johnlab/bfi",
+      "rights_source": "https://www.ocf.berkeley.edu/~johnlab/bfi",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Candidato documental para pesquisa não comercial. A aplicação individual e reprodução digital seguem sob revisão.",
+      "construct_ids": [
+        "bfi2-sociabilidade",
+        "bfi2-assertividade",
+        "bfi2-energia",
+        "bfi2-compaixao",
+        "bfi2-respeito",
+        "bfi2-confianca",
+        "bfi2-organizacao",
+        "bfi2-produtividade",
+        "bfi2-responsabilidade",
+        "bfi2-ansiedade",
+        "bfi2-desanimo",
+        "bfi2-volatilidade",
+        "bfi2-curiosidade",
+        "bfi2-estetica",
+        "bfi2-imaginacao"
+      ]
+    },
+    {
+      "id": "cope-breve-ptbr-2016",
+      "name": "COPE Breve · adaptação brasileira de 2016",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Manter a evidência estrutural desfavorável explícita. A aplicação e a pontuação ficam sob revisão.",
+      "construct_ids": [
+        "cope21-distracao",
+        "cope21-ativo",
+        "cope21-negacao",
+        "cope21-substancias",
+        "cope21-emocional",
+        "cope21-instrumental",
+        "cope21-desengajamento",
+        "cope21-desabafo",
+        "cope21-reinterpretacao",
+        "cope21-planejamento",
+        "cope21-humor",
+        "cope21-aceitacao",
+        "cope21-religiao",
+        "cope21-autoculpa"
+      ]
+    },
+    {
+      "id": "sses-ptbr-2021",
+      "name": "SSES · adaptação brasileira de 2021",
+      "source": "https://doi.org/10.1590/0102-311x00025321",
+      "rights_source": "https://api.datacite.org/dois/10.23668/psycharchives.22295",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Forma brasileira identificada. A associação com ingestão alimentar é temática. Revisão de direitos, uso profissional e equivalência digital pendente.",
+      "construct_ids": [
+        "phenx-ingestao-alimentar"
+      ]
+    },
+    {
+      "id": "tci-r-ptbr-2010",
+      "name": "TCI-R · adaptação brasileira de Gonçalves e Cloninger",
+      "source": "https://doi.org/10.1016/j.jad.2009.11.007",
+      "rights_source": "https://doi.org/10.1016/j.jad.2009.11.007",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição brasileira identificada. Revisão de direitos, finalidade e equivalência de aplicação pendente.",
+      "construct_ids": [
+        "tci-novidade",
+        "tci-dano",
+        "tci-dependencia",
+        "tci-persistencia",
+        "tci-autodirecao",
+        "tci-cooperacao",
+        "tci-transcendencia"
+      ]
+    },
+    {
+      "id": "imi-teq-ptbr-2024",
+      "name": "IMI-Teq Br · avaliação de tarefas em português brasileiro",
+      "source": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4305",
+      "rights_source": "https://selfdeterminationtheory.org/intrinsic-motivation-inventory",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição brasileira identificada. Revisão de direitos, finalidade e equivalência de aplicação pendente.",
+      "construct_ids": [
+        "sdt-regulacoes-intrinseca"
+      ]
     }
   ]
 }

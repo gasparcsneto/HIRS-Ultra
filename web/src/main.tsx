@@ -390,9 +390,14 @@ function Registry({ foundation }: { foundation: Foundation }) {
 
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
+  const [coverageScope, setCoverageScope] = useState('')
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
   const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
+  const coverage = foundation.scientific_coverage
+  const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
+  const initialNode = new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''
+  const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
@@ -402,15 +407,28 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           onChange={(event) => setQuery(event.target.value)} />
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
-      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}>{label}</li>)}</ul>
+      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
       <details className="card panel">
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
         <ul>{foundation.ontology.nodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
-          <li key={node.id}>{node.label} · {node.kind}</li>
+          <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
         )}</ul>
       </details>
-      <EvidenceIntegration nodes={foundation.ontology.nodes}
-        initialNode={new URLSearchParams(location.hash.split('?')[1]).get('caracteristica') ?? ''} />
+      <details className="card panel">
+        <summary>Cobertura científica por classe</summary>
+        <p>A contagem localiza elementos no catálogo. Uma classe de atividade descreve episódios, sem representar uma dimensão psicológica.</p>
+        <div className="digital-fields">
+          <label>Macrodomínio da cobertura<select value={coverageScope} onChange={(event) => setCoverageScope(event.target.value)}>
+            <option value="">Todos os macrodomínios (nós distintos)</option>
+            {macros.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+          </select></label>
+        </div>
+        <dl>{Object.entries(classCounts).map(([name, counts]) => <div key={name}>
+          <dt>{coverage.labels[name]}</dt>
+          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
+        </div>)}</dl>
+      </details>
+      <EvidenceIntegration key={initialNode} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
   )

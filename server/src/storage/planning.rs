@@ -57,6 +57,7 @@ pub struct Report {
     coverage: Vec<Coverage>,
     proposal: Option<Proposal>,
     focus: Option<evidence::Focus>,
+    candidate_indicators: Vec<evidence::StudyNode>,
     expected_information_gain: Option<f64>,
 }
 
@@ -88,6 +89,10 @@ impl Store {
             .node_id
             .map(|id| evidence::focus(&tx, id, &profile))
             .transpose()?;
+        let candidate_indicators = focus
+            .as_ref()
+            .and_then(|focus| evidence::node(&focus.node_id, None))
+            .map_or_else(Vec::new, evidence::observable_candidates);
         let observation_rationale = focus.as_ref().and_then(|selected| {
             if selected.links == 0 {
                 Some("lacuna_de_evidencia")
@@ -170,7 +175,7 @@ impl Store {
         }
         tx.commit()?;
         Ok(Report {
-            version: "1.2.0",
+            version: "1.3.0",
             planning_basis: if focus.is_some() {
                 "cobertura_operacional_e_lacunas_declaradas"
             } else {
@@ -179,6 +184,7 @@ impl Store {
             coverage,
             proposal,
             focus,
+            candidate_indicators,
             expected_information_gain: None,
         })
     }
