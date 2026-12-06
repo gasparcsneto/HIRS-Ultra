@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react'
+import { api, ApiError, type Foundation } from './api'
+import { stopReasons, type Snapshot } from './assessment'
+import { atlasHref, perspectives, type Coverage, type Perspective } from './evidence-integration'
+
+export function ParticipantDashboard({ foundation }: { foundation: Foundation }) {
+  const [snapshot, setSnapshot] = useState<Snapshot | null>()
+  const [evidence, setEvidence] = useState<Coverage[]>([])
+  const [error, setError] = useState('')
+  const [evidenceError, setEvidenceError] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const options = { signal: controller.signal }
+    void api<Snapshot>('/personal/hmaa', options).then((plan) => {
+      if (controller.signal.aborted) return
+      setSnapshot(plan)
+      void api<Coverage[]>('/personal/evidence/coverage', options).then(setEvidence, () => {
+        if (!controller.signal.aborted) setEvidenceError(true)
+      })
+    }, (failure: unknown) => {
+      if (controller.signal.aborted) return
+      if (failure instanceof ApiError && failure.status === 403) setSnapshot(null)
+      else setError('Falha ao consultar a investigação. Recarregue a página para tentar novamente.')
+    })
+    return () => controller.abort()
+  }, [])
+
+  const configured = snapshot && snapshot.revision > 0
+  const level = configured ? snapshot.levels.find((entry) => entry.id === snapshot.settings.level) : undefined
+  const focus = snapshot?.scopes.find((scope) => scope.id === snapshot.settings.focus)
+  const macros = snapshot?.scopes.filter((scope) => scope.kind === 'macrodominio' && scope.level > 0) ?? []
+  const investigated = macros.filter((scope) => scope.links > 0)
+  const gaps = configured && snapshot.status === 'ativo' ? macros.filter((scope) => scope.candidate_indicators > 0 && scope.observed_indicators === 0) : []
+  const currentEvidence = evidence.filter((entry) => entry.active_revision)
+  const atlasRoot = focus?.id ?? ''
+
+  return <>
+    <div className="heading">
+      <h1>Minha investigação</h1>
+      <p>Planeje atividades autorizadas e acompanhe os registros do seu laboratório.</p>
+    </div>
+    {error && <p className="alert" role="alert">{error}</p>}
+    {snapshot === undefined && !error && <p role="status">Carregando a investigação…</p>}
+    {snapshot === null && <section className="card panel">
+      <h2>Começar pelo cadastro local</h2>
+      <p>Use um apelido e revise o consentimento antes de registrar uma atividade.</p>
+      <a className="button" href="#pesquisa-pessoal">Abrir cadastro e consentimento</a>
+    </section>}
+    {snapshot && <div className="participant-grid">
+      <section className="card panel">
+        <h2>{level?.name ?? 'Escolha a profundidade'}</h2>
+        {configured && <>
+          <p>Foco atual · {focus?.label ?? 'Todos os escopos ativos'}</p>
+          <p>{macros.length} macrodomínios ativos · {investigated.length} com evidência vinculada.</p>
+          {investigated.length > 0 && <details><summary>Áreas com registros vinculados</summary>
+            <ul>{investigated.map((scope) => <li key={scope.id}><a href={atlasHref(scope.id)}>{scope.label}</a></li>)}</ul>
+          </details>}
+          <p>Saldo para hoje · {snapshot.budget.remaining_daily_minutes} min.</p>
+        </>}
+        <a className="button" href="#avaliacoes-modulares">{configured ? 'Abrir meu plano' : 'Configurar investigação'}</a>
+      </section>
+      {configured && <>
+        <section className="card panel">
+          <h2>Próximas atividades</h2>
+          {snapshot.running && <p>Em andamento · {snapshot.running.activity.title} · {snapshot.running.activity.minutes} min estimados.</p>}
+          {snapshot.candidates.length > 0 ? <>
+            <p>{snapshot.candidates.length} sugestões · {snapshot.estimated_minutes} min estimados no total.</p>
+            <ol>{snapshot.candidates.slice(0, 3).map(({ activity, scope, scope_label }) =>
+              <li key={scope + activity.id}>{activity.title} · {scope_label} · {activity.minutes} min</li>)}</ol>
+          </> : <p>{stopReasons[snapshot.stop_reason]}</p>}
+          <a href="#biblioteca">Explorar a biblioteca de atividades</a>
+        </section>
+        <section className="card panel">
+          <h2>Progresso de execução</h2>
+          <p>{snapshot.completed_activities} conclusões registradas sob o consentimento vigente.</p>
+          <p>{snapshot.budget.measured_activities} atividades da janela diária com tempo declarado.</p>
+          <p>{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados.</p>
+          <p>As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
+          <a href="#historico">Abrir histórico e acompanhamento</a>
+        </section>
+      </>}
+      <section className="card panel">
+        <h2>Evidências recentes</h2>
+        {evidenceError ? <p role="status">A consulta aos vínculos de evidência está indisponível.</p> : currentEvidence.length === 0
+          ? <p>Ainda não há vínculos à revisão atual do Atlas.</p>
+          : <ul>{currentEvidence.slice(0, 5).map((row) => <li key={row.node_id}>
+            <a href={atlasHref(row.node_id)}>{foundation.ontology.nodes.find((node) => node.id === row.node_id && node.version === row.revision)?.label ?? row.node_id}</a>
+            {' · '}<time dateTime={row.last_observed}>{row.last_observed.slice(0, 10).split('-').reverse().join('/')}</time>
+            {row.contrary > 0 && ` · ${row.contrary} vínculos contrários`}
+          </li>)}</ul>}
+      </section>
+      {gaps.length > 0 && <section className="card panel">
+        <h2>Lacunas de registro</h2>
+        <p>{gaps.length} macrodomínios ativos com indicadores candidatos e sem observações vinculadas a esses indicadores.</p>
+        <ul>{gaps.slice(0, 3).map((scope) => <li key={scope.id}><a href={atlasHref(scope.id, 'processual')}>{scope.label}</a></li>)}</ul>
+      </section>}
+    </div>}
+    <section className="history card panel">
+      <h2>Seis perspectivas do Atlas</h2>
+      <ul className="perspective-links">{(Object.keys(perspectives) as Perspective[]).map((key) =>
+        <li key={key}><a href={atlasHref(atlasRoot, key)}>{perspectives[key]}</a></li>)}</ul>
+    </section>
+  </>
+}

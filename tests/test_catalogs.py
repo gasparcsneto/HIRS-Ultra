@@ -1,0 +1,161 @@
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(relative_path):
+    return json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
+
+
+class CatalogTest(unittest.TestCase):
+    def test_catalogs_match_versioned_contracts(self):
+        for name in ("ontology", "registry", "questionnaire", "identity-graph-demo"):
+            with self.subTest(name=name):
+                schema = read(f"schemas/{name}.schema.json")
+                Draft202012Validator.check_schema(schema)
+                Draft202012Validator(schema, format_checker=FormatChecker()).validate(
+                    read(f"catalog/{name}.json")
+                )
+
+    def test_ontology_has_50_candidates_and_resolved_references(self):
+        ontology = read("catalog/ontology.json")
+        nodes = {(node["id"], node["version"]) for node in ontology["nodes"]}
+        sources = {source["id"] for source in ontology["sources"]}
+        self.assertEqual(len(nodes), len(ontology["nodes"]))
+        self.assertEqual(len(sources), len(ontology["sources"]))
+        macros = [node for node in ontology["nodes"] if node["kind"] == "macrodominio"]
+        self.assertEqual(len({macro["id"] for macro in macros}), 50)
+        self.assertTrue(all(macro["status"] == "candidato" for macro in macros))
+        for record in ontology["nodes"] + ontology["relations"]:
+            self.assertLessEqual(set(record["source_ids"]), sources)
+        for relation in ontology["relations"]:
+            for endpoint in (relation["from"], relation["to"]):
+                self.assertIn((endpoint["id"], endpoint["version"]), nodes)
+
+    def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
+        protocols = read("catalog/hmaa-protocols.json")["activities"]
+        ontology = read("catalog/ontology.json")
+        nodes = {n["id"]: n for n in ontology["nodes"]}
+        parents = {}
+        for edge in ontology["relations"]:
+            if edge["predicate"] in {"parte_de", "operacionaliza"}:
+                parents.setdefault(edge["from"]["id"], set()).add(edge["to"]["id"])
+
+        def contains(scope, current):
+            return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
+
+        self.assertEqual(len({row["id"] for row in protocols}), 50)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 33)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
+        for level in range(1, 6):
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 9, 2: 12, 3: 11, 4: 9, 5: 9}[level])
+        for row in protocols:
+            self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
+            self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
+            protocol = row["protocol"]
+            self.assertEqual(nodes[protocol["atlas_node"]]["kind"], "indicador")
+            self.assertTrue(contains(row["scope"], protocol["atlas_node"]), row["id"])
+            self.assertTrue(all(protocol[k].strip() for k in ("purpose", "completion", "limitation", "consent")))
+            guide = protocol["execution"]
+            self.assertTrue(guide["reason"].strip())
+            self.assertEqual(guide["version"], "1.0.0")
+            if guide["mode"] == "orientado":
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
+                self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
+            elif guide["mode"] == "experimento":
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal"})
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(guide["steps"], [])
+            else:
+                self.assertEqual(guide["mode"], "externo")
+                self.assertEqual(guide["steps"], [])
+            if protocol.get("require_diary"):
+                self.assertTrue(row["needs_observation"])
+
+    def test_fixture_is_separate_and_scoreable(self):
+        registry = read("catalog/registry.json")
+        survey = read("catalog/questionnaire.json")
+        self.assertNotIn(survey["id"], {entry["id"] for entry in registry["instruments"]})
+        self.assertEqual(len(registry["development_fixtures"]), 1)
+        entry = registry["development_fixtures"][0]
+        self.assertEqual((entry["id"], entry["version"]), (survey["id"], survey["version"]))
+        self.assertEqual(entry["scoring"]["method"], "contagem_exata")
+        ids = [item["id"] for item in survey["items"]]
+        self.assertEqual(ids, sorted(set(ids)))
+        for item in survey["items"]:
+            self.assertIn(item["shapes"].count("circulo"), item["options"])
+
+    def test_scientific_entries_are_referenced_and_blocked_for_application(self):
+        registry = read("catalog/registry.json")
+        constructs = {
+            node["id"] for node in read("catalog/ontology.json")["nodes"]
+            if node["kind"] == "construto"
+        }
+        self.assertGreaterEqual(len(registry["instruments"]), 1)
+        for entry in registry["instruments"]:
+            self.assertEqual(entry["administration"]["status"], "bloqueado")
+            self.assertIsNone(entry["scoring"]["version"])
+            self.assertTrue(entry["source"].startswith("https://"))
+            self.assertLessEqual(set(entry["construct_ids"]), constructs)
+
+    def test_graph_edge_revisions_have_resolved_endpoints_and_ordered_cuts(self):
+        graph = read("catalog/identity-graph-demo.json")
+        ontology = read("catalog/ontology.json")
+        refs = {(node["id"], node["version"]) for node in ontology["nodes"]}
+        latest = {}
+        for edge in sorted(graph["edges"], key=lambda item: (item["id"], item["revision"])):
+            for endpoint in (edge["from"], edge["to"]):
+                self.assertIn((endpoint["id"], endpoint["version"]), refs)
+            self.assertLessEqual(edge["valid_from"], graph["max_tick"])
+            self.assertLessEqual(edge["recorded_at"], graph["max_tick"])
+            previous_revision, previous_recording = latest.get(edge["id"], (0, -1))
+            self.assertEqual(edge["revision"], previous_revision + 1)
+            self.assertGreater(edge["recorded_at"], previous_recording)
+            latest[edge["id"]] = (edge["revision"], edge["recorded_at"])
+            if edge["valid_until"] is not None:
+                self.assertLess(edge["valid_from"], edge["valid_until"])
+                self.assertLessEqual(edge["valid_until"], graph["max_tick"] + 1)
+
+    def test_curation_references_have_unique_ids_and_resolved_constructs(self):
+        records = read("catalog/curation.json")["candidates"]
+        constructs = {entry["id"] for entry in read("catalog/ontology.json")["nodes"] if entry["kind"] == "construto"}
+        self.assertEqual(len(records), len({item["id"] for item in records}))
+        for entry in records:
+            self.assertLessEqual(set(entry["construct_ids"]), constructs)
+            self.assertTrue(entry["source"].startswith("https://"))
+            self.assertTrue(entry["rights_source"].startswith("https://"))
+            self.assertIn(entry["regulatory"], {"confirmado", "pendente", "restrito"})
+
+    def test_sire_has_one_documented_review_per_candidate(self):
+        records = read("catalog/curation.json")["candidates"]
+        dossiers = read("catalog/sire.json")["dossiers"]
+        self.assertEqual(len(dossiers), len({item["id"] for item in dossiers}))
+        self.assertEqual({item["id"] for item in records}, {item["id"] for item in dossiers})
+        required = {
+            "pt_br", "reproduction", "scoring", "validity", "reliability", "population_norms",
+            "application", "brazilian_regulation", "digital_equivalence", "psychologist",
+        }
+        for item in dossiers:
+            self.assertEqual(set(item["fields"]), required)
+            self.assertTrue(all(ref["url"].startswith("https://") for ref in item["references"]))
+            for field in item["fields"].values():
+                if field["status"] == "confirmado":
+                    self.assertTrue(field["source"].startswith("https://"))
+
+    def test_all_issue_modules_and_curriculum_are_preserved(self):
+        actual = [module["id"] for module in read("catalog/modules.json")]
+        expected = """
+        CORE ONTOLOGY PSYCHOMETRICS NUANCES COGNITION DIGITAL LANGUAGE BEHAVIOR
+        IDENTITY EXPERIMENTS GRAPH BAYESIAN DYNAMICS CONTEXT LONGITUDINAL MULTIAGENT
+        VALIDATION EVIDENCE RESEARCH ACADEMY PRIVACY AUDIT REPORT DASHBOARD
+        """.split()
+        self.assertEqual(sorted(actual), sorted(expected))
+        self.assertEqual(len(read("catalog/curriculum.json")), 7)
+        library = read("catalog/reading.json")
+        self.assertEqual(len({entry["url"] for entry in library}), len(library))
+        self.assertTrue(all(entry["url"].startswith("https://") for entry in library))

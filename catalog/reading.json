@@ -1,0 +1,92 @@
+[
+  {
+    "title": "WHO-5 · edição em português",
+    "url": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+    "purpose": "Examine a edição, a licença e o que a publicação declara medir."
+  },
+  {
+    "title": "WHO-5 · estudo brasileiro",
+    "url": "https://doi.org/10.1007/s00406-011-0255-x",
+    "purpose": "Localize a população estudada e compare a versão do estudo com a edição catalogada."
+  },
+  {
+    "title": "IPIP · regra de pontuação",
+    "url": "https://ipip.ori.org/newScoringInstructions.htm",
+    "purpose": "Estude a codificação de itens diretos e invertidos. Consulte a chave da edição antes de usar qualquer soma."
+  },
+  {
+    "title": "IPIP · permissão de uso",
+    "url": "https://ipip.ori.org/newPermission.htm",
+    "purpose": "Distinga permissão sobre o material de evidência de validade para uma população."
+  },
+  {
+    "title": "HEXACO · domínios e facetas",
+    "url": "https://hexaco.org/scaledescriptions",
+    "purpose": "Compare domínios e facetas com a taxonomia lexical anterior e examine a diferença entre rótulo e mensuração."
+  },
+  {
+    "title": "ICAR · desenvolvimento inicial",
+    "url": "https://doi.org/10.1016/j.intell.2014.01.004",
+    "purpose": "Examine as tarefas de raciocínio estudadas e os limites ao transportar os resultados para uma versão brasileira."
+  },
+  {
+    "title": "CFP · avaliação psicológica",
+    "url": "https://satepsi.cfp.org.br/faq.cfm",
+    "purpose": "Distinga avaliação profissional, uso em pesquisa, equivalência digital e documentação da edição."
+  },
+  {
+    "title": "PsyToolkit · tarefas experimentais",
+    "url": "https://www.psytoolkit.org/experiment-library/",
+    "purpose": "Compare desenho experimental, instruções, modo de resposta e dependência do dispositivo."
+  },
+  {
+    "title": "Mini-IPIP · artigo de desenvolvimento",
+    "url": "https://doi.org/10.1037/1040-3590.18.2.192",
+    "purpose": "Examine o que os estudos originais investigaram ao reduzir o comprimento das escalas."
+  },
+  {
+    "title": "WHOQOL-BREF · estudo de campo brasileiro",
+    "url": "https://doi.org/10.1590/S0034-89102000000200012",
+    "purpose": "Localize a amostra brasileira, as estimativas de confiabilidade e os limites do estudo para a revisão da edição digital."
+  },
+  {
+    "title": "PROMIS Global Health · versão brasileira",
+    "url": "https://doi.org/10.1590/0102-311X00107616",
+    "purpose": "Diferencie tradução, adaptação transcultural e evidências de medida obtidas na amostra estudada."
+  },
+  {
+    "title": "Calibração baseada em simulação · Talts e colaboradores",
+    "url": "https://arxiv.org/abs/1804.06788",
+    "purpose": "Explique a diferença entre recuperação com um parâmetro fixo e a distribuição de postos com parâmetros gerados pelo prior."
+  },
+  {
+    "title": "Combinação de distribuições preditivas · Yao e colaboradores",
+    "url": "https://doi.org/10.1214/17-BA1091",
+    "purpose": "Compare pesos baseados em desempenho preditivo com probabilidades posteriores de modelos."
+  },
+  {
+    "title": "Desenho experimental bayesiano · Chaloner e Verdinelli",
+    "url": "https://doi.org/10.1214/ss/1177009939",
+    "purpose": "Relacione utilidade esperada, orçamento, custos de participação e incerteza."
+  },
+  {
+    "title": "BFAS · aspectos dos Cinco Grandes",
+    "url": "https://www.ipip.ori.org/BFASTable.htm",
+    "purpose": "Compare domínios e aspectos e acompanhe a ligação candidata entre uma família de escalas e o Atlas."
+  },
+  {
+    "title": "ERQ · artigo original",
+    "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+    "purpose": "Examine as definições operacionais de reavaliação e supressão e as medidas de cada estudo."
+  },
+  {
+    "title": "ERQ · estudo brasileiro",
+    "url": "https://doi.org/10.47626/2237-6089-2020-0015",
+    "purpose": "Compare a evidência brasileira com a estrutura e o uso pretendido no estudo original."
+  },
+  {
+    "title": "DataCite · licença e coleta de metadados",
+    "url": "https://support.datacite.org/docs/harvesting-datacite-doi-metadata",
+    "purpose": "Separe a licença de metadados das condições de reprodução de um instrumento."
+  }
+]

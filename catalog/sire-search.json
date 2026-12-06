@@ -1,0 +1,162 @@
+{
+  "version": "2.1.0",
+  "plans": {
+    "ipip-bffm-50-en": {
+      "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
+      "doi": [
+        "10.1016/j.paid.2005.01.011",
+        "10.15689/ap.2016.1503.08"
+      ]
+    },
+    "hexaco-60-ptbr": {
+      "query": "HEXACO-60 Brazilian Portuguese validation psychometric",
+      "doi": []
+    },
+    "icar": {
+      "query": "International Cognitive Ability Resource initial validation Condon Revelle",
+      "doi": [
+        "10.1016/j.intell.2014.01.004"
+      ]
+    },
+    "psytoolkit": {
+      "query": "PsyToolkit experimental cognitive psychology library Stoet",
+      "doi": []
+    },
+    "who-5-oms-2024-pt": {
+      "query": "WHO-5 well-being index Brazilian Portuguese validation",
+      "doi": [
+        "10.1007/s00406-011-0255-x"
+      ]
+    },
+    "mini-ipip-20-en": {
+      "query": "Mini-IPIP 20 item Brazilian Portuguese translation validation Donnellan",
+      "doi": [
+        "10.1037/1040-3590.18.2.192",
+        "10.1080/00223891.2012.700466"
+      ]
+    },
+    "whoqol-bref-ptbr": {
+      "query": "WHOQOL-BREF Brazilian Portuguese field trial Fleck",
+      "doi": [
+        "10.1590/S0034-89102000000200012"
+      ]
+    },
+    "promis-global-health": {
+      "query": "PROMIS Global Health Brazilian Portuguese validation",
+      "doi": [
+        "10.1590/0102-311X00107616"
+      ]
+    },
+    "erq-ptbr": {
+      "query": "Emotion Regulation Questionnaire ERQ Gross John Brazilian Gender invariance",
+      "doi": [
+        "10.1037/0022-3514.85.2.348",
+        "10.47626/2237-6089-2020-0015"
+      ]
+    },
+    "scs-sf-ptbr": {
+      "query": "Self-Compassion Scale Short Form SCS-SF initial evidence validity Brazil 31549 Raes",
+      "doi": [
+        "10.34019/1982-1247.2022.v16.31549",
+        "10.1002/cpp.702"
+      ]
+    },
+    "cfs-ptbr": {
+      "query": "Cognitive Flexibility Scale Martin Rubin Psychometric Properties managers Southern Brazil 7717",
+      "doi": [
+        "10.21500/20112084.7717",
+        "10.2466/pr0.1995.76.2.623"
+      ]
+    },
+    "qpv-br-2009": {
+      "query": "Schwartz Portrait Values Questionnaire QPV Brasil 2009",
+      "doi": [
+        "10.1590/S0102-37722009000300010"
+      ]
+    },
+    "bpnsfs-adolescentes-br-2025": {
+      "query": "BPNSFS adolescent Brazil Kleinschmitt Barbosa adaptation e277758",
+      "doi": [
+        "10.1590/1413-8271202530e277758",
+        "10.1037/pas0001193"
+      ]
+    },
+    "ipip-neo-120-johnson": {
+      "query": "IPIP-NEO-120 de Johnson (2014) Brazilian Portuguese translation psychometric validity",
+      "doi": [
+        "10.1016/j.jrp.2014.05.003",
+        "10.5964/ejop.v15i2.1671"
+      ]
+    },
+    "ipip-neo-300-goldberg": {
+      "query": "IPIP-NEO-300 de Goldberg, administração on-line de Johnson Brazilian Portuguese translation psychometric validity",
+      "doi": [
+        "10.1016/j.jrp.2005.08.007",
+        "10.1037/pas0000004"
+      ]
+    },
+    "ipip-neo-120-maples": {
+      "query": "Maples 120 item IPIP NEO item response theory Brazilian Portuguese validation",
+      "doi": [
+        "10.1037/pas0000004"
+      ]
+    },
+    "rothbart-atq-standard": {
+      "query": "\"Adult Temperament Questionnaire\" Brazil Linhares Rothbart",
+      "doi": [
+        "10.1016/j.jrp.2006.11.002"
+      ]
+    },
+    "parker-temperament-personality-ptbr": {
+      "query": "\"Temperament & Personality Questionnaire\" Spanemberg Parker Brazilian",
+      "doi": [
+        "10.1590/2237-6089-2014-1007"
+      ]
+    },
+    "bfi-original-ptbr-2022": {
+      "query": "\"Psychometric properties of the Brazilian version of the Big Five Inventory\"",
+      "doi": [
+        "10.47626/2237-6089-2021-0458"
+      ]
+    },
+    "soto-john-bfi2": {
+      "query": "\"Big Five Inventory-2\" Soto John 15 facet traits",
+      "doi": [
+        "10.1037/pspp0000096",
+        "10.1016/j.jrp.2017.02.004"
+      ]
+    },
+    "cope-breve-ptbr-2016": {
+      "query": "\"Controversies Regarding the Psychometric Properties of the Brief COPE\"",
+      "doi": [
+        "10.1371/journal.pone.0152233",
+        "10.1207/s15327558ijbm0401_6"
+      ]
+    },
+    "sses-ptbr-2021": {
+      "query": "\"Salzburg Stress Eating Scale\" \"Santos\"",
+      "doi": [
+        "10.1590/0102-311x00025321",
+        "10.1016/j.appet.2017.10.003"
+      ]
+    },
+    "tci-r-ptbr-2010": {
+      "query": "\"Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised\"",
+      "doi": [
+        "10.1016/j.jad.2009.11.007"
+      ]
+    },
+    "imi-teq-ptbr-2024": {
+      "query": "\"Brazilian Portuguese Version of Intrinsic Motivation Inventory (IMI-Teq Br): Towards a Digital Well-Being Culture in Brazil\"",
+      "doi": [
+        "10.5753/jbcs.2024.4305"
+      ]
+    },
+    "mdmq-ptbr-2018": {
+      "query": "\"Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese\"",
+      "doi": [
+        "10.1590/2237-6089-2017-0062"
+      ]
+    }
+  }
+}

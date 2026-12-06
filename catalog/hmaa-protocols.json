@@ -1,0 +1,1982 @@
+{
+  "version": "1.4.0",
+  "activities": [
+    {
+      "id": "diario_episodio_relevante",
+      "title": "Descrever um episódio e uma pergunta",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Anote no diário um episódio relevante: o que aconteceu, em que contexto e qual pergunta gostaria de investigar. Distinga lembrança de observação direta.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 1,
+      "minutes": 7,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": false,
+      "scope": "atus-diario-episodios",
+      "protocol": {
+        "atlas_node": "atus-episodio-categoria",
+        "purpose": "Identificar um episódio que mereça investigação.",
+        "completion": "Registrar episódio, contexto e uma pergunta com redação própria.",
+        "limitation": "O relato retrospectivo pode omitir detalhes.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A autorreflexão livre permanece disponível como atividade de entrada sem obrigar um vínculo.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "observar_condicoes_do_local",
+      "title": "Registrar luz ou som em uma atividade",
+      "route": "#atlas",
+      "instruction": "Durante uma atividade comum, descreva a luz ou o som percebido e o local. Registre a ocasião no diário, vincule a fonte ao indicador no Atlas e selecione o vínculo ao encerrar.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e2-fisico",
+      "protocol": {
+        "atlas_node": "hirs-condicao-luminosa",
+        "purpose": "Documentar uma condição sensorial enquanto uma atividade acontece.",
+        "completion": "Registrar a ocasião e vincular no Atlas a iluminação ou fonte sonora observada.",
+        "limitation": "Iluminação e som relatados dependem das condições locais e do método de registro.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O acompanhamento é feito no ambiente e permite relacionar luz ou som, conforme a ocorrência.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "entrevista_sobre_interacao",
+      "title": "Responder a uma entrevista de autorreflexão",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Responda no diário: qual era a situação, o que eu fiz e o que observei como consequência? Registre uma explicação alternativa e deixe em branco o que não recorda.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 30,
+      "method": "reflexao",
+      "needs_observation": false,
+      "scope": "cif-d7-interacao",
+      "protocol": {
+        "atlas_node": "hirs-acao-observada-interacao",
+        "purpose": "Distinguir sequência de uma troca e explicação do seu desfecho.",
+        "completion": "Anotar a situação, a ação, o que foi observado e uma explicação alternativa.",
+        "limitation": "O próprio relato não confirma intenções de outras pessoas.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A entrevista de entrada permanece aberta e admite omissões sem obrigar um vínculo.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "comparar_execucao_com_e_sem_alternancia",
+      "title": "Comparar duas ordens de execução",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha duas ações simples e seguras. Faça quatro repetições de cada uma, primeiro em blocos e depois alternadas. Em outro momento inverta a ordem dos blocos. Registre duração e desvios observados no diário, sem atribuir um escore.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 14,
+      "effort": 3,
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-d2-tarefas",
+      "protocol": {
+        "atlas_node": "hirs-realizou-tarefa",
+        "purpose": "Comparar o registro de execução de duas ordens de ações.",
+        "completion": "Anotar ordem, duração e desvios e vincular um registro contextual no Atlas.",
+        "limitation": "Prática e ordem podem influenciar a diferença.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A duração pertence ao ambiente da execução e às repetições registradas no caderno.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "revisar_evidencias_de_apoio",
+      "title": "Revisar evidências de apoio em dois contextos",
+      "route": "#atlas",
+      "instruction": "Compare dois registros locais sobre apoio. Confira data, fonte e contexto. Anote no diário quais observações se contradizem, que lacunas permanecem e o que poderia esclarecê-las.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 5,
+      "minutes": 15,
+      "effort": 3,
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e3-apoio",
+      "protocol": {
+        "atlas_node": "hirs-apoio-episodio",
+        "purpose": "Revisar como as fontes registram apoio em duas ocasiões.",
+        "completion": "Revisar as fontes e registrar lacunas e discordâncias, com um vínculo no Atlas.",
+        "limitation": "Relatos de contextos diferentes podem ter oportunidades diferentes de apoio.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O protocolo exige consulta a fontes em dois contextos e permanece ligado à revisão no Atlas.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "rotina_uma_atividade",
+      "title": "Registrar uma atividade habitual",
+      "level": 1,
+      "minutes": 4,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Anote uma atividade comum, a categoria mais próxima e o que estava fazendo antes. Inclua data e local aproximado.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atus-diario-episodios",
+      "protocol": {
+        "atlas_node": "atus-episodio-categoria",
+        "purpose": "Distinguir o tipo de atividade e o que a precedeu no dia.",
+        "completion": "Conservar a categoria e o episódio em um registro do caderno vinculado ao Atlas.",
+        "limitation": "Uma ocorrência é insuficiente para estimar a frequência de um hábito.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que atividade habitual você realizou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que estava acontecendo imediatamente antes?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Em que ocasião aconteceu, sem identificar outras pessoas?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "motivo_tarefa",
+      "title": "Descrever por que começou uma tarefa",
+      "level": 1,
+      "minutes": 5,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Depois de iniciar uma tarefa voluntária, escreva uma frase sobre o motivo e indique se a lembrança é imediata.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "sdt-regulacoes",
+      "protocol": {
+        "atlas_node": "sdt-razao-relatada",
+        "purpose": "Registrar uma razão declarada antes de interpretá-la.",
+        "completion": "Registrar motivo e ocasião no caderno e selecionar seu vínculo no Atlas.",
+        "limitation": "Uma frase pode reunir razões diferentes e não identifica uma regulação latente.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual tarefa você iniciou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que razão você daria para ter começado naquele momento?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Essa razão veio de um registro imediato ou de sua lembrança?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "episodio_uma_acao",
+      "title": "Descrever a própria ação num episódio",
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um episódio cotidiano e descreva, em primeira pessoa, uma ação sua e uma consequência que observou.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "narrativa-identidade",
+      "protocol": {
+        "atlas_node": "narrativa-agencia-episodio",
+        "purpose": "Isolar uma ação própria num relato breve.",
+        "completion": "Vincular ao Atlas o registro contextual contendo ação e consequência.",
+        "limitation": "O autorrelato é reconstruído e pode omitir ações de outras pessoas.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que parte do episódio você observou diretamente?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação você realizou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que aconteceu depois da sua ação?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "demanda_imediata",
+      "title": "Anotar uma obrigação de uma ocasião",
+      "level": 1,
+      "minutes": 4,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Anote o lugar em termos gerais e uma responsabilidade explícita da ocasião. Marque se veio de uma regra ou atribuição.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "diamonds",
+      "protocol": {
+        "atlas_node": "diamonds-dever-registrado",
+        "purpose": "Registrar o que a situação exigia segundo o participante.",
+        "completion": "Vincular o registro da ocasião a uma obrigação descrita no Atlas.",
+        "limitation": "Exigências registradas representam a situação relatada pelo participante.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual responsabilidade estava presente?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Como você soube dessa responsabilidade?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que era explícito e o que você precisou interpretar?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "criterio_decisao",
+      "title": "Explicitar o critério de uma escolha",
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma decisão simples e reversível. Escreva as alternativas e uma regra antes de escolher. Depois registre a escolha.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "admc-regras-normas",
+      "protocol": {
+        "atlas_node": "hirs-regras-explicitas",
+        "purpose": "Distinguir a regra declarada da escolha praticada.",
+        "completion": "Guardar regra, alternativas e escolha no caderno e vincular a anotação.",
+        "limitation": "Preferências relevantes podem ficar fora da regra escolhida.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais eram as alternativas da decisão simples?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual regra você registrou antes de escolher?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi a escolha e como ela se relaciona com a regra?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "horario_de_inicio",
+      "title": "Anotar o horário de início de uma prática",
+      "level": 2,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Registre o início de uma prática cotidiana, o fuso e se consultou um relógio. Especifique o que contou como início.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atus-diario-episodios",
+      "protocol": {
+        "atlas_node": "atus-episodio-inicio",
+        "purpose": "Separar horário registrado de lembrança aproximada.",
+        "completion": "Vincular um episódio com horário e critério de início ao Atlas.",
+        "limitation": "O próprio ato de acompanhar o horário pode alterar a rotina.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que você considerou como início da prática?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual foi o horário local com fuso e data?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como você verificou o horário ou fez a estimativa?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tempo_de_estudo",
+      "title": "Cronometrar um bloco de estudo",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Cronometre um bloco habitual de estudo e anote se houve pausas e como elas foram tratadas.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atus-diario-episodios",
+      "protocol": {
+        "atlas_node": "atus-episodio-duracao",
+        "purpose": "Descrever o tempo ativo de estudo numa ocasião.",
+        "completion": "Guardar duração e regra sobre pausas no caderno e vincular o registro.",
+        "limitation": "Duração observada não mede aprendizagem nem qualidade de estudo.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi a atividade e quando começou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quantos minutos durou de acordo com o registro?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como você tratou as pausas e interrupções?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "entrada_de_apoio",
+      "title": "Registrar um apoio recebido",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Registre o que aconteceu, o tipo de apoio e se foi solicitado. Use descrições anônimas e deixe de fora dados de terceiros.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e3-apoio",
+      "protocol": {
+        "atlas_node": "hirs-apoio-episodio",
+        "purpose": "Descrever uma ação concreta de apoio.",
+        "completion": "Guardar data, contexto e ação no caderno e vincular a observação.",
+        "limitation": "A quantidade de ajuda pode refletir necessidades diferentes entre episódios.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual ação concreta de apoio aconteceu?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "A ajuda foi solicitada, oferecida ou sua origem é incerta?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Em que tipo de situação ela ocorreu?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternativas_em_estudo",
+      "title": "Listar alternativas para um problema de aprendizagem",
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha algo que queira aprender. Anote três estratégias e escreva em que diferem, mantendo o mesmo objetivo. Use uma janela definida previamente e registre a duração.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "chc21-glr-recuperar",
+      "protocol": {
+        "atlas_node": "chs-fluencia-ideias",
+        "purpose": "Inspecionar propostas distintas para um objetivo de aprendizagem.",
+        "completion": "Vincular o registro com alternativas e regra de distinção.",
+        "limitation": "A contagem depende da regra de agrupamento e do conteúdo da tarefa.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual objetivo de aprendizagem orientou o exercício?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quais três estratégias você registrou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual diferença observável existe entre elas?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pratica_com_som",
+      "title": "Registrar uma condição sonora durante uma tarefa",
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Durante uma tarefa usual anote horário, tipo de som e se a fonte estava próxima ou distante. Preserve a incerteza sobre a fonte.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e2-fisico",
+      "protocol": {
+        "atlas_node": "hirs-condicao-acustica",
+        "purpose": "Distinguir presença de uma fonte sonora e relato de percepção.",
+        "completion": "Vincular a anotação contextual ao indicador de som.",
+        "limitation": "Uma descrição de som não substitui medição de intensidade.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual tarefa você realizava e em que horário?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual som você percebeu?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "A fonte foi observada ou apenas inferida?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "entrevista_sequencia",
+      "title": "Entrevistar-se sobre a sequência de um episódio",
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma ocasião neutra. Responda por escrito o que veio primeiro, o que mudou e qual transição é incerta.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 21,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "reese-coerencia",
+      "protocol": {
+        "atlas_node": "reese21-ordem-relato",
+        "purpose": "Separar o que ocorreu antes, durante e depois de um acontecimento.",
+        "completion": "Vincular a sequência com data e indicação de trechos incertos.",
+        "limitation": "Ordem relatada pode divergir do que ocorreu e não estabelece causalidade.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que aconteceu antes do evento principal?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que aconteceu depois e como você recorda essa ordem?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual transição é incerta ou não lembrada?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "entrevista_meta",
+      "title": "Entrevistar-se sobre uma meta voluntária",
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escreva por que iniciou a meta, que parte manteria sem incentivo e que restrição existe hoje. Preserve respostas ambíguas.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 21,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "sdt-regulacoes",
+      "protocol": {
+        "atlas_node": "sdt-razao-relatada",
+        "purpose": "Investigar razões diferentes em uma meta pessoal.",
+        "completion": "Vincular o relato contextual ao registro de razões declaradas.",
+        "limitation": "Razões podem mudar com as opções e o momento da pergunta.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual meta voluntária você escolheu e por que começou?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual parte manteria sem incentivo externo?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que restrição afeta a meta nesta ocasião?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "entrevista_identidade",
+      "title": "Contrastar ação e interpretação de um episódio",
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Descreva uma ação própria em duas colunas, fato lembrado e interpretação. Acrescente uma leitura alternativa sem tentar escolher a verdadeira. Indique tempo e lugar de forma geral para situar o episódio.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 21,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "reese-coerencia",
+      "protocol": {
+        "atlas_node": "reese21-tempo-e-lugar",
+        "purpose": "Expor a diferença entre a ação narrada e o sentido atribuído a ela.",
+        "completion": "Vincular no Atlas o relato que distingue ação e interpretação.",
+        "limitation": "Uma interpretação retrospectiva pode mudar com a formulação da pergunta.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que lugar e momento geral ocorreu o episódio?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação você lembra como própria?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que significado atribui a ela e qual seria outra leitura possível?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previsao_registrada",
+      "title": "Registrar uma previsão antes do desfecho",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma previsão verificável e trivial, como concluir uma leitura curta. Registre confiança, prazo e regra de verificação antes de acompanhar.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 21,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "admc-probabilidade",
+      "protocol": {
+        "atlas_node": "hirs-previsao-confianca",
+        "purpose": "Separar confiança antecipada e resultado posterior.",
+        "completion": "Vincular a previsão datada, ainda que o desfecho permaneça pendente.",
+        "limitation": "Um único desfecho não estima calibração da confiança.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual é a previsão trivial e verificável?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual a confiança declarada antes do desfecho e em que unidade?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi o prazo e como o desfecho poderá ser verificado?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "observar_meio_comunicacao",
+      "title": "Comparar dois modos usados para explicar uma tarefa",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Faça uma explicação curta para uso próprio, oral e escrita. Anote quais passos apareceram em cada modo, sem gravar terceiros.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 21,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-d3-expressao",
+      "protocol": {
+        "atlas_node": "hirs-modo-comunicacao",
+        "purpose": "Registrar diferenças observáveis entre modos de comunicação.",
+        "completion": "Vincular uma anotação com os dois modos e trechos comparáveis.",
+        "limitation": "Esforço, revisão e ordem diferem entre escrita e fala espontânea.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "As duas produções precisam ser feitas ou comparadas em seus meios originais.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "alternar_local_de_leitura",
+      "title": "Alternar locais para uma leitura simples",
+      "level": 4,
+      "minutes": 13,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use textos próprios comparáveis em dois locais confortáveis e seguros. Anote luz percebida, duração e interrupções. Inverta a ordem em outra ocasião voluntária.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e2-fisico",
+      "protocol": {
+        "atlas_node": "hirs-condicao-luminosa",
+        "purpose": "Investigar como uma condição ambiental é registrada em duas situações próximas.",
+        "completion": "Guardar condições, ordem e duração no caderno e vincular uma observação ao Atlas.",
+        "limitation": "Locais diferem em diversos aspectos. Medidas descritivas não isolam o efeito da luz.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A execução envolve locais físicos e uma segunda ocasião. Conserve a comparabilidade do material.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "testar_mudanca_de_regra",
+      "title": "Contrastar duas regras em uma decisão simples",
+      "level": 4,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Crie duas regras para ordenar as mesmas opções de lazer. Aplique ambas em ordem sorteada e anote critérios, saída e desacordos.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "admc-regras-normas",
+      "protocol": {
+        "atlas_node": "hirs-regras-explicitas",
+        "purpose": "Descrever como uma mudança de regra modifica a escolha.",
+        "completion": "Vincular o registro com alternativas, regras, ordem e saídas observadas.",
+        "limitation": "A primeira aplicação pode influenciar a segunda e o ensaio não generaliza para escolhas importantes.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais eram as mesmas alternativas para as duas regras?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que ordem você usou e como a definiu?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Quais saídas cada regra produziu e onde discordaram?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "comparar_revisao_da_ideia",
+      "title": "Revisar a mesma ideia em duas ocasiões",
+      "level": 4,
+      "minutes": 14,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Guarde a versão inicial de uma ideia. Em nova ocasião, reveja-a sob o mesmo objetivo e registre as alterações e razões.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "ocde-criatividade-revisao",
+      "protocol": {
+        "atlas_node": "hirs-revisao-de-ideia",
+        "purpose": "Comparar mudanças documentadas num mesmo artefato.",
+        "completion": "Vincular no Atlas a anotação que identifica as duas versões e a mudança.",
+        "limitation": "A revisão pode depender de familiaridade e de tempo disponível, além da estratégia escolhida.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O protocolo depende de dois artefatos em datas distintas. Preservar os dois exemplares originais.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "repetir_diario_de_habito",
+      "title": "Registrar a mesma prática em mais de um dia",
+      "level": 4,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma prática segura. Registre duração e critério de início e fim em duas ocasiões com o mesmo procedimento.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atus-diario-episodios",
+      "protocol": {
+        "atlas_node": "atus-episodio-duracao",
+        "purpose": "Distinguir variação entre ocasiões de mudanças no modo de medir.",
+        "completion": "Vincular uma observação e registrar separadamente as datas e durações das duas ocasiões.",
+        "limitation": "Um par de dias pode não representar a rotina. Intervalo e periodicidade ficam declarados.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Um registro de uma única data não substitui duas ocasiões comparáveis. Usar o fluxo de acompanhamento longitudinal.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "comparar_apoio_contexto",
+      "title": "Acompanhar o apoio em papéis diferentes",
+      "level": 4,
+      "minutes": 13,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha dois contextos seguros. Em cada um, anote o que poderia ser solicitado, se pediu apoio e o que ocorreu.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cif-e3-apoio",
+      "protocol": {
+        "atlas_node": "hirs-apoio-episodio",
+        "purpose": "Comparar oportunidades de apoio em dois contextos declarados.",
+        "completion": "Vincular uma observação. Identificar os dois contextos no caderno com a mesma regra de registro.",
+        "limitation": "As oportunidades e necessidades podem diferir e não tornam as observações intercambiáveis.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "O método requer duas observações em contextos diferentes e a manutenção de medidas separadas.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "auditar_confianca",
+      "title": "Auditar previsões incompletas e registradas",
+      "level": 5,
+      "minutes": 16,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Separe previsões próprias em resolvidas e pendentes. Confira a data de cada registro e anote como tratou as que não pôde verificar.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 30,
+      "method": "estudo",
+      "needs_observation": true,
+      "scope": "admc-probabilidade",
+      "protocol": {
+        "atlas_node": "hirs-previsao-confianca",
+        "purpose": "Auditar cobertura sem descartar previsões sem desfecho.",
+        "completion": "Vincular a síntese e guardar o número de registros verificados e pendentes.",
+        "limitation": "O processo de verificação pode selecionar os casos mais simples e distorcer resumos.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "A auditoria depende do conjunto de previsões existente, incluindo as pendentes e as suas datas.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "auditar_fontes_narrativas",
+      "title": "Auditar versões do relato de um episódio",
+      "level": 5,
+      "minutes": 15,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Compare duas versões suas, mantendo data e contexto. Marque o que aparece em ambas, o que diverge e o que não pode ser conferido.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 30,
+      "method": "estudo",
+      "needs_observation": true,
+      "scope": "narrativa-identidade",
+      "protocol": {
+        "atlas_node": "narrativa-agencia-episodio",
+        "purpose": "Identificar o que duas fontes próprias sustentam sobre a mesma ação.",
+        "completion": "Vincular a síntese, registrar as duas fontes e marcar pelo menos a limitação principal.",
+        "limitation": "Relatos escritos pela mesma pessoa podem compartilhar as mesmas omissões.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que duas versões próprias você leu e de que datas são?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que coincide e o que diverge entre as duas?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que limite impede uma interpretação única?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "revisar_equivalencia_de_contexto",
+      "title": "Auditar comparabilidade entre rotinas",
+      "level": 5,
+      "minutes": 16,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Selecione episódios de duas rotinas, compare como mediu pausas e limites e diga se mantém a comparação ou prefere adiar. Indique se os mesmos recursos estavam disponíveis antes das tentativas.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 30,
+      "method": "estudo",
+      "needs_observation": true,
+      "scope": "comb21-oportunidade",
+      "protocol": {
+        "atlas_node": "comb21-material-necessario",
+        "purpose": "Verificar se dois registros de tempo usam unidade e critério compatíveis.",
+        "completion": "Guardar condição de comparabilidade, datas e regra aplicada. Vincular a síntese.",
+        "limitation": "Diferenças de unidade, pausas e datas podem invalidar comparações quantitativas.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Requer registros de dois contextos e verificação documental de comparabilidade.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "auditar_variantes_criativas",
+      "title": "Auditar critérios para agrupar propostas criativas",
+      "level": 5,
+      "minutes": 15,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Aplique duas regras de agrupamento às mesmas propostas próprias. Registre a contagem de cada leitura e um caso em que elas divergem.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 30,
+      "method": "estudo",
+      "needs_observation": true,
+      "scope": "ocde-criatividade-diversidade",
+      "protocol": {
+        "atlas_node": "hirs-distincao-alternativas",
+        "purpose": "Examinar quão sensível a contagem é a mudanças no critério.",
+        "completion": "Vincular a síntese com as duas regras, contagens e exemplo de discordância.",
+        "limitation": "Categorias dependem da interpretação e não definem capacidade criativa.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "As respostas são registros declarados em uma atividade voluntária. Revise o contexto e o limite antes de compartilhar com o Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quais propostas você reuniu no conjunto original?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que duas regras de agrupamento aplicou e quantos grupos cada uma gerou?",
+              "observable": "Condição ou procedimento declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Onde as duas classificações divergiram?",
+              "observable": "Desfecho, qualificação ou limitação declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "auditar_registros_de_motivo",
+      "title": "Auditar mudanças nas razões declaradas",
+      "level": 5,
+      "minutes": 15,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Compare registros de uma tarefa em três ocasiões. Marque contexto, fonte e ocasiões ausentes e escreva uma hipótese de investigação.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 30,
+      "method": "estudo",
+      "needs_observation": true,
+      "scope": "sdt-regulacoes",
+      "protocol": {
+        "atlas_node": "sdt-razao-relatada",
+        "purpose": "Separar mudanças observadas de lacunas na coleta das razões.",
+        "completion": "Vincular a síntese ao Atlas e documentar discrepâncias e dados ausentes.",
+        "limitation": "Diferenças no registro podem explicar parte da mudança relatada.",
+        "consent": "Atividade voluntária. Registre apenas material próprio e informações necessárias. É possível recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "externo",
+          "reason": "Requer três ocasiões e registro de ausências para evitar reconstrução retrospectiva.",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "escolha_visual_original",
+      "title": "Responder ao sinal visual",
+      "level": 2,
+      "minutes": 5,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Responda ao lado indicado quando o sinal aparecer. Pode usar as teclas de seta ou os botões.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "rdoc23-atencao",
+      "protocol": {
+        "atlas_node": "hirs23-reacao-latencia",
+        "purpose": "Investigar uma observação de tarefa visual original, com condições de execução registradas.",
+        "completion": "Encerrar oito tentativas visíveis, distinguindo respostas incongruentes, acionamentos muito precoces, omissões e interrupções.",
+        "limitation": "A resolução do relógio e os atrasos do monitor e do controle variam. Latências de diferentes dispositivos ou métodos de entrada exigem desenho próprio.",
+        "consent": "Autorizo salvar nesta instalação cifrada os resultados descritivos da tarefa, o contexto e a classe de dispositivo que declarei.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Tarefa visual original com registro local estruturado.",
+          "steps": [],
+          "experiment": "escolha_visual"
+        }
+      }
+    },
+    {
+      "id": "retencao_espacial_original",
+      "title": "Recuperar três posições visuais",
+      "level": 3,
+      "minutes": 5,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe três posições numa grade. Depois escolha as mesmas posições na ordem em que apareceram.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "rdoc23-espacial",
+      "protocol": {
+        "atlas_node": "hirs23-memoria-ordem",
+        "purpose": "Investigar uma observação de tarefa visual original, com condições de execução registradas.",
+        "completion": "Completar quatro sequências originais e conservar posição, ordem, método de entrada e interrupções.",
+        "limitation": "A dificuldade depende da apresentação, da prática, da visão disponível e da estratégia individual. O resultado descreve apenas a atividade.",
+        "consent": "Autorizo salvar nesta instalação cifrada os resultados descritivos da tarefa, o contexto e a classe de dispositivo que declarei.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Tarefa visual original com registro local estruturado.",
+          "steps": [],
+          "experiment": "memoria_espacial"
+        }
+      }
+    },
+    {
+      "id": "detectar_forma_original",
+      "title": "Identificar um triângulo entre formas",
+      "level": 2,
+      "minutes": 6,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Quando as formas aparecerem, indique se há um triângulo. Use os botões ou as teclas S e N. Após responder, você pode indicar confiança ou pular.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "deteccao-de-sinais",
+      "protocol": {
+        "atlas_node": "hirs24-deteccao-resposta",
+        "purpose": "Registrar decisões sobre a presença de um sinal visual e confiança opcional.",
+        "completion": "Concluir oito tentativas, quatro com triângulo e quatro sem triângulo.",
+        "limitation": "Depende de visão, prática, entrada e temporização do navegador. A execução descreve escolhas observadas.",
+        "consent": "Autorizo salvar tentativas, contexto, categoria do dispositivo, eventos de interrupção e confiança quando eu a declarar.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [],
+          "experiment": "deteccao_visual"
+        }
+      }
+    },
+    {
+      "id": "descrever_agrado_e_ativacao",
+      "title": "Descrever como um episódio foi sentido",
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um episódio comum. Descreva agrado e ativação em campos separados.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "circumplexo-afetivo",
+      "protocol": {
+        "atlas_node": "hirs24-valencia-contextual",
+        "purpose": "Registrar duas descrições da experiência com o contexto.",
+        "completion": "Descrever um episódio, o grau de agrado em palavras próprias e a ativação percebida.",
+        "limitation": "As palavras podem expressar significados diferentes entre momentos.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que situação ocorreu o episódio?",
+              "observable": "Episódio"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Como você descreveria seu agrado ou desagrado?",
+              "observable": "Valência descrita"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Como descreveria sua ativação ou repouso naquele momento?",
+              "observable": "Ativação descrita"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relatar_barreira_acao",
+      "title": "Planejar uma ação e registrar uma barreira",
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Planeje uma ação breve e mantenha explícita sua expectativa sobre uma condição específica.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "ajzen-tpb-crencas",
+      "protocol": {
+        "atlas_node": "hirs24-barreira-prevista",
+        "purpose": "Observar o que a pessoa espera que facilite ou dificulte uma ação.",
+        "completion": "Registrar ação, situação e uma barreira ou um facilitador esperado.",
+        "limitation": "A expectativa descreve a perspectiva no momento do relato. A ocorrência futura exige registro próprio.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual ação pretende realizar?",
+              "observable": "Ação planejada"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Em que situação pretende realizá-la?",
+              "observable": "Condição e momento"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que pode facilitar ou dificultar sua execução?",
+              "observable": "Barreira ou facilitador declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "documentar_troca_regra",
+      "title": "Relatar uma mudança de regra",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um exemplo recente de classificação ou decisão em que a regra mudou.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "miyake-funcoes",
+      "protocol": {
+        "atlas_node": "hirs24-troca-regra",
+        "purpose": "Documentar uma troca de regra observada em situação cotidiana.",
+        "completion": "Registrar as duas condições, a pista e a primeira escolha após a mudança.",
+        "limitation": "O registro retrospectivo depende da lembrança da ocasião e da descrição da regra.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual regra você usava no começo?",
+              "observable": "Regra inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que indicou que a regra precisava mudar?",
+              "observable": "Pista e regra seguinte"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual foi sua primeira escolha após mudar de regra?",
+              "observable": "Escolha seguinte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_lembranca_apos_intervalo",
+      "title": "Recuperar material após um intervalo",
+      "level": 4,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use material próprio sem informações sensíveis. Anote a primeira tentativa e faça a segunda após um intervalo definido.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "rk-pratica-memoria",
+      "protocol": {
+        "atlas_node": "hirs24-segunda-recuperacao",
+        "purpose": "Documentar recuperação de material próprio com intervalo anotado.",
+        "completion": "Comparar duas tentativas registradas, identificando intervalo e consulta.",
+        "limitation": "O material, o contexto e o intervalo variam. Uma diferença entre tentativas tem interpretação descritiva.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual material próprio usou e o que recuperou na primeira tentativa?",
+              "observable": "Material e recuperação inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quanto tempo passou e houve nova consulta?",
+              "observable": "Intervalo e exposição"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que recuperou na segunda tentativa e quais elementos mudaram?",
+              "observable": "Correspondências, omissões ou acréscimos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "revisar_decisao_com_nova_informacao",
+      "title": "Reavaliar uma decisão com nova informação",
+      "level": 5,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Selecione uma decisão comum e reversível. Documente as duas etapas em ordem sem reescrever o registro inicial.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "mdmq-conflito",
+      "protocol": {
+        "atlas_node": "hirs24-revisao-decisao",
+        "purpose": "Acompanhar uma decisão de baixo risco e distinguir escolha, confiança e revisão.",
+        "completion": "Conservar a escolha inicial, o dado adicional e a decisão final.",
+        "limitation": "O desfecho observado depende da situação e da informação escolhida.",
+        "consent": "Autorizo salvar nesta instalação cifrada meu registro descritivo e o contexto escolhido. Posso parar ou apagar meu registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era sua escolha inicial, as alternativas e sua confiança?",
+              "observable": "Decisão inicial e confiança"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual nova informação examinou?",
+              "observable": "Informação e origem"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual decisão tomou depois e por quê?",
+              "observable": "Decisão final e revisão relatada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_pausa_atencional",
+      "title": "Registrar o foco durante uma pausa",
+      "level": 1,
+      "minutes": 5,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Durante uma atividade comum que permita pausa segura, anote para onde a sua atenção estava voltada.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "atencao-tarefa-interna",
+      "protocol": {
+        "atlas_node": "hirs25-episodios-foco",
+        "purpose": "Registrar o foco durante uma pausa.",
+        "completion": "Conservar a meta da atividade, a ocasião da pausa e o foco declarado.",
+        "limitation": "A pausa pode alterar o foco e o relato depende do que a pessoa consegue recuperar.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual atividade estava fazendo e qual era sua meta?",
+              "observable": "Atividade e meta"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que estava acompanhando no instante da pausa?",
+              "observable": "Foco declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que fez ao retomar a atividade?",
+              "observable": "Desfecho observado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ponderar_indicio_de_pericia",
+      "title": "Examinar indícios de perícia de uma fonte",
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma fonte pública e uma afirmação específica. Guarde apenas os indícios públicos necessários à avaliação.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "confianca-epistemica",
+      "protocol": {
+        "atlas_node": "hirs25-pista-pericia",
+        "purpose": "Examinar indícios de perícia de uma fonte.",
+        "completion": "Registrar assunto, dois indícios consultados e a principal informação que faltou.",
+        "limitation": "Um indício de perícia depende do tema. O roteiro não avalia a confiabilidade geral da pessoa.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual afirmação quer examinar?",
+              "observable": "Assunto delimitado"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que indícios públicos de experiência ou método consultou?",
+              "observable": "Indícios e proveniência"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que informação ainda seria necessária?",
+              "observable": "Lacuna declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_vigilancia_em_janelas",
+      "title": "Observar eventos em janelas sucessivas",
+      "level": 2,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um evento determinado em uma observação de baixo risco. Use duas janelas iguais e registre ocorrências, inclusive ausência verificável.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "vigilancia-prolongada",
+      "protocol": {
+        "atlas_node": "hirs25-vigilancia-janelas",
+        "purpose": "Observar eventos em janelas sucessivas.",
+        "completion": "Conservar duração, definição do evento e registros de cada janela.",
+        "limitation": "A duração e a frequência dos estímulos influenciam a observação. O procedimento não mede um traço de atenção.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que evento contará e quanto dura cada janela?",
+              "observable": "Evento e intervalo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que conseguiu observar na primeira janela?",
+              "observable": "Registro e oportunidades da primeira janela"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que conseguiu observar na segunda? Houve interrupção?",
+              "observable": "Registro e condição da segunda janela"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "comparar_pausa_de_acao",
+      "title": "Descrever uma pausa antes de agir",
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação cotidiana com pausa possível. Registre o que estava prestes a fazer, o que interrompeu a ação e a ação realizada.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "diamond-inibicao-resposta",
+      "protocol": {
+        "atlas_node": "hirs25-pausa-resposta",
+        "purpose": "Descrever uma pausa antes de agir.",
+        "completion": "Distinguir a ação preparada, a condição de espera e o desfecho.",
+        "limitation": "A situação e o relato restringem a interpretação à ocasião.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que estava prestes a fazer?",
+              "observable": "Ação preparada"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que condição levou a pausar ou mudar a ação?",
+              "observable": "Condição declarada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual ação realizou depois?",
+              "observable": "Desfecho"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "testar_regra_com_caso_proprio",
+      "title": "Verificar uma regra com exemplos próprios",
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma regra do tipo se uma condição ocorrer, então outra deve ocorrer. Descreva casos inventados por você para examiná-la.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "wason-condicional",
+      "protocol": {
+        "atlas_node": "hirs25-regra-contraexemplo",
+        "purpose": "Verificar uma regra com exemplos próprios.",
+        "completion": "Guardar regra, um caso compatível e uma situação que a contrariaria.",
+        "limitation": "O resultado descreve o raciocínio registrado para essa regra e pode depender da formulação.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual regra quer verificar?",
+              "observable": "Antecedente e consequente"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que caso seria compatível com ela?",
+              "observable": "Caso compatível"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que caso contrariaria a regra e por quê?",
+              "observable": "Contraexemplo e justificativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reconstituir_ordem_palavras",
+      "title": "Recuperar três palavras em ordem",
+      "level": 3,
+      "minutes": 6,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe três palavras apresentadas no centro da tela. Escolha as mesmas palavras na ordem de apresentação quando surgirem as opções embaralhadas.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "baddeley-manutencao-verbal",
+      "protocol": {
+        "atlas_node": "hirs25-palavras-ordem",
+        "purpose": "Recuperar três palavras em ordem.",
+        "completion": "Concluir quatro sequências e guardar a apresentação, as escolhas, a ordem das opções, o tempo de seleção e as interrupções.",
+        "limitation": "A escolha oferece reconhecimento em conjunto fechado. Léxico, prática, estratégia visual e dispositivo podem alterar o desempenho.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [],
+          "experiment": "memoria_verbal"
+        }
+      }
+    },
+    {
+      "id": "registrar_preparo_e_troca",
+      "title": "Comparar pista de preparo e troca de regra",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma atividade com duas regras usuais e indique a pista que permite preparar a mudança entre elas.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "controle-dual-braver",
+      "protocol": {
+        "atlas_node": "hirs25-pista-preparo",
+        "purpose": "Comparar pista de preparo e troca de regra.",
+        "completion": "Conservar a pista prévia, a regra escolhida e a primeira ação compatível ou incompatível observada.",
+        "limitation": "O roteiro registra a disponibilidade declarada da pista. Distinguir efeitos do preparo requer um desenho controlado.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual mudança de regra esperava e qual era a pista?",
+              "observable": "Regra e pista prévia"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que aconteceu quando a regra mudou?",
+              "observable": "Condição e instante da mudança"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual ação conseguiu realizar logo após?",
+              "observable": "Primeira ação após a troca"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "aprender_explicando_etapa",
+      "title": "Explicar uma etapa e revisar a explicação",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma etapa de material próprio. Explique a etapa antes de consultar o texto e depois confira a explicação.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "dunlosky-explicacao",
+      "protocol": {
+        "atlas_node": "hirs25-autoexplicacao-etapa",
+        "purpose": "Explicar uma etapa e revisar a explicação.",
+        "completion": "Guardar as duas versões, a fonte e o que levou à revisão.",
+        "limitation": "A comparação descreve essa etapa. A consulta posterior também altera as oportunidades de aprender.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi a explicação antes de consultar?",
+              "observable": "Explicação inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual informação consultou em seguida?",
+              "observable": "Fonte e informação adicional"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que acrescentou ou reformulou?",
+              "observable": "Mudança registrada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "planejar_pratica_espacada",
+      "title": "Comparar dois intervalos de prática",
+      "level": 4,
+      "minutes": 14,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha material próprio e duas ocasiões seguras para registrá-lo. Anote as oportunidades de prática e de consulta.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "dunlosky-distribuida",
+      "protocol": {
+        "atlas_node": "hirs25-intervalos-estudo",
+        "purpose": "Comparar dois intervalos de prática.",
+        "completion": "Guardar as exposições em datas distintas e o intervalo declarado.",
+        "limitation": "Não é possível atribuir diferenças ao intervalo sem equivalência de material e condições.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual material praticou, e em que data na primeira ocasião?",
+              "observable": "Primeira prática"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quando repetiu, houve exposição no intervalo?",
+              "observable": "Segunda prática e intervalo"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que diferenças de condição ou recuperação observou?",
+              "observable": "Registros e limites comparativos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "comparar_confianca_com_retorno",
+      "title": "Conservar confiança e resultado antes de revisar",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Em tarefa própria de baixo risco com gabarito verificável, anote a confiança antes de consultar a resolução. Mantenha o primeiro registro.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "fleming-calibracao",
+      "protocol": {
+        "atlas_node": "hirs25-pares-confianca-acerto",
+        "purpose": "Conservar confiança e resultado antes de revisar.",
+        "completion": "Separar confiança inicial, resultado verificado e revisão posterior.",
+        "limitation": "Uma coleção pequena de respostas não é medida calibrada de metacognição.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era sua decisão e confiança antes de conferir?",
+              "observable": "Decisão e confiança"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Como confirmou a classificação da resposta?",
+              "observable": "Resultado e origem"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual interpretação mudou após a conferência?",
+              "observable": "Revisão após feedback"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "explorar_restricao_criativa",
+      "title": "Reformular uma proposta mudando uma regra",
+      "level": 5,
+      "minutes": 13,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Crie uma proposta para um objetivo cotidiano. Em seguida modifique uma única restrição explícita e produza nova proposta.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "criatividade-espacos-boden",
+      "protocol": {
+        "atlas_node": "hirs25-criatividade-regra",
+        "purpose": "Reformular uma proposta mudando uma regra.",
+        "completion": "Guardar as duas propostas e identificar qual restrição mudou.",
+        "limitation": "O exercício não fornece norma de criatividade ou avaliação de originalidade em relação a outras pessoas.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual era a restrição inicial e qual proposta gerou?",
+              "observable": "Primeira restrição e proposta"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual restrição escolheu mudar?",
+              "observable": "Regra modificada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Qual proposta surgiu com a nova restrição?",
+              "observable": "Segunda proposta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "revisitar_a_propria_narrativa",
+      "title": "Registrar duas leituras de um episódio",
+      "level": 5,
+      "minutes": 14,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um episódio que você se sinta à vontade para registrar. Em outro momento compare sua leitura atual com a primeira, preservando ambas.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "narrativa-conexoes-eu",
+      "protocol": {
+        "atlas_node": "hirs25-episodio-vinculo-eu",
+        "purpose": "Registrar duas leituras de um episódio.",
+        "completion": "Guardar as leituras separadamente, com datas e relação declarada com a própria identidade.",
+        "limitation": "Relatos são reconstruções situadas. A comparação não confirma fatos nem define a qualidade de uma identidade.",
+        "consent": "Autorizo guardar esta observação e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Conserva a sequência de observações e a condição declarada.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual a primeira leitura do episódio e sua data?",
+              "observable": "Leitura autobiográfica inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que sentido atribui ao episódio em outra ocasião?",
+              "observable": "Segunda leitura e data"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que elementos mudou ou preservou, e como relaciona isso consigo?",
+              "observable": "Diferenças e relação declarada com o eu"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

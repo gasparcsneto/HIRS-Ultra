@@ -1,0 +1,370 @@
+# Avaliações modulares do HIRS Ultra
+
+O HMAA 1.2 organiza a investigação individual em profundidades cumulativas.
+Quem participa pode ajustar separadamente profundidade, áreas cobertas,
+métodos, tempo e temporalidade. O perfil muda a profundidade padrão.
+**Usar configuração sugerida** aplica explicitamente os demais padrões
+do nível selecionado. Personalizações nos domínios e o objetivo são
+preservados.
+Os 50 macrodomínios e seus subdomínios ativos no Atlas podem herdar
+essa profundidade, receber outra ou ser desativados.
+
+| Nível | Perfil | Atividade incremental disponível | Seção incremental do relatório |
+| --- | --- | --- | --- |
+| 1 | HIRS Essential | Delimitar um objetivo de autorreflexão | Objetivo e progresso |
+| 2 | HIRS Standard | Revisar um vínculo contextual recente do diário ou do DPE | Cobertura descritiva e características com vínculos |
+| 3 | HIRS Advanced | Estudar precisão e identificação no ensaio sintético do HPCL | Proveniência e conclusões reutilizadas |
+| 4 | HIRS Deep | Revisar temporalidade e contexto com o ensaio sintético do DCHIM | Datas, métodos, contextos e discordâncias declaradas |
+| 5 | HIRS Ultra | Auditar fontes e condições de uso no catálogo, SIRE, SKAE e TPAE | Elegibilidade e lacunas |
+
+A tabela descreve os protocolos disponíveis nesta versão. Os níveis
+ampliam o conjunto de opções e as seções dos relatórios. A aplicação
+psicométrica, a estimação de traços e a testagem adaptativa de itens
+dependem de autorização, evidências e calibração apropriadas. As metas
+de instrumentos, itens, características e indicadores do plano diretor
+continuam como metas do programa científico.
+
+## Componentes e dependências
+
+| Motor | Função nesta versão |
+| --- | --- |
+| Assessment Level Engine | Cinco perfis e limites cumulativos no catálogo de protocolos |
+| Modular Domain Engine | Escopos e revisões do HIO. Desativação em qualquer ancestral tem precedência. A opção explícita mais próxima é herdada e empates usam a menor profundidade |
+| Assessment Composition Engine | Seleção por escopo, finalidade, lacunas de registro, profundidade, redundância e custo. Compartilha as regras de orçamento do ASIE |
+| Progressive Assessment Engine | Preferências persistidas, revisão otimista, recusa, pausa, retomada, conclusão e interrupção no servidor |
+| Evidence Reuse Engine | Conclusões compatíveis com escopo e revisão, edição do protocolo, objetivo, finalidade, consentimento, contexto e prazo |
+| Assessment Burden Engine | Limites de minutos por sessão e por dia no deslocamento UTC escolhido. Iniciar atividade debita a estimativa de minutos e esforço. A fadiga reduz o saldo diário de esforço |
+| Coverage Engine | Características candidatas ativas com vínculos HIIE da revisão atual e do consentimento vigente, por escopo do HIO |
+| Stopping Criteria Engine | Uma atividade em andamento, suspensão por pausa, interrupção, fadiga alta, orçamento insuficiente ou falta de opções |
+| Report Depth Engine | Cinco relatórios descritivos cumulativos. Contagem de protocolos concluídos e contagem de características com vínculos têm denominadores diferentes |
+| Scientific Eligibility Engine | Lista fechada de protocolos educacionais, reflexivos e descritivos. A edição de um instrumento requer revisão científica, ética e regulatória própria |
+
+O HMAA lê metadados locais já consentidos do HIIE e suas fontes do
+DPE e do diário. O planejamento usa a finalidade declarada para
+priorizar métodos. A lista apresentada contém até oito opções e sua
+soma cabe no saldo diário. Há preferência por uma opção de cada
+protocolo antes de repetir o mesmo tipo noutra área. A reordenação é
+determinística. A qualidade científica e a elegibilidade são condições
+de inclusão de cada protocolo. O ganho de informação esperado do
+participante permanece indefinido. A demonstração sintética no ASIE
+ilustra seu cálculo com parâmetros conhecidos.
+
+Os ensaios HPCL e DCHIM e os materiais SIRE, SKAE e TPAE abrem nos
+módulos de origem. A conclusão desses estudos é declarada pelo
+participante. Os estudos metodológicos não recebem escores e suas
+conclusões pedagógicas podem aparecer em vários escopos. A revisão
+contextual exige um vínculo HIIE ativo selecionado explicitamente.
+A importação de resultados profissionais continua no fluxo próprio.
+Seus metadados podem aparecer em relatórios, mas o HMAA se abstém de
+reutilizar seus escores sem modelo de medida e equivalência revisados.
+
+A conclusão contextual e sua fonte têm janela operacional de 30 dias. Os demais
+protocolos têm janela de 90 dias para reaproveitar sua conclusão como
+atividade. Essas janelas são parâmetros operacionais desta versão.
+A troca do objetivo ou da finalidade inicia nova revisão do objetivo
+e encerra qualquer atividade aberta. Mudança de foco incompatível ou
+redução de nível, remoção do método ou mudança de contexto ou temporalidade de uma observação também encerram a atividade incompatível. A pausa conserva
+essa atividade e a interrupção a encerra. A recusa evita recomendar a
+mesma atividade na mesma área e finalidade. A troca de perfil preserva
+as preferências por área e verifica a elegibilidade de cada conclusão.
+
+## Consentimento e operação
+
+Em **Pesquisa pessoal**, registre o consentimento local. Em
+**Avaliações modulares**, configure o perfil, o foco opcional, as
+profundidades específicas e o orçamento. Salve para obter o plano e inicie
+uma atividade quando desejar. Selecione uma área no relatório para ver
+sua cobertura e as seções que correspondem ao nível escolhido.
+
+A API local usa `GET /api/personal/hmaa?scope=<id>`, `POST /api/personal/hmaa`
+e `POST /api/personal/hmaa/operate`. Alterações carregam a revisão exibida
+e produzem uma nova revisão em transação. A migração SQLCipher
+0008 acrescentou plano e histórico. A 0009 acrescenta as aberturas
+de sessão. A 0010 registra minutos declarados. A exportação 1.10.0 inclui esses registros em `assessment`. A revogação pessoal bloqueia o acesso e
+exige que a configuração seja confirmada após novo consentimento.
+Com a revogação ou exclusão de um vínculo de origem, a referência
+é apagada no HMAA e a conclusão deixa de contar como reutilizável.
+A exclusão do perfil remove o plano e seu histórico.
+
+As verificações HMAA usam uma base sintética e incluem composição
+dentro de orçamento, herança dos 50 macrodomínios, recusa, pausa e
+retomada, conflito de revisões, progressão, alteração de objetivos,
+fadiga, janela temporal, exclusão e restrições de instrumento.
+O teste de interface roda em Chromium desktop e WebKit com perfil
+móvel. O uso físico em MacBook e iPhone permanece a verificar.
+
+
+## Sessões e acompanhamento longitudinal
+
+Os limites por sessão e por dia se aplicam juntos. O plano mostra
+a soma das estimativas das atividades oferecidas. Uma sessão
+nova repõe o limite da sessão quando a sessão anterior consumiu
+tempo e existe saldo diário. O esforço é acumulado por dia no fuso de orçamento escolhido,
+inclusive ao abrir nova sessão. Planos da versão anterior
+continuam usando seu limite diário até a configuração de um limite
+por sessão.
+
+A escolha de métodos filtra a composição, preservando recibos
+anteriores. Autorreflexão, observação descritiva e estudo de
+métodos e fontes estão disponíveis. O contexto selecionado
+filtra vínculos elegíveis para conclusão e reaproveitamento.
+Os relatórios mostram vínculos autorizados da área para preservar
+a distinção entre restrições do plano e cobertura de registros.
+
+A investigação pontual reutiliza a conclusão contextual conforme
+a edição, finalidade e janela vigentes. No modo longitudinal,
+o intervalo mínimo de 1 a 90 dias é contado desde a última
+conclusão contextual compatível. Um retorno exige um novo vínculo
+com observação de data posterior, da mesma característica, do
+mesmo método e do mesmo contexto declarado. A nova observação
+tem de estar dentro da janela de 30 dias. Vínculos mais antigos
+servem de referência cronológica enquanto continuarem autorizados.
+Essa comparação é descritiva. A equivalência psicométrica de
+avaliações requer um modelo validado para a edição e o uso.
+
+As características com vínculos nos relatórios abrem seu dossiê
+no Atlas. Os relatórios mostram separadamente progresso,
+cobertura descritiva e proveniência. A confiabilidade e validade
+de escores dependem de revisão científica e dos dados apropriados.
+O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
+informação apenas quando há parâmetros conhecidos.
+
+## Classificação de instrumentos candidatos
+
+Um dossiê SIRE pode registrar a classificação em
+`assessment_planning`. O contrato recebe `minimum_level`,
+`estimated_minutes`, `construct_ids`, `method` e `source`. O nível
+vai de 1 a 5, o tempo estimado é positivo e os identificadores
+apontam para características ativas do Atlas. Os métodos de
+instrumento são autorrelato, desempenho, observação estruturada
+e entrevista. A fonte HTTPS vincula a classificação à revisão.
+
+O relatório Ultra exibe a classificação e a decisão do SIRE.
+Uma classificação documentada continua sujeita à revisão de
+edição, evidência psicométrica, licenças e exigências regulatórias.
+A aplicação permanece bloqueada no HMAA. O TPAE registra o
+andamento da tradução em pasta privada e não transfere os textos
+para o relatório. [SIRE](sire.md) · [TPAE](tpae.md)
+
+
+## Fuso, duração e cobertura
+
+O orçamento diário aceita um fuso IANA escolhido pelo participante.
+O servidor usa a regra do fuso no instante da abertura da atividade,
+incluindo horário de verão. O deslocamento salvo é preservado e
+volta a valer se o nome IANA for removido. Para configurações antigas
+sem fuso IANA, o deslocamento fixo continua em vigor. A interface
+aceita UTC−12:00 a UTC+14:00 em passos de 15 minutos. A escolha do
+fuso altera a atribuição dos registros aos dias de orçamento,
+sem modificar seus horários de abertura. A sessão reserva a duração estimada
+quando uma atividade começa. Ao concluir, o participante pode
+informar minutos realizados. Esse valor substitui a reserva
+no orçamento. Atividades sem declaração mantêm a estimativa.
+A comparação entre estimado e realizado usa somente as
+atividades que têm ambas as durações.
+
+A cobertura por macrodomínio é filtrável pelo nível efetivo.
+Cada linha conta características com vínculos vigentes e
+evidências separadamente. Sobreposição entre macrodomínios
+pode contar a mesma característica em linhas diferentes.
+O tamanho dessa cobertura não estabelece precisão de medida.
+
+O modo transcontextual procura nova observação da mesma
+característica, pelo mesmo método e em contexto diferente.
+O multimétodo procura nova observação da mesma característica
+e contexto por outra fonte admitida, como diário e observação
+digital. Os vínculos permanecem separados, e cada um conserva
+sua proveniência. Um vínculo já usado nessa investigação
+não é sugerido novamente para um contraste. Não há combinação
+de medidas ou atribuição de efeitos a partir desses registros.
+
+## Preferências de precisão
+
+A configuração permite registrar uma meta futura de erro-padrão na
+escala latente padronizada (0,1 a 1,0) e um limite desejado de 1 a 300
+questões. São preferências opcionais, independentes do nível e da
+temporalidade. Os cinco níveis e a composição descritiva preservam
+as regras vigentes. Sem banco calibrado e autorizado, o servidor
+expõe a indisponibilidade dos critérios psicométricos e mantém o ganho
+individual indeterminado. Tempo, esforço, fadiga, reutilização e decisão
+do participante continuam valendo para a investigação real.
+
+Os simuladores do ASIE e do HPCL permitem distinguir o limite de itens,
+a cobertura por grupo e uma meta de desvio-padrão posterior por eixo.
+Esse desvio-padrão depende do modelo e do prior. O erro-padrão de
+medição é uma quantidade distinta. A interface guarda a meta futura
+de erro-padrão sem aplicá-la ao ensaio ou às observações pessoais.
+
+
+## Protocolos originais por área
+
+O planejamento 1.5 incorpora cinco protocolos locais na configuração
+de foco. Orçamento, seleção de método, consentimento, recusa e
+configuração de profundidade também se aplicam. A atividade pode
+começar antes do primeiro registro. Nos protocolos que exigem
+observação, a conclusão continua condicionada à vinculação vigente
+no Atlas. O planejamento de novas observações comparáveis conserva
+a verificação de método, contexto e intervalo programado.
+
+| Profundidade mínima | Subdomínio | Protocolo e destino |
+| --- | --- | --- |
+| Essential | Diário de episódios (ATUS) | Registro de um episódio e de uma pergunta no diário. |
+| Standard | Ambiente físico (CIF) | Descrição de luz ou som no local de uma atividade e vínculo no Atlas. |
+| Advanced | Interação interpessoal (CIF) | Entrevista de autorreflexão sobre situação, observação e explicação alternativa. |
+| Deep | Organização de tarefas (CIF) | Comparação descritiva de duas ordens de ações seguras, com registro de duração e inversão da ordem. |
+| Ultra | Apoio e relacionamentos (CIF) | Revisão de registros de apoio em dois contextos, com fontes, lacunas e discordâncias. |
+
+Os protocolos registram episódios, métodos e proveniência. As medidas
+dos protocolos seguem descritivas. O ganho esperado de informação
+individual e a precisão psicométrica continuam indisponíveis sem
+estudo de medição aplicável e autorização.
+
+## Biblioteca de 30 protocolos originais
+
+A composição 1.6 oferece seis protocolos em cada profundidade mínima,
+além das atividades gerais já existentes. Os 25 novos protocolos
+cobrem autorreflexão, entrevistas, momentos de rotina e aprendizagem,
+narrativa, registro prospectivo de decisões, criatividade,
+observações contextuais e experimentos descritivos. Cada ficha traz
+finalidade, instruções, duração e esforço estimados, método, condições
+de conclusão, limitação, consentimento e vínculo no Atlas.
+
+Abra a biblioteca em Avaliações modulares e selecione o nível mínimo.
+Use o foco da ficha na configuração e salve. O servidor aplica a
+profundidade do escopo, os métodos selecionados, o orçamento, a
+fadiga e as recusas. Para os 25 novos protocolos, a conclusão exige
+um vínculo vigente do caderno no indicador especificado. Os cinco
+protocolos existentes mantêm suas condições de conclusão.
+A janela de reutilização é operacional. O teste confirma que
+outro indicador no mesmo escopo não conclui o protocolo e remover
+o vínculo invalida o reaproveitamento.
+
+Algumas fichas orientam comparar mais de uma ocasião, versão ou
+contexto. Essa parte fica no caderno, declarada pelo participante.
+O recibo automático verifica um vínculo por conclusão. A regra
+longitudinal do HMAA continua exigindo nova observação e o intervalo
+configurado. A comparação multimétodo requer método elegível e
+comparável. Como os novos protocolos exigem caderno, o motor não
+substitui essa evidência por uma fonte digital.
+
+## Execução guiada e resultados descritivos
+
+Os 30 protocolos existentes foram revisados pela forma de execução.
+Dezessete possuem um roteiro privado de três etapas nos cinco
+níveis. Os outros 13 registram na biblioteca por que seu desenho
+requer uma atividade fora do formulário, como repetição em datas
+diferentes, avaliação das condições físicas ou um método externo.
+Cada roteiro explicita o que observar, a duração, o contexto,
+os critérios de conclusão, o consentimento e as limitações.
+Enunciados originais não trazem normas, escores ou diagnóstico.
+
+| Nível | Guiados | Registro externo |
+| --- | ---: | ---: |
+| Essential | 5 | 1 |
+| Standard | 5 | 1 |
+| Advanced | 4 | 2 |
+| Deep | 1 | 5 |
+| Ultra | 2 | 4 |
+
+Escolha o nível e o foco, salve a configuração e inicie uma atividade
+elegível. No roteiro, declare o contexto, preencha as etapas e
+escolha **Salvar rascunho**. É possível fechar o navegador e retomar
+depois. A conclusão usa as respostas salvas após confirmação de
+consentimento e revalida condições de contexto, temporalidade e
+reutilização. Ela cria simultaneamente um registro no diário e um
+vínculo inconclusivo ao indicador no Atlas. Para ler o texto, abra
+o histórico do diário. Para consultar contexto, método e
+proveniência, abra o indicador no Atlas.
+
+A pausa preserva o rascunho. A interrupção, a revogação e a exclusão
+descartam respostas ainda em rascunho. O participante continua
+podendo exportar ou excluir registros concluídos. A conclusão
+remove a cópia do rascunho. Os dados locais continuam sujeitos à
+política de cópias de segurança. As atividades conduzidas fora
+do roteiro preservam o fluxo de registro e vínculo manual.
+
+Os experimentos de atenção e memória requerem controle de
+estímulos, ordem, intervalos, familiaridade e acessibilidade.
+A biblioteca conserva os protocolos de comparação e os
+observáveis existentes. As respostas livres dos roteiros não
+fornecem latência, desempenho cognitivo normativo ou evidência de
+efeito causal. A coleta controlada desses resultados permanece
+fora desta revisão.
+
+## Tarefas visuais de escolha e memória na versão 1.8.0
+
+O participante escolhe o foco de atenção ou retenção visuoespacial,
+aceita o registro e declara o contexto e a classe do dispositivo.
+A tarefa de escolha usa oito sinais de lado aleatório e prazo de
+resposta de dois segundos. A tarefa de memória usa quatro sequências
+de três posições distintas em uma grade original de 3 × 3. Cada
+posição é apresentada por 650 ms programados. As tarefas usam
+botões e permitem respostas por teclado. A apresentação continua
+sendo visual, com opção de recusa.
+
+A atividade registra resultados por tentativa, duração observada,
+método de entrada, contexto, dispositivo declarado e interrupções.
+A escolha separa acertos, omissões, acionamentos antes de 100 ms e
+quadros acima de 50 ms. A mediana descritiva usa acertos a partir de
+100 ms em quadros de até 50 ms. Um marcador de quadro aproxima o
+instante usado pelo software. O relatório preserva a diferença
+em relação ao início físico do estímulo e ao atraso de entrada.
+Na memória, o resultado separa posições na ordem apresentada e
+posições recuperadas fora da ordem. Os limites são definições
+operacionais do protótipo, sem normas psicométricas.
+
+A perda de visibilidade ou foco interrompe a tentativa em curso.
+O participante pode salvar as tentativas completas e retomar após
+reabrir o navegador. O rascunho cifrado usa a estrutura introduzida
+na migração 0011, com validação no servidor da forma, consentimento
+e contexto. A conclusão exige completar o desenho da tarefa.
+O servidor calcula o resumo, grava o registro privado e cria o
+vínculo inconclusivo ao indicador principal do Atlas. Comparações
+transcontextuais, longitudinais ou entre métodos ficam bloqueadas
+para essas tarefas até que exista um desenho apropriado. Revogação
+remove o rascunho. Excluir o registro concluído retrai sua evidência
+e impede a reutilização. Na exportação 1.13.0, o resultado conserva
+a estrutura experimental.
+
+A biblioteca tem 32 protocolos. Os 30 da edição anterior,
+incluindo os 17 guiados, continuam disponíveis. A próxima
+expansão para 50 depende de tarefas originais distintas, de
+controle de fadiga e ordem, e de verificação da comparabilidade.
+Atenção e tempo de reação e retenção visuoespacial iniciam o
+programa. Memória de trabalho com manipulação, aprendizagem e
+retenção em mais de um momento, decisão e metacognição com
+estímulos controlados permanecem propostas. Criatividade,
+autorreflexão e identidade narrativa já usam os roteiros
+descritivos correspondentes.
+
+### Auditoria das 13 execuções externas preservadas
+
+| Atividade | Condição que permanece fora do roteiro de tela |
+| --- | --- |
+| Descrever um episódio e uma pergunta | A autorreflexão livre permanece disponível como atividade de entrada sem obrigar um vínculo. |
+| Registrar luz ou som em uma atividade | O acompanhamento é feito no ambiente e permite relacionar luz ou som, conforme a ocorrência. |
+| Responder a uma entrevista de autorreflexão | A entrevista de entrada permanece aberta e admite omissões sem obrigar um vínculo. |
+| Comparar duas ordens de execução | A duração pertence ao ambiente da execução e às repetições registradas no caderno. |
+| Revisar evidências de apoio em dois contextos | O protocolo exige consulta a fontes em dois contextos e permanece ligado à revisão no Atlas. |
+| Comparar dois modos usados para explicar uma tarefa | As duas produções precisam ser feitas ou comparadas em seus meios originais. |
+| Alternar locais para uma leitura simples | A execução envolve locais físicos e uma segunda ocasião. Conserve a comparabilidade do material. |
+| Revisar a mesma ideia em duas ocasiões | O protocolo depende de dois artefatos em datas distintas. Preservar os dois exemplares originais. |
+| Registrar a mesma prática em mais de um dia | Um registro de uma única data não substitui duas ocasiões comparáveis. Usar o fluxo de acompanhamento longitudinal. |
+| Acompanhar o apoio em papéis diferentes | O método requer duas observações em contextos diferentes e a manutenção de medidas separadas. |
+| Auditar previsões incompletas e registradas | A auditoria depende do conjunto de previsões existente, incluindo as pendentes e as suas datas. |
+| Auditar comparabilidade entre rotinas | Requer registros de dois contextos e verificação documental de comparabilidade. |
+| Auditar mudanças nas razões declaradas | Requer três ocasiões e registro de ausências para evitar reconstrução retrospectiva. |
+
+A medição exploratória em Linux usou 25.000 leituras do relógio e
+120 intervalos entre quadros em cada navegador automatizado.
+Chromium desktop apresentou menor incremento positivo observado
+de 0,1 ms e mediana de quadro de 16,7 ms. WebKit com perfil
+iPhone apresentou incremento de 1 ms, mediana de 16 ms e um
+intervalo acima de 50 ms. Este ensaio mede o ambiente de software.
+O atraso da tela e da entrada em MacBook e iPhone físicos precisa
+de verificação externa para comparações temporais.
+[W3C High Resolution Time](https://www.w3.org/TR/hr-time-3/)
+
+## Preparação pela biblioteca e progresso
+
+O HMAA 1.9.0 aceita uma atividade original preferida no recorte do plano. A priorização ocorre depois das verificações vigentes e antes da seleção sob orçamento. Escolher a ficha na biblioteca prepara o foco, que só passa a valer após salvar a configuração. As conclusões da visão geral são contadas sob o consentimento atual, separadamente da cobertura por vínculos e da duração declarada. [Jornada e auditoria](auditoria-previa-alpha.md)

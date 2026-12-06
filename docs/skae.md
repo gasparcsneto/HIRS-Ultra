@@ -1,0 +1,208 @@
+# Scientific Knowledge Acquisition Engine
+
+O SKAE consulta fontes para triagem e mantém um cache bibliográfico separado
+do laboratório. Esta edição lê planos versionados do SIRE e 26 registros
+adicionais de inventários, versões ou famílias de escalas identificados no
+índice público do IPIP. A base anterior tinha 34 registros de descoberta.
+A edição atual acrescenta 100 candidatos do Open Test Archive e um dossiê
+ERQ, chegando a 135 registros de descoberta. O total inclui famílias,
+versões e sobreposições entre índices. Dentro da seleção Open Test Archive,
+os 100 títulos normalizados e DOIs são distintos. A seleção tem 88 entradas
+em alemão, 11 em inglês e uma em espanhol. O marco de 400+ permanece no plano. [Índice IPIP](https://www.ipip.ori.org/newMultipleconstructs.htm)
+
+## Operação
+
+Use uma pasta privada já existente para o cache e os arquivos de revisão.
+
+```sh
+python3 scripts/skae.py --cache /pasta/privada/skae.sqlite3 acquire ipip-bfas mini-ipip-20-en --provider crossref --pages 2
+python3 scripts/skae.py --cache /pasta/privada/skae.sqlite3 queue SHA_DO_LOTE
+python3 scripts/skae.py --cache /pasta/privada/skae.sqlite3 import-review SHA_DO_LOTE /pasta/privada/revisao.json
+```
+
+A aquisição usa cursores de Crossref e Europe PMC, até 20 referências por
+página e dez páginas por consulta em cada chamada. Só transmite consultas
+públicas dos planos. Registra provedor, consulta, versão do manifesto,
+instante da captura e hash de cada página. Reaproveita páginas salvas.
+Ao ocorrer falha transitória, preserva o ponto de retomada e o horário
+permitido pelo provedor, conforme `Retry-After` quando disponível. Se o
+provedor recusar um cursor expirado, faça uma nova captura em outro cache
+para preservar o lote anterior. Alterações no manifesto geram um índice
+de cache separado.
+
+DOIs normalizados agrupam referências com as origens preservadas.
+Títulos correlatos e DOIs divergentes rendem alertas de revisão, com a
+deduplicação condicional documentada no SIRE. Os candidatos só recebem
+ligações verificadas no catálogo público. A associação entre BFAS e Atlas
+vem da tabela de aspectos do IPIP. Uma obra localizada por consulta só é
+promovida após revisão de sua pertinência à edição.
+
+A fila é derivada de um lote imutável. A importação vincula o parecer ao
+seu SHA, exige localização das evidências e conserva achados favoráveis,
+contrários e inconclusivos. Candidatos de descoberta requerem dossiê antes
+de aceitar uma correspondência exata. A avaliação metodológica exige
+revisor qualificado. O agente de descoberta resume a origem e o agente de
+revisão confere o contrato, com interpretação sob responsabilidade humana.
+
+## Fontes e limites
+
+| Fonte | Situação nesta edição |
+| --- | --- |
+| Crossref e Europe PMC | Adaptadores paginados do SKAE. [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/) · [Europe PMC](https://europepmc.org/RestfulWebService) |
+| OpenAlex e PubMed | Primeira página OpenAlex no SIRE. O SKAE pode recuperar registros MED pela Europe PMC. Cursores autenticados do OpenAlex e consulta PubMed direta permanecem para outra edição. [OpenAlex](https://help.openalex.org/api/authentication/) · [E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) |
+| IPIP e APA PsycTests | Descoberta de famílias documentadas no índice IPIP. Os direitos das famílias originais associadas e dos registros PsycTests exigem conferência própria. [Permissões IPIP](https://www.ipip.ori.org/newPermission.htm) · [Campos PsycTests](https://www.apa.org/pubs/databases/psyctests/field-guide.aspx) |
+| SciELO e OSF | Conferência manual de artigos brasileiros, protocolos e licenças por objeto. [SciELO](https://search.scielo.org/) · [OSF](https://developer.osf.io/) |
+| Cognitive Atlas e CogPO | Fontes candidatas de conceitos e paradigmas. A importação de ontologia exige verificar licença, identificadores e correspondência semântica. [Cognitive Atlas](https://www.cognitiveatlas.org/api) · [CogPO](https://bioportal.bioontology.org/ontologies/COGPO?p=summary) |
+| PsyToolkit e SATEPSI | Biblioteca de tarefas e fonte de revisão profissional. Equivalência de aplicação e situação de uso continuam verificadas por edição e finalidade. [PsyToolkit](https://www.psytoolkit.org/experiment-library/) · [SATEPSI](https://satepsi.cfp.org.br/faq.cfm) |
+
+O Atlas 0.6.0 acrescenta os dez aspectos candidatos do BFAS sob um
+subdomínio com fonte identificada. As traduções são rótulos de curadoria.
+A equipe revisa sobreposições com a taxonomia anterior e conserva os 50
+macrodomínios e as metas de expansão. [Tabela BFAS](https://www.ipip.ori.org/BFASTable.htm)
+
+## Seleção Open Test Archive
+
+Foram consultadas seis páginas públicas do DataCite, 563 registros da
+consulta `prefix:10.23668 AND types.resourceType:test` vinculados a
+`gesis.psycharc`. A triagem manual excluiu anexos, variantes explícitas
+e títulos ambíguos. O recorte divulgável guarda título, DOI, ano, idioma
+e origem. Os metadados DataCite são CC0. Cada instrumento e seus anexos
+têm condições próprias, ainda sob revisão. A edição portuguesa ou
+brasileira, a evidência primária e a elegibilidade permanecem em aberto
+para os registros em triagem.
+[Arquivo PsychArchives](https://www.psycharchives.org/en/browse/) · [Licença dos metadados](https://support.datacite.org/docs/harvesting-datacite-doi-metadata)
+
+O verificador reproduz o cruzamento com uma cópia guardada das seis páginas.
+Execute `python3 scripts/skae_ota.py PAGINA1.json PAGINA2.json PAGINA3.json PAGINA4.json PAGINA5.json PAGINA6.json`.
+Nesta captura, o verificador encontrou 100 correspondências e nenhuma
+ausência. SHA256 da seleção `bbdd65aa17e48ee013cd48d46b5425219d704f66436f8709c3aad0be66128ca4`.
+
+A expansão 1.2.0 acrescenta 40 registros de NIH Toolbox e PhenX.
+Os índices de descoberta têm 177 registros, dos quais 144 são
+classificados como instrumentos, 17 como versões e 16 como famílias.
+Somados aos 13 dossiês SIRE, o planejador carrega 190 registros.
+Esses números contam registros em seu índice. A contagem de
+instrumentos únicos ainda depende da reconciliação entre edições
+e catálogos. Os registros novos são bibliográficos e seguem
+para revisão de edição, direitos e adequação à finalidade.
+[NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [PhenX](https://phenxtoolkit.org/protocols)
+
+Na expansão 1.3.0 as quatro tarefas do PsyToolkit são registros por
+versão e preservam o identificador da família. O SIRE passa a 15
+dossiês e o SKAE carrega 195 registros após conciliar o candidato
+Johnson 120 entre os dois índices pela fonte e pelos construtos.
+O Johnson 120, o Maples 120 e a forma de Goldberg de 300 itens
+mantêm rastros distintos. A meta de 200 instrumentos distintos
+segue pendente. [Biblioteca PsyToolkit](https://www.psytoolkit.org/experiment-library/) · [Prontidão instrumental](prontidao-instrumental.md)
+
+O SKAE carrega 197 registros após catalogar as traduções de Pontarolo
+e de Brockveld como versões distintas. A forma de Maples já estava
+na descoberta e agora tem dossiê próprio, preservando uma única
+entrada pelo identificador conciliado. O SIRE totaliza 16 dossiês.
+O catálogo de descoberta vincula quatro candidatos a indicadores
+operacionais do Atlas. A meta de 200 instrumentos distintos
+continua em aberto. [Revisão humana do IPIP](revisao-humana-ipip.md)
+
+
+## Expansão da curadoria na v0.2.0-alpha
+
+O manifesto passa de 197 para **210 registros rastreáveis**. A
+classificação publicada contém 156 registros com tipo instrumento,
+24 versões, 16 famílias e 14 dossiês sem tipo explícito. Alguns
+registros podem cobrir o mesmo instrumento por fontes diferentes, a
+exemplo do ERQ. O marco de 200 instrumentos distintos depende da
+reconciliação de edição, títulos, fonte e família. As 100 entradas
+do Open Test Archive foram preservadas.
+
+Os 13 registros novos incluem ATQ padrão e forma curta, T&P,
+cinco instrumentos de desenvolvimento do temperamento, MFQ-2,
+A-DMC, Youth-DMC, Decision Outcome Inventory e o protocolo de
+pensamento criativo do PISA 2022. O ATQ padrão e o T&P receberam
+dossiês individuais. Idade e finalidade de aplicação continuam
+vinculadas à edição. A triagem infantil e escolar amplia o
+catálogo e fica fora da aplicação individual adulta.
+[Diretório Rothbart](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/) · [T&P](https://pubmed.ncbi.nlm.nih.gov/27001022/) · [MFQ-2](https://pubmed.ncbi.nlm.nih.gov/37589704/) · [A-DMC](https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html) · [Youth-DMC](https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html) · [Decision Outcome Inventory](https://sjdm.org/dmidi/Decision_Outcome_Inventory.html) · [PISA](https://www.oecd.org/en/topics/sub-issues/creative-thinking/pisa-2022-creative-thinking.html)
+
+## Reconciliação de linhagens instrumentais
+
+`python3 scripts/skae.py reconcile` reconcilia os 246 registros de
+descoberta e dossiês. Há **205 identidades rastreáveis** pelo critério
+bibliográfico da implementação. São 57 identidades ligadas por decisão
+documental e 148 registros autônomos com identidade provisória.
+Há 20 famílias ou bibliotecas e quatro casos sem identidade resolvida.
+O marco de 200 é superado no catálogo candidato. A confirmação
+individual de todas as identidades provisórias permanece aberta.
+
+Os vínculos usam identificadores estáveis, fonte, classe e edição
+imediatamente relacionada quando identificada. BFI-2-S e BFI-2-XS
+permanecem formas independentes, ligadas à geração BFI-2. Registros
+ERQ em idiomas diferentes preservam a própria versão. Formas IPIP,
+paradigmas Flanker e edições do COPE mantêm seus registros. A revisão
+recusa ciclos, ausência de fonte, pai inexistente e pais de outra
+linhagem. Para títulos normalizados iguais sem evidência de
+correspondência, o sistema registra uma pendência e não funde
+automaticamente as fichas. Direitos, população e propriedades de
+medida não migram de uma forma para outra.
+
+A expansão incluiu instrumentos de motivação, educação, trabalho,
+experiência digital, atividade física e regulação emocional do
+diretório SDT. As páginas dos desenvolvedores comprovam a existência
+da ficha e sua origem. As finalidades dos instrumentos e as condições
+específicas para aplicação permanecem vinculadas à edição.
+[Diretório oficial SDT](https://selfdeterminationtheory.org/questionnaires/)
+
+## Identidades documentadas na integração com o Atlas
+
+O SKAE reúne 247 registros e 209 identidades rastreáveis,
+com 65 documentadas e 144 provisórias. Quatro registros
+provisórios ganharam identidade documental por correspondência
+entre metadados DataCite e o estudo primário. São SSES, GAINS,
+Personal Globe Inventory e Berlin Multi-Facet Personality
+Inventory. O DataCite identifica no depósito a licença de uso
+científico restrito para SSES, CC BY-SA 4.0 para GAINS e PGI
+e CC BY 4.0 para o inventário de Berlim. O alcance desses termos
+por arquivo, idioma, método e uso precisa de revisão.
+[DataCite SSES](https://api.datacite.org/dois/10.23668/psycharchives.22295) · [DataCite GAINS](https://api.datacite.org/dois/10.23668/psycharchives.4589) · [DataCite PGI](https://api.datacite.org/dois/10.23668/psycharchives.4545) · [DataCite Berlim](https://api.datacite.org/dois/10.23668/psycharchives.4434)
+
+Quatro registros IPIP antes sem identidade canônica receberam fichas
+pela documentação oficial. O Mini-IPIP6 de 24 itens, com domínio
+de Honestidade–Humildade, tem identidade própria. As formas VIA-R
+de 24 escalas, Core Strengths de três escalas e a seleção Rasch
+continuam distintas no catálogo. Derivação e semelhança de nomes
+são evidências de linhagem, com equivalência psicométrica ainda
+pendente por edição.
+[Mini-IPIP6](https://ipip.ori.org/MiniIPIP6Table.htm) · [IPIP-VIA-R](https://ipip.ori.org/IPIP-VIA-R_Table.html) · [Core Strengths](https://ipip.ori.org/IPIP-VIA-R-core-strengths_Table.html) · [Rasch VIA](https://ipip.ori.org/RaschVIATable.htm)
+
+O SIRE passa a 22 dossiês. A adaptação brasileira da SSES publicada
+em 2021 foi registrada como tradução com procedência do depósito
+em inglês e estudo de adaptação. O SIRE conserva o delineamento da
+amostra brasileira e as pendências de confiabilidade para o uso
+individual, edição, chave, direitos, modalidade digital e revisão
+profissional. A autorização de aplicação permanece bloqueada.
+[Estudo original](https://doi.org/10.1016/j.appet.2017.10.003) · [Adaptação brasileira](https://doi.org/10.1590/0102-311X00025321)
+
+## Curadoria por implementação, edição e adaptação brasileira
+
+O SKAE tem 249 fichas e 210 identidades rastreáveis. São 99
+documentadas e 111 provisórias. Trinta e três identidades
+provisórias foram reconciliadas com documentação dos mantenedores
+ou com estudo original. O TCI-R adicionou uma identidade, e
+o IMI-Teq Br foi vinculado à linhagem do IMI. A revisão incluiu
+implementações de cognição NIH Toolbox, edições temperamentais
+Rothbart, escalas de autodeterminação, formas do IPIP, tarefas
+de decisão, GACS-24 e a avaliação educacional PISA 2022.
+A idade e a implementação fazem parte da identificação. Uma
+implementação NIH não torna equivalentes as formas homônimas
+de outros protocolos.
+[NIH Toolbox](https://nihtoolbox.org/domain/cognition/) · [Rothbart](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/) · [IMI](https://selfdeterminationtheory.org/intrinsic-motivation-inventory) · [BFAS](https://doi.org/10.1037/0022-3514.93.5.880) · [PISA criatividade](https://doi.org/10.1787/471ae22e-en)
+
+O SIRE tem 24 dossiês. As duas fichas novas identificam o TCI-R
+de Gonçalves e Cloninger e o IMI-Teq Br de Nunes e Darin. A
+amostra de conveniência e a exceção da faceta NS1 permanecem no
+dossiê TCI-R. A ficha IMI limita o contexto a tarefas de
+produtos interativos e distingue a licença do artigo dos
+direitos sobre a edição e sua incorporação em software. O
+TPAE acompanha as duas adaptações em curadoria. O pacote IPIP e
+as formas bloqueadas continuam sujeitos aos mesmos critérios
+de aplicação.
+[TCI-R brasileiro](https://doi.org/10.1016/j.jad.2009.11.007) · [IMI-Teq Br](https://doi.org/10.5753/jbcs.2024.4305)
