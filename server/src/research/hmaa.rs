@@ -250,6 +250,30 @@ pub struct Index {
 struct ScientificCounts {
     catalogued: usize,
     operationalized: usize,
+    with_activity: usize,
+    with_experiment: usize,
+    with_automated_experiment: usize,
+    documented_psychometrics: usize,
+}
+
+fn methods_in(scope: Option<&str>) -> BTreeMap<Method, usize> {
+    let mut methods = BTreeMap::<_, BTreeSet<_>>::new();
+    for item in ACTIVITIES.iter() {
+        let Some(protocol) = &item.protocol else {
+            continue;
+        };
+        if scope.is_some_and(|scope| !INDEX.belongs(protocol.atlas_node, scope)) {
+            continue;
+        }
+        methods
+            .entry(item.method)
+            .or_default()
+            .insert(protocol.atlas_node);
+    }
+    methods
+        .into_iter()
+        .map(|(method, indicators)| (method, indicators.len()))
+        .collect()
 }
 
 pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -257,7 +281,7 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
     let records = classification["nodes"]
         .as_object()
         .expect("fichas de classificação");
-    let operationalized: BTreeSet<_> = ONTOLOGY["relations"]
+    let operational_edges: Vec<_> = ONTOLOGY["relations"]
         .as_array()
         .expect("relações no Atlas")
         .iter()
@@ -269,8 +293,33 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
                         == pointer["version"].as_i64()
                 })
         })
-        .filter_map(|edge| edge["to"]["id"].as_str())
+        .filter_map(|edge| Some((edge["from"]["id"].as_str()?, edge["to"]["id"].as_str()?)))
         .collect();
+    let operationalized: BTreeSet<_> = operational_edges
+        .iter()
+        .map(|&(_, construct)| construct)
+        .collect();
+    let protocol_coverage = |eligible: fn(&Activity, &Protocol) -> bool| {
+        let targets: BTreeSet<_> = ACTIVITIES
+            .iter()
+            .filter_map(|activity| {
+                let protocol = activity.protocol.as_ref()?;
+                (eligible(activity, protocol) && INDEX.revision(protocol.atlas_node).is_some())
+                    .then_some(protocol.atlas_node)
+            })
+            .collect();
+        operational_edges
+            .iter()
+            .filter(|(indicator, _)| targets.contains(indicator))
+            .map(|&(_, construct)| construct)
+            .chain(targets.iter().copied())
+            .collect::<BTreeSet<_>>()
+    };
+    let covered = protocol_coverage(|_, _| true);
+    let experiments =
+        protocol_coverage(|activity, _| activity.eligibility == "experimento_original_descritivo");
+    let automated = protocol_coverage(|_, protocol| protocol.execution.experiment.is_some());
+    let studied: BTreeSet<_> = super::curation::studied_constructs().collect();
     let count = |scope: Option<&str>| {
         let mut summary = BTreeMap::<&str, ScientificCounts>::new();
         for (id, record) in records {
@@ -281,6 +330,10 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
             let cell = summary.entry(class).or_default();
             cell.catalogued += 1;
             cell.operationalized += usize::from(operationalized.contains(id.as_str()));
+            cell.with_activity += usize::from(covered.contains(id.as_str()));
+            cell.with_experiment += usize::from(experiments.contains(id.as_str()));
+            cell.with_automated_experiment += usize::from(automated.contains(id.as_str()));
+            cell.documented_psychometrics += usize::from(studied.contains(id.as_str()));
         }
         summary
     };
@@ -290,7 +343,12 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
         .filter(|scope| scope.kind == "macrodominio")
         .map(|scope| (scope.id, count(Some(scope.id))))
         .collect();
+    let method_macros: BTreeMap<_, _> = macros
+        .keys()
+        .map(|&scope| (scope, methods_in(Some(scope))))
+        .collect();
     serde_json::json!({
+        "method_coverage": {"all": methods_in(None), "macros": method_macros},
         "version": classification["version"], "ontology_release": classification["ontology_release"],
         "labels": classification["labels"], "all": count(None), "macros": macros,
     })

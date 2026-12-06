@@ -153,3 +153,31 @@ O incremento acrescenta a visão geral da investigação, biblioteca e históric
 ### Experiência móvel e confiabilidade condicional
 
 A alpha móvel libera o topo para o plano e move os atalhos principais para uma barra inferior, com as áreas avançadas sob demanda. O catálogo amplia confiança organizacional e medidas de prática, retenção e transferência. A avaliação sintética de CAT e MCAT estratifica a cobertura e inclui sensibilidade pareada a priors e incerteza de itens. A abstenção permanece aplicável. [Relatório desta etapa](experiencia-movel-alpha.md)
+
+### Expansão com referência alpha estável
+
+Atlas 0.22.0, guias de observação situada, 60 protocolos, comparação
+independente de caudas sintéticas e verificação da identidade de 44
+depósitos. Metas intermediárias de 250 subdomínios, 1.200 características,
+500 indicadores e 75 protocolos. O marco de 200 identidades instrumentais
+documentadas foi alcançado no catálogo bibliográfico. As metas finais
+continuam definidas como metas de catalogação e engenharia.
+[Operação, resultados e decisões de curadoria](expansao-cientifica-alpha.md)
+
+### Modelagem cognitiva dinâmica e prontidão instrumental
+
+Atlas 0.23.0, 75 protocolos em cinco níveis, sete tarefas originais
+automatizadas e comparação temporal de aprendizagem estacionária,
+dinâmica e por erro de previsão. A operação mantém o SHA do PR #27
+como referência estável. A expansão do SKAE segue para 300 e 400
+identidades distintas e rastreáveis. Os números são metas de catálogo.
+[Resultados e decisões documentais](modelagem-cognitiva-dinamica.md)
+
+### Cobertura operacional e confiabilidade
+
+Atlas 0.24.0, auditoria por macrodomínio e classe, 97 protocolos e
+comparações sob mudança de regime e erro de transferência. Os próximos
+marcos de 600 elementos com indicador, 250 com atividade e 500
+indicadores permanecem no plano. O proprietário tem uma fila explícita
+de decisões de direitos, edição, evidência, modalidade e enquadramento.
+[Auditoria e resultados](cobertura-operacional.md) · [Decisões para a bateria](../HUMAN_ACTION_REQUIRED.md)

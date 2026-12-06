@@ -331,6 +331,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
+  const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
   const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
   const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
@@ -353,7 +354,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>
-        <p>A contagem localiza elementos no catálogo. Uma classe de atividade descreve episódios, sem representar uma dimensão psicológica.</p>
+        <p>O catálogo conta conceitos, vínculos operacionais, atividades, experimentos e estudos documentados em colunas lógicas distintas. Uma classe de atividade descreve episódios.</p>
         <div className="digital-fields">
           <label>Macrodomínio da cobertura<select value={coverageScope} onChange={(event) => setCoverageScope(event.target.value)}>
             <option value="">Todos os macrodomínios (nós distintos)</option>
@@ -362,8 +363,12 @@ function Atlas({ foundation }: { foundation: Foundation }) {
         </div>
         <dl>{Object.entries(classCounts).map(([name, counts]) => <div key={name}>
           <dt>{coverage.labels[name]}</dt>
-          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
+          <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador ligado · {counts.with_activity} com atividade · {counts.with_experiment} com experimento ({counts.with_automated_experiment} automatizado) · {counts.documented_psychometrics} com evidência de validade confirmada no SIRE</dd>
         </div>)}</dl>
+        <h3>Indicadores vinculados a protocolos por método</h3>
+        <p className="muted">Cada indicador conta uma vez no método. A ligação indica uma atividade disponível para investigação descritiva.</p>
+        <dl>{Object.entries({ reflexao: 'Autorreflexão', observacao: 'Observação e experimentos', estudo: 'Estudo' }).map(([id, label]) =>
+          <div key={id}><dt>{label}</dt><dd>{methodCounts[id] ?? 0}</dd></div>)}</dl>
       </details>
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.21.0",
+  "release": "0.24.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -19164,6 +19164,1841 @@
         "mayer-davis-schoorman-1995"
       ],
       "operationalization": "Registrar compromisso, prazo, desfecho e oportunidade de observação. Separar cumprimento, descumprimento e desfecho desconhecido."
+    },
+    {
+      "id": "luhmann-caracteristicas-eventos",
+      "kind": "subdominio",
+      "label": "Características percebidas de transições de vida",
+      "definition": "Taxonomia de julgamentos situados sobre eventos de vida marcantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "luhmann-valencia",
+      "kind": "faceta",
+      "label": "Valência percebida do evento",
+      "definition": "Avaliação de quão favorável ou desfavorável a transição parece à pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-valencia",
+      "kind": "indicador",
+      "label": "Avaliação em palavras próprias",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Anotar a avaliação e a circunstância a que ela se refere."
+    },
+    {
+      "id": "luhmann-impacto",
+      "kind": "faceta",
+      "label": "Impacto percebido do evento",
+      "definition": "Alcance de consequências que a pessoa atribui ao evento em sua vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-impacto",
+      "kind": "indicador",
+      "label": "Consequência citada",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar uma consequência situada e marcar se foi observada ou esperada."
+    },
+    {
+      "id": "luhmann-previsibilidade",
+      "kind": "faceta",
+      "label": "Previsibilidade percebida do evento",
+      "definition": "Quanto a ocorrência parecia previsível antes de acontecer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-previsibilidade",
+      "kind": "indicador",
+      "label": "Pista disponível antes do evento",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar uma pista e se ela era conhecida antes da ocorrência."
+    },
+    {
+      "id": "luhmann-desafio",
+      "kind": "faceta",
+      "label": "Desafio percebido no evento",
+      "definition": "Exigências que a pessoa entende ter enfrentado durante o evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-desafio",
+      "kind": "indicador",
+      "label": "Demanda e recurso citados",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Anotar uma exigência e um recurso que esteve disponível ou faltou."
+    },
+    {
+      "id": "luhmann-significado-emocional",
+      "kind": "faceta",
+      "label": "Significado emocional do evento",
+      "definition": "Importância emocional que a pessoa atribui à ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-significado-emocional",
+      "kind": "indicador",
+      "label": "Razão declarada de importância emocional",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar a razão declarada, sem exigir a descrição de episódios sensíveis."
+    },
+    {
+      "id": "luhmann-mudanca-visao",
+      "kind": "faceta",
+      "label": "Mudança percebida na visão de mundo",
+      "definition": "Revisão de pressupostos ou expectativas que a pessoa vincula ao evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-mudanca-visao",
+      "kind": "indicador",
+      "label": "Revisão declarada de uma expectativa",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar a expectativa anterior e a atual com suas respectivas datas ou origem retrospectiva."
+    },
+    {
+      "id": "luhmann-posicao-social",
+      "kind": "faceta",
+      "label": "Mudança percebida de posição social",
+      "definition": "Alteração percebida no papel, reconhecimento ou posição em um grupo após o evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-posicao-social",
+      "kind": "indicador",
+      "label": "Mudança relatada de papel social",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar o papel antes e depois e, quando houver, um documento próprio que situe a mudança."
+    },
+    {
+      "id": "luhmann-controle-externo",
+      "kind": "faceta",
+      "label": "Controle externo percebido no evento",
+      "definition": "Grau em que circunstâncias ou agentes externos parecem ter determinado o curso do evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-controle-externo",
+      "kind": "indicador",
+      "label": "Condição externa mencionada",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar a condição concreta e a ação que a pessoa declarou estar disponível."
+    },
+    {
+      "id": "luhmann-extraordinariedade",
+      "kind": "faceta",
+      "label": "Extraordinariedade percebida do evento",
+      "definition": "Quanto o evento parece destoar do repertório de experiências esperadas pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-extraordinariedade",
+      "kind": "indicador",
+      "label": "Comparação com experiência usual",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar o grupo de experiências usado como comparação e o aspecto incomum."
+    },
+    {
+      "id": "haehner-reavaliacao",
+      "kind": "subdominio",
+      "label": "Reavaliação de evento de vida",
+      "definition": "Registros repetidos sobre o mesmo acontecimento em datas distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "id": "haehner-caracteristica-repetida",
+      "kind": "construto",
+      "label": "Mudança na avaliação de uma mesma transição",
+      "definition": "Diferença de apreciação entre ocasiões para o mesmo evento e o mesmo aspecto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "id": "hirs28-avaliacao-pareada",
+      "kind": "indicador",
+      "label": "Descrições datadas do mesmo aspecto de um evento",
+      "definition": "Par de relatos contemporâneos a ocasiões distintas sobre uma mesma transição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ],
+      "operationalization": "Conservar o enunciado e a referência ao evento, a data de cada resposta e o intervalo. Marcar pares sem correspondência."
+    },
+    {
+      "id": "flavell-monitoramento",
+      "kind": "subdominio",
+      "label": "Monitoramento da compreensão",
+      "definition": "Estrutura conceitual que distingue conhecimento, experiência, metas e ações no monitoramento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "flavell-conhecimento",
+      "kind": "construto",
+      "label": "Conhecimento metacognitivo em uma tarefa",
+      "definition": "Crenças sobre pessoa, tarefa e estratégias que podem orientar o próprio desempenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-conhecimento",
+      "kind": "indicador",
+      "label": "Crença registrada antes de tentar",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Identificar uma crença antes da tentativa e as condições em que se espera que se aplique."
+    },
+    {
+      "id": "flavell-experiencia",
+      "kind": "construto",
+      "label": "Experiência metacognitiva durante uma tarefa",
+      "definition": "Impressão consciente sobre o andamento de uma operação cognitiva, como perceber dificuldade de compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-experiencia",
+      "kind": "indicador",
+      "label": "Impressão registrada durante uma pausa",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Anotar a passagem, a impressão e o momento antes de consultar outra fonte."
+    },
+    {
+      "id": "flavell-meta",
+      "kind": "construto",
+      "label": "Meta cognitiva declarada",
+      "definition": "Resultado pretendido que organiza o que a pessoa procura entender ou resolver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-meta",
+      "kind": "indicador",
+      "label": "Meta registrada antes da tarefa",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Anotar o que pretende conseguir e o exemplo que usará para verificar, sem mudar a meta após consultar."
+    },
+    {
+      "id": "flavell-acao",
+      "kind": "construto",
+      "label": "Ação de monitoramento durante uma tarefa",
+      "definition": "Operação realizada para conferir, revisar ou ajustar a própria compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-acao",
+      "kind": "indicador",
+      "label": "Verificação executada em uma passagem",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Guardar a ação específica e a evidência consultada, incluindo checagens sem resultado."
+    },
+    {
+      "id": "navon-estrutura-visual",
+      "kind": "subdominio",
+      "label": "Níveis de organização visual",
+      "definition": "Distinção entre informação sobre a configuração global e sobre seus elementos locais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "navon-global",
+      "kind": "construto",
+      "label": "Identificação da configuração global",
+      "definition": "Reconhecer a organização do estímulo em escala de conjunto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "hirs28-visual-global",
+      "kind": "indicador",
+      "label": "Correspondência com a regra da configuração",
+      "definition": "Resposta a uma figura original em condição de instrução declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ],
+      "operationalization": "Conservar a forma do contorno e a resposta dada após a instrução de observar o todo."
+    },
+    {
+      "id": "navon-local",
+      "kind": "construto",
+      "label": "Identificação de elementos locais",
+      "definition": "Reconhecer os elementos menores que compõem a figura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "hirs28-visual-local",
+      "kind": "indicador",
+      "label": "Correspondência com a regra dos elementos",
+      "definition": "Resposta a uma figura original em condição de instrução declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ],
+      "operationalization": "Conservar os elementos menores visíveis e a resposta dada após a instrução de observar as partes."
+    },
+    {
+      "id": "hirs28-moral-cuidado",
+      "kind": "indicador",
+      "label": "Justificativa sobre prevenção de dano",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-igualdade",
+      "kind": "indicador",
+      "label": "Justificativa sobre distribuição igual",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-proporcionalidade",
+      "kind": "indicador",
+      "label": "Justificativa sobre contribuição e retorno",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-lealdade",
+      "kind": "indicador",
+      "label": "Justificativa sobre compromisso com grupo",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-autoridade",
+      "kind": "indicador",
+      "label": "Justificativa sobre papel de autoridade",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-pureza",
+      "kind": "indicador",
+      "label": "Justificativa sobre regra simbólica",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "wolfe-busca-visual",
+      "kind": "subdominio",
+      "label": "Busca visual guiada",
+      "definition": "Modelo de seleção de informação visual para localizar alvos em cenas ou arranjos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "wolfe-busca-objetivo",
+      "kind": "construto",
+      "label": "Guiamento pela propriedade do alvo",
+      "definition": "Priorização deliberada de características relevantes ao que se procura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-objetivo",
+      "kind": "indicador",
+      "label": "Resposta sob propriedade-alvo explícita",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Guardar a instrução, o alvo, as opções e o instante da observação."
+    },
+    {
+      "id": "wolfe-busca-saliencia",
+      "kind": "construto",
+      "label": "Saliência relativa do estímulo",
+      "definition": "Destaque de um elemento em comparação às características de sua vizinhança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-saliencia",
+      "kind": "indicador",
+      "label": "Resposta quando muda o contraste local",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Conservar o arranjo e a mudança de contraste, mantendo a tarefa e o alvo constantes."
+    },
+    {
+      "id": "wolfe-busca-historico",
+      "kind": "construto",
+      "label": "Histórico recente de seleção",
+      "definition": "Influência da seleção anterior sobre os elementos priorizados em uma nova busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-historico",
+      "kind": "indicador",
+      "label": "Repetição da propriedade-alvo entre ocasiões",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Anotar a propriedade usada nas duas buscas e conservar a ordem das respostas."
+    },
+    {
+      "id": "wolfe-busca-recompensa",
+      "kind": "construto",
+      "label": "Histórico de recompensa na busca",
+      "definition": "Influência de recompensas anteriores na seleção de características ou localizações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-recompensa",
+      "kind": "indicador",
+      "label": "Retorno associado a uma escolha de busca",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Guardar a associação apresentada e a escolha posterior; conservar ensaios sem retorno."
+    },
+    {
+      "id": "wolfe-busca-cena",
+      "kind": "construto",
+      "label": "Restrição de busca pela estrutura da cena",
+      "definition": "Uso do conhecimento sobre onde objetos costumam aparecer em um contexto visual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-cena",
+      "kind": "indicador",
+      "label": "Região esperada antes da busca",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Registrar expectativa de localização antes de iniciar e região em que o objeto foi encontrado."
+    },
+    {
+      "id": "wolfe-busca-conjunto",
+      "kind": "construto",
+      "label": "Sensibilidade ao tamanho do conjunto de busca",
+      "definition": "Dependência observada entre quantidade de elementos examináveis e respostas em condições especificadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-alvo",
+      "kind": "indicador",
+      "label": "Resposta à presença do alvo por tamanho do conjunto",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Registrar quantidade de símbolos, alvo presente ou ausente, escolha, omissão e latência de software."
+    },
+    {
+      "id": "cerq-repertorio-cognitivo",
+      "kind": "subdominio",
+      "label": "Estratégias cognitivas após eventos negativos",
+      "definition": "Taxonomia de estratégias cognitivas descritas pelo CERQ após experiências adversas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "cerq-autoculpa",
+      "kind": "faceta",
+      "label": "Autoculpabilização no CERQ",
+      "definition": "Atribuição a si da responsabilidade por um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-autoculpa",
+      "kind": "indicador",
+      "label": "Responsabilidade atribuída a si",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-aceitacao",
+      "kind": "faceta",
+      "label": "Aceitação no CERQ",
+      "definition": "Reconhecimento da situação vivida como algo que aconteceu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-aceitacao",
+      "kind": "indicador",
+      "label": "Aspecto da situação reconhecido",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-ruminacao",
+      "kind": "faceta",
+      "label": "Ruminação no CERQ",
+      "definition": "Retorno repetido a pensamentos e sentimentos associados ao evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-ruminacao",
+      "kind": "indicador",
+      "label": "Retornos relatados ao mesmo tema",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-foco-positivo",
+      "kind": "faceta",
+      "label": "Redirecionamento a conteúdo positivo",
+      "definition": "Mudança de foco do evento para uma lembrança ou atividade mental agradável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-foco-positivo",
+      "kind": "indicador",
+      "label": "Mudança relatada no foco mental",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-planejamento",
+      "kind": "faceta",
+      "label": "Foco no planejamento após o evento",
+      "definition": "Pensar em ações e etapas possíveis diante da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-planejamento",
+      "kind": "indicador",
+      "label": "Próxima etapa imaginada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-reavaliacao",
+      "kind": "faceta",
+      "label": "Reavaliação positiva no CERQ",
+      "definition": "Construção de um possível sentido positivo em relação ao acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-reavaliacao",
+      "kind": "indicador",
+      "label": "Nova interpretação relatada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-perspectiva",
+      "kind": "faceta",
+      "label": "Colocar em perspectiva no CERQ",
+      "definition": "Considerar a gravidade relativa do evento por comparação a outro ponto de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-perspectiva",
+      "kind": "indicador",
+      "label": "Ponto de comparação declarado",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-catastrofizacao",
+      "kind": "faceta",
+      "label": "Catastrofização no CERQ",
+      "definition": "Representação intensa da gravidade ou das consequências negativas percebidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-catastrofizacao",
+      "kind": "indicador",
+      "label": "Pior consequência que a pessoa imaginou",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-culpa-outros",
+      "kind": "faceta",
+      "label": "Culpabilização de outras pessoas no CERQ",
+      "definition": "Atribuição de responsabilidade pelo ocorrido a outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-culpa-outros",
+      "kind": "indicador",
+      "label": "Responsabilidade atribuída a outra parte",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "gdms-estilos-decisao",
+      "kind": "subdominio",
+      "label": "Estilos gerais de tomada de decisão",
+      "definition": "Taxonomia de abordagens habituais consideradas na elaboração do GDMS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "gdms-racional",
+      "kind": "faceta",
+      "label": "Estilo racional no GDMS",
+      "definition": "Busca sistemática de informação e consideração explícita de opções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-racional",
+      "kind": "indicador",
+      "label": "Critério usado para comparar opções",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-intuitivo",
+      "kind": "faceta",
+      "label": "Estilo intuitivo no GDMS",
+      "definition": "Recurso a impressões ou sensações imediatas ao decidir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-intuitivo",
+      "kind": "indicador",
+      "label": "Impressão inicial declarada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-dependente",
+      "kind": "faceta",
+      "label": "Estilo dependente no GDMS",
+      "definition": "Recurso a orientação ou conselho de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-dependente",
+      "kind": "indicador",
+      "label": "Conselho procurado para uma escolha",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-evitativo",
+      "kind": "faceta",
+      "label": "Estilo evitativo no GDMS",
+      "definition": "Adiamento ou esquiva ao enfrentar a decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-evitativo",
+      "kind": "indicador",
+      "label": "Adiamento relatado e prazo associado",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-espontaneo",
+      "kind": "faceta",
+      "label": "Estilo espontâneo no GDMS",
+      "definition": "Preferência por fechar uma decisão com rapidez.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-espontaneo",
+      "kind": "indicador",
+      "label": "Prazo desejado para encerrar a escolha",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "dospert-contextos",
+      "kind": "subdominio",
+      "label": "Domínios de risco no DOSPERT",
+      "definition": "Taxonomia de contextos de decisão na forma adulta revisada de risco específico por domínio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "dospert-etico",
+      "kind": "faceta",
+      "label": "Risco em decisões éticas",
+      "definition": "Escolhas cujas consequências podem envolver uma regra ética ou obrigação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-etico",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto ético",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-financeiro",
+      "kind": "faceta",
+      "label": "Risco em decisões financeiras",
+      "definition": "Escolhas com consequências monetárias incertas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-financeiro",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto financeiro",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-saude",
+      "kind": "faceta",
+      "label": "Risco em saúde e segurança",
+      "definition": "Escolhas com possíveis consequências para saúde ou segurança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-saude",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto de saúde e segurança",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-recreativo",
+      "kind": "faceta",
+      "label": "Risco em atividades recreativas",
+      "definition": "Escolhas com consequências incertas em atividades de lazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-recreativo",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto recreativo",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-social",
+      "kind": "faceta",
+      "label": "Risco em situações sociais",
+      "definition": "Escolhas com possíveis consequências interacionais ou reputacionais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-social",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto social",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "yonelinas-reconhecimento",
+      "kind": "subdominio",
+      "label": "Processos no reconhecimento episódico",
+      "definition": "Distinção teórica entre recuperação de detalhes e sensação de familiaridade na identificação de material previamente apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-recolhimento",
+      "kind": "construto",
+      "label": "Recordação contextual no reconhecimento",
+      "definition": "Recuperação de detalhes sobre o encontro anterior com o estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-familiaridade",
+      "kind": "construto",
+      "label": "Familiaridade no reconhecimento",
+      "definition": "Sensação de encontro anterior que pode ocorrer sem recuperar detalhes do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "yonelinas-reconhecimento-verbal",
+      "kind": "construto",
+      "label": "Reconhecimento de material verbal apresentado",
+      "definition": "Classificação de um estímulo verbal como encontrado anteriormente sob condições de apresentação declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "id": "einstein-prospectiva-evento",
+      "kind": "subdominio",
+      "label": "Memória prospectiva baseada em eventos",
+      "definition": "Execução de uma intenção adiada diante de evento especificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-intencao-evento",
+      "kind": "construto",
+      "label": "Recuperação de intenção diante de pista de evento",
+      "definition": "Retomar conteúdo de uma intenção quando ocorre a pista associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-acao-evento",
+      "kind": "construto",
+      "label": "Execução de ação prevista após evento",
+      "definition": "Realizar uma ação pretendida quando ocorre a condição previamente definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "id": "einstein-prospectiva-tempo",
+      "kind": "subdominio",
+      "label": "Memória prospectiva baseada em tempo",
+      "definition": "Execução de uma intenção adiada em momento ou intervalo definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "einstein-intencao-tempo",
+      "kind": "construto",
+      "label": "Recuperação de intenção na ocasião temporal",
+      "definition": "Retomar o que se pretendia fazer no horário ou intervalo previsto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "einstein-pista-tempo",
+      "kind": "construto",
+      "label": "Monitoramento temporal em uma intenção futura",
+      "definition": "Verificar o tempo em relação à oportunidade de realizar a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "id": "johnson-monitoramento-fonte",
+      "kind": "subdominio",
+      "label": "Monitoramento da fonte de lembranças",
+      "definition": "Processos de atribuição da origem de lembranças e informações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-fonte-externa",
+      "kind": "construto",
+      "label": "Discriminação entre fontes externas",
+      "definition": "Distinguir fontes externas de episódios ou informações recordados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-fonte-interna",
+      "kind": "construto",
+      "label": "Discriminação entre origens internas",
+      "definition": "Distinguir origens mentais de conteúdo, como atos de imaginar em ocasiões diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "johnson-monitoramento-realidade",
+      "kind": "construto",
+      "label": "Memória de origem percebida ou imaginada",
+      "definition": "Atribuir uma informação a uma experiência percebida ou a uma geração interna.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "id": "hirs30-reconhecimento-verbal",
+      "kind": "indicador",
+      "label": "Resposta à palavra pela presença no par",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Registrar par, categoria, palavra apresentada para reconhecimento, resposta, omissão e confiança por tentativa."
+    },
+    {
+      "id": "hirs30-atualizacao-execucao",
+      "kind": "indicador",
+      "label": "Correspondência com valor mantido ou atualizado",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Apresentar dois valores. Conservar a operação de atualização ou a instrução de manutenção, o valor consultado, a resposta e as omissões."
+    },
+    {
+      "id": "hirs30-troca-execucao",
+      "kind": "indicador",
+      "label": "Correspondência com pista em repetição ou troca",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Conservar regra anterior e atual, número apresentado, resposta, omissão, janela de resposta e duração de software."
+    },
+    {
+      "id": "hirs30-monitoramento-sequencial",
+      "kind": "indicador",
+      "label": "Resposta à presença do alvo por janela de observação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Registrar os dígitos exibidos, o número de apresentações, a duração total de software e a presença declarada do alvo."
+    },
+    {
+      "id": "hirs30-evento-pista",
+      "kind": "indicador",
+      "label": "Lembrança declarada quando apareceu a pista",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Anotar a intenção e a pista antes do episódio. Depois registrar se houve oportunidade e se a intenção veio à mente."
+    },
+    {
+      "id": "hirs30-evento-execucao",
+      "kind": "indicador",
+      "label": "Ação observada depois da pista",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Guardar ação planejada, presença da pista e ação efetivamente realizada. Separar a falta de oportunidade da ação omitida."
+    },
+    {
+      "id": "hirs30-tempo-ocasiao",
+      "kind": "indicador",
+      "label": "Ação relatada na janela previamente escolhida",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ],
+      "operationalization": "Guardar horário previsto, horário observado, margem e ajuda disponível, com mesma zona horária."
+    },
+    {
+      "id": "hirs30-tempo-consultas",
+      "kind": "indicador",
+      "label": "Consultas ao relógio durante espera declarada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ],
+      "operationalization": "Anotar quais consultas foram registradas no momento ou relembradas depois e se havia aviso automático."
+    },
+    {
+      "id": "hirs30-fonte-externa",
+      "kind": "indicador",
+      "label": "Fonte externa indicada antes da conferência",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Guardar o trecho em palavras próprias, a fonte atribuída e o resultado da conferência independente."
+    },
+    {
+      "id": "hirs30-fonte-mental",
+      "kind": "indicador",
+      "label": "Distinção relatada entre observar e imaginar",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Distinguir a geração própria de informação, a observação direta e casos em que a origem ficou incerta."
+    },
+    {
+      "id": "hirs30-detalhe-contextual",
+      "kind": "indicador",
+      "label": "Detalhe contextual declarado em reconhecimento",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Anotar a resposta de reconhecimento e o detalhe contextual relatado, indicando se houve consulta."
+    },
+    {
+      "id": "hirs30-retorno-previsto",
+      "kind": "indicador",
+      "label": "Retorno antecipado antes de decisão",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sutton-barto-2018"
+      ],
+      "operationalization": "Anotar a descrição do retorno esperado antes da escolha. Preservar separadamente o que ocorreu."
+    },
+    {
+      "id": "hirs30-inicio-projeto",
+      "kind": "indicador",
+      "label": "Ação inicial verificável de um projeto pessoal",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "little-projetos-1983"
+      ],
+      "operationalization": "Identificar a primeira ação concluída e o momento em relação à intenção declarada."
+    },
+    {
+      "id": "hirs30-fim-projeto",
+      "kind": "indicador",
+      "label": "Critério descrito para encerrar um projeto",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "little-projetos-1983"
+      ],
+      "operationalization": "Registrar a condição original de encerramento e o estado constatado no relato, distinguindo abandono e conclusão."
+    },
+    {
+      "id": "hirs30-proposta-criterio",
+      "kind": "indicador",
+      "label": "Correspondência declarada da proposta com a restrição",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Registrar um critério antes de elaborar e guardar versões que atendem ou não a ele, com justificativa."
+    },
+    {
+      "id": "hirs30-elementos-combinados",
+      "kind": "indicador",
+      "label": "Elementos de partida combinados em proposta",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Guardar componentes antes da combinação e identificar o que foi preservado ou alterado."
+    },
+    {
+      "id": "hirs30-organizacao-antes",
+      "kind": "indicador",
+      "label": "Preparação observada antes de atividade marcada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Registrar o material reunido, momento em relação à atividade e condição que motivou o preparo."
+    },
+    {
+      "id": "hirs30-ativacao-episodio",
+      "kind": "indicador",
+      "label": "Primeira ação observada em tarefa que exigiu iniciativa",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Conservar o momento em que a tarefa ficou disponível e a primeira ação. Anotar espera por recursos separadamente."
+    },
+    {
+      "id": "hirs30-previsao-de-si",
+      "kind": "indicador",
+      "label": "Comparação entre previsão própria e execução observada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar a previsão em palavras próprias antes da atividade e o que ocorreu na sessão, com incerteza em campos separados."
+    },
+    {
+      "id": "hirs30-palavra-contexto",
+      "kind": "indicador",
+      "label": "Interpretação de palavra em dois contextos próprios",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar a mesma palavra em dois exemplos autorais e a interpretação justificada em cada caso."
+    },
+    {
+      "id": "hirs30-colaboracao-perspectiva",
+      "kind": "indicador",
+      "label": "Perspectiva de outra parte descrita e conferida",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Registrar pistas disponíveis, uma interpretação inicial e a confirmação ou revisão declarada, evitando identidades de terceiros."
+    },
+    {
+      "id": "hirs30-recurso-ambiente",
+      "kind": "indicador",
+      "label": "Recurso ambiental disponível para uma atividade planejada",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "whoqol-dominios"
+      ],
+      "operationalization": "Descrever recurso concreto, acesso observado, barreira e data de observação."
+    },
+    {
+      "id": "hirs30-familiaridade-relatada",
+      "kind": "indicador",
+      "label": "Familiaridade declarada sem detalhe contextual",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ],
+      "operationalization": "Registrar resposta e, quando a pessoa disser lembrar, se trouxe uma pista contextual específica."
+    },
+    {
+      "id": "hirs30-origem-interna",
+      "kind": "indicador",
+      "label": "Distinção relatada entre duas origens imaginadas",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Comparar duas ocasiões de elaboração mental sem recorrer a fatos de terceiros; conservar atribuição e insegurança."
+    },
+    {
+      "id": "hirs30-manutencao",
+      "kind": "indicador",
+      "label": "Valor preservado na condição de manutenção",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar valores apresentados, valor consultado, exposição, resposta e omissão nas tentativas sem alteração."
+    },
+    {
+      "id": "hirs30-interferencia-memoria",
+      "kind": "indicador",
+      "label": "Respostas sobre o valor anterior após entrada concorrente",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Anotar valor anterior, entrada nova e se a resposta descreve o valor antigo, o atualizado ou outro."
+    },
+    {
+      "id": "hirs30-pausa-antes-acao",
+      "kind": "indicador",
+      "label": "Pausa voluntária antes de uma ação disponível",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Anotar possibilidade de agir, começo da pausa, ação efetiva e motivo relatado. Separar falta de oportunidade."
+    },
+    {
+      "id": "hirs30-falsa-confianca",
+      "kind": "indicador",
+      "label": "Frequência de confiança alta nas respostas declaradas",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Contar respostas de confiança alta e manter o denominador de respostas que tiveram confiança registrada por condição."
+    },
+    {
+      "id": "hirs30-confianca-acerto",
+      "kind": "indicador",
+      "label": "Tabela observada de confiança por resultado",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Contar níveis de confiança entre acertos e erros, preservando omissões e ausência de declaração em separado."
+    },
+    {
+      "id": "hirs30-gatilho-contextual",
+      "kind": "indicador",
+      "label": "Pista que precedeu uma correção em andamento",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "braver-controle-2012"
+      ],
+      "operationalization": "Registrar condição imediatamente anterior à correção e a ação corrigida."
+    },
+    {
+      "id": "hirs30-rosto-distinguir",
+      "kind": "indicador",
+      "label": "Descrição textual de sinal facial exibido com permissão",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar a expressão descrita e distinguir traço visível de emoção atribuída."
+    },
+    {
+      "id": "hirs30-sinal-nao-facial",
+      "kind": "indicador",
+      "label": "Pista de gesto descrita numa interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar gesto observado e o significado que a pessoa atribuiu, sem identificar outras pessoas."
+    },
+    {
+      "id": "hirs30-agencia-proposta",
+      "kind": "indicador",
+      "label": "Proposta ou iniciativa descrita em interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ],
+      "operationalization": "Guardar a iniciativa, quem tinha oportunidade de falar e desfecho observável sem inferir disposições."
+    },
+    {
+      "id": "hirs30-comunhao-apoio",
+      "kind": "indicador",
+      "label": "Ação de apoio oferecida em interação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ],
+      "operationalization": "Registrar a ação, ocasião e resposta observável, sem deduzir emoção de outra pessoa."
+    },
+    {
+      "id": "hirs30-explicacao-contexto",
+      "kind": "indicador",
+      "label": "Ligação autobiográfica declarada entre um episódio e uma interpretação",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Guardar a descrição do episódio e a interpretação em campos separados, com data e fonte."
+    },
+    {
+      "id": "hirs30-criterio-hipotese",
+      "kind": "indicador",
+      "label": "Caso descrito como possível contraexemplo",
+      "definition": "Observação candidata delimitada pelas condições e pelo método declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ],
+      "operationalization": "Registrar regra, caso escolhido e condição que poderia refutá-la."
     }
   ],
   "relations": [
@@ -42490,6 +44325,2080 @@
       "source_ids": [
         "mayer-davis-schoorman-1995"
       ]
+    },
+    {
+      "from": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-50",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-negatividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luhmann-eventos-2021",
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-impacto",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-previsibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-previsibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-previsibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-desafio",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-desafio",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-desafio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-significado-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-significado-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-significado-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-mudanca-visao",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-mudanca-visao",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-mudanca-visao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-posicao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-posicao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-posicao-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-controle-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-controle-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-controle-externo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-extraordinariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-extraordinariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-extraordinariedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "haehner-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-50",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "haehner-caracteristica-repetida",
+        "version": 1
+      },
+      "to": {
+        "id": "haehner-reavaliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-avaliacao-pareada",
+        "version": 1
+      },
+      "to": {
+        "id": "haehner-caracteristica-repetida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-experiencia",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-experiencia",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-experiencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-meta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-global",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-visual-global",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-global",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-local",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-visual-local",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-local",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-cuidado",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-cuidado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-igualdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-igualdade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-proporcionalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-proporcionalidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-lealdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-lealdade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-autoridade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-autoridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-pureza",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-pureza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-objetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-objetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-objetivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-saliencia",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-saliencia",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-saliencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-historico",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-historico",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-historico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-cena",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-conjunto",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-alvo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-conjunto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-autoculpa",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-autoculpa",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-autoculpa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-aceitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-aceitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-aceitacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-ruminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-foco-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-foco-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-foco-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-reavaliacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-perspectiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-catastrofizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-catastrofizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-catastrofizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-culpa-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-culpa-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-culpa-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-vigilancia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "scott-bruce-estilos-1995",
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-intuitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-intuitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-intuitivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-dependente",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-dependente",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-dependente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-evitativo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-evitativo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-evitativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-espontaneo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-espontaneo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-espontaneo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-etico",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-etico",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-etico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-financeiro",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-financeiro",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-financeiro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-saude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-recreativo",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-recreativo",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-recreativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-social",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-social",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-recolhimento",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-familiaridade",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "yonelinas-reconhecimento-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-intencao-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-evento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-intencao-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "einstein-pista-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-prospectiva-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-fonte-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-fonte-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "johnson-monitoramento-realidade",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-fonte",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-reconhecimento-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-reconhecimento-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-atualizacao-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-troca-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-monitoramento-sequencial",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-tempo-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-evento-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-intencao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-evento-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-tempo-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-intencao-tempo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-tempo-consultas",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-pista-tempo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-prospectiva-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fonte-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fonte-mental",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-realidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-detalhe-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-recolhimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-retorno-previsto",
+        "version": 1
+      },
+      "to": {
+        "id": "retorno-previsto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-inicio-projeto",
+        "version": 1
+      },
+      "to": {
+        "id": "little21-inicio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "little-projetos-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-fim-projeto",
+        "version": 1
+      },
+      "to": {
+        "id": "little21-termino",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "little-projetos-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-proposta-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-adequacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-elementos-combinados",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-combinatoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-organizacao-antes",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-organizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-ativacao-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-ativacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-previsao-de-si",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-conhecimento-si",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-palavra-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-vl",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-colaboracao-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-empatia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-recurso-ambiente",
+        "version": 1
+      },
+      "to": {
+        "id": "whoqol-ambiente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "whoqol-dominios"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-familiaridade-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "yonelinas-familiaridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "yonelinas-reconhecimento-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-origem-interna",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-interna",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-manutencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-manutencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-interferencia-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-interferencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-pausa-antes-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-adiamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-falsa-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-vies-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-confianca-acerto",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-discriminacao-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-gatilho-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "braver-reativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "braver-controle-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-rosto-distinguir",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-expressao-facial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-sinal-nao-facial",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-sinais-nao-faciais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-agencia-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-comunhao-apoio",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-explicacao-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs30-criterio-hipotese",
+        "version": 1
+      },
+      "to": {
+        "id": "cond-testar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
     }
   ],
   "sources": [
@@ -43025,6 +46934,78 @@
       "id": "mayer-davis-schoorman-1995",
       "citation": "Mayer, R. C., Davis, J. H. e Schoorman, F. D. (1995). An integrative model of organizational trust. Academy of Management Review, 20(3), 709–734.",
       "locator": "https://doi.org/10.5465/amr.1995.9508080335",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "luhmann-eventos-2021",
+      "citation": "Luhmann, M., Fassbender, I., Alcock, M. e Haehner, P. (2021). A dimensional taxonomy of perceived characteristics of major life events. Journal of Personality and Social Psychology, 121(3), 633–668.",
+      "locator": "https://doi.org/10.1037/pspp0000291",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "haehner-eventos-2022",
+      "citation": "Haehner, P., Kritzler, S., Fassbender, I. e Luhmann, M. (2022). Stability and change of perceived characteristics of major life events. Journal of Personality and Social Psychology, 122(6), 1098–1116.",
+      "locator": "https://doi.org/10.1037/pspp0000394",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "flavell-monitoramento-1979",
+      "citation": "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
+      "locator": "https://doi.org/10.1037/0003-066X.34.10.906",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "navon-precedencia-1977",
+      "citation": "Navon, D. (1977). Forest before trees: The precedence of global features in visual perception. Cognitive Psychology, 9(3), 353–383.",
+      "locator": "https://doi.org/10.1016/0010-0285(77)90012-3",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "wolfe-gs6-2021",
+      "citation": "Wolfe, J. M. (2021). Guided Search 6.0: An updated model of visual search. Psychonomic Bulletin & Review, 28, 1060–1092.",
+      "locator": "https://doi.org/10.3758/s13423-020-01859-9",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "garnefski-cerq-2001",
+      "citation": "Garnefski, N., Kraaij, V. e Spinhoven, P. (2001). Negative life events, cognitive emotion regulation and emotional problems. Personality and Individual Differences, 30(8), 1311–1327.",
+      "locator": "https://doi.org/10.1016/S0191-8869(00)00113-6",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "scott-bruce-estilos-1995",
+      "citation": "Scott, S. G. e Bruce, R. A. (1995). Decision-making style: The development and assessment of a new measure. Educational and Psychological Measurement, 55(5), 818–831.",
+      "locator": "https://doi.org/10.1177/0013164495055005017",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "blais-weber-dospert-2006",
+      "citation": "Blais, A.-R. e Weber, E. U. (2006). A Domain-Specific Risk-Taking (DOSPERT) scale for adult populations. Judgment and Decision Making, 1(1), 33–47.",
+      "locator": "https://doi.org/10.1017/S1930297500000334",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "yonelinas-reconhecimento-2002",
+      "citation": "Yonelinas, A. P. (2002). The nature of recollection and familiarity: A review of 30 years of research. Journal of Memory and Language, 46(3), 441–517.",
+      "locator": "https://doi.org/10.1006/jmla.2002.2864",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "einstein-mcdaniel-prospectiva-1990",
+      "citation": "Einstein, G. O. e McDaniel, M. A. (1990). Normal aging and prospective memory. Journal of Experimental Psychology: Learning, Memory, and Cognition, 16(4), 717–726.",
+      "locator": "https://doi.org/10.1037/0278-7393.16.4.717",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "einstein-prospectiva-1995",
+      "citation": "Einstein, G. O., McDaniel, M. A., Richardson, S. L., Guynn, M. J. e Cunfer, A. R. (1995). Aging and prospective memory: Examining the influences of self-initiated retrieval processes. Journal of Experimental Psychology: Learning, Memory, and Cognition, 21(4), 996–1007.",
+      "locator": "https://doi.org/10.1037/0278-7393.21.4.996",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "johnson-monitoramento-fonte-1993",
+      "citation": "Johnson, M. K., Hashtroudi, S. e Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28.",
+      "locator": "https://doi.org/10.1037/0033-2909.114.1.3",
       "accessed_on": "2026-12-06"
     }
   ]

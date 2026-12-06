@@ -66,17 +66,37 @@ if [[ "$command" == install && $# == 1 ]]; then
 fi
 
 if [[ "$command" == help ]]; then
-  printf 'Uso: hirs install | update CAMINHO | init | start | recover-access | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | version\n'
+  printf 'Uso: hirs install | update CAMINHO | init | start | recover-access | doctor | backup CAMINHO | restore CÓPIA [PASTA_NOVA] | release | version\n'
   exit
 fi
 
 hirs_private_dir "$root"
 [[ -f "$root/active" ]] || { echo "Instale o laboratório primeiro." >&2; exit 2; }
 IFS= read -r active < "$root/active"
+if [[ "$command" == release && $# == 1 ]]; then
+  printf '%s\n' "$active"
+  exit
+fi
+if [[ -n ${HIRS_RELEASE:-} ]]; then
+  if [[ ( "$command" != start && "$command" != doctor ) || -z ${HIRS_DATA_DIR:-} ]]; then
+    echo "Escolha um artefato anterior somente para start ou doctor e informe o diretório restaurado em HIRS_DATA_DIR." >&2
+    exit 2
+  fi
+  hirs_check_private_dir "$HIRS_DATA_DIR"
+  if [[ "$HIRS_DATA_DIR" -ef "$root/data" || ! -f "$HIRS_DATA_DIR/hirs.sqlite3" ]]; then
+    echo "Use uma cópia restaurada distinta do banco ativo." >&2
+    exit 2
+  fi
+fi
+active=${HIRS_RELEASE:-$active}
 [[ "$active" =~ ^[[:alnum:]-]+\.[[:alnum:].-]+$ && "$active" != *..* ]] || {
   echo "Identificador da versão instalada inválido." >&2; exit 2;
 }
 bundle="$root/releases/$active"
+hirs_check_private_dir "$bundle"
+[[ -x "$bundle/hirs-server" && -f "$bundle/web/index.html" ]] || {
+  echo "Artefato instalado incompleto." >&2; exit 2;
+}
 export HIRS_WEB_DIR="$bundle/web"
 export HIRS_DATA_DIR=${HIRS_DATA_DIR:-"$root/data"}
 export HIRS_DB_KEY_FILE=${HIRS_DB_KEY_FILE:-"$root/keys/lab.key"}

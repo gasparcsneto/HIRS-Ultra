@@ -134,6 +134,58 @@ def verify_anchors(report):
     return len(groups)
 
 
+def independent_anchor_transfer():
+    """Location contrast for paired observations under known Gaussian scales."""
+    generator = np.random.default_rng(86753)
+    result = []
+    z = norm.ppf(.95)
+    for paired in (16, 64):
+        anchor_n = 4 * paired
+        sample_size = 4_000
+        noise_relative = generator.normal(0, .6 / np.sqrt(paired), size=sample_size)
+        noise_anchor = generator.normal(0, .4 / np.sqrt(anchor_n), size=sample_size)
+        se = np.hypot(.6 / np.sqrt(paired), .4 / np.sqrt(anchor_n))
+        present = .35
+        relative = -present + noise_relative
+        for transfer_bias in (0, .20):
+            external = present + transfer_bias + noise_anchor
+            estimate = relative + external
+            result.append(dict(paired=paired, external=anchor_n, transfer_bias=transfer_bias,
+                               unadjusted_coverage=float(np.mean(abs(relative) <= z * .6 / np.sqrt(paired))),
+                               coverage=float(np.mean(abs(estimate) <= z * se)),
+                               rmse=float(np.sqrt(np.mean(estimate**2)))))
+    return result
+
+
+def transfer_compatibility():
+    """Two independent references test a relative discrepancy on an anchored scale."""
+    rng = np.random.default_rng(87619)
+    n = 8_000
+    check = norm.ppf(.975)
+    z = norm.ppf(.95)
+    results = []
+    for paired in (16, 64):
+        rel_se, anchor_se = .6 / np.sqrt(paired), .4 / np.sqrt(4 * paired)
+        relative = -.35 + rng.normal(0, rel_se, size=n)
+        primary = .35 + rng.normal(0, anchor_se, size=n)
+        secondary = .35 + rng.normal(0, anchor_se, size=n)
+        se = np.hypot(rel_se, anchor_se)
+        for label, error1, error2 in (("correta", 0, 0), ("diferencial", .20, 0), ("comum", .20, .20)):
+            anchor = primary + error1
+            independent = secondary + error2
+            abstain = abs(anchor - independent) > check * np.sqrt(2) * anchor_se
+            estimate = relative + anchor
+            covered = abs(estimate) <= z * se
+            partially_identified = abs(estimate) <= z * se + .20
+            retained = covered[~abstain]
+            results.append(dict(pairs=paired, error=label, abstention=float(abstain.mean()),
+                                nominal=float(covered.mean()),
+                                nominal_when_retained=float(retained.mean()) if retained.size >= 30 else None,
+                                retained=int(retained.size),
+                                sensitivity=float(partially_identified.mean())))
+    return results
+
+
 def coverage_by_condition(adaptive, dchim):
     groups = defaultdict(list)
     for row in dchim["calibration_transfer"]:
@@ -195,6 +247,16 @@ def main():
     print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
     print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
     coverage_by_condition(adaptive, dchim)
+    for row in transfer_compatibility():
+        coverage = ("indeterminada" if row["nominal_when_retained"] is None
+                    else f"{row['nominal_when_retained']:.1%}")
+        print(f"Cotejo de âncoras · pares {row['pairs']} · erro {row['error']} · "
+              f"abstenção {row['abstention']:.1%} · cobertura retida {coverage} ({row['retained']} réplicas) · "
+              f"cobertura com sensibilidade {row['sensitivity']:.1%}")
+    for row in independent_anchor_transfer():
+        print(f"Âncora independente · pares {row['paired']} · viés de transferência {row['transfer_bias']:+.2f} · "
+              f"cobertura ajustada {row['coverage']:.1%} · cobertura sem ajuste {row['unadjusted_coverage']:.1%} · "
+              f"RMSE {row['rmse']:.3f}")
 
 
 if __name__ == "__main__":

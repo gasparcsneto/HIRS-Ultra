@@ -1456,7 +1456,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 50);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 97);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2534,6 +2534,68 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
 }
 
 #[tokio::test]
+async fn numerical_pattern_requires_edition_key_and_preserves_omissions() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "chc21-gf";
+    let node = "chs-inducao-acertos";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body: Value| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,
+        "activity":"conferir_continuacao_numerica"}))
+        .await,
+        StatusCode::NO_CONTENT
+    );
+    let trials: Vec<_> = [true, false, true, false, true, false, true, false]
+        .into_iter()
+        .enumerate()
+        .map(|(i, expected)| {
+            let response = (i != 3).then_some(expected);
+            json!({"signal_present":expected,"response":response,"onset_ms":550,
+                "response_ms":response.map(|_|4000),"frame_ms":17,
+                "input":response.map(|_|"teclado"),"confidence":response.map(|_|2)})
+        })
+        .collect();
+    let mut draft = json!({"revision":2,"action":"salvar_experimento","context":"estudo","accepted":true,
+        "observation":{"device":"computador","duration_ms":35000,"interruptions":0,
+        "block":{"kind":"padrao_numerico","trials":trials}}});
+    draft["observation"]["block"]["trials"][0]["signal_present"] = json!(false);
+    assert_eq!(post(draft.clone()).await, StatusCode::UNPROCESSABLE_ENTITY);
+    draft["observation"]["block"]["trials"][0]["signal_present"] = json!(true);
+    assert_eq!(post(draft).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":3,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, exported) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let result = &exported["personal_research"]["entries"][0]["experiment"]["summary"];
+    assert_eq!(result["exact"], 7);
+    assert_eq!(result["conditions"][0]["counts"]["omissions"], 1);
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        &format!("/api/personal/evidence/{node}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+}
+
+#[tokio::test]
 async fn guided_library_runs_every_protocol_at_its_minimum_level() {
     use crate::research::hmaa::ACTIVITIES;
 
@@ -2544,7 +2606,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 33);
+    assert_eq!(guided.len(), 73);
     for (activity, protocol) in guided {
         let root = private_test_root();
         let router = app(
