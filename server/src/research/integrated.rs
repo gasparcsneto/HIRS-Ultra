@@ -548,6 +548,7 @@ pub struct LoadingReport {
     trials: Vec<LoadTrial>,
     method_offset_trials: Vec<OffsetTrial>,
     context_overlap: Vec<ContextOverlap>,
+    paired_calibration: Vec<PairedCalibration>,
 }
 
 #[derive(Serialize)]
@@ -703,6 +704,112 @@ fn context_overlap(seed: u64, shift: f64, missing: bool) -> ContextOverlap {
     }
 }
 
+#[derive(Default)]
+struct PairedMoments {
+    count: usize,
+    mean: [f64; 2],
+    m2: f64,
+    cross: f64,
+}
+
+impl PairedMoments {
+    fn add(&mut self, pair: [f64; 2]) {
+        self.count += 1;
+        let dx = pair[0] - self.mean[0];
+        let dy = pair[1] - self.mean[1];
+        self.mean[0] += dx / self.count as f64;
+        self.mean[1] += dy / self.count as f64;
+        self.m2 += dx * (pair[0] - self.mean[0]);
+        self.cross += dx * (pair[1] - self.mean[1]);
+    }
+}
+
+fn paired_moments(rows: &[Row]) -> [PairedMoments; 2] {
+    let mut contexts = [PairedMoments::default(), PairedMoments::default()];
+    for row in rows {
+        if let [Some(x), Some(y)] = row.observations {
+            contexts[row.context].add([x, y]);
+        }
+    }
+    contexts
+}
+
+#[derive(Serialize)]
+struct PairedCalibration {
+    seed: u64,
+    simulated_loading: f64,
+    simulated_context_shift: f64,
+    training_pairs: [usize; 2],
+    holdout_pairs: [usize; 2],
+    sensitivities: Vec<PairedSensitivity>,
+    abstention: Option<&'static str>,
+}
+
+#[derive(Serialize)]
+struct PairedSensitivity {
+    assumed_anchor_noise_ratio: f64,
+    loading: f64,
+    training_context_contrast: f64,
+    holdout_context_contrast: f64,
+    holdout_absolute_error: f64,
+}
+
+fn paired_calibration(seed: u64, load: f64, shift: f64, missing: bool) -> PairedCalibration {
+    let mut rows = simulate_with_loading(seed, RATE, true, 0.4, [1.0, load]);
+    for row in &mut rows {
+        if row.context == 1 {
+            row.observations[1] = if missing {
+                None
+            } else {
+                row.observations[1].map(|y| y + shift)
+            };
+        }
+    }
+    let train = paired_moments(&rows[..TRAIN]);
+    let holdout = paired_moments(&rows[TRAIN..]);
+    let counts = |groups: &[PairedMoments; 2]| std::array::from_fn(|i| groups[i].count);
+    let mut trial = PairedCalibration {
+        seed,
+        simulated_loading: load,
+        simulated_context_shift: shift,
+        training_pairs: counts(&train),
+        holdout_pairs: counts(&holdout),
+        sensitivities: Vec::new(),
+        abstention: None,
+    };
+    if train.iter().any(|group| group.count < 15) || holdout.iter().any(|group| group.count < 8) {
+        trial.abstention = Some("pareamento_insuficiente_em_algum_contexto");
+        return trial;
+    }
+    let m2 = train.iter().map(|group| group.m2).sum::<f64>();
+    let cov = train.iter().map(|group| group.cross).sum::<f64>();
+    let df = train.iter().map(|group| group.count - 1).sum::<usize>() as f64;
+    // Center within context to separate shifts from the within-context loading.
+    // Vary the externally anchored error variance instead of inferring it here.
+    for ratio in [0.0, 0.75, 1.0, 1.25] {
+        let reliable_variation = m2 - df * NOISE[0].powi(2) * ratio;
+        if reliable_variation <= 0.01 * df {
+            trial.abstention = Some("variacao_da_ancora_insuficiente");
+            continue;
+        }
+        let loading = cov / reliable_variation;
+        let contrast = |groups: &[PairedMoments; 2]| {
+            let adjusted = |i: usize| groups[i].mean[1] - loading * groups[i].mean[0];
+            adjusted(1) - adjusted(0)
+        };
+        let training_context_contrast = contrast(&train);
+        let holdout_context_contrast = contrast(&holdout);
+        trial.sensitivities.push(PairedSensitivity {
+            assumed_anchor_noise_ratio: ratio,
+            loading,
+            training_context_contrast,
+            holdout_context_contrast,
+            holdout_absolute_error: (holdout_context_contrast - training_context_contrast).abs(),
+        });
+    }
+    trial
+}
+
 pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
     let trials = [-0.65, -0.90]
         .into_iter()
@@ -722,7 +829,14 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
         })
         .collect();
     LoadingReport {
-        version: "1.3.0",
+        version: "1.4.0",
+        paired_calibration: [31, 56, 84]
+            .into_iter()
+            .flat_map(|seed| {
+                [(-0.65, 0.0, false), (-0.9, 0.65, false), (-0.9, 0.65, true)]
+                    .map(|(load, shift, missing)| paired_calibration(seed, load, shift, missing))
+            })
+            .collect(),
         evidence: "simulacao",
         trials,
         context_overlap: [31, 84]
@@ -754,6 +868,29 @@ pub static LOADING_REPORT: LazyLock<LoadingReport> = LazyLock::new(|| {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn paired_calibration_separates_context_shift_and_requires_each_context() {
+        for seed in [31, 56, 84] {
+            let before = paired_calibration(seed, -0.9, 0.0, false);
+            let shifted = paired_calibration(seed, -0.9, 0.65, false);
+            assert_eq!(before.training_pairs, shifted.training_pairs);
+            assert!(shifted.abstention.is_none());
+            for (a, b) in before.sensitivities.iter().zip(shifted.sensitivities) {
+                assert!((a.loading - b.loading).abs() < 1e-10);
+                assert!(
+                    (b.training_context_contrast - a.training_context_contrast - 0.65).abs()
+                        < 1e-10
+                );
+                assert!(
+                    (b.holdout_context_contrast - a.holdout_context_contrast - 0.65).abs() < 1e-10
+                );
+            }
+            let unpaired = paired_calibration(seed, -0.9, 0.65, true);
+            assert_eq!(unpaired.training_pairs[1], 0);
+            assert!(unpaired.sensitivities.is_empty() && unpaired.abstention.is_some());
+        }
+    }
 
     #[test]
     fn context_dependent_missingness_destroys_overlap_but_shift_does_not() {

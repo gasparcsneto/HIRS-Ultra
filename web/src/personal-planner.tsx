@@ -6,6 +6,7 @@ type Coverage = { kind: Kind; completed: number; planned: number; stopped: numbe
 interface Report {
   coverage: Coverage[]
   focus: { node_id: string; links: number; methods: number; contexts: number; contrary: number; inconclusive: number } | null
+  candidate_indicators: { id: string; label: string }[]
   proposal: { kind: Kind; minutes: number; effort: number; rationale: string } | null
 }
 const names: Record<Kind, string> = { autorreflexao: 'Autorreflexão', observacao: 'Observação comportamental', experimento: 'Experimento' }
@@ -62,6 +63,7 @@ export function PersonalPlanner({ propose, nodeId }: { propose?: (kind: Kind) =>
     {error && <p className="alert" role="alert">{error}</p>}
     {report && <div aria-live="polite">
       {report.focus && <p>Na revisão e no consentimento vigentes, {report.focus.links} vínculo(s), {report.focus.methods} método(s), {report.focus.contexts} contexto(s) e {report.focus.contrary} registro(s) marcado(s) como contrário(s). Há {report.focus.inconclusive} registro(s) marcado(s) como inconclusivo(s).</p>}
+      {report.candidate_indicators.length > 0 && <p>Indicadores candidatos no Atlas · {report.candidate_indicators.map((item) => item.label).join(' · ')}</p>}
       <ul>{report.coverage.map((row) => <li key={row.kind}>
         {names[row.kind]} · {row.completed} concluída(s) · {row.planned} em curso · {row.stopped} recusada(s) ou interrompida(s)
         {row.kind === 'autorreflexao' ? ` · ${row.notebook_entries} registro(s) de caderno` : ''}

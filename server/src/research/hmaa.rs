@@ -67,7 +67,18 @@ impl Method {
     pub const ALL: [Self; 3] = [Self::Reflexao, Self::Observacao, Self::Estudo];
 }
 
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
+pub struct Protocol {
+    pub atlas_node: &'static str,
+    pub purpose: &'static str,
+    pub completion: &'static str,
+    pub limitation: &'static str,
+    pub consent: &'static str,
+    #[serde(default, skip_serializing)]
+    pub require_diary: bool,
+}
+
+#[derive(Deserialize, Serialize)]
 pub struct Activity {
     pub id: &'static str,
     pub title: &'static str,
@@ -81,13 +92,13 @@ pub struct Activity {
     pub reuse_days: u16,
     pub method: Method,
     pub needs_observation: bool,
-    #[serde(skip)]
+    #[serde(default, skip_serializing)]
     pub common_study: bool,
-    #[serde(skip)]
     pub scope: Option<&'static str>,
+    pub protocol: Option<Protocol>,
 }
 
-pub const ACTIVITIES: [Activity; 10] = [
+const GENERAL_ACTIVITIES: [Activity; 5] = [
     Activity {
         id: "delimitar_objetivo",
         title: "Delimitar objetivo",
@@ -103,6 +114,7 @@ pub const ACTIVITIES: [Activity; 10] = [
         needs_observation: false,
         common_study: false,
         scope: None,
+        protocol: None,
     },
     Activity {
         id: "registrar_contexto",
@@ -119,6 +131,7 @@ pub const ACTIVITIES: [Activity; 10] = [
         needs_observation: true,
         common_study: false,
         scope: None,
+        protocol: None,
     },
     Activity {
         id: "estudar_precisao",
@@ -135,6 +148,7 @@ pub const ACTIVITIES: [Activity; 10] = [
         needs_observation: false,
         common_study: true,
         scope: None,
+        protocol: None,
     },
     Activity {
         id: "revisar_temporalidade",
@@ -151,6 +165,7 @@ pub const ACTIVITIES: [Activity; 10] = [
         needs_observation: false,
         common_study: false,
         scope: None,
+        protocol: None,
     },
     Activity {
         id: "auditar_elegibilidade",
@@ -167,88 +182,26 @@ pub const ACTIVITIES: [Activity; 10] = [
         needs_observation: false,
         common_study: true,
         scope: None,
-    },
-    Activity {
-        id: "diario_episodio_relevante",
-        title: "Descrever um episódio e uma pergunta",
-        level: 1,
-        minutes: 7,
-        effort: 1,
-        route: "#pesquisa-pessoal",
-        instruction: "Anote no diário um episódio relevante: o que aconteceu, em que contexto e qual pergunta gostaria de investigar. Distinga lembrança de observação direta.",
-        eligibility: "protocolo_descritivo_original",
-        edition: "1.0.0",
-        reuse_days: 7,
-        method: Method::Reflexao,
-        needs_observation: false,
-        common_study: false,
-        scope: Some("atus-diario-episodios"),
-    },
-    Activity {
-        id: "observar_condicoes_do_local",
-        title: "Registrar luz ou som em uma atividade",
-        level: 2,
-        minutes: 8,
-        effort: 2,
-        route: "#atlas",
-        instruction: "Durante uma atividade comum, descreva a luz ou o som percebido e o local. Registre a ocasião no diário, vincule a fonte ao indicador no Atlas e selecione o vínculo ao encerrar.",
-        eligibility: "protocolo_descritivo_original",
-        edition: "1.0.0",
-        reuse_days: 14,
-        method: Method::Observacao,
-        needs_observation: true,
-        common_study: false,
-        scope: Some("cif-e2-fisico"),
-    },
-    Activity {
-        id: "entrevista_sobre_interacao",
-        title: "Responder a uma entrevista de autorreflexão",
-        level: 3,
-        minutes: 10,
-        effort: 2,
-        route: "#pesquisa-pessoal",
-        instruction: "Responda no diário: qual era a situação, o que eu fiz e o que observei como consequência? Registre uma explicação alternativa e deixe em branco o que não recorda.",
-        eligibility: "protocolo_descritivo_original",
-        edition: "1.0.0",
-        reuse_days: 30,
-        method: Method::Reflexao,
-        needs_observation: false,
-        common_study: false,
-        scope: Some("cif-d7-interacao"),
-    },
-    Activity {
-        id: "comparar_execucao_com_e_sem_alternancia",
-        title: "Comparar duas ordens de execução",
-        level: 4,
-        minutes: 14,
-        effort: 3,
-        route: "#pesquisa-pessoal",
-        instruction: "Escolha duas ações simples e seguras. Faça quatro repetições de cada uma, primeiro em blocos e depois alternadas. Em outro momento inverta a ordem dos blocos. Registre duração e desvios observados no diário, sem atribuir um escore.",
-        eligibility: "experimento_original_descritivo",
-        edition: "1.0.0",
-        reuse_days: 7,
-        method: Method::Observacao,
-        needs_observation: true,
-        common_study: false,
-        scope: Some("cif-d2-tarefas"),
-    },
-    Activity {
-        id: "revisar_evidencias_de_apoio",
-        title: "Revisar evidências de apoio em dois contextos",
-        level: 5,
-        minutes: 15,
-        effort: 3,
-        route: "#atlas",
-        instruction: "Compare dois registros locais sobre apoio. Confira data, fonte e contexto. Anote no diário quais observações se contradizem, que lacunas permanecem e o que poderia esclarecê-las.",
-        eligibility: "protocolo_descritivo_original",
-        edition: "1.0.0",
-        reuse_days: 14,
-        method: Method::Observacao,
-        needs_observation: true,
-        common_study: false,
-        scope: Some("cif-e3-apoio"),
+        protocol: None,
     },
 ];
+
+#[derive(Deserialize)]
+struct Library {
+    #[serde(rename = "version")]
+    _version: &'static str,
+    activities: Vec<Activity>,
+}
+
+pub static ACTIVITIES: LazyLock<Vec<Activity>> = LazyLock::new(|| {
+    let library: Library =
+        serde_json::from_str(include_str!("../../../catalog/hmaa-protocols.json"))
+            .expect("biblioteca de protocolos HMAA");
+    GENERAL_ACTIVITIES
+        .into_iter()
+        .chain(library.activities)
+        .collect()
+});
 
 pub fn activity(id: &str) -> Option<&'static Activity> {
     ACTIVITIES.iter().find(|activity| activity.id == id)
@@ -270,6 +223,7 @@ pub struct Index {
     revisions: BTreeMap<&'static str, i64>,
     labels: BTreeMap<&'static str, &'static str>,
     characteristics: BTreeSet<&'static str>,
+    indicators: BTreeSet<&'static str>,
 }
 
 pub static INDEX: LazyLock<Index> = LazyLock::new(|| {
@@ -369,6 +323,11 @@ pub static INDEX: LazyLock<Index> = LazyLock::new(|| {
             })
             .map(|(id, _)| *id)
             .collect(),
+        indicators: nodes
+            .iter()
+            .filter(|(_, (_, node))| node["kind"] == "indicador")
+            .map(|(id, _)| *id)
+            .collect(),
         revisions: nodes.into_iter().map(|(id, (rev, _))| (id, rev)).collect(),
     }
 });
@@ -395,6 +354,10 @@ impl Index {
 
     pub fn is_characteristic(&self, id: &str) -> bool {
         self.characteristics.contains(id)
+    }
+
+    pub fn is_indicator(&self, id: &str) -> bool {
+        self.indicators.contains(id)
     }
 
     pub fn belongs(&self, node: &str, scope: &str) -> bool {

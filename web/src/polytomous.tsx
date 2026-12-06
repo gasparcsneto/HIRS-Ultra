@@ -10,6 +10,7 @@ type Calibration = {
 type Region = { people: number; coverage90: number | null; rmse: number | null }
 type Comparison = {
   strategy: string; mean_items: number; rmse: number; coverage90: number; content_coverage: number; precision_stops: number
+  shadow_infeasible: number; mean_excluded_items: number
   bias: number; max_item_exposure: number; central: Region; tails: Region
   example: {
     trace: { item: number; content: number; response: number; posterior_sd: number }[]
@@ -28,7 +29,7 @@ const strategies: Record<string, string> = {
   fisher: 'Adaptativa por informação de Fisher', posterior_reduction: 'Adaptativa por redução de variância',
   robust_reduction: 'Redução de variância com prior robusto',
   robust_randomesque: 'Prior robusto e seleção entre os três melhores',
-
+  shadow: 'Forma sombra com admissão probabilística',
 }
 const families: Record<string, string> = {
   grm: 'Modelo de respostas graduadas (GRM)', pcm: 'Modelo de crédito parcial (PCM)',
@@ -103,6 +104,7 @@ export function PolytomousLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean
           <strong>{strategies[result.strategy]}</strong>
           <p>{format.format(result.mean_items)} itens em média · RMSE {format.format(result.rmse)} · Cobertura do intervalo de 90% {percent.format(result.coverage90)} · Cobertura de conteúdo {percent.format(result.content_coverage)}</p>
           <p>Viés {format.format(result.bias)} · Maior exposição de um item {percent.format(result.max_item_exposure)}</p>
+          {result.strategy === 'shadow' && <p>{format.format(result.mean_excluded_items)} itens excluídos em média · {result.shadow_infeasible} formas inviáveis</p>}
           {([['Centro', result.central], ['Extremidades', result.tails]] as const).map(([label, region]) => region.coverage90 !== null && <p key={label}>
             {label} · {region.people} pessoas · Cobertura {percent.format(region.coverage90)} · RMSE {format.format(region.rmse!)}
           </p>)}

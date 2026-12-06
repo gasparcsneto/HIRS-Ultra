@@ -13,7 +13,7 @@ use uuid::Uuid;
 use super::{Store, StoreError, digital, evidence, personal, planning};
 use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
 
-const VERSION: &str = "1.5.0";
+const VERSION: &str = "1.6.0";
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -477,6 +477,13 @@ impl Context {
         })
     }
 
+    fn protocol_observation(task: &Activity, link: &evidence::Link) -> bool {
+        task.protocol.as_ref().is_none_or(|protocol| {
+            !protocol.require_diary
+                || (link.node_id == protocol.atlas_node && link.observation.method == "caderno")
+        })
+    }
+
     fn contextual_observation(&self, link: &evidence::Link, settings: &Settings) -> bool {
         matches!(link.observation.method.as_str(), "dpe" | "caderno")
             && link.observation.context.as_deref().is_some_and(|context| {
@@ -505,7 +512,7 @@ impl Context {
             event.event == "concluida"
                 && event.age_days >= 0
                 && self.receipt_matches(event, scope, task, settings)
-                && self.link_for(event, scope, settings).is_some()
+                && self.link_for(event, scope, task, settings).is_some()
         })?;
         let remaining = match settings.temporality {
             Temporality::Longitudinal { interval_days } => {
@@ -514,7 +521,7 @@ impl Context {
             _ => 0,
         };
         Some((
-            self.link_for(event, scope, settings)?,
+            self.link_for(event, scope, task, settings)?,
             u16::try_from(remaining).ok()?,
         ))
     }
@@ -522,7 +529,11 @@ impl Context {
     fn options(&self, scope: &str, task: &Activity, settings: &Settings) -> Vec<EvidenceOption> {
         let anchor = self.comparison_anchor(scope, task, settings);
         self.descriptive(scope, settings)
-            .filter(|link| self.contextual_observation(link, settings) && self.recent(link))
+            .filter(|link| {
+                Self::protocol_observation(task, link)
+                    && self.contextual_observation(link, settings)
+                    && self.recent(link)
+            })
             .filter(|link| {
                 anchor.is_none_or(|(prior, remaining)| {
                     if remaining > 0
@@ -575,7 +586,7 @@ impl Context {
                 && (0..=i64::from(task.reuse_days)).contains(&event.age_days)
                 && (!task.needs_observation
                     || self
-                        .link_for(event, scope, settings)
+                        .link_for(event, scope, task, settings)
                         .is_some_and(|link| self.recent(link)))
         })
     }
@@ -599,10 +610,19 @@ impl Context {
             && event.scope.as_deref().and_then(|id| INDEX.revision(id)) == event.scope_revision
     }
 
-    fn link_for(&self, event: &Event, scope: &str, settings: &Settings) -> Option<&evidence::Link> {
+    fn link_for(
+        &self,
+        event: &Event,
+        scope: &str,
+        task: &Activity,
+        settings: &Settings,
+    ) -> Option<&evidence::Link> {
         let id = event.evidence_id.as_ref()?;
-        self.descriptive(scope, settings)
-            .find(|link| &link.id == id && self.contextual_observation(link, settings))
+        self.descriptive(scope, settings).find(|link| {
+            &link.id == id
+                && Self::protocol_observation(task, link)
+                && self.contextual_observation(link, settings)
+        })
     }
 }
 
@@ -627,6 +647,8 @@ struct ScopeReport {
     covered: usize,
     contrary: usize,
     candidate_nodes: usize,
+    candidate_indicators: usize,
+    observed_indicators: usize,
     protocol_count: usize,
     reused: usize,
     refused: usize,
@@ -732,6 +754,7 @@ struct Snapshot<'a> {
     stop_reason: &'static str,
     budget: Budget,
     candidates: Vec<Candidate>,
+    protocols: Vec<&'static Activity>,
     estimated_minutes: u16,
     session: Option<&'a Session>,
     running: Option<Running<'a>>,
@@ -774,6 +797,16 @@ fn scope_reports(ctx: &Context, settings: &Settings) -> Vec<ScopeReport> {
                     .characteristics(scope.id)
                     .filter(|id| settings.level(id) > 0)
                     .count(),
+                candidate_indicators: INDEX
+                    .characteristics(scope.id)
+                    .filter(|id| INDEX.is_indicator(id) && settings.level(id) > 0)
+                    .count(),
+                observed_indicators: links
+                    .iter()
+                    .map(|link| link.node_id.as_str())
+                    .filter(|id| INDEX.is_indicator(id))
+                    .collect::<BTreeSet<_>>()
+                    .len(),
                 protocol_count: eligible.len(),
                 reused: eligible
                     .iter()
@@ -1134,6 +1167,10 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         budget,
         estimated_minutes: candidates.iter().map(|item| item.activity.minutes).sum(),
         candidates,
+        protocols: ACTIVITIES
+            .iter()
+            .filter(|task| task.protocol.is_some())
+            .collect(),
         session: ctx.session.as_ref(),
         running,
         report: depth(ctx, &settings, selected),

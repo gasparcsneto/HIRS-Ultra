@@ -1,0 +1,709 @@
+{
+  "version": "1.0.0",
+  "identities": {
+    "inst-ipip-bffm": {
+      "label": "IPIP Big-Five Factor Markers",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm"
+    },
+    "inst-ipip-neo": {
+      "label": "IPIP-NEO",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm"
+    },
+    "inst-bfi": {
+      "label": "Big Five Inventory",
+      "source": "https://www.ocf.berkeley.edu/~johnlab/bfi"
+    },
+    "inst-cope": {
+      "label": "COPE e Brief COPE",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/"
+    },
+    "inst-atq": {
+      "label": "Adult Temperament Questionnaire",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/"
+    },
+    "inst-erq": {
+      "label": "Emotion Regulation Questionnaire",
+      "source": "https://doi.org/10.1037/0022-3514.85.2.348"
+    },
+    "inst-scs": {
+      "label": "Self-Compassion Scale",
+      "source": "https://self-compassion.org/self-compassion-scales-for-researchers/"
+    },
+    "inst-bpnsfs": {
+      "label": "Basic Psychological Need Satisfaction and Frustration Scale",
+      "source": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/"
+    },
+    "inst-maas": {
+      "label": "Mindful Attention Awareness Scale",
+      "source": "https://selfdeterminationtheory.org/mindfulness-attention-awareness/"
+    },
+    "inst-lcq": {
+      "label": "Learning Climate Questionnaire",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire/"
+    },
+    "inst-phenx-230401": {
+      "label": "Three-Factor Eating Questionnaire",
+      "source": "https://www.phenxtoolkit.org/protocols/view/230401"
+    },
+    "inst-phenx-661901": {
+      "label": "International Physical Activity Questionnaire",
+      "source": "https://www.phenxtoolkit.org/protocols/view/661901"
+    },
+    "inst-phenx-180606": {
+      "label": "NIH Toolbox Self-Efficacy",
+      "source": "https://www.phenxtoolkit.org/protocols/view/180606"
+    },
+    "inst-phenx-91502": {
+      "label": "Pediatric Sleep Questionnaire",
+      "source": "https://www.phenxtoolkit.org/protocols/view/91502"
+    },
+    "inst-phenx-131501": {
+      "label": "Behavior Rating Inventory of Executive Function",
+      "source": "https://www.phenxtoolkit.org/protocols/view/131501"
+    },
+    "inst-phenx-520501": {
+      "label": "Drinking Motives Questionnaire",
+      "source": "https://www.phenxtoolkit.org/protocols/view/520501"
+    },
+    "inst-phenx-330901": {
+      "label": "Partner Interaction Questionnaire",
+      "source": "https://www.phenxtoolkit.org/protocols/view/330901"
+    },
+    "inst-rosenberg-epm-ptbr": {
+      "label": "Rosenberg Self-Esteem Scale",
+      "source": "https://rbcp.org.br/details/322/pt-BR/adaptacao-cultural-e-validacao-da-versao-brasileira-da-escala-de-auto-estima-de-rosenberg"
+    },
+    "inst-ocs-universitarios-ptbr": {
+      "label": "Obsession with COVID-19 Scale",
+      "source": "https://doi.org/10.1080/07481187.2021.1879319"
+    },
+    "inst-hexaco-60-ptbr": {
+      "label": "HEXACO-PI-R",
+      "source": "https://hexaco.org/hexaco-inventory"
+    },
+    "inst-who-5-oms-2024-pt": {
+      "label": "WHO-5 Well-Being Index",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+    },
+    "inst-whoqol-bref-ptbr": {
+      "label": "WHOQOL",
+      "source": "https://www.who.int/toolkits/whoqol/whoqol-bref"
+    },
+    "inst-promis-global-health": {
+      "label": "PROMIS Global Health",
+      "source": "https://www.healthmeasures.net/explore-measurement-systems/promis"
+    },
+    "inst-cfs-ptbr": {
+      "label": "Cognitive Flexibility Scale de Martin e Rubin",
+      "source": "https://doi.org/10.2466/pr0.1995.76.2.623"
+    },
+    "inst-qpv-br-2009": {
+      "label": "Portrait Values Questionnaire",
+      "source": "https://doi.org/10.1590/S0102-37722009000300010"
+    },
+    "inst-parker-temperament-personality-ptbr": {
+      "label": "Temperament & Personality Questionnaire",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/"
+    },
+    "inst-psytoolkit-stroop": {
+      "label": "Stroop",
+      "source": "https://www.psytoolkit.org/experiment-library/stroop.html"
+    },
+    "inst-psytoolkit-flanker": {
+      "label": "Eriksen Flanker",
+      "source": "https://www.psytoolkit.org/experiment-library/flanker.html"
+    },
+    "inst-psytoolkit-simon": {
+      "label": "Simon",
+      "source": "https://www.psytoolkit.org/experiment-library/simon.html"
+    },
+    "inst-psytoolkit-stopsignal": {
+      "label": "Stop Signal",
+      "source": "https://www.psytoolkit.org/experiment-library/stopsignal.html"
+    },
+    "inst-ota-6498": {
+      "label": "Everyday Stressors Index",
+      "source": "https://doi.org/10.23668/psycharchives.6498"
+    },
+    "inst-ota-6551": {
+      "label": "Knowledge of Attention Deficit Disorders Scale",
+      "source": "https://doi.org/10.23668/psycharchives.6551"
+    },
+    "inst-ota-6559": {
+      "label": "Need for Touch Scale",
+      "source": "https://doi.org/10.23668/psycharchives.6559"
+    },
+    "inst-ota-6564": {
+      "label": "Pre-Sleep Arousal Scale",
+      "source": "https://doi.org/10.23668/psycharchives.6564"
+    },
+    "inst-ota-6570": {
+      "label": "Situational Eight DIAMONDS",
+      "source": "https://doi.org/10.23668/psycharchives.6570"
+    },
+    "inst-ota-6585": {
+      "label": "Scale for Teacher Self-Efficacy",
+      "source": "https://doi.org/10.23668/psycharchives.6585"
+    },
+    "inst-ota-6597": {
+      "label": "Vienna Frailty Questionnaire for Persons with Intellectual Disabilities",
+      "source": "https://doi.org/10.23668/psycharchives.6597"
+    },
+    "inst-ota-8380": {
+      "label": "Future Anxiety Scale",
+      "source": "https://doi.org/10.23668/psycharchives.8380"
+    },
+    "inst-ota-13493": {
+      "label": "Inventory of Depression and Anxiety Symptoms",
+      "source": "https://doi.org/10.23668/psycharchives.13493"
+    },
+    "inst-ota-14079": {
+      "label": "Stress- und Coping-Inventar",
+      "source": "https://doi.org/10.23668/psycharchives.14079"
+    },
+    "inst-ota-14131": {
+      "label": "Smith Relaxation States Inventory 3",
+      "source": "https://doi.org/10.23668/psycharchives.14131"
+    },
+    "inst-ota-14214": {
+      "label": "Short Defeat and Entrapment Scale",
+      "source": "https://doi.org/10.23668/psycharchives.14214"
+    },
+    "inst-ota-14239": {
+      "label": "Peters Delusions Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.14239"
+    },
+    "inst-ota-14241": {
+      "label": "Launay-Slade Hallucination Scale",
+      "source": "https://doi.org/10.23668/psycharchives.14241"
+    },
+    "inst-ota-15202": {
+      "label": "Experiences in Close Relationships",
+      "source": "https://doi.org/10.23668/psycharchives.15202"
+    },
+    "inst-ota-15230": {
+      "label": "Caregiver-Child Socioemotional and Relationship Rating Scales",
+      "source": "https://doi.org/10.23668/psycharchives.15230"
+    },
+    "inst-ota-15417": {
+      "label": "Parental Caregiving Style Questionnaire",
+      "source": "https://doi.org/10.23668/psycharchives.15417"
+    },
+    "inst-ota-15509": {
+      "label": "Inventory of Complicated Grief",
+      "source": "https://doi.org/10.23668/psycharchives.15509"
+    },
+    "inst-ota-15935": {
+      "label": "Intuitive Eating Scale",
+      "source": "https://doi.org/10.23668/psycharchives.15935"
+    },
+    "inst-ota-16415": {
+      "label": "Core Belief-Skala",
+      "source": "https://doi.org/10.23668/psycharchives.16415"
+    },
+    "inst-ota-16452": {
+      "label": "Psychological Safety Scale de Edmondson",
+      "source": "https://doi.org/10.23668/psycharchives.16452"
+    },
+    "inst-ota-16856": {
+      "label": "Circumplex Scales of Interpersonal Problems",
+      "source": "https://doi.org/10.23668/psycharchives.16856"
+    },
+    "inst-ota-22406": {
+      "label": "Psychotic Symptom Rating Scales",
+      "source": "https://doi.org/10.23668/psycharchives.22406"
+    },
+    "inst-ota-22468": {
+      "label": "Dual Facet Imagination Scale",
+      "source": "https://doi.org/10.23668/psycharchives.22468"
+    },
+    "inst-ota-22609": {
+      "label": "Neoliberal Beliefs Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.22609"
+    },
+    "inst-ota-22637": {
+      "label": "Session Evaluation Questionnaire",
+      "source": "https://doi.org/10.23668/psycharchives.22637"
+    },
+    "inst-ota-22766": {
+      "label": "Savoring Beliefs Inventory",
+      "source": "https://doi.org/10.23668/psycharchives.22766"
+    }
+  },
+  "records": {
+    "ipip-bffm-50-en": {
+      "canonical_id": "inst-ipip-bffm",
+      "relation": "edicao",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "ipip-bffm-50-pontarolo": {
+      "canonical_id": "inst-ipip-bffm",
+      "relation": "traducao",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ipip-bffm-50-en"
+    },
+    "ipip-bffm-100-brockveld": {
+      "canonical_id": "inst-ipip-bffm",
+      "relation": "forma_longa",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "A tradução brasileira é da forma de 100 itens. O formulário citado no estudo de 50 itens continua sem correspondência documental."
+    },
+    "mini-ipip-20-en": {
+      "canonical_id": "inst-ipip-bffm",
+      "relation": "forma_curta",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ipip-bffm-50-en"
+    },
+    "ipip-neo-300-goldberg": {
+      "canonical_id": "inst-ipip-neo",
+      "relation": "forma_longa",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "ipip-neo-120-johnson": {
+      "canonical_id": "inst-ipip-neo",
+      "relation": "forma_curta",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ipip-neo-300-goldberg"
+    },
+    "ipip-neo-120-maples": {
+      "canonical_id": "inst-ipip-neo",
+      "relation": "forma_curta",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ipip-neo-300-goldberg"
+    },
+    "ipip-neo-60": {
+      "canonical_id": "inst-ipip-neo",
+      "relation": "forma_curta",
+      "source": "https://www.ipip.ori.org/newMultipleconstructs.htm",
+      "note": "Seleção de 60 itens; a chave e sua origem seguem o estudo específico."
+    },
+    "bfi-original-ptbr-2022": {
+      "canonical_id": "inst-bfi",
+      "relation": "traducao",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/",
+      "note": "Adaptação brasileira do BFI original; nenhuma evidência transferida ao BFI-2."
+    },
+    "soto-john-bfi2": {
+      "canonical_id": "inst-bfi",
+      "relation": "edicao",
+      "source": "https://www.ocf.berkeley.edu/~johnlab/bfi",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "soto-john-bfi2-s": {
+      "canonical_id": "inst-bfi",
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "note": "Forma curta de 30 itens do BFI-2, segundo o estudo de 2017.",
+      "parent": "soto-john-bfi2"
+    },
+    "soto-john-bfi2-xs": {
+      "canonical_id": "inst-bfi",
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "note": "Forma extrabreve de 15 itens estudada separadamente. A menção oficial ao formato de 11 itens não é usada como equivalência.",
+      "parent": "soto-john-bfi2"
+    },
+    "carver-brief-cope-en": {
+      "canonical_id": "inst-cope",
+      "relation": "forma_curta",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16250744/",
+      "note": "Forma abreviada do COPE descrita por Carver."
+    },
+    "cope-breve-ptbr-2016": {
+      "canonical_id": "inst-cope",
+      "relation": "traducao_de_forma_curta",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4805194/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "carver-brief-cope-en"
+    },
+    "rothbart-atq-standard": {
+      "canonical_id": "inst-atq",
+      "relation": "edicao",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "rothbart-atq-short": {
+      "canonical_id": "inst-atq",
+      "relation": "forma_curta",
+      "source": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "rothbart-atq-standard"
+    },
+    "ota-22435": {
+      "canonical_id": "inst-erq",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "erq-ptbr": {
+      "canonical_id": "inst-erq",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ota-22435"
+    },
+    "ota-22434": {
+      "canonical_id": "inst-scs",
+      "relation": "forma_curta",
+      "source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "scs-sf-ptbr": {
+      "canonical_id": "inst-scs",
+      "relation": "traducao_de_forma_curta",
+      "source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "ota-22434"
+    },
+    "bpnsfs-portugal": {
+      "canonical_id": "inst-bpnsfs",
+      "relation": "traducao",
+      "source": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "bpnsfs-adolescentes-br-2025": {
+      "canonical_id": "inst-bpnsfs",
+      "relation": "adaptacao_populacional",
+      "source": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/",
+      "note": "Edição brasileira para adolescentes; não pressupõe generalização à edição de Portugal e a adultos."
+    },
+    "sdt-maas": {
+      "canonical_id": "inst-maas",
+      "relation": "edicao",
+      "source": "https://selfdeterminationtheory.org/mindfulness-attention-awareness/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "ota-6555": {
+      "canonical_id": "inst-maas",
+      "relation": "traducao",
+      "source": "https://selfdeterminationtheory.org/mindfulness-attention-awareness/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "sdt-maas"
+    },
+    "sdt-lcq-15": {
+      "canonical_id": "inst-lcq",
+      "relation": "forma_longa",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "sdt-lcq-6": {
+      "canonical_id": "inst-lcq",
+      "relation": "forma_curta",
+      "source": "https://selfdeterminationtheory.org/learning-climate-questionnaire/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
+      "parent": "sdt-lcq-15"
+    },
+    "phenx-230401": {
+      "canonical_id": "inst-phenx-230401",
+      "relation": "forma_curta",
+      "source": "https://www.phenxtoolkit.org/protocols/view/230401",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-661901": {
+      "canonical_id": "inst-phenx-661901",
+      "relation": "forma_curta",
+      "source": "https://www.phenxtoolkit.org/protocols/view/661901",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-180606": {
+      "canonical_id": "inst-phenx-180606",
+      "relation": "versao",
+      "source": "https://www.phenxtoolkit.org/protocols/view/180606",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-91502": {
+      "canonical_id": "inst-phenx-91502",
+      "relation": "edicao",
+      "source": "https://www.phenxtoolkit.org/protocols/view/91502",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-131501": {
+      "canonical_id": "inst-phenx-131501",
+      "relation": "adaptacao_populacional",
+      "source": "https://www.phenxtoolkit.org/protocols/view/131501",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-520501": {
+      "canonical_id": "inst-phenx-520501",
+      "relation": "edicao",
+      "source": "https://www.phenxtoolkit.org/protocols/view/520501",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "phenx-330901": {
+      "canonical_id": "inst-phenx-330901",
+      "relation": "edicao",
+      "source": "https://www.phenxtoolkit.org/protocols/view/330901",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "rosenberg-epm-ptbr": {
+      "canonical_id": "inst-rosenberg-epm-ptbr",
+      "relation": "traducao",
+      "source": "https://rbcp.org.br/details/322/pt-BR/adaptacao-cultural-e-validacao-da-versao-brasileira-da-escala-de-auto-estima-de-rosenberg",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "ocs-universitarios-ptbr": {
+      "canonical_id": "inst-ocs-universitarios-ptbr",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1080/07481187.2021.1879319",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "hexaco-60-ptbr": {
+      "canonical_id": "inst-hexaco-60-ptbr",
+      "relation": "traducao",
+      "source": "https://hexaco.org/hexaco-inventory",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "who-5-oms-2024-pt": {
+      "canonical_id": "inst-who-5-oms-2024-pt",
+      "relation": "traducao",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "whoqol-bref-ptbr": {
+      "canonical_id": "inst-whoqol-bref-ptbr",
+      "relation": "traducao",
+      "source": "https://www.who.int/toolkits/whoqol/whoqol-bref",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "promis-global-health": {
+      "canonical_id": "inst-promis-global-health",
+      "relation": "dossie",
+      "source": "https://www.healthmeasures.net/explore-measurement-systems/promis",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "cfs-ptbr": {
+      "canonical_id": "inst-cfs-ptbr",
+      "relation": "traducao",
+      "source": "https://doi.org/10.2466/pr0.1995.76.2.623",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "qpv-br-2009": {
+      "canonical_id": "inst-qpv-br-2009",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1590/S0102-37722009000300010",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "parker-temperament-personality-ptbr": {
+      "canonical_id": "inst-parker-temperament-personality-ptbr",
+      "relation": "traducao",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27001022/",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "icar": {
+      "canonical_id": null,
+      "relation": "biblioteca",
+      "source": "https://doi.org/10.1016/j.intell.2014.01.004",
+      "note": "Recurso com tipos de itens. Nenhuma edição operacional única atribuída."
+    },
+    "psytoolkit": {
+      "canonical_id": null,
+      "relation": "biblioteca",
+      "source": "https://www.psytoolkit.org/experiment-library/",
+      "note": "Biblioteca de tarefas. As implementações permanecem registros distintos de paradigma."
+    },
+    "ipip-ab5c": {
+      "canonical_id": null,
+      "relation": "familia",
+      "source": "https://ipip.ori.org/newAB5CTable.htm",
+      "note": "Família de facetas preliminares. A tabela de escalas não define uma aplicação única."
+    },
+    "psytoolkit-stroop": {
+      "canonical_id": "inst-psytoolkit-stroop",
+      "relation": "implementacao",
+      "source": "https://www.psytoolkit.org/experiment-library/stroop.html",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "psytoolkit-flanker": {
+      "canonical_id": "inst-psytoolkit-flanker",
+      "relation": "implementacao",
+      "source": "https://www.psytoolkit.org/experiment-library/flanker.html",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "nih-toolbox-flanker": {
+      "canonical_id": "inst-psytoolkit-flanker",
+      "relation": "implementacao",
+      "source": "https://nihtoolbox.org/test/flanker-inhibitory-control-and-attention-test-age-12/",
+      "note": "Implementação NIH Toolbox do paradigma Flanker; métricas e modos continuam separados."
+    },
+    "psytoolkit-simon": {
+      "canonical_id": "inst-psytoolkit-simon",
+      "relation": "implementacao",
+      "source": "https://www.psytoolkit.org/experiment-library/simon.html",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "psytoolkit-stopsignal": {
+      "canonical_id": "inst-psytoolkit-stopsignal",
+      "relation": "implementacao",
+      "source": "https://www.psytoolkit.org/experiment-library/stopsignal.html",
+      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios."
+    },
+    "ota-6498": {
+      "canonical_id": "inst-ota-6498",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6498",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6551": {
+      "canonical_id": "inst-ota-6551",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6551",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6559": {
+      "canonical_id": "inst-ota-6559",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6559",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6564": {
+      "canonical_id": "inst-ota-6564",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6564",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6570": {
+      "canonical_id": "inst-ota-6570",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6570",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6585": {
+      "canonical_id": "inst-ota-6585",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6585",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-6597": {
+      "canonical_id": "inst-ota-6597",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.6597",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-8380": {
+      "canonical_id": "inst-ota-8380",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.8380",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-13493": {
+      "canonical_id": "inst-ota-13493",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.13493",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-14079": {
+      "canonical_id": "inst-ota-14079",
+      "relation": "edicao",
+      "source": "https://doi.org/10.23668/psycharchives.14079",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-14131": {
+      "canonical_id": "inst-ota-14131",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.14131",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-14214": {
+      "canonical_id": "inst-ota-14214",
+      "relation": "traducao_de_forma_curta",
+      "source": "https://doi.org/10.23668/psycharchives.14214",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-14239": {
+      "canonical_id": "inst-ota-14239",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.14239",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-14241": {
+      "canonical_id": "inst-ota-14241",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.14241",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-15202": {
+      "canonical_id": "inst-ota-15202",
+      "relation": "traducao_de_forma_curta",
+      "source": "https://doi.org/10.23668/psycharchives.15202",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-15230": {
+      "canonical_id": "inst-ota-15230",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.15230",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-15417": {
+      "canonical_id": "inst-ota-15417",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.15417",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-15509": {
+      "canonical_id": "inst-ota-15509",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.15509",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-15935": {
+      "canonical_id": "inst-ota-15935",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.15935",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-16415": {
+      "canonical_id": "inst-ota-16415",
+      "relation": "edicao",
+      "source": "https://doi.org/10.23668/psycharchives.16415",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-16452": {
+      "canonical_id": "inst-ota-16452",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.16452",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-16856": {
+      "canonical_id": "inst-ota-16856",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.16856",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22406": {
+      "canonical_id": "inst-ota-22406",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.22406",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22468": {
+      "canonical_id": "inst-ota-22468",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.22468",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22609": {
+      "canonical_id": "inst-ota-22609",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.22609",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22637": {
+      "canonical_id": "inst-ota-22637",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.22637",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    },
+    "ota-22766": {
+      "canonical_id": "inst-ota-22766",
+      "relation": "traducao",
+      "source": "https://doi.org/10.23668/psycharchives.22766",
+      "note": "Idioma ou edição descritos no registro do repositório. A correspondência do formulário permanece sob revisão."
+    }
+  }
+}

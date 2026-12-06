@@ -16,10 +16,20 @@ interface Coverage {
   first_observed: string
   last_observed: string
 }
+type StudyNode = {
+  id: string; label: string; version: number; kind: string; operation: string | null
+  guide: { method: string; context: string; window: string; limitation: string } | null
+}
+const atlasHref = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
 interface Dossier {
   node: Node
   sources: { id: string; citation: string; locator: string }[]
-  instruments: { id: string; name: string; source: string }[]
+  instruments: { id: string; name: string; source: string; lineage: { canonical_id: string | null; relation: string } | null }[]
+  study: {
+    indicators: StudyNode[]
+    related: { predicate: string; direction: string; node: StudyNode }[]
+    protocols: { id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string }[]
+  }
   links: { id: string; node_version: number; direction: string; observation: Observation }[]
   available: Observation[]
   uncertainty: string
@@ -132,9 +142,36 @@ export function EvidenceIntegration({ nodes, initialNode }: { nodes: Node[]; ini
         <ul>
           {dossier.sources.map((source) => <li key={source.id}>{source.locator.startsWith('https://')
             ? <a href={source.locator}>{source.citation}</a> : source.citation}</li>)}
-          {dossier.instruments.map((item) => <li key={item.id}>{item.name} · Aplicação sob revisão</li>)}
+          {dossier.instruments.map((item) => <li key={item.id}>
+            <a href={item.source} target="_blank" rel="noreferrer">{item.name}</a> · Aplicação sob revisão
+            {item.lineage?.canonical_id && <> · Linhagem {item.lineage.canonical_id} ({item.lineage.relation.replaceAll('_', ' ')})</>}
+          </li>)}
         </ul>
         <h4>Histórico vinculado</h4>
+        <details className="panel">
+          <summary>Operacionalização da característica</summary>
+          {dossier.node.definition && <p>{dossier.node.definition}</p>}
+          {dossier.study.indicators.length === 0 && <p>O Atlas ainda não registra um indicador candidato diretamente vinculado.</p>}
+          {dossier.study.indicators.map((item) => <section key={item.id}>
+            <h4>{item.id === dossier.node.id ? item.label : <a href={atlasHref(item.id)}>{item.label}</a>}</h4>
+            <p>{item.operation}</p>
+            {item.guide ? <dl>
+              <dt>Método proposto</dt><dd>{item.guide.method}</dd>
+              <dt>Contexto</dt><dd>{item.guide.context}</dd>
+              <dt>Janela de observação</dt><dd>{item.guide.window}</dd>
+              <dt>Limitação</dt><dd>{item.guide.limitation}</dd>
+            </dl> : <p>O guia estruturado de contexto e temporalidade ainda está em curadoria.</p>}
+          </section>)}
+          {dossier.study.related.length > 0 && <ul>{dossier.study.related.map((relation) => <li key={relation.predicate + relation.direction + relation.node.id}>
+            {relation.predicate.replaceAll('_', ' ')} · {relation.direction === 'entrada' ? 'recebida' : 'declarada'}
+            {' · '}{relation.node.kind === 'macrodominio' ? relation.node.label : <a href={atlasHref(relation.node.id)}>{relation.node.label}</a>}
+          </li>)}</ul>}
+          {dossier.study.protocols.length > 0 && <>
+            <h4>Protocolos originais disponíveis na biblioteca</h4>
+            <ul>{dossier.study.protocols.map((protocol) => <li key={protocol.id}>{protocol.title} · nível {protocol.level} · {protocol.minutes} min</li>)}</ul>
+            <p><a href="#avaliacoes-modulares">Abrir avaliações modulares</a></p>
+          </>}
+        </details>
         {dossier.links.length === 0 && <p>Nenhum vínculo para esta característica.</p>}
         <ul>{dossier.links.map((item) => <li key={item.id}>
           {observationLabel(item.observation)} · {directions[item.direction]} · revisão {item.node_version}

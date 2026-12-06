@@ -524,3 +524,31 @@ sustentam investigar separadamente calibração entre métodos,
 variabilidade do estado e cobertura contextual antes de ajustar
 mais coeficientes. Identificação conjunta de diversos efeitos e
 equivalência entre métodos permanecem questões empíricas.
+
+## Calibração por pares em contextos no HC3LM
+
+O diagnóstico 1.4 centraliza as observações pareadas dentro de
+cada contexto e estima uma carga relativa de método por momentos.
+A variância do primeiro método é corrigida por um erro de medida
+ancorado externamente. A análise varia esse valor entre 0% e 125%
+da variância de erro do simulador. A diferença entre contextos
+usa médias de cada método e a carga comum estimada no treino.
+São exigidos 15 pares por contexto no treino e oito no período
+reservado. O diagnóstico se abstém também quando a variação da
+âncora após correção é insuficiente.
+
+Com carga verdadeira −0,90 e ruído fixado no valor do simulador,
+as três sementes estimaram −1,011, −0,964 e −0,913. Com o mesmo
+deslocamento 0,65, os contrastes no treino ficaram entre 0,472
+e 0,957. No período reservado ficaram entre 0,519 e 0,606.
+A ausência de um método em um contexto provocou abstenção nas
+três sementes. Em uma semente sem deslocamento, o contraste
+no treino foi 0,306 e o temporal reservado −0,037, evidenciando
+a instabilidade do contraste em janela finita.
+
+Este diagnóstico depende de uma escala ancorada, erro de método
+independente e carga comum entre contextos. A autocorrelação pode
+reduzir suporte efetivo. O procedimento não separa intercepto
+global de traço pela simples observação dos pares. Os modelos
+de referência, validação temporal e critérios originais de
+abstenção foram mantidos.

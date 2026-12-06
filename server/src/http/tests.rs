@@ -590,7 +590,7 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 18);
+    assert_eq!(review["records"].as_array().unwrap().len(), 21);
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
@@ -1415,6 +1415,163 @@ async fn hmaa_original_protocols_require_their_area_and_level() {
     assert_eq!(
         hmaa_action(&router, 6, "concluir", None).await,
         StatusCode::UNPROCESSABLE_ENTITY
+    );
+}
+
+#[tokio::test]
+async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "reese-coerencia";
+    let target = "reese21-tempo-e-lugar";
+    let protocol = "entrevista_identidade";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    settings["minutes"] = json!(75);
+    settings["effort"] = json!(10);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let (status, snapshot) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 30);
+    assert!(
+        snapshot["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["activity"]["id"] == protocol)
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":1,"action":"iniciar","scope":scope,"activity":protocol})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let diary = "9d7caaeb-fdf8-4b88-aed3-164b9167e4f0";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":diary,"activity_id":"trajetoria","activity_version":"1.0.0","context":"cotidiano",
+               "narrative":"Narrativa sintética de teste com tempo e lugar."})).await.0, StatusCode::OK);
+    let mut ids = Vec::new();
+    for node in ["reese21-ordem-relato", target] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({"node_id":node,"node_version":1,"method":"caderno","source_id":diary,
+                   "direction":"relacionada","accepted":true})
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        let (_, dossier) = local(
+            &router,
+            Method::GET,
+            &format!("/api/personal/evidence/{node}"),
+            Value::Null,
+        )
+        .await;
+        assert!(dossier["study"]["indicators"][0]["guide"]["window"].is_string());
+        ids.push(dossier["links"][0]["id"].clone());
+    }
+    let (_, current) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        current["running"]["evidence_options"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(current["running"]["evidence_options"][0]["node"], target);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":2,"action":"concluir","evidence_id":ids[0]})
+        )
+        .await
+        .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":2,"action":"concluir","evidence_id":ids[1]})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert!(
+        report["report"]["reused"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|receipt| receipt["activity"]["id"] == protocol)
+    );
+    let (_, asie) = local(
+        &router,
+        Method::POST,
+        "/api/personal/planning",
+        json!({"minutes":12,"effort":3,"node_id":"reese21-contexto"}),
+    )
+    .await;
+    assert_eq!(asie["candidate_indicators"][0]["id"], target);
+    assert!(asie["expected_information_gain"].is_null());
+    let unlink = format!("/api/personal/evidence/links/{}", ids[1].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &unlink, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert!(
+        !report["report"]["reused"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|receipt| receipt["activity"]["id"] == protocol)
     );
 }
 

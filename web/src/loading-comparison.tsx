@@ -25,20 +25,28 @@ type ContextOverlap = {
   difference_by_context: [number | null, number | null]; pooled_decision: string; pooled_holdout_gain: number | null
 }
 
+type PairedCalibration = {
+  seed: number; simulated_loading: number; simulated_context_shift: number
+  training_pairs: [number, number]; holdout_pairs: [number, number]; abstention: string | null
+  sensitivities: { assumed_anchor_noise_ratio: number; loading: number; training_context_contrast: number; holdout_context_contrast: number; holdout_absolute_error: number }[]
+}
+
 export function LoadingComparison() {
   const [trials, setTrials] = useState<Trial[]>()
   const [offsets, setOffsets] = useState<OffsetTrial[]>([])
   const [overlap, setOverlap] = useState<ContextOverlap[]>([])
+  const [calibration, setCalibration] = useState<PairedCalibration[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[] }>('/research/context-loading-demo')
+      const report = await api<{ trials: Trial[]; method_offset_trials: OffsetTrial[]; context_overlap: ContextOverlap[]; paired_calibration: PairedCalibration[] }>('/research/context-loading-demo')
       setTrials(report.trials)
       setOffsets(report.method_offset_trials)
       setOverlap(report.context_overlap)
+      setCalibration(report.paired_calibration)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Ensaio indisponível.')
     } finally { setLoading(false) }
@@ -81,6 +89,19 @@ export function LoadingComparison() {
         Ganho no período reservado {trial.pooled_holdout_gain === null ? 'Indisponível' : number.format(trial.pooled_holdout_gain)} ·
         {trial.pooled_decision === 'ganho_condicional' ? 'Apoio condicional' : 'Abstenção'}
       </li>)}</ul>
+    </details>}
+    {calibration.length > 0 && <details className="card panel">
+      <summary>Calibração pareada e sensibilidade ao erro da âncora</summary>
+      <p>O ensaio usa os pares em cada contexto para separar o contraste de intercepto da carga estimada, sob hipóteses sobre o erro de medida.</p>
+      {calibration.map((trial) => <details key={trial.seed + ':' + trial.simulated_loading + ':' + trial.training_pairs.join('/')}>
+        <summary>Semente {trial.seed} · Carga simulada {number.format(trial.simulated_loading)} · Pares de treino {trial.training_pairs.join(' / ')}</summary>
+        <p>Contraste simulado {number.format(trial.simulated_context_shift)} · Pares no período reservado {trial.holdout_pairs.join(' / ')}</p>
+        {trial.abstention && <p>Abstenção · {trial.abstention.replaceAll('_', ' ')}</p>}
+        <ul>{trial.sensitivities.map((row) => <li key={row.assumed_anchor_noise_ratio}>
+          Razão de variância de erro {number.format(row.assumed_anchor_noise_ratio)} · Carga {number.format(row.loading)} ·
+          Contraste no treino {number.format(row.training_context_contrast)} · Contraste no período reservado {number.format(row.holdout_context_contrast)}
+        </li>)}</ul>
+      </details>)}
     </details>}
   </section>
 }

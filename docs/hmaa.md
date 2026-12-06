@@ -218,3 +218,31 @@ Os protocolos registram episódios, métodos e proveniência. As medidas
 dos protocolos seguem descritivas. O ganho esperado de informação
 individual e a precisão psicométrica continuam indisponíveis sem
 estudo de medição aplicável e autorização.
+
+## Biblioteca de 30 protocolos originais
+
+A composição 1.6 oferece seis protocolos em cada profundidade mínima,
+além das atividades gerais já existentes. Os 25 novos protocolos
+cobrem autorreflexão, entrevistas, momentos de rotina e aprendizagem,
+narrativa, registro prospectivo de decisões, criatividade,
+observações contextuais e experimentos descritivos. Cada ficha traz
+finalidade, instruções, duração e esforço estimados, método, condições
+de conclusão, limitação, consentimento e vínculo no Atlas.
+
+Abra a biblioteca em Avaliações modulares e selecione o nível mínimo.
+Use o foco da ficha na configuração e salve. O servidor aplica a
+profundidade do escopo, os métodos selecionados, o orçamento, a
+fadiga e as recusas. Para os 25 novos protocolos, a conclusão exige
+um vínculo vigente do caderno no indicador especificado. Os cinco
+protocolos existentes mantêm suas condições de conclusão.
+A janela de reutilização é operacional. O teste confirma que
+outro indicador no mesmo escopo não conclui o protocolo e remover
+o vínculo invalida o reaproveitamento.
+
+Algumas fichas orientam comparar mais de uma ocasião, versão ou
+contexto. Essa parte fica no caderno, declarada pelo participante.
+O recibo automático verifica um vínculo por conclusão. A regra
+longitudinal do HMAA continua exigindo nova observação e o intervalo
+configurado. A comparação multimétodo requer método elegível e
+comparável. Como os novos protocolos exigem caderno, o motor não
+substitui essa evidência por uma fonte digital.

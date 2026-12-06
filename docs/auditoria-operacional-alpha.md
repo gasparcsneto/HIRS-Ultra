@@ -63,3 +63,45 @@ instalação física no MacBook, o Safari no iPhone e o controle da
 rede privada real dependem do operador. A prontidão psicométrica
 depende dos instrumentos e casos de uso, sujeitos à curadoria e
 revisão especializada. [Prontidão instrumental](prontidao-instrumental.md)
+
+## Auditoria de integração do PR #20
+
+A base de comparação é `a95afffb48f13db735de6941111cc95d0702367e`.
+O head do PR #20 é `a7612e250759df0d229ca800cbe3f301fd59f680`.
+O inventário do Git confirma 28 commits e 187 arquivos, com a
+sequência de migrações 0001 a 0010. A revisão percorreu o conjunto por
+área e concentrou a análise de execução nas fronteiras que tratam
+dados, autorização, persistência e publicação. A alteração posterior
+parte desse head e preserva o histórico.
+[PR #20](https://github.com/gasparcsneto/HIRS-Ultra/pull/20)
+
+| Áreas do inventário | Arquivos | Evidência ou ponto de revisão |
+| --- | ---: | --- |
+| Servidor e migrações | 47 | Rotas privadas sob middleware de sessão. Host e origem são conferidos antes do processamento. A revisão leu a ordem das dez migrações e verificou a cadeia de persistência de consentimento, evidências, recibos e sessões. |
+| Interface web | 32 | Navegação privada autenticada, fichas do Atlas e matriz responsiva em Chromium e WebKit móvel. |
+| Catálogos e esquemas | 30 | Testes de esquemas, referências, identidade de instrumentos, bloqueio de aplicação e separação de fixtures. |
+| Scripts, testes e workflow | 31 | Preflight, EFM, verificação da CI por SHA, manifesto de dependências e automação de curadoria. |
+| Documentação e arquivos de configuração | 47 | As referências operacionais distinguem instalação local, acesso HTTPS privado, elegibilidade instrumental e ensaio sintético. |
+
+A autenticação mantém sessão transitória no processo e revogação no
+logout. As mutações exigem Host e Origin compatíveis com a origem
+configurada. O cookie usa HttpOnly e SameSite e fica Secure no modo
+HTTPS. O tempo de sessão e o limite após tentativas incorretas são
+aplicados pelo servidor. A cópia auditada operou em loopback.
+
+O SQLCipher usa chave distinta da credencial de acesso. Arquivos e
+diretórios são conferidos antes de abrir, copiar ou restaurar o
+banco. A operação Linux atual partiu de uma cópia sintética
+instalada no PR #20. A atualização manteve esquema 10, perfil,
+histórico, fuso IANA e exportação 1.11.0. A revisão executou
+backup antes e depois, restauração em diretórios novos, recuperação
+somente da chave de acesso e exclusão em cascata numa cópia
+restaurada. Os testes mantêm verificação de chave incorreta,
+destino de restauração no qual já existem dados e três umasks.
+
+Cargo Audit e npm Audit retornaram zero vulnerabilidades conhecidas
+na consulta. A revisão administrativa de `main` retornou HTTP 403
+no endpoint de proteção e a consulta de regras retornou lista vazia.
+A preparação para revisão humana não altera `main`. A limitação é
+administrativa e está descrita junto aos checks obrigatórios.
+[Proteção da main](engenharia-ci.md) · [Manual e checklist físico](alpha-operacao.md)

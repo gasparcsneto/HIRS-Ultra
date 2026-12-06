@@ -122,3 +122,31 @@ dossiês individuais. Idade e finalidade de aplicação continuam
 vinculadas à edição. A triagem infantil e escolar amplia o
 catálogo e fica fora da aplicação individual adulta.
 [Diretório Rothbart](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/) · [T&P](https://pubmed.ncbi.nlm.nih.gov/27001022/) · [MFQ-2](https://pubmed.ncbi.nlm.nih.gov/37589704/) · [A-DMC](https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html) · [Youth-DMC](https://sjdm.org/dmidi/Youth_-_Decision_Making_Competence.html) · [Decision Outcome Inventory](https://sjdm.org/dmidi/Decision_Outcome_Inventory.html) · [PISA](https://www.oecd.org/en/topics/sub-issues/creative-thinking/pisa-2022-creative-thinking.html)
+
+## Reconciliação de linhagens instrumentais
+
+`python3 scripts/skae.py reconcile` reconcilia os 246 registros de
+descoberta e dossiês. Há **205 identidades rastreáveis** pelo critério
+bibliográfico da implementação. São 57 identidades ligadas por decisão
+documental e 148 registros autônomos com identidade provisória.
+Há 20 famílias ou bibliotecas e quatro casos sem identidade resolvida.
+O marco de 200 é superado no catálogo candidato. A confirmação
+individual de todas as identidades provisórias permanece aberta.
+
+Os vínculos usam identificadores estáveis, fonte, classe e edição
+imediatamente relacionada quando identificada. BFI-2-S e BFI-2-XS
+permanecem formas independentes, ligadas à geração BFI-2. Registros
+ERQ em idiomas diferentes preservam a própria versão. Formas IPIP,
+paradigmas Flanker e edições do COPE mantêm seus registros. A revisão
+recusa ciclos, ausência de fonte, pai inexistente e pais de outra
+linhagem. Para títulos normalizados iguais sem evidência de
+correspondência, o sistema registra uma pendência e não funde
+automaticamente as fichas. Direitos, população e propriedades de
+medida não migram de uma forma para outra.
+
+A expansão incluiu instrumentos de motivação, educação, trabalho,
+experiência digital, atividade física e regulação emocional do
+diretório SDT. As páginas dos desenvolvedores comprovam a existência
+da ficha e sua origem. As finalidades dos instrumentos e as condições
+específicas para aplicação permanecem vinculadas à edição.
+[Diretório oficial SDT](https://selfdeterminationtheory.org/questionnaires/)

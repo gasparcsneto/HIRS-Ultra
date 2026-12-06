@@ -1,11 +1,17 @@
 //! Explicit, local connections between ontology revisions and authorized observations.
+use std::collections::BTreeSet;
+
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use uuid::Uuid;
 
 use super::{Store, StoreError, personal};
-use crate::catalog::{CURATION, ONTOLOGY, REGISTRY, SKAE, SKAE_EXPANSION, SKAE_OTA};
+use crate::catalog::{
+    CURATION, INSTRUMENT_LINEAGE, OBSERVATION_GUIDES, ONTOLOGY, REGISTRY, SKAE, SKAE_EXPANSION,
+    SKAE_OTA,
+};
+use crate::research::hmaa::ACTIVITIES;
 
 #[derive(Deserialize, Serialize, Clone, Copy)]
 #[serde(rename_all = "snake_case")]
@@ -83,6 +89,121 @@ struct Instrument<'a> {
     source: &'a Value,
     name: &'a Value,
     status: &'static str,
+    lineage: Option<&'static Value>,
+}
+
+#[derive(Serialize)]
+pub(super) struct StudyNode {
+    id: &'static str,
+    label: &'static Value,
+    version: &'static Value,
+    kind: &'static Value,
+    operation: Option<&'static Value>,
+    guide: Option<&'static Value>,
+}
+
+impl StudyNode {
+    fn from_node(entry: &'static Value) -> Self {
+        let id = entry["id"].as_str().expect("identificador do Atlas");
+        Self {
+            id,
+            label: &entry["label"],
+            version: &entry["version"],
+            kind: &entry["kind"],
+            operation: entry.get("operationalization"),
+            guide: OBSERVATION_GUIDES["indicators"].get(id),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct StudyRelation {
+    predicate: &'static Value,
+    direction: &'static str,
+    node: StudyNode,
+}
+
+#[derive(Serialize)]
+struct ProtocolReference {
+    id: &'static str,
+    title: &'static str,
+    level: u8,
+    minutes: u16,
+    scope: &'static str,
+    atlas_node: &'static str,
+}
+
+#[derive(Serialize)]
+struct Study {
+    status: &'static str,
+    related: Vec<StudyRelation>,
+    indicators: Vec<StudyNode>,
+    protocols: Vec<ProtocolReference>,
+}
+
+fn study_neighbors(selected: &'static Value) -> impl Iterator<Item = StudyRelation> {
+    ONTOLOGY["relations"]
+        .as_array()
+        .expect("relações no Atlas")
+        .iter()
+        .filter_map(move |edge| {
+            let is_selected = |side: &Value| {
+                side["id"] == selected["id"] && side["version"] == selected["version"]
+            };
+            let (direction, endpoint) = if is_selected(&edge["from"]) {
+                ("saida", &edge["to"])
+            } else if is_selected(&edge["to"]) {
+                ("entrada", &edge["from"])
+            } else {
+                return None;
+            };
+            let target = latest_node(endpoint["id"].as_str()?, None)?;
+            (target["version"] == endpoint["version"]).then(|| StudyRelation {
+                predicate: &edge["predicate"],
+                direction,
+                node: StudyNode::from_node(target),
+            })
+        })
+}
+
+pub(super) fn observable_candidates(selected: &'static Value) -> Vec<StudyNode> {
+    if selected["kind"] == "indicador" {
+        return vec![StudyNode::from_node(selected)];
+    }
+    study_neighbors(selected)
+        .filter(|edge| edge.direction == "entrada" && edge.predicate == "operacionaliza")
+        .map(|edge| edge.node)
+        .collect()
+}
+
+fn study(selected: &'static Value) -> Study {
+    let indicators = observable_candidates(selected);
+    let protocols = ACTIVITIES
+        .iter()
+        .filter_map(|item| {
+            let protocol = item.protocol.as_ref()?;
+            (protocol.atlas_node == selected["id"]
+                || indicators.iter().any(|node| node.id == protocol.atlas_node))
+            .then(|| ProtocolReference {
+                id: item.id,
+                title: item.title,
+                level: item.level,
+                minutes: item.minutes,
+                scope: item.scope.expect("área de protocolo"),
+                atlas_node: protocol.atlas_node,
+            })
+        })
+        .collect();
+    Study {
+        status: if indicators.is_empty() {
+            "operacionalizacao_pendente"
+        } else {
+            "indicadores_candidatos"
+        },
+        related: study_neighbors(selected).collect(),
+        indicators,
+        protocols,
+    }
 }
 
 #[derive(Serialize)]
@@ -91,6 +212,7 @@ pub struct Dossier {
     node: &'static Value,
     sources: Vec<&'static Value>,
     instruments: Vec<Instrument<'static>>,
+    study: Study,
     links: Vec<Link>,
     available: Vec<Observation>,
     judgment: &'static str,
@@ -98,13 +220,16 @@ pub struct Dossier {
     next_activity: &'static str,
 }
 
-fn node(id: &str, revision: Option<i64>) -> Option<&'static Value> {
+pub(super) fn node(id: &str, revision: Option<i64>) -> Option<&'static Value> {
+    latest_node(id, revision).filter(|entry| entry["kind"] != "macrodominio")
+}
+
+fn latest_node(id: &str, revision: Option<i64>) -> Option<&'static Value> {
     ONTOLOGY["nodes"]
         .as_array()?
         .iter()
         .filter(|entry| {
             entry["id"] == id
-                && entry["kind"] != "macrodominio"
                 && entry["status"] != "descontinuado"
                 && revision.is_none_or(|r| entry["version"] == r)
         })
@@ -116,6 +241,7 @@ fn instrument_matches(id: &Value) -> Vec<Instrument<'static>> {
         .into_iter()
         .filter_map(|listing| listing["candidates"].as_array())
         .flatten();
+    let mut unique = BTreeSet::new();
     REGISTRY
         .instruments
         .iter()
@@ -125,7 +251,11 @@ fn instrument_matches(id: &Value) -> Vec<Instrument<'static>> {
                 .as_array()
                 .is_some_and(|ids| ids.contains(id))
         })
+        .filter(|entry| entry["id"].as_str().is_some_and(|id| unique.insert(id)))
         .map(|entry| Instrument {
+            lineage: entry["id"]
+                .as_str()
+                .and_then(|id| INSTRUMENT_LINEAGE["records"].get(id)),
             id: &entry["id"],
             source: &entry["source"],
             name: entry.get("name").unwrap_or(&entry["title"]),
@@ -295,10 +425,11 @@ impl Store {
             "Confira a redundância. Uma observação em outra ocasião ou por outro método pode ampliar a cobertura."
         };
         Ok(Dossier {
-            version: "1.0.0",
+            version: "1.1.0",
             node,
             sources,
             instruments: instrument_matches(&node["id"]),
+            study: study(node),
             links: linked,
             available,
             judgment: "abstencao_sem_modelo_de_medicao_autorizado",

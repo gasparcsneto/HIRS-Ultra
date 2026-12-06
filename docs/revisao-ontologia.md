@@ -118,3 +118,56 @@ O teste recompõe o lote integral e recusa identificador repetido ou
 indicador sem descrição operacional. Os marcos de 100, 500 e 1.000
 ainda estão abertos. Têm prioridade a operacionalização e o equilíbrio
 em inteligência, neuropsicologia, motivação, identidade e valores.
+
+## Lote 0.15.0 e guias de observação
+
+O Atlas tem **50 macrodomínios, 135 subdomínios, 603 características
+e 75 indicadores candidatos**. A expansão adiciona 38 subdomínios,
+110 construtos, 64 facetas e 35 indicadores. O lote distingue as
+facetas e rótulos provisórios do AB5C, os cinco domínios e 15 facetas
+do BFI-2 e a taxonomia CHC do guia de 2014. A curadoria mantém as
+distinções entre as versões CHC de longa duração e os agrupamentos
+existentes no Atlas. RDoC, COM-B, Schwartz, Gross, Reese, Little,
+Brief COPE e Frederick ampliam a cobertura de afeto, cognição,
+valores, identidade, enfrentamento, motivação e decisão. Os rótulos
+e definições não incluem itens de avaliação.
+[AB5C](https://ipip.ori.org/newAB5CTable.htm) · [BFI-2](https://doi.org/10.1037/pspp0000096) · [CHC](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Schwartz](https://doi.org/10.1037/a0029393) · [Gross](https://pubmed.ncbi.nlm.nih.gov/25581242/) · [Reese](https://pubmed.ncbi.nlm.nih.gov/22754399/) · [COM-B](https://doi.org/10.1186/1748-5908-6-42)
+
+Cada indicador novo tem operação, método proposto, contexto, janela
+de observação e limitação. Exemplos incluem tempo e lugar em relatos
+pessoais, proporções de acerto e falsos reconhecimentos em material
+visual próprio, e comparação entre uma previsão e um resultado em
+unidades iguais. A indicação de um método descreve como coletar o
+observável. O uso para investigar traços depende de um desenho de
+medida e das evidências que o sustentam.
+
+O HIIE mostra a definição, relações vigentes, fontes, guias,
+instrumentos candidatos e protocolos aplicáveis de cada nó
+investigável. Características sem um indicador diretamente vinculado
+mostram a lacuna. O ASIE inclui indicadores candidatos na resposta
+do planejamento por característica. A estatística de cobertura do
+HMAA conta separadamente indicadores com vínculos no escopo. Cada
+vínculo conserva o método e contexto declarado do registro.
+[HMAA](hmaa.md) · [Integração](integracao-identidade.md)
+
+O próximo marco é 150 subdomínios, 750 características e 250
+indicadores candidatos. Faltam respectivamente 15, 147 e 175 para
+o marco atual. Prioridade de curadoria é aumentar a cobertura de
+domínios pouco representados e definir métodos operacionais onde
+faltam. Os 603 registros disponíveis incluem construtos, facetas e
+nuances candidatos. A classificação e sobreposição editoriais exigem
+revisão antes de inferir equivalência.
+
+```sh
+git show a7612e250759df0d229ca800cbe3f301fd59f680:catalog/ontology.json > /tmp/hirs-ontology-0.14.0.json
+python3 scripts/acquire_ontology.py --base /tmp/hirs-ontology-0.14.0.json \
+  --descriptors catalog/sources/hio-operacionalizacao.tsv \
+  --sources catalog/sources/hio-operacionalizacao-fontes.json --release 0.15.0
+python3 scripts/review_ontology.py catalog/ontology-observation-batch.json \
+  --base /tmp/hirs-ontology-0.14.0.json --batch
+```
+
+O SHA256 do par base e proposta é
+`b6d09a2ef1741937f18a7c5f89d3aca2ac1cce2c91e6dc1f473505ee873a3f3b`.
+Os testes recompõem ambos os lotes e verificam os 35 guias e o
+vínculo indicador–escopo na biblioteca de protocolos.

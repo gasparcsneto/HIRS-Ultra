@@ -351,3 +351,56 @@ parâmetros sintéticos.
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multidimensional.py relatorio-mirt.json --cat-original relatorio-cat.json
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_polytomous.py relatorio-cat.json
 ```
+
+## Forma sombra com admissão probabilística e SEM ancorado
+
+O CAT e o MCAT sintéticos 1.2 acrescentam uma montagem sombra
+com cotas disjuntas de conteúdo. O objetivo aditivo usa a redução
+esperada de variância para remontar uma forma após cada resposta.
+Após preservar o que já foi aplicado, selecionar o topo de cada
+cota é ótimo para este caso separável. Durante a aplicação, o piso
+de conteúdo tem precedência e os critérios de precisão e comprimento
+permanecem os anteriores. O CAT reserva quatro itens de cada grupo.
+o MCAT reserva seis por grupo para a forma de comprimento máximo.
+
+A máscara probabilística rejeita itens antes da aplicação. Para
+preservar viabilidade, o desenho limita a quantidade de rejeições
+por grupo à capacidade excedente. Portanto, as probabilidades são
+propostas de admissão, sem garantia de um teto de exposição. Um
+teste com banco inviável exige abstenção. Os bancos publicados no
+ensaio preservaram as cotas em todos os participantes simulados.
+Para conjuntos com restrições de conteúdo sobrepostas, é preciso
+investigar uma montagem com restrições inteiras e validar a solução
+separadamente.
+
+| Cenário sintético | Cobertura da forma sombra | Exposição máxima com redução de variância robusta → forma sombra |
+| --- | --- | --- |
+| CAT, caudas ampliadas, n=256 | 89,5% | 100% → 75,8% |
+| CAT, média deslocada, n=256 | 87,1% | 100% → 71,9% |
+| CAT, caudas ampliadas e baixa discriminação, n=384 | 88,5% | 100% → 93,8% |
+| MCAT, caudas ampliadas, n=256 | 85,9% / 84,8% | 100% → 80,9% |
+| MCAT, baixa discriminação, n=360 | 89,2% / 89,7% | 100% → 94,4% |
+| MCAT, banco heterogêneo e média deslocada, n=384 | 88,3% / 92,4% | 100% → 78,1% |
+
+A cobertura marginal nominal de 90% permanece incompleta. No
+MCAT com caudas ampliadas, a forma sombra reduziu exposição e a
+cobertura do segundo eixo caiu de 86,3% a 84,8% frente à redução
+de variância robusta sem máscara. Os resultados preservam
+comparações fixas, precisão condicional e taxas marginal e
+simultânea. Falta calibrar limites de exposição e avaliar mais
+bancos e populações simuladas.
+
+O SEM sintético novo usa três fatores com três medidas ancoradas
+em carga unitária por fator. As covariâncias fora da diagonal
+identificam a covariância latente sob erros de medida independentes.
+Uma cadeia é comparada ao modelo com caminho direto após controlar
+o mediador. Para caminho direto simulado de 0,28, as estimativas
+foram 0,283 e 0,289. O RMSE fora da amostra caiu de 0,140 para
+0,066 e de 0,077 para 0,048. Sem caminho direto, ambas as
+estimativas foram próximas de zero e o ajuste mais flexível não
+melhorou a previsão. A referência NumPy, por mínimos quadrados
+sobre a matriz de projeto das covariâncias, concordou com diferença
+máxima de 6,27 × 10⁻¹⁶. O ensaio mantém as âncoras conhecidas e
+serve à comparação estrutural sintética. ESEM, bifator,
+modelos hierárquicos, MIRT bayesiana plena, invariância completa,
+IRT dinâmica e calibração de aplicação real continuam em aberto.
