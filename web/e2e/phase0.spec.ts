@@ -957,3 +957,50 @@ test('mantém o painel à vista e oferece navegação compacta com teclado', asy
   await page.getByRole('button', { name: 'Expandir menu lateral' }).click()
   await expect(page.getByRole('button', { name: 'Recolher menu lateral' })).toHaveAttribute('aria-expanded', 'true')
 })
+
+test('salva, retoma e vincula ao Atlas a classificação da figura composta', async ({ page, request, baseURL }) => {
+  test.setTimeout(70_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('navon-estrutura-visual')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Distinguir a figura inteira/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  // Expected keys from the versioned sequence, with a deliberate local error.
+  for (const [i, cross] of [true, false, false, false, false, true, true, false].entries()) {
+    await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    await expect(experiment.getByRole('img', { name: 'Estímulo visual composto' })).toBeVisible()
+    await experiment.getByRole('button', { name: cross ? 'É uma cruz' : 'É um quadrado', exact: true }).click()
+    await experiment.getByRole('button', { name: i === 0 ? 'Média' : 'Prefiro pular' }).click()
+    if (i === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.summary.structure).toEqual([
+    { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 1 },
+    { trials: 4, correct: 3, errors: 1, omissions: 0, confidence_responses: 0 },
+  ])
+  await page.goto('/#atlas?caracteristica=hirs28-visual-global&perspectiva=comportamental')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  expect((await (await request.get('/api/personal/evidence/hirs28-visual-global')).json()).links).toEqual([])
+})

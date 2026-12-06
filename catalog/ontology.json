@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.21.0",
+  "release": "0.22.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -19164,6 +19164,532 @@
         "mayer-davis-schoorman-1995"
       ],
       "operationalization": "Registrar compromisso, prazo, desfecho e oportunidade de observação. Separar cumprimento, descumprimento e desfecho desconhecido."
+    },
+    {
+      "id": "luhmann-caracteristicas-eventos",
+      "kind": "subdominio",
+      "label": "Características percebidas de transições de vida",
+      "definition": "Taxonomia de julgamentos situados sobre eventos de vida marcantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "luhmann-valencia",
+      "kind": "faceta",
+      "label": "Valência percebida do evento",
+      "definition": "Avaliação de quão favorável ou desfavorável a transição parece à pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-valencia",
+      "kind": "indicador",
+      "label": "Avaliação em palavras próprias",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Anotar a avaliação e a circunstância a que ela se refere."
+    },
+    {
+      "id": "luhmann-impacto",
+      "kind": "faceta",
+      "label": "Impacto percebido do evento",
+      "definition": "Alcance de consequências que a pessoa atribui ao evento em sua vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-impacto",
+      "kind": "indicador",
+      "label": "Consequência citada",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar uma consequência situada e marcar se foi observada ou esperada."
+    },
+    {
+      "id": "luhmann-previsibilidade",
+      "kind": "faceta",
+      "label": "Previsibilidade percebida do evento",
+      "definition": "Quanto a ocorrência parecia previsível antes de acontecer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-previsibilidade",
+      "kind": "indicador",
+      "label": "Pista disponível antes do evento",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar uma pista e se ela era conhecida antes da ocorrência."
+    },
+    {
+      "id": "luhmann-desafio",
+      "kind": "faceta",
+      "label": "Desafio percebido no evento",
+      "definition": "Exigências que a pessoa entende ter enfrentado durante o evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-desafio",
+      "kind": "indicador",
+      "label": "Demanda e recurso citados",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Anotar uma exigência e um recurso que esteve disponível ou faltou."
+    },
+    {
+      "id": "luhmann-significado-emocional",
+      "kind": "faceta",
+      "label": "Significado emocional do evento",
+      "definition": "Importância emocional que a pessoa atribui à ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-significado-emocional",
+      "kind": "indicador",
+      "label": "Razão declarada de importância emocional",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar a razão declarada, sem exigir a descrição de episódios sensíveis."
+    },
+    {
+      "id": "luhmann-mudanca-visao",
+      "kind": "faceta",
+      "label": "Mudança percebida na visão de mundo",
+      "definition": "Revisão de pressupostos ou expectativas que a pessoa vincula ao evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-mudanca-visao",
+      "kind": "indicador",
+      "label": "Revisão declarada de uma expectativa",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Guardar a expectativa anterior e a atual com suas respectivas datas ou origem retrospectiva."
+    },
+    {
+      "id": "luhmann-posicao-social",
+      "kind": "faceta",
+      "label": "Mudança percebida de posição social",
+      "definition": "Alteração percebida no papel, reconhecimento ou posição em um grupo após o evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-posicao-social",
+      "kind": "indicador",
+      "label": "Mudança relatada de papel social",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar o papel antes e depois e, quando houver, um documento próprio que situe a mudança."
+    },
+    {
+      "id": "luhmann-controle-externo",
+      "kind": "faceta",
+      "label": "Controle externo percebido no evento",
+      "definition": "Grau em que circunstâncias ou agentes externos parecem ter determinado o curso do evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-controle-externo",
+      "kind": "indicador",
+      "label": "Condição externa mencionada",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar a condição concreta e a ação que a pessoa declarou estar disponível."
+    },
+    {
+      "id": "luhmann-extraordinariedade",
+      "kind": "faceta",
+      "label": "Extraordinariedade percebida do evento",
+      "definition": "Quanto o evento parece destoar do repertório de experiências esperadas pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "id": "hirs28-evento-extraordinariedade",
+      "kind": "indicador",
+      "label": "Comparação com experiência usual",
+      "definition": "Registro descritivo ligado a um evento de vida escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Registrar o grupo de experiências usado como comparação e o aspecto incomum."
+    },
+    {
+      "id": "haehner-reavaliacao",
+      "kind": "subdominio",
+      "label": "Reavaliação de evento de vida",
+      "definition": "Registros repetidos sobre o mesmo acontecimento em datas distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "id": "haehner-caracteristica-repetida",
+      "kind": "construto",
+      "label": "Mudança na avaliação de uma mesma transição",
+      "definition": "Diferença de apreciação entre ocasiões para o mesmo evento e o mesmo aspecto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "id": "hirs28-avaliacao-pareada",
+      "kind": "indicador",
+      "label": "Descrições datadas do mesmo aspecto de um evento",
+      "definition": "Par de relatos contemporâneos a ocasiões distintas sobre uma mesma transição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ],
+      "operationalization": "Conservar o enunciado e a referência ao evento, a data de cada resposta e o intervalo. Marcar pares sem correspondência."
+    },
+    {
+      "id": "flavell-monitoramento",
+      "kind": "subdominio",
+      "label": "Monitoramento da compreensão",
+      "definition": "Estrutura conceitual que distingue conhecimento, experiência, metas e ações no monitoramento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "flavell-conhecimento",
+      "kind": "construto",
+      "label": "Conhecimento metacognitivo em uma tarefa",
+      "definition": "Crenças sobre pessoa, tarefa e estratégias que podem orientar o próprio desempenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-conhecimento",
+      "kind": "indicador",
+      "label": "Crença registrada antes de tentar",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Identificar uma crença antes da tentativa e as condições em que se espera que se aplique."
+    },
+    {
+      "id": "flavell-experiencia",
+      "kind": "construto",
+      "label": "Experiência metacognitiva durante uma tarefa",
+      "definition": "Impressão consciente sobre o andamento de uma operação cognitiva, como perceber dificuldade de compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-experiencia",
+      "kind": "indicador",
+      "label": "Impressão registrada durante uma pausa",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Anotar a passagem, a impressão e o momento antes de consultar outra fonte."
+    },
+    {
+      "id": "flavell-meta",
+      "kind": "construto",
+      "label": "Meta cognitiva declarada",
+      "definition": "Resultado pretendido que organiza o que a pessoa procura entender ou resolver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-meta",
+      "kind": "indicador",
+      "label": "Meta registrada antes da tarefa",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Anotar o que pretende conseguir e o exemplo que usará para verificar, sem mudar a meta após consultar."
+    },
+    {
+      "id": "flavell-acao",
+      "kind": "construto",
+      "label": "Ação de monitoramento durante uma tarefa",
+      "definition": "Operação realizada para conferir, revisar ou ajustar a própria compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "id": "hirs28-monitor-acao",
+      "kind": "indicador",
+      "label": "Verificação executada em uma passagem",
+      "definition": "Observação proposta do processo de monitoramento na situação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ],
+      "operationalization": "Guardar a ação específica e a evidência consultada, incluindo checagens sem resultado."
+    },
+    {
+      "id": "navon-estrutura-visual",
+      "kind": "subdominio",
+      "label": "Níveis de organização visual",
+      "definition": "Distinção entre informação sobre a configuração global e sobre seus elementos locais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "navon-global",
+      "kind": "construto",
+      "label": "Identificação da configuração global",
+      "definition": "Reconhecer a organização do estímulo em escala de conjunto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "hirs28-visual-global",
+      "kind": "indicador",
+      "label": "Correspondência com a regra da configuração",
+      "definition": "Resposta a uma figura original em condição de instrução declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ],
+      "operationalization": "Conservar a forma do contorno e a resposta dada após a instrução de observar o todo."
+    },
+    {
+      "id": "navon-local",
+      "kind": "construto",
+      "label": "Identificação de elementos locais",
+      "definition": "Reconhecer os elementos menores que compõem a figura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "id": "hirs28-visual-local",
+      "kind": "indicador",
+      "label": "Correspondência com a regra dos elementos",
+      "definition": "Resposta a uma figura original em condição de instrução declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ],
+      "operationalization": "Conservar os elementos menores visíveis e a resposta dada após a instrução de observar as partes."
+    },
+    {
+      "id": "hirs28-moral-cuidado",
+      "kind": "indicador",
+      "label": "Justificativa sobre prevenção de dano",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-igualdade",
+      "kind": "indicador",
+      "label": "Justificativa sobre distribuição igual",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-proporcionalidade",
+      "kind": "indicador",
+      "label": "Justificativa sobre contribuição e retorno",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-lealdade",
+      "kind": "indicador",
+      "label": "Justificativa sobre compromisso com grupo",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-autoridade",
+      "kind": "indicador",
+      "label": "Justificativa sobre papel de autoridade",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
+    },
+    {
+      "id": "hirs28-moral-pureza",
+      "kind": "indicador",
+      "label": "Justificativa sobre regra simbólica",
+      "definition": "Enunciado espontâneo sobre um critério em cenário próprio; proposta do HIRS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "atari-mfq2"
+      ],
+      "operationalization": "Guardar a justificativa e o cenário. Registrar menção ausente separadamente de discordância."
     }
   ],
   "relations": [
@@ -42490,6 +43016,609 @@
       "source_ids": [
         "mayer-davis-schoorman-1995"
       ]
+    },
+    {
+      "from": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-50",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-negatividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luhmann-eventos-2021",
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-valencia",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-valencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-impacto",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-previsibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-previsibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-previsibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-desafio",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-desafio",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-desafio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-significado-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-significado-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-significado-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-mudanca-visao",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-mudanca-visao",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-mudanca-visao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-posicao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-posicao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-posicao-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-controle-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-controle-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-controle-externo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "luhmann-extraordinariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-caracteristicas-eventos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-evento-extraordinariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-extraordinariedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "haehner-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-50",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "haehner-caracteristica-repetida",
+        "version": 1
+      },
+      "to": {
+        "id": "haehner-reavaliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-avaliacao-pareada",
+        "version": 1
+      },
+      "to": {
+        "id": "haehner-caracteristica-repetida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "haehner-eventos-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-experiencia",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-experiencia",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-experiencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-meta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "flavell-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-monitor-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-global",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-visual-global",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-global",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "navon-local",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-estrutura-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-visual-local",
+        "version": 1
+      },
+      "to": {
+        "id": "navon-local",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "navon-precedencia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-cuidado",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-cuidado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-igualdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-igualdade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-proporcionalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-proporcionalidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-lealdade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-lealdade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-autoridade",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-autoridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs28-moral-pureza",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-pureza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "atari-mfq2"
+      ]
     }
   ],
   "sources": [
@@ -43025,6 +44154,30 @@
       "id": "mayer-davis-schoorman-1995",
       "citation": "Mayer, R. C., Davis, J. H. e Schoorman, F. D. (1995). An integrative model of organizational trust. Academy of Management Review, 20(3), 709–734.",
       "locator": "https://doi.org/10.5465/amr.1995.9508080335",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "luhmann-eventos-2021",
+      "citation": "Luhmann, M., Fassbender, I., Alcock, M. e Haehner, P. (2021). A dimensional taxonomy of perceived characteristics of major life events. Journal of Personality and Social Psychology, 121(3), 633–668.",
+      "locator": "https://doi.org/10.1037/pspp0000291",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "haehner-eventos-2022",
+      "citation": "Haehner, P., Kritzler, S., Fassbender, I. e Luhmann, M. (2022). Stability and change of perceived characteristics of major life events. Journal of Personality and Social Psychology, 122(6), 1098–1116.",
+      "locator": "https://doi.org/10.1037/pspp0000394",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "flavell-monitoramento-1979",
+      "citation": "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
+      "locator": "https://doi.org/10.1037/0003-066X.34.10.906",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "navon-precedencia-1977",
+      "citation": "Navon, D. (1977). Forest before trees: The precedence of global features in visual perception. Cognitive Psychology, 9(3), 353–383.",
+      "locator": "https://doi.org/10.1016/0010-0285(77)90012-3",
       "accessed_on": "2026-12-06"
     }
   ]
