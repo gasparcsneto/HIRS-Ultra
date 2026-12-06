@@ -103,3 +103,12 @@ retornou `protected: false` e a leitura administrativa de proteção
 clássica continuou restrita por HTTP 403. O procedimento manual
 acima segue aplicável. O PR consolidado preserva a revisão humana
 e apresenta as duas execuções verificadas por SHA.
+
+## Integração com HAES
+
+O HAES usa o verificador existente e o limite compartilhado do EFM.
+O modo `--json` registra SHA, PR, eventos, tentativas e resultados de
+jobs em formato próprio para automação. Os logs brutos ficam no
+executor. O supervisor continua exigindo os três jobs para os dois
+eventos e a revisão do SHA atual do PR.
+[Operação e limites do HAES](haes.md)
