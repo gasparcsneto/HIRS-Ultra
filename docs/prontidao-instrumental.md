@@ -92,3 +92,20 @@ Os 18 dossiês mantêm bloqueio de aplicação. A equipe não contatou
 autores ou titulares nesta etapa. Os candidatos bibliográficos seguem
 disponíveis para revisão interna, inclusive quando o instrumento é
 restrito por idade, idioma, finalidade ou direito.
+
+## BFI e COPE no próximo ciclo de revisão
+
+| Candidato | Evidência e pendência | Responsabilidade |
+| --- | --- | --- |
+| BFI original em português brasileiro | A adaptação brasileira foi publicada on-line em 2022. O estudo usou formulário eletrônico. Conferir a redação e a chave da forma estudada, os direitos e o desenho de aplicação no HIRS. [Estudo brasileiro](https://doi.org/10.47626/2237-6089-2021-0458) | Curador e titulares verificam a edição. Psicometrista e profissional habilitado revisam adequação e erro para a finalidade. |
+| BFI-2 de 60 itens | Os autores indicam uso por pesquisadores para finalidades não comerciais. Confirmar se a versão em português indicada no diretório é brasileira e se a licença cobre aplicação individual, modalidade e reprodução digital. As formas de 30 e 15 itens preservam chaves e evidências próprias. [Laboratório responsável](https://www.ocf.berkeley.edu/~johnlab/bfi) · [Estudo das formas curtas](https://doi.org/10.1016/j.jrp.2017.02.004) | Titulares esclarecem a finalidade autorizada. Curador identifica edição e psicometrista confere a adequação de cada forma. |
+| COPE Breve, adaptação brasileira de 2016 | A confirmação do modelo original de 14 subescalas foi desfavorável. O estudo explorou uma solução de três fatores que requer confirmação independente. Conferir permissão específica para o formulário brasileiro, condições de aplicação e proposta de mensuração. [Estudo brasileiro](https://doi.org/10.1371/journal.pone.0152233) | Titulares resolvem uso e reprodução. Pesquisadores conduzem confirmação independente e revisão especializada. |
+
+A consulta SIRE obteve HTTP 200 nas seis buscas Crossref/Europe PMC.
+Os cinco DOIs predefinidos apresentaram rota DOI e correspondência
+exata no Crossref. São verificações de metadados, com revisão de
+conteúdo e direitos tratadas separadamente. Os 21 dossiês permanecem
+bloqueados. A bancada do TPAE registra os estados de curadoria das
+três edições. O pacote IPIP continua como referência e os rascunhos
+privados não foram acessados nesta etapa. Nenhum contato externo com
+autores ou titulares foi enviado.

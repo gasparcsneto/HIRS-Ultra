@@ -86,3 +86,16 @@ com verificações sintéticas e funções privadas. As decisões de
 elegibilidade instrumental e validade psicométrica são específicas
 de edição, finalidade, contexto e evidência.
 [Consolidação](alpha-operacao.md) · [Revisão dos instrumentos](prontidao-instrumental.md)
+
+## Escala de conteúdo e prontidão operacional
+
+A revisão amplia o Atlas para 135 subdomínios, 603 características
+e 75 indicadores candidatos, preservando os 50 macrodomínios. A
+próxima meta inclui 150 subdomínios, 750 características e 250
+indicadores observáveis. O catálogo contabiliza 205 identidades
+bibliograficamente rastreáveis, das quais 148 provisórias. O
+progresso de catalogação inclui reconciliação adicional antes de
+tratar as identidades como documentalmente confirmadas. Permanecem
+as metas finais de 300+, 2.000+, 10.000+ e 400+ instrumentos, além
+da capacidade potencial de 30.000 itens.
+[Atlas](revisao-ontologia.md) · [SKAE](skae.md)

@@ -365,6 +365,13 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
     headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
   })).status()).toBe(204)
   await page.reload()
+  const library = page.getByText('Biblioteca de protocolos originais', { exact: true })
+  await library.click()
+  await page.getByLabel('Nível mínimo do protocolo').selectOption('3')
+  await page.getByText('Contrastar ação e interpretação de um episódio', { exact: true }).click()
+  const protocol = page.getByRole('link', { name: 'Abrir característica no Atlas', exact: true })
+  await expect(protocol).toHaveAttribute('href', '#atlas?caracteristica=reese21-tempo-e-lugar')
+  await library.click()
   const scope = 'rdoc-controle-cognitivo'
   const source = '34c90633-e333-4d16-8a09-bdd36a62fcad'
   expect((await request.post('/api/dpe/import', { headers, data: {

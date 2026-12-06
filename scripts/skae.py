@@ -12,7 +12,7 @@ from pathlib import Path
 import sqlite3
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
 if __package__:
@@ -47,6 +47,81 @@ CREATE TABLE IF NOT EXISTS reviews (
     hash TEXT PRIMARY KEY, batch TEXT NOT NULL REFERENCES batches(hash), review TEXT NOT NULL
 );
 """
+
+
+IDENTITY_RELATIONS = {
+    "edicao", "traducao", "forma_curta", "forma_longa", "versao", "implementacao", "dossie",
+    "traducao_de_forma_curta", "adaptacao_populacional", "familia", "biblioteca",
+}
+
+
+def source_url(value):
+    parsed = urlsplit(value)
+    return parsed.scheme == "https" and parsed.hostname and parsed.username is None and parsed.password is None
+
+
+def reconciliation(plans, lineage):
+    if set(lineage) != {"version", "identities", "records"}:
+        raise ValueError("manifesto de identidades instrumentais inválido")
+    identities = lineage["identities"]
+    reviewed = lineage["records"]
+    if set(reviewed) - plans.keys():
+        raise ValueError("registro de identidade sem ficha SKAE")
+    if set(identities) & plans.keys():
+        raise ValueError("identificador canônico reservado para uma ficha individual")
+    for key, identity in identities.items():
+        if (not key.startswith("inst-") or not identity["label"].strip()
+                or not source_url(identity["source"])):
+            raise ValueError("identidade instrumental sem proveniência válida")
+
+    titles = {}
+    for key, row in plans.items():
+        if key not in reviewed and row.get("kind") == "instrumento":
+            titles.setdefault(sire.title_key(row["edition"]), []).append(key)
+    suggestions = sorted(sorted(ids) for ids in titles.values() if len(ids) > 1)
+    ambiguous = {record for group in suggestions for record in group}
+    records = {}
+    for key, row in sorted(plans.items()):
+        if key in reviewed:
+            entry = reviewed[key]
+            parent = entry.get("parent")
+            kind = entry["relation"]
+            canonical = entry["canonical_id"]
+            if (kind not in IDENTITY_RELATIONS or not source_url(entry["source"])
+                    or not entry["note"].strip()):
+                raise ValueError("vínculo instrumental sem justificativa ou fonte")
+            if kind in {"familia", "biblioteca"}:
+                if canonical is not None or parent:
+                    raise ValueError("uma coleção não é uma identidade instrumental")
+            elif canonical not in identities:
+                raise ValueError("referência canônica desconhecida")
+            if parent and (parent not in reviewed or reviewed[parent]["canonical_id"] != canonical):
+                raise ValueError("edição vinculada a identidade incompatível")
+            seen = {key}
+            while parent:
+                if parent in seen:
+                    raise ValueError("ciclo de edições instrumentais")
+                seen.add(parent)
+                parent = reviewed[parent].get("parent")
+            records[key] = dict(entry, status="vinculo_documentado")
+        elif row.get("kind") == "familia":
+            records[key] = {"canonical_id": None, "relation": "familia", "status": "colecao"}
+        elif row.get("kind") == "instrumento" and key not in ambiguous:
+            records[key] = {"canonical_id": "instrumento:" + key, "relation": "registro_autonomo",
+                            "status": "identidade_provisoria"}
+        else:
+            records[key] = {"canonical_id": None, "relation": row.get("kind") or "dossie",
+                            "status": "revisao_de_identidade"}
+    documented = {entry["canonical_id"] for entry in records.values()} & identities.keys()
+    provisional = {entry["canonical_id"] for entry in records.values()
+                   if entry["status"] == "identidade_provisoria"}
+    return {
+        "version": lineage["version"], "distinct_traceable": len(documented) + len(provisional),
+        "documented_identities": len(documented), "provisional_identities": len(provisional),
+        "collections": sum(row["relation"] in {"familia", "biblioteca"} for row in records.values()),
+        "pending": [key for key, row in records.items() if row["status"] == "revisao_de_identidade"],
+        "possible_title_overlap": suggestions, "identities": identities, "records": records,
+    }
 
 
 def catalog():
@@ -88,8 +163,13 @@ def catalog():
                       "evidence": candidate.get("evidence", "metadados_do_repositorio")}
     if any(set(plan["construct_ids"]) - nodes for plan in plans.values()):
         raise ValueError("construto ausente no Atlas")
-    versions = [registry["version"], ota["version"], established["version"], search["version"], curvature["version"], ontology["release"], expansion["version"]]
-    return {"version": VERSION, "manifest_sha256": sire.digest(versions + [plans]), "plans": plans}
+    lineage = sire.load(ROOT / "catalog/skae-lineage.json")
+    reconciliation_report = reconciliation(plans, lineage)
+    for key, plan in plans.items():
+        plan["lineage"] = reconciliation_report["records"][key]
+    versions = [lineage["version"], registry["version"], ota["version"], established["version"], search["version"], curvature["version"], ontology["release"], expansion["version"]]
+    return {"version": VERSION, "manifest_sha256": sire.digest(versions + [plans, lineage]),
+            "plans": plans, "reconciliation": reconciliation_report}
 
 
 def priorities(plans, interests):
@@ -104,7 +184,8 @@ def priorities(plans, interests):
         primary = evidence in {"estudo_primario_brasileiro", "dossie_com_doi"}
         candidates.append(((not relevance, not brazilian, not primary, rights != "confirmado", key),
                            {"id": key, "language": plan["language"], "evidence": evidence,
-                            "rights": rights, "ontology_matches": matched, "application": "bloqueada"}))
+                            "rights": rights, "ontology_matches": matched, "application": "bloqueada",
+                            "canonical_id": plan.get("lineage", {}).get("canonical_id")}))
     return [row for _, row in sorted(candidates, key=lambda item: item[0])]
 
 def at(now):
@@ -275,6 +356,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path)
     command = parser.add_subparsers(dest="command", required=True)
+    command.add_parser("reconcile")
     prioritize = command.add_parser("prioritize")
     prioritize.add_argument("--interest", action="append", default=[])
     acquire = command.add_parser("acquire")
@@ -288,6 +370,9 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     try:
+        if args.command == "reconcile":
+            print(json.dumps(catalog()["reconciliation"], ensure_ascii=False, indent=2))
+            return
         if args.command == "prioritize":
             nodes = {row["id"] for row in sire.load(ROOT / "catalog/ontology.json")["nodes"]}
             if set(args.interest) - nodes:

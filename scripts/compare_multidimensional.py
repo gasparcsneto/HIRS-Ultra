@@ -170,13 +170,37 @@ def previous_cat(path):
                 print(simulation["seed"], policy["strategy"], f"{covered}/{n} [{interval.low:.3f}, {interval.high:.3f}]")
 
 
+def structural_reference(trials):
+    deviations = []
+    for row in trials:
+        observed = np.array(row["train"])
+        assignment = np.repeat(np.eye(3), 3, axis=0)
+        a, b = np.tril_indices(9, k=-1)
+        unique = np.array([(i, j) for i in range(3) for j in range(i+1)])
+        design = np.array([assignment[a, i]*assignment[b, j] + (i != j)*assignment[a, j]*assignment[b, i]
+                           for i, j in unique]).T
+        moments = np.linalg.lstsq(design, observed[a, b], rcond=None)[0]
+        latent = np.zeros((3, 3))
+        for (i, j), value in zip(unique, moments):
+            latent[i, j] = latent[j, i] = value
+        direct, mediator = np.linalg.lstsq(latent[:2, :2], latent[:2, 2], rcond=None)[0]
+        chain = latent.copy()
+        chain[0, 2] = chain[2, 0] = latent[0, 1]*latent[1, 2]/latent[1, 1]
+        holdout = np.array(row["holdout"])[a, b]
+        error = lambda implied: np.sqrt(np.mean((holdout - (assignment @ implied @ assignment.T)[a, b])**2))
+        fit = row["fit"]
+        deviations.append(np.max(np.abs(np.r_[fit["paths"], fit["chain_holdout_rmse"], fit["direct_holdout_rmse"]] -
+                                       np.r_[latent[1,0]/latent[0,0], mediator, direct, error(chain), error(latent)])))
+    return max(deviations)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("--cat-original", type=Path)
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
-    if report.get("evidence") != "simulacao_exclusiva" or report.get("version") not in {"1.0.0", "1.1.0"}:
+    if report.get("evidence") != "simulacao_exclusiva" or report.get("version") not in {"1.0.0", "1.1.0", "1.2.0"}:
         parser.error("use o relatório multidimensional sintético")
     comparison = np.max([mirt(row, report) for row in report["mirt"]], axis=0)
     factor_difference = verify_factorial(report["factorial"])
@@ -184,6 +208,11 @@ def main():
     print(f"Diferença máxima · covariância comum EFA/CFA {factor_difference:.3e}")
     if len(comparison) == 4:
         print(f"Diferença máxima · propagação da incerteza dos itens {comparison[3]:.3e}")
+    if report.get("structural"):
+        difference = structural_reference(report["structural"])
+        print(f"Diferença máxima · SEM ancorado {difference:.3e}")
+        if difference > 1e-12:
+            parser.exit(1, "Divergência acima da tolerância no SEM.\n")
     if args.cat_original:
         previous_cat(args.cat_original)
     if np.any(comparison > [3e-4, 1e-12, 1e-12, 5e-6][:len(comparison)]) or factor_difference > 1e-5:

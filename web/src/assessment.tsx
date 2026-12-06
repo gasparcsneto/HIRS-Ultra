@@ -26,6 +26,7 @@ type Settings = {
 type Scope = {
   id: string; label: string; kind: string; parents: string[]
   level: number; links: number; covered: number; candidate_nodes: number
+  candidate_indicators: number; observed_indicators: number
   protocol_count: number; reused: number; refused: number
 }
 type Level = { id: number; name: string; description: string; minutes: number; effort: number }
@@ -34,6 +35,9 @@ type Activity = {
   instruction: string; edition: string; needs_observation: boolean
   method: Method
   reuse_days: number
+  scope: string | null
+  eligibility: string
+  protocol: { atlas_node: string; purpose: string; completion: string; limitation: string; consent: string } | null
 }
 type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
 type Running = {
@@ -53,6 +57,7 @@ type Snapshot = {
     can_open_session: boolean; measured_activities: number; measured_actual_minutes: number; measured_estimate_minutes: number
   }
   candidates: Candidate[]
+  protocols: Activity[]
   estimated_minutes: number
   running: Running | null
   report: {
@@ -340,6 +345,9 @@ export function ModularAssessment() {
           ))}
         </ul>}
         <p><a href="#planejamento">Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
+        <ProtocolLibrary activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
+          chooseScope={(scope) => update({ focus: scope })}
+          enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />
       </section>
       <section className="card panel" aria-labelledby="hmaa-report">
         <label className="hmaa-report-select">Área do relatório<select value={reportScope} disabled={busy}
@@ -350,6 +358,40 @@ export function ModularAssessment() {
         <CoverageByLevel levels={snapshot.levels} scopes={snapshot.scopes} />
       </section>
     </>}
+  </>
+}
+
+function ProtocolLibrary({ activities, levels, scopes, chooseScope, enabled }: {
+  activities: Activity[]; levels: Level[]; scopes: Scope[]
+  chooseScope: (scope: string) => void; enabled: (scope: string) => boolean
+}) {
+  const [level, setLevel] = useState(1)
+  return <details className="history">
+    <summary>Biblioteca de protocolos originais</summary>
+    <label>Nível mínimo do protocolo<select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
+      {levels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+    </select></label>
+    {activities.filter((task) => task.level === level).map((task) => <details className="panel" key={task.id}>
+      <summary>{task.title}</summary>
+      <p>{scopes.find((scope) => scope.id === task.scope)?.label} · {planningMethods[task.method]} · {task.minutes} min ·
+        {task.eligibility === 'experimento_original_descritivo' ? ' Experimento descritivo' : ' Investigação descritiva'}</p>
+      <p>{task.instruction}</p>
+      {task.protocol && <ProtocolDetails protocol={task.protocol} />}
+      {task.scope && <button type="button" className="button secondary" disabled={!enabled(task.scope)}
+        onClick={() => chooseScope(task.scope!)}>Usar este foco na configuração</button>}
+    </details>)}
+  </details>
+}
+
+function ProtocolDetails({ protocol }: { protocol: NonNullable<Activity['protocol']> }) {
+  return <>
+    <dl>
+      <dt>Finalidade</dt><dd>{protocol.purpose}</dd>
+      <dt>Critério de conclusão</dt><dd>{protocol.completion}</dd>
+      <dt>Limitação</dt><dd>{protocol.limitation}</dd>
+      <dt>Consentimento</dt><dd>{protocol.consent}</dd>
+    </dl>
+    <p><a href={atlasLink(protocol.atlas_node)}>Abrir característica no Atlas</a></p>
   </>
 }
 
@@ -365,6 +407,7 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
     <p>{scopes.find((scope) => scope.id === running.scope)?.label}</p>
     <p>{running.activity.instruction}</p>
     <p><a href={running.activity.route}>Abrir ambiente da atividade</a></p>
+    {running.activity.protocol && <ProtocolDetails protocol={running.activity.protocol} />}
     {running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
@@ -405,6 +448,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       <h3>Objetivo e progresso</h3>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
+      <p>{scope.observed_indicators} de {scope.candidate_indicators} indicadores candidatos com vínculo no escopo.</p>
       <p>O progresso registra atividades. A incerteza psicométrica permanece indeterminada enquanto faltarem medidas validadas.</p>
       {report.level >= 2 && <>
         <h3>Cobertura descritiva</h3>

@@ -2,6 +2,8 @@ use std::array;
 
 use serde::Serialize;
 
+use crate::research::hpcl::{exposure_mask, shadow_item};
+
 use super::{RHO, SyntheticRandom, dot, factors, logistic};
 
 const BANK: usize = 16;
@@ -20,6 +22,7 @@ enum Strategy {
     Information,
     VarianceRobust,
     VarianceRobustRandomesque,
+    Shadow,
 }
 
 #[derive(Clone, Copy)]
@@ -118,6 +121,8 @@ struct Estimate {
     intervals: [[f64; 2]; 2],
     simultaneous: [[f64; 2]; 2],
     stopped_by_precision: bool,
+    infeasible: bool,
+    exclusions: usize,
     heavy_posterior: f64,
 }
 
@@ -134,6 +139,23 @@ fn assess(
     let mut seen = [false; BANK];
     let mut per_content = [0; 2];
     let mut stopped_by_precision = false;
+    let mut infeasible = false;
+    let allowed = if matches!(strategy, Strategy::Shadow) {
+        exposure_mask(
+            bank.map(|item| {
+                if item.a.iter().map(|a| a * a).sum::<f64>() > 2.0 {
+                    0.72
+                } else {
+                    0.91
+                }
+            }),
+            2,
+            CAP / 2,
+            random,
+        )
+    } else {
+        [true; BANK]
+    };
     let limit = match strategy {
         Strategy::FixedShort => 8,
         Strategy::FixedFull => BANK,
@@ -185,7 +207,13 @@ fn assess(
                 let ranking = (0..BANK)
                     .filter(|&i| !seen[i] && (!under_covered || per_content[i % 2] < 2))
                     .map(|i| (i, priority(i)));
-                if matches!(criterion, Strategy::VarianceRobustRandomesque) {
+                if matches!(criterion, Strategy::Shadow) {
+                    let Some(item) = shadow_item(&seen, &allowed, 2, CAP / 2, 2, priority) else {
+                        infeasible = true;
+                        break;
+                    };
+                    item
+                } else if matches!(criterion, Strategy::VarianceRobustRandomesque) {
                     let mut candidates: Vec<_> = ranking.collect();
                     candidates.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| b.0.cmp(&a.0)));
                     let length = candidates.len().min(3);
@@ -227,6 +255,8 @@ fn assess(
         intervals: array::from_fn(|i| interval(i, 0.05)),
         simultaneous: array::from_fn(|i| interval(i, 0.025)),
         stopped_by_precision,
+        infeasible,
+        exclusions: allowed.iter().filter(|&&x| !x).count(),
         heavy_posterior: grid
             .iter()
             .zip(&posterior)
@@ -293,6 +323,8 @@ struct Comparison {
     central: Option<Metrics>,
     tails: Option<Metrics>,
     precision_stops: usize,
+    shadow_infeasible: usize,
+    mean_excluded_items: f64,
     max_item_exposure: f64,
     content_coverage: f64,
     coverage_mc_se: [f64; 2],
@@ -327,8 +359,10 @@ fn scenario(
             0.0
         };
         let b = (i / 2) as f64 * 0.55 - 1.93;
-        if bank_kind == "baixa_discriminacao" {
-            a = a.map(|loading| loading * 0.48);
+        match bank_kind {
+            "baixa_discriminacao" => a = a.map(|loading| loading * 0.48),
+            "banco_heterogeneo" if i % 3 == 0 => a = a.map(|loading| loading * 0.55),
+            _ => (),
         }
         Item {
             a,
@@ -367,6 +401,7 @@ fn scenario(
             .then_some([
                 Strategy::VarianceRobust,
                 Strategy::VarianceRobustRandomesque,
+                Strategy::Shadow,
             ])
             .into_iter()
             .flatten(),
@@ -374,7 +409,7 @@ fn scenario(
     .map(|policy| {
         let heavy = matches!(
             policy,
-            Strategy::VarianceRobust | Strategy::VarianceRobustRandomesque
+            Strategy::VarianceRobust | Strategy::VarianceRobustRandomesque | Strategy::Shadow
         );
         let grid = if heavy {
             mixture.as_ref().expect("grade de mistura")
@@ -389,9 +424,13 @@ fn scenario(
         let mut exposures = [0; BANK];
         let mut precision_stops = 0;
         let mut covered = 0;
+        let mut infeasible = 0;
+        let mut excluded = 0;
         for &(theta, responses) in &people {
             let run = assess(policy, &bank, grid, points, responses, &mut random);
             heavy_posterior += run.heavy_posterior;
+            infeasible += usize::from(run.infeasible);
+            excluded += run.exclusions;
             all.add(theta, &run);
             if theta.iter().any(|x| x.abs() >= 1.5) {
                 tails.add(theta, &run);
@@ -415,6 +454,8 @@ fn scenario(
             central: (central.n > 0).then(|| central.report()),
             tails: (tails.n > 0).then(|| tails.report()),
             precision_stops,
+            shadow_infeasible: infeasible,
+            mean_excluded_items: excluded as f64 / participants as f64,
             max_item_exposure: *exposures.iter().max().unwrap() as f64 / participants as f64,
             content_coverage: covered as f64 / participants as f64,
             coverage_mc_se,
@@ -479,6 +520,8 @@ pub(super) fn scenarios() -> Vec<Scenario> {
         (81_110, "media_deslocada", "distribuido", 256),
         (81_111, "normal_correlacionada", "centrado", 256),
         (81_112, "caudas_ampliadas", "baixa_discriminacao", 360),
+        (81_213, "normal_correlacionada", "banco_heterogeneo", 384),
+        (81_214, "media_deslocada", "banco_heterogeneo", 384),
     ] {
         trials.push(scenario(seed, distribution, bank, POINTS, people, true));
     }
