@@ -1,0 +1,322 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal'
+type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
+type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
+type Context = 'estudo' | 'trabalho' | 'cotidiano'
+type Cells = [number, number, number]
+type Reaction = { target: number; choice: number | null; latency_ms: number | null; frame_ms: number; input: Input | null }
+type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
+type VerbalMemory = Memory & { recall_ms: number; option_order: number[] }
+export const verbalWords = ['ponte', 'nuvem', 'vela', 'pote', 'vento', 'folha', 'mola', 'casca', 'lua']
+type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
+  frame_ms: number; input: Input | null; confidence: number | null }
+type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
+type Block = { kind: 'deteccao_visual'; trials: Detection[] } | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
+export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
+export type ExperimentReport = {
+  draft: Observation
+  summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
+    median_correct_latency_ms: number | null; interpretation: string
+    detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
+}
+
+const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
+const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+const sideNames = ['Esquerda', 'Direita']
+const trialLimit = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8 }
+const displayMillis = 650
+const answerMillis = 2_000
+const durationCap = 3_600_000
+
+function randomIndex(size: number) {
+  return crypto.getRandomValues(new Uint32Array(1))[0] % size
+}
+
+function shufflePositions(): number[] {
+  const remaining = Array.from({ length: 9 }, (_, index) => index)
+  return Array.from({ length: 9 }, () => remaining.splice(randomIndex(remaining.length), 1)[0])
+}
+
+function inputFor(event: MouseEvent): Input {
+  if (event.detail === 0) return 'teclado'
+  const native = event.nativeEvent as PointerEvent
+  if (native.pointerType === 'touch') return 'toque'
+  return native.pointerType === 'mouse' ? 'mouse' : 'outro'
+}
+
+type Screen =
+  | { view: 'pronta' | 'aguarde' }
+  | { view: 'escolha'; target: number }
+  | { view: 'deteccao'; signalPresent: boolean }
+  | { view: 'confianca'; trial: Detection }
+  | { view: 'exibicao'; cell: number }
+  | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
+
+function initial(kind: CognitiveKind, saved?: string): Observation {
+  if (saved) {
+    const record = JSON.parse(saved) as Observation
+    if (record.block.kind === kind) return record
+  }
+  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block: { kind, trials: [] } }
+}
+
+function ordered(value: Observation) {
+  return JSON.stringify(value, (_, item: unknown) => item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => left.localeCompare(right))) : item)
+}
+
+export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
+  kind: CognitiveKind; saved?: string; fixedContext: Context | null; savedContext?: Context
+  consent: string; disabled: boolean; validDuration: boolean; finish: () => void
+  save: (context: Context, observation: Observation) => void
+}) {
+  const [observation, setObservation] = useState(() => initial(kind, saved))
+  const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
+  const [accepted, setAccepted] = useState(false)
+  const [screen, setScreen] = useState<Screen>({ view: 'pronta' })
+  const [message, setMessage] = useState('')
+  const work = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | null>(null)
+  const cycle = useRef(0)
+  const timing = useRef({ start: 0, signal: 0, frame: 0 })
+  const running = useRef(false)
+
+  function stop() {
+    running.current = false
+    cycle.current += 1
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = null
+  }
+
+  function interrupt(reason: Interruption['reason'] = 'manual') {
+    if (!running.current) return
+    stop()
+    setScreen({ view: 'pronta' })
+    setMessage('Tentativa interrompida. Você pode começar a próxima.')
+    setObservation((current) => {
+      const elapsed = Math.min(durationCap, current.duration_ms + Math.round(performance.now() - timing.current.start))
+      const events = current.interruption_events ?? []
+      return {
+      ...current, interruptions: Math.min(200, current.interruptions + 1),
+      duration_ms: elapsed,
+      interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
+      }
+    })
+  }
+
+  useEffect(() => {
+    const onVisibility = () => { if (document.hidden) interrupt('pagina_oculta') }
+    const onBlur = () => interrupt('perda_de_foco')
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('blur', onBlur)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('blur', onBlur)
+      stop()
+    }
+  }, [])
+
+  useEffect(() => { if (disabled) interrupt() }, [disabled])
+
+  function keep(trial: Reaction | Memory | VerbalMemory | Detection) {
+    if (!running.current) return
+    const duration = Math.round(performance.now() - timing.current.start)
+    stop()
+    setScreen({ view: 'pronta' })
+    setMessage('')
+    setObservation((current) => ({
+      ...current,
+      duration_ms: Math.min(durationCap, current.duration_ms + duration),
+      block: 'latency_ms' in trial && current.block.kind === 'escolha_visual'
+        ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
+        : 'recall_ms' in trial && current.block.kind === 'memoria_verbal'
+          ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
+        : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
+          ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
+          : 'signal_present' in trial && current.block.kind === 'deteccao_visual'
+            ? { kind: 'deteccao_visual', trials: [...current.block.trials, trial] } : current.block,
+    }))
+  }
+
+  function start() {
+    if (running.current || disabled || document.hidden) return
+    const token = ++cycle.current
+    running.current = true
+    timing.current = { start: performance.now(), signal: 0, frame: 0 }
+    setScreen({ view: 'aguarde' })
+    setMessage('')
+    work.current?.focus()
+    const schedule = (ms: number, callback: () => void) => {
+      timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
+    }
+    if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual') {
+      const block = observation.block
+      const target = randomIndex(2)
+      const shown = block.kind === 'deteccao_visual' ? block.trials.filter((trial) => trial.signal_present).length : 0
+      const signalPresent = block.kind === 'deteccao_visual' && randomIndex(8 - block.trials.length) < 4 - shown
+      schedule(500 + randomIndex(700), () => {
+        setScreen(block.kind === 'escolha_visual' ? { view: 'escolha', target } : { view: 'deteccao', signalPresent })
+        requestAnimationFrame((previous) => requestAnimationFrame((current) => {
+          if (cycle.current !== token) return
+          timing.current.frame = Math.max(1, Math.round(current - previous))
+          timing.current.signal = current
+          if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interrupt()
+          schedule(answerMillis, () => {
+            if (block.kind === 'escolha_visual') {
+              keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null })
+            } else {
+              keep(detectionTrial(signalPresent, null, null))
+            }
+          })
+        }))
+      })
+    } else {
+      const positions = shufflePositions()
+      const target: Cells = [positions[0], positions[1], positions[2]]
+      const order = kind === 'memoria_verbal' ? shufflePositions() : Array.from({ length: 9 }, (_, index) => index)
+      schedule(450, () => {
+        const began = performance.now()
+        const show = (index: number) => {
+          if (index === target.length) {
+            const display = Math.round(performance.now() - began)
+            if (display > 15_000) return interrupt()
+            setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
+            return
+          }
+          setScreen({ view: 'exibicao', cell: target[index] })
+          schedule(displayMillis, () => show(index + 1))
+        }
+        show(0)
+      })
+    }
+  }
+
+  function chooseSide(choice: number, input: Input) {
+    if (screen.view !== 'escolha' || !timing.current.signal || !running.current) return
+    const measured = Math.max(1, Math.round(performance.now() - timing.current.signal))
+    const inTime = measured <= answerMillis
+    keep({
+      target: screen.target, choice: inTime ? choice : null, latency_ms: inTime ? measured : null,
+      frame_ms: timing.current.frame, input: inTime ? input : null,
+    })
+  }
+
+  function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null): Detection {
+    const onset = Math.round(timing.current.signal - timing.current.start)
+    const responseTime = Math.max(onset + 1, Math.round(performance.now() - timing.current.start))
+    const accepted = response !== null && responseTime - onset <= answerMillis
+    return {
+      signal_present: signalPresent, response: accepted ? response : null, onset_ms: onset,
+      response_ms: accepted ? responseTime : null, input: accepted ? input : null,
+      frame_ms: timing.current.frame, confidence: null,
+    }
+  }
+
+  function chooseDetection(response: boolean, input: Input) {
+    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current) return
+    const draft = detectionTrial(screen.signalPresent, response, input)
+    if (draft.response === null) {
+      keep(draft)
+      return
+    }
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = null
+    setScreen({ view: 'confianca', trial: draft })
+  }
+
+  function chooseCell(cell: number, input: Input) {
+    if (screen.view !== 'recuperacao' || !running.current || screen.choices.includes(cell)) return
+    const choices = [...screen.choices, cell]
+    const modality = screen.input && screen.input !== input ? 'outro' : input
+    if (choices.length < 3) {
+      setScreen({ ...screen, choices, input: modality })
+      return
+    }
+    const memory: Memory = { target: screen.target, presentation_ms: screen.display, choice: [choices[0], choices[1], choices[2]], input: modality }
+    keep(kind === 'memoria_verbal' ? {
+      ...memory, recall_ms: Math.max(0, Math.round(performance.now() - screen.recallStart)), option_order: screen.order,
+    } : memory)
+  }
+
+  const total = observation.block.trials.length
+  const isRunning = screen.view !== 'pronta'
+  const complete = total === trialLimit[kind]
+  const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
+  return <fieldset className="cognitive-task" disabled={disabled}>
+    <legend>{kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original'}</legend>
+    <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
+    <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
+      onChange={(event) => setContext(event.target.value as Context | '')}>
+      <option value="">Selecione o contexto</option>
+      {Object.entries(contexts).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select></label>
+    <label>Tipo de dispositivo<select value={observation.device} disabled={isRunning || total > 0}
+      onChange={(event) => setObservation({ ...observation, device: event.target.value as Device })}>
+      {Object.entries(devices).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select></label>
+    <label className="checkbox"><input type="checkbox" checked={accepted} disabled={isRunning}
+      onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+    <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
+      onKeyDown={(event) => {
+        if (event.repeat) return
+        if (screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+          event.preventDefault()
+          chooseDetection(event.key.toLowerCase() === 's', 'teclado')
+        }
+        if (screen.view === 'escolha' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+          event.preventDefault()
+          chooseSide(event.key === 'ArrowLeft' ? 0 : 1, 'teclado')
+        }
+      }}>
+      <p role="status">{total} de {trialLimit[kind]} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
+      {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
+      {kind === 'escolha_visual' && screen.view === 'escolha' && <>
+        <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
+        <div className="actions">{sideNames.map((name, index) => <button key={name} type="button" className="button secondary"
+          onClick={(event) => chooseSide(index, inputFor(event))}>{name}</button>)}</div>
+      </>}
+      {screen.view === 'deteccao' && <>
+        <p className="cognitive-cue" aria-label={screen.signalPresent ? 'Círculo e triângulo entre os traços' : 'Dois círculos entre os traços'}>
+          {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
+        </p>
+        <div className="actions">
+          <button type="button" className="button secondary" onClick={(event) => chooseDetection(true, inputFor(event))}>Vi um triângulo</button>
+          <button type="button" className="button secondary" onClick={(event) => chooseDetection(false, inputFor(event))}>Não vi um triângulo</button>
+        </div>
+      </>}
+      {screen.view === 'confianca' && <>
+        <p>Quanta confiança você tem na resposta?</p>
+        <div className="actions">
+          {['Baixa', 'Média', 'Alta'].map((label, index) => <button type="button" key={label} className="button secondary"
+            onClick={() => keep({ ...screen.trial, confidence: index + 1 })}>{label}</button>)}
+          <button type="button" className="button secondary" onClick={() => keep(screen.trial)}>Prefiro pular</button>
+        </div>
+      </>}
+      {kind === 'memoria_verbal' && screen.view === 'exibicao' &&
+        <p className="cognitive-cue">{verbalWords[screen.cell]}</p>}
+      {kind === 'memoria_verbal' && screen.view === 'recuperacao' && <>
+        <p>Selecione as palavras na ordem em que apareceram.</p>
+        <div className="actions">{screen.order.map((i) => <button key={i} type="button" className="button secondary"
+          disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}>{verbalWords[i]}</button>)}</div>
+      </>}
+      {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
+        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>
+        <div className="cognitive-grid">
+          {Array.from({ length: 9 }, (_, i) => screen.view === 'exibicao' ?
+            <span key={i} aria-label={screen.cell === i ? `Posição apresentada ${i + 1}` : undefined}
+              className={screen.cell === i ? 'lit' : ''}>{screen.cell === i ? '●' : '·'}</span> :
+            <button key={i} type="button" disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}
+              aria-label={`Posição ${i + 1}`}>{i + 1}</button>)}
+        </div>
+      </>}
+    </div>
+    <div className="actions">
+      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning} onClick={start}>Iniciar tentativa</button>}
+      {isRunning && <button type="button" className="button secondary" onClick={() => interrupt()}>Interromper tentativa</button>}
+      <button type="button" className="button secondary" disabled={!accepted || !context || isRunning}
+        onClick={() => { if (context) save(context, observation) }}>Salvar tentativa(s)</button>
+      <button type="button" className="button" disabled={!accepted || !complete || !savedMatches || isRunning || !validDuration} onClick={finish}>Concluir experimento salvo</button>
+    </div>
+  </fieldset>
+}

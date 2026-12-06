@@ -1,0 +1,89 @@
+id	kind	label	definition	parent	source	overlaps	operationalization	class	version
+tci-temperamento	subdominio	Temperamento psicobiológico no TCI	Dimensões temperamentais propostas no modelo de Cloninger e colaboradores.	macro-02	tci-cloninger-1993	-	-	agrupamento	1
+tci-carater	subdominio	Caráter e autoconceito no TCI	Agrupamento teórico de formas de compreender a si e a relação com os outros.	macro-12	tci-cloninger-1993	-	-	agrupamento	1
+tci-novidade	construto	Busca de novidade no TCI	Tendência a reagir à novidade explorando opções e a agir diante de sinais de recompensa.	tci-temperamento	tci-cloninger-1993	-	-	traco_latente	1
+tci-dano	construto	Evitação de dano no TCI	Disposição a inibir ações diante da antecipação de consequências adversas.	tci-temperamento	tci-cloninger-1993	-	-	traco_latente	1
+tci-dependencia	construto	Dependência de recompensa no TCI	Tendência à manutenção de condutas antes associadas à recompensa, especialmente interpessoal.	tci-temperamento	tci-cloninger-1993	-	-	traco_latente	1
+tci-persistencia	construto	Persistência no TCI	Disposição a continuar uma conduta apesar de frustração ou fadiga.	tci-temperamento	tci-cloninger-1993	-	-	traco_latente	1
+tci-autodirecao	construto	Autodireção no TCI	Organização da conduta de acordo com metas assumidas e responsabilidade pessoal.	tci-carater	tci-cloninger-1993	-	-	traco_latente	1
+tci-cooperacao	construto	Cooperatividade no TCI	Aceitação das necessidades e da perspectiva dos outros na regulação da ação.	tci-carater	tci-cloninger-1993	-	-	traco_latente	1
+tci-transcendencia	construto	Autotranscendência no TCI	Forma de autoconceito que vincula a pessoa a uma totalidade além do interesse individual.	tci-carater	tci-cloninger-1993	-	-	traco_latente	1
+via24-criatividade	faceta	Criatividade no VIA	Produzir ideias ou ações novas e adequadas à situação.	via-forcas-sabedoria	via-classificacao-2004	bfi2-imaginacao	-	faceta	1
+via24-curiosidade	faceta	Curiosidade no VIA	Interesse pela exploração de experiências e perguntas.	via-forcas-sabedoria	via-classificacao-2004	bfi2-curiosidade	-	faceta	1
+via24-discernimento	faceta	Discernimento no VIA	Examinar evidências e reconsiderar conclusões diante de novas razões.	via-forcas-sabedoria	via-classificacao-2004	-	-	faceta	1
+via24-aprendizagem	faceta	Amor à aprendizagem no VIA	Disposição a buscar e aprofundar conhecimentos e habilidades.	via-forcas-sabedoria	via-classificacao-2004	-	-	faceta	1
+via24-perspectiva	faceta	Perspectiva no VIA	Integrar considerações variadas e formular orientação aplicável.	via-forcas-sabedoria	via-classificacao-2004	-	-	faceta	1
+via24-bravura	faceta	Bravura no VIA	Agir diante de ameaça ou dificuldade em favor do que se considera importante.	via-forcas-coragem	via-classificacao-2004	-	-	faceta	1
+via24-perseveranca	faceta	Perseverança no VIA	Manter o esforço e concluir ações iniciadas apesar de obstáculos.	via-forcas-coragem	via-classificacao-2004	tci-persistencia	-	faceta	1
+via24-honestidade	faceta	Honestidade no VIA	Expressar-se e agir com autenticidade, assumindo responsabilidade pelos próprios atos.	via-forcas-coragem	via-classificacao-2004	hexaco-faceta-sinceridade	-	faceta	1
+via24-vitalidade	faceta	Vitalidade no VIA	Envolver-se em ações com energia e entusiasmo.	via-forcas-coragem	via-classificacao-2004	bfi2-energia	-	faceta	1
+via24-amor	faceta	Amor no VIA	Valorizar vínculos próximos nos quais cuidado e afeição sejam recíprocos.	via-forcas-humanidade	via-classificacao-2004	-	-	faceta	1
+via24-gentileza	faceta	Gentileza no VIA	Oferecer ajuda e consideração material ou emocional aos outros.	via-forcas-humanidade	via-classificacao-2004	bfi2-compaixao	-	faceta	1
+via24-inteligencia-social	faceta	Inteligência social no VIA	Perceber sentimentos e motivos e ajustar a conduta interpessoal.	via-forcas-humanidade	via-classificacao-2004	-	-	faceta	1
+via24-equipe	faceta	Trabalho em equipe no VIA	Contribuir como membro de um grupo para tarefas compartilhadas.	via-forcas-justica	via-classificacao-2004	-	-	faceta	1
+via24-imparcialidade	faceta	Imparcialidade no VIA	Aplicar critérios de tratamento justo sem favorecimento pessoal.	via-forcas-justica	via-classificacao-2004	mfq2-igualdade	-	faceta	1
+via24-lideranca	faceta	Liderança no VIA	Organizar contribuições para objetivos comuns e sustentar relações no grupo.	via-forcas-justica	via-classificacao-2004	-	-	faceta	1
+via24-perdao	faceta	Perdão no VIA	Responder a um dano sem manter retaliação e admitir mudança na relação.	via-forcas-temperanca	via-classificacao-2004	-	-	faceta	1
+via24-humildade	faceta	Humildade no VIA	Evitar superestimar realizações e buscar atenção indevida por elas.	via-forcas-temperanca	via-classificacao-2004	hexaco-modestia	-	faceta	1
+via24-prudencia	faceta	Prudência no VIA	Considerar consequências na escolha e evitar riscos imprudentes.	via-forcas-temperanca	via-classificacao-2004	-	-	faceta	1
+via24-autorregulacao	faceta	Autorregulação no VIA	Regular ações, impulsos e respostas emocionais em função de objetivos.	via-forcas-temperanca	via-classificacao-2004	atq-esforcado	-	faceta	1
+via24-apreciacao	faceta	Apreciação da beleza e excelência no VIA	Reconhecer e valorizar beleza, excelência ou destreza observada.	via-forcas-transcendencia	via-classificacao-2004	bfi2-estetica	-	faceta	1
+via24-gratidao	faceta	Gratidão no VIA	Reconhecer benefícios recebidos e expressar agradecimento.	via-forcas-transcendencia	via-classificacao-2004	-	-	faceta	1
+via24-esperanca	faceta	Esperança no VIA	Esperar desfechos favoráveis e agir para torná-los possíveis.	via-forcas-transcendencia	via-classificacao-2004	-	-	faceta	1
+via24-humor	faceta	Humor no VIA	Identificar e compartilhar aspectos lúdicos de uma situação.	via-forcas-transcendencia	via-classificacao-2004	-	-	faceta	1
+via24-espiritualidade	faceta	Espiritualidade no VIA	Organizar significados pessoais em relação a crenças de propósito ou transcendência.	via-forcas-transcendencia	via-classificacao-2004	-	-	faceta	1
+sses-tarefas	subdominio	Desempenho em tarefas na OCDE SSES	Grupo de habilidades socioemocionais da rodada 2023 da OCDE, voltada a estudantes.	macro-09	ocde-sses-2023	-	-	agrupamento	1
+sses-regulacao	subdominio	Regulação emocional na OCDE SSES	Grupo de habilidades socioemocionais da rodada 2023 da OCDE, voltada a estudantes.	macro-04	ocde-sses-2023	-	-	agrupamento	1
+sses-interacao	subdominio	Engajamento interpessoal na OCDE SSES	Grupo de habilidades socioemocionais da rodada 2023 da OCDE, voltada a estudantes.	macro-27	ocde-sses-2023	-	-	agrupamento	1
+sses-abertura	subdominio	Abertura de interesses na OCDE SSES	Grupo de habilidades socioemocionais da rodada 2023 da OCDE, voltada a estudantes.	macro-07	ocde-sses-2023	-	-	agrupamento	1
+sses-colaboracao	subdominio	Colaboração na OCDE SSES	Grupo de habilidades socioemocionais da rodada 2023 da OCDE, voltada a estudantes.	macro-29	ocde-sses-2023	-	-	agrupamento	1
+sses-persistencia	faceta	Persistência em tarefas	Sustentar esforço para concluir uma tarefa apesar de dificuldade.	sses-tarefas	ocde-sses-2023	tci-persistencia	-	faceta	1
+sses-responsabilidade	faceta	Responsabilidade em tarefas	Honrar compromissos e responder pela execução acordada.	sses-tarefas	ocde-sses-2023	bfi2-responsabilidade	-	faceta	1
+sses-autocontrole	faceta	Autocontrole em tarefas	Conter ações impulsivas que inviabilizem um objetivo.	sses-tarefas	ocde-sses-2023	atq-inibitorio	-	faceta	1
+sses-realizacao	faceta	Motivação de realização em tarefas	Buscar atingir padrões de bom desempenho.	sses-tarefas	ocde-sses-2023	-	-	faceta	1
+sses-resistencia	faceta	Resistência ao estresse na OCDE SSES	Administrar tensão diante de demandas percebidas.	sses-regulacao	ocde-sses-2023	-	-	faceta	1
+sses-controle	faceta	Controle emocional na OCDE SSES	Regular reações e expressão emocional em situações exigentes.	sses-regulacao	ocde-sses-2023	-	-	faceta	1
+sses-otimismo	faceta	Otimismo na OCDE SSES	Manter expectativas favoráveis sobre acontecimentos futuros.	sses-regulacao	ocde-sses-2023	via24-esperanca	-	faceta	1
+sses-assertividade	faceta	Assertividade na OCDE SSES	Expressar opiniões, posições e pedidos em interações.	sses-interacao	ocde-sses-2023	bfi2-assertividade	-	faceta	1
+sses-sociabilidade	faceta	Sociabilidade na OCDE SSES	Buscar e sustentar contato com outras pessoas.	sses-interacao	ocde-sses-2023	bfi2-sociabilidade	-	faceta	1
+sses-energia	faceta	Energia no engajamento social	Participar de interações com iniciativa e vigor.	sses-interacao	ocde-sses-2023	bfi2-energia	-	faceta	1
+sses-curiosidade	faceta	Curiosidade na OCDE SSES	Explorar questões, pessoas ou experiências novas.	sses-abertura	ocde-sses-2023	bfi2-curiosidade	-	faceta	1
+sses-criatividade	faceta	Criatividade na OCDE SSES	Formular alternativas novas para situações e tarefas.	sses-abertura	ocde-sses-2023	via24-criatividade	-	faceta	1
+sses-tolerancia	faceta	Tolerância na OCDE SSES	Conviver com perspectivas e práticas diferentes das próprias.	sses-abertura	ocde-sses-2023	-	-	faceta	1
+sses-empatia	faceta	Empatia na colaboração	Considerar os sentimentos e perspectivas das pessoas envolvidas.	sses-colaboracao	ocde-sses-2023	bfi2-compaixao	-	faceta	1
+sses-confianca	faceta	Confiança na colaboração	Admitir que outras pessoas agirão de modo confiável em situações compartilhadas.	sses-colaboracao	ocde-sses-2023	bfi2-confianca	-	faceta	1
+rdoc23-percepcao-social	subdominio	Percepção de pessoas no RDoC	Processos relacionados à identificação e interpretação de outras pessoas.	macro-26	nimh-rdoc-matriz-2026	-	-	agrupamento	1
+rdoc23-autopercepcao	subdominio	Percepção de si no RDoC	Processos que sustentam o reconhecimento de si e da própria ação.	macro-12	nimh-rdoc-matriz-2026	-	-	agrupamento	1
+rdoc23-atencao	subdominio	Atenção e resposta em tarefas originais	Contexto de investigação de seleção de estímulos e resposta, com apoio da taxonomia cognitiva do RDoC.	macro-15	nimh-rdoc-matriz-2026	-	-	agrupamento	1
+rdoc23-espacial	subdominio	Retenção visuoespacial em tarefas originais	Contexto de investigação de manutenção e recuperação de posições de estímulos.	macro-17	nimh-rdoc-matriz-2026	-	-	agrupamento	1
+rdoc23-animacidade	construto	Percepção de animacidade	Reconhecimento de sinais pelos quais se detecta que uma entidade está viva ou age como agente.	rdoc23-percepcao-social	nimh-rdoc-matriz-2026	-	-	capacidade_cognitiva	1
+rdoc23-acao	construto	Percepção de ação social	Identificação e interpretação do comportamento observável de outras pessoas.	rdoc23-percepcao-social	nimh-rdoc-matriz-2026	-	-	capacidade_cognitiva	1
+rdoc23-mentalizacao	construto	Compreensão de estados mentais de outros	Inferência sobre pensamentos, intenções ou emoções de outra pessoa sob evidência contextual.	rdoc23-percepcao-social	nimh-rdoc-matriz-2026	-	-	capacidade_cognitiva	1
+rdoc23-autoconhecimento	construto	Autoconhecimento no RDoC	Reconhecimento de características e informações atribuídas a si em uma situação.	rdoc23-autopercepcao	nimh-rdoc-matriz-2026	-	-	capacidade_cognitiva	1
+rdoc23-selecao	construto	Seleção de estímulo relevante	Alocação de atenção a informação relevante para uma resposta em um conjunto de estímulos.	rdoc23-atencao	nimh-rdoc-matriz-2026	rdoc21-atencao	-	capacidade_cognitiva	1
+rdoc23-posicoes	construto	Manutenção de posições visuais	Preservação breve da informação sobre locais de elementos apresentados.	rdoc23-espacial	nimh-rdoc-matriz-2026	chc21-gv-mv	-	capacidade_cognitiva	1
+marcia-identidade	subdominio	Exploração e compromisso na identidade	Referencial de estados de identidade derivados de combinações entre exploração e compromisso em um domínio.	macro-10	marcia-identidade-1966	-	-	agrupamento	1
+marcia-exploracao	construto	Exploração de alternativas identitárias	Processo de considerar alternativas antes de formular um compromisso.	marcia-identidade	marcia-identidade-1966	-	-	comportamento	1
+marcia-compromisso	construto	Compromisso identitário	Vínculo declarado com escolhas, papéis ou valores em domínio específico.	marcia-identidade	marcia-identidade-1966	-	-	preferencia	1
+marcia-realizacao	construto	Realização identitária	Configuração teórica com compromisso depois de exploração.	marcia-identidade	marcia-identidade-1966	-	-	estado	1
+marcia-moratoria	construto	Moratória identitária	Configuração teórica com exploração em curso e compromisso ainda indefinido.	marcia-identidade	marcia-identidade-1966	-	-	estado	1
+marcia-fechamento	construto	Fechamento identitário	Configuração teórica com compromisso e pouca exploração prévia documentada.	marcia-identidade	marcia-identidade-1966	-	-	estado	1
+marcia-difusao	construto	Difusão identitária	Configuração teórica sem compromisso definido e sem exploração ativa no domínio investigado.	marcia-identidade	marcia-identidade-1966	-	-	estado	1
+heuristicas-julgamento	subdominio	Heurísticas no julgamento sob incerteza	Estratégias de aproximação discutidas no trabalho de Tversky e Kahneman.	macro-23	tversky-kahneman-1974	-	-	agrupamento	1
+hj-representatividade	construto	Representatividade no julgamento	Julgar uma probabilidade pela semelhança com um protótipo ou categoria.	heuristicas-julgamento	tversky-kahneman-1974	-	-	comportamento	1
+hj-disponibilidade	construto	Disponibilidade no julgamento	Julgar frequência ou probabilidade pela facilidade de recordar exemplos.	heuristicas-julgamento	tversky-kahneman-1974	-	-	comportamento	1
+hj-ancoragem	construto	Ancoragem e ajuste no julgamento	Construir uma estimativa a partir de um ponto inicial e ajustes posteriores.	heuristicas-julgamento	tversky-kahneman-1974	-	-	comportamento	1
+criatividade-produto	subdominio	Critérios de produto criativo	Distinção conceitual entre originalidade e adequação na avaliação de um produto.	macro-33	runco-jaeger-2012	-	-	agrupamento	1
+crj-originalidade	construto	Originalidade de um produto	Grau em que uma proposta difere de alternativas usuais para a situação.	criatividade-produto	runco-jaeger-2012	-	-	indeterminado	1
+crj-efetividade	construto	Efetividade de um produto	Adequação ou valor de uma proposta em relação ao problema e às restrições.	criatividade-produto	runco-jaeger-2012	-	-	indeterminado	1
+hirs23-reacao-latencia	indicador	Latência de escolha no navegador	Intervalo entre marca de quadro e acionamento de resposta na tarefa de decisão visual.	rdoc23-selecao	w3c-hr-time-3	-	Registrar o intervalo em milissegundos entre o marcador monotônico de quadro e a resposta. Analisar por sessão, método de entrada e qualidade temporal.	indicador	1
+hirs23-reacao-omissoes	indicador	Omissões na tarefa de escolha	Ensaios concluídos cujo prazo de resposta expirou com estímulo visível.	rdoc23-selecao	nimh-rdoc-matriz-2026	-	Contar expirações na janela de resposta; separar interrupções por perda de visibilidade.	indicador	1
+hirs23-reacao-acertos	indicador	Respostas visualmente congruentes	Escolhas do lado indicado na tarefa de resposta visual.	rdoc23-selecao	nimh-rdoc-matriz-2026	-	Contar correspondências entre lado sorteado e resposta entregue antes do limite, por execução.	indicador	1
+hirs23-memoria-ordem	indicador	Posições recuperadas em ordem	Correspondências exatas entre sequência de três posições mostradas e sequência recuperada.	rdoc23-posicoes	nimh-rdoc-matriz-2026	-	Comparar posição por posição após a sequência visual original. Registrar o total de 0 a 3, a exposição prevista e interrupções.	indicador	1
+hirs23-memoria-deslocamentos	indicador	Posições lembradas fora da ordem	Elementos selecionados que apareceram na sequência em outra posição ordinal.	rdoc23-posicoes	nimh-rdoc-matriz-2026	-	Contar escolhas de elementos apresentados em índice diferente; preservar o mapa das respostas.	indicador	1
+hirs23-ancora-estimativa	indicador	Alteração declarada após valor inicial	Diferença entre estimativa inicial e revisada na mesma unidade em atividade descritiva.	hj-ancoragem	tversky-kahneman-1974	-	Registrar a estimativa antes e após o ponto inicial apresentado, a unidade e o motivo da revisão. A diferença não demonstra causalidade.	indicador	1
+hirs23-exemplos-lembrados	indicador	Exemplos lembrados antes do julgamento	Exemplos que a pessoa declara ter considerado ao fazer uma estimativa.	hj-disponibilidade	tversky-kahneman-1974	-	Registrar exemplos distintos citados antes de consultar fontes; declarar tempo e acesso prévio a informação.	indicador	1
+hirs23-opcoes-identitarias	indicador	Alternativas de papel consideradas	Alternativas que a pessoa descreve ao refletir sobre um domínio de identidade.	marcia-exploracao	marcia-identidade-1966	-	Registrar a alternativa, o domínio, a data e quais fontes de informação foram consideradas.	indicador	1
+hirs23-compromisso-relatado	indicador	Escolha assumida no relato	Declaração datada de uma escolha, papel ou valor assumido em um domínio.	marcia-compromisso	marcia-identidade-1966	-	Extrair o compromisso somente se enunciado pela pessoa e conservar a referência ao relato e à ocasião.	indicador	1
+hirs23-alternativas-originalidade	indicador	Propostas fora de exemplos fornecidos	Propostas textualmente distintas de um conjunto declarado de exemplos para a mesma tarefa.	crj-originalidade	runco-jaeger-2012	-	Contar propostas após revisar duplicatas pela regra do protocolo, identificando os exemplos e a sessão.	indicador	1
+hirs23-criterios-produto	indicador	Critérios atendidos por uma proposta	Verificação de restrições explícitas da tarefa para uma proposta registrada.	crj-efetividade	runco-jaeger-2012	-	Registrar quais restrições verificáveis são satisfeitas, a versão da proposta e o método de revisão.	indicador	1

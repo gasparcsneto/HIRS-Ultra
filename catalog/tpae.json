@@ -1,0 +1,30 @@
+{
+  "version": "1.2.0",
+  "method": "ITC, diretrizes para tradução e adaptação de testes, segunda edição",
+  "source": "https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf",
+  "doi": "10.1080/15305058.2017.1398166",
+  "target_language": "pt-BR",
+  "stages": [
+    {"id":"original","label":"Original catalogado"},
+    {"id":"preliminar","label":"Tradução preliminar"},
+    {"id":"adaptada_revisada","label":"Adaptação revisada"},
+    {"id":"validada","label":"Versão com evidência de validação e parecer"}
+  ],
+  "pilot_requirements": [
+    "Prerregistrar finalidade, população, amostragem, critérios de inclusão e desenho.",
+    "Documentar entrevistas cognitivas, acesso, segurança e efeitos culturais.",
+    "Planejar análise da estrutura interna, precisão e validade para a finalidade.",
+    "Planejar comparações de grupos, DIF e invariância quando o desenho permitir.",
+    "Registrar limites, achados contrários e critérios de interrupção."
+  ],
+  "examples": [
+    {"id":"erq-ptbr","edition":"Boian, Soares e Lima (2009)","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"A revisão SIRE mantém pendências de direitos para software, finalidade e equivalência digital."},
+    {"id":"ota-22433","edition":"Registro original do Open Test Archive","state":"original","use":"bloqueado","reason":"Licença de tradução, reprodução e estudos da edição brasileira em revisão."},
+    {"id":"ota-6555","edition":"Versão alemã localizada no Open Test Archive","state":"original","use":"bloqueado","reason":"Preservada para consulta da fonte. A versão-alvo para uma adaptação requer edição original identificada e autorização."},
+    {"id":"bfi-original-ptbr-2022","edition":"Adaptação brasileira do BFI original, publicada on-line em 2022","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Verificar material, chave e direitos da redação brasileira. A edição não equivale ao BFI-2."},
+    {"id":"soto-john-bfi2","edition":"BFI-2 de Soto e John, 60 itens","state":"original","use":"bloqueado","reason":"Verificar se a versão portuguesa indicada pelos autores é brasileira e se os direitos abrangem o uso pretendido."},
+    {"id":"cope-breve-ptbr-2016","edition":"Adaptação brasileira de 2016","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"O estudo apresenta evidência estrutural desfavorável ao modelo original de 14 subescalas. Conferir direitos e proposta de mensuração antes de aplicar."},
+    {"id":"tci-r-ptbr-2010","edition":"TCI-R de Gonçalves e Cloninger","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Adaptação brasileira identificada. A aplicação requer revisão de direitos, população e condições da versão revisada."},
+    {"id":"imi-teq-ptbr-2024","edition":"IMI-Teq Br de Nunes e Darin","state":"versao_brasileira_em_curadoria","use":"bloqueado","reason":"Adaptação publicada de 22 itens para tarefas de produtos interativos. Conferir alcance da licença, finalidade pretendida e equivalência do fluxo."}
+  ]
+}

@@ -1,0 +1,199 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, send, type Foundation } from './api'
+import { ResearchSessions, type SessionPlan } from './research-sessions'
+import { ProfessionalResults } from './professional-results'
+import { verbalWords, type ExperimentReport } from './cognitive-activity'
+
+type Context = 'estudo' | 'trabalho' | 'cotidiano'
+interface Notebook {
+  sessions: SessionPlan[]
+  profile: { alias: string; active: boolean; revoked_at: string | null } | null
+  entries: {
+    id: string; activity_id: string; activity_label: string | null; activity_version: string; protocol_guide_version: string | null; context: Context | null
+    recorded_at: string; narrative: string; experiment?: ExperimentReport
+  }[]
+}
+const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+export function PersonalResearch({ protocol }: { protocol: Foundation['personal_research'] }) {
+  const [notebook, setNotebook] = useState<Notebook>()
+  const [activityId, setActivityId] = useState(protocol.activities[0]?.id)
+  const [consent, setConsent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [entryId, setEntryId] = useState<string>()
+  const activity = protocol.activities.find(({ id }) => id === activityId)
+
+  async function load() {
+    setNotebook(await api<Notebook>('/personal'))
+  }
+  async function perform(action: () => Promise<void>) {
+    setBusy(true)
+    setError('')
+    try {
+      await action()
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Falha na pesquisa pessoal.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  useEffect(() => { void perform(load) }, [])
+
+  function register(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const values = new FormData(event.currentTarget)
+    void perform(async () => {
+      await send('/personal/profile', {
+        alias: values.get('alias'), consent_version: protocol.version, accepted: consent,
+      })
+      setConsent(false)
+      await load()
+    })
+  }
+  function record(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!activity) return
+    const form = event.currentTarget
+    const values = new FormData(form)
+    const narrative = String(values.get('narrative') ?? '').trim()
+    void perform(async () => {
+      if (!narrative || new TextEncoder().encode(narrative).length > protocol.max_bytes) {
+        throw new Error('Escreva um registro dentro do limite de 4 KiB.')
+      }
+      const id = entryId ?? crypto.randomUUID()
+      setEntryId(id)
+      await send('/personal/entries', {
+        id, activity_id: activity.id, activity_version: activity.version, context: values.get('context') || null, narrative,
+      })
+      form.reset()
+      setEntryId(undefined)
+      await load()
+    })
+  }
+  function remove(path: string, message: string, revoke = false) {
+    if (!window.confirm(message)) return
+    void perform(async () => {
+      if (revoke) await send(path, {})
+      else await api(path, { method: 'DELETE' })
+      await load()
+    })
+  }
+
+  return <>
+    <div className="heading">
+      <h1>Pesquisa pessoal</h1>
+      <p>Faça registros voluntários e acompanhe sua investigação neste dispositivo.</p>
+    </div>
+    {error && <p role="alert" className="alert">{error}</p>}
+    {!notebook && busy && <p role="status">Carregando registros…</p>}
+    {notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
+      <h2>{notebook.profile ? 'Renovar consentimento' : 'Cadastro local'}</h2>
+      <p>{protocol.text}</p>
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Consentimento {protocol.version}</legend>
+        <label>Apelido<input name="alias" defaultValue={notebook.profile?.alias} maxLength={60} autoComplete="off" required /></label>
+        <label className="checkbox">
+          <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+          Aceito o registro local da pesquisa pessoal
+        </label>
+        <button className="button" disabled={!consent}>Confirmar cadastro e consentimento</button>
+      </fieldset>
+    </form>}
+    {notebook?.profile?.active && activity && <form className="card panel" onSubmit={record} onChange={() => setEntryId(undefined)}>
+      <h2>Novo registro</h2>
+      <p>Atividades originais de autorrelato e autorreflexão, sem pontuação ou diagnóstico.</p>
+      <fieldset className="digital-fields" disabled={busy}>
+        <legend>Atividade e contexto</legend>
+        <label>Atividade<select value={activity.id} onChange={(event) => setActivityId(event.target.value)}>
+          {protocol.activities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select></label>
+        <p>{activity.prompt}</p>
+        <label>Contexto<select name="context">
+          <option value="">Sem contexto informado</option>
+          {Object.entries(contexts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
+        <label>Meu registro<textarea name="narrative" rows={5} autoComplete="off" spellCheck={false} required /></label>
+        <button className="button">Salvar registro</button>
+      </fieldset>
+    </form>}
+    {notebook?.profile && <>
+      <ResearchSessions plans={notebook.sessions} canWrite={notebook.profile.active} refresh={load} />
+      <ProfessionalResults canWrite={notebook.profile.active} consentVersion={protocol.assessment_import_consent_version} />
+      <section className="history">
+        <h2>Relatório descritivo</h2>
+        <p>{notebook.entries.length} {notebook.entries.length === 1 ? "registro local" : "registros locais"}. As contagens descrevem sua atividade neste laboratório.</p>
+        <ul>
+          {protocol.activities.map((item) => <li key={item.id}>
+            {item.name} · {notebook.entries.filter((entry) => entry.activity_id === item.id).length}
+          </li>)}
+        </ul>
+        <div className="actions">
+          <a className="button secondary" href="/api/export" download>Exportar dados locais</a>
+          {notebook.profile.active && <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal/revoke', 'Revogar o consentimento para novos registros de pesquisa?', true)}>Revogar pesquisa pessoal</button>}
+          <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal', 'Excluir o cadastro e todos os registros da pesquisa pessoal?')}>Excluir pesquisa pessoal</button>
+        </div>
+      </section>
+      <section className="history">
+        <h2>Histórico pessoal</h2>
+        {notebook.entries.map((entry) => <details className="card panel" key={entry.id}>
+          <summary>{entry.activity_label ?? entry.activity_id} · {date.format(new Date(entry.recorded_at))}</summary>
+          <p>{entry.context ? contexts[entry.context] : 'Sem contexto informado'} · Versão {entry.activity_version}
+            {entry.protocol_guide_version && ` · Roteiro ${entry.protocol_guide_version}`}</p>
+          {entry.experiment ? <ExperimentResult report={entry.experiment} /> : <p className="narrative">{entry.narrative}</p>}
+          <button className="button secondary" disabled={busy}
+            onClick={() => remove('/personal/entries/' + entry.id, 'Excluir este registro de pesquisa?')}>Excluir registro</button>
+        </details>)}
+      </section>
+    </>}
+    <section className="history">
+      <h2>Outras formas de observar</h2>
+      <div className="actions">
+        <a className="button secondary" href="#dados-digitais">Importar texto voluntariamente</a>
+        <a className="button secondary" href="#academy">Estudar na HIRS Academy</a>
+      </div>
+    </section>
+  </>
+}
+
+
+function ExperimentResult({ report }: { report: ExperimentReport }) {
+  const { draft, summary } = report
+  const reaction = draft.block.kind === 'escolha_visual'
+  const detection = summary.detection
+  const verbal = draft.block.kind === 'memoria_verbal'
+  const node = reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem'
+  const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
+  const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
+  return <div className="cognitive-task">
+    <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
+    <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
+      : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
+      : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`
+      : `${summary.exact} posições em ordem · ${summary.misplaced} posições lembradas fora da ordem`}</p>
+    {reaction && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
+      ? 'indisponível' : ms.format(summary.median_correct_latency_ms) + ' ms'}.</p>}
+    <details>
+      <summary>Condições por tentativa</summary>
+      <ol>{draft.block.trials.map((trial, index) => <li key={index}>
+        {'latency_ms' in trial
+          ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
+          : 'signal_present' in trial
+            ? `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'} · Apresentação de software ${trial.onset_ms} ms · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : ['baixa', 'média', 'alta'][trial.confidence - 1]}`
+          : 'recall_ms' in trial
+            ? `Palavras ${trial.target.map((i) => verbalWords[i]).join(', ')} · Resposta ${trial.choice.map((i) => verbalWords[i]).join(', ')} · Ordem das opções ${trial.option_order.map((i) => verbalWords[i]).join(', ')} · Exposição ${trial.presentation_ms} ms · Seleção ${trial.recall_ms} ms`
+          : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}
+        {trial.input && ' · ' + inputs[trial.input]}
+      </li>)}</ol>
+      {!!draft.interruption_events?.length && <ul>{draft.interruption_events.map((event, index) => <li key={index}>
+        {({ pagina_oculta: 'Página oculta', perda_de_foco: 'Perda de foco', manual: 'Interrupção manual ou pausa' })[event.reason]}
+        {' após ' + ms.format(event.elapsed_ms / 1000) + ' s de atividade'}
+      </li>)}</ul>}
+    </details>
+    <p>{summary.interpretation}</p>
+    <a href={'#atlas?caracteristica=' + node}>Consultar indicador no Atlas</a>
+  </div>
+}

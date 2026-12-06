@@ -1,0 +1,2534 @@
+use std::{fs, os::unix::fs::PermissionsExt};
+
+use axum::{
+    body::{Body, to_bytes},
+    http::Request,
+};
+use serde_json::Value;
+use tempfile::TempDir;
+use tower::ServiceExt;
+
+use super::*;
+use crate::maintenance::{create_private_directory, private_test_root};
+
+const HOST: &str = "127.0.0.1:3000";
+const ORIGIN: &str = "http://127.0.0.1:3000";
+
+fn key() -> String {
+    "01".repeat(32)
+}
+
+fn app(store: Store, dir: &TempDir) -> Router {
+    router(
+        Arc::new(store.into()),
+        Origin::parse(None, 3000).unwrap(),
+        dir.path().join("web"),
+        Access::fixture(false),
+    )
+}
+
+async fn call(
+    router: &Router,
+    method: Method,
+    path: &str,
+    host: &str,
+    origin: Option<&str>,
+    body: Value,
+) -> (StatusCode, Value) {
+    let mut request = Request::builder()
+        .method(method)
+        .uri(path)
+        .header(header::HOST, host)
+        .header(
+            header::COOKIE,
+            format!(
+                "{}hirs_session={}",
+                if host == HOST { "" } else { "__Host-" },
+                auth::test_token()
+            ),
+        );
+    if let Some(origin) = origin {
+        request = request.header(header::ORIGIN, origin);
+    }
+    let response = router
+        .clone()
+        .oneshot(
+            request
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(body.to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.headers()[header::CACHE_CONTROL], "no-store");
+    assert_eq!(
+        response.headers()["cross-origin-resource-policy"],
+        "same-origin"
+    );
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let body = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes).unwrap()
+    };
+    (status, body)
+}
+
+async fn local(router: &Router, method: Method, path: &str, body: Value) -> (StatusCode, Value) {
+    call(router, method, path, HOST, Some(ORIGIN), body).await
+}
+
+fn consent(accepted: bool) -> Value {
+    json!({"accepted": accepted, "protocol_version": PROTOCOL_VERSION})
+}
+
+fn sample() -> Value {
+    json!({
+        "id": "928afb48-0a43-4ac2-a192-344e87e35cf5",
+        "fixture_version": "1.0.0",
+        "answers": [
+            {"item_id": "q4", "value": 4},
+            {"item_id": "q2", "value": 3},
+            {"item_id": "q3", "value": 2},
+            {"item_id": "q1", "value": 2}
+        ]
+    })
+}
+
+#[tokio::test]
+async fn rejects_untrusted_requests_and_enforces_consent_version() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    for (host, origin) in [
+        (HOST, None),
+        (HOST, Some("https://outro.example")),
+        ("outro.example", Some(ORIGIN)),
+    ] {
+        assert_eq!(
+            call(
+                &router,
+                Method::POST,
+                "/api/consent",
+                host,
+                origin,
+                consent(true)
+            )
+            .await
+            .0,
+            StatusCode::FORBIDDEN
+        );
+    }
+    assert_eq!(
+        call(
+            &router,
+            Method::GET,
+            "/api/export",
+            "outro.example",
+            None,
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({"accepted": true, "protocol_version": "0"})
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/questionnaire", Value::Null)
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/runs", sample()).await.0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[test]
+fn accepts_only_canonical_https_origin_for_private_proxy() {
+    assert_eq!(
+        Origin::parse(Some("https://laboratorio.example"), 3000)
+            .unwrap()
+            .authority,
+        "laboratorio.example"
+    );
+    for invalid in [
+        "http://laboratorio.example",
+        "https://laboratorio.example/",
+        "https://user@laboratorio.example",
+    ] {
+        assert!(Origin::parse(Some(invalid), 3000).is_err());
+    }
+}
+
+#[tokio::test]
+async fn synthetic_lifecycle_survives_restart_and_supports_export_and_erasure() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    assert_eq!(
+        local(&router, Method::POST, "/api/consent", consent(true))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/consent", consent(true))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/questionnaire", Value::Null)
+            .await
+            .0,
+        StatusCode::OK
+    );
+
+    let (status, report) = local(&router, Method::POST, "/api/runs", sample()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(report["exact_count"], 3);
+    assert_eq!(report["item_count"], 4);
+    assert_eq!(report["evidence_type"], "observacao");
+    let (_, retried) = local(&router, Method::POST, "/api/runs", sample()).await;
+    assert_eq!(retried, report);
+
+    let mut different = sample();
+    different["answers"][0]["value"] = json!(1);
+    assert_eq!(
+        local(&router, Method::POST, "/api/runs", different).await.0,
+        StatusCode::CONFLICT
+    );
+    let mut different_version = sample();
+    different_version["fixture_version"] = json!("0");
+    assert_eq!(
+        local(&router, Method::POST, "/api/runs", different_version)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+
+    assert_eq!(
+        local(&router, Method::POST, "/api/consent", consent(false))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/runs", sample()).await.0,
+        StatusCode::FORBIDDEN
+    );
+    let backup = root.path().join("backup");
+    create_private_directory(&backup).unwrap();
+    let backup_path = backup.join("hirs.sqlite3");
+    assert!(Store::backup(&directory, &key(), &backup_path).is_err());
+    assert!(!backup_path.exists());
+    drop(router);
+
+    let db_path = directory.join("hirs.sqlite3");
+    let encrypted = fs::read(&db_path).unwrap();
+    assert!(!encrypted.starts_with(b"SQLite format 3\0"));
+    assert!(
+        !encrypted
+            .windows(36)
+            .any(|slice| slice == sample()["id"].as_str().unwrap().as_bytes())
+    );
+    assert!(Store::open(&directory, &"02".repeat(32)).is_err());
+
+    assert!(Store::backup(&directory, &"02".repeat(32), &backup_path).is_err());
+    assert!(!backup_path.exists());
+    Store::backup(&directory, &key(), &backup_path).unwrap();
+    assert_eq!(fs::read(&backup_path).unwrap(), encrypted);
+    assert_eq!(
+        fs::metadata(&backup_path).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(Store::backup(&directory, &key(), &backup_path).is_err());
+    assert_eq!(fs::read(&backup_path).unwrap(), encrypted);
+    let restored = app(Store::open(&backup, &key()).unwrap(), &root);
+    let (_, restored_data) = local(&restored, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(restored_data["runs"], json!([report]));
+
+    let restarted = app(Store::open(&directory, &key()).unwrap(), &root);
+    let (_, exported) = local(&restarted, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(exported, restored_data);
+    assert_eq!(exported["consent_events"].as_array().unwrap().len(), 2);
+    assert_eq!(
+        exported["consent_events"][0]["id"],
+        report["consent_event_id"]
+    );
+    assert_eq!(
+        local(&restarted, Method::DELETE, "/api/data", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, after) = local(&restarted, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(after["runs"], json!([]));
+    assert_eq!(after["consent_events"], json!([]));
+    assert_eq!(
+        local(&restarted, Method::POST, "/api/runs", sample())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[tokio::test]
+async fn dchim_comparison_only_reads_synthetic_data() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let (_, before) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let path = "/api/research/dchim-demo";
+    let (status, report) = local(&router, Method::GET, path, Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(report["evidence_type"], "simulacao");
+    assert_eq!(report["models"].as_array().unwrap().len(), 3);
+    assert_eq!(report["models"][2]["status"], "avaliado");
+    assert_eq!(
+        report["models"][2]["fit"]["diagnostics"]["kind"],
+        "gaussian_linear"
+    );
+    assert_eq!(
+        report["holdout"]["start"],
+        report["training"]["end_exclusive"]
+    );
+    assert_eq!(report["provenance"]["fixture_version"], "1.0.0");
+    assert_eq!(
+        local(&router, Method::POST, path, json!({"signal": 123}))
+            .await
+            .0,
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+    let mut previous_end = 0;
+    for window in report["stability"].as_array().unwrap() {
+        let start = window["holdout"]["start"].as_u64().unwrap();
+        let end = window["holdout"]["end_exclusive"].as_u64().unwrap();
+        let final_start = report["holdout"]["start"].as_u64().unwrap();
+        assert_eq!(window["training"]["end_exclusive"], start);
+        assert!(previous_end <= start && start < end && end <= final_start);
+        assert_eq!(window["models"].as_array().unwrap().len(), 3);
+        previous_end = end;
+    }
+    assert_eq!(report["stability"].as_array().unwrap().len(), 3);
+    let (_, after) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(before, after);
+}
+
+#[tokio::test]
+async fn atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let path = "/api/research/identity-graph?at=140&known_at=160";
+    let (status, snapshot) = local(&router, Method::GET, path, Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(snapshot["edges"], json!([]));
+    assert_eq!(snapshot["evidence_type"], "simulacao");
+    let invalid = "/api/research/identity-graph?at=140&known_at=139";
+    assert_eq!(
+        local(&router, Method::GET, invalid, Value::Null).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+}
+
+#[tokio::test]
+async fn dpe_requires_source_consent_and_never_exports_raw_text() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let id = "32543c15-0634-47c7-bd8d-85fa896ac661";
+    let raw = "Café café, estrela-azul.";
+    let mut request = json!({
+        "id": id, "channel": "arquivo_txt", "context": "estudo",
+        "consent_version": "1.0.0", "accepted": false,
+        "content": {"kind":"texto","text":raw}
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    request["accepted"] = json!(true);
+    assert_eq!(
+        call(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            HOST,
+            Some("https://fora.example"),
+            request.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    let (status, entry) = local(&router, Method::POST, "/api/dpe/import", request.clone()).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(entry["characters"], raw.chars().count());
+    assert_eq!(entry["words"], 4);
+    assert_eq!(entry["distinct_words"], 4);
+    assert_eq!(entry["nonempty_lines"], 1);
+    assert_eq!(entry["evidence_type"], "observacao");
+    assert!(entry["recorded_at"].as_str().unwrap().ends_with('Z'));
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request)
+            .await
+            .0,
+        StatusCode::CONFLICT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["digital_sources"][0]["id"], id);
+    assert!(!export.to_string().contains(raw));
+    drop(router);
+
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let base = format!("/api/dpe/sources/{id}");
+    assert_eq!(
+        local(&router, Method::POST, &format!("{base}/revoke"), json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, after) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;
+    assert!(!after[0]["revoked_at"].is_null());
+    assert!(after[0]["context"].is_null() && after[0]["words"].is_null());
+    assert_eq!(
+        local(&router, Method::DELETE, &base, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/dpe/sources", Value::Null)
+            .await
+            .1,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn digital_import_preserves_absence_without_treating_it_as_zero() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let mut request = json!({
+        "id": "32543c15-0634-47c7-bd8d-85fa896ac661",
+        "channel": "texto_colado", "context":null,
+        "consent_version": "1.0.0", "accepted": true,
+        "content": {"kind":"texto","text":"abc ".repeat(1500)}
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    request["id"] = json!("32543c15-0634-47c7-bd8d-85fa896ac662");
+    request["content"] = json!({"kind":"texto","text":"é".repeat(8193)});
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", request.clone())
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    request["content"] = json!({"kind":"indisponivel"});
+    let (status, missing) = local(&router, Method::POST, "/api/dpe/import", request).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(missing["missing_reason"], "indisponivel");
+    assert!(missing["characters"].is_null() && missing["words"].is_null());
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/data", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/dpe/sources", Value::Null)
+            .await
+            .1,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn database_upgrade_preserves_original_consent() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let root = private_test_root();
+    let directory = root.path().join("private");
+    create_private_directory(&directory).unwrap();
+    let path = directory.join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let connection = rusqlite::Connection::open(&path).unwrap();
+    connection.pragma_update(None, "key", key()).unwrap();
+    connection
+        .execute_batch(include_str!("../../migrations/0001_foundation.sql"))
+        .unwrap();
+    connection
+        .execute(
+            "INSERT INTO consent_events(protocol_version, action) VALUES (?1, 'aceito')",
+            [PROTOCOL_VERSION],
+        )
+        .unwrap();
+    connection.pragma_update(None, "user_version", 1).unwrap();
+    drop(connection);
+
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let (_, session) = local(&router, Method::GET, "/api/session", Value::Null).await;
+    assert_eq!(session["consent_active"], true);
+    let (status, sources) = local(&router, Method::GET, "/api/dpe/sources", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(sources, json!([]));
+}
+
+#[tokio::test]
+async fn personal_records_require_separate_consent_and_are_locally_erasable() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let reflection = json!({
+        "id": "32543c15-0634-47c7-bd8d-85fa896ac699", "activity_id":"trajetoria",
+        "activity_version":"1.0.0", "context":"estudo",
+        "narrative":"Registro sintético de uma transição fictícia."
+    });
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            reflection.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let consent =
+        json!({"accepted":true,"consent_version":"1.0.0","alias":"Participante fictício"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", consent)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, entry) = local(
+        &router,
+        Method::POST,
+        "/api/personal/entries",
+        reflection.clone(),
+    )
+    .await;
+    assert_eq!(entry["narrative"], reflection["narrative"]);
+    assert_eq!(entry["activity_version"], "1.0.0");
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            reflection.clone()
+        )
+        .await
+        .1,
+        entry
+    );
+    let mut invalid = reflection.clone();
+    invalid["activity_id"] = json!("instrumento-nao-habilitado");
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/entries", invalid)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let (_, diary) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(diary["entries"].as_array().unwrap().len(), 1);
+
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/entries", reflection)
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["personal_research"]["entries"][0], entry);
+    assert_eq!(export["personal_research"]["profile"]["active"], false);
+    let (_, review) = local(
+        &router,
+        Method::GET,
+        "/api/research/curation-review",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(review["records"].as_array().unwrap().len(), 25);
+    assert!(!review.to_string().contains("Participante fictício"));
+    assert!(!review.to_string().contains("transição fictícia"));
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/research/curation-review",
+            json!({"private":true})
+        )
+        .await
+        .0,
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+
+    drop(router);
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let (_, restored) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(restored["entries"][0], entry);
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/personal", Value::Null)
+            .await
+            .1,
+        json!({"profile":null,"entries":[],"sessions":[]})
+    );
+}
+
+#[tokio::test]
+async fn structured_sources_keep_only_counts_and_declared_theme() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    for (id, format, text) in [
+        (
+            "5fe33d47-201f-4b49-8386-29e51419c991",
+            "arquivo_csv",
+            "texto\n\"azul, mar\"\nazul",
+        ),
+        (
+            "5fe33d47-201f-4b49-8386-29e51419c992",
+            "arquivo_json",
+            r#"[{"texto":"azul, mar"},{"texto":"azul"}]"#,
+        ),
+    ] {
+        let (status, observation) = local(&router, Method::POST, "/api/dpe/import", json!({
+            "id":id, "channel":format,"context":"estudo","accepted":true,"consent_version":"1.0.0",
+            "content":{"kind":"texto","text":text},"theme":"aprendizagem"
+        })).await;
+        assert_eq!(status, StatusCode::CREATED);
+        assert_eq!(observation["words"], 3);
+        assert_eq!(observation["distinct_words"], 2);
+        assert_eq!(observation["document_units"], 2);
+        assert_eq!(observation["theme"], "aprendizagem");
+        assert!(observation.get("text").is_none());
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                &format!("/api/dpe/sources/{id}/revoke"),
+                json!({})
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, data) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert!(!data.to_string().contains("azul"));
+    for source in data["digital_sources"].as_array().unwrap() {
+        assert!(source["theme"].is_null() && source["document_units"].is_null());
+    }
+    let (status, _) = local(&router, Method::POST, "/api/dpe/import", json!({
+        "id":"5fe33d47-201f-4b49-8386-29e51419c993","channel":"arquivo_json","accepted":true,"consent_version":"1.0.0",
+        "content":{"kind":"texto","text":"[{\"texto\":\"simulado\",\"outro\":true}]"}
+    })).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+#[tokio::test]
+async fn investigation_plans_keep_authorization_and_consent_separate() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let mut plan = json!({
+        "id":"b92244e5-d5a2-4edf-82f0-d896db16c06b","kind":"avaliacao",
+        "title":"Plano sintético","planned_for":"2026-12-06"
+    });
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/sessions",
+            plan.clone()
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({
+            "alias":"Participante sintético","accepted":true,"consent_version":"1.0.0"
+        }),
+    )
+    .await;
+    let (status, approval) = local(
+        &router,
+        Method::POST,
+        "/api/personal/sessions",
+        plan.clone(),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(approval["status"], "aguarda_autorizacao");
+    let approval_close = "/api/personal/sessions/b92244e5-d5a2-4edf-82f0-d896db16c06b/close";
+    assert_eq!(
+        local(&router, Method::POST, approval_close, json!({}))
+            .await
+            .0,
+        StatusCode::CONFLICT
+    );
+    plan["id"] = json!("b92244e5-d5a2-4edf-82f0-d896db16c06c");
+    plan["kind"] = json!("observacao");
+    let (status, _) = local(&router, Method::POST, "/api/personal/sessions", plan).await;
+    assert_eq!(status, StatusCode::OK);
+    let observation_close = "/api/personal/sessions/b92244e5-d5a2-4edf-82f0-d896db16c06c/close";
+    assert_eq!(
+        local(&router, Method::POST, observation_close, json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, data) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(
+        data["personal_research"]["sessions"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, "/api/personal", Value::Null)
+            .await
+            .1["sessions"],
+        json!([])
+    );
+}
+
+#[test]
+fn restore_preserves_existing_destination_and_rejects_wrong_key() {
+    let root = private_test_root();
+    let source = root.path().join("data");
+    let target = root.path().join("restore");
+    let copies = root.path().join("copies");
+    for dir in [&target, &copies] {
+        create_private_directory(dir).unwrap();
+    }
+    let mut store = Store::open(&source, &key()).unwrap();
+    store.consent(true).unwrap();
+    assert!(store.session().unwrap().consent_active);
+    assert!(Store::check(&source, &key()).is_err(), "banco em uso");
+    drop(store);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 11);
+    assert!(Store::check(&source, &"f1".repeat(32)).is_err());
+    let backup = copies.join("verified.sqlite3");
+    Store::backup(&source, &key(), &backup).unwrap();
+    assert!(Store::restore(&target, &"f1".repeat(32), &backup).is_err());
+    assert!(!target.join("hirs.sqlite3").exists());
+    Store::restore(&target, &key(), &backup).unwrap();
+    assert!(Store::restore(&target, &key(), &backup).is_err());
+    assert_eq!(Store::check(&target, &key()).unwrap(), 11);
+    let store = Store::open(&target, &key()).unwrap();
+    assert!(store.session().unwrap().consent_active);
+}
+
+#[test]
+fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let root = private_test_root();
+    let directory = root.path().join("v3");
+    create_private_directory(&directory).unwrap();
+    let path = directory.join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let old = rusqlite::Connection::open(&path).unwrap();
+    old.pragma_update(None, "key", key()).unwrap();
+    for migration in [
+        include_str!("../../migrations/0001_foundation.sql"),
+        include_str!("../../migrations/0002_digital_sources.sql"),
+        include_str!("../../migrations/0003_personal_research.sql"),
+    ] {
+        old.execute_batch(migration).unwrap();
+    }
+    old.execute(
+        "INSERT INTO digital_sources(id,channel,consent_version,extractor_version,characters,words,distinct_words,nonempty_lines)
+        VALUES ('sintetico','arquivo_txt','1.0.0','1.1.0',9,2,2,1)", [],
+    ).unwrap();
+    old.pragma_update(None, "user_version", 3).unwrap();
+    drop(old);
+
+    let store = Store::open(&directory, &key()).unwrap();
+    let entries = serde_json::to_value(store.digital_sources().unwrap()).unwrap();
+    assert_eq!(entries[0]["id"], "sintetico");
+    assert_eq!(entries[0]["extractor_version"], "1.1.0");
+    assert_eq!(entries[0]["nonempty_lines"], 1);
+    assert!(entries[0]["document_units"].is_null() && entries[0]["theme"].is_null());
+}
+
+#[tokio::test]
+async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes() {
+    let root = private_test_root();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let router = router(
+        Arc::new(store.into()),
+        Origin::parse(Some("https://laboratorio.example"), 3000).unwrap(),
+        root.path().join("web"),
+        Access::fixture(true),
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::GET,
+            "/api/foundation",
+            "laboratorio.example",
+            None,
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::DELETE,
+            "/api/data",
+            "laboratorio.example",
+            Some(ORIGIN),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        call(
+            &router,
+            Method::DELETE,
+            "/api/data",
+            "laboratorio.example",
+            Some("https://laboratorio.example"),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+}
+
+#[tokio::test]
+async fn owner_login_requires_origin_and_clears_server_session_on_logout() {
+    let root = private_test_root();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let origin = "https://laboratorio.example";
+    let app = router(
+        Arc::new(store.into()),
+        Origin::parse(Some(origin), 3000).unwrap(),
+        root.path().join("web"),
+        Access::new(zeroize::Zeroizing::new("23".repeat(32)), true),
+    );
+    let request = |method: Method,
+                   path: &'static str,
+                   body: Value,
+                   site: &'static str,
+                   cookie: Option<String>| {
+        let mut request = Request::builder()
+            .method(method)
+            .uri(path)
+            .header(header::HOST, "laboratorio.example")
+            .header(header::ORIGIN, site)
+            .header(header::CONTENT_TYPE, "application/json");
+        if let Some(cookie) = cookie {
+            request = request.header(header::COOKIE, cookie);
+        }
+        app.clone()
+            .oneshot(request.body(Body::from(body.to_string())).unwrap())
+    };
+    assert_eq!(
+        request(Method::GET, "/api/export", Value::Null, origin, None)
+            .await
+            .unwrap()
+            .status(),
+        StatusCode::UNAUTHORIZED
+    );
+    let credentials = json!({"secret": "23".repeat(32)});
+    assert_eq!(
+        request(
+            Method::POST,
+            "/api/auth/login",
+            credentials.clone(),
+            "https://outro.example",
+            None
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::FORBIDDEN
+    );
+    let logged = request(Method::POST, "/api/auth/login", credentials, origin, None)
+        .await
+        .unwrap();
+    assert_eq!(logged.status(), StatusCode::NO_CONTENT);
+    let set_cookie = logged.headers()[header::SET_COOKIE].to_str().unwrap();
+    assert!(set_cookie.starts_with("__Host-hirs_session="));
+    for attribute in ["; Secure", "; HttpOnly", "; SameSite=Strict", "; Path=/"] {
+        assert!(set_cookie.contains(attribute));
+    }
+    let cookie = Some(set_cookie.split(';').next().unwrap().to_string());
+    assert_eq!(
+        request(
+            Method::GET,
+            "/api/export",
+            Value::Null,
+            origin,
+            cookie.clone()
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::OK
+    );
+    assert_eq!(
+        request(
+            Method::POST,
+            "/api/auth/logout",
+            json!({}),
+            origin,
+            cookie.clone()
+        )
+        .await
+        .unwrap()
+        .status(),
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        request(Method::DELETE, "/api/data", Value::Null, origin, cookie)
+            .await
+            .unwrap()
+            .status(),
+        StatusCode::UNAUTHORIZED
+    );
+}
+
+#[tokio::test]
+async fn external_scores_require_personal_and_source_consent_and_follow_export_and_deletion() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let endpoint = "/api/personal/assessments";
+    let result = json!({"id":"43cab411-1872-4b58-a2a2-c72559a91f98","accepted":true,"consent_version":"1.0.0",
+        "result":{"instrument":"Instrumento sintético","edition":"teste","measure":"Contagem",
+        "reported_value":3.0,"unit":"unidades","assessed_on":"2026-01-30",
+        "professional_reference":"referência sintética"}});
+    assert_eq!(
+        local(&router, Method::POST, endpoint, result.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let mut no_permission = result.clone();
+    no_permission["accepted"] = json!(false);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, no_permission)
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let mut restricted_fields = result.clone();
+    restricted_fields["result"]["items"] = json!(["sintético"]);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, restricted_fields)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let (status, imported) = local(&router, Method::POST, endpoint, result.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(imported["provenance"], "resultado_externo_declarado");
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["professional_results"], json!([imported]));
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, result).await.0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, endpoint, Value::Null).await.1,
+        json!([])
+    );
+}
+
+#[test]
+fn recovery_rotates_only_the_access_secret_with_database_lock() {
+    let root = private_test_root();
+    let dir = root.path().join("data");
+    let key_dir = root.path().join("keys");
+    create_private_directory(&key_dir).unwrap();
+    let access = key_dir.join("access.key");
+    let store = Store::open(&dir, &key()).unwrap();
+    assert!(Store::recover_access(&dir, &key(), &access).is_err());
+    drop(store);
+    assert!(Store::recover_access(&dir, &"f2".repeat(32), &access).is_err());
+    assert!(Store::recover_access(&dir, &key(), &dir.join("hirs.sqlite3")).is_err());
+    Store::recover_access(&dir, &key(), &access).unwrap();
+    let previous = crate::auth::load_access(&access, &key()).unwrap();
+    Store::recover_access(&dir, &key(), &access).unwrap();
+    let current = crate::auth::load_access(&access, &key()).unwrap();
+    assert_ne!(*current, *previous);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 11);
+}
+
+#[tokio::test]
+async fn local_planner_uses_authorized_counts_and_keeps_stopped_sessions_out() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let endpoint = "/api/personal/planning";
+    let preferences = json!({"priority":"observacao","minutes":12,"effort":3});
+    assert_eq!(
+        local(&router, Method::POST, endpoint, preferences.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(plan["proposal"]["kind"], "observacao");
+    let id = "d4783050-9d08-4d43-9cd4-47db5b68304f";
+    let data =
+        json!({"id":id,"kind":"observacao","title":"observação sintética","planned_for":null});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/sessions", data)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_ne!(plan["proposal"]["kind"], "observacao");
+    let stop = format!("/api/personal/sessions/{id}/stop");
+    assert_eq!(
+        local(&router, Method::POST, &stop, json!("interrompida"))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let close = format!("/api/personal/sessions/{id}/close");
+    assert_eq!(
+        local(&router, Method::POST, &close, json!({})).await.0,
+        StatusCode::CONFLICT
+    );
+    let (_, plan) = local(&router, Method::POST, endpoint, preferences).await;
+    assert_eq!(plan["coverage"][1]["stopped"], 1);
+    assert_eq!(plan["coverage"][1]["planned"], 0);
+    assert!(!plan.to_string().contains("observação sintética"));
+    let (_, limited) = local(
+        &router,
+        Method::POST,
+        endpoint,
+        json!({"minutes":1,"effort":1}),
+    )
+    .await;
+    assert!(limited["proposal"].is_null());
+}
+
+#[tokio::test]
+async fn professional_batch_rolls_back_when_one_record_has_invalid_fields() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let first = json!({"id":"43cab411-1872-4b58-a2a2-c72559a91f98","accepted":true,"consent_version":"1.0.0",
+        "result":{"instrument":"Instrumento sintético","edition":"teste","measure":"Contagem",
+        "reported_value":3.0,"unit":"unidades","assessed_on":"2026-01-30",
+        "professional_reference":"referência sintética"}});
+    let mut second = first.clone();
+    second["id"] = json!("d4783050-9d08-4d43-9cd4-47db5b68304f");
+    second["result"]["assessed_on"] = json!("2026-02-30");
+    let endpoint = "/api/personal/assessments/batch";
+    assert_eq!(
+        local(&router, Method::POST, endpoint, json!([first, second]))
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/assessments",
+            Value::Null
+        )
+        .await
+        .1,
+        json!([])
+    );
+    second["result"]["assessed_on"] = json!("2026-02-28");
+    let batch = json!([first, second]);
+    assert_eq!(
+        local(&router, Method::POST, endpoint, batch.clone())
+            .await
+            .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, batch)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/assessments",
+            Value::Null
+        )
+        .await
+        .1
+        .as_array()
+        .unwrap()
+        .len(),
+        2
+    );
+}
+
+#[tokio::test]
+async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is_revoked() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let node = "/api/personal/evidence/rdoc-inibicao-resposta";
+    assert_eq!(
+        local(&router, Method::GET, node, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT,
+    );
+    let id = "43cab411-1872-4b58-a2a2-c72559a91f98";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Marca privada sintética ".repeat(10)}});
+    let (status, metrics) = local(&router, Method::POST, "/api/dpe/import", digital).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(metrics["mattr20"], 0.15);
+    let body = json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"source_id":id,
+        "method":"dpe","direction":"contraria","accepted":true});
+    let mut unaccepted = body.clone();
+    unaccepted["accepted"] = json!(false);
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", unaccepted)
+            .await
+            .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    for _ in 0..2 {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                body.clone()
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"].as_array().unwrap().len(), 1);
+    assert_eq!(dossier["links"][0]["direction"], "contraria");
+    assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "observacao_descritiva"
+    );
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["context"],
+        "estudo"
+    );
+    let (_, coverage) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(coverage[0]["node_id"], "rdoc-inibicao-resposta");
+    assert_eq!(coverage[0]["contrary"], 1);
+    assert_eq!(coverage[0]["contexts"], json!(["estudo"]));
+    assert_eq!(coverage[0]["methods"], json!(["dpe"]));
+    assert!(coverage[0]["active_revision"].as_bool().unwrap());
+
+    assert_eq!(dossier["links"][0]["observation"]["context"], "estudo");
+    assert_eq!(
+        dossier["judgment"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert!(!dossier.to_string().contains("Marca privada"));
+    let (_, plan) = local(
+        &router,
+        Method::POST,
+        "/api/personal/planning",
+        json!({"minutes":12,"effort":3,"node_id":"rdoc-inibicao-resposta"}),
+    )
+    .await;
+    assert_eq!(plan["focus"]["contrary"], 1);
+    assert_eq!(plan["proposal"]["kind"], "observacao");
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{id}/revoke"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+    let (_, dossier) = local(&router, Method::GET, node, Value::Null).await;
+    assert_eq!(dossier["links"], json!([]));
+    assert_eq!(dossier["available"], json!([]));
+    assert_eq!(dossier["atlas_evidence"]["observations"], json!([]));
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["evidence_links"], json!([]));
+    assert!(export["digital_sources"][0]["mattr20"].is_null());
+}
+
+async fn hmaa_profile(router: &Router) {
+    assert_eq!(
+        local(
+            router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+}
+
+const HMAA: &str = "/api/personal/hmaa";
+const HMAA_ACTION: &str = "/api/personal/hmaa/operate";
+const HMAA_SCOPE: &str = "rdoc-controle-cognitivo";
+
+async fn hmaa_get(router: &Router) -> Value {
+    let (status, body) = local(
+        router,
+        Method::GET,
+        &format!("{HMAA}?scope={HMAA_SCOPE}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    body
+}
+
+async fn hmaa_config(router: &Router, revision: u64, settings: Value) -> StatusCode {
+    local(
+        router,
+        Method::POST,
+        HMAA,
+        json!({"revision":revision,"settings":settings}),
+    )
+    .await
+    .0
+}
+
+async fn hmaa_action(
+    router: &Router,
+    revision: u64,
+    action: &str,
+    task: Option<&str>,
+) -> StatusCode {
+    let mut body = json!({"revision":revision,"action":action});
+    if let Some(task) = task {
+        body["activity"] = json!(task);
+        body["scope"] = json!(HMAA_SCOPE);
+    }
+    local(router, Method::POST, HMAA_ACTION, body).await.0
+}
+
+#[tokio::test]
+async fn hmaa_original_protocols_require_their_area_and_level() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["minutes"] = json!(95);
+    settings["effort"] = json!(10);
+    settings["methods"] = json!(["reflexao", "observacao"]);
+    let protocols = [
+        ("atus-diario-episodios", "diario_episodio_relevante", 1),
+        ("cif-e2-fisico", "observar_condicoes_do_local", 2),
+        ("cif-d7-interacao", "entrevista_sobre_interacao", 3),
+        (
+            "cif-d2-tarefas",
+            "comparar_execucao_com_e_sem_alternancia",
+            4,
+        ),
+        ("cif-e3-apoio", "revisar_evidencias_de_apoio", 5),
+    ];
+    for (revision, (scope, protocol, level)) in protocols.into_iter().enumerate() {
+        settings["level"] = json!(level);
+        settings["focus"] = json!(scope);
+        assert_eq!(
+            hmaa_config(&router, revision as u64, settings.clone()).await,
+            StatusCode::NO_CONTENT
+        );
+        let snapshot = |area| format!("{HMAA}?scope={area}");
+        let (status, focused) = local(&router, Method::GET, &snapshot(scope), Value::Null).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(
+            focused["candidates"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|entry| entry["activity"]["id"] == protocol),
+            "protocolo {protocol} ausente",
+        );
+        assert_eq!(
+            focused["eligibility"]["psychometric_stopping"],
+            "indisponivel_sem_banco_calibrado_e_autorizado"
+        );
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                HMAA_ACTION,
+                json!({"revision":revision + 1,
+                "action":"iniciar","scope":HMAA_SCOPE,"activity":protocol})
+            )
+            .await
+            .0,
+            StatusCode::UNPROCESSABLE_ENTITY,
+        );
+    }
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":5,
+            "action":"iniciar","scope":"cif-e3-apoio","activity":"revisar_evidencias_de_apoio"})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT,
+    );
+    assert_eq!(
+        hmaa_action(&router, 6, "concluir", None).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+}
+
+#[tokio::test]
+async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "reese-coerencia";
+    let target = "reese21-tempo-e-lugar";
+    let protocol = "entrevista_identidade";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    settings["minutes"] = json!(75);
+    settings["effort"] = json!(10);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let (status, snapshot) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 50);
+    assert!(
+        snapshot["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["activity"]["id"] == protocol)
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":1,"action":"iniciar","scope":scope,"activity":protocol})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let diary = "9d7caaeb-fdf8-4b88-aed3-164b9167e4f0";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":diary,"activity_id":"trajetoria","activity_version":"1.0.0","context":"cotidiano",
+               "narrative":"Narrativa sintética de teste com tempo e lugar."})).await.0, StatusCode::OK);
+    let mut ids = Vec::new();
+    for node in ["reese21-ordem-relato", target] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({"node_id":node,"node_version":1,"method":"caderno","source_id":diary,
+                   "direction":"relacionada","accepted":true})
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        let (_, dossier) = local(
+            &router,
+            Method::GET,
+            &format!("/api/personal/evidence/{node}"),
+            Value::Null,
+        )
+        .await;
+        assert!(dossier["study"]["indicators"][0]["guide"]["window"].is_string());
+        ids.push(dossier["links"][0]["id"].clone());
+    }
+    let (_, current) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        current["running"]["evidence_options"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(current["running"]["evidence_options"][0]["node"], target);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":2,"action":"concluir","evidence_id":ids[0]})
+        )
+        .await
+        .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"revision":2,"action":"concluir","evidence_id":ids[1]})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert!(
+        report["report"]["reused"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|receipt| receipt["activity"]["id"] == protocol)
+    );
+    let (_, asie) = local(
+        &router,
+        Method::POST,
+        "/api/personal/planning",
+        json!({"minutes":12,"effort":3,"node_id":"reese21-contexto"}),
+    )
+    .await;
+    assert_eq!(asie["candidate_indicators"][0]["id"], target);
+    assert!(asie["expected_information_gain"].is_null());
+    let unlink = format!("/api/personal/evidence/links/{}", ids[1].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &unlink, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(
+        &router,
+        Method::GET,
+        &format!("{HMAA}?scope={scope}"),
+        Value::Null,
+    )
+    .await;
+    assert!(
+        !report["report"]["reused"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|receipt| receipt["activity"]["id"] == protocol)
+    );
+}
+
+#[tokio::test]
+async fn hmaa_composes_a_budgeted_plan_with_inheritance_progression_and_participant_control() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    hmaa_profile(&router).await;
+    let initial = hmaa_get(&router).await;
+    assert_eq!(initial["levels"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        initial["scopes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|item| item["kind"] == "macrodominio")
+            .count(),
+        50
+    );
+    assert_eq!(initial["stop_reason"], "salve_configuracao");
+    let mut settings = initial["settings"].clone();
+    settings["overrides"] = json!({"macro-19":0,(HMAA_SCOPE):5});
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["report"]["level"], 0);
+    settings["focus"] = json!(HMAA_SCOPE);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["overrides"] = json!({});
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        hmaa_action(&router, 2, "iniciar", Some("hexaco-pi-r")).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        hmaa_action(&router, 2, "iniciar", Some("delimitar_objetivo")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "pausar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 4, "concluir", None).await,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        hmaa_action(&router, 4, "retomar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 5, "concluir", None).await,
+        StatusCode::NO_CONTENT
+    );
+    settings["level"] = json!(5);
+    settings["minutes"] = json!(65);
+    settings["effort"] = json!(9);
+    assert_eq!(
+        hmaa_config(&router, 6, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let upgraded = hmaa_get(&router).await;
+    assert_eq!(upgraded["report"]["sections"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        upgraded["report"]["reused"][0]["activity"]["id"],
+        "delimitar_objetivo"
+    );
+    let activities = upgraded["candidates"].as_array().unwrap();
+    assert!(
+        activities
+            .iter()
+            .any(|item| item["activity"]["id"] == "auditar_elegibilidade")
+    );
+    assert!(
+        activities
+            .iter()
+            .all(|item| item["activity"]["id"] != "delimitar_objetivo")
+    );
+    for (field, remaining) in [
+        ("minutes", "remaining_minutes"),
+        ("effort", "remaining_effort"),
+    ] {
+        assert!(
+            activities
+                .iter()
+                .map(|item| item["activity"][field].as_u64().unwrap())
+                .sum::<u64>()
+                <= upgraded["budget"][remaining].as_u64().unwrap()
+        );
+    }
+    assert_eq!(upgraded["eligibility"]["instruments_allowed"], 0);
+    assert!(upgraded["eligibility"]["expected_information_gain"].is_null());
+    assert_eq!(
+        hmaa_action(&router, 7, "recusar", Some("estudar_precisao")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(
+        hmaa_get(&router).await["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|item| item["activity"]["id"] != "estudar_precisao")
+    );
+    assert_eq!(
+        hmaa_action(&router, 8, "interromper", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
+    assert_eq!(
+        hmaa_action(&router, 9, "retomar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    settings["objective"] = json!("Objetivo alternativo sintético");
+    settings["fatigue"] = json!(3);
+    assert_eq!(
+        hmaa_config(&router, 10, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let revised = hmaa_get(&router).await;
+    assert_eq!(revised["stop_reason"], "fadiga_alta");
+    assert_eq!(revised["report"]["reused"], json!([]));
+    settings["fatigue"] = json!(0);
+    settings["minutes"] = json!(5);
+    assert_eq!(
+        hmaa_config(&router, 11, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_get(&router).await["stop_reason"],
+        "orcamento_insuficiente"
+    );
+}
+
+#[tokio::test]
+async fn hmaa_contextual_reuse_checks_live_evidence_and_preserves_local_deletion() {
+    let root = private_test_root();
+    let db = Arc::new(Mutex::new(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+    ));
+    let router = router(
+        db.clone(),
+        Origin::parse(None, 3000).unwrap(),
+        root.path().join("web"),
+        Access::fixture(false),
+    );
+    hmaa_profile(&router).await;
+    let id = "ea51d1cf-d4ed-4fa4-bf1a-dff695599733";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Contexto sintético exclusivo do teste."}});
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", digital)
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    let body = json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"source_id":id,
+        "method":"dpe","direction":"contraria","accepted":true});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", body)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["focus"] = json!(HMAA_SCOPE);
+    settings["level"] = json!(4);
+    settings["purpose"] = json!("acompanhar");
+    settings["minutes"] = json!(60);
+    settings["effort"] = json!(9);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let running = hmaa_get(&router).await;
+    let link_id = running["running"]["evidence_options"][0]["id"].clone();
+    assert!(link_id.is_string());
+    assert_eq!(
+        hmaa_action(&router, 2, "concluir", None).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":2,"evidence_id":link_id})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let report = hmaa_get(&router).await["report"].clone();
+    assert_eq!(report["observed_nodes"], 1);
+    assert_eq!(report["timing"]["contrary"], 1);
+    assert_eq!(report["provenance"][0]["link_id"], link_id);
+    assert_eq!(report["reused"][0]["evidence_id"], link_id);
+    assert!(!report.to_string().contains("Contexto sintético"));
+    db.lock().unwrap().set_completed_assessment_age(31);
+    assert_eq!(hmaa_get(&router).await["report"]["reused"], json!([]));
+    db.lock().unwrap().set_completed_assessment_age(0);
+    assert_eq!(
+        hmaa_get(&router).await["report"]["reused"][0]["evidence_id"],
+        link_id
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{id}/revoke"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let revoked = hmaa_get(&router).await;
+    assert_eq!(revoked["report"]["observed_nodes"], 0);
+    assert_eq!(revoked["report"]["reused"], json!([]));
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["schema_version"], "1.15.0");
+    assert!(
+        !export["assessment"]
+            .to_string()
+            .contains(link_id.as_str().unwrap())
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+    hmaa_profile(&router).await;
+    assert_eq!(
+        hmaa_get(&router).await["status"],
+        "consentimento_atualizado"
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "pausar", None).await,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(
+        export["assessment"],
+        json!({"plan":null,"events":[],"sessions":[],"drafts":[]})
+    );
+}
+
+#[tokio::test]
+async fn hmaa_keeps_methods_and_session_time_independent_from_depth_across_restart() {
+    let root = private_test_root();
+    let mut router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let legacy = json!({"level":1,"overrides":{},"minutes":40,"effort":9,
+                        "fatigue":0,"purpose":"explorar","focus":HMAA_SCOPE});
+    assert_eq!(
+        hmaa_config(&router, 0, legacy).await,
+        StatusCode::NO_CONTENT
+    );
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    assert_eq!(
+        settings["methods"],
+        json!(["reflexao", "observacao", "estudo"])
+    );
+    assert_eq!(settings["temporality"]["mode"], "pontual");
+    settings["methods"] = json!(["estudo"]);
+    settings["session_minutes"] = json!(12);
+    settings["utc_offset_minutes"] = json!(841);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["utc_offset_minutes"] = json!(-180);
+    assert!(settings["time_zone"].is_null());
+    settings["time_zone"] = json!("America/Desconhecida");
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["time_zone"] = json!("America/Sao_Paulo");
+    assert!(settings["target_standard_error"].is_null());
+    assert!(settings["max_questions"].is_null());
+    settings["max_questions"] = json!(301);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["max_questions"] = json!(24);
+    settings["target_standard_error"] = json!(0.08);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["target_standard_error"] = json!(0.4);
+    assert_eq!(
+        hmaa_config(&router, 1, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let saved = hmaa_get(&router).await;
+    assert_eq!(saved["settings"]["target_standard_error"], json!(0.4));
+    assert_eq!(saved["settings"]["max_questions"], json!(24));
+    assert_eq!(
+        saved["eligibility"]["psychometric_stopping"],
+        "indisponivel_sem_banco_calibrado_e_autorizado"
+    );
+    assert_eq!(saved["candidates"], json!([]));
+    assert_eq!(
+        hmaa_action(&router, 2, "iniciar", Some("delimitar_objetivo")).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        hmaa_action(&router, 2, "nova_sessao", None).await,
+        StatusCode::CONFLICT
+    );
+    settings["level"] = json!(4);
+    assert_eq!(
+        hmaa_config(&router, 2, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["estimated_minutes"], 10);
+    assert_eq!(
+        hmaa_action(&router, 3, "iniciar", Some("estudar_precisao")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 4, "nova_sessao", None).await,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"actual_minutes":14})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let spent = hmaa_get(&router).await;
+    assert_eq!(spent["budget"]["measured_activities"], 1);
+    assert_eq!(spent["budget"]["measured_estimate_minutes"], 10);
+    assert_eq!(spent["budget"]["measured_actual_minutes"], 14);
+    assert_eq!(spent["budget"]["remaining_session_minutes"], 0);
+    assert_eq!(spent["budget"]["remaining_daily_minutes"], 26);
+    assert_eq!(spent["budget"]["remaining_effort"], 7);
+    assert_eq!(spent["stop_reason"], "orcamento_insuficiente");
+    assert_eq!(
+        hmaa_action(&router, 5, "nova_sessao", None).await,
+        StatusCode::NO_CONTENT
+    );
+    drop(router);
+    router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let restored = hmaa_get(&router).await;
+    assert_eq!(restored["settings"], settings);
+    assert_eq!(restored["session"]["revision"], 6);
+    assert_eq!(restored["budget"]["remaining_session_minutes"], 12);
+    assert_eq!(restored["budget"]["remaining_daily_minutes"], 26);
+    assert_eq!(restored["budget"]["remaining_effort"], 7);
+    assert_eq!(restored["estimated_minutes"], 12);
+    assert_eq!(
+        restored["candidates"][0]["activity"]["id"],
+        "revisar_temporalidade"
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["assessment"]["sessions"][0]["revision"], 6);
+    assert_eq!(
+        local(&router, Method::DELETE, "/api/personal", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(export["assessment"]["sessions"], json!([]));
+}
+
+async fn hmaa_link_digital(router: &Router, id: &str, context: &str) -> Value {
+    assert_eq!(local(router, Method::POST, "/api/dpe/import",
+        json!({"id":id,"context":context,"channel":"texto_colado","accepted":true,"consent_version":"1.0.0",
+               "content":{"kind":"texto","text":"Observação longitudinal sintética."}})).await.0, StatusCode::CREATED);
+    assert_eq!(local(router, Method::POST, "/api/personal/evidence",
+        json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"dpe","source_id":id,
+               "direction":"relacionada","accepted":true})).await.0, StatusCode::NO_CONTENT);
+    let (status, dossier) = local(
+        router,
+        Method::GET,
+        "/api/personal/evidence/rdoc-inibicao-resposta",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    dossier["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] == id)
+        .unwrap()["id"]
+        .clone()
+}
+
+#[tokio::test]
+async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenance() {
+    let root = private_test_root();
+    let db = Arc::new(Mutex::new(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+    ));
+    let router = router(
+        db.clone(),
+        Origin::parse(None, 3000).unwrap(),
+        root.path().join("web"),
+        Access::fixture(false),
+    );
+    hmaa_profile(&router).await;
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["focus"] = json!(HMAA_SCOPE);
+    settings["level"] = json!(2);
+    settings["methods"] = json!(["observacao"]);
+    settings["minutes"] = json!(30);
+    settings["effort"] = json!(6);
+    settings["context"] = json!("estudo");
+    settings["temporality"] = json!({"mode":"longitudinal","interval_days":0});
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["temporality"]["interval_days"] = json!(7);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let initial = "15a9e737-fd14-43fb-b1aa-2ff924bd70cb";
+    let baseline = hmaa_link_digital(&router, initial, "estudo").await;
+    db.lock().unwrap().set_assessment_source_age(initial, 8);
+    assert_eq!(
+        hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":2,"evidence_id":baseline})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let next = hmaa_link_digital(&router, "930cb800-b85e-4317-9cfb-aab1548b36d4", "estudo").await;
+    let wrong =
+        hmaa_link_digital(&router, "21c2cd03-8f6e-4366-ab22-b6ef06f42f97", "trabalho").await;
+    let pending = hmaa_get(&router).await;
+    assert_eq!(pending["report"]["follow_up_wait_days"], 7);
+    assert_eq!(pending["candidates"], json!([]));
+    db.lock().unwrap().set_completed_assessment_age(7);
+    let ready = hmaa_get(&router).await;
+    assert_eq!(ready["report"]["follow_up_wait_days"], 0);
+    assert!(
+        ready["candidates"][0]["reasons"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("retorno_longitudinal"))
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let options = hmaa_get(&router).await["running"]["evidence_options"].clone();
+    assert_eq!(options.as_array().unwrap().len(), 1);
+    assert_eq!(options[0]["id"], next);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"evidence_id":wrong})
+        )
+        .await
+        .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"evidence_id":next})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["report"]["follow_up_wait_days"], 7);
+}
+
+#[tokio::test]
+async fn hmaa_only_allows_different_context_or_method_with_separate_live_links() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let study = hmaa_link_digital(&router, "e85f7484-c143-4bc3-82de-ea2563687776", "estudo").await;
+    let work = hmaa_link_digital(&router, "39824873-d697-4b1d-bbbb-ce64f367eb45", "trabalho").await;
+    let diary_id = "9d7caaeb-fdf8-4b88-aed3-164b9167e4f0";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":diary_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"trabalho",
+               "narrative":"Contexto de trabalho inteiramente sintético."})).await.0, StatusCode::OK);
+    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+        json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":diary_id,
+               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/rdoc-inibicao-resposta",
+        Value::Null,
+    )
+    .await;
+    let diary = dossier["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] == diary_id)
+        .unwrap()["id"]
+        .clone();
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(4);
+    settings["methods"] = json!(["observacao"]);
+    settings["focus"] = json!(HMAA_SCOPE);
+    settings["minutes"] = json!(60);
+    settings["effort"] = json!(10);
+    settings["temporality"] = json!({"mode":"transcontextual"});
+    settings["context"] = json!("estudo");
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    settings["context"] = Value::Null;
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":2,"evidence_id":study})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 3, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let options = hmaa_get(&router).await["running"]["evidence_options"].clone();
+    assert_eq!(options.as_array().unwrap().len(), 1);
+    assert_eq!(options[0]["id"], work);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":4,"evidence_id":work})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
+
+    settings["temporality"] = json!({"mode":"multimetodo"});
+    assert_eq!(
+        hmaa_config(&router, 5, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&router, 6, "iniciar", Some("registrar_contexto")).await,
+        StatusCode::NO_CONTENT
+    );
+    let options = hmaa_get(&router).await["running"]["evidence_options"].clone();
+    assert_eq!(options.as_array().unwrap().len(), 1);
+    assert_eq!(options[0]["id"], diary);
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            HMAA_ACTION,
+            json!({"action":"concluir","revision":7,"evidence_id":diary})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let report = hmaa_get(&router).await["report"].clone();
+    assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
+    assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
+    assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
+    assert!(report.get("score").is_none());
+}
+
+#[tokio::test]
+async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respects_revocation() {
+    let root = private_test_root();
+    let router = || {
+        app(
+            Store::open(&root.path().join("data"), &key()).unwrap(),
+            &root,
+        )
+    };
+    let initial = router();
+    hmaa_profile(&initial).await;
+    let scope = "reese-coerencia";
+    let activity = "entrevista_identidade";
+    let configure = |mut settings: Value| {
+        settings["level"] = json!(3);
+        settings["focus"] = json!(scope);
+        settings["minutes"] = json!(95);
+        settings["effort"] = json!(10);
+        settings
+    };
+    assert_eq!(
+        hmaa_config(
+            &initial,
+            0,
+            configure(hmaa_get(&initial).await["settings"].clone())
+        )
+        .await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |state: Router, body: Value| async move {
+        local(&state, Method::POST, HMAA_ACTION, body).await.0
+    };
+    let start = |revision| json!({"revision": revision,"action":"iniciar","scope":scope,"activity":activity});
+    let save = |revision, answers, accepted| {
+        json!({
+            "revision":revision,"action":"salvar_roteiro","context":"cotidiano","answers":answers,"accepted":accepted
+        })
+    };
+    let finish = |revision| json!({"revision":revision,"action":"concluir_roteiro","accepted":true,"actual_minutes":9});
+    let one = json!({"etapa-1":"Registro sintético de um episódio."});
+    let complete = json!({"etapa-1":"Registro sintético de um episódio.",
+        "etapa-2":"A ação sintética ocorreu no segundo momento.","etapa-3":"Interpretação sintética declarada."});
+
+    assert_eq!(
+        post(initial.clone(), start(1)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(initial.clone(), save(2, one.clone(), false)).await,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        post(
+            initial.clone(),
+            save(2, json!({"etapa-temporaria":"A"}), true)
+        )
+        .await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        post(initial.clone(), save(2, one.clone(), true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(initial.clone(), finish(3)).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        hmaa_action(&initial, 3, "pausar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    drop(initial);
+
+    let app = router();
+    let state = hmaa_get(&app).await;
+    assert_eq!(state["running"]["draft"]["answers"], one);
+    assert_eq!(state["status"], "pausado");
+    assert_ne!(
+        post(app.clone(), save(4, complete.clone(), true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_action(&app, 4, "retomar", None).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(app.clone(), save(5, complete.clone(), true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(post(app.clone(), finish(6)).await, StatusCode::NO_CONTENT);
+
+    let route = "/api/personal/evidence/reese21-tempo-e-lugar";
+    let (_, dossier) = local(&app, Method::GET, route, Value::Null).await;
+    assert!(
+        dossier["graph"]["coverage"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("observada"))
+    );
+    let edges = dossier["graph"]["edges"].as_array().unwrap();
+    assert!(
+        edges
+            .iter()
+            .any(|edge| edge["relation"] == "protocolo_observa")
+    );
+    assert!(edges.iter().any(|edge| edge["relation"] == "inconclusiva"));
+    assert!(edges.iter().all(|edge| {
+        dossier["graph"]["nodes"]
+            .get(edge["from"].as_str().unwrap())
+            .is_some()
+            && dossier["graph"]["nodes"]
+                .get(edge["to"].as_str().unwrap())
+                .is_some()
+    }));
+    assert!(!dossier.to_string().contains("A ação sintética"));
+    assert_eq!(dossier["links"][0]["observation"]["evidence"], activity);
+    let evidence_id = dossier["links"][0]["id"].as_str().unwrap();
+    let (_, exported) = local(&app, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(exported["assessment"]["drafts"], json!([]));
+    assert!(exported.to_string().contains("A ação sintética"));
+    assert_eq!(
+        local(
+            &app,
+            Method::DELETE,
+            &format!("/api/personal/evidence/links/{evidence_id}"),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let mut settings = configure(hmaa_get(&app).await["settings"].clone());
+    settings["level"] = json!(4);
+    assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(app.clone(), start(8)).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(app.clone(), save(9, complete, true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&app, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, exported) = local(&app, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(exported["assessment"]["drafts"], json!([]));
+    assert_eq!(
+        local(&app, Method::GET, route, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[test]
+fn database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_drafts() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let root = private_test_root();
+    let directory = root.path().join("v10");
+    create_private_directory(&directory).unwrap();
+    let path = directory.join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let old = rusqlite::Connection::open(&path).unwrap();
+    old.pragma_update(None, "key", key()).unwrap();
+    for migration in &crate::storage::MIGRATIONS[..10] {
+        old.execute_batch(migration).unwrap();
+    }
+    old.execute(
+        "INSERT INTO personal_profile(id,alias,consent_version,accepted_at) VALUES (1,'Sintético','1.0.0','2026-01-01T12:00:00Z')",
+        [],
+    )
+    .unwrap();
+    old.execute(
+        "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,consent_version,consent_accepted_at,narrative)
+         SELECT 'sintetico',id,'diario','1.0.0',consent_version,accepted_at,'Apenas sintético.' FROM personal_profile",
+        [],
+    ).unwrap();
+    old.pragma_update(None, "user_version", 10).unwrap();
+    drop(old);
+
+    assert_eq!(Store::check(&directory, &key()).unwrap(), 10);
+    let mut store = Store::open(&directory, &key()).unwrap();
+    let notebook = serde_json::to_value(store.notebook().unwrap()).unwrap();
+    assert_eq!(notebook["entries"][0]["narrative"], "Apenas sintético.");
+    assert_eq!(
+        notebook["entries"][0]["protocol_guide_version"],
+        Value::Null
+    );
+    let exported = serde_json::to_value(store.export().unwrap()).unwrap();
+    assert_eq!(exported["assessment"]["drafts"], json!([]));
+    drop(store);
+    assert_eq!(Store::check(&directory, &key()).unwrap(), 11);
+}
+
+#[tokio::test]
+async fn original_experiment_requires_complete_typed_observations_and_erases_local_evidence() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!("rdoc23-espacial");
+    assert_eq!(
+        hmaa_config(&router, 0, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body: Value| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar",
+        "scope":"rdoc23-espacial","activity":"retencao_espacial_original"}))
+        .await,
+        StatusCode::NO_CONTENT
+    );
+    let trial = json!({"target":[0,1,2],"choice":[0,2,1],"presentation_ms":1960,"input":"teclado"});
+    let save = |revision, trials, accepted| {
+        json!({
+            "revision":revision,"action":"salvar_experimento","context":"estudo","accepted":accepted,
+            "observation":{"device":"computador","duration_ms":8000,"interruptions":1,
+            "block":{"kind":"memoria_espacial","trials":trials}}
+        })
+    };
+    let finish =
+        |revision| json!({"revision":revision,"action":"concluir_roteiro","accepted":true});
+    assert_eq!(
+        post(save(2, vec![trial.clone()], false)).await,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        post(save(2, vec![trial.clone()], true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(post(finish(3)).await, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(
+        post(save(3, vec![trial; 4], true)).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(post(finish(4)).await, StatusCode::NO_CONTENT);
+
+    let route = "/api/personal/evidence/hirs23-memoria-ordem";
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["links"][0]["direction"], "inconclusiva");
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+    assert!(!dossier.to_string().contains("presentation_ms"));
+    let (_, exported) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entry = &exported["personal_research"]["entries"][0];
+    assert_eq!(entry["experiment"]["summary"]["exact"], 4);
+    assert_eq!(entry["experiment"]["summary"]["misplaced"], 8);
+    assert_eq!(entry["experiment"]["draft"]["interruptions"], 1);
+    assert_eq!(exported["assessment"]["drafts"], json!([]));
+    let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+
+    settings["level"] = json!(4);
+    assert_eq!(
+        hmaa_config(&router, 5, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, snapshot) = local(
+        &router,
+        Method::GET,
+        "/api/personal/hmaa?scope=rdoc23-espacial",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        snapshot["report"]["reused"][0]["activity"]["id"],
+        "retencao_espacial_original"
+    );
+    assert_eq!(
+        local(&router, Method::DELETE, &entry_route, Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["links"], json!([]));
+    settings["temporality"] = json!({"mode":"multimetodo"});
+    assert_eq!(
+        hmaa_config(&router, 6, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, snapshot) = local(
+        &router,
+        Method::GET,
+        "/api/personal/hmaa?scope=rdoc23-espacial",
+        Value::Null,
+    )
+    .await;
+    assert!(
+        !snapshot["candidates"]
+            .to_string()
+            .contains("retencao_espacial_original")
+    );
+}

@@ -1,0 +1,4 @@
+title = "HIRS Ultra secret scanning"
+
+[extend]
+useDefault = true
