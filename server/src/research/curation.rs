@@ -218,7 +218,7 @@ mod tests {
 
     #[test]
     fn every_public_candidate_requires_review_and_no_agent_enables_application() {
-        assert_eq!(REVIEW.records.len(), 18);
+        assert_eq!(REVIEW.records.len(), 25);
         assert!(REVIEW.records.iter().all(|item| item.dossier.is_some()));
         assert!(
             REVIEW

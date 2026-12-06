@@ -36,6 +36,47 @@ class CatalogTest(unittest.TestCase):
             for endpoint in (relation["from"], relation["to"]):
                 self.assertIn((endpoint["id"], endpoint["version"]), nodes)
 
+    def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
+        protocols = read("catalog/hmaa-protocols.json")["activities"]
+        ontology = read("catalog/ontology.json")
+        nodes = {n["id"]: n for n in ontology["nodes"]}
+        parents = {}
+        for edge in ontology["relations"]:
+            if edge["predicate"] in {"parte_de", "operacionaliza"}:
+                parents.setdefault(edge["from"]["id"], set()).add(edge["to"]["id"])
+
+        def contains(scope, current):
+            return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
+
+        self.assertEqual(len({row["id"] for row in protocols}), 38)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 22)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
+        for level in range(1, 6):
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 7, 2: 9, 3: 8, 4: 7, 5: 7}[level])
+        for row in protocols:
+            self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
+            self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
+            protocol = row["protocol"]
+            self.assertEqual(nodes[protocol["atlas_node"]]["kind"], "indicador")
+            self.assertTrue(contains(row["scope"], protocol["atlas_node"]), row["id"])
+            self.assertTrue(all(protocol[k].strip() for k in ("purpose", "completion", "limitation", "consent")))
+            guide = protocol["execution"]
+            self.assertTrue(guide["reason"].strip())
+            self.assertEqual(guide["version"], "1.0.0")
+            if guide["mode"] == "orientado":
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
+                self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
+            elif guide["mode"] == "experimento":
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual"})
+                self.assertTrue(protocol["require_diary"])
+                self.assertEqual(guide["steps"], [])
+            else:
+                self.assertEqual(guide["mode"], "externo")
+                self.assertEqual(guide["steps"], [])
+            if protocol.get("require_diary"):
+                self.assertTrue(row["needs_observation"])
+
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")
         survey = read("catalog/questionnaire.json")

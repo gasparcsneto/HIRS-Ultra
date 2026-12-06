@@ -1,7 +1,16 @@
 import { useState } from 'react'
 import { api } from './api'
 
+type Diffusion = { drift: number; half_boundary: number; nondecision_seconds: number }
 interface Report {
+  cognitive_processes: {
+    diffusion: { seed: number; generated: Diffusion; estimated: Diffusion | null; training: { observations: number }
+      held_out: number; predictive_interval_90_coverage: number | null; time_crps_seconds: number | null; empirical_train_crps_seconds: number; abstention: string | null }[]
+    detection: { seed: number; generated: { d_prime: number; criterion: number }; estimate: { d_prime: number; criterion: number } | null
+      train_per_condition: number[]; held_out_brier: number | null; pooled_brier: number }[]
+    learning: { seed: number; generated_alpha: number; fitted_alpha: number | null; coarse_grid_alpha: number | null
+      delta_log_loss: number | null; stationary_bayes_log_loss: number; constant_log_loss: number }[]
+  }
   items: number
   train: number
   holdout: number
@@ -61,6 +70,36 @@ export function PsychometricLab() {
           <dt>Log da razão de chances · controle e DIF inserido</dt><dd>{show(trial.log_odds_control)} e {show(trial.log_odds_shifted)}</dd>
         </dl>
       </details>)}
+      <h3>Processos cognitivos em dados sintéticos</h3>
+      <details>
+        <summary>Difusão para duas escolhas</summary>
+        <p>Modelo com início centrado e escala de ruído fixa. As distribuições são comparadas por CRPS em segundos. Valores menores indicam melhor previsão.</p>
+        <ul>{report.cognitive_processes.diffusion.map((row) => <li key={row.seed + ':' + row.generated.drift}>
+          Semente {row.seed} · {row.training.observations} no treino · {row.held_out} na avaliação · Deriva gerada {show(row.generated.drift)} ·
+          {row.estimated ? ` Deriva ${show(row.estimated.drift)} · Semilimiar ${show(row.estimated.half_boundary)} · Tempo não decisório ${show(row.estimated.nondecision_seconds)} s`
+            : ' Abstenção · ' + row.abstention?.replaceAll('_', ' ')}
+          {' · CRPS do modelo '}{show(row.time_crps_seconds)}{' · CRPS da distribuição empírica do treino '}{show(row.empirical_train_crps_seconds)}
+          {' · Cobertura nominal de 90% '}{row.predictive_interval_90_coverage === null ? 'indisponível' : show(100 * row.predictive_interval_90_coverage) + '%'}
+        </li>)}</ul>
+      </details>
+      <details>
+        <summary>Modelo de detecção de sinal</summary>
+        <p>As duas condições do simulador têm variância igual. A referência combina todas as respostas afirmativas.</p>
+        <ul>{report.cognitive_processes.detection.map((row) => <li key={row.seed + ':' + row.train_per_condition.join(':')}>
+          Semente {row.seed} · Treino {row.train_per_condition.join(' / ')} ·
+          {row.estimate ? ` d′ ${show(row.estimate.d_prime)} · Critério ${show(row.estimate.criterion)}` : ' Abstenção por falta de suporte'}
+          {' · Brier do modelo '}{show(row.held_out_brier)}{' · Brier agregado '}{show(row.pooled_brier)}
+        </li>)}</ul>
+      </details>
+      <details>
+        <summary>Modelo de aprendizagem por erro de previsão</summary>
+        <p>O ajuste termina antes da avaliação temporal. Cada previsão usa apenas o retorno das etapas anteriores.</p>
+        <ul>{report.cognitive_processes.learning.map((row) => <li key={row.seed + ':' + row.generated_alpha}>
+          Semente {row.seed} · Taxa gerada {show(row.generated_alpha)} · Taxa estimada {show(row.fitted_alpha)} ·
+          Grade grossa {show(row.coarse_grid_alpha)} · Perda logarítmica do ajuste {show(row.delta_log_loss)} ·
+          Referência beta estacionária {show(row.stationary_bayes_log_loss)} · Referência constante {show(row.constant_log_loss)}
+        </li>)}</ul>
+      </details>
       <p>O banco sintético sem variação gerou abstenção por falta de suporte.</p>
       <details>
         <summary>Ômega padronizado em itens contínuos sintéticos</summary>

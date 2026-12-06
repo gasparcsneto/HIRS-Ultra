@@ -486,11 +486,13 @@ pub struct Report {
     mirt: Vec<MirtTrial>,
     factorial: factor::FactorTrial,
     metric_comparison: Vec<factor::GroupComparison>,
+    structural: Vec<factor::StructuralTrial>,
     cat: Vec<precision::Scenario>,
+    design_feasibility: Vec<super::feasibility::Case>,
 }
 
 pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
-    version: "1.1.0",
+    version: "1.5.0",
     evidence: "simulacao_exclusiva",
     train: TRAIN,
     holdout: HOLDOUT,
@@ -498,7 +500,9 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| Report {
     mirt: [37, 91].map(trial).into(),
     factorial: factor::trial(),
     metric_comparison: factor::compare_measurement(),
+    structural: factor::structural_trials(),
     cat: precision::scenarios(),
+    design_feasibility: super::feasibility::cases(),
 });
 
 #[cfg(test)]

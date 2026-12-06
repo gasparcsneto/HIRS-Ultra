@@ -17,6 +17,29 @@ pub static CURRICULUM: LazyLock<Value> = LazyLock::new(|| {
 pub static ONTOLOGY: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/ontology.json")).expect("ontologia inválida")
 });
+pub static SCIENTIFIC_CLASSES: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../catalog/ontology-scientific-classes.json"
+    ))
+    .expect("classes do Atlas inválidas")
+});
+
+pub fn scientific_class(id: &str, revision: i64) -> Option<&'static Value> {
+    SCIENTIFIC_CLASSES["nodes"]
+        .get(id)
+        .filter(|node| node["revision"] == revision)
+}
+
+pub static OBSERVATION_GUIDES: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../catalog/ontology-observation-guides.json"
+    ))
+    .expect("guias de observação inválidos")
+});
+pub static INSTRUMENT_LINEAGE: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../catalog/skae-lineage.json"))
+        .expect("linhagem instrumental inválida")
+});
 pub static SKAE: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../catalog/skae-instruments.json"))
         .expect("catálogo SKAE inválido")

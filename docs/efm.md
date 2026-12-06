@@ -125,3 +125,13 @@ O preflight detectou vínculos do ATQ do tipo subdomínio onde
 SIRE exige construtos medidos. O catálogo agora vincula as treze
 subescalas como construtos e preserva os quatro grupos do ATQ como
 subdomínios. A asserção original de integridade foi mantida.
+
+## Verificações da expansão científica e operacional
+
+A suíte passou a conferir a integridade dos indicadores de cada
+protocolo HMAA e a linhagem bibliográfica. A verificação HTTP
+inicial usou a rota de leitura do dossiê para tentar desvincular
+um registro. A resposta 405 expôs o erro do teste. A versão
+corrigida usa a rota própria de exclusão do vínculo e exige que
+a conclusão fique indisponível para reutilização. A aplicação
+continua rejeitando o uso de um indicador diferente no recibo.

@@ -233,6 +233,7 @@ async fn foundation() -> Json<Value> {
         "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
         "registry": &*catalog::REGISTRY,
         "ontology": &*catalog::ONTOLOGY,
+        "scientific_coverage": &*crate::research::hmaa::SCIENTIFIC_COVERAGE,
         "skae": &*catalog::SKAE,
         "skae_ota": &*catalog::SKAE_OTA,
         "skae_expansion": &*catalog::SKAE_EXPANSION,

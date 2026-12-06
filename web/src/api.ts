@@ -17,6 +17,11 @@ export interface Foundation {
     examples: { id: string; edition: string; reason: string }[]
     pilot_requirements: string[]
   }
+  scientific_coverage: {
+    version: string; ontology_release: string; labels: Record<string, string>
+    all: Record<string, { catalogued: number; operationalized: number }>
+    macros: Record<string, Record<string, { catalogued: number; operationalized: number }>>
+  }
   ontology: {
     release: string
     nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string }[]

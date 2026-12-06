@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from './api'
+import { AdaptiveContrasts, AdaptiveTradeoffs, type AdaptiveContrast, type Tradeoffs } from './adaptive-contrasts'
 
 type Pair = [number, number]
 type FactorFit = { model: string; loadings: Pair[] | null; factor_correlation: number | null; rotation_degrees: number | null; holdout_residual: number | null; abstention: string | null }
@@ -13,11 +14,21 @@ type MirtFit = {
 type Metrics = { people: number; mean_items: number; bias: Pair; rmse: Pair; coverage90: Pair; joint_bonferroni: number; mean_sd: Pair }
 type Policy = {
   policy: string; all: Metrics; central: Metrics | null; tails: Metrics | null
-  precision_stops: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
+  precision_stops: number; shadow_infeasible: number; mean_excluded_items: number; max_item_exposure: number; content_coverage: number; coverage_mc_se: Pair; posterior_heavy_component: number | null
 }
-type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[] }
+type Scenario = { seed: number; distribution: string; bank: string; points_per_axis: number; target_sd_each_axis: number; strategies: Policy[]; paired: AdaptiveContrast[]; tradeoffs: Tradeoffs }
 type GroupComparison = { seed: number; simulated_loading_shift: number; pooled_holdout_residual: Pair | null; separate_holdout_residual: Pair | null; estimated_loading_shift: number | null; abstention: string | null }
-type Report = { mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; cat: Scenario[] }
+type StructuralTrial = {
+  seed: number; simulated_direct_path: number
+  fit: { paths: [number, number, number]; chain_holdout_rmse: number; direct_holdout_rmse: number } | null
+  abstention: string | null
+}
+type Feasibility = { seed: number; design: string; cohort: number; cap_per_item: number; bank_per_axis: Pair;
+  curve: { items: number; capacity_needed_per_axis: number; exposure_capacity_per_axis: Pair; content_possible: boolean
+    exposure_content_possible: boolean; local_information: { theta: number; fisher_target_possible: boolean; information_by_axis: Pair | null }[]
+    strategies: { policy: string; completed: number; incomplete: number; marginal_coverage: Pair | null; rmse: Pair | null
+      tail_coverage: number | null; tail_axes: number; maximum_exposure: number }[] }[] }
+type Report = { design_feasibility: Feasibility[]; mirt: { seed: number; calibration: MirtFit | null; abstention: string | null }[]; factorial: { models: FactorFit[] }; metric_comparison: GroupComparison[]; structural: StructuralTrial[]; cat: Scenario[] }
 
 const format = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
@@ -26,6 +37,7 @@ const strategies: Record<string, string> = {
   variance: 'Redução de variância', information: 'Ganho esperado de informação',
   variance_robust: 'Redução de variância com prior robusto',
   variance_robust_randomesque: 'Prior robusto e seleção entre os três melhores',
+  shadow: 'Forma sombra com admissão probabilística',
 }
 const factors: Record<string, string> = {
   efa_eixos_principais_varimax: 'EFA de eixos principais com Varimax',
@@ -35,7 +47,7 @@ const factors: Record<string, string> = {
 const scenarios: Record<string, string> = {
   normal_correlacionada: 'Normal correlacionada', caudas_ampliadas: 'Caudas ampliadas', media_deslocada: 'Média deslocada',
 }
-const banks: Record<string, string> = { centrado: "centrado", distribuido: "distribuído", baixa_discriminacao: "de baixa discriminação" }
+const banks: Record<string, string> = { centrado: "centrado", distribuido: "distribuído", baixa_discriminacao: "de baixa discriminação", banco_heterogeneo: "heterogêneo" }
 const pair = (values: Pair, fmt = format) => values.map(fmt.format).join(' / ')
 const value = (estimate: number | null) => estimate === null ? 'Indisponível' : format.format(estimate)
 
@@ -43,6 +55,37 @@ function MetricsLine({ name, metrics }: { name: string; metrics: Metrics }) {
   return <p><strong>{name}</strong> · {metrics.people} pessoas simuladas · {format.format(metrics.mean_items)} itens em média ·
     Viés {pair(metrics.bias)} · RMSE {pair(metrics.rmse)} · Cobertura marginal {pair(metrics.coverage90, percent)} ·
     Cobertura simultânea {percent.format(metrics.joint_bonferroni)} · Desvio-padrão posterior {pair(metrics.mean_sd)}</p>
+}
+
+const designs: Record<string, string> = {
+  referencia: 'Banco de referência', dificuldades_centradas: 'Dificuldades centradas', discriminacao_baixa: 'Discriminação baixa',
+  prior_restrito: 'Prior restrito', incerteza_nos_itens: 'Parâmetros de itens perturbados', eixo_com_poucos_itens: 'Eixo com poucos itens',
+}
+const feasibilityPolicies: Record<string, string> = { fixa: 'Fixa', fisher: 'Informação de Fisher', sombra_com_teto: 'Montagem sombra com teto' }
+
+function FeasibilityCurves({ cases }: { cases: Feasibility[] }) {
+  return <details className="card panel">
+    <summary>Viabilidade e curvas por comprimento</summary>
+    <p>Mesmas respostas potenciais por participante e cenário, com cotas iguais nos dois eixos. Cobertura e RMSE são calculados nas formas completas. O envelope de Fisher é local.</p>
+    {cases.map((item) => <details key={item.design + ':' + item.seed}>
+      <summary>{designs[item.design]} · semente {item.seed}</summary>
+      <p>{item.cohort} pessoas simuladas · Banco por eixo {pair(item.bank_per_axis)} · Teto de {item.cap_per_item} usos por item na montagem sombra.</p>
+      {item.curve.map((length) => <details key={length.items}>
+        <summary>{length.items} itens · {length.exposure_content_possible ? 'Cotas e teto compatíveis' : 'Cotas e teto incompatíveis'}</summary>
+        <p>Usos requeridos por eixo {length.capacity_needed_per_axis} · Capacidade por eixo {pair(length.exposure_capacity_per_axis)}.
+          {!length.content_possible && ' As cotas já excedem o banco disponível para uma forma.'}</p>
+        <ul>{length.local_information.map((point) => <li key={point.theta}>Habilidade {format.format(point.theta)} ·
+          Informação máxima por eixo {point.information_by_axis ? pair(point.information_by_axis) : 'indisponível'} ·
+          {point.fisher_target_possible ? ' Meta local possível' : ' Meta local incompatível com o envelope'}
+        </li>)}</ul>
+        <ul>{length.strategies.map((policy) => <li key={policy.policy}>{feasibilityPolicies[policy.policy]} ·
+          {policy.completed} formas completas · {policy.incomplete} incompletas · Cobertura {policy.marginal_coverage ? pair(policy.marginal_coverage, percent) : 'indisponível'} ·
+          RMSE {policy.rmse ? pair(policy.rmse) : 'indisponível'} · Cobertura das extremidades {policy.tail_coverage === null ? 'indisponível' : percent.format(policy.tail_coverage)}
+          {' em '}{policy.tail_axes} medidas · Exposição máxima {percent.format(policy.maximum_exposure)}
+        </li>)}</ul>
+      </details>)}
+    </details>)}
+  </details>
 }
 
 export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: boolean }) {
@@ -104,12 +147,25 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
               : <p>Abstenção · {trial.abstention?.replaceAll('_', ' ')}</p>}
           </div>)}
         </details>
+        <details className="card panel">
+          <summary>SEM estrutural com três fatores ancorados</summary>
+          <p>Comparação de uma cadeia e um caminho direto em covariâncias fora da amostra. Os três fatores têm três indicadores cada no simulador.</p>
+          {report.structural.map((trial) => <div key={trial.seed + ':' + trial.simulated_direct_path}>
+            <p>Semente {trial.seed} · Caminho direto simulado {format.format(trial.simulated_direct_path)}</p>
+            {trial.fit ? <p>Caminho direto estimado {format.format(trial.fit.paths[2])} · RMSE da cadeia {format.format(trial.fit.chain_holdout_rmse)}
+              {' · RMSE com caminho direto '}{format.format(trial.fit.direct_holdout_rmse)}</p>
+              : <p>Abstenção · {trial.abstention?.replaceAll('_', ' ')}</p>}
+          </div>)}
+        </details>
       </>}
       <h3>Comparação multidimensional de estratégias</h3>
+      <FeasibilityCurves cases={report.design_feasibility} />
       <p>Os valores separados por barra se referem aos dois eixos. As estratégias adaptativas exigem dois itens de cada grupo e testam a meta de desvio-padrão em ambos os eixos. A cobertura simultânea usa intervalos marginais de 95%.</p>
       {report.cat.map((trial) => <details className="card panel" key={trial.seed + ':' + trial.distribution + ':' + trial.points_per_axis}>
         <summary>{scenarios[trial.distribution]} · banco {banks[trial.bank]} · semente {trial.seed} · {trial.points_per_axis} pontos por eixo</summary>
         <p>Meta de desvio-padrão posterior por eixo {format.format(trial.target_sd_each_axis)}.</p>
+        <AdaptiveContrasts rows={trial.paired} labels={strategies} />
+        <AdaptiveTradeoffs data={trial.tradeoffs} labels={strategies} />
         {trial.strategies.map((item) => <details key={item.policy}>
           <summary>{strategies[item.policy]}</summary>
           <MetricsLine name="Amostra completa" metrics={item.all} />
@@ -117,6 +173,7 @@ export function MultidimensionalLab({ adaptiveOnly = false }: { adaptiveOnly?: b
           {item.tails && <MetricsLine name="Extremidades" metrics={item.tails} />}
           <p>Cobertura de conteúdo {percent.format(item.content_coverage)} · Exposição máxima de um item {percent.format(item.max_item_exposure)} ·
             Paradas por precisão {item.precision_stops} · Erro Monte Carlo da cobertura {pair(item.coverage_mc_se, percent)}</p>
+          {item.policy === 'shadow' && <p>{format.format(item.mean_excluded_items)} itens excluídos em média · {item.shadow_infeasible} formas inviáveis</p>}
           {item.posterior_heavy_component !== null && <p>Peso posterior médio do componente de cauda pesada {percent.format(item.posterior_heavy_component)}.</p>}
         </details>)}
       </details>)}

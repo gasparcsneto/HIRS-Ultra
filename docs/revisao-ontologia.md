@@ -118,3 +118,154 @@ O teste recompõe o lote integral e recusa identificador repetido ou
 indicador sem descrição operacional. Os marcos de 100, 500 e 1.000
 ainda estão abertos. Têm prioridade a operacionalização e o equilíbrio
 em inteligência, neuropsicologia, motivação, identidade e valores.
+
+## Lote 0.15.0 e guias de observação
+
+O Atlas tem **50 macrodomínios, 135 subdomínios, 603 características
+e 75 indicadores candidatos**. A expansão adiciona 38 subdomínios,
+110 construtos, 64 facetas e 35 indicadores. O lote distingue as
+facetas e rótulos provisórios do AB5C, os cinco domínios e 15 facetas
+do BFI-2 e a taxonomia CHC do guia de 2014. A curadoria mantém as
+distinções entre as versões CHC de longa duração e os agrupamentos
+existentes no Atlas. RDoC, COM-B, Schwartz, Gross, Reese, Little,
+Brief COPE e Frederick ampliam a cobertura de afeto, cognição,
+valores, identidade, enfrentamento, motivação e decisão. Os rótulos
+e definições não incluem itens de avaliação.
+[AB5C](https://ipip.ori.org/newAB5CTable.htm) · [BFI-2](https://doi.org/10.1037/pspp0000096) · [CHC](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Schwartz](https://doi.org/10.1037/a0029393) · [Gross](https://pubmed.ncbi.nlm.nih.gov/25581242/) · [Reese](https://pubmed.ncbi.nlm.nih.gov/22754399/) · [COM-B](https://doi.org/10.1186/1748-5908-6-42)
+
+Cada indicador novo tem operação, método proposto, contexto, janela
+de observação e limitação. Exemplos incluem tempo e lugar em relatos
+pessoais, proporções de acerto e falsos reconhecimentos em material
+visual próprio, e comparação entre uma previsão e um resultado em
+unidades iguais. A indicação de um método descreve como coletar o
+observável. O uso para investigar traços depende de um desenho de
+medida e das evidências que o sustentam.
+
+O HIIE mostra a definição, relações vigentes, fontes, guias,
+instrumentos candidatos e protocolos aplicáveis de cada nó
+investigável. Características sem um indicador diretamente vinculado
+mostram a lacuna. O ASIE inclui indicadores candidatos na resposta
+do planejamento por característica. A estatística de cobertura do
+HMAA conta separadamente indicadores com vínculos no escopo. Cada
+vínculo conserva o método e contexto declarado do registro.
+[HMAA](hmaa.md) · [Integração](integracao-identidade.md)
+
+O próximo marco é 150 subdomínios, 750 características e 250
+indicadores candidatos. Faltam respectivamente 15, 147 e 175 para
+o marco atual. Prioridade de curadoria é aumentar a cobertura de
+domínios pouco representados e definir métodos operacionais onde
+faltam. Os 603 registros disponíveis incluem construtos, facetas e
+nuances candidatos. A classificação e sobreposição editoriais exigem
+revisão antes de inferir equivalência.
+
+```sh
+git show a7612e250759df0d229ca800cbe3f301fd59f680:catalog/ontology.json > /tmp/hirs-ontology-0.14.0.json
+python3 scripts/acquire_ontology.py --base /tmp/hirs-ontology-0.14.0.json \
+  --descriptors catalog/sources/hio-operacionalizacao.tsv \
+  --sources catalog/sources/hio-operacionalizacao-fontes.json --release 0.15.0
+python3 scripts/review_ontology.py catalog/ontology-observation-batch.json \
+  --base /tmp/hirs-ontology-0.14.0.json --batch
+```
+
+O SHA256 do par base e proposta é
+`b6d09a2ef1741937f18a7c5f89d3aca2ac1cce2c91e6dc1f473505ee873a3f3b`.
+Os testes recompõem ambos os lotes e verificam os 35 guias e o
+vínculo indicador–escopo na biblioteca de protocolos.
+
+## Atlas 0.16.0 e indicadores de uso do tempo
+
+| Unidade do catálogo | 0.15.0 | 0.16.0 | Meta final |
+| --- | ---: | ---: | ---: |
+| Macrodomínios | 50 | 50 | 50 |
+| Subdomínios | 135 | 152 | 300+ |
+| Características candidatas | 603 | 826 | 2.000+ |
+| Indicadores candidatos | 75 | 283 | 10.000+ |
+
+O lote alcança os marcos intermediários de 150, 750 e 250. Ele
+adiciona 17 subdomínios e 208 classes de atividades principais
+extraídas do léxico ATUS 2024, além de 15 descritores funcionais
+da CIF. As classes entram como facetas descritivas de uso do tempo.
+Elas cobrem trabalho, educação, lazer, participação cívica,
+autocuidado, comunicação, alimentação, cuidado de outras pessoas
+e outros domínios de atividade. Os descritores da CIF ampliam
+a cobertura de sono, atenção, memória, emoção, linguagem e
+funcionamento sensorial e motor. As quatro sobreposições explícitas
+entre CIF e RDoC são propostas de curadoria.
+[Léxico ATUS 2024](https://www.bls.gov/tus/lexicons/lexiconnoex2024.pdf) · [Variáveis ATUS](https://www.bls.gov/tus/other-documentation/howto.htm) · [CIF, lista de verificação 2.1a](https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf)
+
+O acréscimo dos 208 indicadores compartilha uma operação de medida.
+Cada um agrega a variável de duração dos episódios principais
+(`TUACTDUR24`) para um código distinto. A receita local usa janelas
+contíguas de 1.440 minutos. Um zero significa ausência da categoria
+em um diário completo. Lacunas, sobreposição ou códigos
+indeterminados impedem a totalização. O marcador `outra` representa
+um episódio classificado fora da seleção. As contagens não
+estabelecem dimensionalidade, intensidade psicológica, diagnóstico,
+adequação cultural da classificação ou normas brasileiras.
+A ATUS concentra o crescimento desta edição. A cobertura de
+construtos psicológicos permanece desigual entre os 50 domínios.
+
+A receita confere o digest de cada PDF, valida códigos na edição
+fixada, exige proveniência e rejeita identificadores ou rótulos
+redundantes. As traduções curtas dos rótulos e o mapeamento aos
+macrodomínios são decisões editoriais do HIRS. O digest da revisão
+é `4661cd3fddb04600c7777796bcbb939f3e8a29cc6fbfae383bd0eb214426de82`.
+
+```sh
+git show b279753d88188829d3af49fcd537ce2d4f171617:catalog/ontology.json > /tmp/hirs-ontology-0.15.0.json
+python3 scripts/atus_ontology.py /tmp/hirs-ontology-0.15.0.json /pasta/atus-2024.pdf /pasta/cif.pdf > /tmp/hirs-ontology-0.16.0-batch.json
+python3 scripts/review_ontology.py /tmp/hirs-ontology-0.16.0-batch.json --base /tmp/hirs-ontology-0.15.0.json --batch
+```
+
+## Atlas 0.17.0 e classificação científica transversal
+
+| Catálogo | Atlas 0.16.0 | Atlas 0.17.0 | Próximo marco |
+| --- | ---: | ---: | ---: |
+| Macrodomínios | 50 | 50 | 50 |
+| Subdomínios candidatos | 152 | 166 | 200 |
+| Características candidatas | 826 | 889 | 1.200 |
+| Indicadores candidatos | 283 | 294 | 500 |
+| Identidades instrumentais documentadas | 65 | 99 | 150 |
+
+O lote adiciona 14 subdomínios, 24 construtos, 39 facetas e 11
+indicadores. As fontes sustentam a taxonomia psicobiológica do TCI,
+as forças de caráter do VIA, os agrupamentos socioemocionais da
+OCDE, a percepção social no RDoC, os estados de identidade de
+Marcia, heurísticas de julgamento e critérios de produto criativo.
+Os cruzamentos com Big Five, HEXACO, VIA, ATQ, CHC e TCI indicam
+sobreposição candidata. Onde ela existe, a edição e o contexto do
+modelo continuam disponíveis para revisão.
+[TCI](https://pubmed.ncbi.nlm.nih.gov/8250684/) · [VIA](https://www.viacharacter.org/character-strengths) · [OCDE SSES](https://doi.org/10.1787/35ca7b7c-en) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix) · [Marcia](https://doi.org/10.1037/h0023281) · [Heurísticas](https://doi.org/10.1126/science.185.4157.1124) · [Criatividade](https://doi.org/10.1080/10400419.2012.650092)
+
+O tipo hierárquico da ontologia permanece estável. A nova
+classificação transversal registra classe, revisão e fundamento.
+Ela distingue traços candidatos, facetas, estados, capacidades,
+preferências, crenças, comportamentos, atividades, contextos,
+indicadores e condições funcionais. Classificações incertas
+permanecem em revisão. As relações e as evidências têm classes
+no grafo e os parâmetros permanecem artefatos de modelagem.
+O Atlas mostra a contagem por macrodomínio e classe, a quantidade
+operacionalizada por um indicador direto e o total global de
+nós distintos. Os recortes por macrodomínio podem se sobrepor.
+Os 208 registros de classes detalhadas da ATUS aparecem como
+atividades, com os respectivos indicadores em classe separada.
+
+A aquisição usa fichas versionadas de curadoria e valida
+duplicidades, revisões e fontes por meio do fluxo existente.
+A ontologia preserva ATUS, O*NET e CIF. Atenção, memória e
+retomada de protocolos ganham indicadores operacionais específicos.
+A ampliação de inteligência, neuropsicologia, emoções e valores
+ainda tem cobertura desigual. As metas de longo prazo permanecem
+300+ subdomínios, 2.000+ características, 10.000+ indicadores e
+400+ instrumentos.
+
+```sh
+git show aa580e93f37485ee25614e9996eacac30d252475:catalog/ontology.json > /tmp/hirs-ontology-0.16.0.json
+python3 scripts/classify_ontology.py /tmp/hirs-ontology-0.16.0.json catalog/sources/hio-equilibrio.tsv \
+  --release 0.17.0 --sources catalog/sources/hio-equilibrio-fontes.json > /tmp/hirs-ontology-0.17.0-batch.json
+python3 scripts/review_ontology.py /tmp/hirs-ontology-0.17.0-batch.json --base /tmp/hirs-ontology-0.16.0.json --batch
+python3 scripts/classify_ontology.py catalog/ontology.json catalog/sources/hio-equilibrio.tsv
+```
+
+O digest da revisão da ontologia é
+`8990244ede624a2f73486590ea7690c282cc1a1256da8319c867e92a7858f818`.

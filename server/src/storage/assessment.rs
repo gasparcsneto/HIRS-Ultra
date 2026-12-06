@@ -11,9 +11,15 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use super::{Store, StoreError, digital, evidence, personal, planning};
-use crate::research::hmaa::{ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, activity};
+use crate::research::hmaa::{
+    ACTIVITIES, Activity, INDEX, LEVELS, Level, Method, Protocol, activity,
+};
 
-const VERSION: &str = "1.5.0";
+use crate::research::hmaa::cognitive;
+
+const VERSION: &str = "1.8.0";
+const EXPERIMENT_KEY: &str = "observacao_experimental";
+const MAX_ANSWER_BYTES: usize = 640;
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -194,6 +200,23 @@ pub enum Operation {
         scope: String,
         activity: String,
     },
+    SalvarRoteiro {
+        revision: i64,
+        context: digital::Context,
+        answers: BTreeMap<String, String>,
+        accepted: bool,
+    },
+    SalvarExperimento {
+        revision: i64,
+        context: digital::Context,
+        observation: cognitive::Submission,
+        accepted: bool,
+    },
+    ConcluirRoteiro {
+        revision: i64,
+        actual_minutes: Option<u16>,
+        accepted: bool,
+    },
     Concluir {
         revision: i64,
         evidence_id: Option<Uuid>,
@@ -210,6 +233,9 @@ impl Operation {
             | Self::NovaSessao { revision }
             | Self::Iniciar { revision, .. }
             | Self::Recusar { revision, .. }
+            | Self::SalvarRoteiro { revision, .. }
+            | Self::SalvarExperimento { revision, .. }
+            | Self::ConcluirRoteiro { revision, .. }
             | Self::Concluir { revision, .. } => *revision,
         }
     }
@@ -250,6 +276,35 @@ pub struct Export {
     plan: Option<Plan>,
     events: Vec<Event>,
     sessions: Vec<Session>,
+    drafts: Vec<Draft>,
+}
+
+#[derive(Serialize)]
+struct Draft {
+    start_id: i64,
+    guide_version: String,
+    context: String,
+    answers: BTreeMap<String, String>,
+    updated_at: String,
+}
+
+fn drafts(conn: &Connection) -> rusqlite::Result<Vec<Draft>> {
+    conn.prepare("SELECT start_id,guide_version,context,answers_json,updated_at FROM hmaa_drafts ORDER BY start_id")?
+        .query_map([], |row| {
+            let answers = serde_json::from_str(&row.get::<_, String>(3)?).map_err(|error| {
+                rusqlite::Error::FromSqlConversionFailure(3, rusqlite::types::Type::Text, Box::new(error))
+            })?;
+            Ok(Draft { start_id: row.get(0)?, guide_version: row.get(1)?, context: row.get(2)?, answers, updated_at: row.get(4)? })
+        })?
+        .collect()
+}
+
+fn guide(start: &Event, task: &'static Activity) -> Option<&'static Protocol> {
+    task.protocol.as_ref().filter(|protocol| {
+        start.activity_edition.as_deref() == Some(task.edition)
+            && matches!(protocol.execution.mode, "orientado" | "experimento")
+            && task.needs_observation
+    })
 }
 
 #[derive(Serialize)]
@@ -354,6 +409,7 @@ pub fn export(conn: &Connection) -> rusqlite::Result<Export> {
         plan: plan(conn)?,
         events: events(conn, None)?,
         sessions: sessions(conn)?,
+        drafts: drafts(conn)?,
     })
 }
 
@@ -416,6 +472,7 @@ struct Context {
     events: Vec<Event>,
     evidence: Vec<evidence::Link>,
     session: Option<Session>,
+    drafts: Vec<Draft>,
     earliest_observation: String,
     today: String,
 }
@@ -434,6 +491,7 @@ impl Context {
             plan,
             events,
             evidence: evidence::links(conn, None)?,
+            drafts: drafts(conn)?,
             session: conn.query_row(
                 "SELECT revision,opened_at FROM hmaa_sessions WHERE profile_id=1 ORDER BY revision DESC LIMIT 1",
                 [], |row| Ok(Session { revision: row.get(0)?, opened_at: row.get(1)? }),
@@ -477,6 +535,13 @@ impl Context {
         })
     }
 
+    fn protocol_observation(task: &Activity, link: &evidence::Link) -> bool {
+        task.protocol.as_ref().is_none_or(|protocol| {
+            !protocol.require_diary
+                || (link.node_id == protocol.atlas_node && link.observation.method == "caderno")
+        })
+    }
+
     fn contextual_observation(&self, link: &evidence::Link, settings: &Settings) -> bool {
         matches!(link.observation.method.as_str(), "dpe" | "caderno")
             && link.observation.context.as_deref().is_some_and(|context| {
@@ -505,7 +570,7 @@ impl Context {
             event.event == "concluida"
                 && event.age_days >= 0
                 && self.receipt_matches(event, scope, task, settings)
-                && self.link_for(event, scope, settings).is_some()
+                && self.link_for(event, scope, task, settings).is_some()
         })?;
         let remaining = match settings.temporality {
             Temporality::Longitudinal { interval_days } => {
@@ -514,7 +579,7 @@ impl Context {
             _ => 0,
         };
         Some((
-            self.link_for(event, scope, settings)?,
+            self.link_for(event, scope, task, settings)?,
             u16::try_from(remaining).ok()?,
         ))
     }
@@ -522,7 +587,11 @@ impl Context {
     fn options(&self, scope: &str, task: &Activity, settings: &Settings) -> Vec<EvidenceOption> {
         let anchor = self.comparison_anchor(scope, task, settings);
         self.descriptive(scope, settings)
-            .filter(|link| self.contextual_observation(link, settings) && self.recent(link))
+            .filter(|link| {
+                Self::protocol_observation(task, link)
+                    && self.contextual_observation(link, settings)
+                    && self.recent(link)
+            })
             .filter(|link| {
                 anchor.is_none_or(|(prior, remaining)| {
                     if remaining > 0
@@ -575,7 +644,7 @@ impl Context {
                 && (0..=i64::from(task.reuse_days)).contains(&event.age_days)
                 && (!task.needs_observation
                     || self
-                        .link_for(event, scope, settings)
+                        .link_for(event, scope, task, settings)
                         .is_some_and(|link| self.recent(link)))
         })
     }
@@ -599,10 +668,19 @@ impl Context {
             && event.scope.as_deref().and_then(|id| INDEX.revision(id)) == event.scope_revision
     }
 
-    fn link_for(&self, event: &Event, scope: &str, settings: &Settings) -> Option<&evidence::Link> {
+    fn link_for(
+        &self,
+        event: &Event,
+        scope: &str,
+        task: &Activity,
+        settings: &Settings,
+    ) -> Option<&evidence::Link> {
         let id = event.evidence_id.as_ref()?;
-        self.descriptive(scope, settings)
-            .find(|link| &link.id == id && self.contextual_observation(link, settings))
+        self.descriptive(scope, settings).find(|link| {
+            &link.id == id
+                && Self::protocol_observation(task, link)
+                && self.contextual_observation(link, settings)
+        })
     }
 }
 
@@ -627,6 +705,8 @@ struct ScopeReport {
     covered: usize,
     contrary: usize,
     candidate_nodes: usize,
+    candidate_indicators: usize,
+    observed_indicators: usize,
     protocol_count: usize,
     reused: usize,
     refused: usize,
@@ -706,6 +786,8 @@ struct Source<'a> {
 
 #[derive(Serialize)]
 struct Running<'a> {
+    start_id: i64,
+    draft: Option<&'a Draft>,
     scope: &'a str,
     activity: &'static Activity,
     evidence_options: Vec<EvidenceOption>,
@@ -732,6 +814,7 @@ struct Snapshot<'a> {
     stop_reason: &'static str,
     budget: Budget,
     candidates: Vec<Candidate>,
+    protocols: Vec<&'static Activity>,
     estimated_minutes: u16,
     session: Option<&'a Session>,
     running: Option<Running<'a>>,
@@ -774,6 +857,16 @@ fn scope_reports(ctx: &Context, settings: &Settings) -> Vec<ScopeReport> {
                     .characteristics(scope.id)
                     .filter(|id| settings.level(id) > 0)
                     .count(),
+                candidate_indicators: INDEX
+                    .characteristics(scope.id)
+                    .filter(|id| INDEX.is_indicator(id) && settings.level(id) > 0)
+                    .count(),
+                observed_indicators: links
+                    .iter()
+                    .map(|link| link.node_id.as_str())
+                    .filter(|id| INDEX.is_indicator(id))
+                    .collect::<BTreeSet<_>>()
+                    .len(),
                 protocol_count: eligible.len(),
                 reused: eligible
                     .iter()
@@ -854,6 +947,11 @@ fn propose(
         for task in ACTIVITIES.iter().filter(|task| {
             task.level <= scope.level
                 && settings.methods.contains(&task.method)
+                && (settings.temporality == Temporality::Pontual
+                    || task
+                        .protocol
+                        .as_ref()
+                        .is_none_or(|p| p.execution.experiment.is_none()))
                 && task
                     .scope
                     .is_none_or(|id| id == scope.id && settings.focus.as_deref() == Some(id))
@@ -1098,6 +1196,12 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         let scope = row.scope.as_deref()?;
         let activity = activity(row.activity.as_deref()?)?;
         Some(Running {
+            start_id: row.id,
+            draft: guide(row, activity).and_then(|protocol| {
+                ctx.drafts.iter().find(|draft| {
+                    draft.start_id == row.id && draft.guide_version == protocol.execution.version
+                })
+            }),
             scope,
             activity,
             evidence_options: if activity.needs_observation {
@@ -1134,6 +1238,10 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         budget,
         estimated_minutes: candidates.iter().map(|item| item.activity.minutes).sum(),
         candidates,
+        protocols: ACTIVITIES
+            .iter()
+            .filter(|task| task.protocol.is_some())
+            .collect(),
         session: ctx.session.as_ref(),
         running,
         report: depth(ctx, &settings, selected),
@@ -1157,6 +1265,107 @@ fn snapshot<'a>(ctx: &'a Context, selected: Option<String>) -> Result<Snapshot<'
         },
         settings,
     })
+}
+
+fn save_draft(
+    conn: &Connection,
+    start: &Event,
+    protocol: &Protocol,
+    context: digital::Context,
+    answers: &BTreeMap<String, String>,
+    revision: i64,
+) -> Result<(), StoreError> {
+    let answers = serde_json::to_string(answers).map_err(|_| StoreError::Database)?;
+    conn.execute(
+        "INSERT INTO hmaa_drafts(start_id,guide_version,context,answers_json) VALUES (?,?,?,?)
+         ON CONFLICT(start_id) DO UPDATE SET guide_version=excluded.guide_version,
+         context=excluded.context, answers_json=excluded.answers_json,
+         updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
+        params![
+            start.id,
+            protocol.execution.version,
+            context.as_str(),
+            answers
+        ],
+    )?;
+    conn.execute(
+        "UPDATE hmaa_plan SET revision=? WHERE profile_id=1",
+        [revision],
+    )?;
+    Ok(())
+}
+
+fn guide_narrative(protocol: &Protocol, draft: &Draft) -> Result<String, StoreError> {
+    if let Some(kind) = protocol.execution.experiment {
+        let report: cognitive::Submission = draft
+            .answers
+            .get(EXPERIMENT_KEY)
+            .and_then(|data| serde_json::from_str(data).ok())
+            .ok_or(StoreError::InvalidSubmission)?;
+        if !report.valid(kind, true) {
+            return Err(StoreError::InvalidSubmission);
+        }
+        return serde_json::to_string(&report.report()).map_err(|_| StoreError::Database);
+    }
+    protocol
+        .execution
+        .steps
+        .iter()
+        .map(|step| {
+            let answer = draft
+                .answers
+                .get(step.id)
+                .map(|value| value.trim())
+                .filter(|answer| !answer.is_empty())
+                .ok_or(StoreError::InvalidSubmission)?;
+            Ok(format!("{}\n{}", step.prompt, answer))
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(|answers| answers.join("\n\n"))
+}
+
+fn record_guide(
+    conn: &Connection,
+    profile: &personal::Profile,
+    task: &Activity,
+    protocol: &Protocol,
+    draft: &Draft,
+) -> Result<String, StoreError> {
+    let narrative = guide_narrative(protocol, draft)?;
+    if narrative.is_empty() || narrative.len() > personal::MAX_BYTES {
+        return Err(StoreError::InvalidSubmission);
+    }
+    let id = evidence::new_id()?;
+    let link = evidence::new_id()?;
+    let node = protocol.atlas_node;
+    let version = INDEX.revision(node).ok_or(StoreError::InvalidSubmission)?;
+    conn.execute(
+        "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,consent_version,
+            consent_accepted_at,context,narrative,protocol_guide_version) VALUES (?,1,?,?,?,?,?,?,?)",
+        params![
+            id,
+            task.id,
+            task.edition,
+            profile.consent_version,
+            profile.accepted_at,
+            draft.context,
+            narrative,
+            draft.guide_version
+        ],
+    )?;
+    conn.execute(
+        "INSERT INTO evidence_links(id,profile_id,node_id,node_version,method,source_id,direction,
+            consent_version,consent_accepted_at) VALUES (?,1,?,?,'caderno',?,'inconclusiva',?,?)",
+        params![
+            link,
+            node,
+            version,
+            id,
+            profile.consent_version,
+            profile.accepted_at
+        ],
+    )?;
+    Ok(link)
 }
 
 impl Store {
@@ -1226,6 +1435,7 @@ impl Store {
                         || plan.settings.temporality != old.settings.temporality))
                 || plan.settings.focus.as_deref().is_some_and(|id| id != scope))
         {
+            tx.execute("DELETE FROM hmaa_drafts WHERE start_id=?", [running.id])?;
             // Close the old purpose's event without relabeling the receipt as the new purpose.
             let closed = Plan {
                 revision: plan.revision,
@@ -1269,7 +1479,8 @@ impl Store {
             return Err(StoreError::ConsentRequired);
         }
         // The composition uses the exact previous revision and the current spending/consent.
-        let running = ctx.running().and_then(|event| {
+        let start = ctx.running();
+        let running = start.and_then(|event| {
             Some((
                 event.scope.as_deref()?,
                 activity(event.activity.as_deref()?)?,
@@ -1294,6 +1505,127 @@ impl Store {
             )?;
             return Ok(tx.commit()?);
         }
+        let check_context = |context| {
+            plan.status == "ativo"
+                && plan
+                    .settings
+                    .context
+                    .is_none_or(|required| required == context)
+        };
+        match operation {
+            Operation::SalvarRoteiro {
+                mut answers,
+                context,
+                accepted,
+                ..
+            } => {
+                if !accepted {
+                    return Err(StoreError::ConsentRequired);
+                }
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (_, task) = running.ok_or(StoreError::Conflict)?;
+                let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
+                if !check_context(context)
+                    || protocol.execution.experiment.is_some()
+                    || answers.iter().any(|(key, answer)| {
+                        answer.len() > MAX_ANSWER_BYTES
+                            || answer.contains('\0')
+                            || !protocol.execution.steps.iter().any(|step| step.id == key)
+                    })
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                answers.retain(|_, answer| !answer.trim().is_empty());
+                save_draft(&tx, start, protocol, context, &answers, plan.revision)?;
+                return Ok(tx.commit()?);
+            }
+            Operation::SalvarExperimento {
+                observation,
+                context,
+                accepted,
+                ..
+            } => {
+                if !accepted {
+                    return Err(StoreError::ConsentRequired);
+                }
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (_, task) = running.ok_or(StoreError::Conflict)?;
+                let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
+                let kind = protocol
+                    .execution
+                    .experiment
+                    .ok_or(StoreError::InvalidSubmission)?;
+                if !check_context(context) || !observation.valid(kind, false) {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                let payload =
+                    serde_json::to_string(&observation).map_err(|_| StoreError::Database)?;
+                let answers = BTreeMap::from([(EXPERIMENT_KEY.to_string(), payload)]);
+                save_draft(&tx, start, protocol, context, &answers, plan.revision)?;
+                return Ok(tx.commit()?);
+            }
+            _ => {}
+        }
+        let completed = match operation {
+            Operation::ConcluirRoteiro {
+                actual_minutes,
+                accepted,
+                ..
+            } if plan.status == "ativo" => {
+                if !accepted {
+                    return Err(StoreError::ConsentRequired);
+                }
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (scope, task) = running.ok_or(StoreError::Conflict)?;
+                let protocol = guide(start, task).ok_or(StoreError::InvalidSubmission)?;
+                let draft = ctx
+                    .drafts
+                    .iter()
+                    .find(|draft| {
+                        draft.start_id == start.id
+                            && draft.guide_version == protocol.execution.version
+                    })
+                    .ok_or(StoreError::InvalidSubmission)?;
+                let evidence_id = record_guide(&tx, &ctx.profile, task, protocol, draft)?;
+                let updated = Context::load(&tx)?;
+                if !updated
+                    .options(scope, task, &plan.settings)
+                    .iter()
+                    .any(|option| option.id == evidence_id)
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                Some((Some(evidence_id), actual_minutes))
+            }
+            Operation::Concluir {
+                evidence_id,
+                actual_minutes,
+                ..
+            } if plan.status == "ativo" => {
+                let (scope, task) = running.ok_or(StoreError::Conflict)?;
+                if task
+                    .protocol
+                    .as_ref()
+                    .is_some_and(|p| p.execution.experiment.is_some())
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                let evidence_id = evidence_id.map(|id| id.to_string());
+                if task.needs_observation {
+                    if !evidence_id.as_ref().is_some_and(|id| {
+                        ctx.options(scope, task, &plan.settings)
+                            .iter()
+                            .any(|option| &option.id == id)
+                    }) {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                } else if evidence_id.is_some() {
+                    return Err(StoreError::InvalidSubmission);
+                }
+                Some((evidence_id, actual_minutes))
+            }
+            _ => None,
+        };
         let (event, subject, evidence_id) = match operation {
             Operation::Pausar { .. } if plan.status == "ativo" => {
                 plan.status = "pausado".into();
@@ -1304,7 +1636,8 @@ impl Store {
                 ("retomada", None, None)
             }
             Operation::Interromper { .. } if plan.status != "interrompido" => {
-                if let Some(task) = running {
+                if let (Some(task), Some(start)) = (running, start) {
+                    tx.execute("DELETE FROM hmaa_drafts WHERE start_id=?", [start.id])?;
                     note(&tx, &plan, "atividade_interrompida", Some(task), None)?;
                 }
                 plan.status = "interrompido".into();
@@ -1337,35 +1670,23 @@ impl Store {
                 };
                 (event, Some((selected.scope, selected.activity)), None)
             }
-            Operation::Concluir {
-                evidence_id,
-                actual_minutes,
-                ..
-            } if plan.status == "ativo" => {
-                let (scope, task) = running.ok_or(StoreError::Conflict)?;
-                let evidence_id = evidence_id.map(|id| id.to_string());
-                if task.needs_observation {
-                    let options = ctx.options(scope, task, &plan.settings);
-                    if !evidence_id
-                        .as_ref()
-                        .is_some_and(|id| options.iter().any(|option| &option.id == id))
-                    {
-                        return Err(StoreError::InvalidSubmission);
-                    }
-                } else if evidence_id.is_some() {
-                    return Err(StoreError::InvalidSubmission);
-                }
+            Operation::Concluir { .. } | Operation::ConcluirRoteiro { .. }
+                if completed.is_some() =>
+            {
+                let task = running.ok_or(StoreError::Conflict)?;
+                let start = start.ok_or(StoreError::Conflict)?;
+                let (evidence_id, actual_minutes) = completed.ok_or(StoreError::Conflict)?;
                 if let Some(minutes) = actual_minutes {
                     if minutes > 1440 {
                         return Err(StoreError::InvalidSubmission);
                     }
-                    let start = ctx.running().ok_or(StoreError::Conflict)?;
                     tx.execute(
                         "UPDATE hmaa_events SET actual_minutes=?1 WHERE id=?2 AND profile_id=1",
                         params![minutes, start.id],
                     )?;
                 }
-                ("concluida", Some((scope, task)), evidence_id)
+                tx.execute("DELETE FROM hmaa_drafts WHERE start_id=?", [start.id])?;
+                ("concluida", Some(task), evidence_id)
             }
             _ => return Err(StoreError::Conflict),
         };
