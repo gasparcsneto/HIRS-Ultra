@@ -312,6 +312,10 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .cognitive-cue { font-size: 2.5rem; margin: 0.5rem 0; }
 .cognitive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; max-width: 17rem; }
 .cognitive-grid > * { display: grid; min-height: 2.75rem; place-items: center; border: 1px solid var(--line); border-radius: 0.4rem; }
+.search-stimulus { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.search-stimulus > span { border: 0; font-size: 1.25rem; }
+.numerical-stimulus { overflow-wrap: anywhere; font-size: clamp(1.1rem, 5vw, 1.8rem); }
+.structure-stimulus > span { border: 0; font-size: 1.5rem; }
 .cognitive-grid .lit { color: var(--ink); background: var(--soft); font-weight: 700; }
 
 .scientific-graph { overflow-wrap: anywhere; }

@@ -1,5 +1,7 @@
 import type { Activity, Level } from './assessment'
 
+type CoverageCounts = { catalogued: number; operationalized: number; with_activity: number; with_experiment: number; with_automated_experiment: number; documented_psychometrics: number }
+
 export interface Foundation {
   app_version: string
   protocol: { version: string; text: string }
@@ -21,8 +23,9 @@ export interface Foundation {
   }
   scientific_coverage: {
     version: string; ontology_release: string; labels: Record<string, string>
-    all: Record<string, { catalogued: number; operationalized: number }>
-    macros: Record<string, Record<string, { catalogued: number; operationalized: number }>>
+    method_coverage: { all: Record<string, number>; macros: Record<string, Record<string, number>> }
+    all: Record<string, CoverageCounts>
+    macros: Record<string, Record<string, CoverageCounts>>
   }
   ontology: {
     release: string

@@ -1,18 +1,74 @@
 //! Original descriptive browser tasks. Timings are client observations.
+use std::{collections::BTreeMap, sync::LazyLock};
+
 use serde::{Deserialize, Serialize};
 
 pub const REACTION_LIMIT_MS: u32 = 2_000;
 pub const REACTION_TRIALS: usize = 8;
 pub const MEMORY_TRIALS: usize = 4;
 pub const DETECTION_TRIALS: usize = 8;
+const STRUCTURE_LIMIT_MS: u32 = 4_000;
+const STRUCTURE_TRIALS: usize = 8;
 
-#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
+#[derive(Clone, Copy, PartialEq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Focus {
+    Global,
+    Local,
+}
+
+#[derive(Deserialize)]
+struct VisualStimulus {
+    focus: Focus,
+    whole_cross: bool,
+    parts_cross: bool,
+}
+
+static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-visual-structure.json"
+    ))
+    .expect("sequência original de estrutura visual")
+});
+
+#[derive(Deserialize)]
+struct BinaryStimulus {
+    condition: usize,
+    expected: bool,
+    #[serde(default)]
+    preview: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct BinaryDesign {
+    labels: Vec<String>,
+    preview_step_ms: Option<u32>,
+    limit_ms: u32,
+    trials: Vec<BinaryStimulus>,
+}
+
+static BINARY_DESIGNS: LazyLock<BTreeMap<Kind, BinaryDesign>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../../catalog/hmaa-binary-stimuli.json"))
+        .expect("estímulos binários originais")
+});
+
+#[derive(Clone, Copy, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
     MemoriaVerbal,
     DeteccaoVisual,
+    EstruturaVisual,
+    BuscaVisual,
+    PadraoNumerico,
+    ReconhecimentoVerbal,
+    AtualizacaoMemoria,
+    TrocaRegra,
+    MonitoramentoSequencial,
+    ConflitoSimbolico,
+    PrevisaoComRetorno,
+    ConfiancaLogica,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -88,6 +144,8 @@ pub struct Detection {
     frame_ms: u16,
     input: Option<Input>,
     confidence: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    preview_ms: Option<u32>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -97,6 +155,16 @@ pub enum Block {
     MemoriaEspacial { trials: Vec<Memory> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
     DeteccaoVisual { trials: Vec<Detection> },
+    EstruturaVisual { trials: Vec<Detection> },
+    BuscaVisual { trials: Vec<Detection> },
+    PadraoNumerico { trials: Vec<Detection> },
+    ReconhecimentoVerbal { trials: Vec<Detection> },
+    AtualizacaoMemoria { trials: Vec<Detection> },
+    TrocaRegra { trials: Vec<Detection> },
+    MonitoramentoSequencial { trials: Vec<Detection> },
+    ConflitoSimbolico { trials: Vec<Detection> },
+    PrevisaoComRetorno { trials: Vec<Detection> },
+    ConfiancaLogica { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -128,6 +196,53 @@ struct Summary {
     interpretation: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     detection: Option<DetectionCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    structure: Option<[VisualCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    conditions: Option<Vec<ConditionResult>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    confidence_accuracy: Option<ConfidenceAccuracy>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ConfidenceAccuracy {
+    stated: usize,
+    missing_among_answers: usize,
+    brier: Option<f64>,
+}
+
+fn confidence_accuracy(trials: &[Detection]) -> ConfidenceAccuracy {
+    let mut result = ConfidenceAccuracy::default();
+    let mut sum = 0.;
+    for trial in trials {
+        if let Some(choice) = trial.response {
+            if let Some(probability) = trial.confidence {
+                let probability = (f64::from(probability) * 20. + 30.) / 100.;
+                let correct = f64::from(u8::from(choice == trial.signal_present));
+                sum += (probability - correct).powi(2);
+                result.stated += 1;
+            } else {
+                result.missing_among_answers += 1;
+            }
+        }
+    }
+    result.brier = (result.stated > 0).then(|| sum / result.stated as f64);
+    result
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct VisualCounts {
+    trials: usize,
+    correct: usize,
+    errors: usize,
+    omissions: usize,
+    confidence_responses: usize,
+}
+
+#[derive(Deserialize, Serialize)]
+struct ConditionResult {
+    label: String,
+    counts: VisualCounts,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -139,7 +254,43 @@ struct DetectionCounts {
     confidence_responses: usize,
 }
 
+impl Block {
+    fn binary(&self) -> Option<(&[Detection], &BinaryDesign, Kind)> {
+        let (trials, kind) = match self {
+            Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
+            Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
+            Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
+            Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
+            Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
+            Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
+            Self::ConflitoSimbolico { trials } => (trials, Kind::ConflitoSimbolico),
+            Self::PrevisaoComRetorno { trials } => (trials, Kind::PrevisaoComRetorno),
+            Self::ConfiancaLogica { trials } => (trials, Kind::ConfiancaLogica),
+
+            _ => return None,
+        };
+        Some((trials, &BINARY_DESIGNS[&kind], kind))
+    }
+}
+
 impl Summary {
+    fn record_binary(&mut self, counts: &mut VisualCounts, trial: &Detection) {
+        counts.trials += 1;
+        self.long_frames += usize::from(trial.frame_ms > 50);
+        counts.confidence_responses += usize::from(trial.confidence.is_some());
+        match trial.response {
+            None => {
+                counts.omissions += 1;
+                self.omissions += 1;
+            }
+            Some(response) if response == trial.signal_present => {
+                counts.correct += 1;
+                self.exact += 1;
+            }
+            Some(_) => counts.errors += 1,
+        }
+    }
+
     fn record_memory<'a>(&mut self, trials: impl Iterator<Item = (&'a [u8; 3], &'a [u8; 3])>) {
         for (target, choice) in trials {
             self.trials += 1;
@@ -156,6 +307,38 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
         && cells[0] != cells[1]
         && cells[0] != cells[2]
         && cells[1] != cells[2]
+}
+
+impl Detection {
+    fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
+        match (design.preview_step_ms, self.preview_ms) {
+            (None, None) => stimulus.preview.is_empty(),
+            (Some(step), Some(ms)) => {
+                let nominal = step * stimulus.preview.len() as u32;
+                !stimulus.preview.is_empty()
+                    && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
+                    && ms < self.onset_ms
+            }
+            _ => false,
+        }
+    }
+
+    fn valid(&self, duration_ms: u32, limit_ms: u32) -> bool {
+        (450..=10_000).contains(&self.onset_ms)
+            && self.onset_ms <= duration_ms
+            && (1..=2_000).contains(&self.frame_ms)
+            && match (self.response, self.response_ms, self.input, self.confidence) {
+                (None, None, None, None) => true,
+                (Some(_), Some(time), Some(_), confidence) => {
+                    time <= duration_ms
+                        && time
+                            .checked_sub(self.onset_ms)
+                            .is_some_and(|latency| (1..=limit_ms).contains(&latency))
+                        && confidence.is_none_or(|value| (1..=3).contains(&value))
+                }
+                _ => false,
+            }
+    }
 }
 
 impl Submission {
@@ -177,6 +360,15 @@ impl Submission {
         let length = |observed: usize, target: usize| {
             observed <= target && (!complete || observed == target)
         };
+        if let Some((trials, design, expected_kind)) = self.block.binary() {
+            return kind == expected_kind
+                && length(trials.len(), design.trials.len())
+                && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
+                    trial.signal_present == stimulus.expected
+                        && trial.preview_matches(design, stimulus)
+                        && trial.valid(self.duration_ms, design.limit_ms)
+                });
+        }
         match &self.block {
             Block::EscolhaVisual { trials } if kind == Kind::EscolhaVisual => {
                 length(trials.len(), REACTION_TRIALS)
@@ -220,26 +412,24 @@ impl Submission {
                     && present <= DETECTION_TRIALS / 2
                     && trials.len() - present <= DETECTION_TRIALS / 2
                     && trials.iter().all(|trial| {
-                        (450..=10_000).contains(&trial.onset_ms)
-                            && trial.onset_ms <= self.duration_ms
-                            && (1..=2_000).contains(&trial.frame_ms)
-                            && match (
-                                trial.response,
-                                trial.response_ms,
-                                trial.input,
-                                trial.confidence,
-                            ) {
-                                (None, None, None, None) => true,
-                                (Some(_), Some(time), Some(_), confidence) => {
-                                    time <= self.duration_ms
-                                        && time.checked_sub(trial.onset_ms).is_some_and(|latency| {
-                                            (1..=REACTION_LIMIT_MS).contains(&latency)
-                                        })
-                                        && confidence.is_none_or(|value| (1..=3).contains(&value))
-                                }
-                                _ => false,
-                            }
+                        trial.preview_ms.is_none()
+                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS)
                     })
+            }
+            Block::EstruturaVisual { trials } if kind == Kind::EstruturaVisual => {
+                length(trials.len(), STRUCTURE_TRIALS)
+                    && trials
+                        .iter()
+                        .zip(&*VISUAL_STIMULI)
+                        .all(|(trial, stimulus)| {
+                            let expected = match stimulus.focus {
+                                Focus::Global => stimulus.whole_cross,
+                                Focus::Local => stimulus.parts_cross,
+                            };
+                            trial.signal_present == expected
+                                && trial.preview_ms.is_none()
+                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS)
+                        })
             }
             _ => false,
         }
@@ -250,6 +440,9 @@ impl Submission {
             trials: 0, exact: 0, omissions: 0, early: 0, long_frames: 0, misplaced: 0,
             median_correct_latency_ms: None,
             detection: None,
+            structure: None,
+            conditions: None,
+            confidence_accuracy: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -313,6 +506,44 @@ impl Submission {
                 }
                 summary.exact = counts.hits + counts.correct_rejections;
                 summary.detection = Some(counts);
+            }
+            Block::EstruturaVisual { trials } => {
+                let mut conditions = [VisualCounts::default(), VisualCounts::default()];
+                summary.trials = trials.len();
+                for (trial, stimulus) in trials.iter().zip(&*VISUAL_STIMULI) {
+                    summary.record_binary(
+                        &mut conditions[usize::from(stimulus.focus == Focus::Local)],
+                        trial,
+                    );
+                }
+                summary.structure = Some(conditions);
+            }
+            Block::BuscaVisual { .. }
+            | Block::PadraoNumerico { .. }
+            | Block::ReconhecimentoVerbal { .. }
+            | Block::AtualizacaoMemoria { .. }
+            | Block::TrocaRegra { .. }
+            | Block::MonitoramentoSequencial { .. }
+            | Block::ConflitoSimbolico { .. }
+            | Block::PrevisaoComRetorno { .. }
+            | Block::ConfiancaLogica { .. } => {
+                let (trials, design, kind) = self.block.binary().expect("protocolo binário");
+                let mut conditions: Vec<_> = design
+                    .labels
+                    .iter()
+                    .map(|label| ConditionResult {
+                        label: label.clone(),
+                        counts: VisualCounts::default(),
+                    })
+                    .collect();
+                summary.trials = trials.len();
+                for (trial, stimulus) in trials.iter().zip(&design.trials) {
+                    summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
+                }
+                summary.conditions = Some(conditions);
+                if kind == Kind::ConfiancaLogica {
+                    summary.confidence_accuracy = Some(confidence_accuracy(trials));
+                }
             }
         }
         Report {
@@ -415,6 +646,64 @@ mod tests {
                 .valid(Kind::DeteccaoVisual, false)
         );
     }
+    #[test]
+    fn visual_structure_checks_the_stimulus_key_and_separates_conditions() {
+        let trials: Vec<_> = VISUAL_STIMULI.iter().enumerate().map(|(index, stimulus)| {
+            let expected = if stimulus.focus == Focus::Global { stimulus.whole_cross } else { stimulus.parts_cross };
+            if index == 0 {
+                json!({"signal_present":expected,"response":null,"onset_ms":550,"response_ms":null,
+                       "frame_ms":16,"input":null,"confidence":null})
+            } else {
+                json!({"signal_present":expected,"response":expected,"onset_ms":550,"response_ms":3000,
+                       "frame_ms":16,"input":"teclado","confidence":2})
+            }
+        }).collect();
+        let mut record = json!({"device":"celular","interruptions":0,"duration_ms":25000,
+            "block":{"kind":"estrutura_visual","trials":trials}});
+        let parsed: Submission = serde_json::from_value(record.clone()).unwrap();
+        assert!(parsed.valid(Kind::EstruturaVisual, true));
+        let counts = parsed.report().summary.structure.unwrap();
+        assert_eq!(
+            (counts[0].correct, counts[0].omissions, counts[1].correct),
+            (3, 1, 4)
+        );
+        record["block"]["trials"][1]["signal_present"] = json!(false);
+        assert!(
+            !serde_json::from_value::<Submission>(record)
+                .unwrap()
+                .valid(Kind::EstruturaVisual, true)
+        );
+    }
+
+    #[test]
+    fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
+        for (kind, code) in [
+            (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
+            (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
+            (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
+        ] {
+            let d = &BINARY_DESIGNS[&kind];
+            let trial = &d.trials[0];
+            let nominal = d.preview_step_ms.unwrap() * trial.preview.len() as u32;
+            let record = json!({"device":"celular","interruptions":0,"duration_ms":7000,
+                "block":{"kind":code,"trials":[{"signal_present":trial.expected,"response":null,
+                    "onset_ms":nominal+700,"response_ms":null,"frame_ms":16,"input":null,"confidence":null}]}});
+            assert!(
+                !serde_json::from_value::<Submission>(record.clone())
+                    .unwrap()
+                    .valid(kind, false)
+            );
+            let mut recorded = record;
+            recorded["block"]["trials"][0]["preview_ms"] = json!(nominal);
+            let draft = serde_json::from_value::<Submission>(recorded).unwrap();
+            assert!(draft.valid(kind, false));
+            assert!(!draft.valid(kind, true));
+            let report = serde_json::to_value(draft.report()).unwrap();
+            assert_eq!(report["summary"]["omissions"], 1);
+            assert_eq!(report["draft"]["block"]["trials"][0]["preview_ms"], nominal);
+        }
+    }
+
     #[test]
     fn verbal_memory_requires_the_observed_display_order_and_compatible_timestamps() {
         let mut record = json!({"device":"celular","interruptions":0,"duration_ms":3500,

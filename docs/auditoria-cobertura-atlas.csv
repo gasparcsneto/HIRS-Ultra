@@ -1,0 +1,254 @@
+atlas,macrodominio_id,macrodominio,classe_id,classe,catalogued,operationalized,with_activity,with_experiment,with_automated_experiment,documented_psychometrics
+0.24.0,all,Total deduplicado,agrupamento,Agrupamentos taxonômicos,265,5,3,0,0,0
+0.24.0,all,Total deduplicado,atividade,Classes de atividade,208,208,0,0,0,0
+0.24.0,all,Total deduplicado,capacidade_cognitiva,Capacidades cognitivas,107,51,25,10,10,0
+0.24.0,all,Total deduplicado,comportamento,Comportamentos,38,19,8,1,1,0
+0.24.0,all,Total deduplicado,condicao_funcional,Condições funcionais,67,7,2,1,0,0
+0.24.0,all,Total deduplicado,contexto,Contextos,55,19,11,1,0,0
+0.24.0,all,Total deduplicado,crenca,Crenças,18,8,3,0,0,0
+0.24.0,all,Total deduplicado,estado,Estados,13,5,3,0,0,0
+0.24.0,all,Total deduplicado,faceta,Facetas,271,33,16,1,0,0
+0.24.0,all,Total deduplicado,indeterminado,Classificação em revisão,150,45,10,0,0,0
+0.24.0,all,Total deduplicado,indicador,Indicadores operacionais,428,0,87,14,11,0
+0.24.0,all,Total deduplicado,parametro,Parâmetros matemáticos,8,5,1,0,0,0
+0.24.0,all,Total deduplicado,preferencia,Preferências,50,2,1,0,0,0
+0.24.0,all,Total deduplicado,traco_latente,Traços latentes candidatos,50,5,2,0,0,0
+0.24.0,macro-01,Personalidade,agrupamento,Agrupamentos taxonômicos,16,0,0,0,0,0
+0.24.0,macro-01,Personalidade,crenca,Crenças,1,0,0,0,0,0
+0.24.0,macro-01,Personalidade,faceta,Facetas,65,0,0,0,0,0
+0.24.0,macro-01,Personalidade,indeterminado,Classificação em revisão,8,0,0,0,0,0
+0.24.0,macro-01,Personalidade,indicador,Indicadores operacionais,3,0,1,0,0,0
+0.24.0,macro-01,Personalidade,traco_latente,Traços latentes candidatos,26,3,1,0,0,0
+0.24.0,macro-02,Temperamento,agrupamento,Agrupamentos taxonômicos,7,0,0,0,0,0
+0.24.0,macro-02,Temperamento,indicador,Indicadores operacionais,1,0,1,0,0,0
+0.24.0,macro-02,Temperamento,traco_latente,Traços latentes candidatos,18,1,1,0,0,0
+0.24.0,macro-03,Afetividade,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-03,Afetividade,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-03,Afetividade,estado,Estados,3,2,1,0,0,0
+0.24.0,macro-03,Afetividade,indeterminado,Classificação em revisão,6,2,0,0,0,0
+0.24.0,macro-03,Afetividade,indicador,Indicadores operacionais,4,0,1,0,0,0
+0.24.0,macro-04,Regulação emocional,agrupamento,Agrupamentos taxonômicos,6,0,0,0,0,0
+0.24.0,macro-04,Regulação emocional,faceta,Facetas,12,9,5,0,0,0
+0.24.0,macro-04,Regulação emocional,indeterminado,Classificação em revisão,12,9,0,0,0,0
+0.24.0,macro-04,Regulação emocional,indicador,Indicadores operacionais,18,0,5,0,0,0
+0.24.0,macro-05,Humor,agrupamento,Agrupamentos taxonômicos,1,0,0,0,0,0
+0.24.0,macro-06,Motivação,agrupamento,Agrupamentos taxonômicos,8,0,0,0,0,0
+0.24.0,macro-06,Motivação,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-06,Motivação,faceta,Facetas,17,0,0,0,0,0
+0.24.0,macro-06,Motivação,indeterminado,Classificação em revisão,17,1,1,0,0,0
+0.24.0,macro-06,Motivação,indicador,Indicadores operacionais,2,0,1,0,0,0
+0.24.0,macro-06,Motivação,traco_latente,Traços latentes candidatos,3,1,0,0,0,0
+0.24.0,macro-07,Interesses,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-07,Interesses,faceta,Facetas,3,0,0,0,0,0
+0.24.0,macro-07,Interesses,preferencia,Preferências,47,0,0,0,0,0
+0.24.0,macro-08,Valores,agrupamento,Agrupamentos taxonômicos,5,0,0,0,0,0
+0.24.0,macro-08,Valores,faceta,Facetas,49,7,1,0,0,0
+0.24.0,macro-08,Valores,indeterminado,Classificação em revisão,16,0,0,0,0,0
+0.24.0,macro-08,Valores,indicador,Indicadores operacionais,7,0,1,0,0,0
+0.24.0,macro-09,Metas e planejamento,agrupamento,Agrupamentos taxonômicos,5,0,0,0,0,0
+0.24.0,macro-09,Metas e planejamento,crenca,Crenças,3,1,1,0,0,0
+0.24.0,macro-09,Metas e planejamento,faceta,Facetas,8,0,0,0,0,0
+0.24.0,macro-09,Metas e planejamento,indeterminado,Classificação em revisão,4,4,2,0,0,0
+0.24.0,macro-09,Metas e planejamento,indicador,Indicadores operacionais,5,0,3,0,0,0
+0.24.0,macro-10,Identidade pessoal,agrupamento,Agrupamentos taxonômicos,6,0,0,0,0,0
+0.24.0,macro-10,Identidade pessoal,comportamento,Comportamentos,5,3,1,0,0,0
+0.24.0,macro-10,Identidade pessoal,estado,Estados,4,0,0,0,0,0
+0.24.0,macro-10,Identidade pessoal,indeterminado,Classificação em revisão,8,5,3,0,0,0
+0.24.0,macro-10,Identidade pessoal,indicador,Indicadores operacionais,9,0,4,0,0,0
+0.24.0,macro-10,Identidade pessoal,preferencia,Preferências,1,1,0,0,0,0
+0.24.0,macro-11,Identidade social,agrupamento,Agrupamentos taxonômicos,2,0,0,0,0,0
+0.24.0,macro-11,Identidade social,atividade,Classes de atividade,5,5,0,0,0,0
+0.24.0,macro-11,Identidade social,indicador,Indicadores operacionais,5,0,0,0,0,0
+0.24.0,macro-12,Autoconceito,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-12,Autoconceito,capacidade_cognitiva,Capacidades cognitivas,1,0,0,0,0,0
+0.24.0,macro-12,Autoconceito,indeterminado,Classificação em revisão,3,1,1,0,0,0
+0.24.0,macro-12,Autoconceito,indicador,Indicadores operacionais,1,0,1,0,0,0
+0.24.0,macro-12,Autoconceito,traco_latente,Traços latentes candidatos,3,0,0,0,0,0
+0.24.0,macro-13,Autoeficácia,agrupamento,Agrupamentos taxonômicos,1,0,0,0,0,0
+0.24.0,macro-14,Metacognição,agrupamento,Agrupamentos taxonômicos,6,0,0,0,0,0
+0.24.0,macro-14,Metacognição,capacidade_cognitiva,Capacidades cognitivas,2,1,0,0,0,0
+0.24.0,macro-14,Metacognição,comportamento,Comportamentos,1,1,1,0,0,0
+0.24.0,macro-14,Metacognição,crenca,Crenças,4,2,0,0,0,0
+0.24.0,macro-14,Metacognição,estado,Estados,1,1,1,0,0,0
+0.24.0,macro-14,Metacognição,indeterminado,Classificação em revisão,2,1,0,0,0,0
+0.24.0,macro-14,Metacognição,indicador,Indicadores operacionais,10,0,4,0,0,0
+0.24.0,macro-14,Metacognição,parametro,Parâmetros matemáticos,3,3,1,0,0,0
+0.24.0,macro-14,Metacognição,preferencia,Preferências,1,1,1,0,0,0
+0.24.0,macro-15,Atenção,agrupamento,Agrupamentos taxonômicos,9,0,0,0,0,0
+0.24.0,macro-15,Atenção,capacidade_cognitiva,Capacidades cognitivas,14,8,4,2,2,0
+0.24.0,macro-15,Atenção,comportamento,Comportamentos,1,1,1,1,1,0
+0.24.0,macro-15,Atenção,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-15,Atenção,estado,Estados,2,1,1,0,0,0
+0.24.0,macro-15,Atenção,faceta,Facetas,2,0,0,0,0,0
+0.24.0,macro-15,Atenção,indicador,Indicadores operacionais,12,0,6,3,3,0
+0.24.0,macro-15,Atenção,parametro,Parâmetros matemáticos,1,0,0,0,0,0
+0.24.0,macro-16,Percepção,agrupamento,Agrupamentos taxonômicos,10,0,0,0,0,0
+0.24.0,macro-16,Percepção,capacidade_cognitiva,Capacidades cognitivas,14,5,2,2,2,0
+0.24.0,macro-16,Percepção,condicao_funcional,Condições funcionais,6,0,0,0,0,0
+0.24.0,macro-16,Percepção,faceta,Facetas,17,0,0,0,0,0
+0.24.0,macro-16,Percepção,indeterminado,Classificação em revisão,7,0,0,0,0,0
+0.24.0,macro-16,Percepção,indicador,Indicadores operacionais,9,0,2,2,2,0
+0.24.0,macro-16,Percepção,parametro,Parâmetros matemáticos,1,1,0,0,0,0
+0.24.0,macro-17,Memória,agrupamento,Agrupamentos taxonômicos,14,0,0,0,0,0
+0.24.0,macro-17,Memória,capacidade_cognitiva,Capacidades cognitivas,31,20,12,4,4,0
+0.24.0,macro-17,Memória,comportamento,Comportamentos,1,0,0,0,0,0
+0.24.0,macro-17,Memória,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-17,Memória,faceta,Facetas,3,1,0,0,0,0
+0.24.0,macro-17,Memória,indeterminado,Classificação em revisão,1,0,0,0,0,0
+0.24.0,macro-17,Memória,indicador,Indicadores operacionais,22,0,12,4,4,0
+0.24.0,macro-18,Aprendizagem,agrupamento,Agrupamentos taxonômicos,12,0,0,0,0,0
+0.24.0,macro-18,Aprendizagem,capacidade_cognitiva,Capacidades cognitivas,10,5,1,0,0,0
+0.24.0,macro-18,Aprendizagem,comportamento,Comportamentos,8,3,1,0,0,0
+0.24.0,macro-18,Aprendizagem,condicao_funcional,Condições funcionais,3,0,0,0,0,0
+0.24.0,macro-18,Aprendizagem,crenca,Crenças,1,1,1,0,0,0
+0.24.0,macro-18,Aprendizagem,faceta,Facetas,4,0,0,0,0,0
+0.24.0,macro-18,Aprendizagem,indeterminado,Classificação em revisão,4,3,0,0,0,0
+0.24.0,macro-18,Aprendizagem,indicador,Indicadores operacionais,15,0,3,0,0,0
+0.24.0,macro-18,Aprendizagem,parametro,Parâmetros matemáticos,2,1,0,0,0,0
+0.24.0,macro-19,Funções executivas,agrupamento,Agrupamentos taxonômicos,9,0,0,0,0,0
+0.24.0,macro-19,Funções executivas,capacidade_cognitiva,Capacidades cognitivas,8,5,3,1,1,0
+0.24.0,macro-19,Funções executivas,comportamento,Comportamentos,2,2,0,0,0,0
+0.24.0,macro-19,Funções executivas,condicao_funcional,Condições funcionais,3,1,1,1,0,0
+0.24.0,macro-19,Funções executivas,faceta,Facetas,1,1,0,0,0,0
+0.24.0,macro-19,Funções executivas,indeterminado,Classificação em revisão,6,3,0,0,0,0
+0.24.0,macro-19,Funções executivas,indicador,Indicadores operacionais,16,0,5,2,1,0
+0.24.0,macro-19,Funções executivas,parametro,Parâmetros matemáticos,1,0,0,0,0,0
+0.24.0,macro-20,Raciocínio,agrupamento,Agrupamentos taxonômicos,8,0,0,0,0,0
+0.24.0,macro-20,Raciocínio,capacidade_cognitiva,Capacidades cognitivas,14,5,2,1,1,0
+0.24.0,macro-20,Raciocínio,faceta,Facetas,10,1,0,0,0,0
+0.24.0,macro-20,Raciocínio,indeterminado,Classificação em revisão,1,1,0,0,0,0
+0.24.0,macro-20,Raciocínio,indicador,Indicadores operacionais,7,0,2,1,1,0
+0.24.0,macro-21,Resolução de problemas,agrupamento,Agrupamentos taxonômicos,3,0,0,0,0,0
+0.24.0,macro-21,Resolução de problemas,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-21,Resolução de problemas,faceta,Facetas,1,0,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,agrupamento,Agrupamentos taxonômicos,10,0,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,atividade,Classes de atividade,6,6,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,capacidade_cognitiva,Capacidades cognitivas,4,1,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,comportamento,Comportamentos,5,2,1,0,0,0
+0.24.0,macro-22,Tomada de decisão,crenca,Crenças,1,0,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,faceta,Facetas,12,6,5,1,0,0
+0.24.0,macro-22,Tomada de decisão,indeterminado,Classificação em revisão,3,2,0,0,0,0
+0.24.0,macro-22,Tomada de decisão,indicador,Indicadores operacionais,18,0,6,1,0,0
+0.24.0,macro-23,Julgamento sob incerteza,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-23,Julgamento sob incerteza,comportamento,Comportamentos,3,2,0,0,0,0
+0.24.0,macro-23,Julgamento sob incerteza,contexto,Contextos,5,5,3,0,0,0
+0.24.0,macro-23,Julgamento sob incerteza,faceta,Facetas,2,2,1,0,0,0
+0.24.0,macro-23,Julgamento sob incerteza,indicador,Indicadores operacionais,9,0,4,0,0,0
+0.24.0,macro-24,Linguagem,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-24,Linguagem,capacidade_cognitiva,Capacidades cognitivas,6,1,1,0,0,0
+0.24.0,macro-24,Linguagem,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-24,Linguagem,faceta,Facetas,4,0,0,0,0,0
+0.24.0,macro-24,Linguagem,indicador,Indicadores operacionais,1,0,1,0,0,0
+0.24.0,macro-25,Comunicação,agrupamento,Agrupamentos taxonômicos,5,1,1,0,0,0
+0.24.0,macro-25,Comunicação,atividade,Classes de atividade,8,8,0,0,0,0
+0.24.0,macro-25,Comunicação,condicao_funcional,Condições funcionais,6,0,0,0,0,0
+0.24.0,macro-25,Comunicação,faceta,Facetas,4,2,0,0,0,0
+0.24.0,macro-25,Comunicação,indicador,Indicadores operacionais,11,0,1,0,0,0
+0.24.0,macro-26,Cognição social,agrupamento,Agrupamentos taxonômicos,6,0,0,0,0,0
+0.24.0,macro-26,Cognição social,capacidade_cognitiva,Capacidades cognitivas,3,0,0,0,0,0
+0.24.0,macro-26,Cognição social,crenca,Crenças,6,4,1,0,0,0
+0.24.0,macro-26,Cognição social,faceta,Facetas,5,0,0,0,0,0
+0.24.0,macro-26,Cognição social,indeterminado,Classificação em revisão,5,1,0,0,0,0
+0.24.0,macro-26,Cognição social,indicador,Indicadores operacionais,5,0,1,0,0,0
+0.24.0,macro-27,Interação social,agrupamento,Agrupamentos taxonômicos,8,0,0,0,0,0
+0.24.0,macro-27,Interação social,atividade,Classes de atividade,18,18,0,0,0,0
+0.24.0,macro-27,Interação social,condicao_funcional,Condições funcionais,3,1,1,0,0,0
+0.24.0,macro-27,Interação social,faceta,Facetas,15,0,0,0,0,0
+0.24.0,macro-27,Interação social,indeterminado,Classificação em revisão,3,2,0,0,0,0
+0.24.0,macro-27,Interação social,indicador,Indicadores operacionais,21,0,1,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,agrupamento,Agrupamentos taxonômicos,6,1,1,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,atividade,Classes de atividade,26,26,0,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,condicao_funcional,Condições funcionais,4,0,0,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,contexto,Contextos,7,0,0,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,faceta,Facetas,3,0,0,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,indeterminado,Classificação em revisão,1,0,0,0,0,0
+0.24.0,macro-28,Vínculos interpessoais,indicador,Indicadores operacionais,28,0,1,0,0,0
+0.24.0,macro-29,Cooperação,agrupamento,Agrupamentos taxonômicos,5,0,0,0,0,0
+0.24.0,macro-29,Cooperação,atividade,Classes de atividade,37,37,0,0,0,0
+0.24.0,macro-29,Cooperação,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-29,Cooperação,faceta,Facetas,2,1,1,0,0,0
+0.24.0,macro-29,Cooperação,indicador,Indicadores operacionais,38,0,1,0,0,0
+0.24.0,macro-30,Conflito interpessoal,agrupamento,Agrupamentos taxonômicos,1,0,0,0,0,0
+0.24.0,macro-31,Experiência cultural,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-31,Experiência cultural,condicao_funcional,Condições funcionais,4,1,0,0,0,0
+0.24.0,macro-31,Experiência cultural,contexto,Contextos,7,0,0,0,0,0
+0.24.0,macro-31,Experiência cultural,indicador,Indicadores operacionais,1,0,0,0,0,0
+0.24.0,macro-32,Pertencimento,agrupamento,Agrupamentos taxonômicos,2,0,0,0,0,0
+0.24.0,macro-32,Pertencimento,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-33,Criatividade,agrupamento,Agrupamentos taxonômicos,7,0,0,0,0,0
+0.24.0,macro-33,Criatividade,comportamento,Comportamentos,4,1,0,0,0,0
+0.24.0,macro-33,Criatividade,faceta,Facetas,7,3,3,0,0,0
+0.24.0,macro-33,Criatividade,indeterminado,Classificação em revisão,2,2,0,0,0,0
+0.24.0,macro-33,Criatividade,indicador,Indicadores operacionais,6,0,3,0,0,0
+0.24.0,macro-34,Imaginação,agrupamento,Agrupamentos taxonômicos,2,0,0,0,0,0
+0.24.0,macro-34,Imaginação,comportamento,Comportamentos,3,2,2,0,0,0
+0.24.0,macro-34,Imaginação,indicador,Indicadores operacionais,2,0,2,0,0,0
+0.24.0,macro-35,Experiência estética,agrupamento,Agrupamentos taxonômicos,1,0,0,0,0,0
+0.24.0,macro-36,Construção de sentido,agrupamento,Agrupamentos taxonômicos,2,0,0,0,0,0
+0.24.0,macro-36,Construção de sentido,atividade,Classes de atividade,3,3,0,0,0,0
+0.24.0,macro-36,Construção de sentido,indicador,Indicadores operacionais,3,0,0,0,0,0
+0.24.0,macro-37,Habilidades psicomotoras,agrupamento,Agrupamentos taxonômicos,5,0,0,0,0,0
+0.24.0,macro-37,Habilidades psicomotoras,condicao_funcional,Condições funcionais,5,0,0,0,0,0
+0.24.0,macro-37,Habilidades psicomotoras,faceta,Facetas,10,0,0,0,0,0
+0.24.0,macro-37,Habilidades psicomotoras,indeterminado,Classificação em revisão,8,1,0,0,0,0
+0.24.0,macro-37,Habilidades psicomotoras,indicador,Indicadores operacionais,1,0,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,agrupamento,Agrupamentos taxonômicos,10,0,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,atividade,Classes de atividade,34,34,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,condicao_funcional,Condições funcionais,12,3,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,contexto,Contextos,8,2,1,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,crenca,Crenças,2,0,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,estado,Estados,1,1,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,indeterminado,Classificação em revisão,2,0,0,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,indicador,Indicadores operacionais,40,0,1,0,0,0
+0.24.0,macro-38,Comportamento cotidiano,preferencia,Preferências,1,0,0,0,0,0
+0.24.0,macro-39,Hábitos e rotinas,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-39,Hábitos e rotinas,atividade,Classes de atividade,11,11,0,0,0,0
+0.24.0,macro-39,Hábitos e rotinas,indeterminado,Classificação em revisão,2,0,0,0,0,0
+0.24.0,macro-39,Hábitos e rotinas,indicador,Indicadores operacionais,11,0,0,0,0,0
+0.24.0,macro-40,Uso do tempo,agrupamento,Agrupamentos taxonômicos,3,1,1,0,0,0
+0.24.0,macro-40,Uso do tempo,atividade,Classes de atividade,14,14,0,0,0,0
+0.24.0,macro-40,Uso do tempo,indeterminado,Classificação em revisão,1,1,1,0,0,0
+0.24.0,macro-40,Uso do tempo,indicador,Indicadores operacionais,18,0,3,0,0,0
+0.24.0,macro-41,Sono e repouso,agrupamento,Agrupamentos taxonômicos,3,0,0,0,0,0
+0.24.0,macro-41,Sono e repouso,condicao_funcional,Condições funcionais,1,0,0,0,0,0
+0.24.0,macro-41,Sono e repouso,estado,Estados,2,0,0,0,0,0
+0.24.0,macro-41,Sono e repouso,faceta,Facetas,1,0,0,0,0,0
+0.24.0,macro-41,Sono e repouso,indeterminado,Classificação em revisão,2,0,0,0,0,0
+0.24.0,macro-42,Atividade física,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-42,Atividade física,atividade,Classes de atividade,19,19,0,0,0,0
+0.24.0,macro-42,Atividade física,condicao_funcional,Condições funcionais,2,1,0,0,0,0
+0.24.0,macro-42,Atividade física,faceta,Facetas,1,0,0,0,0,0
+0.24.0,macro-42,Atividade física,indeterminado,Classificação em revisão,1,0,0,0,0,0
+0.24.0,macro-42,Atividade física,indicador,Indicadores operacionais,20,0,0,0,0,0
+0.24.0,macro-43,Alimentação,agrupamento,Agrupamentos taxonômicos,4,0,0,0,0,0
+0.24.0,macro-43,Alimentação,atividade,Classes de atividade,2,2,0,0,0,0
+0.24.0,macro-43,Alimentação,condicao_funcional,Condições funcionais,2,0,0,0,0,0
+0.24.0,macro-43,Alimentação,indeterminado,Classificação em revisão,1,1,0,0,0,0
+0.24.0,macro-43,Alimentação,indicador,Indicadores operacionais,3,0,0,0,0,0
+0.24.0,macro-44,Estresse e enfrentamento,agrupamento,Agrupamentos taxonômicos,3,0,0,0,0,0
+0.24.0,macro-44,Estresse e enfrentamento,faceta,Facetas,2,0,0,0,0,0
+0.24.0,macro-44,Estresse e enfrentamento,indeterminado,Classificação em revisão,14,2,0,0,0,0
+0.24.0,macro-44,Estresse e enfrentamento,indicador,Indicadores operacionais,2,0,0,0,0,0
+0.24.0,macro-45,Bem-estar subjetivo,agrupamento,Agrupamentos taxonômicos,2,0,0,0,0,0
+0.24.0,macro-45,Bem-estar subjetivo,faceta,Facetas,1,0,0,0,0,0
+0.24.0,macro-45,Bem-estar subjetivo,indeterminado,Classificação em revisão,5,1,1,0,0,0
+0.24.0,macro-45,Bem-estar subjetivo,indicador,Indicadores operacionais,1,0,1,0,0,0
+0.24.0,macro-46,Experiência de trabalho,agrupamento,Agrupamentos taxonômicos,5,0,0,0,0,0
+0.24.0,macro-46,Experiência de trabalho,atividade,Classes de atividade,14,14,0,0,0,0
+0.24.0,macro-46,Experiência de trabalho,condicao_funcional,Condições funcionais,4,0,0,0,0,0
+0.24.0,macro-46,Experiência de trabalho,faceta,Facetas,10,0,0,0,0,0
+0.24.0,macro-46,Experiência de trabalho,indicador,Indicadores operacionais,14,0,0,0,0,0
+0.24.0,macro-47,Experiência educacional,agrupamento,Agrupamentos taxonômicos,6,0,0,0,0,0
+0.24.0,macro-47,Experiência educacional,atividade,Classes de atividade,11,11,0,0,0,0
+0.24.0,macro-47,Experiência educacional,comportamento,Comportamentos,5,2,1,0,0,0
+0.24.0,macro-47,Experiência educacional,condicao_funcional,Condições funcionais,4,0,0,0,0,0
+0.24.0,macro-47,Experiência educacional,indeterminado,Classificação em revisão,3,0,0,0,0,0
+0.24.0,macro-47,Experiência educacional,indicador,Indicadores operacionais,13,0,1,0,0,0
+0.24.0,macro-48,Comportamento digital,agrupamento,Agrupamentos taxonômicos,1,0,0,0,0,0
+0.24.0,macro-49,Ambiente físico,agrupamento,Agrupamentos taxonômicos,5,2,0,0,0,0
+0.24.0,macro-49,Ambiente físico,contexto,Contextos,18,2,2,1,0,0
+0.24.0,macro-49,Ambiente físico,indeterminado,Classificação em revisão,2,2,1,0,0,0
+0.24.0,macro-49,Ambiente físico,indicador,Indicadores operacionais,6,0,3,1,0,0
+0.24.0,macro-50,Transições de vida,agrupamento,Agrupamentos taxonômicos,3,0,0,0,0,0
+0.24.0,macro-50,Transições de vida,contexto,Contextos,10,10,5,0,0,0
+0.24.0,macro-50,Transições de vida,indicador,Indicadores operacionais,10,0,5,0,0,0

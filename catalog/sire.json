@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "reviewed_on": "2026-12-06",
   "dossiers": [
     {
@@ -266,18 +266,18 @@
       "fields": {
         "pt_br": {
           "status": "pendente",
-          "detail": "Correspondência com a edição brasileira ainda em revisão.",
+          "detail": "A versão disponibilizada em 2024 apresenta redação portuguesa europeia e identifica a base de 1998. A redação e as instruções efetivamente usadas no estudo brasileiro ainda dependem de cotejo.",
           "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
         },
         "reproduction": {
           "status": "restrito",
-          "detail": "A ficha da OMS indica CC BY-NC-SA 3.0. A correspondência entre a publicação em português e a versão validada no Brasil segue em revisão.",
+          "detail": "O original da OMS informa CC BY-NC-SA 3.0 IGO. O formulário português anterior à transferência credita o centro dinamarquês. O escopo de reprodução da redação e de adaptação digital exige revisão por artefato.",
           "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
         },
         "scoring": {
           "status": "pendente",
-          "detail": "Chave da edição operacional ainda pendente.",
-          "source": null
+          "detail": "A fonte portuguesa descreve seis categorias 0 a 5, soma de 0 a 25 e transformação multiplicada por quatro. O tratamento de faltantes e a edição brasileira ainda requerem revisão.",
+          "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
         },
         "validity": {
           "status": "pendente",
@@ -286,8 +286,8 @@
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Evidência de confiabilidade da edição pretendida ainda precisa de verificação.",
-          "source": null
+          "detail": "O alfa 0,83 relatado no estudo brasileiro se refere à amostra rural de 18 a 65 anos e à versão estudada. A precisão individual para a redação e a modalidade pretendidas está pendente.",
+          "source": "https://doi.org/10.1007/s00406-011-0255-x"
         },
         "population_norms": {
           "status": "pendente",

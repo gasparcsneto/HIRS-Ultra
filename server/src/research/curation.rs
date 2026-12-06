@@ -82,6 +82,19 @@ pub struct InstrumentPlanning {
     findings: Vec<&'static str>,
 }
 
+pub(super) fn studied_constructs() -> impl Iterator<Item = &'static str> {
+    REVIEW
+        .records
+        .iter()
+        .filter(|record| {
+            record
+                .dossier
+                .as_ref()
+                .is_some_and(sire::Dossier::documents_validity)
+        })
+        .flat_map(|record| record.candidate.construct_ids.iter().map(String::as_str))
+}
+
 pub fn assessment_planning() -> Vec<InstrumentPlanning> {
     REVIEW
         .records

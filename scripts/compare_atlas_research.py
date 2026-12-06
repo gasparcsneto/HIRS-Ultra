@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.linalg import solve
 from scipy.sparse import lil_matrix
 from scipy.sparse.csgraph import maximum_flow
 from scipy.special import expit, softmax
@@ -134,6 +135,128 @@ def verify_anchors(report):
     return len(groups)
 
 
+def independent_anchor_transfer():
+    """Location contrast for paired observations under known Gaussian scales."""
+    generator = np.random.default_rng(86753)
+    result = []
+    z = norm.ppf(.95)
+    for paired in (16, 64):
+        anchor_n = 4 * paired
+        sample_size = 4_000
+        noise_relative = generator.normal(0, .6 / np.sqrt(paired), size=sample_size)
+        noise_anchor = generator.normal(0, .4 / np.sqrt(anchor_n), size=sample_size)
+        se = np.hypot(.6 / np.sqrt(paired), .4 / np.sqrt(anchor_n))
+        present = .35
+        relative = -present + noise_relative
+        for transfer_bias in (0, .20):
+            external = present + transfer_bias + noise_anchor
+            estimate = relative + external
+            result.append(dict(paired=paired, external=anchor_n, transfer_bias=transfer_bias,
+                               unadjusted_coverage=float(np.mean(abs(relative) <= z * .6 / np.sqrt(paired))),
+                               coverage=float(np.mean(abs(estimate) <= z * se)),
+                               rmse=float(np.sqrt(np.mean(estimate**2)))))
+    return result
+
+
+def transfer_compatibility():
+    """Two independent references test a relative discrepancy on an anchored scale."""
+    rng = np.random.default_rng(87619)
+    n = 8_000
+    check = norm.ppf(.975)
+    z = norm.ppf(.95)
+    results = []
+    for paired in (16, 64):
+        rel_se, anchor_se = .6 / np.sqrt(paired), .4 / np.sqrt(4 * paired)
+        relative = -.35 + rng.normal(0, rel_se, size=n)
+        primary = .35 + rng.normal(0, anchor_se, size=n)
+        secondary = .35 + rng.normal(0, anchor_se, size=n)
+        se = np.hypot(rel_se, anchor_se)
+        for label, error1, error2 in (("correta", 0, 0), ("diferencial", .20, 0), ("comum", .20, .20)):
+            anchor = primary + error1
+            independent = secondary + error2
+            abstain = abs(anchor - independent) > check * np.sqrt(2) * anchor_se
+            estimate = relative + anchor
+            covered = abs(estimate) <= z * se
+            partially_identified = abs(estimate) <= z * se + .20
+            retained = covered[~abstain]
+            results.append(dict(pairs=paired, error=label, abstention=float(abstain.mean()),
+                                nominal=float(covered.mean()),
+                                nominal_when_retained=float(retained.mean()) if retained.size >= 30 else None,
+                                retained=int(retained.size),
+                                sensitivity=float(partially_identified.mean())))
+    return results
+
+
+def multimethod_transfer():
+    """Two traits, two dependent readouts and one calibration-only reference."""
+    dev_seeds = (3911, 3917)
+    validation_seeds = (5011, 5021, 5023, 5039)
+    load = np.vstack((np.eye(2), np.eye(2)))
+    systematic = np.array([.20, -.16])
+    # Unit-scale target loadings are identified by design. Method B shares
+    # reader A's common factor and additionally has trait-specific noise.
+    common = np.array([.15, .12, .15, .12])
+    residual = np.diag(np.square([.13, .12, .20, .18]))
+    covariance = residual + np.outer(common, common)
+    reference_cov = np.diag(np.square([.12, .10]))
+    paired_noise = covariance + load @ reference_cov @ load.T
+
+    def estimator(error_cov):
+        projected = solve(error_cov, load, assume_a="pos")
+        variance = solve(load.T @ projected, np.eye(2), assume_a="pos")
+        return variance @ projected.T, variance
+
+    gls, conditional_variance = estimator(covariance)
+    naive, naive_variance = estimator(np.diag(covariance.diagonal()))
+    np.testing.assert_allclose(gls @ load, np.eye(2), atol=1e-12)
+    # Independent QR expression on whitened data for the same GLS operator.
+    whiten = np.linalg.inv(np.linalg.cholesky(covariance))
+    np.testing.assert_allclose(np.linalg.pinv(whiten @ load) @ whiten, gls, atol=1e-12)
+    z = norm.ppf(.95)
+    results = []
+    for phase, seeds in (("desenvolvimento", dev_seeds), ("validacao", validation_seeds)):
+        for size in (16, 64):
+            samples = []
+            for seed in seeds:
+                rng = np.random.default_rng(seed)
+                paired = rng.multivariate_normal(np.zeros(4), paired_noise, (1200, size))
+                truth = rng.multivariate_normal([0, 0], [[1, .35], [.35, 1]], 1200)
+                noise = rng.multivariate_normal(np.zeros(4), covariance, 1200)
+                samples.append((paired.mean(axis=1), truth, noise))
+            bridge, truth, noise = (np.concatenate(columns) for columns in zip(*samples))
+            bridge_cov = paired_noise / size
+            for study, target_bias, reference_bias in (
+                ("compativel", np.zeros(2), np.zeros(2)),
+                ("vies_compartilhado", systematic, np.zeros(2)),
+                ("referencia_tambem_deslocada", systematic, systematic),
+            ):
+                paired_delta = bridge + (target_bias - reference_bias) @ load.T
+                target = truth @ load.T + target_bias @ load.T + noise
+                schemes = {
+                    "independencia_presumida": (target @ naive.T, naive_variance, 0),
+                    "covariancia_conhecida": (target @ gls.T, conditional_variance, 0),
+                    "contraste_calibrado": ((target - paired_delta) @ gls.T,
+                                            conditional_variance + gls @ bridge_cov @ gls.T, 0),
+                    "sensibilidade_referencia": ((target - paired_delta) @ gls.T,
+                                                  conditional_variance + gls @ bridge_cov @ gls.T, .20),
+                }
+                reference_contrast = paired_delta @ gls.T
+                contrast_se = np.sqrt((gls @ bridge_cov @ gls.T).diagonal())
+                # Bonferroni for two trait-specific two-sided contrasts.
+                flagged = (np.abs(reference_contrast) > norm.ppf(.9875) * contrast_se).any(axis=1)
+                for name, (fit, variance, bound) in schemes.items():
+                    error = fit - truth
+                    radius = z * np.sqrt(variance.diagonal()) + bound
+                    results.append(dict(phase=phase, pairs=size, design=study, estimator=name,
+                                        n=len(truth), flagged=float(flagged.mean()),
+                                        coverage=(np.abs(error) <= radius).mean(axis=0).tolist(),
+                                        rmse=np.sqrt((error**2).mean(axis=0)).tolist(),
+                                        bias=error.mean(axis=0).tolist(),
+                                        width=(2 * radius).tolist()))
+    return {"development": dev_seeds, "validation": validation_seeds,
+            "covariance": covariance.tolist(), "results": results}
+
+
 def coverage_by_condition(adaptive, dchim):
     groups = defaultdict(list)
     for row in dchim["calibration_transfer"]:
@@ -183,6 +306,7 @@ def main():
     parser.add_argument("cognitive", type=Path)
     parser.add_argument("adaptive", type=Path)
     parser.add_argument("dchim", type=Path)
+    parser.add_argument("--multimethod", type=Path, help="registra o ensaio MTMM sintético em JSON")
     args = parser.parse_args()
     row_data = json.loads(args.cognitive.read_text())["cognitive_processes"]["bayesian_regimes"]
     assert sum(row["fit"] is None for row in row_data) == 3
@@ -195,6 +319,21 @@ def main():
     print(f"Alocação · {verify_allocations(adaptive)} verificações por fluxo e 3 por MIP")
     print(f"Âncoras · {verify_anchors(dchim)} grupos temporais com intervalos reproduzidos")
     coverage_by_condition(adaptive, dchim)
+    for row in transfer_compatibility():
+        coverage = ("indeterminada" if row["nominal_when_retained"] is None
+                    else f"{row['nominal_when_retained']:.1%}")
+        print(f"Cotejo de âncoras · pares {row['pairs']} · erro {row['error']} · "
+              f"abstenção {row['abstention']:.1%} · cobertura retida {coverage} ({row['retained']} réplicas) · "
+              f"cobertura com sensibilidade {row['sensitivity']:.1%}")
+    for row in independent_anchor_transfer():
+        print(f"Âncora independente · pares {row['paired']} · viés de transferência {row['transfer_bias']:+.2f} · "
+              f"cobertura ajustada {row['coverage']:.1%} · cobertura sem ajuste {row['unadjusted_coverage']:.1%} · "
+              f"RMSE {row['rmse']:.3f}")
+    if args.multimethod:
+        args.multimethod.write_text(
+            json.dumps(multimethod_transfer(), indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
 
 
 if __name__ == "__main__":

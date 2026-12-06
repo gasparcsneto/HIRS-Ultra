@@ -12,8 +12,20 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def multimethod_base(self, catalog):
+        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-multimethod-batch.json"))
+
+    def operational_base(self, catalog):
+        return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
+
+    def cognitive_base(self, catalog):
+        return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
+
+    def situated_base(self, catalog):
+        return preceding(self.cognitive_base(catalog), review.load(catalog / "ontology-situated-observation-batch.json"))
+
     def learning_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-learning-trust-batch.json"))
+        return preceding(self.situated_base(catalog), review.load(catalog / "ontology-learning-trust-batch.json"))
 
     def regulation_base(self, catalog):
         return preceding(self.learning_base(catalog), review.load(catalog / "ontology-regulation-batch.json"))
@@ -147,7 +159,7 @@ class OntologyExpansionTest(unittest.TestCase):
         guides = review.load(catalog / "ontology-observation-guides.json")
         self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(regulation_sheet))
-        latest = review.load(catalog / "ontology.json")
+        latest = self.situated_base(catalog)
         learning = review.load(catalog / "ontology-learning-trust-batch.json")
         learning_sheet = catalog / "sources/hio-aprendizagem-confianca.tsv"
         self.assertEqual(classes.batch(published, learning_sheet,
@@ -156,7 +168,43 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(published, latest)
         self.assertTrue({node["id"] for node in learning["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(learning_sheet))
-        classified = classes.manifest(latest, mapping)
+        batch = review.load(catalog / "ontology-situated-observation-batch.json")
+        sheet = catalog / "sources/hio-observacoes-situadas.tsv"
+        current = self.cognitive_base(catalog)
+        self.assertEqual(classes.batch(latest, sheet,
+                         review.load(catalog / "sources/hio-observacoes-situadas-fontes.json"), current["release"]), batch)
+        self.assertEqual(review.expand_batch(latest, batch), current)
+        review.assess(latest, current)
+        self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(sheet))
+        latest = self.operational_base(catalog)
+        batch = review.load(catalog / "ontology-cognitive-operation-batch.json")
+        sheet = catalog / "sources/hio-operacao-cognitiva.tsv"
+        self.assertEqual(classes.batch(current, sheet,
+                         review.load(catalog / "sources/hio-operacao-cognitiva-fontes.json"), latest["release"]), batch)
+        self.assertEqual(review.expand_batch(current, batch), latest)
+        review.assess(current, latest)
+        self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(sheet))
+        current = self.multimethod_base(catalog)
+        batch = review.load(catalog / "ontology-operational-coverage-batch.json")
+        sheet = catalog / "sources/hio-cobertura-operacional.tsv"
+        self.assertEqual(classes.batch(latest, sheet,
+                         review.load(catalog / "sources/hio-cobertura-operacional-fontes.json"), current["release"]), batch)
+        self.assertEqual(review.expand_batch(latest, batch), current)
+        review.assess(latest, current)
+        self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(sheet))
+        published = review.load(catalog / "ontology.json")
+        batch = review.load(catalog / "ontology-multimethod-batch.json")
+        sheet = catalog / "sources/hio-multimetodo.tsv"
+        self.assertEqual(classes.batch(current, sheet,
+                         review.load(catalog / "sources/hio-multimetodo-fontes.json"), published["release"]), batch)
+        self.assertEqual(review.expand_batch(current, batch), published)
+        review.assess(current, published)
+        self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
+        mapping.update(classes.overrides(sheet))
+        classified = classes.manifest(published, mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",

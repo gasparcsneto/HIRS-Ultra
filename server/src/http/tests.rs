@@ -1240,6 +1240,14 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     assert_eq!(dossier["links"][0]["direction"], "contraria");
     assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
     assert_eq!(
+        dossier["atlas_evidence"]["source_groups"],
+        json!([{"method":"dpe","records":1}])
+    );
+    assert_eq!(
+        dossier["atlas_evidence"]["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(
         dossier["atlas_evidence"]["observations"][0]["result_kind"],
         "observacao_descritiva"
     );
@@ -1292,6 +1300,7 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     assert_eq!(dossier["links"], json!([]));
     assert_eq!(dossier["available"], json!([]));
     assert_eq!(dossier["atlas_evidence"]["observations"], json!([]));
+    assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(export["evidence_links"], json!([]));
     assert!(export["digital_sources"][0]["mattr20"].is_null());
@@ -1456,7 +1465,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 50);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 119);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2534,6 +2543,68 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
 }
 
 #[tokio::test]
+async fn numerical_pattern_requires_edition_key_and_preserves_omissions() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "chc21-gf";
+    let node = "chs-inducao-acertos";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body: Value| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,
+        "activity":"conferir_continuacao_numerica"}))
+        .await,
+        StatusCode::NO_CONTENT
+    );
+    let trials: Vec<_> = [true, false, true, false, true, false, true, false]
+        .into_iter()
+        .enumerate()
+        .map(|(i, expected)| {
+            let response = (i != 3).then_some(expected);
+            json!({"signal_present":expected,"response":response,"onset_ms":550,
+                "response_ms":response.map(|_|4000),"frame_ms":17,
+                "input":response.map(|_|"teclado"),"confidence":response.map(|_|2)})
+        })
+        .collect();
+    let mut draft = json!({"revision":2,"action":"salvar_experimento","context":"estudo","accepted":true,
+        "observation":{"device":"computador","duration_ms":35000,"interruptions":0,
+        "block":{"kind":"padrao_numerico","trials":trials}}});
+    draft["observation"]["block"]["trials"][0]["signal_present"] = json!(false);
+    assert_eq!(post(draft.clone()).await, StatusCode::UNPROCESSABLE_ENTITY);
+    draft["observation"]["block"]["trials"][0]["signal_present"] = json!(true);
+    assert_eq!(post(draft).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":3,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, exported) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let result = &exported["personal_research"]["entries"][0]["experiment"]["summary"];
+    assert_eq!(result["exact"], 7);
+    assert_eq!(result["conditions"][0]["counts"]["omissions"], 1);
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        &format!("/api/personal/evidence/{node}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+}
+
+#[tokio::test]
 async fn guided_library_runs_every_protocol_at_its_minimum_level() {
     use crate::research::hmaa::ACTIVITIES;
 
@@ -2544,7 +2615,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 33);
+    assert_eq!(guided.len(), 92);
     for (activity, protocol) in guided {
         let root = private_test_root();
         let router = app(
@@ -2618,4 +2689,156 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
                 .contains("Observação sintética de verificação.")
         );
     }
+}
+
+#[tokio::test]
+async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
+    let fixtures: Value =
+        serde_json::from_str(include_str!("../../../catalog/hmaa-binary-stimuli.json")).unwrap();
+    for (scope, kind) in [
+        ("miyake-funcoes", "conflito_simbolico"),
+        ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
+        ("fleming-calibracao", "confianca_logica"),
+    ] {
+        let root = private_test_root();
+        let router = app(
+            Store::open(&root.path().join("data"), &key()).unwrap(),
+            &root,
+        );
+        hmaa_profile(&router).await;
+        let mut settings = hmaa_get(&router).await["settings"].clone();
+        settings["level"] = json!(4);
+        settings["focus"] = json!(scope);
+        assert_eq!(
+            hmaa_config(&router, 0, settings).await,
+            StatusCode::NO_CONTENT
+        );
+        let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+        assert_eq!(
+            post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+            StatusCode::NO_CONTENT
+        );
+        let trials: Vec<_> = fixtures[kind]["trials"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .enumerate()
+            .map(|(index, stimulus)| {
+                let expected = stimulus["expected"].as_bool().unwrap();
+                let answered = index > 0;
+                json!({"signal_present":expected,"response":answered.then_some(expected),
+                    "onset_ms":600,"response_ms":answered.then_some(1000),"frame_ms":16,
+                    "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)})
+            })
+            .collect();
+        let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
+            "accepted":false,"observation":{"device":"celular","duration_ms":30000,
+            "interruptions":0,"block":{"kind":kind,"trials":trials}}});
+        assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
+        save["accepted"] = json!(true);
+        assert_eq!(post(save).await, StatusCode::NO_CONTENT);
+        assert_eq!(
+            post(json!({"revision":3,"action":"pausar"})).await,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(
+            post(json!({"revision":4,"action":"retomar"})).await,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(
+            post(json!({"revision":5,"action":"concluir_roteiro","accepted":true})).await,
+            StatusCode::NO_CONTENT
+        );
+        let indicator = fixtures[kind]["indicator"].as_str().unwrap();
+        let route = format!("/api/personal/evidence/{indicator}");
+        let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+        assert_eq!(
+            dossier["atlas_evidence"]["source_groups"],
+            json!([{"method":"caderno","records":1}])
+        );
+        assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+        let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+        let entry = &export["personal_research"]["entries"][0];
+        let summary = &entry["experiment"]["summary"];
+        assert_eq!(summary["omissions"], 1);
+        if kind == "confianca_logica" {
+            let confidence = &summary["confidence_accuracy"];
+            assert_eq!(confidence["missing_among_answers"], 1);
+            assert_eq!(confidence["stated"], 6);
+            assert!((confidence["brier"].as_f64().unwrap() - 0.09).abs() < 1e-12);
+        } else {
+            assert!(summary.get("confidence_accuracy").is_none());
+        }
+        let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+        assert_eq!(
+            local(&router, Method::DELETE, &entry_route, Value::Null)
+                .await
+                .0,
+            StatusCode::NO_CONTENT
+        );
+        let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+        assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
+    }
+}
+
+#[tokio::test]
+async fn declared_agreement_groups_distinct_records_without_inferring_independence() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let node = "rdoc-inibicao-resposta";
+    let inputs = [
+        "43cab411-1872-4b58-a2a2-c72559a91f98",
+        "43cab411-1872-4b58-a2a2-c72559a91f99",
+    ];
+    for id in inputs {
+        let content = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+            "consent_version":"1.0.0","content":{"kind":"texto","text":"Registro sintético nesta sessão."}});
+        assert_eq!(
+            local(&router, Method::POST, "/api/dpe/import", content)
+                .await
+                .0,
+            StatusCode::CREATED
+        );
+        let entry = json!({"node_id":node,"node_version":1,"source_id":id,"method":"dpe",
+            "direction":"relacionada","accepted":true});
+        assert_eq!(
+            local(&router, Method::POST, "/api/personal/evidence", entry)
+                .await
+                .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let route = format!("/api/personal/evidence/{node}");
+    let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+    assert_eq!(
+        dossier["atlas_evidence"]["source_groups"],
+        json!([{"method":"dpe","records":2}])
+    );
+    assert_eq!(
+        dossier["atlas_evidence"]["declared_agreement"],
+        json!([{"node":node,"revision":1,"distinct_sources":2,"methods":1}])
+    );
+    assert_eq!(
+        dossier["atlas_evidence"]["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(
+        dossier["judgment"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    let revoke = format!("/api/dpe/sources/{}/revoke", inputs[0]);
+    assert_eq!(
+        local(&router, Method::POST, &revoke, json!({})).await.0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+    assert_eq!(
+        dossier["atlas_evidence"]["source_groups"],
+        json!([{"method":"dpe","records":1}])
+    );
+    assert_eq!(dossier["atlas_evidence"]["declared_agreement"], json!([]));
 }

@@ -53,9 +53,10 @@ const decisions = {
 type Decision = keyof typeof decisions
 
 const firstReviews = [
-  { id: 'ipip-bffm-50-en', next: 'Curadoria · cotejar a edição de 50 itens efetivamente usada no estudo brasileiro com o formulário, a chave e os direitos.' },
-  { id: 'bfi-original-ptbr-2022', next: 'Curadoria e titular · conferir correspondência do formulário brasileiro, direito de reprodução digital e finalidade de uso.' },
-  { id: 'erq-ptbr', next: 'Psicometria e curadoria · conferir correspondência da forma brasileira e avaliar a evidência para uso descritivo individual.' },
+  { id: 'ipip-bffm-50-en', owner: 'Curadoria e autores', next: 'Cotejar a edição de 50 itens usada no estudo brasileiro com o formulário, a chave e os direitos.' },
+  { id: 'bfi-original-ptbr-2022', owner: 'Curadoria, titulares e psicometrista', next: 'Conferir a forma eletrônica usada no estudo, a chave e o direito de reprodução digital para esta finalidade.' },
+  { id: 'erq-ptbr', owner: 'Psicometrista, curadoria e titular', next: 'Cotejar a forma de dez itens, a chave e a precisão para uso descritivo individual.' },
+  { id: 'who-5-oms-2024-pt', owner: 'Curadoria, revisão jurídica e psicólogo', next: 'Cotejar a edição portuguesa de 2024 com a brasileira estudada e conferir a licença na modalidade digital.' },
 ]
 const followingReviews = ['mini-ipip-20-en', 'ipip-neo-120-johnson', 'ipip-neo-120-maples', 'ipip-neo-300-goldberg']
 const decisionPriorities = [...firstReviews.map((entry) => entry.id), ...followingReviews]
@@ -99,6 +100,28 @@ export function CurationReview({ nodes }: { nodes: Foundation['ontology']['nodes
     {report && <>
       <p>SIRE {report.sire_version} · Catálogo {report.version} · Revisão {report.reviewed_on}</p>
       <p>O início da fila reúne as verificações documentais da primeira bateria e as outras edições IPIP investigadas em paralelo.</p>
+      <details className="card panel">
+        <summary>Matriz de prontidão da primeira bateria</summary>
+        {firstReviews.map(({ id, owner, next }) => {
+          const record = report.records.find((row) => row.candidate.id === id)
+          if (!record?.dossier) return null
+          const sections = [
+            ['Direitos', ['reproduction']], ['Evidência', ['validity', 'reliability', 'scoring']],
+            ['Modalidade digital', ['digital_equivalence']], ['Enquadramento', ['application', 'brazilian_regulation', 'psychologist']],
+          ] as const
+          return <article key={id}>
+            <h3>{record.dossier.edition}</h3>
+            <dl>
+              {sections.map(([label, fields]) => <div key={label} className="parameter-row">
+                <dt>{label}</dt>
+                <dd>{fields.map((key) => record.dossier?.fields[key]?.detail ?? 'Pendente').join(' ')}</dd>
+              </div>)}
+              <div className="parameter-row"><dt>Impedimento a resolver</dt><dd>{next}</dd></div>
+              <div className="parameter-row"><dt>Responsáveis</dt><dd>{owner}</dd></div>
+            </dl>
+          </article>
+        })}
+      </details>
       <div className="digital-fields">
         <label>Fila de decisões humanas<select value={decisionFilter} onChange={(event) => setDecisionFilter(event.target.value as Decision | '')}>
           <option value="">Todos os dossiês</option>

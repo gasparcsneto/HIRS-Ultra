@@ -58,6 +58,8 @@ interface Dossier {
     observations: AtlasObservation[]
     declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number }[]
     supporting: number; contrary: number; inconclusive: number; missing_context: number
+    source_groups: { method: string; records: number }[]
+    independence: 'nao_estabelecida_pela_proveniencia'
   }
   links: { id: string; node_version: number; direction: string; observation: Observation }[]
   available: Observation[]
@@ -309,9 +311,15 @@ function PerspectiveView({ dossier, perspective, label }: {
         <a href={atlasHref(group.node, 'comportamental')}>{label(group.node)}</a> · {group.distinct_sources} fontes com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
       </li>)}</ul> : <p>Sem convergência declarada entre fontes distintas para o mesmo registro de catálogo.</p>}
+      {records.source_groups.length > 0 && <details>
+        <summary>Métodos e possível origem comum</summary>
+        <ul>{records.source_groups.map(({ method, records: count }) =>
+          <li key={method}>{methods[method]} · {count} {count === 1 ? 'registro distinto' : 'registros distintos'}</li>)}</ul>
+        <p>Registros do mesmo tipo podem compartilhar influências. Tipos diferentes também podem partir da mesma pessoa, situação ou instrumento.</p>
+        <p>Independência das fontes ainda não estabelecida. A confirmação de uma característica exige evidências de medição apropriadas.</p>
+      </details>}
       {!study.indicators.length && <p>Lacuna de catálogo · operacionalização direta indisponível.</p>}
       {!records.observations.length && empty}
-      <p>As convergências e discordâncias descrevem vínculos declarados. A comparabilidade dos métodos exige desenho de medição próprio.</p>
     </>}
   </section>
 }
