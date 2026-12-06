@@ -250,6 +250,8 @@ pub struct Index {
 struct ScientificCounts {
     catalogued: usize,
     operationalized: usize,
+    with_activity: usize,
+    documented_psychometrics: usize,
 }
 
 fn methods_in(scope: Option<&str>) -> BTreeMap<Method, usize> {
@@ -277,7 +279,7 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
     let records = classification["nodes"]
         .as_object()
         .expect("fichas de classificação");
-    let operationalized: BTreeSet<_> = ONTOLOGY["relations"]
+    let operational_edges: Vec<_> = ONTOLOGY["relations"]
         .as_array()
         .expect("relações no Atlas")
         .iter()
@@ -289,8 +291,28 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
                         == pointer["version"].as_i64()
                 })
         })
-        .filter_map(|edge| edge["to"]["id"].as_str())
+        .filter_map(|edge| Some((edge["from"]["id"].as_str()?, edge["to"]["id"].as_str()?)))
         .collect();
+    let operationalized: BTreeSet<_> = operational_edges
+        .iter()
+        .map(|&(_, construct)| construct)
+        .collect();
+    let indicators: BTreeSet<_> = ACTIVITIES
+        .iter()
+        .filter_map(|activity| {
+            let protocol = activity.protocol.as_ref()?;
+            INDEX
+                .revision(protocol.atlas_node)
+                .map(|_| protocol.atlas_node)
+        })
+        .collect();
+    let covered: BTreeSet<_> = operational_edges
+        .into_iter()
+        .filter(|(indicator, _)| indicators.contains(indicator))
+        .map(|(_, construct)| construct)
+        .chain(indicators.iter().copied())
+        .collect();
+    let studied: BTreeSet<_> = super::curation::studied_constructs().collect();
     let count = |scope: Option<&str>| {
         let mut summary = BTreeMap::<&str, ScientificCounts>::new();
         for (id, record) in records {
@@ -301,6 +323,8 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
             let cell = summary.entry(class).or_default();
             cell.catalogued += 1;
             cell.operationalized += usize::from(operationalized.contains(id.as_str()));
+            cell.with_activity += usize::from(covered.contains(id.as_str()));
+            cell.documented_psychometrics += usize::from(studied.contains(id.as_str()));
         }
         summary
     };

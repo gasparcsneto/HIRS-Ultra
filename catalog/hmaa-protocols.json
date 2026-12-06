@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -2410,6 +2410,651 @@
           "reason": "A aplicação guarda a sequência original e separa o total de tentativas por condição.",
           "steps": [],
           "experiment": "estrutura_visual"
+        }
+      }
+    },
+    {
+      "id": "registrar_cerq_aceitacao",
+      "title": "Registrar o que já ocorreu",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 1,
+      "minutes": 7,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cerq-repertorio-cognitivo",
+      "protocol": {
+        "atlas_node": "hirs29-cerq-aceitacao",
+        "purpose": "Separar o que aconteceu do que ainda pode mudar.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "O registro descreve a situação escolhida e pode mudar ao longo do tempo.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que fato simples já ocorreu?",
+              "observable": "Fato relatado"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que ainda pode mudar?",
+              "observable": "Condição aberta"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que parte não consegue verificar?",
+              "observable": "Lacuna declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_cerq_foco_positivo",
+      "title": "Descrever uma mudança de foco",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cerq-repertorio-cognitivo",
+      "protocol": {
+        "atlas_node": "hirs29-cerq-foco-positivo",
+        "purpose": "Registrar a mudança de foco durante um contratempo.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "O registro descreve a situação escolhida e pode mudar ao longo do tempo.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Em que estava pensando inicialmente?",
+              "observable": "Conteúdo inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que outro assunto passou a ocupar sua atenção?",
+              "observable": "Conteúdo posterior"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que aconteceu entre os dois momentos?",
+              "observable": "Condição de transição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_cerq_planejamento",
+      "title": "Planejar um passo após um contratempo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cerq-repertorio-cognitivo",
+      "protocol": {
+        "atlas_node": "hirs29-cerq-planejamento",
+        "purpose": "Distinguir a ação imaginada da ação realizada.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "O registro descreve a situação escolhida e pode mudar ao longo do tempo.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que situação gostaria de abordar?",
+              "observable": "Situação escolhida"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual ação pequena considerou possível?",
+              "observable": "Ação imaginada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Quais condições precisariam estar presentes?",
+              "observable": "Condição necessária"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_cerq_perspectiva",
+      "title": "Comparar uma situação com outra referência",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cerq-repertorio-cognitivo",
+      "protocol": {
+        "atlas_node": "hirs29-cerq-perspectiva",
+        "purpose": "Documentar o ponto de referência que mudou a avaliação.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "O registro descreve a situação escolhida e pode mudar ao longo do tempo.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "O que avaliou sobre a situação?",
+              "observable": "Avaliação inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "A que outra situação a comparou?",
+              "observable": "Referência declarada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que a comparação explica ou deixa em aberto?",
+              "observable": "Limites formulados"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_cerq_ruminacao",
+      "title": "Anotar retornos a um tema",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "cerq-repertorio-cognitivo",
+      "protocol": {
+        "atlas_node": "hirs29-cerq-ruminacao",
+        "purpose": "Comparar ocasiões declaradas de retorno ao mesmo tema.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "O registro descreve a situação escolhida e pode mudar ao longo do tempo.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que tema cotidiano escolheu acompanhar?",
+              "observable": "Tema"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Em que duas ocasiões notou o retorno ao tema?",
+              "observable": "Ocasiões e datas"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que lembra e o que anotou na hora?",
+              "observable": "Proveniência por ocasião"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_gdms_racional",
+      "title": "Guardar um critério de escolha",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 1,
+      "minutes": 7,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "gdms-estilos-decisao",
+      "protocol": {
+        "atlas_node": "hirs29-gdms-racional",
+        "purpose": "Registrar o critério usado em uma decisão simples.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "Uma escolha isolada não estabelece uma abordagem habitual de decisão.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Entre quais duas opções escolheu?",
+              "observable": "Opções"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual critério usou?",
+              "observable": "Critério declarado"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que opção ficou menos clara?",
+              "observable": "Incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_gdms_intuitivo",
+      "title": "Registrar uma impressão antes de decidir",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "gdms-estilos-decisao",
+      "protocol": {
+        "atlas_node": "hirs29-gdms-intuitivo",
+        "purpose": "Preservar a impressão antes da comparação.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "Uma escolha isolada não estabelece uma abordagem habitual de decisão.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi sua primeira impressão?",
+              "observable": "Impressão inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que informação conferiu depois?",
+              "observable": "Informação posterior"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que ponto mudou ou continuou incerto?",
+              "observable": "Revisão ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_gdms_dependente",
+      "title": "Distinguir conselho e decisão",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "gdms-estilos-decisao",
+      "protocol": {
+        "atlas_node": "hirs29-gdms-dependente",
+        "purpose": "Conservar o papel de uma orientação recebida.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "Uma escolha isolada não estabelece uma abordagem habitual de decisão.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "De que tipo de conselho precisava?",
+              "observable": "Questão submetida"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que orientação considerou, sem identificar a fonte pessoal?",
+              "observable": "Conteúdo do conselho"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "O que decidiu fazer e em que condições?",
+              "observable": "Decisão e contexto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_gdms_evitativo",
+      "title": "Registrar um adiamento de decisão",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "gdms-estilos-decisao",
+      "protocol": {
+        "atlas_node": "hirs29-gdms-evitativo",
+        "purpose": "Comparar prazo previsto e conduta observada.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "Uma escolha isolada não estabelece uma abordagem habitual de decisão.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Quando pretendia decidir?",
+              "observable": "Prazo inicial"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "O que mudou antes do prazo?",
+              "observable": "Condição observada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Quando decidiu ou o que permanece em aberto?",
+              "observable": "Desfecho ou pendência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_risco_recreativo",
+      "title": "Descrever uma incerteza no lazer",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um cenário fictício, sem executar nenhuma ação arriscada.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "dospert-contextos",
+      "protocol": {
+        "atlas_node": "hirs29-risco-recreativo",
+        "purpose": "Preservar alternativas e incertezas em um cenário delimitado.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "A descrição contextual não estima propensão individual ao risco.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Invente uma escolha de lazer com duas alternativas.",
+              "observable": "Alternativas fictícias"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que consequência é incerta?",
+              "observable": "Consequência esperada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que informação mudaria a escolha?",
+              "observable": "Informação desejada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_risco_social",
+      "title": "Explorar uma incerteza de convivência",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um cenário fictício, sem executar nenhuma ação arriscada.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "dospert-contextos",
+      "protocol": {
+        "atlas_node": "hirs29-risco-social",
+        "purpose": "Preservar alternativas e incertezas em um cenário delimitado.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "A descrição contextual não estima propensão individual ao risco.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Invente duas formas de iniciar uma conversa.",
+              "observable": "Alternativas fictícias"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que desfecho distinto imaginou para cada forma?",
+              "observable": "Consequências imaginadas"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "De onde veio essa expectativa?",
+              "observable": "Fonte declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_risco_etico",
+      "title": "Comparar consequências diante de uma regra",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um cenário fictício, sem executar nenhuma ação arriscada.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 5,
+      "minutes": 11,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "dospert-contextos",
+      "protocol": {
+        "atlas_node": "hirs29-risco-etico",
+        "purpose": "Preservar alternativas e incertezas em um cenário delimitado.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "A descrição contextual não estima propensão individual ao risco.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Invente uma situação trivial com uma regra explícita.",
+              "observable": "Regra e situação"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Que consequência seria incerta se a regra fosse seguida?",
+              "observable": "Consequência considerada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Que efeito diferente seria possível sob outra ação?",
+              "observable": "Alternativa e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_regiao_esperada",
+      "title": "Anotar onde esperava encontrar um objeto",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma situação comum e de baixo risco. Use palavras próprias e evite detalhes identificáveis.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "level": 5,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 7,
+      "method": "reflexao",
+      "needs_observation": true,
+      "scope": "wolfe-busca-visual",
+      "protocol": {
+        "atlas_node": "hirs29-busca-cena",
+        "purpose": "Comparar expectativa espacial e localização encontrada.",
+        "completion": "Responder às três etapas ou registrar o que ficou indeterminado.",
+        "limitation": "A oportunidade de observar e a organização do ambiente variam entre ocasiões.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "O roteiro distingue a situação, a observação e a interpretação da pessoa.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Que objeto comum procurou?",
+              "observable": "Alvo"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Antes de procurar, em que região esperava encontrá-lo?",
+              "observable": "Região esperada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Onde o encontrou ou por que a busca ficou indeterminada?",
+              "observable": "Local observado ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "buscar_triangulo_original",
+      "title": "Localizar um triângulo entre símbolos",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Em cada tentativa, indique se há um triângulo entre os símbolos. Se o estímulo não estiver acessível, você pode recusar a atividade.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 2,
+      "minutes": 6,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "wolfe-busca-visual",
+      "protocol": {
+        "atlas_node": "hirs29-busca-alvo",
+        "purpose": "Registrar presença indicada em conjuntos de seis e doze símbolos.",
+        "completion": "Registrar oito tentativas e salvar. É possível omitir a confiança.",
+        "limitation": "São poucas tentativas de ordem fixa. Densidade e disposição também variam; a atividade não isola o efeito do tamanho e o relógio é de software.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "O navegador registra as tentativas por condição e o servidor confere a chave da edição.",
+          "steps": [],
+          "experiment": "busca_visual"
+        }
+      }
+    },
+    {
+      "id": "conferir_continuacao_numerica",
+      "title": "Conferir a continuação de uma sequência",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Verifique se o número proposto mantém um passo constante ou dois passos alternados como os dos exemplos. Há uma janela de resposta por tentativa.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gf",
+      "protocol": {
+        "atlas_node": "chs-inducao-acertos",
+        "purpose": "Registrar respostas a propostas de continuidade em sequências originais.",
+        "completion": "Registrar oito tentativas e salvar. É possível omitir a confiança.",
+        "limitation": "A regra esperada se restringe às alternativas enunciadas. Prática, aritmética e estratégias afetam as respostas. O relógio é de software.",
+        "consent": "Autorizo guardar respostas, contexto e condições observadas nesta instalação cifrada. Posso recusar, interromper ou apagar o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "O navegador registra as tentativas por condição e o servidor confere a chave da edição.",
+          "steps": [],
+          "experiment": "padrao_numerico"
         }
       }
     }

@@ -163,3 +163,12 @@ depósitos. Metas intermediárias de 250 subdomínios, 1.200 características,
 documentadas foi alcançado no catálogo bibliográfico. As metas finais
 continuam definidas como metas de catalogação e engenharia.
 [Operação, resultados e decisões de curadoria](expansao-cientifica-alpha.md)
+
+### Modelagem cognitiva dinâmica e prontidão instrumental
+
+Atlas 0.23.0, 75 protocolos em cinco níveis, sete tarefas originais
+automatizadas e comparação temporal de aprendizagem estacionária,
+dinâmica e por erro de previsão. A operação mantém o SHA do PR #27
+como referência estável. A expansão do SKAE segue para 300 e 400
+identidades distintas e rastreáveis. Os números são metas de catálogo.
+[Resultados e decisões documentais](modelagem-cognitiva-dinamica.md)

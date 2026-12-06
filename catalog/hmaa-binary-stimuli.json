@@ -1,0 +1,108 @@
+{
+  "busca_visual": {
+    "labels": [
+      "Seis símbolos",
+      "Doze símbolos"
+    ],
+    "indicator": "hirs29-busca-alvo",
+    "prompt": "Há um triângulo entre os símbolos?",
+    "yes": "Há um triângulo",
+    "no": "Não há triângulo",
+    "limit_ms": 4000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "○ × ○ × △ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "○ × ○ × ○ ○ × ○ ○ × ○ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "× ○ × ○ × ○ ○ △ ○ × ○ ×",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "× ○ ○ × ○ ×",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○ × △ ○ ○ × ○ × ○ ○ × ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "○ × ○ × ○ ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "× ○ × ○ ○ △",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "× ○ ○ × ○ × ○ ○ × ○ ○ ×",
+        "expected": false
+      }
+    ]
+  },
+  "padrao_numerico": {
+    "labels": [
+      "Passo constante",
+      "Passos alternados"
+    ],
+    "indicator": "chs-inducao-acertos",
+    "prompt": "O próximo número proposto segue o padrão mostrado?",
+    "yes": "Segue o padrão",
+    "no": "Não segue o padrão",
+    "limit_ms": 10000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "2, 4, 6, 8 → 10",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "3, 5, 8, 10 → 12",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "4, 7, 8, 11 → 12",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "6, 9, 12, 15 → 19",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "1, 5, 7, 11 → 13",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "12, 10, 8, 6 → 3",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "4, 9, 14, 19 → 24",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "9, 8, 6, 5 → 4",
+        "expected": false
+      }
+    ]
+  }
+}

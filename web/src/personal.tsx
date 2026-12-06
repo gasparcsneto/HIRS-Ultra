@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { verbalWords, type ExperimentReport } from './cognitive-activity'
+import { binaryDesign, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -173,13 +173,15 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const detection = summary.detection
   const verbal = draft.block.kind === 'memoria_verbal'
   const structure = summary.structure
-  const node = structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem'
+  const design = binaryDesign(draft.block.kind)
+  const conditions = summary.conditions ?? structure?.map((counts, i) => ({ counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos' }))
+  const node = design?.indicator ?? (structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
-    {structure ? <dl>{structure.map((condition, index) => <div key={index}>
-      <dt>{index === 0 ? 'Figura inteira' : 'Símbolos pequenos'}</dt>
+    {conditions ? <dl>{conditions.map(({ label, counts: condition }) => <div key={label}>
+      <dt>{label}</dt>
       <dd>{condition.correct} respostas esperadas · {condition.errors} divergências · {condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
     </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
@@ -193,7 +195,8 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
         {'latency_ms' in trial
           ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
           : 'signal_present' in trial
-            ? `${structure
+            ? `${design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu sim' : 'Respondeu não'}`
+              : structure
               ? `${visualStimuli[index].focus === 'global' ? 'Figura inteira' : 'Símbolos pequenos'} · Forma pedida ${trial.signal_present ? 'cruz' : 'quadrado'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu cruz' : 'Respondeu quadrado'}`
               : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : ['baixa', 'média', 'alta'][trial.confidence - 1]}`
           : 'recall_ms' in trial

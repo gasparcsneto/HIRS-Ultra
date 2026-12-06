@@ -97,6 +97,15 @@ enum Status {
     NaoAplicavel,
 }
 
+impl Dossier {
+    pub(super) fn documents_validity(&self) -> bool {
+        self.fields.get("validity").is_some_and(|record| {
+            record.status == Status::Confirmado
+                && record.source.as_deref().is_some_and(has_https_link_syntax)
+        })
+    }
+}
+
 pub(super) fn findings(dossier: Option<&Dossier>) -> Vec<&'static str> {
     let Some(dossier) = dossier else {
         return vec!["dossie_ausente"];

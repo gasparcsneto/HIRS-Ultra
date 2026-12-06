@@ -1004,3 +1004,71 @@ test('salva, retoma e vincula ao Atlas a classificação da figura composta', as
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   expect((await (await request.get('/api/personal/evidence/hirs28-visual-global')).json()).links).toEqual([])
 })
+
+test('busca visual original registra condições, recuperação do rascunho e exclusão', async ({ page, request, baseURL }) => {
+  test.setTimeout(70_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('wolfe-busca-visual')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Localizar um triângulo entre símbolos/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  for (const [i, present] of [true, false, true, false, true, false, true, false].entries()) {
+    await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    await expect(experiment.getByRole('img', { name: 'Conjunto para busca visual' })).toBeVisible()
+    await experiment.getByRole('button', { name: present ? 'Há um triângulo' : 'Não há triângulo', exact: true }).click()
+    await experiment.getByRole('button', { name: i === 0 ? 'Média' : 'Prefiro pular' }).click()
+    if (i === 0) {
+      await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await experiment.getByRole('checkbox').check()
+    }
+  }
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const entry = (await (await request.get('/api/export')).json()).personal_research.entries[0]
+  expect(entry.experiment.summary.conditions).toEqual([
+    { label: 'Seis símbolos', counts: { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 1 } },
+    { label: 'Doze símbolos', counts: { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 0 } },
+  ])
+  await page.goto('/#atlas?caracteristica=hirs29-busca-alvo&perspectiva=comportamental')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  expect((await (await request.get('/api/personal/evidence/hirs29-busca-alvo')).json()).links).toEqual([])
+})
+
+test('continuação numérica mostra a sequência e salva uma resposta voluntária', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('chc21-gf')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Conferir a continuação de uma sequência/ }).click()
+  const experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await experiment.getByRole('checkbox').check()
+  await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(experiment.getByText('2, 4, 6, 8 → 10', { exact: true })).toHaveText('2, 4, 6, 8 → 10')
+  await experiment.getByRole('button', { name: 'Segue o padrão', exact: true }).click()
+  await experiment.getByRole('button', { name: 'Prefiro pular' }).click()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await expect(experiment.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})

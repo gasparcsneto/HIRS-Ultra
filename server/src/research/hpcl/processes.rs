@@ -1,4 +1,5 @@
 //! Small cognitive-process models fitted to synthetic data only.
+mod change;
 mod regimes;
 
 use serde::Serialize;
@@ -391,6 +392,7 @@ pub(super) struct Report {
     detection: Vec<DetectionTrial>,
     learning: Vec<LearningTrial>,
     bayesian_regimes: Vec<regimes::Trial>,
+    change_detection: Vec<change::Trial>,
 }
 
 pub(super) fn report() -> Report {
@@ -437,6 +439,7 @@ pub(super) fn report() -> Report {
         detection,
         learning,
         bayesian_regimes: regimes::trials(),
+        change_detection: change::trials(),
     }
 }
 
