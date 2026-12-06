@@ -252,6 +252,26 @@ struct ScientificCounts {
     operationalized: usize,
 }
 
+fn methods_in(scope: Option<&str>) -> BTreeMap<Method, usize> {
+    let mut methods = BTreeMap::<_, BTreeSet<_>>::new();
+    for item in ACTIVITIES.iter() {
+        let Some(protocol) = &item.protocol else {
+            continue;
+        };
+        if scope.is_some_and(|scope| !INDEX.belongs(protocol.atlas_node, scope)) {
+            continue;
+        }
+        methods
+            .entry(item.method)
+            .or_default()
+            .insert(protocol.atlas_node);
+    }
+    methods
+        .into_iter()
+        .map(|(method, indicators)| (method, indicators.len()))
+        .collect()
+}
+
 pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
     let classification = &*crate::catalog::SCIENTIFIC_CLASSES;
     let records = classification["nodes"]
@@ -290,7 +310,12 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
         .filter(|scope| scope.kind == "macrodominio")
         .map(|scope| (scope.id, count(Some(scope.id))))
         .collect();
+    let method_macros: BTreeMap<_, _> = macros
+        .keys()
+        .map(|&scope| (scope, methods_in(Some(scope))))
+        .collect();
     serde_json::json!({
+        "method_coverage": {"all": methods_in(None), "macros": method_macros},
         "version": classification["version"], "ontology_release": classification["ontology_release"],
         "labels": classification["labels"], "all": count(None), "macros": macros,
     })

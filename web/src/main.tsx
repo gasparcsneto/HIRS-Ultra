@@ -331,6 +331,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
+  const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
   const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
   const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
@@ -364,6 +365,10 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           <dt>{coverage.labels[name]}</dt>
           <dd>{counts.catalogued} catalogados · {counts.operationalized} com indicador diretamente ligado</dd>
         </div>)}</dl>
+        <h3>Indicadores vinculados a protocolos por método</h3>
+        <p className="muted">Cada indicador conta uma vez no método. A ligação indica uma atividade disponível para investigação descritiva.</p>
+        <dl>{Object.entries({ reflexao: 'Autorreflexão', observacao: 'Observação e experimentos', estudo: 'Estudo' }).map(([id, label]) =>
+          <div key={id}><dt>{label}</dt><dd>{methodCounts[id] ?? 0}</dd></div>)}</dl>
       </details>
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>

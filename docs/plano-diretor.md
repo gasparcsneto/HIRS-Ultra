@@ -153,3 +153,13 @@ O incremento acrescenta a visão geral da investigação, biblioteca e históric
 ### Experiência móvel e confiabilidade condicional
 
 A alpha móvel libera o topo para o plano e move os atalhos principais para uma barra inferior, com as áreas avançadas sob demanda. O catálogo amplia confiança organizacional e medidas de prática, retenção e transferência. A avaliação sintética de CAT e MCAT estratifica a cobertura e inclui sensibilidade pareada a priors e incerteza de itens. A abstenção permanece aplicável. [Relatório desta etapa](experiencia-movel-alpha.md)
+
+### Expansão com referência alpha estável
+
+Atlas 0.22.0, guias de observação situada, 60 protocolos, comparação
+independente de caudas sintéticas e verificação da identidade de 44
+depósitos. Metas intermediárias de 250 subdomínios, 1.200 características,
+500 indicadores e 75 protocolos. O marco de 200 identidades instrumentais
+documentadas foi alcançado no catálogo bibliográfico. As metas finais
+continuam definidas como metas de catalogação e engenharia.
+[Operação, resultados e decisões de curadoria](expansao-cientifica-alpha.md)

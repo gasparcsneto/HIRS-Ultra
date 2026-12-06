@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -632,6 +632,182 @@
     "inst-cfi": {
       "label": "Cognitive Flexibility Inventory (CFI)",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.22433"
+    },
+    "inst-ota-12553": {
+      "label": "BmLL. Fragebogen zur Erfassung studentischer Bedarfe an medienbezogenen Lehrkompetenzen im Lehramtsstudium",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12553"
+    },
+    "inst-ota-12596": {
+      "label": "Efforts for Charity Index (ECI)",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12596"
+    },
+    "inst-ota-12648": {
+      "label": "Test for: Assessing Moral Judgment Maturity using the Sociomoral Reflection Measure - Short Form Objective",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12648"
+    },
+    "inst-ota-13525": {
+      "label": "GraLeV. Grazer Leseverständnistest",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.13525"
+    },
+    "inst-ota-14472": {
+      "label": "VA-MeCo. Video-Based Assessment of Medical Communication Competence",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14472"
+    },
+    "inst-ota-14473": {
+      "label": "NPO-11. Screening zur Einschätzung des psychosozialen Nachsorgebedarfs in der pädiatrischen Onkologie",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14473"
+    },
+    "inst-ota-14657": {
+      "label": "Generic Assessment of Side Effects (GASE)",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14657"
+    },
+    "inst-ota-15466": {
+      "label": "STARC-5. Fragebogen für Empowerment und Resilienz",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.15466"
+    },
+    "inst-ota-15514": {
+      "label": "Multidimensional Teacher Victimization Scale (MTVS) Items and User Guide",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.15514"
+    },
+    "inst-ota-16318": {
+      "label": "DSS. Discontinuation Success Scale",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16318"
+    },
+    "inst-ota-16385": {
+      "label": "FSPlay. Familienskulptur mit Playmobilfiguren",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16385"
+    },
+    "inst-ota-16413": {
+      "label": "PQ. Problemfragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16413"
+    },
+    "inst-ota-16430": {
+      "label": "CASQ. Coping Across Situations Questionnaire",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16430"
+    },
+    "inst-ota-21878": {
+      "label": "Intergroup Trust Scale",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.21878"
+    },
+    "inst-ota-22336": {
+      "label": "HUF. Hamburger Umarmungsfragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22336"
+    },
+    "inst-ota-22432": {
+      "label": "Adverse Childhood Experiences (ACE) Questionnaire for Adults",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22432"
+    },
+    "inst-ota-22532": {
+      "label": "DigCompEduObserve: Observation Instrument",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22532"
+    },
+    "inst-ota-22618": {
+      "label": "SAS-D - Skala zur Messung Sozialer Axiome",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22618"
+    },
+    "inst-ota-6487": {
+      "label": "ERGO.PE - Ergonomie und Personaleinsatz",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6487"
+    },
+    "inst-ota-6500": {
+      "label": "F-E-P - Fragebogen zur Einschätzung der Psychologie",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6500"
+    },
+    "inst-ota-6502": {
+      "label": "FAGS - Fragebogen zur Analyse der Situation von Eltern mit gemeinsamem Sorgerecht nach Trennung oder Scheidung",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6502"
+    },
+    "inst-ota-6538": {
+      "label": "FTPS - Fragebogen zu Teamwork und Patientensicherheit",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6538"
+    },
+    "inst-ota-6539": {
+      "label": "GES - Gefahrenerwartungsfragebogen bei Flugreisen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6539"
+    },
+    "inst-ota-6541": {
+      "label": "GSEB - Globalskalen zur Einschätzung von Beziehungseinstellungen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6541"
+    },
+    "inst-ota-6544": {
+      "label": "HAF - Herzangstfragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6544"
+    },
+    "inst-ota-6554": {
+      "label": "L-A-F - Locomotion-Assessment-Fragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6554"
+    },
+    "inst-ota-6556": {
+      "label": "MaCS - Mannheimer Craving Scale",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6556"
+    },
+    "inst-ota-6558": {
+      "label": "MOB-BG - Mobilitätsskala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6558"
+    },
+    "inst-ota-6561": {
+      "label": "PEKS - Political Efficacy Kurzskala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6561"
+    },
+    "inst-ota-6576": {
+      "label": "SEEH - Skalen der Einstellungsstruktur ehrenamtlicher Helfer",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6576"
+    },
+    "inst-ota-6579": {
+      "label": "SFFB - Skalen zu Fairnesseinstellungen im Fußball",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6579"
+    },
+    "inst-ota-6581": {
+      "label": "SMS/D - Self-Monitoring-Skala",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6581"
+    },
+    "inst-ota-6583": {
+      "label": "SQFM-AA - Kurzfragebogen für suchtbelastete Familienmitglieder",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6583"
+    },
+    "inst-ota-6587": {
+      "label": "TAF - Tunnelangstfragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6587"
+    },
+    "inst-ota-6588": {
+      "label": "TeamPuls - TeamPuls - Teamdiagnose",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6588"
+    },
+    "inst-ota-6589": {
+      "label": "TF - Trauerfragebogen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6589"
+    },
+    "inst-ota-6591": {
+      "label": "ÜBER - Test für Erziehungsverhalten zum \"Überbehüten\"",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6591"
+    },
+    "inst-ota-6593": {
+      "label": "LVI - Lehrerverhaltensinventar",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6593"
+    },
+    "inst-ota-6594": {
+      "label": "SOP2 - Skala Optimismus-Pessimismus-2",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6594"
+    },
+    "inst-ota-6595": {
+      "label": "SWOP-K9 - Fragebogen zu Selbstwirksamkeit-Optimismus-Pessimismus Kurzform",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6595"
+    },
+    "inst-ota-6596": {
+      "label": "URS-CED - Fragebogen zu Ursachenannahmen bei Patienten mit chronisch entzündlichen Darmerkrankungen",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6596"
+    },
+    "inst-ota-6599": {
+      "label": "DigKomp2.2de. Erhebung digitaler Kompetenzen gemäß DigComp2.1-Referenzrahmen der EU",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6599"
+    },
+    "inst-ota-6903": {
+      "label": "CPI. Complex Personality Inventory",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6903"
+    },
+    "inst-ota-7078": {
+      "label": "LExAG. Interview-Leitfaden zur Exploration der Arbeitsplatzgesundheit",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.7078"
     }
   },
   "records": {
@@ -1728,6 +1904,270 @@
       "relation": "edicao",
       "source": "https://api.datacite.org/dois/10.23668/psycharchives.22433",
       "note": "O depósito nomeia o Cognitive Flexibility Inventory e descreve as dimensões de alternativas e controle. A ficha não estabelece correspondência de uma tradução brasileira. A edição é distinta da Cognitive Flexibility Scale. Direitos e elegibilidade de aplicação continuam em revisão."
+    },
+    "ota-12553": {
+      "canonical_id": "inst-ota-12553",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12553",
+      "note": "BmLL de necessidades percebidas de estudantes de licenciatura por competências docentes relacionadas à mídia. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-12596": {
+      "canonical_id": "inst-ota-12596",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12596",
+      "note": "ECI de esforços para caridade usado na intervenção de metas pró-sociais de Laguna, Kędra e Mazur-Socha. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-12648": {
+      "canonical_id": "inst-ota-12648",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.12648",
+      "note": "SRM-SFO, forma curta objetiva sobre raciocínio e valoração no julgamento moral. Não foi fundida com a forma curta de resposta aberta. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-13525": {
+      "canonical_id": "inst-ota-13525",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.13525",
+      "note": "GraLeV para terceiro e quarto anos escolares, com quatro subtestes de compreensão. A identidade arquivada é a alemã. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-14472": {
+      "canonical_id": "inst-ota-14472",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14472",
+      "note": "VA-MeCo de 11 tarefas videográficas desenvolvido para comunicação clínica de estudantes de medicina. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-14473": {
+      "canonical_id": "inst-ota-14473",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14473",
+      "note": "NPO-11 de seguimento psicossocial em oncologia pediátrica. O depósito distingue os relatos de criança e responsável dentro do instrumento. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-14657": {
+      "canonical_id": "inst-ota-14657",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.14657",
+      "note": "GASE para descrição de efeitos adversos em estudos clínicos, com possibilidade de complementos específicos do diagnóstico. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-15466": {
+      "canonical_id": "inst-ota-15466",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.15466",
+      "note": "STARC-5 de 39 itens, com dimensões declaradas de empoderamento e resiliência. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-15514": {
+      "canonical_id": "inst-ota-15514",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.15514",
+      "note": "MTVS de 24 itens, com seis subescalas de percepção de vitimização docente. O guia é parte do depósito. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-16318": {
+      "canonical_id": "inst-ota-16318",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16318",
+      "note": "DSS de 24 itens sobre resultados subjetivos de interrupção de psicofármacos. A ficha é apenas bibliográfica. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-16385": {
+      "canonical_id": "inst-ota-16385",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16385",
+      "note": "FSPlay de representações com figuras, incluindo configuração de relações familiares. A ficha não inclui materiais do procedimento. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-16413": {
+      "canonical_id": "inst-ota-16413",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16413",
+      "note": "PQ de 64 itens sobre problemas de adolescentes em sete subescalas. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-16430": {
+      "canonical_id": "inst-ota-16430",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.16430",
+      "note": "CASQ que reúne 20 estratégias de enfrentamento e oito áreas de problemas na adolescência. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-21878": {
+      "canonical_id": "inst-ota-21878",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.21878",
+      "note": "IGT-Scale desenvolvida para operacionalizar o Intergroup Trust Model em nível de confiança entre grupos. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-22336": {
+      "canonical_id": "inst-ota-22336",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22336",
+      "note": "HUF de 30 itens sobre convicções, emoções e comportamentos relativos a abraços, em cinco subescalas. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-22432": {
+      "canonical_id": "inst-ota-22432",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22432",
+      "note": "ACE Questionnaire for Adults, edição de autorrelato retrospectivo identificada pelo depósito. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-22532": {
+      "canonical_id": "inst-ota-22532",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22532",
+      "note": "DigCompEduObserve em versão integral, identificada como instrumento de observação de competências profissionais. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-22618": {
+      "canonical_id": "inst-ota-22618",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.22618",
+      "note": "SAS-D em alemão para avaliação de crenças gerais sobre o funcionamento social. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6487": {
+      "canonical_id": "inst-ota-6487",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6487",
+      "note": "ERGO.PE para análise ergonômica no trabalho, com quatro dimensões declaradas no formulário de registro. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6500": {
+      "canonical_id": "inst-ota-6500",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6500",
+      "note": "F-E-P de percepções sobre a psicologia e sua categoria profissional, com populações de aplicação distinguidas no depósito. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6502": {
+      "canonical_id": "inst-ota-6502",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6502",
+      "note": "FAGS para a situação de responsáveis com guarda conjunta após separação. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6538": {
+      "canonical_id": "inst-ota-6538",
+      "relation": "traducao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6538",
+      "note": "FTPS, adaptação alemã do SAQ no contexto de trabalho em equipe e segurança do paciente. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6539": {
+      "canonical_id": "inst-ota-6539",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6539",
+      "note": "GES para expectativas de ameaça externa em viagens aéreas. A implementação arquivada é específica desse contexto. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6541": {
+      "canonical_id": "inst-ota-6541",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6541",
+      "note": "GSEB de cinco dimensões de atitudes em relacionamentos, com dez itens por dimensão. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6544": {
+      "canonical_id": "inst-ota-6544",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6544",
+      "note": "HAF para preocupações cardíacas, com finalidade clínica de origem indicada no depósito. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6554": {
+      "canonical_id": "inst-ota-6554",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6554",
+      "note": "L-A-F de 22 itens, com subescalas de Locomotion e Assessment. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6556": {
+      "canonical_id": "inst-ota-6556",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6556",
+      "note": "MaCS de 12 itens e quatro itens adicionais para craving de substâncias. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6558": {
+      "canonical_id": "inst-ota-6558",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6558",
+      "note": "MOB-BG de duas subescalas de disposição para mobilidade geográfica e profissional. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6561": {
+      "canonical_id": "inst-ota-6561",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6561",
+      "note": "PEKS de dois itens de autoeficácia política interna e dois de eficácia externa. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6576": {
+      "canonical_id": "inst-ota-6576",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6576",
+      "note": "SEEH para atitudes relativas a contribuições voluntárias, com duas dimensões de ordem superior. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6579": {
+      "canonical_id": "inst-ota-6579",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6579",
+      "note": "SFFB para atitudes de fair play formal e informal no futebol. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6581": {
+      "canonical_id": "inst-ota-6581",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6581",
+      "note": "SMS/D de 25 itens em alemão sobre adaptação expressiva e autopresentação. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6583": {
+      "canonical_id": "inst-ota-6583",
+      "relation": "traducao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6583",
+      "note": "SQFM-AA na adaptação alemã para familiares afetados por problemas relacionados a jogos de azar. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6587": {
+      "canonical_id": "inst-ota-6587",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6587",
+      "note": "TAF de ansiedade em túneis, com escalas de condutor e passageiro. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6588": {
+      "canonical_id": "inst-ota-6588",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6588",
+      "note": "TeamPuls, forma de diagnóstico de equipes com seis dimensões no arquivo. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6589": {
+      "canonical_id": "inst-ota-6589",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6589",
+      "note": "TF baseado no HGRC, identificado como formulário alemão sobre experiências de luto. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6591": {
+      "canonical_id": "inst-ota-6591",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6591",
+      "note": "Formulário ÜBER sobre superproteção parental, com sua origem no PBI e no FDTS indicada pelo depósito. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6593": {
+      "canonical_id": "inst-ota-6593",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6593",
+      "note": "LVI para apreciação de comportamento docente por estudantes, em quatro subescalas. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6594": {
+      "canonical_id": "inst-ota-6594",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6594",
+      "note": "SOP2 de dois itens de otimismo e pessimismo, distinta de formulários mais longos. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6595": {
+      "canonical_id": "inst-ota-6595",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6595",
+      "note": "SWOP-K9, formulário de nove itens que reúne autoeficácia, otimismo e pessimismo. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6596": {
+      "canonical_id": "inst-ota-6596",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6596",
+      "note": "URS-CED de atribuições causais em condições inflamatórias intestinais, com seis subescalas. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6599": {
+      "canonical_id": "inst-ota-6599",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6599",
+      "note": "DigKomp2.2de de 15 itens, com referência expressa ao DigComp 2.1 e ao levantamento KaWuM. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-6903": {
+      "canonical_id": "inst-ota-6903",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.6903",
+      "note": "CPI descrito como inventário bimodal de personalidade, com referência ao modelo de cinco fatores. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
+    },
+    "ota-7078": {
+      "canonical_id": "inst-ota-7078",
+      "relation": "edicao",
+      "source": "https://api.datacite.org/dois/10.23668/psycharchives.7078",
+      "note": "LExAG, entrevista semiestruturada de saúde no trabalho em 13 seções. Direitos, adequação da edição e aplicação no Brasil permanecem sob revisão."
     }
   }
 }

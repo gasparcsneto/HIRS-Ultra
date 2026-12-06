@@ -21,6 +21,7 @@ export interface Foundation {
   }
   scientific_coverage: {
     version: string; ontology_release: string; labels: Record<string, string>
+    method_coverage: { all: Record<string, number>; macros: Record<string, Record<string, number>> }
     all: Record<string, { catalogued: number; operationalized: number }>
     macros: Record<string, Record<string, { catalogued: number; operationalized: number }>>
   }

@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "ontology_release": "0.21.0",
+  "version": "1.7.0",
+  "ontology_release": "0.22.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -1831,6 +1831,138 @@
       "context": "Acordo voluntariamente relatado, sem identificação de terceiros",
       "window": "Da data do compromisso à conferência do desfecho",
       "limitation": "Impedimentos externos e divergências sobre a condição podem afetar o desfecho."
+    },
+    "hirs28-evento-valencia": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Pode variar conforme a data e o aspecto considerado."
+    },
+    "hirs28-evento-impacto": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Uma atribuição em relato não demonstra efeito causal."
+    },
+    "hirs28-evento-previsibilidade": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Conhecer o desfecho pode alterar a avaliação retrospectiva."
+    },
+    "hirs28-evento-desafio": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "A descrição não mede capacidade individual de enfrentamento."
+    },
+    "hirs28-evento-significado-emocional": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Importância declarada e intensidade momentânea são registros distintos."
+    },
+    "hirs28-evento-mudanca-visao": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Uma reconstrução de antes não equivale a um registro feito à época."
+    },
+    "hirs28-evento-posicao-social": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Mudança percebida de posição não fornece uma medida externa de prestígio."
+    },
+    "hirs28-evento-controle-externo": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Essa avaliação não estabelece quem causou o evento."
+    },
+    "hirs28-evento-extraordinariedade": {
+      "method": "Autorrelato situado",
+      "context": "Transição cotidiana escolhida e ocasião do relato.",
+      "window": "Registrar a data do evento e, separadamente, a do relato.",
+      "limitation": "Uma comparação pessoal não estima frequência populacional."
+    },
+    "hirs28-avaliacao-pareada": {
+      "method": "Autorrelato longitudinal",
+      "context": "Retorno a uma transição cotidiana previamente registrada.",
+      "window": "Duas datas de registro, com intervalo indicado.",
+      "limitation": "Uma mudança de redação pode refletir condições da pergunta ou da lembrança."
+    },
+    "hirs28-monitor-conhecimento": {
+      "method": "Registro breve durante a tarefa",
+      "context": "Leitura ou resolução de um problema do participante, sem material pessoal de terceiros.",
+      "window": "Antes ou durante a mesma sessão, conforme a condição.",
+      "limitation": "Uma crença escrita não demonstra acurácia."
+    },
+    "hirs28-monitor-experiencia": {
+      "method": "Registro breve durante a tarefa",
+      "context": "Leitura ou resolução de um problema do participante, sem material pessoal de terceiros.",
+      "window": "Antes ou durante a mesma sessão, conforme a condição.",
+      "limitation": "A pausa pode modificar o modo de ler ou resolver a tarefa."
+    },
+    "hirs28-monitor-meta": {
+      "method": "Registro breve durante a tarefa",
+      "context": "Leitura ou resolução de um problema do participante, sem material pessoal de terceiros.",
+      "window": "Antes ou durante a mesma sessão, conforme a condição.",
+      "limitation": "Uma meta declarada não garante que tenha orientado toda a execução."
+    },
+    "hirs28-monitor-acao": {
+      "method": "Registro breve durante a tarefa",
+      "context": "Leitura ou resolução de um problema do participante, sem material pessoal de terceiros.",
+      "window": "Antes ou durante a mesma sessão, conforme a condição.",
+      "limitation": "Consultas diferentes alteram as oportunidades de responder."
+    },
+    "hirs28-visual-global": {
+      "method": "Experimento de classificação visual",
+      "context": "Navegador, entrada e condição de apresentação identificados.",
+      "window": "Tentativa delimitada pela instrução e janela de resposta.",
+      "limitation": "Compatibilidade visual, prática e condições do dispositivo afetam a resposta. Uma tentativa não estima habilidade."
+    },
+    "hirs28-visual-local": {
+      "method": "Experimento de classificação visual",
+      "context": "Navegador, entrada e condição de apresentação identificados.",
+      "window": "Tentativa delimitada pela instrução e janela de resposta.",
+      "limitation": "Compatibilidade visual, prática e condições do dispositivo afetam a resposta. Uma tentativa não estima habilidade."
+    },
+    "hirs28-moral-cuidado": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs28-moral-igualdade": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs28-moral-proporcionalidade": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs28-moral-lealdade": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs28-moral-autoridade": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
+    },
+    "hirs28-moral-pureza": {
+      "method": "Autorreflexão em cenário próprio",
+      "context": "Cenário fictício, sem reproduzir itens do instrumento.",
+      "window": "Uma ocasião por cenário, com a formulação preservada.",
+      "limitation": "A justificativa é situada. A ausência de um argumento não representa ausência de uma preocupação moral."
     }
   }
 }
