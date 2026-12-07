@@ -1465,7 +1465,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 119);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 120);
     assert!(
         snapshot["candidates"]
             .as_array()

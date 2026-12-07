@@ -1709,6 +1709,36 @@
       }
     },
     {
+      "id": "evocar_ordem_com_interferencia",
+      "title": "Recordar palavras após estímulos de intervalo",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia as três palavras, uma por vez. Observe os estímulos do intervalo. Depois escreva as palavras na ordem em que foram apresentadas, com uma palavra por posição. Deixe em branco as posições de que não se lembrar.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "baddeley-sistemas",
+      "protocol": {
+        "atlas_node": "hirs24-recall-verbal",
+        "purpose": "Observar a evocação serial após intervalos com pseudopalavras ou símbolos visuais.",
+        "completion": "Registrar oito tentativas em quatro pares, inclusive posições omitidas, intrusões, acertos em ordem e interrupções.",
+        "limitation": "É uma observação descritiva. Leitura, digitação, repetição, ordem fixa e diferenças visuais entre as condições podem influenciar a tarefa. O contraste não isola um mecanismo de memória.",
+        "consent": "Autorizo guardar somente os códigos das respostas, os tempos e o contexto desta observação no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Conserva o controle pareado, a sequência observada e o indicador candidato na revisão vigente.",
+          "steps": [],
+          "experiment": "evocacao_interferencia_verbal"
+        }
+      }
+    },
+    {
       "id": "registrar_preparo_e_troca",
       "title": "Comparar pista de preparo e troca de regra",
       "level": 3,

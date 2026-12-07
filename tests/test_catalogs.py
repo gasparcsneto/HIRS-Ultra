@@ -49,11 +49,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 119)
+        self.assertEqual(len({row["id"] for row in protocols}), 120)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 92)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 33, 3: 34, 4: 22, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 33, 3: 35, 4: 22, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -69,7 +69,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual"} | read("catalog/hmaa-binary-stimuli.json").keys())
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -77,6 +77,34 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
+
+    def test_serial_recall_pairs_match_length_timing_and_indicator_revision(self):
+        design = read("catalog/hmaa-verbal-interference.json")
+        ontology = read("catalog/ontology.json")
+        node = next(n for n in ontology["nodes"] if n["id"] == design["indicator"])
+        self.assertEqual(node["version"], design["indicator_revision"])
+        activity = next(row for row in read("catalog/hmaa-protocols.json")["activities"]
+                        if row["id"] == "evocar_ordem_com_interferencia")
+        self.assertEqual(activity["protocol"]["atlas_node"], node["id"])
+        self.assertEqual(activity["protocol"]["execution"]["version"], design["version"])
+        self.assertEqual(len(set(design["word_bank"])), 9)
+        self.assertEqual(len(design["trials"]), 8)
+        self.assertEqual(design["step_ms"], 650)
+        sequences = set()
+        for index in range(4):
+            pair = design["trials"][index * 2:index * 2 + 2]
+            self.assertEqual({row["pair"] for row in pair}, {index + 1})
+            self.assertEqual({row["condition"] for row in pair}, {"visual", "verbal"})
+            self.assertFalse(set(pair[0]["target"]) & set(pair[1]["target"]))
+            lengths = []
+            for row in pair:
+                sequence = tuple(row["target"])
+                self.assertEqual(len(set(sequence)), 3)
+                self.assertNotIn(sequence, sequences)
+                sequences.add(sequence)
+                lengths.append([len(design["word_bank"][word]) for word in sequence])
+                self.assertEqual([len(word) for word in row["distractors"]], lengths[-1])
+            self.assertEqual(lengths[0], lengths[1])
 
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")

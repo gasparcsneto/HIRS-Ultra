@@ -87,6 +87,27 @@ oito, o circuito fonológico tem um vínculo vigente ao indicador
 candidato de evocação verbal. A adequação do desenho, a implementação
 de uma atividade e a validação psicométrica exigem revisão própria.
 
+### Evocação serial após interferência verbal
+
+O HMAA oferece uma atividade original de nível 3 para o indicador
+`hirs24-recall-verbal`, revisão 1. Ela reaproveita o banco autoral de
+palavras da tarefa anterior e acrescenta evocação sem alternativas.
+O desenho tem quatro pares de tentativas com listas distintas, duração
+nominal idêntica e comprimentos pareados. Duas duplas começam com
+símbolos visuais e duas com pseudopalavras. As oito apresentações
+usam ordem fixa. As contagens por condição distinguem acertos em
+ordem, respostas fora de posição, intrusões e omissões.
+
+O servidor confere a sequência, as condições e a coerência dos tempos.
+A entrada de texto é convertida em códigos no navegador, incluindo um
+código único para palavras fora do banco. O registro mantém a edição,
+o indicador, o consentimento e o contexto pelos fluxos já usados para
+rascunho, pausa, retomada e exclusão. Os tempos são observados no
+navegador. Digitação, prática, vocabulário e diferenças entre símbolos
+e pseudopalavras limitam a interpretação. A diferença entre condições
+permanece descritiva e o desenho não estima escores psicométricos.
+[Estímulos e condições](../catalog/hmaa-verbal-interference.json)
+
 ## Protocolos e Atlas individual
 
 A biblioteca inclui 119 protocolos, dos quais 106 originais

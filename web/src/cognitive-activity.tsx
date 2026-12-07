@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
+import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 
 type BinaryKind = keyof typeof binaryDesigns
 type BinaryDesign = {
@@ -11,7 +12,8 @@ type BinaryDesign = {
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | BinaryKind
+const serialRecallKind = 'evocacao_interferencia_verbal'
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
@@ -20,12 +22,19 @@ type Reaction = { target: number; choice: number | null; latency_ms: number | nu
 type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
 type VerbalMemory = Memory & { recall_ms: number; option_order: number[] }
 export const verbalWords = ['ponte', 'nuvem', 'vela', 'pote', 'vento', 'folha', 'mola', 'casca', 'lua']
+type RecallStimulus = { pair: number; condition: keyof typeof verbalInterference.labels; target: number[]; distractors: string[] }
+const recallStimuli = verbalInterference.trials as RecallStimulus[]
+type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
+  choice: (number | null)[]; presentation_ms: number; interval_ms: number; recall_ms: number; input: Input
+}
+type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
-type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
+type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+  | { kind: 'memoria_verbal'; trials: VerbalMemory[] } | { kind: typeof serialRecallKind; trials: SerialRecall[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
 export type ExperimentReport = {
   draft: Observation
@@ -34,13 +43,15 @@ export type ExperimentReport = {
     structure?: [VisualCounts, VisualCounts]
     conditions?: { label: string; counts: VisualCounts }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
+    serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
 }
 
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
-const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8, estrutura_visual: visualStimuli.length }
+const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
+  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length }
 const displayMillis = 650
 const durationCap = 3_600_000
 
@@ -88,6 +99,7 @@ type Screen =
   | { view: 'confianca'; trial: Detection }
   | { view: 'exibicao'; cell: number }
   | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
+  | { view: 'evocacao'; stimulus: RecallStimulus; display: number; interval: number; recallStart: number; answers: string[] }
 
 function initial(kind: CognitiveKind, saved?: string): Observation {
   if (saved) {
@@ -157,7 +169,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | Memory | VerbalMemory | Detection) {
+  function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
     stop()
@@ -166,11 +178,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     setObservation((current) => ({
       ...current,
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
-      block: 'latency_ms' in trial && current.block.kind === 'escolha_visual'
+      block: 'pair' in trial && current.block.kind === serialRecallKind
+        ? { kind: serialRecallKind, trials: [...current.block.trials, trial] }
+        : 'latency_ms' in trial && current.block.kind === 'escolha_visual'
         ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
-        : 'recall_ms' in trial && current.block.kind === 'memoria_verbal'
+        : 'option_order' in trial && current.block.kind === 'memoria_verbal'
           ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
-        : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
+        : 'presentation_ms' in trial && !('pair' in trial) && current.block.kind === 'memoria_espacial'
           ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
           : 'signal_present' in trial && hasDetectionTrials(current.block)
             ? { kind: current.block.kind, trials: [...current.block.trials, trial] } : current.block,
@@ -187,6 +201,31 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     work.current?.focus()
     const schedule = (ms: number, callback: () => void) => {
       timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
+    }
+    if (kind === serialRecallKind) {
+      const stimulus = recallStimuli[observation.block.trials.length]
+      const showSequence = (items: string[], done: (elapsed: number) => void) => {
+        const started = performance.now()
+        const step = verbalInterference.step_ms
+        const show = (index: number) => {
+          if (index < items.length) {
+            setScreen({ view: 'antecedente', shown: items[index] })
+            schedule(step, () => show(index + 1))
+            return
+          }
+          const elapsed = Math.round(performance.now() - started)
+          const nominal = step * items.length
+          if (elapsed < nominal - 100 || elapsed > nominal + 800) return interrupt()
+          done(elapsed)
+        }
+        show(0)
+      }
+      schedule(450, () => showSequence(stimulus.target.map((index) => verbalInterference.word_bank[index]), (display) => {
+        showSequence(stimulus.distractors, (interval) => {
+          setScreen({ view: 'evocacao', stimulus, display, interval, recallStart: performance.now(), answers: ['', '', ''] })
+        })
+      }))
+      return
     }
     if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual' || observation.block.kind === 'estrutura_visual' || design) {
       const block = observation.block
@@ -303,6 +342,19 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     } : memory)
   }
 
+  function recordRecall(input: Input) {
+    if (screen.view !== 'evocacao') return
+    const choice = screen.answers.map((answer) => {
+      const word = answer.normalize('NFC').trim().toLocaleLowerCase('pt-BR')
+      if (!word) return null
+      const index = verbalInterference.word_bank.indexOf(word)
+      return index < 0 ? verbalInterference.word_bank.length : index
+    })
+    const { pair, condition, target } = screen.stimulus
+    keep({ pair, condition, target, choice, input, presentation_ms: screen.display, interval_ms: screen.interval,
+      recall_ms: Math.max(0, Math.floor(performance.now() - screen.recallStart)) })
+  }
+
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
@@ -310,7 +362,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const complete = total === trialLimit(kind)
   const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
   return <fieldset className="cognitive-task" disabled={disabled}>
-    <legend>{design?.legend ?? (kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
+    <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
+      : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
     <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
       onChange={(event) => setContext(event.target.value as Context | '')}>
@@ -383,6 +436,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         <p>Selecione as palavras na ordem em que apareceram.</p>
         <div className="actions">{screen.order.map((i) => <button key={i} type="button" className="button secondary"
           disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}>{verbalWords[i]}</button>)}</div>
+      </>}
+      {screen.view === 'evocacao' && <>
+        <p>Escreva as três palavras na ordem em que apareceram. Deixe em branco o que não lembrar. O texto digitado fica na tela até a confirmação.</p>
+        {screen.answers.map((answer, index) => <label key={index}>Palavra na posição {index + 1}
+          <input type="text" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={32}
+            value={answer} onChange={(event) => setScreen({ ...screen,
+              answers: screen.answers.map((previous, position) => position === index ? event.target.value : previous) })} />
+        </label>)}
+        <button type="button" className="button secondary" onClick={(event) => recordRecall(inputFor(event))}>Registrar evocação</button>
       </>}
       {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
         <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>

@@ -52,12 +52,41 @@ static BINARY_DESIGNS: LazyLock<BTreeMap<Kind, BinaryDesign>> = LazyLock::new(||
         .expect("estímulos binários originais")
 });
 
+#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RecallCondition {
+    Visual,
+    Verbal,
+}
+
+#[derive(Deserialize)]
+struct RecallStimulus {
+    pair: u8,
+    condition: RecallCondition,
+    target: [u8; 3],
+    distractors: [String; 3],
+}
+
+#[derive(Deserialize)]
+struct RecallDesign {
+    step_ms: u32,
+    trials: Vec<RecallStimulus>,
+}
+
+static RECALL_DESIGN: LazyLock<RecallDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-verbal-interference.json"
+    ))
+    .expect("estímulos originais de evocação serial")
+});
+
 #[derive(Clone, Copy, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
     MemoriaVerbal,
+    EvocacaoInterferenciaVerbal,
     DeteccaoVisual,
     EstruturaVisual,
     BuscaVisual,
@@ -119,6 +148,38 @@ pub struct VerbalMemory {
     input: Input,
 }
 
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SerialRecall {
+    pair: u8,
+    condition: RecallCondition,
+    target: [u8; 3],
+    choice: [Option<u8>; 3],
+    presentation_ms: u32,
+    interval_ms: u32,
+    recall_ms: u32,
+    input: Input,
+}
+
+impl SerialRecall {
+    fn matches(&self, stimulus: &RecallStimulus, step_ms: u32) -> bool {
+        let timing_matches = |elapsed: u32, steps: usize| {
+            let nominal = step_ms * steps as u32;
+            (nominal - 100..=nominal + 800).contains(&elapsed)
+        };
+        self.pair == stimulus.pair
+            && self.condition == stimulus.condition
+            && self.target == stimulus.target
+            && timing_matches(self.presentation_ms, stimulus.target.len())
+            && timing_matches(self.interval_ms, stimulus.distractors.len())
+            && self.choice.iter().flatten().all(|&code| code <= 9)
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        u64::from(self.presentation_ms) + u64::from(self.interval_ms) + u64::from(self.recall_ms)
+    }
+}
+
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum InterruptionReason {
@@ -154,6 +215,7 @@ pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
     MemoriaEspacial { trials: Vec<Memory> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
+    EvocacaoInterferenciaVerbal { trials: Vec<SerialRecall> },
     DeteccaoVisual { trials: Vec<Detection> },
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
@@ -202,6 +264,31 @@ struct Summary {
     conditions: Option<Vec<ConditionResult>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     confidence_accuracy: Option<ConfidenceAccuracy>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    serial_recall: Option<[SerialRecallCounts; 2]>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct SerialRecallCounts {
+    positions: usize,
+    exact: usize,
+    misplaced: usize,
+    intrusions: usize,
+    omissions: usize,
+}
+
+impl SerialRecallCounts {
+    fn add(&mut self, trial: &SerialRecall) {
+        for (position, response) in trial.choice.iter().enumerate() {
+            self.positions += 1;
+            match response {
+                None => self.omissions += 1,
+                Some(code) if *code == trial.target[position] => self.exact += 1,
+                Some(code) if trial.target.contains(code) => self.misplaced += 1,
+                Some(_) => self.intrusions += 1,
+            }
+        }
+    }
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -406,6 +493,18 @@ impl Submission {
                                 <= self.duration_ms
                     })
             }
+            Block::EvocacaoInterferenciaVerbal { trials }
+                if kind == Kind::EvocacaoInterferenciaVerbal =>
+            {
+                let design = &*RECALL_DESIGN;
+                length(trials.len(), design.trials.len())
+                    && trials
+                        .iter()
+                        .zip(&design.trials)
+                        .all(|(trial, stimulus)| trial.matches(stimulus, design.step_ms))
+                    && trials.iter().map(SerialRecall::elapsed_ms).sum::<u64>()
+                        <= u64::from(self.duration_ms)
+            }
             Block::DeteccaoVisual { trials } if kind == Kind::DeteccaoVisual => {
                 let present = trials.iter().filter(|trial| trial.signal_present).count();
                 length(trials.len(), DETECTION_TRIALS)
@@ -443,6 +542,7 @@ impl Submission {
             structure: None,
             conditions: None,
             confidence_accuracy: None,
+            serial_recall: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -478,6 +578,18 @@ impl Submission {
             }
             Block::MemoriaVerbal { trials } => {
                 summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));
+            }
+            Block::EvocacaoInterferenciaVerbal { trials } => {
+                let mut counts = [SerialRecallCounts::default(), SerialRecallCounts::default()];
+                for trial in trials {
+                    counts[usize::from(trial.condition == RecallCondition::Verbal)].add(trial);
+                }
+                summary.trials = trials.len();
+                summary.exact = counts.iter().map(|count| count.exact).sum();
+                summary.omissions = counts.iter().map(|count| count.omissions).sum();
+                summary.misplaced = counts.iter().map(|count| count.misplaced).sum();
+                summary.serial_recall = Some(counts);
+                summary.interpretation = "Contagens descritivas por condição, sem escore. Leitura, digitação, ordem fixa, prática e diferenças visuais podem influenciar as respostas.".into();
             }
             Block::DeteccaoVisual { trials } => {
                 let mut counts = DetectionCounts::default();
@@ -728,5 +840,67 @@ mod tests {
                 .unwrap()
                 .valid(Kind::MemoriaVerbal, false)
         );
+    }
+
+    #[test]
+    fn serial_recall_verifies_the_schedule_and_counts_positions_without_raw_text() {
+        let kind = Kind::EvocacaoInterferenciaVerbal;
+        let trials: Vec<_> = RECALL_DESIGN
+            .trials
+            .iter()
+            .map(|trial| {
+                json!({
+                    "pair":trial.pair, "condition":trial.condition, "target":trial.target,
+                    "choice":[trial.target[0], null, 9], "presentation_ms":1950, "interval_ms":1950,
+                    "recall_ms":650, "input":"teclado"
+                })
+            })
+            .collect();
+        let mut record = json!({"device":"celular","interruptions":0,"duration_ms":41_000,
+            "block":{"kind":"evocacao_interferencia_verbal","trials":trials}});
+        let draft: Submission = serde_json::from_value(record.clone()).unwrap();
+        assert!(draft.valid(kind, true));
+        assert!(!draft.valid(Kind::MemoriaVerbal, true));
+        let counts = draft.report().summary.serial_recall.unwrap();
+        for condition in counts {
+            assert_eq!(
+                (
+                    condition.positions,
+                    condition.exact,
+                    condition.intrusions,
+                    condition.omissions
+                ),
+                (12, 4, 4, 4)
+            );
+        }
+        let first = record["block"]["trials"][0].clone();
+        for (key, wrong) in [
+            ("target", json!([8, 7, 6])),
+            ("pair", json!(2)),
+            ("condition", json!("verbal")),
+            ("interval_ms", json!(300)),
+            ("choice", json!([0, 10, null])),
+        ] {
+            record["block"]["trials"][0][key] = wrong;
+            assert!(
+                !serde_json::from_value::<Submission>(record.clone())
+                    .unwrap()
+                    .valid(kind, true)
+            );
+            record["block"]["trials"][0] = first.clone();
+        }
+        record["duration_ms"] = json!(5_000);
+        assert!(
+            !serde_json::from_value::<Submission>(record.clone())
+                .unwrap()
+                .valid(kind, true)
+        );
+        record["block"]["trials"]
+            .as_array_mut()
+            .unwrap()
+            .truncate(1);
+        let partial: Submission = serde_json::from_value(record).unwrap();
+        assert!(partial.valid(kind, false));
+        assert!(!partial.valid(kind, true));
     }
 }

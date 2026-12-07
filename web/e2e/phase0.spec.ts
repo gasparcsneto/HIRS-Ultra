@@ -815,6 +815,77 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   expect(dossier.atlas_evidence.observations).toEqual([])
 })
 
+test('preserva a evocação serial pareada no Atlas sem guardar texto livre', async ({ page, request, baseURL }) => {
+  test.setTimeout(105_000)
+  const headers = { Origin: baseURL! }
+  const design = JSON.parse(await readFile(new URL('../../catalog/hmaa-verbal-interference.json', import.meta.url), 'utf8')) as {
+    indicator: string; word_bank: string[]; trials: { target: number[] }[]
+  }
+  const title = 'Recordar palavras após estímulos de intervalo'
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#biblioteca')
+  await page.getByLabel('Nível mínimo do protocolo').selectOption('3')
+  await page.getByText(title, { exact: true }).click()
+  await page.getByRole('link', { name: 'Preparar atividade' }).click()
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption('baddeley-sistemas')
+  await page.getByLabel('Tempo diário em minutos').fill('95')
+  await page.getByLabel('Orçamento diário de esforço').fill('10')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /^Iniciar Recordar palavras após estímulos de intervalo em / }).click()
+  const task = page.getByRole('group', { name: 'Evocação serial de palavras com intervalo' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await task.getByRole('button', { name: 'Interromper tentativa' }).click()
+  await expect(task.getByText(/0 de 8 tentativas.*1 interrupção/)).toBeVisible()
+  for (const [index, trial] of design.trials.entries()) {
+    await start.click()
+    const words = trial.target.map((id) => design.word_bank[id])
+    if (index === 0) [words[1], words[2]] = ['', 'intrusao-sintetica']
+    if (index === 1) [words[0], words[1]] = [words[1], words[0]]
+    for (const [position, word] of words.entries()) {
+      await task.getByLabel('Palavra na posição ' + (position + 1)).fill(word)
+    }
+    await task.getByRole('button', { name: 'Registrar evocação' }).click()
+    if (index === 0) {
+      await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+      await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+      await page.getByRole('button', { name: 'Pausar investigação' }).click()
+      await page.reload()
+      await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await task.getByRole('checkbox').check()
+    }
+  }
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await task.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(task).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.draft.block.trials.map((row: { pair: number }) => row.pair)).toEqual([1, 1, 2, 2, 3, 3, 4, 4])
+  expect(entry.experiment.draft.block.trials[0].choice).toEqual([0, null, 9])
+  expect(entry.experiment.summary.serial_recall).toEqual([
+    { positions: 12, exact: 10, misplaced: 0, intrusions: 1, omissions: 1 },
+    { positions: 12, exact: 10, misplaced: 2, intrusions: 0, omissions: 0 },
+  ])
+  expect(JSON.stringify(exported)).not.toContain('intrusao-sintetica')
+  const evidencePath = '/api/personal/evidence/' + design.indicator
+  const evidence = await (await request.get(evidencePath)).json()
+  expect(evidence.atlas_evidence.observations).toHaveLength(1)
+  await page.goto('/#historico')
+  await page.locator('summary').filter({ hasText: title }).click()
+  await expect(page.getByText('Intervalo com pseudopalavras', { exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Consultar indicador no Atlas' })).toHaveAttribute('href', '#atlas?caracteristica=' + design.indicator)
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
+})
+
 const participantJourneys = [
   { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
   { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },
