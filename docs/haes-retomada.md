@@ -34,14 +34,46 @@ Se uma reserva expirou, confirme que a execução anterior realmente
 terminou antes de usar `reconcile RESERVA --worker-stopped`. Se o
 resultado de um push ou de uma remediação estiver indeterminado,
 confira o SHA e a evidência no GitHub antes de autorizar outra ação.
-Uma campanha que atingiu seu orçamento permanece encerrada. Use
-outra fila apenas para um novo lote autorizado.
+O perfil Equilibrado limita cada lote a dois ciclos. Em uma sessão
+Cloud autorizada a continuar, inicie o sucessor assim que o lote
+atingir seu limite, mantendo o objetivo persistente ativo.
+
+```sh
+proximo=$(python3 scripts/haes_next_lot.py --state /pasta/privada/haes)
+python3 scripts/haes.py --state "$proximo" drive --trusted-local
+```
+
+A transição arquiva o estado anterior e reaproveita a fila e as fases
+pendentes. Uma CI que já estava em verificação segue no mesmo SHA,
+com os mesmos gates. O sucessor preserva os limites Equilibrados e
+as tentativas da tarefa. A criação do estado é atômica e chamadas
+concorrentes ao mesmo predecessor devolvem o mesmo sucessor. Uma
+reserva em aberto, pausa ou decisão pendente impede a rotação até
+que o motivo seja tratado.
+
+O arquivo privado `origem-lote.json` identifica o predecessor, o
+número do lote e se o Strategic Review Agent deve fazer a revisão
+ampla ao encerrá-lo. Na primeira rotação de um histórico antigo, passe
+`--ordinal` com o número do lote de origem. Nos sucessores, use o
+número já registrado. Mantenha também contabilização e limites do
+objetivo global no Codex. Criar um sucessor preserva as restrições
+de acesso, revisão, orçamento e publicação.
 
 ## Quando a sessão termina
 
 O GitHub Actions continua registrando resultados para os SHAs já
-publicados. O HAES preserva tarefas e recibos. Para voltar a executar
-os papéis, abra uma sessão ativa e use a instrução acima.
+publicados. O HAES preserva tarefas e recibos. O objetivo nativo do
+Codex acompanha o trabalho nesta thread e permite continuar no
+mesmo contexto de tarefa. O executor ativo usa os dois papéis e
+retoma os pedidos após compactação de contexto com os arquivos
+privados da fila como referência.
+
+O mecanismo genérico de agendamento não comprova retomada desta
+instância Cloud nem acesso à caixa postal privada. Sem uma capacidade
+exposta de continuar a mesma tarefa Cloud com o estado correto,
+a retomada automática após encerramento da sessão permanece sem
+demonstração. Esta transição de lotes ocorre dentro de uma sessão
+ativa e não requer executor externo.
 
 Neste executor, `codex exec` falhou na inicialização do app-server
 com `Read-only file system (os error 30)`. O diagnóstico limitado
