@@ -108,6 +108,42 @@ e pseudopalavras limitam a interpretação. A diferença entre condições
 permanece descritiva e o desenho não estima escores psicométricos.
 [Estímulos e condições](../catalog/hmaa-verbal-interference.json)
 
+### Ensaio de contrabalanceamento da evocação
+
+A bancada offline compara a ordem vigente com seu espelho de
+condições e com 16 formas cruzadas. As formas usam os mesmos alvos,
+intervalos e comprimentos pareados. Cada par passa pelas quatro
+posições de bloco, e cada alvo aparece em ambas as condições em cada
+posição serial, quando todas as formas são usadas com o mesmo peso.
+As transições dentro dos pares sempre trocam de condição. A alternância
+da condição inicial entre pares conserva a condição nas três fronteiras
+entre pares, reduzindo a diferença entre repetições e trocas consecutivas.
+
+O contraste simulado é a média de posições corretas no intervalo verbal
+menos a do visual. O desenho fixa um efeito arbitrário de −0,18 e
+acrescenta separadamente prática não linear, fadiga, interação de
+material com posição e efeito da condição anterior. A tabela mostra o
+viés do contraste simples, em número esperado de posições, sem dados
+de participantes nem erro amostral estimado.
+
+| Ordem simulada | Prática | Fadiga | Material e posição | Condição anterior |
+| --- | ---: | ---: | ---: | ---: |
+| Vigente | +0,0217 | +0,0550 | −0,3585 | +0,0500 |
+| Espelho | 0 | 0 | 0 | +0,0750 |
+| 16 formas cruzadas | 0 | 0 | 0 | +0,0250 |
+| Cruzado com uma forma ausente | +0,0018 | −0,0037 | +0,0154 | +0,0233 |
+
+O equilíbrio é uma propriedade da alocação completa. A condição
+anterior ainda pode afetar o contraste e a perda de uma forma
+reintroduz desequilíbrio. Antes de um piloto, é preciso definir
+alocação, registro persistente da forma, exclusões, interrupções e
+análise da condição anterior. A bancada preserva a edição vigente e
+vincula o relatório ao SHA-256 do arquivo de estímulos usado.
+
+```sh
+python3 scripts/compare_serial_order.py --output /tmp/hirs-ordem.json
+```
+
 ### Adaptações de roteiros guiados a novas lacunas
 
 Três atividades reaproveitam a estrutura de coleta de roteiros

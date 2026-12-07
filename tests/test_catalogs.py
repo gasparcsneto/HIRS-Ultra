@@ -1,11 +1,13 @@
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scripts.materialize_hmaa_guides import materialize
+from scripts.compare_serial_order import report as serial_order_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -144,6 +146,26 @@ class CatalogTest(unittest.TestCase):
                 lengths.append([len(design["word_bank"][word]) for word in sequence])
                 self.assertEqual([len(word) for word in row["distractors"]], lengths[-1])
             self.assertEqual(lengths[0], lengths[1])
+
+    def test_prospective_serial_orders_cross_material_position_and_condition(self):
+        original = read("catalog/hmaa-verbal-interference.json")
+        designs = serial_order_report(original)["desenhos"]
+        self.assertEqual(designs["ordem_vigente"]["formas"], [original["trials"]])
+        crossed = designs["cruzado"]
+        self.assertEqual(len(crossed["formas"]), 16)
+        target_period = Counter((tuple(row["target"]), period, row["condition"])
+                                for form in crossed["formas"] for period, row in enumerate(form))
+        self.assertEqual(len(target_period), 8 * 8 * 2)
+        self.assertEqual(set(target_period.values()), {1})
+        self.assertTrue(all(value == 0 for key, value in crossed["equilibrio"].items()
+                            if key.startswith("desequilibrio")))
+        self.assertEqual(crossed["equilibrio"]["transicoes"], {
+            "visual->visual": 24, "verbal->verbal": 24, "visual->verbal": 32, "verbal->visual": 32,
+        })
+        for scenario in ("pratica", "fadiga", "material_por_posicao"):
+            self.assertEqual(crossed["cenarios"][scenario]["vies_em_posicoes"], 0)
+        self.assertEqual(crossed["cenarios"]["transferencia_da_condicao_anterior"]["vies_em_posicoes"], .025)
+        self.assertGreater(designs["cruzado_sem_uma_forma"]["equilibrio"]["desequilibrio_maximo_por_posicao"], 0)
 
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")

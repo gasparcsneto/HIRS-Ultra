@@ -220,3 +220,9 @@ A família de observação justificada gera roteiros materializados de
 leitura e dedução a partir de uma estrutura comum. Cada atividade
 declara seu próprio indicador, fonte, contexto, consentimento e etapas
 de coleta. [Família e critérios](confiabilidade-multimetodo.md#família-de-observação-justificada)
+
+A bancada de evocação compara ordens prospectivas com a condição
+vigente. O desenho cruza posição, material e condição, com análise
+explícita de transferência e perda de formas. Qualquer piloto deverá
+registrar a alocação e passar por revisão do desenho antes de modificar
+a edição em uso. [Ensaio offline](confiabilidade-multimetodo.md#ensaio-de-contrabalanceamento-da-evocação)
