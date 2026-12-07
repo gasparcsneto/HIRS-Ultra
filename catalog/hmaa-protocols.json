@@ -3929,6 +3929,36 @@
       }
     },
     {
+      "id": "reconhecimento_arranjos",
+      "title": "Reconhecer padrões visuais originais",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe os dois padrões de círculos apresentados em sequência. Quando o padrão de consulta aparecer, indique se ele estava entre os dois anteriores. Se desejar, registre confiança.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "chs-reconhecimento-visual",
+        "purpose": "Descrever reconhecimentos e falsas identificações em duas condições de semelhança visual.",
+        "completion": "Salvar as oito tentativas, com erros e omissões separados.",
+        "limitation": "Série curta e ordem fixa. Resolução, contraste, familiaridade com os padrões e latência do navegador podem influenciar as respostas. As contagens descrevem apenas esta execução.",
+        "consent": "Autorizo guardar nesta instalação cifrada minhas respostas, omissões, confiança opcional, contexto e condições desta tarefa de reconhecimento visual. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "O material autoral e as condições são fixados na edição para reproduzir a observação descritiva.",
+          "steps": [],
+          "experiment": "reconhecimento_arranjos"
+        }
+      }
+    },
+    {
       "id": "manter_ou_atualizar_numeros",
       "title": "Manter ou atualizar números apresentados",
       "route": "#avaliacoes-modulares",

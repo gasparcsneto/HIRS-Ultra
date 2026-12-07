@@ -1173,6 +1173,46 @@ test('reconhecimento apresenta o par, oculta a exposição e retoma o registro c
   await expect(experiment.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('reconhecimento visual separa os dois padrões da consulta e conserva o rascunho', async ({ page, request, baseURL }) => {
+  const binaryStimuli = JSON.parse(await readFile(new URL('../../catalog/hmaa-binary-stimuli.json', import.meta.url), 'utf8'))
+  const { preview: [first, second], display } = binaryStimuli.reconhecimento_arranjos.trials[0]
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gv&protocolo=reconhecimento_arranjos&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Reconhecer padrões visuais originais/ }).click()
+  const task = page.getByRole('group', { name: 'Reconhecimento original de padrões visuais' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(task.getByRole('button', { name: 'Iniciar tentativa' })).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.locator('.cognitive-cue[role=status]')).toHaveText(first)
+  await expect(task.locator('.cognitive-cue[role=status]')).toHaveText(second)
+  await expect(task.locator('.cognitive-cue')).toHaveText(display)
+  await expect(task.locator('.cognitive-cue[role=status]')).toHaveCount(0)
+  const stimulus = await task.locator('.cognitive-cue').evaluate((element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return { lines: range.getClientRects().length, overflow: element.scrollWidth > element.clientWidth }
+  })
+  expect(stimulus).toEqual({ lines: 1, overflow: false })
+  await task.getByRole('button', { name: 'Apareceu', exact: true }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

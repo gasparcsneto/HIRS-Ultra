@@ -201,8 +201,8 @@ descritivos com coleta e consentimento próprios.
 
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 127 protocolos, dos quais 114 originais
-(99 roteiros e 15 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 128 protocolos, dos quais 115 originais
+(99 roteiros e 16 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve
@@ -220,6 +220,22 @@ de acerto declaradas. A média do erro quadrático, ou Brier, usa
 somente respostas com probabilidade. Respostas sem confiança e
 omissões ficam em contagens próprias. Nenhuma dessas tarefas
 estima um traço ou fornece uma avaliação clínica.
+
+O reconhecimento visual de arranjos originais operacionaliza
+`chc21-gv-mv` pelo indicador `chs-reconhecimento-visual`, ambos na revisão
+1 do Atlas e com fonte `mcgrew-chc-codebook-2014`. A edição 1.0.0
+apresenta dois padrões de oito círculos em sequência. Em cada condição
+de distância de Hamming (2 ou 4), há dois padrões exibidos consultados
+e dois distratores. A posição do padrão consultado e a posição do
+padrão mais próximo do distrator ficam balanceadas. As contagens de
+reconhecimento correto, falso reconhecimento, padrão conhecido
+rejeitado, distrator rejeitado e omissão são apresentadas por condição.
+A série usa ordem fixa, tem apenas quatro tentativas por condição e
+depende da apresentação visual e do navegador. O protocolo descreve
+respostas na situação observada e requer consentimento próprio.
+A fundação sintética passou de 230 para 232 elementos com atividade.
+A fila com indicador direto e sem atividade passou de 316 para 315.
+[Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
 
 O Atlas agrupa registros distintos por tipo, mantendo as direções
 declaradas, a revisão da ontologia e as restrições de consentimento.

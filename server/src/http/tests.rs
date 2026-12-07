@@ -1465,7 +1465,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 127);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 128);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2699,6 +2699,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("miyake-funcoes", "conflito_simbolico"),
         ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
         ("fleming-calibracao", "confianca_logica"),
+        ("chc21-gv", "reconhecimento_arranjos"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2726,9 +2727,16 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             .map(|(index, stimulus)| {
                 let expected = stimulus["expected"].as_bool().unwrap();
                 let answered = index > 0;
-                json!({"signal_present":expected,"response":answered.then_some(expected),
-                    "onset_ms":600,"response_ms":answered.then_some(1000),"frame_ms":16,
-                    "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)})
+                let recognition = kind == "reconhecimento_arranjos";
+                let onset = if recognition { 2400 } else { 600 };
+                let response = expected ^ (recognition && [1, 3].contains(&index));
+                let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
+                    "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
+                    "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
+                if recognition {
+                    trial["preview_ms"] = json!(1800);
+                }
+                trial
             })
             .collect();
         let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
@@ -2768,6 +2776,18 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert!((confidence["brier"].as_f64().unwrap() - 0.09).abs() < 1e-12);
         } else {
             assert!(summary.get("confidence_accuracy").is_none());
+        }
+        if kind == "reconhecimento_arranjos" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(
+                conditions[0]["recognition"],
+                json!({"hits":1,"false_alarms":0,"misses":0,"correct_rejections":2,"confidence_responses":3})
+            );
+            assert_eq!(
+                conditions[1]["recognition"],
+                json!({"hits":1,"false_alarms":1,"misses":1,"correct_rejections":1,"confidence_responses":3})
+            );
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
         assert_eq!(

@@ -53,11 +53,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 127)
+        self.assertEqual(len({row["id"] for row in protocols}), 128)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 99)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 36, 3: 37, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 36, 3: 38, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -172,7 +172,7 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "previsao_com_retorno":
@@ -206,6 +206,8 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual(numbers[-1] + increments[1] == int(proposed), trial["expected"])
                 elif name == "reconhecimento_verbal":
                     self.assertEqual(trial["display"] in trial["preview"][0].split(" · "), trial["expected"])
+                elif name == "reconhecimento_arranjos":
+                    self.assertEqual(trial["display"] in trial["preview"], trial["expected"])
                 elif name == "monitoramento_sequencial":
                     self.assertEqual(len(trial["preview"]), (5, 8)[trial["condition"]])
                     self.assertEqual("7" in trial["preview"], trial["expected"])
@@ -236,6 +238,38 @@ class CatalogTest(unittest.TestCase):
                     letter, answer = re.search(r"([AB]) vale (\d+)\?$", trial["display"]).groups()
                     self.assertEqual(values[letter] == int(answer), trial["expected"])
 
+
+    def test_visual_recognition_balances_foil_similarity_and_target_position(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["reconhecimento_arranjos"]
+        used = set()
+        positions = Counter()
+        foil_side = Counter()
+        serial_positions = Counter()
+
+        def distance(left, right):
+            return sum(x != y for x, y in zip(left.split(), right.split()))
+
+        for index, trial in enumerate(design["trials"], start=1):
+            first, second = trial["preview"]
+            probe = trial["display"]
+            group = trial["condition"]
+            separation = 2 + 2 * group
+            self.assertEqual(distance(first, second), separation)
+            for pattern in {first, second, probe}:
+                self.assertEqual(Counter(pattern.split()), {"○": 4, "●": 4})
+                self.assertNotIn(pattern, used)
+                used.add(pattern)
+            if trial["expected"]:
+                positions[group, trial["preview"].index(probe)] += 1
+            else:
+                distances = [distance(item, probe) for item in trial["preview"]]
+                self.assertEqual(sorted(distances), [separation, separation + 2])
+                foil_side[group, distances.index(separation)] += 1
+            serial_positions[group] += index
+        balanced = {(group, position): 1 for group in (0, 1) for position in (0, 1)}
+        self.assertEqual(positions, balanced)
+        self.assertEqual(foil_side, balanced)
+        self.assertEqual(serial_positions, {0: 18, 1: 18})
 
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")

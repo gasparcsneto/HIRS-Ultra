@@ -175,7 +175,9 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const verbal = draft.block.kind === 'memoria_verbal'
   const structure = summary.structure
   const design = binaryDesign(draft.block.kind)
-  const conditions = summary.conditions ?? structure?.map((counts, i) => ({ counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos' }))
+  const conditions = summary.conditions ?? structure?.map((counts, i) => ({
+    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined,
+  }))
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const node = design?.indicator ?? (serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
@@ -188,9 +190,12 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
         <dt>{verbalInterference.labels[condition]}</dt>
         <dd>{count.exact} de {count.positions} palavras em ordem · {count.misplaced} fora de posição · {count.intrusions} intrusões · {count.omissions} omissões</dd>
       </div>
-    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition }) => <div key={label}>
+    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition }) => <div key={label}>
       <dt>{label}</dt>
-      <dd>{condition.correct} {draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · {condition.errors} divergências · {condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
+      <dd>{recognition
+        ? `${recognition.hits} reconhecimentos corretos · ${recognition.false_alarms} falsos reconhecimentos · ${recognition.misses} padrões vistos rejeitados · ${recognition.correct_rejections} distratores rejeitados`
+        : `${condition.correct} ${draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · ${condition.errors} divergências`}
+        {' · '}{condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
     </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
       : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`

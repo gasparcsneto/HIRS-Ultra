@@ -233,3 +233,9 @@ acompanha os marcos do Atlas, a elegibilidade científica e os pareceres
 da CI por SHA. O HAES carrega a fila pendente entre lotes Equilibrados
 dentro da sessão Cloud ativa e sinaliza revisão ampla a cada cinco lotes.
 [Continuidade da fila](haes-retomada.md)
+
+O reconhecimento de padrões visuais amplia a cobertura experimental do
+Atlas com estímulos originais, distratores controlados e resultados
+descritivos por condição. A curadoria seguinte prioriza atividades
+situadas fora da cognição e indicadores com vínculo científico
+demonstrável. [Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)

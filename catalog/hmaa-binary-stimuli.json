@@ -184,6 +184,93 @@
     "preview_step_ms": 1800,
     "legend": "Reconhecimento original de palavras"
   },
+  "reconhecimento_arranjos": {
+    "labels": [
+      "Exposições com padrões mais semelhantes",
+      "Exposições com padrões menos semelhantes"
+    ],
+    "indicator": "chs-reconhecimento-visual",
+    "prompt": "O padrão apareceu entre os dois apresentados?",
+    "yes": "Apareceu",
+    "no": "Não apareceu",
+    "limit_ms": 3500,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ● ○ ○ ○ ○ ●",
+          "● ● ○ ○ ○ ● ○ ●"
+        ],
+        "display": "● ● ● ○ ○ ○ ○ ●",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ ○ ● ● ○ ○ ● ●",
+          "○ ○ ● ○ ● ● ● ○"
+        ],
+        "display": "● ● ○ ○ ○ ○ ● ●",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ○ ○ ○ ● ○ ● ●",
+          "● ○ ● ○ ● ○ ● ○"
+        ],
+        "display": "● ○ ● ○ ● ● ○ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ ● ○ ○ ● ○ ● ●",
+          "● ○ ● ○ ○ ○ ● ●"
+        ],
+        "display": "● ○ ● ○ ○ ○ ● ●",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "● ● ○ ● ● ○ ○ ○",
+          "○ ● ● ● ○ ○ ○ ●"
+        ],
+        "display": "○ ○ ● ● ○ ● ● ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ○ ○ ● ● ○ ○",
+          "○ ● ○ ● ● ● ○ ○"
+        ],
+        "display": "○ ● ○ ● ● ● ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "● ● ● ○ ● ○ ○ ○",
+          "○ ○ ● ● ● ○ ● ○"
+        ],
+        "display": "● ● ● ○ ● ○ ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ● ○ ○ ○ ● ○",
+          "● ● ● ○ ○ ● ○ ○"
+        ],
+        "display": "○ ● ● ○ ● ○ ● ○",
+        "expected": false
+      }
+    ],
+    "legend": "Reconhecimento original de padrões visuais",
+    "preview_step_ms": 900
+  },
   "atualizacao_memoria": {
     "labels": [
       "Manutenção",

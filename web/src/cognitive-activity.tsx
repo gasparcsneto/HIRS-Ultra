@@ -31,6 +31,7 @@ type SerialRecallCounts = { positions: number; exact: number; misplaced: number;
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
+type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
 type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
@@ -41,10 +42,10 @@ export type ExperimentReport = {
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
-    conditions?: { label: string; counts: VisualCounts }[]
+    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
-    detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
+    detection?: DetectionCounts }
 }
 
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }

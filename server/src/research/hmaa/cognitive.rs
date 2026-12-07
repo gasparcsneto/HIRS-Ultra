@@ -92,6 +92,7 @@ pub enum Kind {
     BuscaVisual,
     PadraoNumerico,
     ReconhecimentoVerbal,
+    ReconhecimentoArranjos,
     AtualizacaoMemoria,
     TrocaRegra,
     MonitoramentoSequencial,
@@ -221,6 +222,7 @@ pub enum Block {
     BuscaVisual { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
+    ReconhecimentoArranjos { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
     MonitoramentoSequencial { trials: Vec<Detection> },
@@ -330,6 +332,8 @@ struct VisualCounts {
 struct ConditionResult {
     label: String,
     counts: VisualCounts,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    recognition: Option<DetectionCounts>,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -341,12 +345,24 @@ struct DetectionCounts {
     confidence_responses: usize,
 }
 
+impl DetectionCounts {
+    fn record_response(&mut self, signal_present: bool, response: bool) {
+        match (signal_present, response) {
+            (true, true) => self.hits += 1,
+            (false, true) => self.false_alarms += 1,
+            (true, false) => self.misses += 1,
+            (false, false) => self.correct_rejections += 1,
+        }
+    }
+}
+
 impl Block {
     fn binary(&self) -> Option<(&[Detection], &BinaryDesign, Kind)> {
         let (trials, kind) = match self {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
+            Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
             Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
@@ -609,12 +625,7 @@ impl Submission {
                     {
                         summary.early += 1;
                     }
-                    match (trial.signal_present, response) {
-                        (true, true) => counts.hits += 1,
-                        (false, true) => counts.false_alarms += 1,
-                        (true, false) => counts.misses += 1,
-                        (false, false) => counts.correct_rejections += 1,
-                    }
+                    counts.record_response(trial.signal_present, response);
                 }
                 summary.exact = counts.hits + counts.correct_rejections;
                 summary.detection = Some(counts);
@@ -633,6 +644,7 @@ impl Submission {
             Block::BuscaVisual { .. }
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
+            | Block::ReconhecimentoArranjos { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
             | Block::MonitoramentoSequencial { .. }
@@ -646,11 +658,20 @@ impl Submission {
                     .map(|label| ConditionResult {
                         label: label.clone(),
                         counts: VisualCounts::default(),
+                        recognition: (kind == Kind::ReconhecimentoArranjos)
+                            .then(DetectionCounts::default),
                     })
                     .collect();
                 summary.trials = trials.len();
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
-                    summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
+                    let condition = &mut conditions[stimulus.condition];
+                    summary.record_binary(&mut condition.counts, trial);
+                    if let Some(recognition) = &mut condition.recognition {
+                        recognition.confidence_responses = condition.counts.confidence_responses;
+                        if let Some(response) = trial.response {
+                            recognition.record_response(trial.signal_present, response);
+                        }
+                    }
                 }
                 summary.conditions = Some(conditions);
                 if kind == Kind::ConfiancaLogica {
@@ -791,6 +812,7 @@ mod tests {
     fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
         for (kind, code) in [
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
+            (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
             (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
         ] {
