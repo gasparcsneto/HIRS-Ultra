@@ -210,10 +210,40 @@ oportunidade percebida naquela situação. Na fundação sintética, os
 elementos com atividade passaram de 232 para 234. A fila perdeu
 somente o nó da característica, de 315 para 314 lacunas.
 
+### Roteiros situados em sete macrodomínios
+
+Cada roteiro usa o vínculo de indicador e característica na revisão
+1 do Atlas. A biblioteca registra separadamente as fontes, o
+consentimento e as condições de cada coleta.
+
+| Registro | Característica e indicador | Fonte catalogada |
+| --- | --- | --- |
+| Alternativas examinadas antes de uma escolha identitária | `marcia-exploracao` · `hirs23-opcoes-identitarias` | `marcia-identidade-1966` |
+| Compromisso enunciado, domínio e ocasião | `marcia-compromisso` · `hirs23-compromisso-relatado` | `marcia-identidade-1966` |
+| Consequência observada ou esperada de uma transição | `luhmann-impacto` · `hirs28-evento-impacto` | `luhmann-eventos-2021` |
+| Ativação percebida em ocasião declarada, separada do agrado | `russell-ativacao` · `hirs24-ativacao-contextual` | `russell-afeto-1980` |
+| Intenção prospectiva e revisões datadas | `tpb-intencao` · `hirs24-intencao-acao` | `ajzen-planejado-1991` |
+| Incentivo percebido, ação inicial e continuidade | `cw-impulso` · `hirs24-incentivo-acao` | `carver-white-1994` |
+| Ação observada, apoio interpretado e explicação alternativa | `mayer-benevolencia-percebida` · `hirs27-benevolencia-incidente` | `mayer-davis-schoorman-1995` |
+| Motivo em registro livre prévio ou declarado após pergunta | `schwartz21-autodirecao-acao` · `schwartz21-motivo-declarado` | `schwartz-refinado-2012` |
+
+O registro de Schwartz conserva a origem da menção. Sem anotação
+anterior às perguntas, a menção inicial fica indeterminada. O registro
+de Ajzen conserva a intenção declarada e as revisões que o participante
+informa. O episódio de Carver e White separa incentivo percebido de
+ação, continuidade e interrupção. Episódios compartilhados entre
+roteiros podem produzir evidências dependentes. As atividades geram
+observações situadas, sem estimar traços ou confirmar intenção alheia.
+A fundação sintética confirmou 250 elementos com atividade, ante
+234 no lote anterior. A fila de elementos com indicador direto e
+sem atividade passou de 314 para 306. Os indicadores candidatos e
+seus vínculos diretos mantêm as contagens de 450 e 429, respectivamente.
+[Configuração dos roteiros](../catalog/hmaa-guide-family.json)
+
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 129 protocolos, dos quais 116 originais
-(100 roteiros e 16 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 137 protocolos, dos quais 124 originais
+(108 roteiros e 16 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve

@@ -245,3 +245,13 @@ participação separadamente, com campos narrativos que distinguem
 oportunidade ausente de observação indisponível. O Atlas conserva a
 procedência DIAMONDS.
 [Família de observação justificada](confiabilidade-multimetodo.md#família-de-observação-justificada)
+
+O Atlas amplia o repertório de observações situadas em identidade,
+transições, emoções, intenção, motivação, confiança e valores. A
+curadoria preserva indicadores e fontes vigentes e registra variação
+contextual, informação ausente e dependência entre relatos.
+O marco de 250 elementos com atividade foi atingido na fundação
+sintética. Isso mede disponibilidade de investigação no Atlas,
+incluindo os indicadores dos protocolos. A expansão dos vínculos
+diretos e a validação científica permanecem no plano.
+[Roteiros situados](confiabilidade-multimetodo.md#roteiros-situados-em-sete-macrodomínios)

@@ -201,6 +201,318 @@
           "observable": "Participação declarada, recusa, incerteza ou item inaplicável"
         }
       ]
+    },
+    {
+      "id": "registrar_alternativas_de_papel",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar alternativas de um papel pessoal",
+      "scope": "marcia-identidade",
+      "indicator": {
+        "id": "hirs23-opcoes-identitarias",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "marcia-exploracao",
+        "version": 1
+      },
+      "source": "marcia-identidade-1966",
+      "method": "observacao",
+      "instruction": "Escolha um papel, prática ou compromisso cotidiano. Descreva opções que de fato examinou antes de decidir, ou enquanto a decisão ainda estava em aberto, e o tipo de informação que consultou.",
+      "purpose": "Descrever a consideração declarada de alternativas em um domínio de identidade.",
+      "completion": "Guardar domínio, alternativas, momento aproximado e fontes consultadas ou a indicação de fonte ausente.",
+      "limitation": "A exploração varia por domínio e momento. O roteiro não classifica a identidade nem atribui estágios.",
+      "consent": "Autorizo guardar meu domínio, alternativas e tipos de informação nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em que papel ou domínio você estava pensando e em que período considerou opções?",
+          "observable": "Domínio e ocasião"
+        },
+        {
+          "prompt": "Quais alternativas chegou a considerar separadamente? Se só considerou uma ou não recorda, registre essa condição.",
+          "observable": "Alternativas consideradas ou ausência declarada"
+        },
+        {
+          "prompt": "Que tipo de informação ajudou a examinar cada possibilidade? Se não consultou ou não recorda, escreva isso.",
+          "observable": "Tipos de fonte e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "registrar_compromisso_enunciado",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_meta",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um compromisso que você assumiu",
+      "scope": "marcia-identidade",
+      "indicator": {
+        "id": "hirs23-compromisso-relatado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "marcia-compromisso",
+        "version": 1
+      },
+      "source": "marcia-identidade-1966",
+      "method": "observacao",
+      "instruction": "Escolha um domínio cotidiano e registre, com suas palavras, um compromisso que você de fato enunciou. Se nenhum foi enunciado ou houver dúvida, deixe isso explícito.",
+      "purpose": "Preservar um compromisso declarado pela própria pessoa em seu domínio e ocasião.",
+      "completion": "Guardar domínio, declaração própria ou ausência, ocasião e condição atual informada.",
+      "limitation": "A declaração se refere à ocasião e pode mudar. Ela não comprova execução ou estabilidade e não define um estado de identidade.",
+      "consent": "Autorizo guardar meu compromisso declarado, seu domínio e ocasião nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em qual domínio foi feita a declaração e em que momento aproximado?",
+          "observable": "Domínio e ocasião da declaração"
+        },
+        {
+          "prompt": "O que você declarou assumir, em suas palavras? Separe compromisso enunciado de opção apenas considerada.",
+          "observable": "Compromisso enunciado ou ausência informada"
+        },
+        {
+          "prompt": "Se você revisou o compromisso, quando e como mudou? Se não tem informação sobre mudança, escreva “não sei”.",
+          "observable": "Mudança declarada e seu momento"
+        }
+      ]
+    },
+    {
+      "id": "registrar_consequencia_situada",
+      "edition": "1.0.0",
+      "template": {
+        "id": "descrever_recursos_de_transicao",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar consequência de um evento cotidiano",
+      "scope": "luhmann-caracteristicas-eventos",
+      "indicator": {
+        "id": "hirs28-evento-impacto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "source": "luhmann-eventos-2021",
+      "method": "observacao",
+      "instruction": "Escolha uma transição cotidiana que você se sinta à vontade para descrever. Coloque as consequências que observou em separado das que apenas espera.",
+      "purpose": "Descrever consequências percebidas ou esperadas em contextos e momentos identificáveis.",
+      "completion": "Guardar uma consequência, seu âmbito, momento e condição de observada, esperada ou incerta.",
+      "limitation": "A associação é relatada pela própria pessoa. A formulação não estabelece que o evento causou as consequências.",
+      "consent": "Autorizo guardar minha descrição geral do evento, consequências e condições de observação nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de transição você estava e em que período aproximado? Evite nomes e locais específicos.",
+          "observable": "Tipo de transição e período"
+        },
+        {
+          "prompt": "Que consequência percebeu ou espera, e em que área é observada ou esperada?",
+          "observable": "Consequência descrita e âmbito"
+        },
+        {
+          "prompt": "Você já observou essa consequência, ela ainda é esperada ou não há informação suficiente?",
+          "observable": "Observada, esperada ou incerta"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ativacao_em_episodio",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever ativação em um episódio",
+      "scope": "circumplexo-afetivo",
+      "indicator": {
+        "id": "hirs24-ativacao-contextual",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "russell-ativacao",
+        "version": 1
+      },
+      "source": "russell-afeto-1980",
+      "method": "observacao",
+      "instruction": "Escolha um episódio recente e descreva seu nível percebido de ativação em palavras próprias. Registre em um campo separado se a experiência foi agradável, desagradável ou indeterminada.",
+      "purpose": "Documentar ativação percebida em um momento, conservando o agrado como descrição separada.",
+      "completion": "Guardar momento, contexto geral, descrição da ativação e agrado ou informação ausente.",
+      "limitation": "A descrição situada não estima uma característica estável, estado clínico ou ativação fisiológica.",
+      "consent": "Autorizo guardar meu contexto, percepções de ativação e agrado no episódio nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em que situação e momento aproximado ocorreu o episódio?",
+          "observable": "Contexto e momento"
+        },
+        {
+          "prompt": "Você se percebeu mais ativo, menos ativo ou não conseguiu distinguir? Descreva a sensação em termos próprios.",
+          "observable": "Ativação percebida ou indeterminada"
+        },
+        {
+          "prompt": "Como descreve o agrado da experiência, em separado daquele nível de ativação?",
+          "observable": "Agrado declarado ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "anotar_intencao_antes_da_data",
+      "edition": "1.0.0",
+      "template": {
+        "id": "previsao_registrada",
+        "edition": "1.0.0"
+      },
+      "title": "Anotar uma intenção antes da data planejada",
+      "scope": "ajzen-tpb-proximais",
+      "indicator": {
+        "id": "hirs24-intencao-acao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "tpb-intencao",
+        "version": 1
+      },
+      "source": "ajzen-planejado-1991",
+      "method": "observacao",
+      "instruction": "Escolha uma ação cotidiana futura que dependa de você. Registre o que pretende fazer e a data planejada antes que ela aconteça. Em eventual revisão, preserve a intenção anterior e date a nova.",
+      "purpose": "Preservar uma intenção prospectiva e suas revisões declaradas, quando houver.",
+      "completion": "Guardar ação, momento do registro, data planejada e eventual revisão datada, sem exigir desfecho.",
+      "limitation": "A intenção é uma declaração em certo contexto e pode mudar. Ela não comprova que a ação aconteceu.",
+      "consent": "Autorizo guardar minha intenção, data planejada e revisões declaradas nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "O que você pretende fazer, em que contexto geral e em qual data ou período futuro?",
+          "observable": "Ação pretendida e janela futura"
+        },
+        {
+          "prompt": "Quando registrou essa intenção? Descreva em suas palavras se está decidida, condicional ou em aberto.",
+          "observable": "Momento e condição declarada"
+        },
+        {
+          "prompt": "Se já existe uma intenção anterior registrada, indique sua data e descreva a revisão. Se esta é a primeira, escreva “primeiro registro”.",
+          "observable": "Histórico ou registro inicial"
+        }
+      ]
+    },
+    {
+      "id": "registrar_incentivo_e_acao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar continuidade de uma ação orientada por objetivo",
+      "scope": "bas-aproximacao",
+      "indicator": {
+        "id": "hirs24-incentivo-acao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cw-impulso",
+        "version": 1
+      },
+      "source": "carver-white-1994",
+      "method": "observacao",
+      "instruction": "Escolha um episódio cotidiano em que percebeu um incentivo para um objetivo próprio. Anote a primeira ação e se continuou, retomou ou interrompeu a busca pelo mesmo objetivo no período observado.",
+      "purpose": "Situar incentivo percebido e sequência de iniciativas, interrupções ou retomadas junto de um objetivo declarado.",
+      "completion": "Guardar objetivo, incentivo percebido, período, primeira ação e continuidade ou ausência de observação.",
+      "limitation": "A sequência de um episódio não demonstra efeito do incentivo nem estabilidade da persistência motivacional.",
+      "consent": "Autorizo guardar meus registros de incentivo percebido, momento e ação nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual era seu objetivo e quando percebeu a possibilidade de alcançá-lo? Resuma o contexto sem identificar outras pessoas.",
+          "observable": "Objetivo, incentivo percebido, contexto e momento"
+        },
+        {
+          "prompt": "Qual foi sua primeira ação em direção ao objetivo? Indique o momento aproximado ou escreva “sem ação observada”.",
+          "observable": "Primeira ação, momento ou ausência de ação observada"
+        },
+        {
+          "prompt": "Durante o período observado, continuou, retomou, interrompeu ou não acompanhou o que ocorreu depois? Registre a sequência e possíveis mudanças de contexto.",
+          "observable": "Continuidade, retomada, interrupção ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "descrever_apoio_percebido_no_trabalho",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_trabalho_oportunidade",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever apoio percebido no trabalho",
+      "scope": "mayer-confianca-organizacional",
+      "indicator": {
+        "id": "hirs27-benevolencia-incidente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mayer-benevolencia-percebida",
+        "version": 1
+      },
+      "source": "mayer-davis-schoorman-1995",
+      "method": "observacao",
+      "instruction": "Escolha um episódio de trabalho que possa resumir sem nomes, falas ou locais identificáveis. Separe a ação que observou de como interpretou a disposição de ajudar.",
+      "purpose": "Distinguir a observação situada de uma interpretação pessoal de benevolência no trabalho.",
+      "completion": "Guardar contexto geral, ação descrita, interpretação e alternativa ou incerteza.",
+      "limitation": "Uma ação pode admitir várias explicações. O relato não confirma intenções de terceiros nem mede confiança em uma pessoa.",
+      "consent": "Autorizo guardar minha descrição geral da ação e da interpretação, sem identificar terceiros nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual era a situação de trabalho, em termos gerais?",
+          "observable": "Contexto geral"
+        },
+        {
+          "prompt": "Que ação observou, sem reproduzir falas ou atribuir intenções?",
+          "observable": "Ação observada ou lacuna"
+        },
+        {
+          "prompt": "Como interpretou a ação? Registre outra explicação plausível ou mantenha a incerteza quando faltarem elementos.",
+          "observable": "Interpretação e alternativa ou incerteza"
+        }
+      ]
+    },
+    {
+      "id": "registrar_motivo_de_uma_escolha",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um motivo mencionado em uma escolha",
+      "scope": "schwartz21-refinado",
+      "indicator": {
+        "id": "schwartz21-motivo-declarado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "schwartz21-autodirecao-acao",
+        "version": 1
+      },
+      "source": "schwartz-refinado-2012",
+      "method": "observacao",
+      "instruction": "Use uma decisão cotidiana que você tenha anotado voluntariamente antes de abrir este roteiro. Primeiro consulte seu registro próprio. Se ele não existe, declare a origem retrospectiva e mantenha a menção inicial indeterminada.",
+      "purpose": "Distinguir motivo em registro anterior da menção após a pergunta atual.",
+      "completion": "Guardar escolha geral, motivo inicial, motivo após pergunta ou omissão, com a origem da menção.",
+      "limitation": "A primeira menção só pode ser descrita quando há um registro anterior às perguntas. O autorrelato e a menção após pergunta são circunstanciais e não medem posição em uma escala de valores.",
+      "consent": "Autorizo guardar minha descrição da escolha e dos motivos inicial e complementar nesta instalação local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual é a decisão e qual motivo aparece em seu registro anterior ao roteiro? Se não havia anotação, escreva “sem registro anterior”.",
+          "observable": "Motivo prévio e procedência, ou registro anterior ausente"
+        },
+        {
+          "prompt": "A possibilidade de escolher por si teve algum papel? Indique se essa ideia constava em sua anotação anterior, surgiu nesta resposta ou se não é possível distinguir.",
+          "observable": "Origem declarada da menção ou incerteza"
+        },
+        {
+          "prompt": "Havia alguma condição que limitava suas opções? Descreva de forma geral ou escreva “não sei”.",
+          "observable": "Condição contextual ou omissão"
+        }
+      ]
     }
   ]
 }
