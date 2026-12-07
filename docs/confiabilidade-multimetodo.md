@@ -61,6 +61,32 @@ associada. As listas orientam a revisão conceitual e operacional.
 A pertinência de um indicador ou atividade requer avaliação própria
 para cada classe e contexto. [Auditor](../scripts/audit_scientific_coverage.py)
 
+Para preparar a curadoria por nó e revisão vigente, use a
+classificação que acompanha a mesma versão da fundação.
+
+```sh
+python3 scripts/audit_scientific_coverage.py fundacao-sintetica.json \
+  --fila catalog/ontology-scientific-classes.json \
+  --macrodominio macro-17 --classe capacidade_cognitiva
+```
+
+A fila separa os nós sem indicador direto dos nós com indicador
+direto e sem atividade. Apresenta fontes do nó, do indicador e
+da relação. Uma atividade já associada a um nó sem indicador
+direto aparece como tal. Antes de emitir a fila, o auditor
+reconstrói os contadores de catálogo, indicador e atividade e
+confere cada classe, no total deduplicado e em cada macrodomínio.
+As revisões vigentes de ambos os extremos determinam se a relação
+entra na contagem. Filtros limitam a apresentação da fila.
+
+Na fundação sintética do Atlas 0.25.0, **324 nós** tinham
+indicador direto e careciam de atividade e 1.350 careciam de
+indicador direto. O filtro do exemplo seleciona oito capacidades
+com indicador sem atividade e onze sem indicador direto. Entre as
+oito, o circuito fonológico tem um vínculo vigente ao indicador
+candidato de evocação verbal. A adequação do desenho, a implementação
+de uma atividade e a validação psicométrica exigem revisão própria.
+
 ## Protocolos e Atlas individual
 
 A biblioteca inclui 119 protocolos, dos quais 106 originais

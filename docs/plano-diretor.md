@@ -201,3 +201,10 @@ covariâncias em amostra independente e acompanha abstenção, largura
 dos intervalos e cobertura por cauda sob viés comum. Os resultados
 servem à investigação em dados sintéticos.
 [Cobertura operacional](confiabilidade-multimetodo.md) · [Ensaio de calibração](calibracao-multimetodo.md)
+
+A fila por nó e revisão vigente identifica lacunas de indicadores e
+registros com indicação operacional que ainda aguardam atividade. A
+reconciliação com os contadores do Atlas fornece a base para selecionar
+experimentos originais e registrar a procedência dos vínculos. A
+preparação instrumental segue o procedimento de autorização e revisão
+por edição e finalidade. [Fila operacional](confiabilidade-multimetodo.md) · [Decisões instrumentais](../HUMAN_ACTION_REQUIRED.md)
