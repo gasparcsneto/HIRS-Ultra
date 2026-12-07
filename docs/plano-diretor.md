@@ -215,3 +215,8 @@ ordem de prática e comparações entre repetições. A seleção parte
 da fila de nós com indicador direto e sem atividade. A nova coleta
 exige demonstração de correspondência entre observável, método e
 contexto. [Protocolos e procedência](confiabilidade-multimetodo.md)
+
+A família de observação justificada gera roteiros materializados de
+leitura e dedução a partir de uma estrutura comum. Cada atividade
+declara seu próprio indicador, fonte, contexto, consentimento e etapas
+de coleta. [Família e critérios](confiabilidade-multimetodo.md#família-de-observação-justificada)

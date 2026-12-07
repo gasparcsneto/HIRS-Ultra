@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "family": "observacao_justificada",
+  "steps": ["contextualizar", "justificar", "qualificar"],
+  "variants": [
+    {
+      "id": "fundamentar_compreensao_de_leitura",
+      "edition": "1.0.0",
+      "template": {"id": "registro_palavra_contexto", "edition": "1.0.0"},
+      "title": "Indicar a evidência de uma resposta de leitura",
+      "scope": "chc21-grw",
+      "indicator": {"id": "chs-compreensao-evidencia", "version": 1},
+      "characteristic": {"id": "chc21-grw-rc", "version": 1},
+      "source": "mcgrew-chc-codebook-2014",
+      "method": "observacao",
+      "instruction": "Use um trecho próprio ou autorizado. Formule uma pergunta de compreensão, registre sua resposta em palavras próprias e indique onde encontrou apoio. Não transcreva o texto de terceiros.",
+      "purpose": "Observar a relação entre uma resposta de leitura e a passagem indicada como evidência.",
+      "completion": "Guardar pergunta, resposta ou omissão, localização da evidência e indicação de apoio, ambiguidade ou ausência de apoio.",
+      "limitation": "A observação depende do texto, da pergunta, do conhecimento prévio e das condições de leitura. Uma resposta situada não estima a capacidade geral de compreensão.",
+      "consent": "Autorizo guardar minha pergunta, resposta, referência da passagem e contexto desta leitura no laboratório local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {"prompt": "Que tipo de texto você leu e em que contexto? Em suas palavras, qual pergunta funciona para esse trecho?", "observable": "Tipo de material, contexto e pergunta"},
+        {"prompt": "Qual foi sua resposta? Indique a seção, o parágrafo ou outra localização verificável da passagem que a sustenta, sem transcrevê-la.", "observable": "Resposta e localização da evidência"},
+        {"prompt": "A passagem apoia a resposta, admite outra leitura ou deixa a resposta sem apoio? Separe resposta omitida de apoio ausente.", "observable": "Apoio, ambiguidade, ausência de apoio ou omissão"}
+      ]
+    },
+    {
+      "id": "justificar_passos_de_uma_deducao",
+      "edition": "1.0.0",
+      "template": {"id": "testar_regra_com_caso_proprio", "edition": "1.0.0"},
+      "title": "Justificar os passos de uma dedução própria",
+      "scope": "chc21-gf",
+      "indicator": {"id": "chs-deducao-passo", "version": 1},
+      "characteristic": {"id": "chc21-gf-rg", "version": 1},
+      "source": "mcgrew-chc-codebook-2014",
+      "method": "observacao",
+      "instruction": "Escolha um problema simples de sua autoria. Escreva as premissas, ordene os passos que usou e indique quais dependem de informação adicional.",
+      "purpose": "Observar a sequência de passos justificados entre premissas e conclusão.",
+      "completion": "Guardar premissas, passos na ordem de execução, conclusão e identificação de passos sem apoio, hipóteses adicionais ou omissões.",
+      "limitation": "A formulação do problema e a experiência prévia podem influenciar a sequência. O roteiro descreve a solução registrada e não estima a capacidade geral de raciocínio.",
+      "consent": "Autorizo guardar minhas premissas, passos, conclusão e contexto desta dedução no laboratório local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {"prompt": "Qual problema próprio você escolheu? Enumere as premissas ou dados iniciais que usou.", "observable": "Problema e premissas declaradas"},
+        {"prompt": "Enumere seus passos em ordem. Para cada um, indique a premissa ou o passo anterior que o sustenta.", "observable": "Passos ordenados com justificativas"},
+        {"prompt": "Que conclusão obteve? Identifique passos que exigem uma hipótese adicional ou ficam sem justificativa. Se não concluiu, registre onde parou.", "observable": "Conclusão, hipótese adicional, lacuna ou omissão"}
+      ]
+    }
+  ]
+}

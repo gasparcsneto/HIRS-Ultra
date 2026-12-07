@@ -5097,6 +5097,96 @@
           ]
         }
       }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "fundamentar_compreensao_de_leitura",
+      "title": "Indicar a evidência de uma resposta de leitura",
+      "instruction": "Use um trecho próprio ou autorizado. Formule uma pergunta de compreensão, registre sua resposta em palavras próprias e indique onde encontrou apoio. Não transcreva o texto de terceiros.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-grw",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar a relação entre uma resposta de leitura e a passagem indicada como evidência.",
+        "completion": "Guardar pergunta, resposta ou omissão, localização da evidência e indicação de apoio, ambiguidade ou ausência de apoio.",
+        "limitation": "A observação depende do texto, da pergunta, do conhecimento prévio e das condições de leitura. Uma resposta situada não estima a capacidade geral de compreensão.",
+        "consent": "Autorizo guardar minha pergunta, resposta, referência da passagem e contexto desta leitura no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "atlas_node": "chs-compreensao-evidencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador chs-compreensao-evidencia, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de texto você leu e em que contexto? Em suas palavras, qual pergunta funciona para esse trecho?",
+              "observable": "Tipo de material, contexto e pergunta"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual foi sua resposta? Indique a seção, o parágrafo ou outra localização verificável da passagem que a sustenta, sem transcrevê-la.",
+              "observable": "Resposta e localização da evidência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A passagem apoia a resposta, admite outra leitura ou deixa a resposta sem apoio? Separe resposta omitida de apoio ausente.",
+              "observable": "Apoio, ambiguidade, ausência de apoio ou omissão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "justificar_passos_de_uma_deducao",
+      "title": "Justificar os passos de uma dedução própria",
+      "instruction": "Escolha um problema simples de sua autoria. Escreva as premissas, ordene os passos que usou e indique quais dependem de informação adicional.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-gf",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar a sequência de passos justificados entre premissas e conclusão.",
+        "completion": "Guardar premissas, passos na ordem de execução, conclusão e identificação de passos sem apoio, hipóteses adicionais ou omissões.",
+        "limitation": "A formulação do problema e a experiência prévia podem influenciar a sequência. O roteiro descreve a solução registrada e não estima a capacidade geral de raciocínio.",
+        "consent": "Autorizo guardar minhas premissas, passos, conclusão e contexto desta dedução no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "atlas_node": "chs-deducao-passo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de testar_regra_com_caso_proprio, edição 1.0.0. Indicador chs-deducao-passo, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual problema próprio você escolheu? Enumere as premissas ou dados iniciais que usou.",
+              "observable": "Problema e premissas declaradas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Enumere seus passos em ordem. Para cada um, indique a premissa ou o passo anterior que o sustenta.",
+              "observable": "Passos ordenados com justificativas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que conclusão obteve? Identifique passos que exigem uma hipótese adicional ou ficam sem justificativa. Se não concluiu, registre onde parou.",
+              "observable": "Conclusão, hipótese adicional, lacuna ou omissão"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -127,10 +127,36 @@ de execução e da unidade registrada. Os resultados antigos mantêm sua
 edição e seu vínculo de origem. A inferência de equivalência de medida
 e a aplicação instrumental continuam sujeitas às próprias verificações.
 
+### Família de observação justificada
+
+A família parametriza três etapas de autoria, situar o material,
+justificar a resposta e qualificar a evidência. A variante de leitura
+liga a resposta à localização verificável de uma passagem e preserva a
+distinção entre omissão, ambiguidade e falta de apoio. A variante de
+dedução documenta premissas, passos em ordem e hipóteses adicionais.
+Os alvos são `chc21-grw-rc` e `chc21-gf-rg`, com os respectivos
+indicadores `chs-compreensao-evidencia` e `chs-deducao-passo` na
+revisão 1 do Atlas e fonte `mcgrew-chc-codebook-2014`.
+
+Cada variante declara seu roteiro-base por edição, suas perguntas, o
+contexto, a finalidade, o consentimento e a limitação. O gerador local
+aceita apenas roteiros originais guiados e confere a relação versionada
+com a fonte no catálogo. O HMAA recebe atividades materializadas com
+identidades próprias e exige nova coleta. A verificação de catálogo
+confere que a configuração reproduz exatamente as atividades existentes.
+
+```sh
+python3 scripts/materialize_hmaa_guides.py
+# Para materializar variantes inéditas já revisadas:
+python3 scripts/materialize_hmaa_guides.py --write
+```
+
+[Configuração da família](../catalog/hmaa-guide-family.json)
+
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 123 protocolos, dos quais 110 originais
-(95 roteiros e 15 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 125 protocolos, dos quais 112 originais
+(97 roteiros e 15 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve

@@ -5,6 +5,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from scripts.materialize_hmaa_guides import materialize
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -49,11 +51,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 123)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 95)
+        self.assertEqual(len({row["id"] for row in protocols}), 125)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 97)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 34, 3: 36, 4: 23, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 36, 3: 36, 4: 23, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -77,6 +79,22 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
+
+    def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
+        catalogue = read("catalog/hmaa-protocols.json")
+        ontology = read("catalog/ontology.json")
+        family = read("catalog/hmaa-guide-family.json")
+        generated = list(materialize(catalogue, ontology, family))
+        self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {"chs-compreensao-evidencia", "chs-deducao-passo"})
+        declared = {item["id"]: item for item in catalogue["activities"]}
+        self.assertEqual(len({p["protocol"]["consent"] for p in generated}), 2)
+        for variant in generated:
+            self.assertEqual(variant, declared[variant["id"]])
+            self.assertEqual(variant["eligibility"], "protocolo_descritivo_original")
+            self.assertTrue(variant["protocol"]["require_diary"])
+        family["variants"][0]["indicator"]["version"] += 1
+        with self.assertRaisesRegex(ValueError, "Revisão incompatível"):
+            list(materialize(catalogue, ontology, family))
 
     def test_guided_adaptations_have_real_indicator_links_and_distinct_collections(self):
         activities = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}
