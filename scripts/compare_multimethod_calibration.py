@@ -7,6 +7,7 @@ from time import perf_counter
 
 import numpy as np
 from scipy.linalg import lstsq
+from scipy.optimize import root
 from scipy.stats import norm, t
 
 LOADS = np.array([1., .8])
@@ -23,6 +24,12 @@ REPLICATES = 512
 TAIL = 1.5
 NOMINAL = .90
 GATE_ALPHA = .05
+SCALE_REFERENCE_SD = .20
+SCALE_CORRELATION = .80
+SCALE_SEEDS = {"development": (9133, 9151), "validation": (10103, 10111, 10133, 10139)}
+SCALE_MARGIN = .10
+MIN_REFERENCE_SIGNAL = .10
+MIN_TRANSFER_SLOPE = .25
 
 
 def fit_measurement(theta, y):
@@ -76,14 +83,16 @@ def draws(seeds, covariance):
         yield theta, calibrated, methods, reference, target, observed
 
 
-def statistics(truth, estimate, radius, admitted):
+def statistics(truth, estimate, radius, admitted, estimable=None):
     values = {}
+    available = np.ones(len(truth), dtype=bool) if estimable is None else estimable
     for label, stratum in (("marginal", np.ones(len(truth), dtype=bool)),
                            ("lower_tail", truth < -TAIL), ("upper_tail", truth > TAIL)):
         error = estimate - truth
         covered = np.abs(error) <= radius
         rows = {}
-        for name, keep in (("before_selection", stratum), ("after_selection", stratum & admitted)):
+        for name, keep in (("before_selection", stratum & available),
+                           ("after_selection", stratum & available & admitted)):
             count = int(keep.sum())
             hits = int(covered[keep].sum())
             rows[name] = dict(n=count, covered=hits, coverage=hits / count if count else None,
@@ -91,6 +100,8 @@ def statistics(truth, estimate, radius, admitted):
                               bias=float(np.mean(error[keep])) if count else None,
                               rmse=float(np.sqrt(np.mean(error[keep] ** 2))) if count else None)
         rows["retention"] = rows["after_selection"]["n"] / stratum.sum() if stratum.any() else None
+        if estimable is not None:
+            rows["attempted"] = int(stratum.sum())
         values[label] = rows
     return values
 
@@ -161,12 +172,138 @@ def study():
     return output
 
 
+def scale_draws(seeds):
+    cov = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
+    for seed in seeds:
+        calibration, bridge, evaluation, audit = [np.random.default_rng(stream)
+                                                  for stream in np.random.SeedSequence(seed).spawn(4)]
+        labelled = calibration.normal(size=(REPLICATES, CALIBRATION_N))
+        measured = INTERCEPTS + labelled[..., None] * LOADS + calibration.multivariate_normal(
+            np.zeros(2), cov, size=labelled.shape)
+        anchor, load, fitted_cov, _, _ = fit_measurement(labelled, measured)
+        operator, variance = weights(load, fitted_cov)
+        paired = bridge.normal(size=(REPLICATES, max(PAIRS)))
+        method_noise = bridge.multivariate_normal(np.zeros(2), cov, size=paired.shape)
+        reference_noise = SCALE_REFERENCE_SD * bridge.normal(size=paired.shape)
+        target = evaluation.normal(size=REPLICATES)
+        target_noise = evaluation.multivariate_normal(np.zeros(2), cov, size=target.shape)
+        audit_truth = audit.normal(size=(REPLICATES, CALIBRATION_N))
+        audit_noise = SCALE_REFERENCE_SD * audit.normal(size=audit_truth.shape)
+        yield (anchor, operator, variance, paired, method_noise, reference_noise,
+               target, target_noise, audit_truth, audit_noise)
+
+
+def anchor_equivalence(truth, observed):
+    """Check both prespecified margins on a separately labelled reference audit."""
+    center, load, cov, ss, mean = fit_measurement(truth, observed[..., None])
+    residual_variance = cov[..., 0, 0]
+    center_se = np.sqrt(residual_variance * (1 / truth.shape[-1] + mean**2 / ss))
+    load_se = np.sqrt(residual_variance / ss)
+    critical = t.ppf(1 - GATE_ALPHA / 4, truth.shape[-1] - 2)
+    return ((np.abs(center[..., 0]) + critical * center_se <= SCALE_MARGIN)
+            & (np.abs(load[..., 0] - 1) + critical * load_se <= SCALE_MARGIN))
+
+
+def affine_transfer(reference, method, target, target_variance, error_variance):
+    """Fit an inverse affine transfer with known reference-error variance."""
+    n = reference.shape[-1]
+    r_mean = reference.mean(axis=-1)
+    m_mean = method.mean(axis=-1)
+    r = reference - r_mean[..., None]
+    m = method - m_mean[..., None]
+    products = r * m
+    sample_covariance = products.sum(axis=-1) / (n - 1)
+    sample_variance = (r**2).sum(axis=-1) / (n - 1)
+    signal = sample_variance - error_variance
+    supported = signal > MIN_REFERENCE_SIGNAL
+    denominator = np.where(supported, signal, 1.)
+    slope = sample_covariance / denominator
+    estimable = supported & (slope > MIN_TRANSFER_SLOPE)
+    safe_slope = np.where(estimable, slope, 1.)
+    difference = target - m_mean
+    # Delta method using joint, centered linearizations of all four moments.
+    squared_reference = r**2
+    slope_if = (n / (n - 1)) * (products - products.mean(axis=-1, keepdims=True)
+                        - safe_slope[..., None] * (squared_reference - squared_reference.mean(axis=-1, keepdims=True))
+                        ) / denominator[..., None]
+    influence = r - m / safe_slope[..., None] - (difference / safe_slope**2)[..., None] * slope_if
+    bridge_variance = (influence**2).sum(axis=-1) / (n * (n - 1))
+    return r_mean + difference / safe_slope, target_variance / safe_slope**2 + bridge_variance, slope, estimable
+
+
+def verify_affine_reference():
+    """Check scale, sign, orientation and the corrected moment independently."""
+    x = np.linspace(-2, 2, num=16)
+    y = .25 + 1.3 * x
+    estimate, variance, slope, valid = affine_transfer(x, y, .25 + 1.3 * .65, .04, 0.)
+    np.testing.assert_allclose([estimate, slope, variance], [.65, 1.3, .04 / 1.3**2], atol=1e-12, rtol=0)
+    np.testing.assert_(valid)
+    np.testing.assert_(not affine_transfer(np.zeros_like(x), y, .65, .04, .01)[3])
+    error_var = .04
+
+    def equations(params):
+        residual = y - params[0] - params[1] * x
+        return [residual.mean(), (x @ residual) / (len(x) - 1) + params[1] * error_var]
+
+    alternate = root(equations, [0., 1.])
+    np.testing.assert_(alternate.success)
+    estimate, _, slope, _ = affine_transfer(x, y, 1., .04, error_var)
+    np.testing.assert_allclose([slope, estimate], [alternate.x[1], (1. - alternate.x[0]) / alternate.x[1]],
+                               atol=1e-12, rtol=0)
+
+
+def scale_study():
+    verify_affine_reference()
+    designs = {"aligned": (1., 1., False), "method_scale": (1.25, 1., False),
+               "reference_scale": (1., 1.25, False), "shared_scale": (1.25, 1.25, False),
+               "stale_reference_audit": (1., 1.25, True)}
+    output = dict(nominal=NOMINAL, seeds=SCALE_SEEDS, tail=TAIL, replicates_per_seed=REPLICATES,
+                  audit_n=CALIBRATION_N, calibration_n=CALIBRATION_N, correlation=SCALE_CORRELATION,
+                  reference_sd=SCALE_REFERENCE_SD, equivalence_margin=SCALE_MARGIN,
+                  gate_alpha=GATE_ALPHA, min_reference_signal=MIN_REFERENCE_SIGNAL,
+                  min_transfer_slope=MIN_TRANSFER_SLOPE, results=[])
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    for phase, seeds in SCALE_SEEDS.items():
+        (anchor, operator, variance, paired, method_noise, reference_noise, truth, target_noise,
+         audit_truth, audit_noise) = [np.concatenate(column) for column in zip(*scale_draws(seeds))]
+        for design, (method_scale, reference_scale, stale) in designs.items():
+            for shift in (0., SHIFT):
+                r = reference_scale * paired + shift + reference_noise
+                method = INTERCEPTS + (method_scale * paired + shift)[..., None] * LOADS + method_noise
+                target = INTERCEPTS + (method_scale * truth + shift)[..., None] * LOADS + target_noise
+                projected = np.sum(operator[:, None, :] * (method - anchor[:, None, :]), axis=-1)
+                projected_target = np.sum(operator * (target - anchor), axis=-1)
+                audit_observed = audit_truth + audit_noise if stale else reference_scale * audit_truth + shift + audit_noise
+                eligible = anchor_equivalence(audit_truth, audit_observed)
+                for n in PAIRS:
+                    rn, mn = r[:, :n], projected[:, :n]
+                    delta = rn - mn
+                    affine, affine_variance, slope, estimable = affine_transfer(
+                        rn, mn, projected_target, variance, SCALE_REFERENCE_SD**2)
+                    slope_diff = slope[estimable] - method_scale / reference_scale
+                    for name, estimate, predicted_variance, available in (
+                        ("intercept", projected_target + delta.mean(axis=1),
+                         variance + delta.var(axis=1, ddof=1) / n, np.ones(len(truth), dtype=bool)),
+                        ("affine_eiv", affine, affine_variance, estimable),
+                    ):
+                        output["results"].append(dict(
+                            phase=phase, design=design, method=name, pairs=n, common_shift=shift,
+                            generating_reference_scale=reference_scale, generating_method_scale=method_scale,
+                            slope_rmse=float(np.sqrt(np.mean(slope_diff**2))) if name == "affine_eiv" and slope_diff.size else None,
+                            audit_passes=int(eligible.sum()),
+                            statistics=statistics(truth, estimate, critical * np.sqrt(predicted_variance),
+                                                  eligible, available)))
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--scale-study", action="store_true", help="experimento de viés de escala e erro na referência")
     args = parser.parse_args()
     start = perf_counter()
-    args.output.write_text(json.dumps(study(), indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    results = scale_study() if args.scale_study else study()
+    args.output.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Resultados sintéticos em {perf_counter() - start:.2f} s · {args.output}")
 
 

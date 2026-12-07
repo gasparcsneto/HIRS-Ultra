@@ -83,3 +83,68 @@ python3 scripts/compare_multimethod_calibration.py --output /tmp/hirs-multimetod
 ```
 
 [Código do ensaio](../scripts/compare_multimethod_calibration.py)
+
+## Transferência com viés de escala
+
+O seguimento compara correção só de nível com transferência afim
+por erro de medição na referência. Cada réplica usa quatro amostras
+disjuntas. Uma amostra de 128 observações de fator conhecido estima
+o operador dos métodos com correlação residual de 0,80. A segunda
+ajusta a transferência com 16, 64 ou 128 pares. A terceira fornece
+o alvo fora do ajuste. A quarta audita a referência com 128 fatores
+conhecidos e erro aleatório de desvio-padrão 0,20. A experimentação
+varia o ganho multiplicativo de 1 a 1,25 nos métodos e na referência,
+com deslocamentos comuns de 0 ou 0,20. Há duas sementes de
+desenvolvimento e quatro distintas de validação, com 512 réplicas
+por semente e condições pareadas dentro de cada fase.
+
+A inclinação afim usa a covariância método–referência dividida pela
+variância da referência corrigida pela variância do seu erro,
+conhecida por desenho. A inversão fornece um valor na escala da
+referência. Os intervalos de 90% propagam a variância do alvo e a
+incerteza do ajuste por aproximação delta dos momentos dos pares.
+A correção de nível usa a variância das diferenças pareadas. O
+ensaio supõe erros aditivos independentes entre referência e métodos,
+condicionados ao fator. O cálculo usa a covariância estimada dos
+métodos e trata o operador ajustado como fixo nos intervalos.
+
+O protocolo fixa margens de equivalência de ±0,10 para o intercepto
+da referência em torno de zero e para sua inclinação em torno de
+um. Dois intervalos t simultâneos de pelo menos 95% por Bonferroni
+precisam ficar inteiramente nas margens. A transferência afim ainda
+exige variância de sinal da referência superior a 0,10 e inclinação
+estimada superior a 0,25. As taxas de retenção usam todos os casos
+tentados. Antes da seleção, as métricas usam os casos estimáveis.
+O braço de auditoria desatualizada simula uma referência compatível
+na auditoria que sofreu deriva durante a transferência.
+
+Com 64 pares e sem deslocamento comum, em 2.048 réplicas de
+validação por braço, foram observados os seguintes resultados.
+
+| Condição | Ajuste | Cobertura antes | Cobertura retida | Retenção | Largura antes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Escalas compatíveis | Nível | 89,1% | 89,0% | 99,7% | 0,716 |
+| Escala dos métodos alterada | Nível | 72,0% | 72,0% | 99,7% | 0,723 |
+| Escala dos métodos alterada | Afim | 89,5% | 89,4% | 99,7% | 0,586 |
+| Escala da referência alterada | Afim | 78,2% | — | 0% | 0,905 |
+| Escala da referência alterada, auditoria desatualizada | Afim | 78,2% | 78,2% | 99,7% | 0,905 |
+
+Com auditoria desatualizada e alterações combinadas de nível e
+escala da referência, o ajuste afim reteve 2.041 de 2.048 casos.
+A cobertura retida foi 1.453/2.041 no total, 111/144 na cauda
+inferior e 33/134 na superior. A auditoria contemporânea levou à
+abstenção nesse braço. A localização e a escala compartilhadas
+seguem indistinguíveis por comparação relativa quando as duas
+medições mudam juntas. A recuperação do fator é condicionada à
+escala identificada fora da transferência. O método, os limiares e
+as amostras pertencem ao ensaio sintético.
+
+A verificação reproduz uma transferência exata, detecta ausência de
+sinal e compara a solução fechada com as equações de momentos
+resolvidas numericamente pelo SciPy. O JSON contém denominadores,
+viés, RMSE, largura, cobertura e retenção para os 120 braços,
+marginalmente e por cauda.
+
+```sh
+python3 scripts/compare_multimethod_calibration.py --scale-study --output /tmp/hirs-escala.json
+```

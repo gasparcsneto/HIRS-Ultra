@@ -126,6 +126,12 @@ Na checagem vetorial com SciPy, a tolerância absoluta configurada de
 10⁻¹² é usada junto com a tolerância relativa padrão do NumPy.
 [Calibração e abstenção](calibracao-multimetodo.md)
 
+O seguimento de escala compara correção de nível e correção afim com
+erro de medida na referência. Em validação sintética, a equivalência
+avaliada em uma amostra independente protegeu contra deriva apenas
+quando o procedimento de referência correspondia ao da transferência.
+[Transferência com viés de escala](calibracao-multimetodo.md#transferência-com-viés-de-escala)
+
 ## Regimes cognitivos e CAT/MCAT
 
 O filtro Beta–Bernoulli continuou equivalente à referência
