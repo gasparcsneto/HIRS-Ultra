@@ -5187,6 +5187,96 @@
           ]
         }
       }
+    },
+    {
+      "level": 4,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "evocar_associacoes_por_pista",
+      "title": "Evocar associações após um intervalo",
+      "instruction": "Prepare três pares de palavras de sua autoria, em uma lista com pistas separadas dos alvos. Observe os pares, guarde os alvos e declare o intervalo. Ao terminá-lo, consulte somente as pistas e escreva as respostas espontâneas antes de conferir a lista.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-glr-aprender",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a evocação por pista de associações aprendidas no episódio.",
+        "completion": "Guardar pares, tempo de exposição, intervalo, respostas antes da conferência e classificação de correspondências, divergências e omissões.",
+        "limitation": "Exposição, semelhança entre palavras, estratégia e consulta prévia podem influenciar a evocação. O registro descreve este episódio de observação.",
+        "consent": "Autorizo guardar meus pares autorais, respostas, tempos declarados e contexto desta evocação no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "atlas_node": "chs-associacoes-lembradas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_lembranca_apos_intervalo, edição 1.0.0. Indicador chs-associacoes-lembradas, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais foram os três pares? Registre o tempo de exposição e o intervalo, além de eventuais consultas durante o intervalo.",
+              "observable": "Pares autorais, exposição, intervalo e consultas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Com acesso só às pistas e sem opções, qual alvo você lembrou para cada uma? Marque ausência de resposta antes de rever a lista.",
+              "observable": "Respostas por pista e omissões antes da conferência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Confira a lista e marque as correspondências, as respostas divergentes e as omissões. Registre se descobriu alguma condição que dificultou a comparação.",
+              "observable": "Correspondências, divergências, omissões e condições"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_estimativa_com_referencia",
+      "title": "Comparar uma estimativa antes e após uma referência",
+      "instruction": "Escolha uma quantidade de baixo risco, como o número de objetos em uma coleção própria. Registre sua estimativa e a unidade antes de abrir uma referência numérica pertinente. Depois registre a nova estimativa na mesma unidade e o motivo declarado.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "heuristicas-julgamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o deslocamento observado em uma estimativa após consulta a uma referência.",
+        "completion": "Guardar estimativa inicial, referência e origem, estimativa posterior, unidade e justificativa ou lacuna.",
+        "limitation": "A referência pode acrescentar informação legítima. A diferença em um episódio sem controle não identifica efeito causal ou vulnerabilidade pessoal à ancoragem.",
+        "consent": "Autorizo guardar minhas estimativas, a origem da referência, justificativa e contexto desta comparação no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "atlas_node": "hirs23-ancora-estimativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_previsao_de_si, edição 1.0.0. Indicador hirs23-ancora-estimativa, revisão 1. Fonte tversky-kahneman-1974. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que você estimou sem consultar a referência? Registre sua estimativa, unidade e horário. Se já conhecia a referência, marque esse fato.",
+              "observable": "Estimativa inicial, unidade, momento e conhecimento prévio"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que referência você consultou e de onde veio? Registre valor, unidade e nova estimativa, preservando o registro inicial.",
+              "observable": "Referência identificável e estimativa posterior"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que motivou a mudança ou manutenção? Anote informações novas e qualquer valor desconhecido sem preencher por suposição.",
+              "observable": "Motivo declarado e condições de comparabilidade"
+            }
+          ]
+        }
+      }
     }
   ]
 }

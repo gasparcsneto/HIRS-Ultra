@@ -226,3 +226,10 @@ vigente. O desenho cruza posição, material e condição, com análise
 explícita de transferência e perda de formas. Qualquer piloto deverá
 registrar a alocação e passar por revisão do desenho antes de modificar
 a edição em uso. [Ensaio offline](confiabilidade-multimetodo.md#ensaio-de-contrabalanceamento-da-evocação)
+
+A família de observação justificada acrescenta evocação por pista e
+registro de estimativas em torno de uma referência. A revisão estratégica
+acompanha os marcos do Atlas, a elegibilidade científica e os pareceres
+da CI por SHA. O HAES carrega a fila pendente entre lotes Equilibrados
+dentro da sessão Cloud ativa e sinaliza revisão ampla a cada cinco lotes.
+[Continuidade da fila](haes-retomada.md)

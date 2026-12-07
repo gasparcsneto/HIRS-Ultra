@@ -1,16 +1,29 @@
 {
   "version": "1.0.0",
   "family": "observacao_justificada",
-  "steps": ["contextualizar", "justificar", "qualificar"],
+  "steps": [
+    "contextualizar",
+    "justificar",
+    "qualificar"
+  ],
   "variants": [
     {
       "id": "fundamentar_compreensao_de_leitura",
       "edition": "1.0.0",
-      "template": {"id": "registro_palavra_contexto", "edition": "1.0.0"},
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
       "title": "Indicar a evidência de uma resposta de leitura",
       "scope": "chc21-grw",
-      "indicator": {"id": "chs-compreensao-evidencia", "version": 1},
-      "characteristic": {"id": "chc21-grw-rc", "version": 1},
+      "indicator": {
+        "id": "chs-compreensao-evidencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "chc21-grw-rc",
+        "version": 1
+      },
       "source": "mcgrew-chc-codebook-2014",
       "method": "observacao",
       "instruction": "Use um trecho próprio ou autorizado. Formule uma pergunta de compreensão, registre sua resposta em palavras próprias e indique onde encontrou apoio. Não transcreva o texto de terceiros.",
@@ -19,19 +32,37 @@
       "limitation": "A observação depende do texto, da pergunta, do conhecimento prévio e das condições de leitura. Uma resposta situada não estima a capacidade geral de compreensão.",
       "consent": "Autorizo guardar minha pergunta, resposta, referência da passagem e contexto desta leitura no laboratório local. Posso pausar, recusar ou excluir o registro.",
       "prompts": [
-        {"prompt": "Que tipo de texto você leu e em que contexto? Em suas palavras, qual pergunta funciona para esse trecho?", "observable": "Tipo de material, contexto e pergunta"},
-        {"prompt": "Qual foi sua resposta? Indique a seção, o parágrafo ou outra localização verificável da passagem que a sustenta, sem transcrevê-la.", "observable": "Resposta e localização da evidência"},
-        {"prompt": "A passagem apoia a resposta, admite outra leitura ou deixa a resposta sem apoio? Separe resposta omitida de apoio ausente.", "observable": "Apoio, ambiguidade, ausência de apoio ou omissão"}
+        {
+          "prompt": "Que tipo de texto você leu e em que contexto? Em suas palavras, qual pergunta funciona para esse trecho?",
+          "observable": "Tipo de material, contexto e pergunta"
+        },
+        {
+          "prompt": "Qual foi sua resposta? Indique a seção, o parágrafo ou outra localização verificável da passagem que a sustenta, sem transcrevê-la.",
+          "observable": "Resposta e localização da evidência"
+        },
+        {
+          "prompt": "A passagem apoia a resposta, admite outra leitura ou deixa a resposta sem apoio? Separe resposta omitida de apoio ausente.",
+          "observable": "Apoio, ambiguidade, ausência de apoio ou omissão"
+        }
       ]
     },
     {
       "id": "justificar_passos_de_uma_deducao",
       "edition": "1.0.0",
-      "template": {"id": "testar_regra_com_caso_proprio", "edition": "1.0.0"},
+      "template": {
+        "id": "testar_regra_com_caso_proprio",
+        "edition": "1.0.0"
+      },
       "title": "Justificar os passos de uma dedução própria",
       "scope": "chc21-gf",
-      "indicator": {"id": "chs-deducao-passo", "version": 1},
-      "characteristic": {"id": "chc21-gf-rg", "version": 1},
+      "indicator": {
+        "id": "chs-deducao-passo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "chc21-gf-rg",
+        "version": 1
+      },
       "source": "mcgrew-chc-codebook-2014",
       "method": "observacao",
       "instruction": "Escolha um problema simples de sua autoria. Escreva as premissas, ordene os passos que usou e indique quais dependem de informação adicional.",
@@ -40,9 +71,96 @@
       "limitation": "A formulação do problema e a experiência prévia podem influenciar a sequência. O roteiro descreve a solução registrada e não estima a capacidade geral de raciocínio.",
       "consent": "Autorizo guardar minhas premissas, passos, conclusão e contexto desta dedução no laboratório local. Posso pausar, recusar ou excluir o registro.",
       "prompts": [
-        {"prompt": "Qual problema próprio você escolheu? Enumere as premissas ou dados iniciais que usou.", "observable": "Problema e premissas declaradas"},
-        {"prompt": "Enumere seus passos em ordem. Para cada um, indique a premissa ou o passo anterior que o sustenta.", "observable": "Passos ordenados com justificativas"},
-        {"prompt": "Que conclusão obteve? Identifique passos que exigem uma hipótese adicional ou ficam sem justificativa. Se não concluiu, registre onde parou.", "observable": "Conclusão, hipótese adicional, lacuna ou omissão"}
+        {
+          "prompt": "Qual problema próprio você escolheu? Enumere as premissas ou dados iniciais que usou.",
+          "observable": "Problema e premissas declaradas"
+        },
+        {
+          "prompt": "Enumere seus passos em ordem. Para cada um, indique a premissa ou o passo anterior que o sustenta.",
+          "observable": "Passos ordenados com justificativas"
+        },
+        {
+          "prompt": "Que conclusão obteve? Identifique passos que exigem uma hipótese adicional ou ficam sem justificativa. Se não concluiu, registre onde parou.",
+          "observable": "Conclusão, hipótese adicional, lacuna ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "evocar_associacoes_por_pista",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registrar_lembranca_apos_intervalo",
+        "edition": "1.0.0"
+      },
+      "title": "Evocar associações após um intervalo",
+      "scope": "chc21-glr-aprender",
+      "indicator": {
+        "id": "chs-associacoes-lembradas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "chc21-glr-aprender-ma",
+        "version": 1
+      },
+      "source": "mcgrew-chc-codebook-2014",
+      "method": "observacao",
+      "instruction": "Prepare três pares de palavras de sua autoria, em uma lista com pistas separadas dos alvos. Observe os pares, guarde os alvos e declare o intervalo. Ao terminá-lo, consulte somente as pistas e escreva as respostas espontâneas antes de conferir a lista.",
+      "purpose": "Descrever a evocação por pista de associações aprendidas no episódio.",
+      "completion": "Guardar pares, tempo de exposição, intervalo, respostas antes da conferência e classificação de correspondências, divergências e omissões.",
+      "limitation": "Exposição, semelhança entre palavras, estratégia e consulta prévia podem influenciar a evocação. O registro descreve este episódio de observação.",
+      "consent": "Autorizo guardar meus pares autorais, respostas, tempos declarados e contexto desta evocação no laboratório local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Quais foram os três pares? Registre o tempo de exposição e o intervalo, além de eventuais consultas durante o intervalo.",
+          "observable": "Pares autorais, exposição, intervalo e consultas"
+        },
+        {
+          "prompt": "Com acesso só às pistas e sem opções, qual alvo você lembrou para cada uma? Marque ausência de resposta antes de rever a lista.",
+          "observable": "Respostas por pista e omissões antes da conferência"
+        },
+        {
+          "prompt": "Confira a lista e marque as correspondências, as respostas divergentes e as omissões. Registre se descobriu alguma condição que dificultou a comparação.",
+          "observable": "Correspondências, divergências, omissões e condições"
+        }
+      ]
+    },
+    {
+      "id": "registrar_estimativa_com_referencia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_previsao_de_si",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar uma estimativa antes e após uma referência",
+      "scope": "heuristicas-julgamento",
+      "indicator": {
+        "id": "hirs23-ancora-estimativa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "hj-ancoragem",
+        "version": 1
+      },
+      "source": "tversky-kahneman-1974",
+      "method": "observacao",
+      "instruction": "Escolha uma quantidade de baixo risco, como o número de objetos em uma coleção própria. Registre sua estimativa e a unidade antes de abrir uma referência numérica pertinente. Depois registre a nova estimativa na mesma unidade e o motivo declarado.",
+      "purpose": "Descrever o deslocamento observado em uma estimativa após consulta a uma referência.",
+      "completion": "Guardar estimativa inicial, referência e origem, estimativa posterior, unidade e justificativa ou lacuna.",
+      "limitation": "A referência pode acrescentar informação legítima. A diferença em um episódio sem controle não identifica efeito causal ou vulnerabilidade pessoal à ancoragem.",
+      "consent": "Autorizo guardar minhas estimativas, a origem da referência, justificativa e contexto desta comparação no laboratório local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "O que você estimou sem consultar a referência? Registre sua estimativa, unidade e horário. Se já conhecia a referência, marque esse fato.",
+          "observable": "Estimativa inicial, unidade, momento e conhecimento prévio"
+        },
+        {
+          "prompt": "Que referência você consultou e de onde veio? Registre valor, unidade e nova estimativa, preservando o registro inicial.",
+          "observable": "Referência identificável e estimativa posterior"
+        },
+        {
+          "prompt": "O que motivou a mudança ou manutenção? Anote informações novas e qualquer valor desconhecido sem preencher por suposição.",
+          "observable": "Motivo declarado e condições de comparabilidade"
+        }
       ]
     }
   ]

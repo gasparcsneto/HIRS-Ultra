@@ -53,11 +53,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 125)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 97)
+        self.assertEqual(len({row["id"] for row in protocols}), 127)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 99)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 36, 3: 36, 4: 23, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 36, 3: 37, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -87,9 +87,11 @@ class CatalogTest(unittest.TestCase):
         ontology = read("catalog/ontology.json")
         family = read("catalog/hmaa-guide-family.json")
         generated = list(materialize(catalogue, ontology, family))
-        self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {"chs-compreensao-evidencia", "chs-deducao-passo"})
+        self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "chs-compreensao-evidencia", "chs-deducao-passo", "chs-associacoes-lembradas", "hirs23-ancora-estimativa",
+        })
         declared = {item["id"]: item for item in catalogue["activities"]}
-        self.assertEqual(len({p["protocol"]["consent"] for p in generated}), 2)
+        self.assertEqual(len({p["protocol"]["consent"] for p in generated}), 4)
         for variant in generated:
             self.assertEqual(variant, declared[variant["id"]])
             self.assertEqual(variant["eligibility"], "protocolo_descritivo_original")

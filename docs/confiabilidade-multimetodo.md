@@ -189,10 +189,20 @@ python3 scripts/materialize_hmaa_guides.py --write
 
 [Configuração da família](../catalog/hmaa-guide-family.json)
 
+A mesma família inclui evocação por pista em pares autorais, com
+registro da resposta antes da conferência, para `chc21-glr-aprender-ma`
+e `chs-associacoes-lembradas`. A atividade de reconhecimento oferece
+opções e permanece separada. A variante de ancoragem liga
+`hj-ancoragem` a `hirs23-ancora-estimativa`, registrando estimativas
+antes e após uma referência declarada, na mesma unidade. As fontes
+catalogadas são `mcgrew-chc-codebook-2014` e `tversky-kahneman-1974`,
+com ambos os vínculos na revisão 1. Os protocolos produzem registros
+descritivos com coleta e consentimento próprios.
+
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 125 protocolos, dos quais 112 originais
-(97 roteiros e 15 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 127 protocolos, dos quais 114 originais
+(99 roteiros e 15 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve
