@@ -208,3 +208,10 @@ reconciliação com os contadores do Atlas fornece a base para selecionar
 experimentos originais e registrar a procedência dos vínculos. A
 preparação instrumental segue o procedimento de autorização e revisão
 por edição e finalidade. [Fila operacional](confiabilidade-multimetodo.md) · [Decisões instrumentais](../HUMAN_ACTION_REQUIRED.md)
+
+O HMAA registra a evocação serial após intervalos pareados e usa
+adaptações com identidade e consentimento próprios para leitura,
+ordem de prática e comparações entre repetições. A seleção parte
+da fila de nós com indicador direto e sem atividade. A nova coleta
+exige demonstração de correspondência entre observável, método e
+contexto. [Protocolos e procedência](confiabilidade-multimetodo.md)

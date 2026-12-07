@@ -4962,6 +4962,141 @@
           "experiment": "confianca_logica"
         }
       }
+    },
+    {
+      "id": "registrar_cadencia_leitura",
+      "title": "Registrar ritmo de leitura de um trecho próprio",
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um trecho próprio ou autorizado de extensão conhecida. Leia no modo habitual e registre quantidade de palavras, tempo e interrupções, sem copiar o texto para o laboratório.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 14,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-grw",
+      "protocol": {
+        "atlas_node": "chs-palavras-lidas",
+        "purpose": "Descrever palavras lidas e duração de uma leitura situada.",
+        "completion": "Registrar extensão, latência de início quando observável, duração e interrupções ou relato de ausência de informação.",
+        "limitation": "O trecho, a modalidade, o dispositivo e a familiaridade mudam a comparação. O registro caracteriza a leitura observada.",
+        "consent": "Autorizo guardar esta observação, os valores declarados e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Adaptação descritiva de tempo_de_estudo, edição 1.0.0, para o observável do indicador vigente. A adaptação usa uma coleta própria e registra a revisão 1 do indicador no Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi a modalidade de leitura e a extensão do trecho? Registre só a contagem de palavras, sem transcrever o texto.",
+              "observable": "Modalidade, material próprio ou autorizado e extensão"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual foi o tempo entre a indicação de início e a leitura, se observável, e qual foi a duração em segundos?",
+              "observable": "Latência de início, duração e unidade"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Houve pausas, alteração do trecho ou palavras puladas? Identifique duração e quantidade efetivamente lida, ou declare a informação ausente.",
+              "observable": "Interrupções, mudanças e extensão efetivamente lida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_ordem_de_categorias",
+      "title": "Registrar a sequência de categorias na prática",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Durante uma sessão de estudo, atribua rótulos curtos às categorias. Depois registre cada categoria na ordem em que foi praticada, sem guardar o material.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "dunlosky-intercalada",
+      "protocol": {
+        "atlas_node": "hirs25-ordem-materiais",
+        "purpose": "Descrever a sequência de categorias e as transições observadas na prática.",
+        "completion": "Declarar categorias, ordem de ocorrências e alterações ou lacunas de observação.",
+        "limitation": "A sequência descreve a organização desta sessão. A retenção e o efeito da intercalação exigem desenho próprio.",
+        "consent": "Autorizo guardar esta observação, os valores declarados e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Adaptação descritiva de registrar_preparo_e_troca, edição 1.0.0, para o observável do indicador vigente. A adaptação usa uma coleta própria e registra a revisão 1 do indicador no Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Como você distinguiu as categorias antes ou durante a prática? Use rótulos simples, como A e B.",
+              "observable": "Critério de categoria e rótulos"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Qual foi a ordem observada, incluindo repetições da mesma categoria? Registre o começo e o fim do trecho observado.",
+              "observable": "Sequência e janela observada"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Onde ocorreram mudanças de categoria? Marque pausas, trechos não observados ou alterações da regra.",
+              "observable": "Transições, pausas e ausência de observação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "registrar_repeticoes_mesma_unidade",
+      "title": "Registrar repetições com a mesma unidade",
+      "level": 4,
+      "minutes": 14,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha uma prática própria que possa ser repetida em segurança. Registre pelo menos duas repetições com a mesma unidade, como duração em segundos ou número de ocorrências por tentativa.",
+      "eligibility": "protocolo_descritivo_original",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "newell-pratica-desempenho",
+      "protocol": {
+        "atlas_node": "hirs25-pratica-repeticoes",
+        "purpose": "Descrever diferenças entre repetições de uma prática com unidade observável.",
+        "completion": "Registrar a unidade, o valor e o momento de cada repetição comparada, com mudanças de condição e dados ausentes.",
+        "limitation": "Diferenças podem refletir prática, descanso, equipamento e mudanças de tarefa. O desenho não isola ganho causal de aprendizagem.",
+        "consent": "Autorizo guardar esta observação, os valores declarados e seu contexto no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "orientado",
+          "reason": "Adaptação descritiva de planejar_pratica_espacada, edição 1.0.0, para o observável do indicador vigente. A adaptação usa uma coleta própria e registra a revisão 1 do indicador no Atlas.",
+          "steps": [
+            {
+              "id": "etapa-1",
+              "prompt": "Qual foi a tarefa e a unidade usada? Registre o primeiro valor e o horário.",
+              "observable": "Tarefa, unidade e primeira repetição"
+            },
+            {
+              "id": "etapa-2",
+              "prompt": "Quando ocorreram as repetições seguintes e quais foram os valores na mesma unidade? Registre interrupções à parte.",
+              "observable": "Valores por repetição e intervalos"
+            },
+            {
+              "id": "etapa-3",
+              "prompt": "Houve diferenças de tarefa, descanso ou equipamento? Identifique comparações incompletas e valores ausentes.",
+              "observable": "Condições de comparabilidade e lacunas"
+            }
+          ]
+        }
+      }
     }
   ]
 }

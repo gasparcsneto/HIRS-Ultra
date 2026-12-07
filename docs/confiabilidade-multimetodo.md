@@ -108,10 +108,29 @@ e pseudopalavras limitam a interpretação. A diferença entre condições
 permanece descritiva e o desenho não estima escores psicométricos.
 [Estímulos e condições](../catalog/hmaa-verbal-interference.json)
 
+### Adaptações de roteiros guiados a novas lacunas
+
+Três atividades reaproveitam a estrutura de coleta de roteiros
+existentes, com identificação própria e observáveis específicos.
+Cada vínculo abaixo usa o indicador e a característica na revisão 1.
+
+| Novo observável | Característica e indicador no Atlas | Roteiro de origem, edição 1.0.0 | Fonte já catalogada |
+| --- | --- | --- | --- |
+| Extensão lida, duração e interrupções | `chc21-grw-rs` · `chs-palavras-lidas` | `tempo_de_estudo` | `mcgrew-chc-codebook-2014` |
+| Ordem e transições entre categorias de uma prática | `dun-mistura` · `hirs25-ordem-materiais` | `registrar_preparo_e_troca` | `dunlosky-aprendizagem-2013` |
+| Valores por repetição na mesma unidade e mudanças de condição | `newell-ganho-repeticao` · `hirs25-pratica-repeticoes` | `planejar_pratica_espacada` | `newell-rosenbloom-1981` |
+
+As variantes exigem nova coleta e consentimento. A observação de uma
+leitura depende do texto e da modalidade. A ordem observada da prática
+descreve a sessão. A diferença entre repetições depende das condições
+de execução e da unidade registrada. Os resultados antigos mantêm sua
+edição e seu vínculo de origem. A inferência de equivalência de medida
+e a aplicação instrumental continuam sujeitas às próprias verificações.
+
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 119 protocolos, dos quais 106 originais
-(92 roteiros e 14 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 123 protocolos, dos quais 110 originais
+(95 roteiros e 15 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve

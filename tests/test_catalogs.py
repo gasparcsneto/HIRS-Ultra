@@ -49,11 +49,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 120)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 92)
+        self.assertEqual(len({row["id"] for row in protocols}), 123)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 95)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 33, 3: 35, 4: 22, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 34, 3: 36, 4: 23, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -77,6 +77,27 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
+
+    def test_guided_adaptations_have_real_indicator_links_and_distinct_collections(self):
+        activities = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}
+        relations = read("catalog/ontology.json")["relations"]
+        for variant, template, indicator, characteristic in (
+            ("registrar_cadencia_leitura", "tempo_de_estudo", "chs-palavras-lidas", "chc21-grw-rs"),
+            ("registrar_ordem_de_categorias", "registrar_preparo_e_troca", "hirs25-ordem-materiais", "dun-mistura"),
+            ("registrar_repeticoes_mesma_unidade", "planejar_pratica_espacada", "hirs25-pratica-repeticoes", "newell-ganho-repeticao"),
+        ):
+            with self.subTest(variant=variant):
+                activity, base = activities[variant], activities[template]
+                protocol, source = activity["protocol"], base["protocol"]
+                self.assertEqual(protocol["atlas_node"], indicator)
+                self.assertNotEqual(source["atlas_node"], indicator)
+                self.assertEqual(activity["method"], "observacao")
+                self.assertEqual(activity["level"], base["level"])
+                self.assertIn(f"{template}, edição {base['edition']}", protocol["execution"]["reason"])
+                self.assertNotEqual(protocol["execution"]["steps"], source["execution"]["steps"])
+                self.assertTrue(any(r["predicate"] == "operacionaliza" and r["source_ids"]
+                                    and r["from"] == {"id": indicator, "version": 1}
+                                    and r["to"] == {"id": characteristic, "version": 1} for r in relations))
 
     def test_serial_recall_pairs_match_length_timing_and_indicator_revision(self):
         design = read("catalog/hmaa-verbal-interference.json")
