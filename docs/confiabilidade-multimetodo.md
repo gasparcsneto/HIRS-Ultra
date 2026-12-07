@@ -35,6 +35,32 @@ A tabela original 0.24.0 está preservada. Use
 sobre a resposta autenticada de uma instância sintética para
 reproduzir o CSV. [CSV 0.25.0](auditoria-cobertura-atlas-0.25.0.csv) · [Lote científico](../catalog/sources/hio-multimetodo.tsv)
 
+O mesmo auditor agora gera duas listas em JSON a partir do retrato
+sintético versionado de `/api/foundation`.
+
+```sh
+python3 scripts/audit_scientific_coverage.py fundacao-sintetica.json --lacunas
+```
+
+Cada célula representa um macrodomínio e uma classe científica. As
+listas ordenam a quantidade sem indicador direto e a quantidade
+sem atividade associada, respectivamente. Cada entrada inclui
+denominador e taxa, usada no desempate. Células sem elementos
+ficam agrupadas à parte. O total do Atlas vem dos contadores
+deduplicados da fundação, porque um elemento pode pertencer a mais
+de um macrodomínio. A cobertura psicométrica documentada tem sua
+própria seção e segue as definições do SIRE.
+
+No Atlas 0.25.0, foram encontrados 1.350 de 1.779 elementos sem
+indicador direto e 1.565 de 1.779 sem atividade associada. O relatório
+lista 218 células com lacunas de indicadores, 232 com lacunas de
+atividades e 540 combinações sem elementos catalogados. Entre
+facetas de Personalidade, ambas as lacunas abrangem 65 de 65
+registros. Em Valores, 48 de 49 facetas ainda não têm atividade
+associada. As listas orientam a revisão conceitual e operacional.
+A pertinência de um indicador ou atividade requer avaliação própria
+para cada classe e contexto. [Auditor](../scripts/audit_scientific_coverage.py)
+
 ## Protocolos e Atlas individual
 
 A biblioteca inclui 119 protocolos, dos quais 106 originais
@@ -96,6 +122,8 @@ registros de participantes. [Ensaio e reprodução](../scripts/compare_atlas_res
 
 O seguimento estima as cargas e covariâncias em amostra independente
 e separa a cobertura antes e após a seleção, por cauda e no total.
+Na checagem vetorial com SciPy, a tolerância absoluta configurada de
+10⁻¹² é usada junto com a tolerância relativa padrão do NumPy.
 [Calibração e abstenção](calibracao-multimetodo.md)
 
 ## Regimes cognitivos e CAT/MCAT

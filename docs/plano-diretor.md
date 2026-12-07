@@ -191,3 +191,13 @@ auditoria de dependências, persistência, classificação de
 arquivos e limites de recurso ficam com o supervisor
 determinístico e o EFM.
 [Operação, limites e revisão do HAES](haes.md)
+
+O auditor de cobertura prioriza lacunas por macrodomínio e classe
+usando os totais deduplicados e metadados versionados do Atlas.
+A curadoria pode selecionar células com falta de indicadores ou
+de atividades separadamente e avaliar a pertinência por método e
+contexto. A bancada de confiabilidade multimétodo estima cargas e
+covariâncias em amostra independente e acompanha abstenção, largura
+dos intervalos e cobertura por cauda sob viés comum. Os resultados
+servem à investigação em dados sintéticos.
+[Cobertura operacional](confiabilidade-multimetodo.md) · [Ensaio de calibração](calibracao-multimetodo.md)
