@@ -5307,6 +5307,51 @@
           ]
         }
       }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_oportunidade_de_conversa",
+      "title": "Registrar uma oportunidade de conversar",
+      "instruction": "Escolha um episódio cotidiano já ocorrido e delimite o período que observou. Registre se identificou uma oportunidade de conversar, mesmo que tenha escolhido não conversar. Use categorias gerais e não anote nomes, falas ou locais específicos de terceiros.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "diamonds",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever oportunidades de conversa declaradas em um episódio delimitado e a participação declarada em separado.",
+        "completion": "Guardar período aproximado, contexto geral, presença ou ausência declarada de oportunidade ou ausência de observação, e participação quando aplicável.",
+        "limitation": "A oportunidade depende das condições e da percepção do episódio. A ausência de registro representa dado faltante. O roteiro não estima sociabilidade como traço, intenção de terceiros ou qualidade da interação.",
+        "consent": "Autorizo guardar o período aproximado, contexto geral e minhas anotações sobre a oportunidade de conversa e a participação neste episódio no laboratório local. Posso pausar, recusar ou excluir o registro.",
+        "atlas_node": "diamonds-interacao-registrada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_trabalho_oportunidade, edição 1.0.0. Indicador diamonds-interacao-registrada, revisão 1. Fonte rauthmann-diamonds-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi o período aproximado deste único episódio e em que tipo geral de situação ele ocorreu? Não indique pessoas ou locais específicos.",
+              "observable": "Janela observada e contexto geral"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve uma oportunidade de conversar? Registre “presente”, “ausente” ou “não observada”. Se souber, descreva uma condição geral, como o tempo disponível.",
+              "observable": "Oportunidade declarada presente, ausente ou sem observação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se houve oportunidade, você participou, preferiu não participar ou não sabe dizer? Se a oportunidade estava ausente, escreva “não se aplica”. Se não a observou, escreva “sem observação”.",
+              "observable": "Participação declarada, recusa, incerteza ou item inaplicável"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -199,10 +199,21 @@ catalogadas são `mcgrew-chc-codebook-2014` e `tversky-kahneman-1974`,
 com ambos os vínculos na revisão 1. Os protocolos produzem registros
 descritivos com coleta e consentimento próprios.
 
+O registro de oportunidades de conversa relaciona
+`diamonds-sociabilidade` ao indicador `diamonds-interacao-registrada`,
+ambos na revisão 1 e com fonte `rauthmann-diamonds-2014`. O roteiro
+delimita um episódio, separa oportunidade presente, ausente ou sem
+observação e registra participação somente quando aplicável. Utiliza
+um contexto geral e pede que nomes, falas e locais específicos de
+outras pessoas fiquem fora do registro. A descrição se refere à
+oportunidade percebida naquela situação. Na fundação sintética, os
+elementos com atividade passaram de 232 para 234. A fila perdeu
+somente o nó da característica, de 315 para 314 lacunas.
+
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 128 protocolos, dos quais 115 originais
-(99 roteiros e 16 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 129 protocolos, dos quais 116 originais
+(100 roteiros e 16 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve

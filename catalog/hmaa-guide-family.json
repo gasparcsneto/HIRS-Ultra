@@ -162,6 +162,45 @@
           "observable": "Motivo declarado e condições de comparabilidade"
         }
       ]
+    },
+    {
+      "id": "registrar_oportunidade_de_conversa",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_trabalho_oportunidade",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar uma oportunidade de conversar",
+      "scope": "diamonds",
+      "indicator": {
+        "id": "diamonds-interacao-registrada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "diamonds-sociabilidade",
+        "version": 1
+      },
+      "source": "rauthmann-diamonds-2014",
+      "method": "observacao",
+      "instruction": "Escolha um episódio cotidiano já ocorrido e delimite o período que observou. Registre se identificou uma oportunidade de conversar, mesmo que tenha escolhido não conversar. Use categorias gerais e não anote nomes, falas ou locais específicos de terceiros.",
+      "purpose": "Descrever oportunidades de conversa declaradas em um episódio delimitado e a participação declarada em separado.",
+      "completion": "Guardar período aproximado, contexto geral, presença ou ausência declarada de oportunidade ou ausência de observação, e participação quando aplicável.",
+      "limitation": "A oportunidade depende das condições e da percepção do episódio. A ausência de registro representa dado faltante. O roteiro não estima sociabilidade como traço, intenção de terceiros ou qualidade da interação.",
+      "consent": "Autorizo guardar o período aproximado, contexto geral e minhas anotações sobre a oportunidade de conversa e a participação neste episódio no laboratório local. Posso pausar, recusar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual foi o período aproximado deste único episódio e em que tipo geral de situação ele ocorreu? Não indique pessoas ou locais específicos.",
+          "observable": "Janela observada e contexto geral"
+        },
+        {
+          "prompt": "Houve uma oportunidade de conversar? Registre “presente”, “ausente” ou “não observada”. Se souber, descreva uma condição geral, como o tempo disponível.",
+          "observable": "Oportunidade declarada presente, ausente ou sem observação"
+        },
+        {
+          "prompt": "Se houve oportunidade, você participou, preferiu não participar ou não sabe dizer? Se a oportunidade estava ausente, escreva “não se aplica”. Se não a observou, escreva “sem observação”.",
+          "observable": "Participação declarada, recusa, incerteza ou item inaplicável"
+        }
+      ]
     }
   ]
 }

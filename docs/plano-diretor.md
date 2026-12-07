@@ -239,3 +239,9 @@ Atlas com estímulos originais, distratores controlados e resultados
 descritivos por condição. A curadoria seguinte prioriza atividades
 situadas fora da cognição e indicadores com vínculo científico
 demonstrável. [Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)
+
+O roteiro de oportunidade de conversa registra a situação e a
+participação separadamente, com campos narrativos que distinguem
+oportunidade ausente de observação indisponível. O Atlas conserva a
+procedência DIAMONDS.
+[Família de observação justificada](confiabilidade-multimetodo.md#família-de-observação-justificada)
