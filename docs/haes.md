@@ -180,3 +180,4 @@ do encerramento da sessão. O início automático de um novo
 executor de desenvolvimento após o encerramento permanece
 sem comprovação. A fila e os recibos permitem retomar o
 trabalho quando houver novamente um executor autorizado.
+[Procedimento de retomada pelo proprietário](haes-retomada.md)

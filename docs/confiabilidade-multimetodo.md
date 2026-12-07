@@ -94,6 +94,10 @@ ilustra identificação parcial e justifica a abstenção sem
 referência comparável. Nenhum modelo de erros foi estimado para
 registros de participantes. [Ensaio e reprodução](../scripts/compare_atlas_research.py)
 
+O seguimento estima as cargas e covariâncias em amostra independente
+e separa a cobertura antes e após a seleção, por cauda e no total.
+[Calibração e abstenção](calibracao-multimetodo.md)
+
 ## Regimes cognitivos e CAT/MCAT
 
 O filtro Beta–Bernoulli continuou equivalente à referência
