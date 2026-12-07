@@ -12,8 +12,23 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def multimethod_release(self, catalog):
+        published = review.load(catalog / "ontology.json")
+        target = review.load(catalog / "ontology-multimethod-batch.json")["release"]
+        extensions = {
+            batch["release"]: batch
+            for batch in map(review.load, catalog.glob("ontology-*-batch.json"))
+        }
+        while published["release"] != target:
+            extension = extensions.pop(published["release"])
+            for key in ("nodes", "relations", "sources"):
+                if extension[key]:
+                    self.assertEqual(published[key][-len(extension[key]):], extension[key])
+            published = preceding(published, extension)
+        return published
+
     def multimethod_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-multimethod-batch.json"))
+        return preceding(self.multimethod_release(catalog), review.load(catalog / "ontology-multimethod-batch.json"))
 
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
@@ -195,7 +210,7 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
-        published = review.load(catalog / "ontology.json")
+        published = self.multimethod_release(catalog)
         batch = review.load(catalog / "ontology-multimethod-batch.json")
         sheet = catalog / "sources/hio-multimetodo.tsv"
         self.assertEqual(classes.batch(current, sheet,
@@ -204,7 +219,7 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(current, published)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
-        classified = classes.manifest(published, mapping)
+        classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",

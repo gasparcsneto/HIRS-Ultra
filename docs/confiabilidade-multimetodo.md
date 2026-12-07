@@ -300,6 +300,10 @@ Os marcos de 500 indicadores e 600 elementos com indicador direto
 ainda requerem curadoria. A atualização mantém separados o ato de
 coordenar e a participação em grupo, a familiaridade prévia e as
 exposições de estudo, a oportunidade situada e a ação observada.
+A suíte de regressão reconstrói as edições anteriores pelos lotes
+versionados e verifica que cada extensão corresponde ao trecho
+adicionado. Os guias de observação preservam suas entradas e apontam
+para a edição vigente.
 [Fichas e procedência](../catalog/sources/hio-indicadores-situados.tsv) · [Lote versionado](../catalog/ontology-direct-indicators-batch.json)
 
 O Atlas agrupa registros distintos por tipo, mantendo as direções
