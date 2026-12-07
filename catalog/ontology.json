@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.25.0",
+  "release": "0.26.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -21633,6 +21633,292 @@
         "fleming-lau-2014"
       ],
       "operationalization": "Guardar escolha, probabilidade declarada antes da devolutiva, chave, omissão e erro quadrático nas respostas com probabilidade."
+    },
+    {
+      "id": "hirs34-coordenacao-ato-declarado",
+      "kind": "indicador",
+      "label": "Ato de coordenação de uma decisão coletiva",
+      "definition": "Descrição de uma contribuição própria para organizar uma ação coletiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Em episódio voluntário, indicar o ato próprio de coordenação e a etapa em que ocorreu, em categorias gerais. Distinguir organizar a ação coletiva de apenas participar. O relato não estabelece posição de liderança ou sua efetividade."
+    },
+    {
+      "id": "hirs34-objetivo-interrompido-resposta",
+      "kind": "indicador",
+      "label": "Resposta percebida após interrupção de objetivo",
+      "definition": "Relato afetivo situado após um obstáculo a uma ação pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar tipo de objetivo, obstáculo e reação declarada em sequência. Separar reação observada de interpretação posterior. Um episódio não determina temperamento."
+    },
+    {
+      "id": "hirs34-tatica-prevista-e-acoes",
+      "kind": "indicador",
+      "label": "Ação realizada após escolher uma tática de regulação",
+      "definition": "Descrição de uma execução situada comparada à tática pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-modelo-estendido"
+      ],
+      "operationalization": "Guardar tática pretendida, ação que ocorreu, contexto e eventual desvio. Marcar ausência de oportunidade. O relato não demonstra eficácia da regulação."
+    },
+    {
+      "id": "hirs34-reenquadramento-humor-relatado",
+      "kind": "indicador",
+      "label": "Mudança de perspectiva relatada com humor",
+      "definition": "Descrição de uma mudança percebida ao considerar com humor uma dificuldade cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Anotar situação genérica, interpretação inicial e posterior em palavras próprias. Distinguir mudança de perspectiva percebida de uso do humor sem mudança e de falta de lembrança. Não reproduzir falas nem atribuir a mudança ao humor."
+    },
+    {
+      "id": "hirs34-atributo-grupo-usado-proprio",
+      "kind": "indicador",
+      "label": "Atributo grupal usado para descrever a si",
+      "definition": "Menção pela própria pessoa de um atributo que associa ao grupo e usa para se descrever.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Registrar categoria geral de pertença e a correspondência declarada em uma ocasião, sem identificar pessoas ou grupos sensíveis. A atribuição não descreve a população do grupo."
+    },
+    {
+      "id": "hirs34-pertenca-satisfacao-ocasiao",
+      "kind": "indicador",
+      "label": "Satisfação declarada em episódio de pertença",
+      "definition": "Aprovação ou desagrado que a pessoa atribui à própria experiência de pertença naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Registrar ocasião, razão declarada e se a avaliação se referia à pertença ou só a uma atividade. Escrever desconhecido quando a distinção não puder ser feita."
+    },
+    {
+      "id": "hirs34-novidade-motivo-escolha",
+      "kind": "indicador",
+      "label": "Novidade citada como motivo de uma escolha",
+      "definition": "Menção de novidade ou desafio ao justificar uma decisão cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Distinguir motivo anotado livremente antes de uma pergunta de motivo fornecido após ela. Registrar contexto e alternativa considerada, sem atribuir escore de valores."
+    },
+    {
+      "id": "hirs34-regra-formal-motivo-declarado",
+      "kind": "indicador",
+      "label": "Regra formal citada como motivo de uma ação",
+      "definition": "Menção de obrigação formal diante de uma escolha relatada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Indicar a regra em termos gerais, o contexto e se foi motivo próprio, imposição percebida ou ambos. O relato não estabelece conformidade estável ou licitude do caso."
+    },
+    {
+      "id": "hirs34-preservacao-ambiental-motivo",
+      "kind": "indicador",
+      "label": "Preservação ambiental citada como motivo",
+      "definition": "Menção do ambiente natural na justificativa declarada de uma escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Registrar escolha, alternativa e razão ambiental em palavras próprias. Marcar se a menção antecedeu a pergunta. Não se infere impacto ambiental real."
+    },
+    {
+      "id": "hirs34-exposicao-citada-juizo-memoria",
+      "kind": "indicador",
+      "label": "Exposições ao material citadas em um juízo de memória",
+      "definition": "Registro do papel que a pessoa atribui às condições de estudo quando estima se lembrará de um material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Antes da recuperação, guardar número de exposições e se foi citado como fundamento do juízo. Registrar o juízo e seu momento sem atribuir efeito causal às exposições."
+    },
+    {
+      "id": "hirs34-familiaridade-citada-juizo-memoria",
+      "kind": "indicador",
+      "label": "Familiaridade do material citada em um juízo de memória",
+      "definition": "Registro de uma propriedade percebida do material usada ao estimar sua lembrança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Antes da recuperação, anotar o juízo e se o material parecia familiar antes da sessão. Registrar em separado as exposições durante o estudo. A declaração não confirma recordação nem a adequação da pista."
+    },
+    {
+      "id": "hirs34-revisao-juizo-progresso",
+      "kind": "indicador",
+      "label": "Revisão declarada de um juízo de progresso",
+      "definition": "Diferença descritiva entre juízos da mesma pessoa em dois momentos de uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nelson-narens-1990"
+      ],
+      "operationalization": "Guardar primeiro e segundo juízos, subtarefa e momento, antes de consultar avaliação externa quando possível. Marcar ausência de novo juízo e distinguir desempenho da impressão relatada."
+    },
+    {
+      "id": "hirs34-acontecimento-contexto-evocado",
+      "kind": "indicador",
+      "label": "Detalhes contextuais de um acontecimento evocado",
+      "definition": "Descrição de aspectos de tempo, lugar geral e ação em lembrança de experiência própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Usar episódio rotineiro de livre escolha. Registrar detalhes e incertezas, diferenciando lembrança espontânea de consulta a registros. Não contar relatos como acertos sem critério independente."
+    },
+    {
+      "id": "hirs34-resposta-factual-origem",
+      "kind": "indicador",
+      "label": "Resposta factual e origem da informação",
+      "definition": "Registro de uma afirmação factual antes e após eventual consulta a uma fonte autorizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Conservar resposta inicial ou omissão, tipo de consulta e eventual correção. Separar informação já lembrada de informação consultada. Um único material não representa repertório geral."
+    },
+    {
+      "id": "hirs34-segunda-leitura-trecho",
+      "kind": "indicador",
+      "label": "Ocorrência de nova leitura do mesmo trecho",
+      "definition": "Registro de nova passagem por material já lido, na mesma unidade definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Guardar trecho identificado sem transcrever material restrito, momentos das duas leituras e proporção relida na mesma unidade. Distinguir retorno intencional de retomada após interrupção."
+    },
+    {
+      "id": "hirs34-variacoes-regras-estaveis",
+      "kind": "indicador",
+      "label": "Variações produzidas sob regras mantidas",
+      "definition": "Conjunto de alternativas produzidas enquanto as regras declaradas se mantêm fixas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Registrar as regras antes e conservar alternativas autorais e restrições verificáveis. Separar mudanças da própria regra e abster-se de classificar originalidade sem comparação adequada."
+    },
+    {
+      "id": "hirs34-afeto-obra-em-ocasiao",
+      "kind": "indicador",
+      "label": "Afeto relatado durante apreciação de uma obra",
+      "definition": "Descrição afetiva situada durante o contato voluntário com uma obra selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ],
+      "operationalization": "Anotar modalidade, momento e afeto em palavras próprias em separado da avaliação da obra. Não reproduzir conteúdo protegido ou generalizar a reação."
+    },
+    {
+      "id": "hirs34-situacao-oportunidade-reflexao",
+      "kind": "indicador",
+      "label": "Oportunidade de reflexão percebida na situação",
+      "definition": "Menção de condições que permitiram reflexão ou exame de ideias em um episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Delimitar a janela, indicar a condição concreta que ofereceu ou limitou a oportunidade e separar oportunidade de participação. Ausência de registro é dado faltante."
+    },
+    {
+      "id": "hirs34-resultado-esperado-acao-futura",
+      "kind": "indicador",
+      "label": "Resultado esperado de uma ação futura",
+      "definition": "Expectativa declarada sobre uma consequência de uma ação ainda não executada na ocasião do relato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Registrar ação, consequência esperada, momento e fundamento voluntário antes do desfecho. Registrar eventual resultado em campo distinto. Expectativa desconhecida permanece ausente."
+    },
+    {
+      "id": "hirs34-ato-manter-contato-relatado",
+      "kind": "indicador",
+      "label": "Ato próprio relatado para manter contato social",
+      "definition": "Descrição de ação realizada para iniciar ou preservar contato em situação concreta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Guardar categoria da ação, momento, contexto geral ou lacuna, sem identificar outras pessoas. A ação não confirma vínculo, resposta dos demais ou qualidade da interação."
+    },
+    {
+      "id": "hirs34-situacao-oportunidade-agradavel",
+      "kind": "indicador",
+      "label": "Condição percebida para uma experiência agradável",
+      "definition": "Menção de uma possibilidade de experiência agradável ou recompensadora naquela situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Delimitar ocasião e anotar a condição concreta que ofereceu ou não essa possibilidade. Distinguir oportunidade percebida de experiência efetivamente relatada e marcar ausência de observação."
+    },
+    {
+      "id": "hirs34-pergunta-explicativa-e-resposta",
+      "kind": "indicador",
+      "label": "Pergunta explicativa produzida sobre um fato estudado",
+      "definition": "Registro de pergunta autoral sobre por que um fato pode ocorrer, com tentativa de explicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Escolher fato em material autorizado. Guardar pergunta explicativa, tentativa própria e lacunas de justificativa antes da consulta. Distinguir pergunta explicativa de simples solicitação para recordar o fato."
     }
   ],
   "relations": [
@@ -47746,6 +48032,314 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-coordenacao-ato-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-lideranca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-objetivo-interrompido-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-frustracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-tatica-prevista-e-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "gross21-implementar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-modelo-estendido"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-reenquadramento-humor-relatado",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-autoaprimoramento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-atributo-grupo-usado-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-autodefinicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-pertenca-satisfacao-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-satisfacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-novidade-motivo-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-estimulacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-regra-formal-motivo-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-conformidade-regras",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-preservacao-ambiental-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-universalismo-natureza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-exposicao-citada-juizo-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-extrinseca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-familiaridade-citada-juizo-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-intrinseca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-revisao-juizo-progresso",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-monitoramento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-acontecimento-contexto-evocado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-episodica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-resposta-factual-origem",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-semantica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-segunda-leitura-trecho",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-releitura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-variacoes-regras-estaveis",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-exploratoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-afeto-obra-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-emocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-situacao-oportunidade-reflexao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-intelecto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-resultado-esperado-acao-futura",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-comportamental",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-ato-manter-contato-relatado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-vinculo-afiliativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-situacao-oportunidade-agradavel",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-positividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs34-pergunta-explicativa-e-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-pergunta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
       ]
     }
   ],

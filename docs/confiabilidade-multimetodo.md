@@ -278,6 +278,30 @@ A fundação sintética passou de 230 para 232 elementos com atividade.
 A fila com indicador direto e sem atividade passou de 316 para 315.
 [Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
 
+### Indicadores candidatos do Atlas 0.26.0
+
+O lote acrescenta 22 indicadores para alvos vigentes sem vínculo
+direto, distribuídos em 14 macrodomínios. As fichas registram fonte
+conceitual, situação de observação, dados ausentes e limites de
+interpretação. O catálogo mantém as revisões e classificações
+anteriores. As definições de origem orientam as propostas de
+observação. A aplicação instrumental segue a curadoria própria.
+
+| Contagem da fundação sintética | 0.25.0 no ciclo anterior | 0.26.0 |
+| --- | ---: | ---: |
+| Indicadores candidatos | 450 | 472 |
+| Elementos com indicador direto | 429 | 451 |
+| Elementos com atividade | 250 | 250 |
+| Alvos com indicador direto e sem atividade | 306 | 328 |
+| Elementos com validade confirmada por edição no SIRE | 0 | 0 |
+
+O aumento da fila sinaliza novos vínculos sem protocolo associado.
+Os marcos de 500 indicadores e 600 elementos com indicador direto
+ainda requerem curadoria. A atualização mantém separados o ato de
+coordenar e a participação em grupo, a familiaridade prévia e as
+exposições de estudo, a oportunidade situada e a ação observada.
+[Fichas e procedência](../catalog/sources/hio-indicadores-situados.tsv) · [Lote versionado](../catalog/ontology-direct-indicators-batch.json)
+
 O Atlas agrupa registros distintos por tipo, mantendo as direções
 declaradas, a revisão da ontologia e as restrições de consentimento.
 Uma modalidade repetida torna visível a possibilidade de origem

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from scripts.classify_ontology import batch as classify_ontology_batch
 from scripts.materialize_hmaa_guides import materialize
 from scripts.compare_serial_order import report as serial_order_report
 
@@ -40,6 +41,30 @@ class CatalogTest(unittest.TestCase):
         for relation in ontology["relations"]:
             for endpoint in (relation["from"], relation["to"]):
                 self.assertIn((endpoint["id"], endpoint["version"]), nodes)
+
+    def test_direct_indicators_reproduce_the_versioned_batch_for_uncovered_targets(self):
+        atlas = read("catalog/ontology.json")
+        batch = read("catalog/ontology-direct-indicators-batch.json")
+        classes = read("catalog/ontology-scientific-classes.json")
+        base = {
+            **atlas,
+            "release": batch["base_release"],
+            "nodes": atlas["nodes"][:atlas["nodes"].index(batch["nodes"][0])],
+            "relations": atlas["relations"][:atlas["relations"].index(batch["relations"][0])],
+        }
+        descriptors = ROOT / "catalog/sources/hio-indicadores-situados.tsv"
+        self.assertEqual(classify_ontology_batch(base, descriptors, [], batch["release"]), batch)
+        self.assertTrue(all(node in atlas["nodes"] for node in batch["nodes"]))
+        self.assertTrue(all(edge in atlas["relations"] for edge in batch["relations"]))
+        covered = {edge["to"]["id"] for edge in base["relations"] if edge["predicate"] == "operacionaliza"}
+        added = {edge["to"]["id"] for edge in batch["relations"] if edge["predicate"] == "operacionaliza"}
+        self.assertEqual(len(added), len(batch["nodes"]))
+        self.assertTrue(covered.isdisjoint(added))
+        self.assertEqual(classes["ontology_release"], atlas["release"])
+        for node in batch["nodes"]:
+            self.assertEqual((node["kind"], node["status"]), ("indicador", "candidato"))
+            self.assertTrue(node["operationalization"])
+            self.assertEqual(classes["nodes"][node["id"]]["class"], "indicador")
 
     def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
         protocols = read("catalog/hmaa-protocols.json")["activities"]

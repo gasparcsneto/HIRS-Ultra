@@ -255,3 +255,11 @@ sintética. Isso mede disponibilidade de investigação no Atlas,
 incluindo os indicadores dos protocolos. A expansão dos vínculos
 diretos e a validação científica permanecem no plano.
 [Roteiros situados](confiabilidade-multimetodo.md#roteiros-situados-em-sete-macrodomínios)
+
+O Atlas 0.26.0 registra 472 indicadores candidatos e 451 elementos
+com indicador direto. As novas propostas descrevem observáveis
+situados e mantêm a procedência das características vigentes. A
+cobertura por atividade continua em 250 elementos. A prioridade
+seguinte é ampliar a cobertura direta e curar métodos compatíveis
+com os indicadores que ainda aguardam protocolo.
+[Indicadores candidatos](confiabilidade-multimetodo.md#indicadores-candidatos-do-atlas-0260)
