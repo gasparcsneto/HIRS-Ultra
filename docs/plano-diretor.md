@@ -263,3 +263,10 @@ cobertura por atividade continua em 250 elementos. A prioridade
 seguinte é ampliar a cobertura direta e curar métodos compatíveis
 com os indicadores que ainda aguardam protocolo.
 [Indicadores candidatos](confiabilidade-multimetodo.md#indicadores-candidatos-do-atlas-0260)
+
+O Atlas 0.27.0 ultrapassa o marco de 500 indicadores candidatos, com
+502 fichas e 481 elementos com indicador direto. A cobertura de
+atividade segue em 250 elementos. A etapa seguinte investiga tarefas
+autorais para os novos observáveis e continua a curadoria dos
+subdomínios, das características e dos vínculos diretos.
+[Cobertura ampliada](confiabilidade-multimetodo.md#cobertura-ampliada-do-atlas-0270)

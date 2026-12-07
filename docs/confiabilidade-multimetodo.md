@@ -306,6 +306,24 @@ adicionado. Os guias de observação preservam suas entradas e apontam
 para a edição vigente.
 [Fichas e procedência](../catalog/sources/hio-indicadores-situados.tsv) · [Lote versionado](../catalog/ontology-direct-indicators-batch.json)
 
+### Cobertura ampliada do Atlas 0.27.0
+
+A edição acrescenta 30 indicadores para 30 alvos sem vínculo direto,
+em 22 macrodomínios. A fundação sintética confirma 502 indicadores
+candidatos, 481 elementos com indicador direto e 250 com atividade.
+Há 358 alvos com indicador direto e sem atividade. As contagens
+registram disponibilidade de observação e seguem separadas da
+evidência psicométrica.
+
+As fichas distinguem lembrança de uma combinação depois de um
+intervalo e correspondência audiovisual com estímulos disponíveis.
+Também separam aviso temporal e pista espacial, enquadramentos
+numericamente equivalentes e decisões diante de custo já
+irrecuperável. Os procedimentos propostos têm condições explícitas
+de observação. A integração de novas atividades depende de desenho,
+consentimento e verificação próprios.
+[Fichas e procedência](../catalog/sources/hio-cobertura-ampliada.tsv) · [Lote versionado](../catalog/ontology-expanded-coverage-batch.json)
+
 O Atlas agrupa registros distintos por tipo, mantendo as direções
 declaradas, a revisão da ontologia e as restrições de consentimento.
 Uma modalidade repetida torna visível a possibilidade de origem

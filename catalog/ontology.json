@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.26.0",
+  "release": "0.27.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -21919,6 +21919,396 @@
         "dunlosky-aprendizagem-2013"
       ],
       "operationalization": "Escolher fato em material autorizado. Guardar pergunta explicativa, tentativa própria e lacunas de justificativa antes da consulta. Distinguir pergunta explicativa de simples solicitação para recordar o fato."
+    },
+    {
+      "id": "hirs35-aprovacao-esperada-acao",
+      "kind": "indicador",
+      "label": "Aprovação social esperada antes de uma ação",
+      "definition": "Expectativa declarada de aprovação ou desaprovação por uma categoria de pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Antes de uma decisão cotidiana, anotar a ação e a aprovação que espera em termos gerais. Distinguir expectativa de retorno que de fato recebeu. O registro não confirma opinião alheia."
+    },
+    {
+      "id": "hirs35-semelhanca-e-frequencia-julgadas",
+      "kind": "indicador",
+      "label": "Semelhança e frequência usadas em uma estimativa",
+      "definition": "Registro de probabilidade declarada e do papel atribuído à semelhança ou às frequências.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ],
+      "operationalization": "Em cenário autoral com frequências explícitas, guardar estimativa inicial e justificativa. Separar menção de semelhança da referência a taxas-base, com opção de incerteza. Uma resposta não identifica uma heurística habitual."
+    },
+    {
+      "id": "hirs35-abordagem-divergencia-adiada",
+      "kind": "indicador",
+      "label": "Adiamento declarado da abordagem de uma divergência",
+      "definition": "Observação situada de oportunidade de abordar uma diferença e de resposta adiada ou interrompida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ],
+      "operationalization": "Registrar contexto geral, oportunidade percebida, momento de adiamento e eventual retomada. Separar decisão declarada de impedimento externo. O relato não classifica estilo de conflito."
+    },
+    {
+      "id": "hirs35-concessoes-propostas-troca",
+      "kind": "indicador",
+      "label": "Concessões declaradas em uma negociação cotidiana",
+      "definition": "Concessões recíprocas que a pessoa relata em propostas para lidar com uma divergência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ],
+      "operationalization": "Anotar proposta inicial, concessão própria, concessão da outra parte e alternativa posterior, em termos gerais. Se não observou reciprocidade, registrar como não informada e descrever apenas a alteração conhecida. Não identificar pessoas."
+    },
+    {
+      "id": "hirs35-localizacao-pista-espacial",
+      "kind": "indicador",
+      "label": "Escolha de localização após uma pista espacial",
+      "definition": "Resposta a um alvo original acompanhada da posição para a qual uma pista apontou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ],
+      "operationalization": "Em tarefa autoral, registrar localização, validade da pista, resposta, omissão e tempo de software. Balancear lados e condições. A diferença no navegador não separa preparação motora e orientação."
+    },
+    {
+      "id": "hirs35-aviso-sem-localizacao-prontidao",
+      "kind": "indicador",
+      "label": "Resposta com e sem aviso temporal sem informação espacial",
+      "definition": "Registro de respostas a sinais precedidos ou não por um aviso temporal neutro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ],
+      "operationalization": "Balancear aviso e ausência em sequência autoral. Manter o alvo e a resposta iguais. Guardar acertos, omissões e tempos de software, sem estimar tempo físico ou alertamento puro."
+    },
+    {
+      "id": "hirs35-conjuncao-temporaria-duas-modalidades",
+      "kind": "indicador",
+      "label": "Lembrança de uma combinação temporária de dois formatos",
+      "definition": "Identificação, após intervalo registrado, de elementos de formatos diferentes que formavam uma combinação previamente apresentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Apresentar combinações autorais breves e retirar os estímulos durante um intervalo neutro. Guardar resposta à combinação correta ou recombinada, exposição e omissões. O ensaio admite múltiplas estratégias e não identifica um componente isolado."
+    },
+    {
+      "id": "hirs35-contorno-ordem-sonora",
+      "kind": "indicador",
+      "label": "Reconhecimento da ordem de sons em uma sequência",
+      "definition": "Resposta imediata a uma propriedade da sequência sonora no final da própria apresentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar sons confortáveis, sem intervalo de retenção, com configuração constante no mesmo dispositivo. Guardar reprodução, ordem e resposta imediata. Descrever condições ambientais e manter limiar auditivo indeterminado sem calibração física."
+    },
+    {
+      "id": "hirs35-sinal-som-imagem-associados",
+      "kind": "indicador",
+      "label": "Correspondência percebida durante um evento audiovisual",
+      "definition": "Descrição da correspondência entre pistas visuais e sonoras disponíveis durante o mesmo evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar clipes autorais curtos com conteúdo visual e sonoro disponível na resposta. Registrar modalidade disponível, correspondência indicada e omissão. Sem calibração, não estimar assincronia física, nem usar o procedimento como teste de memória."
+    },
+    {
+      "id": "hirs35-opcoes-comunicacao-situacao",
+      "kind": "indicador",
+      "label": "Alternativas de resposta percebidas em uma conversa",
+      "definition": "Opções que a pessoa relata conseguir considerar diante de uma situação comunicativa específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ],
+      "operationalization": "Anotar situação geral, alternativas percebidas e uma condição que permitiria adaptar a própria resposta. Separar a percepção de opções da mudança realizada. Não atribuir escore de flexibilidade."
+    },
+    {
+      "id": "hirs35-custo-passado-opcao-futura",
+      "kind": "indicador",
+      "label": "Razão declarada para escolha com custo passado",
+      "definition": "Justificativa de escolha futura em cenário original com custo passado explicitamente impossível de recuperar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Apresentar custo já incorrido, sem reembolso possível, e consequências futuras separadas. Guardar escolha inicial e motivo em termos próprios. Separar custo passado de expectativa futura. Usar apenas cenário autoral."
+    },
+    {
+      "id": "hirs35-escolhas-enunciados-equivalentes",
+      "kind": "indicador",
+      "label": "Escolhas em dois enunciados equivalentes",
+      "definition": "Coincidência ou mudança de escolha entre enunciados originais de ganho e perda numericamente equivalentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Verificar previamente os mesmos resultados finais, probabilidades e alternativas nos enunciados de ganho e perda. Alternar ordem em estudo sintético e registrar respostas sem feedback entre formas. Enunciado, memória e ordem podem influenciar a comparação."
+    },
+    {
+      "id": "hirs35-propostas-coletivas-distintas",
+      "kind": "indicador",
+      "label": "Alternativas autorais para uma situação coletiva",
+      "definition": "Propostas distintas que respondem a uma situação cotidiana fictícia com restrições explícitas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Conservar cenário autoral, restrições e alternativas textuais. Distinguir variar a solução de variar só a redação. Não reproduzir tarefas do PISA nem atribuir escores de originalidade."
+    },
+    {
+      "id": "hirs35-comecos-historia-alternativos",
+      "kind": "indicador",
+      "label": "Inícios alternativos para uma história original",
+      "definition": "Versões autorais de abertura de uma história produzidas sob um mesmo enquadramento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Registrar enunciado original, textos curtos, condições e mudanças de ponto de vista ou de cenário. A produção descreve esta atividade e não mede criatividade geral."
+    },
+    {
+      "id": "hirs35-relato-ligacao-narrativa-propria",
+      "kind": "indicador",
+      "label": "Ligação interpessoal declarada em uma narrativa própria",
+      "definition": "Trecho autoral em que a pessoa associa um episódio à ligação, participação ou cuidado interpessoal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Escolher episódio voluntário e registrar em termos próprios a relação atribuída. Marcar se houve menção de ligação sem identificar terceiros. Um episódio não classifica a identidade narrativa."
+    },
+    {
+      "id": "hirs35-motivo-solidario-pertenca",
+      "kind": "indicador",
+      "label": "Compromisso declarado com integrantes em uma ocasião",
+      "definition": "Relato de vínculo ou de disponibilidade para contribuir que a pessoa associa à pertença a um grupo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Registrar situação geral, motivo próprio e o que a pessoa se dispôs a fazer ou não. Separar ação realizada de disposição declarada. Evitar identificar grupos sensíveis."
+    },
+    {
+      "id": "hirs35-trajetoria-acao-manual-situada",
+      "kind": "indicador",
+      "label": "Trajetória registrada durante uma ação manual própria",
+      "definition": "Trajeto de um toque ou apontamento ao seguir uma figura autoral em uma sessão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar dispositivo, mão declarada quando pertinente, tempo de software e segmentos observados. Marcar interrupções. A instrumentação do navegador não permite inferir função motora clínica."
+    },
+    {
+      "id": "hirs35-facilidade-contextual-antes-acao",
+      "kind": "indicador",
+      "label": "Facilidade percebida antes de executar uma ação",
+      "definition": "Expectativa sobre a capacidade de realizar uma ação com recursos e obstáculos que a pessoa declara presentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Antes de agir, anotar tarefa, condição e facilidade ou obstáculo percebido. Distinguir possibilidade percebida de meios verificados e resultado posterior."
+    },
+    {
+      "id": "hirs35-atribuicao-acao-a-si",
+      "kind": "indicador",
+      "label": "Atribuição da autoria de uma alteração observada",
+      "definition": "Resposta sobre se uma mudança simples foi produzida por uma entrada própria ou automaticamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Em tarefa autoral e com automação informada no consentimento, registrar ação, regra do evento, escolha e omissão. Separar autoria no cenário de percepção geral de agência."
+    },
+    {
+      "id": "hirs35-antecedente-acao-sem-plano-declarado",
+      "kind": "indicador",
+      "label": "Antecedente de uma ação iniciada sem plano prévio declarado",
+      "definition": "Sequência relatada entre situação antecedente e início de uma ação habitual ou impulsiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "michie-com-b-2011"
+      ],
+      "operationalization": "Anotar antecedente, ação e se havia plano consciente relatado antes do início. Comparar mais de uma ocasião quando disponível. A falta de plano declarado não demonstra um processo automático."
+    },
+    {
+      "id": "hirs35-resposta-perspectiva-divergente",
+      "kind": "indicador",
+      "label": "Resposta relatada ao encontrar uma perspectiva diferente",
+      "definition": "Ação própria descrita durante contato voluntário com uma perspectiva divergente em situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Anotar situação em categorias gerais e a resposta própria observada. Separar tolerar convivência de concordar. Não identificar pessoas nem classificar valores."
+    },
+    {
+      "id": "hirs35-atividade-papel-obstaculo",
+      "kind": "indicador",
+      "label": "Atividade declarada em um papel social",
+      "definition": "Descrição de atividade de um papel próprio, sua realização percebida e as condições disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Registrar papel, atividade, ambiente, ajuda e o que pôde realizar naquela ocasião. Separar indisponibilidade de contexto de dificuldade percebida. Sem reproduzir itens PROMIS."
+    },
+    {
+      "id": "hirs35-desvio-atencao-durante-dificuldade",
+      "kind": "indicador",
+      "label": "Mudança temporária de foco durante uma dificuldade",
+      "definition": "Relato de passagem da atenção a outra atividade, com circunstância e duração aproximada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ],
+      "operationalization": "Registrar atividade anterior e alternativa, momento aproximado e se houve retorno. Distinguir mudar o foco de abandonar o objetivo. A descrição não avalia adequação clínica."
+    },
+    {
+      "id": "hirs35-reducao-esforco-diante-dificuldade",
+      "kind": "indicador",
+      "label": "Redução declarada de esforço diante de uma dificuldade",
+      "definition": "Relato de diminuição ou interrupção de tentativas dirigidas a uma situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ],
+      "operationalization": "Anotar o que deixou de ser tentado, em que janela e se houve retomada. Separar redução de tentativa de pausa planejada ou falta de recursos. Sem inferir estilo de enfrentamento."
+    },
+    {
+      "id": "hirs35-sono-satisfacao-reparo-ocasiao",
+      "kind": "indicador",
+      "label": "Percepção de reparação após uma noite de sono",
+      "definition": "Descrição própria do descanso e da satisfação após um período definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar período, momento da avaliação e descrição espontânea de descanso. Distinguir horário observado de satisfação percebida. Não reproduzir itens, aplicar normas ou classificar distúrbios."
+    },
+    {
+      "id": "hirs35-elementos-interpretacao-obra",
+      "kind": "indicador",
+      "label": "Elementos de uma obra citados na interpretação",
+      "definition": "Relação declarada entre uma interpretação e elementos que a pessoa percebeu em uma obra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ],
+      "operationalization": "Usar obra autorizada. Anotar interpretação própria e elementos apontados, sem transcrever trechos protegidos. Distinguir interpretação de agrado e de intenção atribuída ao autor."
+    },
+    {
+      "id": "hirs35-significado-proprio-situado",
+      "kind": "indicador",
+      "label": "Significado pessoal declarado em ocasião delimitada",
+      "definition": "Menção em palavras próprias de significado atribuído à própria vida em um contexto escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "steger-sentido-2006"
+      ],
+      "operationalization": "Permitir uma descrição geral e voluntária com opção de indicar ausência de relato. Separar significado percebido de procura de significado. Um registro situado não mede sentido de vida."
+    },
+    {
+      "id": "hirs35-finalidade-aparente-acao-original",
+      "kind": "indicador",
+      "label": "Finalidade aparente atribuída a uma ação demonstrada",
+      "definition": "Resposta sobre a finalidade que parece compatível com uma ação observada em material autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar ação encenada, opções autorais e justificativa ou incerteza. Separar descrição do movimento de uma finalidade aparente. A resposta não confirma o estado mental de uma pessoa real."
+    },
+    {
+      "id": "hirs35-posicao-propria-expressa",
+      "kind": "indicador",
+      "label": "Posição ou pedido próprio expresso em ocasião cotidiana",
+      "definition": "Descrição de uma posição, solicitação ou limite que a pessoa relata ter comunicado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Registrar situação geral, se a posição foi comunicada ou ficou apenas planejada e condições de participação. Não guardar falas de terceiros nem inferir traço."
+    },
+    {
+      "id": "hirs35-obstaculo-percebido-situacao",
+      "kind": "indicador",
+      "label": "Obstáculo percebido em situação cotidiana",
+      "definition": "Menção de uma dificuldade, crítica ou conflito atribuído à situação em janela delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Delimitar episódio não sensível e anotar a condição concreta, sua presença, ausência ou falta de observação. Separar obstáculo percebido de resposta emocional."
     }
   ],
   "relations": [
@@ -48340,6 +48730,426 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-aprovacao-esperada-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-semelhanca-e-frequencia-julgadas",
+        "version": 1
+      },
+      "to": {
+        "id": "hj-representatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-abordagem-divergencia-adiada",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-evitacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-concessoes-propostas-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "conflito-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rahim-conflito-1983"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-localizacao-pista-espacial",
+        "version": 1
+      },
+      "to": {
+        "id": "fan-orientacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-aviso-sem-localizacao-prontidao",
+        "version": 1
+      },
+      "to": {
+        "id": "fan-alerta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-conjuncao-temporaria-duas-modalidades",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-contorno-ordem-sonora",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-sinal-som-imagem-associados",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-multimodal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-opcoes-comunicacao-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cfs-flexibilidade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cfs-flexibilidade-percebida-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-custo-passado-opcao-futura",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-custo-irrecuperavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-escolhas-enunciados-equivalentes",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-enquadrar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-propostas-coletivas-distintas",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-comecos-historia-alternativos",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-escrita",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-relato-ligacao-narrativa-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-comunhao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-motivo-solidario-pertenca",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-solidariedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-trajetoria-acao-manual-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-execucao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-facilidade-contextual-antes-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-controle",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-atribuicao-acao-a-si",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-si",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-antecedente-acao-sem-plano-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-automatica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-resposta-perspectiva-divergente",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-tolerancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-atividade-papel-obstaculo",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-capacidade-papeis-sociais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-desvio-atencao-durante-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "cope21-distracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-reducao-esforco-diante-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "cope21-desengajamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-brief-cope-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-sono-satisfacao-reparo-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-sono-qualidade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-elementos-interpretacao-obra",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-interpretacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leder-apreciacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-significado-proprio-situado",
+        "version": 1
+      },
+      "to": {
+        "id": "sentido-presenca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-finalidade-aparente-acao-original",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-acoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-posicao-propria-expressa",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs35-obstaculo-percebido-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-adversidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
       ]
     }
   ],
