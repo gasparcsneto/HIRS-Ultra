@@ -373,6 +373,7 @@ controle de consentimento, a procedência e o escopo descritivo.
 [Roteiros para lacunas operacionais](confiabilidade-multimetodo.md#roteiros-para-lacunas-operacionais-do-atlas)
 
 O Atlas 0.36.0 chega a 1.119 características candidatas com dez recortes
-do CHC de 2014. A próxima revisão integra o ajuste de UM à seleção da
-edição vigente na interface e preserva a leitura do histórico.
+do CHC de 2014. O Atlas 0.37.0 corrige a ficha UM, seleciona a revisão
+vigente na interface e preserva as duas revisões na API, com o mesmo total
+de características.
 [Capacidades e edições CHC](confiabilidade-multimetodo.md#capacidades-específicas-no-chc-de-2014)

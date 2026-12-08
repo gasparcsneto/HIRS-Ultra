@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.36.0",
+  "ontology_release": "0.37.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -635,7 +635,7 @@
     "chc21-ga-u1-u9": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "chc21-ga-u8": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "chc21-ga-ul": {"revision": 1, "class": "capacidade_cognitiva", "basis": "taxonomia_primaria"},
-    "chc21-ga-um": {"revision": 1, "class": "capacidade_cognitiva", "basis": "taxonomia_primaria"},
+    "chc21-ga-um": {"revision": 2, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "chc21-ga-ur": {"revision": 1, "class": "capacidade_cognitiva", "basis": "taxonomia_primaria"},
     "chc21-ga-us": {"revision": 1, "class": "capacidade_cognitiva", "basis": "taxonomia_primaria"},
     "chc21-gc": {"revision": 1, "class": "agrupamento", "basis": "tipo_de_registro"},

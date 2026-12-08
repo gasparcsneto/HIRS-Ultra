@@ -680,12 +680,13 @@ Vz. A apresentação sucessiva de partes especifica o alvo PI. Na página
 códigos U1 e U9 compõem a mesma ficha de discriminação e apreciação
 musical, conforme o guia.
 
-A página 41 define UM como retenção breve de padrões sonoros. A ficha
-vigente ainda traz a descrição anterior. A revisão do catálogo deverá
-acompanhar a seleção da edição vigente na listagem do Atlas, com a
-edição histórica preservada. LA e UP aguardam delimitação documental
-adicional. As dez fichas novas descrevem capacidades candidatas.
-O desempenho de participantes exige atividades e evidências adequadas.
+A página 41 define UM como retenção breve de padrões sonoros. A revisão
+2 no Atlas 0.37.0 corrige a definição com a mesma fonte e hierarquia. A
+API preserva as duas revisões e suas relações. A listagem e a busca do
+Atlas exibem a revisão vigente por identificador. A correção conserva o
+total de identidades catalogadas. LA e UP aguardam delimitação documental
+adicional. As dez fichas novas descrevem capacidades candidatas. O
+desempenho de participantes exige atividades e evidências adequadas.
 [Fichas versionadas](../catalog/sources/hio-chc-2014-complemento.tsv) · [Guia CHC de 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
 
 ## Experimento sintético MTMM

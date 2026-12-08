@@ -163,6 +163,30 @@ test('consulta as revisões temporais das anotações do Atlas', async ({ page }
   await expect(page.getByText('Sono e repouso ↔ Bem-estar mental')).toBeVisible()
 })
 
+test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  const response = await request.get('/api/foundation')
+  expect(response.ok()).toBeTruthy()
+  const { ontology } = await response.json()
+  const revisions = ontology.nodes.filter((node: { id: string }) => node.id === 'chc21-ga-um')
+  expect(revisions.map((node: { version: number }) => node.version)).toEqual([1, 2])
+  await page.goto('/')
+  await visit(page, 'Human Identity Atlas')
+  const catalog = page.locator('details').filter({ hasText: 'Subdomínios, construtos, facetas e nuances candidatos' })
+  await catalog.locator('summary').click()
+  await expect(catalog.getByRole('link', { name: 'Discriminação sonora geral (CHC)', exact: true })).toHaveCount(0)
+  const active = catalog.getByRole('link', { name: 'Retenção breve de padrões sonoros (CHC)', exact: true })
+  await expect(active).toHaveCount(1)
+  await active.click()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('heading', { name: 'Retenção breve de padrões sonoros (CHC)', exact: true })).toBeVisible()
+  await expect(page.getByText('Revisão 2 · chc21-ga-um', { exact: true })).toBeVisible()
+})
+
 test('importa somente com consentimento por fonte e permite revogar', async ({ page, request, baseURL }) => {
   const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
   expect(reset.status()).toBe(204)

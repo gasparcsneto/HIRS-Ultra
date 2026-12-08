@@ -9,7 +9,7 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
 } from 'lucide-react'
-import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import { api, latestOntologyNodes, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
 import { PersonalResearch } from './personal'
 import { DigitalSources } from './digital'
@@ -327,7 +327,9 @@ function Atlas({ foundation }: { foundation: Foundation }) {
     return () => window.removeEventListener('hashchange', refresh)
   }, [])
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
-  const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
+  const currentNodes = [...latestOntologyNodes(foundation.ontology.nodes).values()]
+    .filter(({ status }) => status !== 'descontinuado')
+  const macros = currentNodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
@@ -348,7 +350,7 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
       <details className="card panel">
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
-        <ul>{foundation.ontology.nodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
+        <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
           <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
         )}</ul>
       </details>

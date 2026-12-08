@@ -293,6 +293,19 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertIn("chc21-ga-u1-u9", codes)
         self.assertTrue(codes.isdisjoint({"chc21-ga-u1", "chc21-ga-u9", "chc21-ga-up", "chc21-glr-recuperar-la"}))
         mapping.update(classes.overrides(chc_sheet))
+        revision = review.load(catalog / "ontology-chc-2014-revision-batch.json")
+        revised_release = self.atlas_release(catalog, revision["release"])
+        self.assertEqual(review.expand_batch(chc_release, revision), revised_release)
+        review.assess(chc_release, revised_release)
+        self.assertEqual({node["id"] for node in revised_release["nodes"]},
+                         {node["id"] for node in chc_release["nodes"]})
+        um_versions = [node for node in revised_release["nodes"] if node["id"] == "chc21-ga-um"]
+        self.assertEqual([node["version"] for node in um_versions], [1, 2])
+        self.assertEqual([node["source_ids"] for node in um_versions], [["mcgrew-chc-codebook-2014"]] * 2)
+        self.assertEqual({(edge["from"]["version"], edge["to"]["id"], edge["predicate"])
+                          for edge in revised_release["relations"] if edge["from"]["id"] == "chc21-ga-um"},
+                         {(1, "chc21-ga", "parte_de"), (2, "chc21-ga", "parte_de")})
+        mapping["chc21-ga-um"] = (2, "capacidade_cognitiva")
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { api, send, type Foundation } from './api'
+import { api, latestOntologyNodes, send, type Foundation } from './api'
 import { PersonalPlanner } from './personal-planner'
 
 type Node = Foundation['ontology']['nodes'][number]
@@ -92,10 +92,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
-  const latest = new Map<string, Node>()
-  nodes.forEach((item) => {
-    if (!latest.has(item.id) || item.version > latest.get(item.id)!.version) latest.set(item.id, item)
-  })
+  const latest = latestOntologyNodes(nodes)
   const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
   const investigable = candidates.filter((item) => item.kind !== 'macrodominio')
   const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
