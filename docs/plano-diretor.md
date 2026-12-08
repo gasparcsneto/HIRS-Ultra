@@ -371,3 +371,8 @@ experimentos automatizados. Os oito novos roteiros usam indicadores
 vigentes em áreas com pouca oferta de atividades. O conjunto mantém o
 controle de consentimento, a procedência e o escopo descritivo.
 [Roteiros para lacunas operacionais](confiabilidade-multimetodo.md#roteiros-para-lacunas-operacionais-do-atlas)
+
+O Atlas 0.36.0 chega a 1.119 características candidatas com dez recortes
+do CHC de 2014. A próxima revisão integra o ajuste de UM à seleção da
+edição vigente na interface e preserva a leitura do histórico.
+[Capacidades e edições CHC](confiabilidade-multimetodo.md#capacidades-específicas-no-chc-de-2014)

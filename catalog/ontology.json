@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.35.0",
+  "release": "0.36.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -23693,6 +23693,126 @@
         "broadbent-falhas-relatadas-1982"
       ],
       "operationalization": "Registrar ação pretendida, ação percebida e como notou o desvio. Distinguir mudança de decisão, interrupção externa e incerteza. Conservar procedência comum com outros registros derivados do mesmo episódio."
+    },
+    {
+      "id": "chc21-glr-recuperar-sp",
+      "kind": "construto",
+      "label": "Fluência de alternativas para um problema prático (CHC)",
+      "definition": "Gerar rapidamente várias soluções para um problema prático especificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-glr-recuperar-fo",
+      "kind": "construto",
+      "label": "Rapidez na produção de respostas originais (CHC)",
+      "definition": "Produzir em pouco tempo respostas originais para um tópico, situação ou tarefa propostos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-glr-recuperar-fx",
+      "kind": "construto",
+      "label": "Flexibilidade na solução de problemas figurais (CHC)",
+      "definition": "Desenhar ou esboçar rapidamente soluções figurais diferentes para um problema apresentado em forma visual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-gv-im",
+      "kind": "construto",
+      "label": "Formação de imagens mentais vívidas (CHC)",
+      "definition": "Formar imagens mentais com qualidade vívida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-gv-pi",
+      "kind": "construto",
+      "label": "Integração perceptiva visual em sequência (CHC)",
+      "definition": "Reconhecer um objeto após a apresentação rápida e sucessiva de suas partes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-gv-le",
+      "kind": "construto",
+      "label": "Estimativa visual de comprimento (CHC)",
+      "definition": "Estimar pela visão o comprimento de um objeto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-gv-il",
+      "kind": "construto",
+      "label": "Resistência a ilusões visuais (CHC)",
+      "definition": "Preservar um julgamento visual de referência quando um estímulo produz uma ilusão perceptiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-gv-pn",
+      "kind": "construto",
+      "label": "Consistência da alternância entre percepções visuais (CHC)",
+      "definition": "Manter regularidade na taxa com que alternam percepções visuais distintas em uma situação de observação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-ga-u8",
+      "kind": "construto",
+      "label": "Reconhecimento e manutenção de pulso musical (CHC)",
+      "definition": "Reconhecer e acompanhar a pulsação de um trecho musical.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "id": "chc21-ga-u1-u9",
+      "kind": "construto",
+      "label": "Discriminação e apreciação de padrões musicais (CHC)",
+      "definition": "Distinguir padrões tonais em música e julgar aspectos de melodia, harmonia e expressão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
     }
   ],
   "relations": [
@@ -52342,6 +52462,219 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-sp",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-sp",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-diversidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014",
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-fo",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-fo",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-originalidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014",
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-fx",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-glr-recuperar-fx",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-visual",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014",
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-im",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-im",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-vz",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-pi",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-pi",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-cs",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-le",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-il",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-gv-pn",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-ga-u8",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "chc21-ga-u1-u9",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
       ]
     }
   ],

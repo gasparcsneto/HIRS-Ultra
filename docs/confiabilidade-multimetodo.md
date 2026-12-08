@@ -662,6 +662,32 @@ roteiro adicional de confiança em impressões iniciais por sobreposição
 com atividades de decisão e previsão.
 [Roteiros e procedimentos](../catalog/hmaa-guide-family.json) · [Fichas e contextos](../catalog/ontology-observation-guides.json)
 
+## Capacidades específicas no CHC de 2014
+
+O Atlas 0.36.0 amplia o recorte da edição arquivada do guia de McGrew.
+A página 24 sustenta fluência de alternativas práticas e rapidez na
+produção de respostas originais. A página 26 distingue variedade de
+soluções desenhadas da quantidade de figuras produzidas. As relações
+com PISA preservam a sobreposição de conteúdo, a unidade de tarefa e
+a diferença de contexto.
+
+A página 38 descreve formação de imagens mentais vívidas, reconhecimento
+de partes apresentadas em sequência, estimativa de comprimento,
+resistência a ilusões e regularidade das alternâncias perceptivas. A
+formação de imagem tem recorte diferente da transformação descrita em
+Vz. A apresentação sucessiva de partes especifica o alvo PI. Na página
+42, reconhecimento e manutenção de ritmo têm ficha própria, e os
+códigos U1 e U9 compõem a mesma ficha de discriminação e apreciação
+musical, conforme o guia.
+
+A página 41 define UM como retenção breve de padrões sonoros. A ficha
+vigente ainda traz a descrição anterior. A revisão do catálogo deverá
+acompanhar a seleção da edição vigente na listagem do Atlas, com a
+edição histórica preservada. LA e UP aguardam delimitação documental
+adicional. As dez fichas novas descrevem capacidades candidatas.
+O desempenho de participantes exige atividades e evidências adequadas.
+[Fichas versionadas](../catalog/sources/hio-chc-2014-complemento.tsv) · [Guia CHC de 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um

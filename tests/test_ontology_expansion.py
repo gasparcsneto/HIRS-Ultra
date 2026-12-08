@@ -280,6 +280,19 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(node["status"] == "candidato" for node in social["nodes"]))
         self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
         mapping.update(classes.overrides(social_sheet))
+        chc = review.load(catalog / "ontology-chc-2014-complement-batch.json")
+        chc_release = self.atlas_release(catalog, chc["release"])
+        chc_base = preceding(chc_release, chc)
+        chc_sheet = catalog / "sources/hio-chc-2014-complemento.tsv"
+        self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
+        self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
+        review.assess(chc_base, chc_release)
+        codes = {n["id"] for n in chc["nodes"]}
+        self.assertEqual(len(codes), 10)
+        self.assertTrue(all(n["kind"] == "construto" and n["status"] == "candidato" for n in chc["nodes"]))
+        self.assertIn("chc21-ga-u1-u9", codes)
+        self.assertTrue(codes.isdisjoint({"chc21-ga-u1", "chc21-ga-u9", "chc21-ga-up", "chc21-glr-recuperar-la"}))
+        mapping.update(classes.overrides(chc_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -291,7 +304,9 @@ class OntologyExpansionTest(unittest.TestCase):
                     "watson-dimensoes-afetivas-positivo-referenciado":"estado",
                     "watson-dimensoes-afetivas-negativo-referenciado":"estado",
                     "broadbent-lapsos-cotidianos-memoria":"comportamento",
-                    "epstein-modos-de-pensamento-confianca-intuicao":"crenca"}
+                    "epstein-modos-de-pensamento-confianca-intuicao":"crenca",
+                    "chc21-glr-recuperar-fx":"capacidade_cognitiva", "chc21-gv-pi":"capacidade_cognitiva",
+                    "chc21-ga-u1-u9":"capacidade_cognitiva"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
