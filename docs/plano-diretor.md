@@ -406,3 +406,10 @@ orientações teóricas do raciocínio motivado. A operacionalização
 seguinte deve preservar a temporalidade, a origem de cada coleta
 e as diferenças entre taxonomias.
 [Facetas, estados e fontes](confiabilidade-multimetodo.md#facetas-de-personalidade-e-estados-situados-de-motivação-e-aprendizagem)
+
+O Atlas 0.42.0 acrescenta 35 observáveis candidatos. As fichas descrevem
+condições para investigar emoções de realização, frustração de
+necessidades, autoavaliação situada e motivos de escolhas. A próxima
+curadoria deve ampliar características com fontes verificáveis e
+priorizar alvos sem indicador em classes ainda pouco representadas.
+[Observáveis de afeto e valores](confiabilidade-multimetodo.md#observáveis-situados-de-afeto-valores-e-autoavaliação)

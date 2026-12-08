@@ -1,6 +1,6 @@
 {
   "version": "1.15.0",
-  "ontology_release": "0.41.0",
+  "ontology_release": "0.42.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2773,6 +2773,216 @@
       "context": "Meta social escolhida, em situação de baixo risco.",
       "window": "Uma decisão com referência temporal identificável.",
       "limitation": "O relato conserva razões coexistentes. Horizonte subjetivo, prazo e efeito da escolha exigem campos ou registros próprios."
+    },
+    "hirs42-autoavaliacao-depois-interacao": {
+      "method": "Relato situado de autoavaliação",
+      "context": "Encontro cotidiano de baixo risco escolhido pelo participante",
+      "window": "Depois do encontro, com momento registrado",
+      "limitation": "Distinguir a própria avaliação de aprovação alheia imaginada. Um episódio não estima autoestima social estável."
+    },
+    "hirs42-confianca-e-iniciativa-social": {
+      "method": "Registro voluntário de ocasião social",
+      "context": "Interação cotidiana já ocorrida, com liberdade real para falar",
+      "window": "Confiança anterior recuperada em retrospecto ou registrada antes da ocasião, conforme a procedência",
+      "limitation": "Separar não agir, não ter oportunidade, não se lembrar e não responder. A iniciativa não demonstra confiança nem traço."
+    },
+    "hirs42-disposicao-restabelecer-confianca": {
+      "method": "Relato voluntário de limites interpessoais",
+      "context": "Desentendimento cotidiano de baixo risco escolhido pela pessoa",
+      "window": "Antes e depois, indicando se ambos os estados foram produzidos retrospectivamente",
+      "limitation": "Não solicitar contato, reconciliação ou exemplos de violência. Distinguir disposição, confiança efetivamente depositada e decisão de manter limites."
+    },
+    "hirs42-julgamento-com-contexto-ficticio": {
+      "method": "Relato de julgamento de cenário autoral",
+      "context": "Erro cotidiano fictício, com informações explícitas e sem dano",
+      "window": "Na leitura inicial e após informação contextual declarada",
+      "limitation": "Separar avaliação de intenção ou de resultado. Julgamento de cenário não estima severidade habitual."
+    },
+    "hirs42-conferencias-e-revisoes-de-producao": {
+      "method": "Revisão descritiva de produção própria",
+      "context": "Atividade neutra com pequenas restrições explícitas",
+      "window": "Da primeira versão à revisão, sem uso de material de terceiros",
+      "limitation": "Distinguir conferir, encontrar erro e modificar o texto. Um registro não estima conscienciosidade."
+    },
+    "hirs42-pressao-contraria-escolha-percebida": {
+      "method": "Autorrelato contextual voluntário",
+      "context": "Escolha cotidiana de baixo risco, apenas conteúdo próprio",
+      "window": "Ocasião e momento do relato",
+      "limitation": "Não igualar a pouca liberdade, ausência de interesse ou experiência clínica. Distinguir instrução externa e pressão percebida."
+    },
+    "hirs42-demanda-resultado-e-falha-percebida": {
+      "method": "Autorrelato contextual voluntário",
+      "context": "Tentativa comum escolhida pela pessoa",
+      "window": "Da tentativa até a percepção, com tempo declarado",
+      "limitation": "Separar demanda, resultado observável e percepção de falha. Não inferir capacidade."
+    },
+    "hirs42-exclusao-percebida-em-interacao": {
+      "method": "Autorrelato contextual voluntário",
+      "context": "Interação já ocorrida, sem registrar nomes ou falas alheias",
+      "window": "Ocasião identificada em termos gerais",
+      "limitation": "Separar ocorrência relatada e interpretação. Não provocar exclusão nem concluir intenção alheia."
+    },
+    "hirs42-importancia-declarada-necessidade": {
+      "method": "Registro pareado de prioridade e desejo",
+      "context": "Escolha cotidiana em que a pessoa queira discutir prioridades",
+      "window": "Na mesma ocasião e fonte da descrição de desejo",
+      "limitation": "Não inferir desejo, satisfação ou peso latente. Usar a mesma proveniência se ambos os campos forem coletados juntos."
+    },
+    "hirs42-desejo-declarado-atendimento-necessidade": {
+      "method": "Registro pareado de prioridade e desejo",
+      "context": "Mesma escolha e descrição voluntária da necessidade",
+      "window": "Na mesma ocasião e fonte da descrição de importância",
+      "limitation": "Não inferir importância, satisfação ou intensidade de traço. Preservar divergência com o outro campo."
+    },
+    "hirs42-influencia-percebida-no-estudo": {
+      "method": "Relato situado de avaliação",
+      "context": "Curso, leitura ou prática voluntária cotidiana",
+      "window": "Antes da atividade ou após a avaliação, distinguir as janelas",
+      "limitation": "Separar crença de influência e possibilidade observada. Comparação com controle percebido em outro modelo não estabelece equivalência."
+    },
+    "hirs42-valor-declarado-de-atividade-ou-resultado": {
+      "method": "Relato situado de avaliação",
+      "context": "Atividade de estudo a que a pessoa tem acesso",
+      "window": "Na ocasião, sem reconstituir motivação anterior como fato",
+      "limitation": "Separar importância declarada, objetivo e expectativa de sucesso; preservar o objeto da avaliação."
+    },
+    "hirs42-prazer-relatado-durante-estudo": {
+      "method": "Autorrelato de emoção situada",
+      "context": "Ocasião de aprendizagem escolhida, com objeto explicitamente ligado à atividade",
+      "window": "Durante a atividade ou logo após, com registro de recordação",
+      "limitation": "Separar gosto habitual e alegria com um resultado. Conservar coexistência de afetos como campos de uma coleta."
+    },
+    "hirs42-frustracao-relatada-durante-estudo": {
+      "method": "Autorrelato de emoção situada",
+      "context": "Ocasião de aprendizagem escolhida, com objeto explicitamente ligado à atividade",
+      "window": "Durante a atividade ou logo após, com registro de recordação",
+      "limitation": "Separar frustração da atividade, fracasso percebido de competência e avaliação do resultado."
+    },
+    "hirs42-tedio-relatado-durante-estudo": {
+      "method": "Autorrelato de emoção situada",
+      "context": "Ocasião de aprendizagem escolhida, com objeto explicitamente ligado à atividade",
+      "window": "Durante a atividade ou logo após, com registro de recordação",
+      "limitation": "Separar tédio, desatenção, interrupção e ausência de informação. Não concluir motivação estável."
+    },
+    "hirs42-alegria-apos-desfecho-favoravel": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Desfecho favorável concreto de atividade de estudo segura",
+      "window": "Após tomar conhecimento do desfecho, assinalando se a emoção é evocada retrospectivamente",
+      "limitation": "Distinguir alegria pelo resultado de prazer durante atividade; manter os afetos da ocasião na mesma fonte."
+    },
+    "hirs42-esperanca-com-desfecho-em-aberto": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Mesmo desenho, com resultado ainda não observado",
+      "window": "Antes do desfecho, ou registrar como recordação",
+      "limitation": "Separar emoção declarada, previsão de sucesso e resultado posterior."
+    },
+    "hirs42-orgulho-apos-desfecho-percebido": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Resultado conhecido, identificado em termos gerais",
+      "window": "Após conhecer o resultado, com tempo declarado",
+      "limitation": "Distinguir emoção, avaliação de terceiros e causalidade atribuída. Não inferir autoestima."
+    },
+    "hirs42-ansiedade-ante-possivel-insucesso": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Resultado ainda incerto de tarefa de baixo risco",
+      "window": "Antes do desfecho, ou explicitar recordação",
+      "limitation": "Não inferir ansiedade clínica nem confundir afeto da ocasião e disposição geral."
+    },
+    "hirs42-desesperanca-com-insucesso-antecipado": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Desfecho bem delimitado que o participante voluntariamente queira abordar",
+      "window": "Anotar quando o desfecho era aberto e quando foi relatado",
+      "limitation": "Não solicitar eventos graves, inferir estado clínico ou extrapolar para a vida como um todo. Permitir omissão."
+    },
+    "hirs42-vergonha-apos-desfecho-percebido": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Resultado de atividade comum que a pessoa aceite mencionar sem detalhes sensíveis",
+      "window": "Após o resultado, com marca de lembrança tardia",
+      "limitation": "Não criar exposição social nem usar episódios humilhantes. Não confundir com orgulho ausente ou culpa."
+    },
+    "hirs42-raiva-apos-desfecho-percebido": {
+      "method": "Autorrelato de emoção relativa ao resultado",
+      "context": "Atividade de estudo cotidiana que a pessoa queira relatar",
+      "window": "Indicar momento do desfecho e da experiência em termos gerais",
+      "limitation": "Separar a atividade durante execução, o resultado e a atribuição sobre sua origem."
+    },
+    "hirs42-meta-de-acuracia-e-verificacao": {
+      "method": "Comparação descritiva em cenário autoral neutro",
+      "context": "Situação fictícia sem consequência, com opções de informação",
+      "window": "Registrar finalidade antes da verificação ou marcá-la como justificativa posterior",
+      "limitation": "Não inferir viés ou acurácia pela intenção, nem separar a fonte do registro de preferência por uma conclusão."
+    },
+    "hirs42-conclusao-preferida-e-razoes": {
+      "method": "Comparação descritiva em cenário autoral neutro",
+      "context": "Mesma situação fictícia, sem questões polarizadas",
+      "window": "Preferência inicial e razões posteriores com ordem preservada",
+      "limitation": "A preferência relatada não demonstra seleção enviesada nem invalida as razões. Pode coexistir com meta de acurácia."
+    },
+    "hirs42-liberdade-para-formar-explicacao": {
+      "method": "Relato de razão de uma escolha",
+      "context": "Escolha de como investigar uma pergunta cotidiana",
+      "window": "Relato referente a uma decisão datada",
+      "limitation": "Distinguir liberdade para formar ideias de liberdade para executar ações. Não transformar o relato em preferência estável."
+    },
+    "hirs42-autoridade-sobre-decisoes-como-motivo": {
+      "method": "Comparação de escolhas autorais",
+      "context": "Funções hipotéticas com autonomia sobre recursos e sobre decisões alheias explicitadas",
+      "window": "Preferência e justificativa antes de qualquer discussão",
+      "limitation": "Usar cenário fictício de baixo risco. Não inferir conduta real, autoritarismo ou equivalência com a outra faceta de poder."
+    },
+    "hirs42-controle-de-recurso-como-motivo": {
+      "method": "Comparação de escolhas autorais",
+      "context": "Função hipotética com responsabilidade sobre recurso em cenário sem pessoas identificáveis",
+      "window": "Preferência e justificativa da mesma ocasião, preservar a procedência",
+      "limitation": "Separar capacidade decisória sobre recurso da autoridade sobre pessoas. Não contar os dois campos como uma confirmação independente."
+    },
+    "hirs42-protecao-pessoal-como-motivo": {
+      "method": "Relato voluntário de escolha cotidiana",
+      "context": "Escolha de acesso ou circulação hipotética, sem perigo real",
+      "window": "Na decisão ou retrospectivamente, com ocasião declarada",
+      "limitation": "Separar perigo percebido e condições verificadas. Não inferir risco ou ansiedade."
+    },
+    "hirs42-protecao-coletiva-como-motivo": {
+      "method": "Relato de justificativa em cenário autoral",
+      "context": "Proposta fictícia de infraestrutura comum claramente descrita",
+      "window": "Durante a leitura do cenário",
+      "limitation": "Separar proteção individual e coletivo amplo, mantendo ambiguidade sem classificar posição política."
+    },
+    "hirs42-evitar-incomodo-como-motivo": {
+      "method": "Relato de razão da alteração",
+      "context": "Escolha neutra em espaço compartilhado, evitando exemplos identificáveis",
+      "window": "No registro de decisão própria",
+      "limitation": "Separar restrição formal, conveniência e preocupação interpessoal. Preservar coexistência de razões."
+    },
+    "hirs42-justica-ampla-como-motivo": {
+      "method": "Justificativa em caso autoral de baixo risco",
+      "context": "Cenário fictício de acesso com pessoas não identificáveis",
+      "window": "Na mesma rodada de decisão",
+      "limitation": "Separar a razão declarada de efeitos distributivos demonstrados. Não atribuir posição política nem tipo moral."
+    },
+    "hirs42-reconhecimento-e-expressao-agradecimento": {
+      "method": "Registro descritivo autoral",
+      "context": "Episódio cotidiano escolhido, anonimizado",
+      "window": "Após a ocorrência com data ou intervalo aproximado",
+      "limitation": "Separar reconhecimento, ação e obrigação percebida. Preservar ausência de expressão e falta de oportunidade."
+    },
+    "hirs42-dificuldade-percebida-como-compartilhada": {
+      "method": "Autorreflexão situada",
+      "context": "Dificuldade voluntária leve, sem exemplos clínicos",
+      "window": "Ocasião e momento da interpretação",
+      "limitation": "Não obrigar a generalizar nem inferir saúde mental. Distinguir reconhecer uma condição comum de praticar ação de autocuidado."
+    },
+    "hirs42-experiencia-dificil-e-contexto-mais-amplo": {
+      "method": "Autorreflexão estruturada",
+      "context": "Dificuldade cotidiana leve mencionada em termos gerais",
+      "window": "Na reflexão, registrar caso tenha sido após o evento",
+      "limitation": "Não converter ausência de descrição, brevidade ou desconforto em indicador de equilíbrio clínico."
+    },
+    "hirs42-consequencia-esperada-se-houver-acao": {
+      "method": "Comparação entre expectativa e acompanhamento",
+      "context": "Escolha leve com ação e desfecho separáveis, descritos pela própria pessoa",
+      "window": "Antes da ação, com resultado preservado em registro posterior se houver",
+      "limitation": "Distinguir probabilidade percebida de conseguir agir de expectativa do efeito. Manter a mesma procedência se ambos forem coletados na ocasião."
     }
   }
 }

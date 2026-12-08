@@ -53,7 +53,8 @@ class CatalogTest(unittest.TestCase):
                             ("plans-and-context", "hio-observaveis-planos-contextos"),
                             ("affect-goals-observation", "hio-indicadores-afeto-metas"),
                             ("chc-observation", "hio-indicadores-chc-2014"),
-                            ("social-identity-observation", "hio-indicadores-sociais-identidade")):
+                            ("social-identity-observation", "hio-indicadores-sociais-identidade"),
+                            ("affect-values-observation", "hio-indicadores-afeto-valores")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -83,6 +84,16 @@ class CatalogTest(unittest.TestCase):
         for node in added["nodes"]:
             item = guides[node["id"]]
             self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        affect_values = read("catalog/ontology-affect-values-observation-batch.json")
+        distinct_targets = {edge["to"]["id"] for edge in affect_values["relations"]}
+        self.assertEqual(len(distinct_targets), 35)
+        self.assertNotIn("ni-contaminacao", distinct_targets)
+        self.assertEqual(sum(target.startswith("pekrun-resultado-") for target in distinct_targets), 7)
+        for node in affect_values["nodes"]:
+            self.assertTrue(all(guides[node["id"]][key].strip()
+                                for key in ("method", "context", "window", "limitation")))
+        self.assertEqual(guides["hirs42-importancia-declarada-necessidade"]["method"],
+                         guides["hirs42-desejo-declarado-atendimento-necessidade"]["method"])
         self.assertIn("oral", guides["hirs37-parafrase-mensagem-oral"]["method"])
         contextual = read("catalog/ontology-plans-and-context-batch.json")
         self.assertEqual({relation["to"]["id"] for relation in contextual["relations"]}, {

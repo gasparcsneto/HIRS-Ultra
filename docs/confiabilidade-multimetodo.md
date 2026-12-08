@@ -800,6 +800,40 @@ registros próprios. Os novos recortes permanecem candidatos e os usos
 instrumentais continuam sujeitos aos seus próprios requisitos.
 [Fichas e relações](../catalog/sources/hio-personalidade-motivacao-afeto.tsv) · [Referências e proveniência](../catalog/sources/hio-personalidade-motivacao-afeto-fontes.json)
 
+## Observáveis situados de afeto, valores e autoavaliação
+
+O Atlas 0.42.0 acrescenta 35 observáveis candidatos. Em Pekrun, prazer,
+tédio e frustração da atividade referem-se à execução do estudo.
+Esperança, ansiedade e desesperança referem-se a um desfecho futuro
+identificado, com diferentes condições de incerteza. Alegria, orgulho,
+vergonha e raiva retrospectivos requerem identificar o desfecho já
+percebido. Expectativa, emoção e resultado permanecem em campos
+distintos. Afetos relatados em uma mesma ocasião compartilham origem.
+
+O recorte de necessidades distingue a situação, a ação observável e
+a percepção declarada. Importância e desejo podem vir na mesma coleta.
+O mesmo vale para os motivos de Schwartz. Em um cenário fictício, a
+razão para preferir gerir recursos tem um campo próprio, assim como a
+razão para preferir decidir sobre a ação de outras pessoas. A liberdade
+para formular uma explicação própria tem um objeto distinto da liberdade
+para escolher e executar uma ação. Os registros preservam motivos
+coexistentes, falta de oportunidade, recusa e informação ausente.
+
+A expectativa de conseguir realizar uma ação e a expectativa sobre o
+que aconteceria se ela fosse realizada podem coexistir numa coleta. O
+resultado posterior tem registro próprio. Em Kunda, acurácia e conclusão
+preferida correspondem a metas propostas. A escolha de informação, a
+justificativa e a resposta final permanecem observações distintas. A
+confirmação de viés exige um desenho apropriado.
+
+Os registros sociais e relatos de dificuldades limitam-se a material
+próprio, situações voluntárias de baixo risco ou cenários autorais.
+Uma nova ficha de transição na valência narrativa foi adiada porque a
+operação existente já registra a valência no início e no desfecho. A
+seleção preserva a distinção entre ficha operacional, atividade disponível
+e evidência psicométrica.
+[Fichas e condições](../catalog/sources/hio-indicadores-afeto-valores.tsv) · [Métodos e janelas](../catalog/ontology-observation-guides.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um
