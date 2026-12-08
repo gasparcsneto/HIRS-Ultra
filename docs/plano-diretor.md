@@ -384,3 +384,10 @@ a 150 protocolos originais, incluindo 20 experimentos automatizados.
 O roteiro de comprimento guarda estimativa, leitura comparável ou
 lacuna no contexto da mesma ocasião.
 [Observação e roteiro](confiabilidade-multimetodo.md#estimativa-visual-e-vividez-de-imagens-mentais)
+
+O Atlas 0.39.0 chega a 250 subdomínios e 1.145 características candidatas.
+As novas fichas tratam de percepção social, regulação interpessoal,
+autoconceito, identidade e horizonte subjetivo. A etapa de operacionalização
+deve distinguir atribuições, estratégias relatadas e ações observáveis,
+preservando a procedência compartilhada e as limitações de cada método.
+[Taxonomias e limites](confiabilidade-multimetodo.md#percepção-social-regulação-interpessoal-e-identidade)

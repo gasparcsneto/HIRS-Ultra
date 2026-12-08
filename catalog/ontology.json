@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.38.0",
+  "release": "0.39.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -23851,6 +23851,414 @@
         "mcgrew-chc-codebook-2014"
       ],
       "operationalization": "Registrar a instrução, o momento da percepção e como a pessoa descreve a vividez em palavras próprias. Distinguir imagem percebida, ausência informada, relato retrospectivo, falta de informação e recusa. A quantidade de detalhes tem outra unidade e fica fora desta leitura."
+    },
+    {
+      "id": "zaki-regulacao-emocional-interpessoal",
+      "kind": "subdominio",
+      "label": "Eixos da regulação emocional interpessoal (Zaki e Williams)",
+      "definition": "Estrutura proposta para classificar episódios regulatórios por alvo da emoção e dependência da resposta interpessoal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "id": "zaki-regulacao-emocao-propria",
+      "kind": "faceta",
+      "label": "Alvo na própria emoção em um episódio interpessoal",
+      "definition": "Uso de interação interpessoal para tentar alterar a própria experiência emocional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "id": "zaki-regulacao-emocao-outra-pessoa",
+      "kind": "faceta",
+      "label": "Alvo na emoção de outra pessoa em um episódio interpessoal",
+      "definition": "Uso de interação interpessoal para tentar alterar como outra pessoa se sente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "id": "zaki-processo-dependente-resposta",
+      "kind": "faceta",
+      "label": "Processo regulatório dependente de uma resposta interpessoal",
+      "definition": "A contribuição regulatória proposta depende do tipo de resposta de outra pessoa naquela interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "id": "zaki-processo-independente-resposta",
+      "kind": "faceta",
+      "label": "Processo regulatório independente de uma resposta interpessoal específica",
+      "definition": "A contribuição regulatória proposta não requer uma resposta específica da outra pessoa naquela interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "id": "ierq-finalidades-regulacao",
+      "kind": "subdominio",
+      "label": "Finalidades relatadas da regulação emocional interpessoal (IERQ)",
+      "definition": "Quatro finalidades de recorrer a outras pessoas descritas na forma final do estudo de Hofmann e colegas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "id": "ierq-ampliar-afeto-positivo",
+      "kind": "faceta",
+      "label": "Procurar companhia para ampliar afeto positivo",
+      "definition": "Recorrer a outra pessoa com o propósito de ampliar uma experiência emocional positiva própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "id": "ierq-recontextualizar-preocupacao",
+      "kind": "faceta",
+      "label": "Recorrer a outra perspectiva para redimensionar uma preocupação",
+      "definition": "Buscar outra pessoa para situar uma preocupação própria em um quadro de comparação mais amplo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "id": "ierq-buscar-conforto",
+      "kind": "faceta",
+      "label": "Buscar conforto emocional de outra pessoa",
+      "definition": "Recorrer a outra pessoa com a finalidade de receber acolhimento ou simpatia diante de uma experiência emocional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "id": "ierq-observar-como-outros-manejam",
+      "kind": "faceta",
+      "label": "Observar como outros manejam situações emocionais",
+      "definition": "Usar a maneira como outra pessoa lida com uma situação como referência para a própria regulação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "id": "epley-ancoragem-ajuste-perspectiva",
+      "kind": "subdominio",
+      "label": "Referência inicial e ajuste ao estimar uma perspectiva alheia",
+      "definition": "Modelo de processo em que uma estimativa sobre outra pessoa parte da perspectiva própria e pode sofrer ajustes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "id": "epley-perspectiva-propria-referencia",
+      "kind": "faceta",
+      "label": "Perspectiva própria como referência inicial",
+      "definition": "Uso da própria percepção como ponto de partida de uma estimativa sobre a perspectiva de outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "id": "epley-ajustar-estimativa-perspectiva",
+      "kind": "faceta",
+      "label": "Ajuste de uma estimativa sobre a perspectiva alheia",
+      "definition": "Revisão da estimativa inicial ao considerar o que pode ser diferente na posição de outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "id": "epley-encerrar-por-plausibilidade",
+      "kind": "faceta",
+      "label": "Conclusão do ajuste ao atingir uma estimativa plausível",
+      "definition": "Interrupção do processo de ajuste quando a estimativa sobre a perspectiva alheia parece plausível à própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "id": "festinger-criterios-comparacao-social",
+      "kind": "subdominio",
+      "label": "Objetos da avaliação por comparação social (Festinger)",
+      "definition": "Distinção teórica entre avaliação de opiniões e de habilidades em processos de comparação social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "id": "festinger-avaliacao-opiniao",
+      "kind": "faceta",
+      "label": "Comparação social para avaliar uma opinião",
+      "definition": "Usar opiniões percebidas em outras pessoas como referência para avaliar uma opinião própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "id": "festinger-avaliacao-habilidade",
+      "kind": "faceta",
+      "label": "Comparação social para avaliar a própria habilidade",
+      "definition": "Usar informações sobre outras pessoas como referência para avaliar o que se considera capaz de fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "id": "fiske-dimensoes-percepcao-intergrupal",
+      "kind": "subdominio",
+      "label": "Dimensões atribuídas no conteúdo de estereótipos (Fiske e colegas)",
+      "definition": "Dois eixos de conteúdo atribuído em julgamentos sobre grupos no modelo de percepções intergrupais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-calor-atribuido",
+      "kind": "faceta",
+      "label": "Calor humano atribuído em julgamento intergrupal",
+      "definition": "Calor humano que a pessoa atribui a um grupo em um contexto de julgamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-competencia-atribuida",
+      "kind": "faceta",
+      "label": "Competência atribuída em julgamento intergrupal",
+      "definition": "Competência que a pessoa atribui a um grupo em um contexto de julgamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "rose-corruminacao-relatada",
+      "kind": "construto",
+      "label": "Ruminação conjunta em conversas entre pessoas próximas (Rose)",
+      "definition": "Processo conjunto de discutir dificuldades de forma repetida, especular sobre elas e concentrar a conversa em sentimentos negativos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "id": "campbell-clareza-autoconceito",
+      "kind": "subdominio",
+      "label": "Aspectos da clareza do autoconceito (Campbell e colegas)",
+      "definition": "Recorte estrutural de crenças sobre si por definição, consistência interna e estabilidade percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "id": "campbell-autoconceito-definicao",
+      "kind": "faceta",
+      "label": "Definição clara e confiante das crenças sobre si",
+      "definition": "Clareza e confiança com que a pessoa formula as crenças que mantém a respeito de si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "id": "campbell-autoconceito-consistencia",
+      "kind": "faceta",
+      "label": "Consistência interna das crenças sobre si",
+      "definition": "Compatibilidade entre crenças sobre si que a pessoa descreve em um conjunto de condições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "id": "campbell-autoconceito-estabilidade",
+      "kind": "faceta",
+      "label": "Estabilidade temporal das crenças sobre si",
+      "definition": "Continuidade de crenças sobre si ao longo de um intervalo temporal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "id": "lang-carstensen-horizonte-metas",
+      "kind": "subdominio",
+      "label": "Horizonte de tempo futuro e prioridade de metas sociais",
+      "definition": "Recorte que relaciona a percepção do tempo futuro à prioridade de objetivos sociais no estudo de Lang e Carstensen.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "id": "lang-carstensen-tempo-futuro-percebido",
+      "kind": "faceta",
+      "label": "Horizonte de tempo futuro percebido",
+      "definition": "Percepção do tempo futuro como aberto, limitado ou incerto em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "id": "lang-carstensen-meta-significado-emocional",
+      "kind": "faceta",
+      "label": "Prioridade dada a metas sociais de significado emocional",
+      "definition": "Peso dado a fins emocionalmente significativos ao ordenar metas sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "id": "lang-carstensen-meta-conhecimento",
+      "kind": "faceta",
+      "label": "Prioridade dada a metas instrumentais ou de conhecimento",
+      "definition": "Peso dado a fins instrumentais ou de conhecimento ao ordenar metas sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "id": "luyckx-formacao-identitaria-2006",
+      "kind": "subdominio",
+      "label": "Exploração e compromisso no modelo de quatro dimensões (Luyckx e colegas)",
+      "definition": "Estrutura proposta no estudo de 2006 para distinguir dois aspectos de exploração e dois de compromisso identitário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "id": "luyckx-escolher-compromisso",
+      "kind": "faceta",
+      "label": "Tomada de decisão de compromisso identitário",
+      "definition": "Escolher uma alternativa ou direção com a qual a pessoa pretende se comprometer na formação da identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "id": "luyckx-identificacao-compromisso",
+      "kind": "faceta",
+      "label": "Identificação com um compromisso escolhido",
+      "definition": "Reconhecer uma escolha feita como congruente com a própria identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "id": "luyckx-exploracao-amplitude",
+      "kind": "faceta",
+      "label": "Exploração em amplitude de alternativas identitárias",
+      "definition": "Considerar alternativas possíveis para formar uma escolha ou compromisso identitário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "id": "luyckx-exploracao-profundidade",
+      "kind": "faceta",
+      "label": "Exploração em profundidade de um compromisso identitário",
+      "definition": "Examinar uma direção ou compromisso já assumido em busca de compreensão ou ajuste.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
     }
   ],
   "relations": [
@@ -52756,6 +53164,632 @@
       "source_ids": [
         "mcgrew-chc-codebook-2014"
       ]
+    },
+    {
+      "from": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "zaki-regulacao-emocao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "zaki-regulacao-emocao-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "zaki-processo-dependente-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "zaki-processo-independente-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hofmann-ierq-2016",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-ampliar-afeto-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-recontextualizar-preocupacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-recontextualizar-preocupacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-perspectiva",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hofmann-ierq-2016",
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-buscar-conforto",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-buscar-conforto",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-apoio-emocional",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hofmann-ierq-2016",
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "ierq-observar-como-outros-manejam",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-finalidades-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "epley-ancoragem-ajuste-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "epley-ancoragem-ajuste-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-compreensao-estados-mentais",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "epley-perspectiva-propria-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "epley-ancoragem-ajuste-perspectiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "epley-ajustar-estimativa-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "epley-ancoragem-ajuste-perspectiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "epley-encerrar-por-plausibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "epley-ancoragem-ajuste-perspectiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "festinger-criterios-comparacao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "festinger-avaliacao-opiniao",
+        "version": 1
+      },
+      "to": {
+        "id": "festinger-criterios-comparacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "festinger-avaliacao-habilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "festinger-criterios-comparacao-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-dimensoes-percepcao-intergrupal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-calor-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-dimensoes-percepcao-intergrupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-competencia-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-dimensoes-percepcao-intergrupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-corruminacao-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-corruminacao-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rose-corruminacao-2002",
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "campbell-clareza-autoconceito",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "campbell-autoconceito-definicao",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-clareza-autoconceito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "campbell-autoconceito-consistencia",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-clareza-autoconceito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "campbell-autoconceito-estabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-clareza-autoconceito",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-tempo-futuro-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-meta-significado-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-meta-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-identidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-escolher-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-escolher-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-compromisso",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-identificacao-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-identificacao-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-compromisso",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-exploracao-amplitude",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-exploracao-amplitude",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-exploracao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-exploracao-profundidade",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "luyckx-exploracao-profundidade",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-exploracao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006",
+        "marcia-identidade-1966"
+      ]
     }
   ],
   "sources": [
@@ -53501,6 +54535,60 @@
       "id": "broadbent-falhas-relatadas-1982",
       "citation": "Broadbent DE, Cooper PF, FitzGerald P e Parkes KR (1982). The Cognitive Failures Questionnaire (CFQ) and its correlates. British Journal of Clinical Psychology. Categorias de lapsos relatados no resumo.",
       "locator": "https://doi.org/10.1111/j.2044-8260.1982.tb01421.x",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "zaki-williams-regulacao-interpessoal-2013",
+      "citation": "Zaki J e Williams WC (2013). Interpersonal emotion regulation. Emotion. Eixos de direção do alvo e dependência da resposta na descrição autoral do modelo.",
+      "locator": "https://doi.org/10.1037/a0033839",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "hofmann-ierq-2016",
+      "citation": "Hofmann SG, Carpenter JK e Curtiss J (2016). Interpersonal Emotion Regulation Questionnaire: Scale Development and Psychometric Characteristics. Cognitive Therapy and Research. Forma final e distinções descritas na Discussion, PMC4864994.",
+      "locator": "https://doi.org/10.1007/s10608-016-9756-2",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "epley-keysar-perspectiva-2004",
+      "citation": "Epley N, Keysar B, Van Boven L e Gilovich T (2004). Perspective Taking as Egocentric Anchoring and Adjustment. Journal of Personality and Social Psychology. Hipóteses de referência inicial e ajuste descritas no resumo.",
+      "locator": "https://doi.org/10.1037/0022-3514.87.3.327",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "festinger-comparacao-social-1954",
+      "citation": "Festinger L (1954). A Theory of Social Comparison Processes. Human Relations. Distinção entre opinião e avaliação da própria habilidade apresentada na primeira hipótese.",
+      "locator": "https://doi.org/10.1177/001872675400700202",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "fiske-conteudo-estereotipos-2002",
+      "citation": "Fiske ST, Cuddy AJC, Glick P e Xu J (2002). A model of (often mixed) stereotype content: Competence and warmth respectively follow from perceived status and competition. Journal of Personality and Social Psychology. Duas dimensões de atribuição descritas no resumo.",
+      "locator": "https://doi.org/10.1037/0022-3514.82.6.878",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "rose-corruminacao-2002",
+      "citation": "Rose AJ (2002). Co-rumination in the friendships of girls and boys. Child Development. Definição do processo conjunto e recorte escolar descritos no resumo.",
+      "locator": "https://doi.org/10.1111/1467-8624.00509",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "campbell-clareza-autoconceito-1996",
+      "citation": "Campbell JD et al. (1996). Self-concept clarity: Measurement, personality correlates, and cultural boundaries. Journal of Personality and Social Psychology. Definição estrutural na abertura do estudo.",
+      "locator": "https://doi.org/10.1037/0022-3514.70.1.141",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "lang-carstensen-horizonte-metas-2002",
+      "citation": "Lang FR e Carstensen LL (2002). Time counts: Future time perspective, goals, and social relationships. Psychology and Aging. Horizonte percebido e metas sociais no resumo.",
+      "locator": "https://doi.org/10.1037/0882-7974.17.1.125",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "luyckx-exploracao-compromisso-2006",
+      "citation": "Luyckx K, Goossens L, Soenens B e Beyers W (2006). Unpacking commitment and exploration: preliminary validation of an integrative model of late adolescent identity formation. Journal of Adolescence. Quatro dimensões nomeadas no resumo primário, indexado em Europe PMC.",
+      "locator": "https://doi.org/10.1016/j.adolescence.2005.03.008",
       "accessed_on": "2026-12-08"
     }
   ]

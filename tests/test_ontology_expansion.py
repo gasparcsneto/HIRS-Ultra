@@ -306,6 +306,20 @@ class OntologyExpansionTest(unittest.TestCase):
                           for edge in revised_release["relations"] if edge["from"]["id"] == "chc21-ga-um"},
                          {(1, "chc21-ga", "parte_de"), (2, "chc21-ga", "parte_de")})
         mapping["chc21-ga-um"] = (2, "capacidade_cognitiva")
+        social = review.load(catalog / "ontology-social-emotion-learning-batch.json")
+        social_release = self.atlas_release(catalog, social["release"])
+        social_base = preceding(social_release, social)
+        social_sheet = catalog / "sources/hio-taxonomias-sociais-aprendizagem.tsv"
+        social_sources = review.load(catalog / "sources/hio-taxonomias-sociais-aprendizagem-fontes.json")
+        self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
+        self.assertEqual(review.expand_batch(social_base, social), social_release)
+        review.assess(social_base, social_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 8)
+        self.assertEqual(sum(n["kind"] in {"construto", "faceta"} for n in social["nodes"]), 26)
+        self.assertTrue(all(n["status"] == "candidato" for n in social["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
+        self.assertEqual(sum(n["id"].startswith("luyckx-") and n["kind"] == "faceta" for n in social["nodes"]), 4)
+        mapping.update(classes.overrides(social_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -319,7 +333,10 @@ class OntologyExpansionTest(unittest.TestCase):
                     "broadbent-lapsos-cotidianos-memoria":"comportamento",
                     "epstein-modos-de-pensamento-confianca-intuicao":"crenca",
                     "chc21-glr-recuperar-fx":"capacidade_cognitiva", "chc21-gv-pi":"capacidade_cognitiva",
-                    "chc21-ga-u1-u9":"capacidade_cognitiva"}
+                    "chc21-ga-u1-u9":"capacidade_cognitiva",
+                    "fiske-competencia-atribuida":"crenca", "rose-corruminacao-relatada":"comportamento",
+                    "lang-carstensen-tempo-futuro-percebido":"crenca",
+                    "lang-carstensen-meta-conhecimento":"preferencia"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):

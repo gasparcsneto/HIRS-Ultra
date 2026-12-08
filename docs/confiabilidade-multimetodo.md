@@ -712,6 +712,40 @@ para UM aguarda condições que distingam audibilidade, discriminação e
 retenção de padrões sonoros.
 [Fichas e condições](../catalog/sources/hio-indicadores-chc-2014.tsv) · [Roteiro original](../catalog/hmaa-guide-family.json)
 
+## Percepção social, regulação interpessoal e identidade
+
+No Atlas 0.39.0, Epley e colegas fundamentam três componentes de um
+processo proposto para estimar uma perspectiva alheia. Festinger
+fundamenta a distinção entre usar a comparação social para avaliar
+opiniões e para avaliar habilidades percebidas. Em Fiske e colegas,
+calor humano e competência são atribuições no julgamento intergrupal.
+O Atlas classifica essas atribuições como crenças e deixa as capacidades
+reais das pessoas para outras fontes de evidência.
+
+Zaki e Williams organizam episódios de regulação emocional interpessoal
+pelo alvo da emoção e pela dependência de uma resposta específica.
+Hofmann e colegas descrevem quatro finalidades relatadas na edição final
+do IERQ. O vínculo entre os dois recortes registra sobreposição. Buscar
+conforto descreve uma ação orientada à regulação, enquanto a necessidade
+percebida de amparo tem como unidade a experiência declarada. A ruminação
+conjunta estudada por Rose fica em vínculos interpessoais, com sobreposição
+candidata à ruminação individual e recorte original de população escolar.
+
+Campbell e colegas descrevem a clareza, consistência e estabilidade das
+crenças sobre si no recorte estrutural do autoconceito. Esses aspectos
+continuam reunidos na mesma família. Lang e Carstensen relacionam o
+horizonte subjetivo de tempo futuro à prioridade de metas sociais. Luyckx
+e colegas separam as duas formas de exploração e as duas de compromisso
+do modelo de 2006. A relação com Marcia preserva as diferenças de escopo
+e edição.
+
+Lane aguarda cotejo da errata. Schraw, Zimmerman e Treynor aguardam fontes
+que sustentem as definições detalhadas para esta importação. Os nove
+estudos incorporados sustentam fichas candidatas de conceitos e relações.
+Direitos, autorização de aplicação e evidência para o uso brasileiro
+continuam vinculados à curadoria específica de cada edição instrumental.
+[Fichas e vínculos](../catalog/sources/hio-taxonomias-sociais-aprendizagem.tsv) · [Fontes primárias](../catalog/sources/hio-taxonomias-sociais-aprendizagem-fontes.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um
