@@ -405,6 +405,31 @@ contextos, facetas e sobreposições. A curadoria instrumental
 continua vinculada à edição e à finalidade de cada instrumento.
 [Fichas de curadoria](../catalog/sources/hio-taxonomias-documentadas.tsv) · [Lote versionado](../catalog/ontology-documented-taxonomies-batch.json)
 
+## Curadoria conceitual do Atlas 0.30.0
+
+O lote inclui dois agrupamentos e onze facetas candidatas em
+personalidade e autoconceito. O modelo de Neff fornece três componentes
+teóricos. Uma relação de sobreposição mantém a distinção entre o modelo
+e o registro vinculado ao SCS-SF. As quatro facetas do HEXACO-PI-R
+derivam das descrições conceituais dos autores. A modéstia já está
+catalogada e foi preservada na revisão vigente.
+
+Quatro facetas do SAPA foram selecionadas por cobertura conceitual.
+A solução de 27 fatores inclui correlações com vários fatores amplos.
+O agrupamento conserva essa estrutura documental sem atribuir cada
+faceta exclusivamente a um dos Cinco Grandes. A introspecção e a
+apreciação estética ficaram fora do lote diante das sobreposições
+com fichas vigentes. A licença CC0 foi registrada para o preprint
+do SAPA. A documentação oficial do HEXACO limita os formulários
+à pesquisa acadêmica sem fins lucrativos e pede contato para outros
+usos. Os metadados do Cognitive Atlas permanecem em triagem privada
+enquanto o alcance da licença da exportação estiver indeterminado.
+
+O lote preserva indicadores, atividades e elegibilidade instrumental.
+As descrições autorais e classificações candidatas ficam vinculadas às
+fontes, sem publicar itens ou regras de pontuação.
+[Fichas e fontes](../catalog/sources/hio-taxonomia-cognitiva-curada.tsv) · [Lote versionado](../catalog/ontology-focused-cognitive-batch.json)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

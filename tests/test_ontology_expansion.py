@@ -232,6 +232,24 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(n["status"] == "candidato" and n["kind"] != "indicador" for n in taxonomy["nodes"]))
         self.assertEqual(len([edge for edge in taxonomy["relations"] if edge["predicate"] == "sobrepoe"]), 3)
         mapping.update(classes.overrides(taxonomy_sheet))
+        focused = review.load(catalog / "ontology-focused-cognitive-batch.json")
+        focused_release = self.atlas_release(catalog, focused["release"])
+        focused_base = preceding(focused_release, focused)
+        focused_sheet = catalog / "sources/hio-taxonomia-cognitiva-curada.tsv"
+        focused_sources = review.load(catalog / "sources/hio-taxonomia-cognitiva-curada-fontes.json")
+        self.assertEqual(classes.batch(focused_base, focused_sheet, focused_sources, focused_release["release"]), focused)
+        self.assertEqual(review.expand_batch(focused_base, focused), focused_release)
+        review.assess(focused_base, focused_release)
+        self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
+                            for node in focused["nodes"]))
+        self.assertNotIn("hexaco-faceta-modestia", {node["id"] for node in focused["nodes"]})
+        self.assertEqual({edge["to"]["id"] for edge in focused["relations"]
+                          if edge["from"]["id"].startswith("sapa-") and edge["predicate"] == "parte_de"},
+                         {"sapa-fatores-estreitos", "macro-01"})
+        self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "scs-autocompaixao"
+                            and set(edge["source_ids"]) == {"neff-autocompaixao-teoria-2003", "scs-autocompaixao-origem"}
+                            for edge in focused["relations"]))
+        mapping.update(classes.overrides(focused_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

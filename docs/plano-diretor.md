@@ -304,3 +304,10 @@ Atlas acompanha os 19 experimentos automatizados e mantém
 consentimento próprio por protocolo. A curadoria em escala segue
 com revisão de fontes, direitos e equivalências conceituais.
 [Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)
+
+O Atlas 0.30.0 chega a 230 subdomínios e 1.077 características
+candidatas, com curadoria conceitual de Neff, HEXACO e SAPA.
+A próxima etapa prioriza vínculos operacionais nos macrodomínios
+com menos indicadores diretamente ligados. O acervo da API do
+Cognitive Atlas aguarda confirmação das condições de reutilização.
+[Curadoria conceitual](confiabilidade-multimetodo.md#curadoria-conceitual-do-atlas-0300)
