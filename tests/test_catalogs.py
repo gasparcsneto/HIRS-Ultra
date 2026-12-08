@@ -47,7 +47,8 @@ class CatalogTest(unittest.TestCase):
         classes = read("catalog/ontology-scientific-classes.json")
         self.assertEqual(classes["ontology_release"], atlas["release"])
         for name, sheet in (("direct-indicators", "hio-indicadores-situados"),
-                            ("expanded-coverage", "hio-cobertura-ampliada")):
+                            ("expanded-coverage", "hio-cobertura-ampliada"),
+                            ("contextual-indicators", "hio-observaveis-conceituais")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {

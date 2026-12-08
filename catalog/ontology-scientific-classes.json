@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.28.0",
+  "ontology_release": "0.29.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1235,6 +1235,13 @@
     "hirs35-sinal-som-imagem-associados": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs35-sono-satisfacao-reparo-ocasiao": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs35-trajetoria-acao-manual-situada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-ajuste-condicao-cotidiana-executado": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-aspecto-proprio-e-limite-reconhecido": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-condicao-exploracao-em-contexto-criativo": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-direcao-acao-vinculo-declarado": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-novo-uso-recurso-proprio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-passos-revisao-artefato-autor": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs36-recurso-dominio-usado-em-producao": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

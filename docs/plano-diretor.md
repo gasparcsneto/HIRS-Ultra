@@ -290,3 +290,10 @@ em uma espera visual equivalente e conserva respostas e registros
 do navegador. A edição descreve a execução e mantém explícitas
 as limitações de ordem, antecipação e dispositivo.
 [Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)
+
+O Atlas 0.29.0 aprofunda a operacionalização de facetas do
+bem-estar e da produção criativa. A fundação registra 509
+indicadores candidatos e 488 elementos com indicador direto.
+O próximo estudo explora o reconhecimento de pares formados
+por uma figura e uma palavra, com materiais autorais.
+[Observáveis conceituais](confiabilidade-multimetodo.md#observáveis-conceituais-do-atlas-0290)

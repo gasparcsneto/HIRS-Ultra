@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.28.0",
+  "release": "0.29.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -22489,6 +22489,97 @@
       "source_ids": [
         "amabile-criatividade-componentes-2012"
       ]
+    },
+    {
+      "id": "hirs36-direcao-acao-vinculo-declarado",
+      "kind": "indicador",
+      "label": "Vínculo declarado entre direção de vida e uma ação próxima",
+      "definition": "Relação que a pessoa declara entre uma finalidade duradoura e uma ação em uma janela definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Anotar finalidade, ação planejada ou realizada e período. Separar ter direção declarada, executar a ação e dizer que a vida tem significado. Um relato não estima estabilidade do propósito."
+    },
+    {
+      "id": "hirs36-novo-uso-recurso-proprio",
+      "kind": "indicador",
+      "label": "Novo uso declarado de um recurso pessoal",
+      "definition": "Descrição do uso de uma habilidade ou possibilidade que a pessoa reconhece como nova em tarefa própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Guardar uma ocasião de comparação e a condição atual, com o recurso em palavras próprias. Marcar mudanças nas oportunidades. O relato descreve a mudança percebida e não comprova ganho de capacidade."
+    },
+    {
+      "id": "hirs36-ajuste-condicao-cotidiana-executado",
+      "kind": "indicador",
+      "label": "Ajuste de uma condição cotidiana e resultado relatado",
+      "definition": "Alteração que a pessoa relata ter realizado em um recurso, rotina ou condição da vida cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Registrar condição inicial, ajuste executado e resultado percebido em janela delimitada. Separar ajuste planejado, ação realizada e explicação atribuída. O episódio não demonstra controle geral do ambiente."
+    },
+    {
+      "id": "hirs36-aspecto-proprio-e-limite-reconhecido",
+      "kind": "indicador",
+      "label": "Aspecto próprio aceito com limite reconhecido",
+      "definition": "Descrição voluntária de um aspecto de si que a pessoa aceita junto de um limite que reconhece.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Registrar aspectos gerais e ocasião com opção de informação ausente. Distinguir aceitar um limite de negar sua existência ou abandonar uma ação. Não solicitar experiências sensíveis nem estimar autoestima."
+    },
+    {
+      "id": "hirs36-recurso-dominio-usado-em-producao",
+      "kind": "indicador",
+      "label": "Recurso do domínio utilizado em uma produção autoral",
+      "definition": "Descrição de um conhecimento, técnica ou habilidade do domínio usada em uma tarefa aberta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Anotar tarefa, recurso específico e etapa em que foi usado. Quando possível, a pessoa aponta no próprio produto como o usou. Familiaridade declarada sem uso permanece em registro separado."
+    },
+    {
+      "id": "hirs36-passos-revisao-artefato-autor",
+      "kind": "indicador",
+      "label": "Passos de revisão em uma produção criativa autoral",
+      "definition": "Sequência de operações relatadas ou observadas na revisão de um produto durante tarefa aberta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Conservar versão inicial e etapa revisada com o motivo declarado, por exemplo testar outra técnica ou combinar possibilidades. Separar revisão de simples repetição. A sequência não mede originalidade geral."
+    },
+    {
+      "id": "hirs36-condicao-exploracao-em-contexto-criativo",
+      "kind": "indicador",
+      "label": "Condição social percebida para explorar alternativas criativas",
+      "definition": "Descrição de uma condição no ambiente de trabalho da tarefa que ofereceu ou restringiu a exploração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Anotar janela, contexto geral e condição observada, por exemplo devolutiva disponível ou margem para propor alternativa. Separar disponibilidade, uso e efeito percebido. O registro não atribui causalidade nem identifica terceiros."
     }
   ],
   "relations": [
@@ -49583,6 +49674,104 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-direcao-acao-vinculo-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-proposito-vida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-novo-uso-recurso-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-crescimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-ajuste-condicao-cotidiana-executado",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-gestao-circunstancias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-aspecto-proprio-e-limite-reconhecido",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-autoaceitacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-recurso-dominio-usado-em-producao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-recursos-dominio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-passos-revisao-artefato-autor",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-processos-criativos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs36-condicao-exploracao-em-contexto-criativo",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-ambiente-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "amabile-criatividade-componentes-2012"
       ]

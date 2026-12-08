@@ -301,7 +301,9 @@ repetições e posição média de 8,5. A espera mantém o mesmo espaço
 visual, com um sinal `+` de 900 ms somente na condição com aviso.
 O intervalo nominal após a janela é de 700 ms nas duas condições.
 O protocolo registra condição, respostas, omissões e marcas de
-software. A ordem fixa e o período repetido podem favorecer
+software. O tempo de início do alvo é acumulado desde o começo
+da tentativa. O registro ainda carece de uma marca separada para
+o fim da janela. A ordem fixa e o período repetido podem favorecer
 antecipação. O vínculo usa `fan-alerta` e
 `hirs35-aviso-sem-localizacao-prontidao` na revisão 1. A fonte
 `fan-atencao-2002` fundamenta a distinção conceitual entre aviso
@@ -382,6 +384,24 @@ e 252 com atividade. As fichas preservam a distinção entre classes,
 contextos, facetas e sobreposições. A curadoria instrumental
 continua vinculada à edição e à finalidade de cada instrumento.
 [Fichas de curadoria](../catalog/sources/hio-taxonomias-documentadas.tsv) · [Lote versionado](../catalog/ontology-documented-taxonomies-batch.json)
+
+### Observáveis conceituais do Atlas 0.29.0
+
+Sete fichas propõem observações situadas para facetas já
+documentadas de Ryff e Amabile. Em Ryff, os registros incluem
+direção declarada e ação próxima, novo uso de um recurso próprio,
+ajuste de uma condição cotidiana e reconhecimento de um limite
+pessoal. O uso de uma habilidade em uma tarefa aberta, a
+sequência de revisão de uma produção e as oportunidades de
+exploração no ambiente social descrevem alvos distintos no
+modelo de Amabile.
+
+As fichas conservam realização, intenção, oportunidade e efeito
+percebido em campos descritivos. A fundação sintética confirma
+509 indicadores candidatos, 488 elementos com indicador direto e
+254 com atividade. A fila ganha sete vínculos candidatos que
+ainda aguardam atividade.
+[Fichas e procedência](../catalog/sources/hio-observaveis-conceituais.tsv) · [Lote versionado](../catalog/ontology-contextual-indicators-batch.json)
 
 O Atlas agrupa registros distintos por tipo, mantendo as direções
 declaradas, a revisão da ontologia e as restrições de consentimento.
