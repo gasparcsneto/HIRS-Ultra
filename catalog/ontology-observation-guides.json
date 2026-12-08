@@ -1,6 +1,6 @@
 {
-  "version": "1.11.0",
-  "ontology_release": "0.32.0",
+  "version": "1.12.0",
+  "ontology_release": "0.33.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2503,6 +2503,60 @@
       "context": "Interação de baixo risco desidentificada e voluntariamente relatada.",
       "window": "Uma troca em uma ocasião identificada.",
       "limitation": "A oportunidade, a familiaridade e o contexto podem afetar o prazer relatado."
+    },
+    "hirs38-sinal-prospectivo-do-plano": {
+      "method": "Anotação prospectiva de circunstância",
+      "context": "Plano pessoal voluntário, com uma ocasião reconhecível e de baixo risco.",
+      "window": "Antes da oportunidade prevista, com a data do registro.",
+      "limitation": "O sinal especificado deixa em aberto sua ocorrência e a ação posterior."
+    },
+    "hirs38-acao-condicional-planejada": {
+      "method": "Anotação prospectiva de ação escolhida",
+      "context": "Plano de execução em uma circunstância prevista, separada de uma intenção geral.",
+      "window": "Uma anotação anterior à oportunidade, com eventual acompanhamento identificado.",
+      "limitation": "A apresentação descreve o plano. Os campos do mesmo plano têm procedência compartilhada."
+    },
+    "hirs38-razao-continuidade-identitaria": {
+      "method": "Autorrelato de razão identitária",
+      "context": "Elemento descrito de forma geral, com duas fases aproximadas e vínculo voluntário.",
+      "window": "Uma ocasião de relato com as fases referidas.",
+      "limitation": "A motivação declarada pode depender do contexto e da memória."
+    },
+    "hirs38-razao-distintividade-identitaria": {
+      "method": "Autorrelato de motivo de distintividade",
+      "context": "Identificação descrita em termos gerais, com outros motivos opcionais.",
+      "window": "Uma ocasião de relato.",
+      "limitation": "O alcance é uma razão percebida, sem comparação representativa com outras pessoas."
+    },
+    "hirs38-razao-pertencimento-identitario": {
+      "method": "Autorrelato de razão de pertencimento",
+      "context": "Identificação voluntária desidentificada, em situação de baixo risco.",
+      "window": "Uma ocasião de relato.",
+      "limitation": "A razão declarada deixa em aberto a participação e a experiência de inclusão."
+    },
+    "hirs38-contraste-saliencia-mesma-tarefa": {
+      "method": "Comparação descritiva do contexto de duas ocasiões",
+      "context": "A mesma tarefa em condições comparáveis, com relevância emocional ou motivacional declarada.",
+      "window": "Duas ocasiões delimitadas, com indicação se o registro foi prospectivo.",
+      "limitation": "Mudanças de contexto e relevância percebida não estabelecem mudança da capacidade executiva."
+    },
+    "hirs38-expressao-emocional-ato-proprio": {
+      "method": "Relato de expressão observável própria",
+      "context": "Emoção sentida e ato próprio em episódio cotidiano de baixo risco.",
+      "window": "Uma ocasião próxima ao registro.",
+      "limitation": "O relato descreve um ato e preserva a reação alheia como desconhecida quando ela não foi relatada."
+    },
+    "hirs38-amparo-emocional-necessidade-declarada": {
+      "method": "Relato de necessidade percebida de amparo",
+      "context": "Situação voluntária desidentificada com distinção entre necessidade, pedido e apoio recebido.",
+      "window": "Uma situação delimitada.",
+      "limitation": "A necessidade relatada depende da ocasião, compreensão e disponibilidade de apoio percebida."
+    },
+    "hirs38-cuidado-consigo-apos-dificuldade": {
+      "method": "Relato descritivo de um ato de cuidado próprio",
+      "context": "Dificuldade cotidiana de baixo risco descrita voluntariamente em termos gerais.",
+      "window": "Uma ocasião após a dificuldade.",
+      "limitation": "O relato cobre o ato e a perspectiva declarada daquela ocasião."
     }
   }
 }

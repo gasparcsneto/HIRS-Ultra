@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.32.0",
+  "ontology_release": "0.33.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1259,6 +1259,15 @@
     "hirs37-prazer-troca-social-episodio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs37-reformulacao-para-destinatario": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs37-relacao-gramatical-enunciado": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-acao-condicional-planejada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-amparo-emocional-necessidade-declarada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-contraste-saliencia-mesma-tarefa": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-cuidado-consigo-apos-dificuldade": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-expressao-emocional-ato-proprio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-razao-continuidade-identitaria": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-razao-distintividade-identitaria": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-razao-pertencimento-identitario": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs38-sinal-prospectivo-do-plano": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

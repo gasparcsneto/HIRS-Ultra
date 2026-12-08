@@ -521,6 +521,26 @@ A aplicação de instrumentos permanece sujeita à revisão científica e
 de direitos. Os registros acrescentados têm status de candidato.
 [Fichas conceituais](../catalog/sources/hio-taxonomias-principais.tsv) · [Lote versionado](../catalog/ontology-primary-taxonomy-batch.json)
 
+## Observáveis de planos, motivos e contexto
+
+O Atlas 0.33.0 documenta nove indicadores candidatos. No plano
+contingente, o sinal e a ação escolhida são campos complementares
+registrados antes da oportunidade. Registros retrospectivos e ações
+realizadas exigem identificação própria. Os dois campos do mesmo
+plano compartilham a origem da evidência.
+
+Os motivos de continuidade, distintividade e pertencimento descrevem
+razões voluntariamente declaradas para sustentar um elemento identitário.
+O indicador de saliência compara a mesma tarefa em duas ocasiões e
+documenta uma diferença contextual percebida. Cada ficha identifica
+método, ocasião, janela e informação ausente.
+
+As fichas complementares descrevem um ato próprio de expressão
+emocional, a necessidade de amparo e um ato de cuidado consigo.
+Pedido, recebimento e oferta de amparo ficam em campos separados.
+A interpretação se limita à ocasião e ao conteúdo voluntário registrado.
+[Observáveis e fontes](../catalog/sources/hio-observaveis-planos-contextos.tsv) · [Lote versionado](../catalog/ontology-plans-and-context-batch.json)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

@@ -49,7 +49,8 @@ class CatalogTest(unittest.TestCase):
         for name, sheet in (("direct-indicators", "hio-indicadores-situados"),
                             ("expanded-coverage", "hio-cobertura-ampliada"),
                             ("contextual-indicators", "hio-observaveis-conceituais"),
-                            ("undercovered-operational", "hio-observaveis-macrodominios")):
+                            ("undercovered-operational", "hio-observaveis-macrodominios"),
+                            ("plans-and-context", "hio-observaveis-planos-contextos")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -80,6 +81,16 @@ class CatalogTest(unittest.TestCase):
             item = guides[node["id"]]
             self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
         self.assertIn("oral", guides["hirs37-parafrase-mensagem-oral"]["method"])
+        contextual = read("catalog/ontology-plans-and-context-batch.json")
+        self.assertEqual({relation["to"]["id"] for relation in contextual["relations"]}, {
+            "gollwitzer-ocasiao-antecipada", "gollwitzer-resposta-planejada",
+            "vignoles-continuidade-identitaria", "vignoles-distintividade-identitaria",
+            "vignoles-pertencimento-identitario", "zelazo-contexto-saliente",
+            "sapa-expressividade-emocional", "hexaco-faceta-apoio-emocional", "neff-gentileza-consigo",
+        })
+        for node in contextual["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
 
     def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
         protocols = read("catalog/hmaa-protocols.json")["activities"]

@@ -337,3 +337,10 @@ candidatas com curadoria de planejamento, identidade, temperamento
 e contexto executivo. A próxima etapa prioriza observáveis diretamente
 ligados a características com procedência e contexto de coleta definidos.
 [Curadoria e limites](confiabilidade-multimetodo.md#curadoria-de-planejamento-identidade-temperamento-e-contexto-executivo)
+
+O Atlas 0.33.0 registra 525 indicadores candidatos e 504 elementos
+com vínculo direto. As fichas delimitam campos prospectivos de um
+plano, motivos identitários e diferenças contextuais percebidas.
+Os protocolos seguintes devem preservar a procedência compartilhada
+quando os campos vierem do mesmo episódio.
+[Observáveis de planos e contexto](confiabilidade-multimetodo.md#observáveis-de-planos-motivos-e-contexto)

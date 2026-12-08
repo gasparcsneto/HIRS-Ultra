@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.32.0",
+  "release": "0.33.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -23019,6 +23019,123 @@
       "source_ids": [
         "zelazo-carlson-contextos-executivos-2012"
       ]
+    },
+    {
+      "id": "hirs38-sinal-prospectivo-do-plano",
+      "kind": "indicador",
+      "label": "Sinal do plano registrado antes da ocasião",
+      "definition": "Circunstância especificada pela pessoa antes da oportunidade prevista para executar a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Registrar o sinal, o critério para reconhecê-lo e a janela prevista com a data da anotação. Marcar se o sinal foi descrito retrospectivamente ou se a informação falta. A ocorrência do sinal e a resposta posterior têm registros próprios."
+    },
+    {
+      "id": "hirs38-acao-condicional-planejada",
+      "kind": "indicador",
+      "label": "Ação condicional registrada antes do sinal",
+      "definition": "Ação concreta previamente selecionada para o caso de ocorrer a circunstância especificada no plano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Registrar sinal, ação específica e data anterior à ocasião. Quando houver acompanhamento, guardar ação ocorrida, oportunidade ausente ou informação indisponível separadamente. O plano mostra uma escolha prospectiva e deixa a execução em aberto."
+    },
+    {
+      "id": "hirs38-razao-continuidade-identitaria",
+      "kind": "indicador",
+      "label": "Razão declarada de continuidade de um elemento identitário",
+      "definition": "Razão pela qual a pessoa deseja manter um elemento da própria identidade por perceber nele uma ligação entre duas fases.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Identificar o elemento em termos gerais, duas fases e a razão de continuidade declarada na ocasião. Registrar fases ou razão faltantes. Separar esse motivo da continuidade observada na estrutura de um relato."
+    },
+    {
+      "id": "hirs38-razao-distintividade-identitaria",
+      "kind": "indicador",
+      "label": "Razão declarada de distintividade identitária",
+      "definition": "Razão pela qual a pessoa dá importância a um elemento de identidade por perceber nele uma forma de se diferenciar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Registrar o elemento e a razão em uma ocasião voluntária e de baixo risco. Marcar coexistência de outras razões ou informação ausente. A distinção declarada descreve o motivo e deixa indeterminada a singularidade objetiva."
+    },
+    {
+      "id": "hirs38-razao-pertencimento-identitario",
+      "kind": "indicador",
+      "label": "Razão de pertencimento declarada para sustentar uma identificação",
+      "definition": "Razão ligada à possibilidade de inclusão que a pessoa declara ao explicar por que considera importante uma identificação própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Guardar a identificação em termos gerais, a razão declarada e a ocasião. Preservar o anonimato e registrar a ausência de informação. Separar esse motivo da participação ocorrida ou da inclusão percebida no episódio."
+    },
+    {
+      "id": "hirs38-contraste-saliencia-mesma-tarefa",
+      "kind": "indicador",
+      "label": "Contraste de saliência percebida na mesma tarefa",
+      "definition": "Diferença de importância emocional ou motivacional relatada para a mesma tarefa em duas ocasiões comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ],
+      "operationalization": "Descrever a tarefa, duas ocasiões e a importância declarada em cada uma antes da execução, quando possível. Distinguir condições comparáveis, registro retrospectivo e ocasião ausente. Limitar a interpretação ao contexto declarado."
+    },
+    {
+      "id": "hirs38-expressao-emocional-ato-proprio",
+      "kind": "indicador",
+      "label": "Ato próprio relatado de expressão emocional",
+      "definition": "Palavra ou ação própria que a pessoa descreve como uma expressão da emoção que sentiu naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Separar emoção sentida, ato realizado e reação alheia desconhecida. Registrar a ocasião sem guardar imagem, voz, falas de terceiros ou informação identificável. O relato preserva a possibilidade de ausência de expressão ou de informação."
+    },
+    {
+      "id": "hirs38-amparo-emocional-necessidade-declarada",
+      "kind": "indicador",
+      "label": "Necessidade declarada de amparo emocional em uma ocasião",
+      "definition": "Necessidade de amparo que a pessoa identifica em sua própria experiência durante uma situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Registrar a ocasião, a necessidade percebida e, em campo separado, eventual pedido de amparo. Marcar dados ausentes e manter o apoio recebido ou oferecido em registro próprio. Preservar o anonimato de outras pessoas."
+    },
+    {
+      "id": "hirs38-cuidado-consigo-apos-dificuldade",
+      "kind": "indicador",
+      "label": "Ato de cuidado consigo relatado após uma dificuldade",
+      "definition": "Ação ou formulação de apoio consigo que a pessoa relata ter adotado após uma dificuldade cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ],
+      "operationalization": "Registrar a dificuldade em termos gerais, ocasião e ato realizado ou frase dirigida a si. Separar intenção de cuidar, ato de cuidado e informação indisponível. A interpretação se limita ao episódio relatado."
     }
   ],
   "relations": [
@@ -50822,6 +50939,132 @@
       "predicate": "parte_de",
       "source_ids": [
         "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-sinal-prospectivo-do-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-ocasiao-antecipada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-acao-condicional-planejada",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-resposta-planejada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-razao-continuidade-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-continuidade-identitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-razao-distintividade-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-distintividade-identitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-razao-pertencimento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-pertencimento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-contraste-saliencia-mesma-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "zelazo-contexto-saliente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-expressao-emocional-ato-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-expressividade-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-amparo-emocional-necessidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-apoio-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs38-cuidado-consigo-apos-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-gentileza-consigo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
       ]
     }
   ],
