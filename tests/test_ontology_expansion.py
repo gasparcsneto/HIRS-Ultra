@@ -12,9 +12,8 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
-    def multimethod_release(self, catalog):
+    def atlas_release(self, catalog, target):
         published = review.load(catalog / "ontology.json")
-        target = review.load(catalog / "ontology-multimethod-batch.json")["release"]
         extensions = {
             batch["release"]: batch
             for batch in map(review.load, catalog.glob("ontology-*-batch.json"))
@@ -28,7 +27,8 @@ class OntologyExpansionTest(unittest.TestCase):
         return published
 
     def multimethod_base(self, catalog):
-        return preceding(self.multimethod_release(catalog), review.load(catalog / "ontology-multimethod-batch.json"))
+        batch = review.load(catalog / "ontology-multimethod-batch.json")
+        return preceding(self.atlas_release(catalog, batch["release"]), batch)
 
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
@@ -210,8 +210,8 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
-        published = self.multimethod_release(catalog)
         batch = review.load(catalog / "ontology-multimethod-batch.json")
+        published = self.atlas_release(catalog, batch["release"])
         sheet = catalog / "sources/hio-multimetodo.tsv"
         self.assertEqual(classes.batch(current, sheet,
                          review.load(catalog / "sources/hio-multimetodo-fontes.json"), published["release"]), batch)
@@ -219,11 +219,26 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(current, published)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
+        taxonomy = review.load(catalog / "ontology-documented-taxonomies-batch.json")
+        taxonomy_release = self.atlas_release(catalog, taxonomy["release"])
+        taxonomy_base = preceding(taxonomy_release, taxonomy)
+        taxonomy_sheet = catalog / "sources/hio-taxonomias-documentadas.tsv"
+        taxonomy_sources = review.load(catalog / "sources/hio-taxonomias-documentadas-fontes.json")
+        self.assertEqual(classes.batch(taxonomy_base, taxonomy_sheet, taxonomy_sources, taxonomy_release["release"]),
+                         taxonomy)
+        self.assertEqual(review.expand_batch(taxonomy_base, taxonomy), taxonomy_release)
+        review.assess(taxonomy_base, taxonomy_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in taxonomy["nodes"]), 5)
+        self.assertTrue(all(n["status"] == "candidato" and n["kind"] != "indicador" for n in taxonomy["nodes"]))
+        self.assertEqual(len([edge for edge in taxonomy["relations"] if edge["predicate"] == "sobrepoe"]), 3)
+        mapping.update(classes.overrides(taxonomy_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
-                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca"}
+                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca",
+                    "occ-eventos":"agrupamento", "ryff-proposito-vida":"faceta",
+                    "amabile-ambiente-social":"contexto"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):

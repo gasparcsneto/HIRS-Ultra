@@ -340,6 +340,34 @@ de observação. A integração de novas atividades depende de desenho,
 consentimento e verificação próprios.
 [Fichas e procedência](../catalog/sources/hio-cobertura-ampliada.tsv) · [Lote versionado](../catalog/ontology-expanded-coverage-batch.json)
 
+### Taxonomias documentadas do Atlas 0.28.0
+
+O lote acrescenta cinco subdomínios e dez facetas candidatas. As
+três classes do OCC classificam reações com foco em eventos,
+ações de agentes ou objetos. A curadoria usa a divisão publicada
+no resumo da editora. [Ortony, Clore e Collins](https://doi.org/10.1017/CBO9780511571299)
+
+O bem-estar eudaimônico inclui as seis dimensões descritas por
+Ryff. Propósito registra finalidade e direção, enquanto a
+característica de Steger registra significado percebido. A
+autonomia de Ryff descreve a adesão a convicções na condução da
+vida. A autonomia da SDT se refere ao endosso da ação. Os vínculos
+entre esses conceitos registram sobreposição candidata.
+[Ryff, 2014](https://doi.org/10.1159/000353263)
+
+O modelo de Amabile registra recursos do domínio, processos
+criativos, motivação intrínseca situada e ambiente social. A
+classificação transversal trata o ambiente como contexto. A
+ligação da motivação em tarefa criativa com a regulação intrínseca
+da SDT conserva as duas fontes. [Amabile, 2012](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)
+
+A fundação sintética confirma 228 subdomínios e 1.066 características
+candidatas, com 502 indicadores, 481 elementos com indicador direto
+e 252 com atividade. As fichas preservam a distinção entre classes,
+contextos, facetas e sobreposições. A curadoria instrumental
+continua vinculada à edição e à finalidade de cada instrumento.
+[Fichas de curadoria](../catalog/sources/hio-taxonomias-documentadas.tsv) · [Lote versionado](../catalog/ontology-documented-taxonomies-batch.json)
+
 O Atlas agrupa registros distintos por tipo, mantendo as direções
 declaradas, a revisão da ontologia e as restrições de consentimento.
 Uma modalidade repetida torna visível a possibilidade de origem

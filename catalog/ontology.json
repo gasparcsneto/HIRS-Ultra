@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.27.0",
+  "release": "0.28.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -22309,6 +22309,186 @@
         "rauthmann-diamonds-2014"
       ],
       "operationalization": "Delimitar episódio não sensível e anotar a condição concreta, sua presença, ausência ou falta de observação. Separar obstáculo percebido de resposta emocional."
+    },
+    {
+      "id": "occ-eventos",
+      "kind": "subdominio",
+      "label": "Reações afetivas com foco em eventos (OCC)",
+      "definition": "Família teórica em que a atenção recai sobre um evento e seus desdobramentos percebidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "id": "occ-acoes-agentes",
+      "kind": "subdominio",
+      "label": "Reações afetivas com foco em ações de agentes (OCC)",
+      "definition": "Família teórica em que a atenção recai sobre a conduta atribuída a um agente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "id": "occ-objetos",
+      "kind": "subdominio",
+      "label": "Reações afetivas com foco em objetos (OCC)",
+      "definition": "Família teórica em que a atenção recai sobre o objeto percebido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "id": "ryff-bem-estar-eudaimonico",
+      "kind": "subdominio",
+      "label": "Bem-estar eudaimônico no modelo de Ryff",
+      "definition": "Recorte de seis dimensões conceituais de funcionamento positivo apresentadas no modelo de bem-estar psicológico da autora.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-proposito-vida",
+      "kind": "faceta",
+      "label": "Propósito e direção de vida (Ryff)",
+      "definition": "Percepção de finalidade e direção nas próprias escolhas e metas de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-autonomia",
+      "kind": "faceta",
+      "label": "Autonomia no bem-estar eudaimônico (Ryff)",
+      "definition": "Percepção de conduzir decisões e práticas da vida de modo coerente com convicções próprias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-crescimento",
+      "kind": "faceta",
+      "label": "Crescimento pessoal (Ryff)",
+      "definition": "Percepção de desenvolver recursos e possibilidades pessoais ao longo da vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-gestao-circunstancias",
+      "kind": "faceta",
+      "label": "Gestão das circunstâncias da vida (Ryff)",
+      "definition": "Percepção de gerir as condições da vida cotidiana e aproveitar oportunidades do ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-relacoes-positivas",
+      "kind": "faceta",
+      "label": "Relações interpessoais positivas (Ryff)",
+      "definition": "Percepção de dispor de vínculos significativos com proximidade e cuidado recíproco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "ryff-autoaceitacao",
+      "kind": "faceta",
+      "label": "Autoaceitação (Ryff)",
+      "definition": "Reconhecimento e aceitação de aspectos pessoais e experiências anteriores, com percepção das próprias limitações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "id": "amabile-componentes",
+      "kind": "subdominio",
+      "label": "Componentes da produção criativa no modelo de Amabile",
+      "definition": "Recorte teórico das condições individuais e do ambiente relacionadas à produção criativa em uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-recursos-dominio",
+      "kind": "faceta",
+      "label": "Recursos relevantes do domínio na produção criativa",
+      "definition": "Conhecimentos e habilidades pertinentes ao campo em que é realizada a tarefa criativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-processos-criativos",
+      "kind": "faceta",
+      "label": "Processos relevantes para a produção criativa",
+      "definition": "Modos de explorar possibilidades, reorganizar informação e desenvolver soluções em uma tarefa aberta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-interesse-tarefa",
+      "kind": "faceta",
+      "label": "Motivação intrínseca para uma tarefa criativa",
+      "definition": "Interesse, prazer ou desafio pessoal que favorece envolver-se com a tarefa por suas próprias qualidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-ambiente-social",
+      "kind": "faceta",
+      "label": "Ambiente social da produção criativa",
+      "definition": "Condições externas da situação de trabalho que favorecem ou dificultam a exploração de novas possibilidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
     }
   ],
   "relations": [
@@ -49151,6 +49331,261 @@
       "source_ids": [
         "rauthmann-diamonds-2014"
       ]
+    },
+    {
+      "from": {
+        "id": "occ-eventos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "occ-acoes-agentes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "occ-objetos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ortony-clore-collins-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-proposito-vida",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-proposito-vida",
+        "version": 1
+      },
+      "to": {
+        "id": "sentido-presenca",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014",
+        "steger-sentido-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-autonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-autonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-autonomia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-crescimento",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-gestao-circunstancias",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-relacoes-positivas",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "ryff-autoaceitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-bem-estar-eudaimonico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-componentes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-recursos-dominio",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-processos-criativos",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-interesse-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-interesse-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-intrinseca",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-ambiente-social",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
     }
   ],
   "sources": [
@@ -49801,6 +50236,24 @@
       "citation": "Rahim (1983). A measure of styles of handling interpersonal conflict.",
       "locator": "https://doi.org/10.2307/255985",
       "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "ortony-clore-collins-1988",
+      "citation": "Ortony A, Clore GL, Collins A (1988). The Cognitive Structure of Emotions. Cambridge University Press.",
+      "locator": "https://doi.org/10.1017/CBO9780511571299",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "ryff-bem-estar-revisao-2014",
+      "citation": "Ryff CD (2014). Psychological well-being revisited: advances in the science and practice of eudaimonia. Psychotherapy and Psychosomatics, 83(1), 10–28.",
+      "locator": "https://doi.org/10.1159/000353263",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "amabile-criatividade-componentes-2012",
+      "citation": "Amabile TM (2012). Componential Theory of Creativity. Harvard Business School Working Paper 12-096.",
+      "locator": "https://www.hbs.edu/ris/Publication%20Files/12-096.pdf",
+      "accessed_on": "2026-12-08"
     }
   ]
 }

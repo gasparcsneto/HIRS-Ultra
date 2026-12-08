@@ -277,3 +277,10 @@ a correspondência da pista de um aviso temporal. O resultado
 descreve a execução no navegador. A expansão dos subdomínios
 continua com fontes primárias conferidas.
 [Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)
+
+O Atlas 0.28.0 chega a 228 subdomínios e 1.066 características
+candidatas com curadoria de afetividade, bem-estar e criatividade.
+A expansão mantém sobreposições entre teorias explicitamente ligadas
+às fontes. A próxima etapa prioriza novos experimentos autorais e
+vínculos de observação para características ainda sem indicador direto.
+[Taxonomias documentadas](confiabilidade-multimetodo.md#taxonomias-documentadas-do-atlas-0280)
