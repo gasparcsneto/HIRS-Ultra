@@ -358,3 +358,10 @@ autoconceito, regulação emocional, decisão, afetividade e comportamento
 cotidiano. A etapa seguinte seleciona observáveis com unidade, janela e
 condições explícitas, com revisão de redundância em cada macrodomínio.
 [Curadoria conceitual](confiabilidade-multimetodo.md#curadoria-de-motivação-autoconceito-afeto-e-lapsos-cotidianos)
+
+O Atlas 0.35.0 registra 542 indicadores candidatos e 521 elementos com
+indicador direto. A nova camada distingue contexto, janela, origem e o que
+cada relato pode sustentar. A próxima seleção de roteiros considera a
+reutilização de atividades existentes, as lacunas por macrodomínio e a
+dependência de campos derivados da mesma ocasião.
+[Fichas e limites](confiabilidade-multimetodo.md#observáveis-de-afeto-metas-e-lapsos-cotidianos)

@@ -50,7 +50,8 @@ class CatalogTest(unittest.TestCase):
                             ("expanded-coverage", "hio-cobertura-ampliada"),
                             ("contextual-indicators", "hio-observaveis-conceituais"),
                             ("undercovered-operational", "hio-observaveis-macrodominios"),
-                            ("plans-and-context", "hio-observaveis-planos-contextos")):
+                            ("plans-and-context", "hio-observaveis-planos-contextos"),
+                            ("affect-goals-observation", "hio-indicadores-afeto-metas")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -89,6 +90,15 @@ class CatalogTest(unittest.TestCase):
             "sapa-expressividade-emocional", "hexaco-faceta-apoio-emocional", "neff-gentileza-consigo",
         })
         for node in contextual["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        affect = read("catalog/ontology-affect-goals-observation-batch.json")
+        self.assertEqual(len(affect["nodes"]), 17)
+        goal_links = [edge for edge in affect["relations"] if edge["to"]["id"].startswith("elliot-")]
+        self.assertEqual([(edge["from"]["id"], edge["to"]["id"]) for edge in goal_links], [
+            ("hirs39-meta-criterio-direcao", "elliot-metas-realizacao"),
+        ])
+        for node in affect["nodes"]:
             item = guides[node["id"]]
             self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
 

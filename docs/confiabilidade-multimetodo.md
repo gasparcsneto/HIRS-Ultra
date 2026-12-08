@@ -622,6 +622,28 @@ sobreposição com as categorias MFQ-2. IRI, MPQ-BF e o detalhamento do modelo
 de Scherer aguardam fontes que delimitem os conceitos ou suas relações.
 [Fichas do Atlas](../catalog/sources/hio-taxonomias-tracos-motivacao.tsv) · [Referências e edições](../catalog/sources/hio-taxonomias-tracos-motivacao-fontes.json)
 
+## Observáveis de afeto, metas e lapsos cotidianos
+
+O Atlas 0.35.0 acrescenta 17 vínculos candidatos com ocasião, método,
+janela e limitações. As razões de realização e de segurança podem coexistir
+na mesma coleta. O padrão de referência e a direção de uma meta permanecem
+campos de um único observável. As fichas separam atenção à experiência
+interna, atenção ao eu público e ansiedade identificada pela pessoa.
+
+Na investigação emocional, a percepção inicial, a compreensão relatada da
+emoção, a intenção de ajuste, a tentativa e a mudança percebida têm papéis
+distintos. Nas escolhas cotidianas, a confiança informada fica vinculada ao
+momento do relato. A acurácia exige evidência sobre o resultado.
+Registros afetivos positivos e negativos podem compartilhar uma janela e
+origem. A aplicação do PANAS tem dossiê e requisitos próprios.
+
+Para cada lapso percebido, a ficha registra a forma de detecção e uma
+possível lacuna de informação. Múltiplos registros do mesmo episódio
+mantêm a origem compartilhada. Causa, persistência e habilidade geral
+permanecem em aberto. A seleção de futuras atividades exige finalidade
+distinta, consentimento e contexto compatível com o que a ficha descreve.
+[Fichas de aquisição](../catalog/sources/hio-indicadores-afeto-metas.tsv) · [Janela e método no Atlas](../catalog/ontology-observation-guides.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um

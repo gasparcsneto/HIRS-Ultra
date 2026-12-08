@@ -1,6 +1,6 @@
 {
-  "version": "1.12.0",
-  "ontology_release": "0.34.0",
+  "version": "1.13.0",
+  "ontology_release": "0.35.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2557,6 +2557,108 @@
       "context": "Dificuldade cotidiana de baixo risco descrita voluntariamente em termos gerais.",
       "window": "Uma ocasião após a dificuldade.",
       "limitation": "O relato cobre o ato e a perspectiva declarada daquela ocasião."
+    },
+    "hirs39-promocao-razao-declarada": {
+      "method": "Relato prospectivo de finalidade",
+      "context": "Ação de baixo risco ainda por executar.",
+      "window": "Entre a escolha da ação e sua oportunidade.",
+      "limitation": "O motivo declarado depende da ocasião e não estabelece orientação estável."
+    },
+    "hirs39-prevencao-razao-declarada": {
+      "method": "Relato prospectivo de finalidade",
+      "context": "Uma ação de baixo risco e uma condição que a pessoa pretende proteger.",
+      "window": "Antes da oportunidade de realizar a ação.",
+      "limitation": "Preservar a distinção entre intenção, responsabilidade declarada e resultado realizado."
+    },
+    "hirs39-meta-criterio-direcao": {
+      "method": "Entrevista breve de meta declarada",
+      "context": "Uma tarefa familiar com finalidade de realização reconhecível.",
+      "window": "Antes de uma atividade ou logo após relembrar a meta, com a procedência marcada.",
+      "limitation": "O registro descreve a meta. Habilidade, desempenho e orientação em outras situações permanecem em aberto."
+    },
+    "hirs39-autofoco-interno-ocasiao": {
+      "method": "Relato de atenção autodirigida",
+      "context": "Ocasião cotidiana escolhida pelo participante.",
+      "window": "Ocasião única, com indicação de quando o foco foi percebido.",
+      "limitation": "O desenho conserva a origem do relato e deixa em aberto uma disposição geral."
+    },
+    "hirs39-autofoco-publico-ocasiao": {
+      "method": "Relato de atenção autodirigida",
+      "context": "Situação social comum, descrita sem nomes, imagens ou voz.",
+      "window": "Uma ocasião e o momento do registro.",
+      "limitation": "A atenção ao eu público descreve a perspectiva do participante."
+    },
+    "hirs39-ansiedade-percebida-social": {
+      "method": "Relato da própria experiência em contexto",
+      "context": "Ocasião não clínica escolhida voluntariamente.",
+      "window": "Uma única situação e referência temporal da recordação.",
+      "limitation": "O relato distingue ansiedade identificada e desconforto indiferenciado. Frequência, gravidade clínica e diagnóstico exigem avaliação apropriada."
+    },
+    "hirs39-emocao-distincao-relatada": {
+      "method": "Relato interpretativo da emoção própria",
+      "context": "Episódio cotidiano escolhido sem obrigação de expor fatos íntimos.",
+      "window": "Uma ocasião, com descrição prospectiva ou retrospectiva identificável.",
+      "limitation": "O registro descreve a explicação relatada. A emoção sentida e sua causa ficam abertas a outras formas de investigação."
+    },
+    "hirs39-emocao-aceitacao-episodio": {
+      "method": "Autorrelato de resposta à emoção",
+      "context": "Experiência emocional de baixo risco escolhida pelo participante.",
+      "window": "Uma ocasião após a percepção da emoção.",
+      "limitation": "Admitir uma emoção e aceitar um acontecimento têm alvos distintos."
+    },
+    "hirs39-resposta-emocional-ajuste": {
+      "method": "Relato estruturado de tentativa de ajuste",
+      "context": "Um episódio voluntário, com a forma de resposta descrita em termos comuns.",
+      "window": "Uma ocasião com momentos de antes e depois, se disponíveis.",
+      "limitation": "A intenção, a tentativa e o efeito percebido são campos descritivos. A estratégia aplicada e a causa do efeito requerem evidência própria."
+    },
+    "hirs39-acao-pretendida-emocao": {
+      "method": "Registro descritivo da ação",
+      "context": "Atividade cotidiana segura e uma emoção percebida na ocasião.",
+      "window": "Da intenção para a ação, se ambas puderem ser recuperadas.",
+      "limitation": "O relato pode envolver restrições do ambiente. Capacidade estável e influência da emoção ficam em aberto."
+    },
+    "hirs39-esforco-analitico-escolhido": {
+      "method": "Relato breve de preferência na escolha",
+      "context": "Uma escolha cotidiana com oportunidade de deliberar.",
+      "window": "Antes da escolha ou recordação temporalmente situada.",
+      "limitation": "A preferência informada deixa em aberto acurácia e capacidade de raciocínio."
+    },
+    "hirs39-confianca-impressao-inicial": {
+      "method": "Relato de confiança situada",
+      "context": "Escolha sem consequências graves, com ausência de confirmação quando o registro for prospectivo.",
+      "window": "Antes de checagem ou com ordem temporal desconhecida explicitada.",
+      "limitation": "A confiança declarada e a acurácia são alvos distintos. A acurácia exige observação do resultado."
+    },
+    "hirs39-afeto-positivo-janela": {
+      "method": "Registro afetivo descritivo",
+      "context": "Atividade habitual e janela voluntariamente escolhida.",
+      "window": "Começo e fim de intervalo definidos antes da análise.",
+      "limitation": "Registro autoral do afeto descrito. A comparação entre janelas exige revisão de comparabilidade."
+    },
+    "hirs39-afeto-negativo-janela": {
+      "method": "Registro afetivo descritivo",
+      "context": "Atividade habitual e janela voluntariamente escolhida.",
+      "window": "Começo e fim de intervalo definidos antes da análise.",
+      "limitation": "Registro autoral do afeto descrito. A mesma janela pode conter afetos positivos e negativos com procedência comum."
+    },
+    "hirs39-lapso-percepcao-notado": {
+      "method": "Registro de incidente autorreferido",
+      "context": "Ocorrência cotidiana de baixo risco, sem reprodução de imagens identificáveis.",
+      "window": "Da oportunidade de perceber à observação da divergência.",
+      "limitation": "A ocorrência é percebida pela pessoa. Sensibilidade e causa do lapso exigem medidas próprias."
+    },
+    "hirs39-lapso-recuperacao-notado": {
+      "method": "Registro de incidente autorreferido",
+      "context": "Informação cotidiana sem identificação de pessoas ou conteúdo confidencial.",
+      "window": "Da tentativa de recuperação ao eventual reencontro ou confirmação.",
+      "limitation": "A disponibilidade de uma informação na ocasião depende do contexto. Retenção e capacidade exigem outras condições de observação."
+    },
+    "hirs39-lapso-execucao-notado": {
+      "method": "Registro de incidente autorreferido",
+      "context": "Atividade habitual e ação de baixo risco.",
+      "window": "Da intenção inicial até a percepção do desvio.",
+      "limitation": "Os relatos do mesmo episódio podem ter uma origem comum. A causa do desvio permanece indeterminada."
     }
   }
 }

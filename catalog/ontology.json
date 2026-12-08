@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.34.0",
+  "release": "0.35.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -23472,6 +23472,227 @@
       "source_ids": [
         "broadbent-falhas-relatadas-1982"
       ]
+    },
+    {
+      "id": "hirs39-promocao-razao-declarada",
+      "kind": "indicador",
+      "label": "Razão ligada a uma aspiração antes de agir",
+      "definition": "Aspiração que a pessoa declara como razão de uma ação pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ],
+      "operationalization": "Registrar ação pretendida, razão em termos próprios e ocasião. Marcar aspiração ausente ou desconhecida. Preservar eventual motivo de prevenção como parte da mesma origem."
+    },
+    {
+      "id": "hirs39-prevencao-razao-declarada",
+      "kind": "indicador",
+      "label": "Razão ligada a preservar uma condição ou responsabilidade",
+      "definition": "Condição de segurança ou responsabilidade declarada como razão de uma ação pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ],
+      "operationalization": "Registrar ação, condição ou responsabilidade em termos próprios e ocasião. Marcar motivo ausente ou desconhecido. Guardar outras razões como provenientes da mesma coleta."
+    },
+    {
+      "id": "hirs39-meta-criterio-direcao",
+      "kind": "indicador",
+      "label": "Padrão de referência e direção de uma meta declarada",
+      "definition": "Padrão de domínio ou comparação e resultado procurado ou evitado em uma meta situada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ],
+      "operationalization": "Registrar a meta em palavras próprias e perguntar qual referência importa e o que busca atingir ou evitar. Permitir referência mista, direção indeterminada ou nenhuma meta. Guardar os campos na mesma ocasião."
+    },
+    {
+      "id": "hirs39-autofoco-interno-ocasiao",
+      "kind": "indicador",
+      "label": "Atenção relatada a um aspecto interno em uma ocasião",
+      "definition": "Aspecto da própria experiência interna ao qual a pessoa relata ter prestado atenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ],
+      "operationalization": "Registrar circunstância em termos gerais e foco interno relatado. Distinguir atenção percebida na ocasião de uma interpretação formulada mais tarde. Aceitar ausência de lembrança."
+    },
+    {
+      "id": "hirs39-autofoco-publico-ocasiao",
+      "kind": "indicador",
+      "label": "Atenção relatada ao modo como se apresentava em público",
+      "definition": "Aspecto publicamente perceptível de si ao qual a pessoa relata ter prestado atenção em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ],
+      "operationalization": "Anotar a ocasião e o aspecto percebido em termos gerais. Separar percepção da própria apresentação e reação de terceiros desconhecida. Registrar recusa ou ausência de informação."
+    },
+    {
+      "id": "hirs39-ansiedade-percebida-social",
+      "kind": "indicador",
+      "label": "Ansiedade identificada pela pessoa em situação social",
+      "definition": "Experiência que a pessoa identifica como ansiedade em uma ocasião social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ],
+      "operationalization": "Registrar os termos escolhidos e o tipo geral de ocasião. Preservar a diferença entre ansiedade identificada, incômodo sem classificação, ausência declarada, desconhecimento e recusa."
+    },
+    {
+      "id": "hirs39-emocao-distincao-relatada",
+      "kind": "indicador",
+      "label": "Tentativa relatada de distinguir a própria emoção",
+      "definition": "Descrição em que a pessoa explica como entendeu ou diferenciou emoções que considerou possíveis naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ],
+      "operationalization": "Anotar a interpretação da própria emoção, outra possibilidade se surgiu e a razão usada para diferenciá-las. Marcar quando a pessoa percebeu ativação sem compreender a experiência."
+    },
+    {
+      "id": "hirs39-emocao-aceitacao-episodio",
+      "kind": "indicador",
+      "label": "Disposição relatada de admitir a própria emoção na ocasião",
+      "definition": "Disposição que a pessoa diz ter adotado ao reconhecer a emoção presente como parte da sua experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ],
+      "operationalization": "Distinguir perceber a emoção, admitir a experiência e concordar com o acontecimento. Aceitar relato de ambivalência, nenhuma decisão clara ou informação ausente."
+    },
+    {
+      "id": "hirs39-resposta-emocional-ajuste",
+      "kind": "indicador",
+      "label": "Ajuste relatado na resposta emocional ao longo de uma ocasião",
+      "definition": "Mudança que a pessoa relata ter procurado na própria resposta emocional durante uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ],
+      "operationalization": "Registrar o aspecto da resposta que a pessoa quis ajustar, se tentou ajustá-lo e que mudança percebeu em campos separados. Assinalar tentativa ausente, efeito desconhecido e percepção retrospectiva. Usar vínculo próprio para a estratégia empregada quando estiver documentada."
+    },
+    {
+      "id": "hirs39-acao-pretendida-emocao",
+      "kind": "indicador",
+      "label": "Ação pretendida relatada durante uma emoção",
+      "definition": "Ação que a pessoa relata ter continuado, iniciado ou adiado enquanto sentia uma emoção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ],
+      "operationalization": "Separar ação inicialmente pretendida, ação ocorrida e emoção percebida. Registrar ausência de oportunidade, decisão de adiar ou informação faltante."
+    },
+    {
+      "id": "hirs39-esforco-analitico-escolhido",
+      "kind": "indicador",
+      "label": "Preferência declarada por examinar razões numa escolha",
+      "definition": "Preferência relatada por deliberar ou examinar razões em vez de encerrar imediatamente uma escolha de baixo risco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ],
+      "operationalization": "Descrever a oportunidade, possibilidade de examinar razões e preferência declarada. Marcar quando faltaram tempo ou alternativas, e distinguir preferência e estratégia efetivamente usada."
+    },
+    {
+      "id": "hirs39-confianca-impressao-inicial",
+      "kind": "indicador",
+      "label": "Confiança declarada numa impressão inicial de decisão",
+      "definition": "Confiança expressa pela pessoa em uma impressão inicial antes de dispor de confirmação posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ],
+      "operationalization": "Anotar a escolha em termos gerais e se houve impressão imediata. Registrar confiança em palavras próprias antes do desfecho ou marcar recordação. Separar simples uso da impressão e confiança nela."
+    },
+    {
+      "id": "hirs39-afeto-positivo-janela",
+      "kind": "indicador",
+      "label": "Afeto positivo relatado em uma janela explícita",
+      "definition": "Experiência que a pessoa descreve como afeto positivo em um intervalo delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ],
+      "operationalization": "Pedir descrição espontânea em palavras próprias e janela identificável. Registrar observação ausente ou recusa. Relatos negativos da mesma janela mantêm procedência comum e campo separado."
+    },
+    {
+      "id": "hirs39-afeto-negativo-janela",
+      "kind": "indicador",
+      "label": "Afeto negativo relatado em uma janela explícita",
+      "definition": "Experiência que a pessoa descreve como afeto negativo em um intervalo delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ],
+      "operationalization": "Pedir descrição espontânea em palavras próprias e janela identificável, sem exigir conteúdo íntimo. Marcar ausência, recusa e janela incerta. Relato positivo do mesmo período permanece campo separado."
+    },
+    {
+      "id": "hirs39-lapso-percepcao-notado",
+      "kind": "indicador",
+      "label": "Lapso de percepção que a pessoa relata ter notado",
+      "definition": "Ocorrência em que a pessoa diz ter deixado de notar ou percebido de outro modo algo relevante para a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ],
+      "operationalization": "Registrar foco da ação, elemento que passou despercebido e como a divergência foi identificada. Marcar fonte ausente ou causa ambígua."
+    },
+    {
+      "id": "hirs39-lapso-recuperacao-notado",
+      "kind": "indicador",
+      "label": "Lapso de recuperação de informação relatado",
+      "definition": "Ocorrência em que a pessoa relata não ter recuperado uma informação no momento esperado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ],
+      "operationalization": "Registrar tipo geral de informação, contexto da tentativa e recuperação posterior, se observada. Marcar falta de tentativa ou dúvida sobre acesso prévio à informação."
+    },
+    {
+      "id": "hirs39-lapso-execucao-notado",
+      "kind": "indicador",
+      "label": "Desvio não pretendido de uma ação relatada",
+      "definition": "Ocorrência em que a pessoa descreve diferença reconhecida entre a ação pretendida e a que executou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ],
+      "operationalization": "Registrar ação pretendida, ação percebida e como notou o desvio. Distinguir mudança de decisão, interrupção externa e incerteza. Conservar procedência comum com outros registros derivados do mesmo episódio."
     }
   ],
   "relations": [
@@ -51881,6 +52102,244 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-promocao-razao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "higgins-focos-regulatorios-promocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-prevencao-razao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "higgins-focos-regulatorios-prevencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-meta-criterio-direcao",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-autofoco-interno-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia-privada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-autofoco-publico-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia-publica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-ansiedade-percebida-social",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia-ansiedade-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-emocao-distincao-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-compreensao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-emocao-aceitacao-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-aceitacao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-resposta-emocional-ajuste",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-modulacao-ativacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-acao-pretendida-emocao",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-acao-dirigida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-esforco-analitico-escolhido",
+        "version": 1
+      },
+      "to": {
+        "id": "epstein-modos-de-pensamento-engajamento-analitico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-confianca-impressao-inicial",
+        "version": 1
+      },
+      "to": {
+        "id": "epstein-modos-de-pensamento-confianca-intuicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-afeto-positivo-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "watson-dimensoes-afetivas-positivo-referenciado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-afeto-negativo-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "watson-dimensoes-afetivas-negativo-referenciado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-lapso-percepcao-notado",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos-percepcao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-lapso-recuperacao-notado",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs39-lapso-execucao-notado",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "broadbent-falhas-relatadas-1982"
       ]
