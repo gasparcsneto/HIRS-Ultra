@@ -591,6 +591,37 @@ característica correspondente no Atlas. Os registros descrevem a investigação
 deixam indeterminadas as pontuações psicológicas individuais.
 [Família e edições HMAA](../catalog/hmaa-guide-family.json) · [Fichas de observação](../catalog/sources/hio-observaveis-planos-contextos.tsv)
 
+## Curadoria de motivação, autoconceito, afeto e lapsos cotidianos
+
+O Atlas 0.34.0 organiza sete famílias de fontes primárias em sete
+macrodomínios. Higgins distingue autorregulação voltada a aspirações e
+realizações daquela voltada a segurança e responsabilidades. Elliot e
+McGregor cruzam domínio e desempenho comparativo com aproximação e evitação.
+Essas metas descrevem o que orienta a ação. A observação de habilidade ou
+desempenho realizado exige outro registro.
+
+Fenigstein e colegas separam atenção a aspectos privados e públicos de si e
+ansiedade social. Gratz e Roemer orientam a distinção entre percepção,
+compreensão, aceitação, modulação da resposta emocional e ação dirigida.
+São aspectos da definição apresentada no artigo. A classificação preserva
+o nível conceitual, deixando a avaliação da estrutura fatorial para um
+estudo de medida. Epstein e colegas distinguem uma disposição relatada para
+o pensamento analítico de confiança declarada na intuição. A sobreposição
+com curiosidade intelectual e estilo intuitivo tem procedência, e a
+equivalência entre medidas fica indeterminada.
+
+Os dois afetos da publicação original do PANAS são candidatos a estados
+quando a janela de relato é explícita. O Atlas mantém relatos positivos e
+negativos em campos separados e deixa a dependência entre eles para exame
+empírico. O recorte de Broadbent e colegas distingue relatos de lapsos de
+percepção, memória e ação. As categorias descrevem ocorrências. Seus vínculos
+com capacidade, déficit ou estrutura de medida requerem outras evidências.
+
+O recorte moral de Graham permanece em curadoria documental devido à
+sobreposição com as categorias MFQ-2. IRI, MPQ-BF e o detalhamento do modelo
+de Scherer aguardam fontes que delimitem os conceitos ou suas relações.
+[Fichas do Atlas](../catalog/sources/hio-taxonomias-tracos-motivacao.tsv) · [Referências e edições](../catalog/sources/hio-taxonomias-tracos-motivacao-fontes.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um

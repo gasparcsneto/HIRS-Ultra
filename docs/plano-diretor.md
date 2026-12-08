@@ -351,3 +351,10 @@ emoção por uma estrutura comum, com consentimento, fonte e finalidade
 específicos. A próxima curadoria prioriza subdomínios pouco representados
 e a revisão de vínculos diretos com definições de fontes primárias.
 [Roteiros e procedência](confiabilidade-multimetodo.md#roteiros-de-planejamento-identidade-e-contexto)
+
+O Atlas 0.34.0 reúne 242 subdomínios e 1.109 características candidatas.
+Sete fontes primárias sustentam novos recortes em motivação, metas,
+autoconceito, regulação emocional, decisão, afetividade e comportamento
+cotidiano. A etapa seguinte seleciona observáveis com unidade, janela e
+condições explícitas, com revisão de redundância em cada macrodomínio.
+[Curadoria conceitual](confiabilidade-multimetodo.md#curadoria-de-motivação-autoconceito-afeto-e-lapsos-cotidianos)

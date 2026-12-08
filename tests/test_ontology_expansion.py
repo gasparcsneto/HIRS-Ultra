@@ -267,6 +267,19 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "caps-padrao-se-entao"
                             and len(edge["source_ids"]) == 2 for edge in primary["relations"]))
         mapping.update(classes.overrides(primary_sheet))
+        social = review.load(catalog / "ontology-social-temperament-batch.json")
+        social_release = self.atlas_release(catalog, social["release"])
+        social_base = preceding(social_release, social)
+        social_sheet = catalog / "sources/hio-taxonomias-tracos-motivacao.tsv"
+        social_sources = review.load(catalog / "sources/hio-taxonomias-tracos-motivacao-fontes.json")
+        self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
+        self.assertEqual(review.expand_batch(social_base, social), social_release)
+        review.assess(social_base, social_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 7)
+        self.assertEqual(sum(n["kind"] == "faceta" for n in social["nodes"]), 21)
+        self.assertTrue(all(node["status"] == "candidato" for node in social["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
+        mapping.update(classes.overrides(social_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -274,7 +287,11 @@ class OntologyExpansionTest(unittest.TestCase):
                     "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca",
                     "occ-eventos":"agrupamento", "ryff-proposito-vida":"faceta",
                     "amabile-ambiente-social":"contexto", "gollwitzer-ocasiao-antecipada":"contexto",
-                    "zelazo-contexto-saliente":"contexto", "zelazo-contexto-relativamente-neutro":"contexto"}
+                    "zelazo-contexto-saliente":"contexto", "zelazo-contexto-relativamente-neutro":"contexto",
+                    "watson-dimensoes-afetivas-positivo-referenciado":"estado",
+                    "watson-dimensoes-afetivas-negativo-referenciado":"estado",
+                    "broadbent-lapsos-cotidianos-memoria":"comportamento",
+                    "epstein-modos-de-pensamento-confianca-intuicao":"crenca"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
