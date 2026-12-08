@@ -1,4 +1,147 @@
 {
+  "pista_espacial": {
+    "labels": [
+      "Pista e alvo do mesmo lado",
+      "Pista e alvo em lados opostos"
+    ],
+    "indicator": "hirs35-localizacao-pista-espacial",
+    "prompt": "O losango preenchido apareceu no conjunto da esquerda?",
+    "yes": "Sim, à esquerda",
+    "no": "Não, à direita",
+    "limit_ms": 3500,
+    "legend": "Orientação original por pista espacial",
+    "preview_step_ms": 800,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◆ ◇ × │ ○ ◇ ◇ ×",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "× ◇ × ○ │ ○ × ◆ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◇ ○ ○ │ ○ ◇ × ◆",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "◆ ◇ ○ × │ ○ × ◇ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◇ × ◇ │ ◇ ◆ × ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◇ ○ ◆ × │ ◇ ○ × ×",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "○ ◇ × ◆ │ × ○ ◇ ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "○ × ◇ ○ │ ◆ × ◇ ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "◇ ◇ ○ × │ × ◆ ○ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◇ ◆ ○ │ × ◇ × ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◇ ○ × ◆ │ × ◇ ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◇ ○ × │ ◆ ○ × ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◆ ◇ ○ │ ◇ ◇ × ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "× ○ × ◇ │ ◇ × ◆ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ × ◇ ○ │ × ○ ◇ ◆",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◆ ◇ ○ × │ ○ ◇ ○ ×",
+        "expected": true
+      }
+    ]
+  },
   "busca_visual": {
     "labels": [
       "Seis símbolos",

@@ -242,8 +242,8 @@ seus vínculos diretos mantêm as contagens de 450 e 429, respectivamente.
 
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 137 protocolos, dos quais 124 originais
-(108 roteiros e 16 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 138 protocolos, dos quais 125 originais
+(108 roteiros e 17 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve
@@ -276,6 +276,22 @@ depende da apresentação visual e do navegador. O protocolo descreve
 respostas na situação observada e requer consentimento próprio.
 A fundação sintética passou de 230 para 232 elementos com atividade.
 A fila com indicador direto e sem atividade passou de 316 para 315.
+[Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
+
+Na tarefa de orientação por pista espacial, uma seta precede dois
+conjuntos autorais de símbolos. O participante indica onde apareceu
+um losango preenchido. As 16 tentativas cruzam correspondência da
+pista, lado e quatro posições intragrupo. Cada uma das quatro
+combinações de correspondência e lado tem posição média de 8,5
+na série. O protocolo guarda exposição, resposta e tempos de
+software, além de omissões e confiança opcional. Usa ordem fixa
+e apresenta condições descritivas. A fonte
+`fan-atencao-2002` fundamenta a distinção conceitual entre pista
+espacial e aviso temporal. O material foi criado para esta tarefa.
+O vínculo liga `fan-orientacao` e
+`hirs35-localizacao-pista-espacial` na revisão 1 do Atlas.
+A fundação sintética confirma 252 elementos com atividade e 357
+alvos com indicador direto ainda sem atividade.
 [Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
 
 ### Indicadores candidatos do Atlas 0.26.0

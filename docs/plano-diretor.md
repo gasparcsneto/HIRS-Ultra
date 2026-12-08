@@ -270,3 +270,10 @@ atividade segue em 250 elementos. A etapa seguinte investiga tarefas
 autorais para os novos observáveis e continua a curadoria dos
 subdomínios, das características e dos vínculos diretos.
 [Cobertura ampliada](confiabilidade-multimetodo.md#cobertura-ampliada-do-atlas-0270)
+
+A tarefa autoral de orientação espacial registra respostas a um
+alvo que segue uma pista de lado. O desenho balanceado distingue
+a correspondência da pista de um aviso temporal. O resultado
+descreve a execução no navegador. A expansão dos subdomínios
+continua com fontes primárias conferidas.
+[Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)

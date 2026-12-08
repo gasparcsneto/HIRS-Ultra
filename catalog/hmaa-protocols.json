@@ -3929,6 +3929,36 @@
       }
     },
     {
+      "id": "pista_espacial",
+      "title": "Localizar um alvo após uma pista espacial",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe a seta. Ela indica um lado e pode ou não corresponder ao alvo. Em seguida indique em qual dos dois conjuntos está o losango preenchido. Se desejar, registre confiança.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atencao-redes",
+      "protocol": {
+        "atlas_node": "hirs35-localizacao-pista-espacial",
+        "purpose": "Descrever escolhas de lado após pistas correspondentes ou opostas ao alvo, em arranjos autorais.",
+        "completion": "Salvar as 16 tentativas com escolha, exposição da pista, tempo do navegador e omissões por condição.",
+        "limitation": "Os ensaios têm ordem fixa. Tamanho da tela, percepção dos símbolos, estratégia e método de entrada podem influenciar as respostas. O tempo do navegador não mede latência física ou uma rede atencional isolada.",
+        "consent": "Autorizo guardar nesta instalação cifrada a condição, a resposta, o contexto, o tempo de software, as omissões e a confiança que eu declarar nesta tarefa. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "O material autoral fixa correspondência de pista, lado e posição do alvo em cada tentativa da edição.",
+          "steps": [],
+          "experiment": "pista_espacial"
+        }
+      }
+    },
+    {
       "id": "reconhecimento_arranjos",
       "title": "Reconhecer padrões visuais originais",
       "route": "#avaliacoes-modulares",

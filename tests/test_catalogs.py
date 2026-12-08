@@ -81,11 +81,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 137)
+        self.assertEqual(len({row["id"] for row in protocols}), 138)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 108)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 42, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 43, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -204,15 +204,15 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name == "previsao_com_retorno":
+            if name in {"previsao_com_retorno", "pista_espacial"}:
                 self.assertEqual(len(trials), 16)
-                for condition, circles in enumerate((6, 2)):
+                for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
-                    self.assertEqual(sum(row["expected"] for row in group), circles)
+                    self.assertEqual(sum(row["expected"] for row in group), positives)
             elif name != "troca_regra":
                 self.assertEqual(len(trials), 8)
                 self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)
@@ -229,6 +229,12 @@ class CatalogTest(unittest.TestCase):
                     cells = trial["display"].split()
                     self.assertEqual(len(cells), (6, 12)[trial["condition"]])
                     self.assertEqual("△" in cells, trial["expected"])
+                elif name == "pista_espacial":
+                    left, right = trial["display"].split(" │ ")
+                    self.assertEqual((len(left.split()), len(right.split())), (4, 4))
+                    self.assertEqual((left + right).count("◆"), 1)
+                    self.assertEqual("◆" in left, trial["expected"])
+                    self.assertEqual(trial["preview"], [["←", "→"][trial["condition"] ^ int(not trial["expected"])]])
                 elif name == "padrao_numerico":
                     examples, proposed = trial["display"].split(" → ")
                     numbers = list(map(int, examples.split(", ")))
@@ -302,6 +308,21 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(positions, balanced)
         self.assertEqual(foil_side, balanced)
         self.assertEqual(serial_positions, {0: 18, 1: 18})
+
+    def test_spatial_cue_crosses_condition_side_and_target_position(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["pista_espacial"]
+        positions = Counter()
+        order = Counter()
+        self.assertEqual(len({trial["display"] for trial in design["trials"]}), 16)
+        for index, trial in enumerate(design["trials"], start=1):
+            condition = trial["condition"]
+            side = int(not trial["expected"])
+            groups = trial["display"].split(" │ ")
+            target_position = groups[side].split().index("◆")
+            positions[condition, side, target_position] += 1
+            order[condition, side] += index
+        self.assertEqual(positions, {(c, s, p): 1 for c in (0, 1) for s in (0, 1) for p in range(4)})
+        self.assertEqual(order, {(c, s): 34 for c in (0, 1) for s in (0, 1)})
 
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")

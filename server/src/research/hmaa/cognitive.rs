@@ -90,6 +90,7 @@ pub enum Kind {
     DeteccaoVisual,
     EstruturaVisual,
     BuscaVisual,
+    PistaEspacial,
     PadraoNumerico,
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
@@ -220,6 +221,7 @@ pub enum Block {
     DeteccaoVisual { trials: Vec<Detection> },
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
+    PistaEspacial { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
@@ -360,6 +362,7 @@ impl Block {
     fn binary(&self) -> Option<(&[Detection], &BinaryDesign, Kind)> {
         let (trials, kind) = match self {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
+            Self::PistaEspacial { trials } => (trials, Kind::PistaEspacial),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
@@ -642,6 +645,7 @@ impl Submission {
                 summary.structure = Some(conditions);
             }
             Block::BuscaVisual { .. }
+            | Block::PistaEspacial { .. }
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
@@ -813,6 +817,7 @@ mod tests {
         for (kind, code) in [
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
+            (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
             (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
         ] {
