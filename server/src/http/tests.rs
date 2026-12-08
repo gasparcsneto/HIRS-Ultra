@@ -1,4 +1,4 @@
-use std::{fs, os::unix::fs::PermissionsExt};
+use std::{fs, os::unix::fs::PermissionsExt, sync::Barrier, thread};
 
 use axum::{
     body::{Body, to_bytes},
@@ -9,7 +9,10 @@ use tempfile::TempDir;
 use tower::ServiceExt;
 
 use super::*;
-use crate::maintenance::{create_private_directory, private_test_root};
+use crate::{
+    maintenance::{create_private_directory, private_test_root},
+    storage::open_keyed_connection,
+};
 
 const HOST: &str = "127.0.0.1:3000";
 const ORIGIN: &str = "http://127.0.0.1:3000";
@@ -471,6 +474,24 @@ async fn digital_import_preserves_absence_without_treating_it_as_zero() {
     );
 }
 
+#[test]
+fn concurrent_keyed_store_startup() {
+    let root = private_test_root();
+    let start = Barrier::new(8);
+    thread::scope(|scope| {
+        for index in 0..8 {
+            let directory = root.path().join(format!("database-{index}"));
+            let start = &start;
+            scope.spawn(move || {
+                start.wait();
+                drop(Store::open(&directory, &key()).unwrap());
+                let path = directory.join("hirs.sqlite3");
+                assert_ne!(&fs::read(path).unwrap()[..16], b"SQLite format 3\0");
+            });
+        }
+    });
+}
+
 #[tokio::test]
 async fn database_upgrade_preserves_original_consent() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
@@ -485,8 +506,7 @@ async fn database_upgrade_preserves_original_consent() {
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let connection = rusqlite::Connection::open(&path).unwrap();
-    connection.pragma_update(None, "key", key()).unwrap();
+    let connection = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     connection
         .execute_batch(include_str!("../../migrations/0001_foundation.sql"))
         .unwrap();
@@ -797,8 +817,7 @@ fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let old = rusqlite::Connection::open(&path).unwrap();
-    old.pragma_update(None, "key", key()).unwrap();
+    let old = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     for migration in [
         include_str!("../../migrations/0001_foundation.sql"),
         include_str!("../../migrations/0002_digital_sources.sql"),
@@ -2403,8 +2422,7 @@ fn database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_dr
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let old = rusqlite::Connection::open(&path).unwrap();
-    old.pragma_update(None, "key", key()).unwrap();
+    let old = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     for migration in &crate::storage::MIGRATIONS[..10] {
         old.execute_batch(migration).unwrap();
     }

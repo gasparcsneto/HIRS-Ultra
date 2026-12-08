@@ -10,6 +10,7 @@ use std::{
     fs::File,
     io::{self, ErrorKind},
     path::{Path, PathBuf},
+    sync::Mutex,
 };
 
 use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior, params};
@@ -186,8 +187,7 @@ impl Store {
         }
         check_private_file(&private_open_options().read(true).open(&path)?)?;
         let flags = OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW;
-        let mut conn = Connection::open_with_flags(&path, flags)?;
-        conn.pragma_update(None, "key", key)?;
+        let mut conn = open_keyed_connection(&path, key, flags)?;
         let cipher: String = conn.pragma_query_value(None, "cipher_version", |row| row.get(0))?;
         if cipher.is_empty() {
             return Err("SQLCipher indisponível".into());
@@ -366,10 +366,24 @@ const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
 fn inspect_database(path: &Path, key: &str) -> StartupResult<i64> {
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW;
-    let conn = Connection::open_with_flags(path, flags)?;
-    conn.pragma_update(None, "key", key)?;
+    let conn = open_keyed_connection(path, key, flags)?;
     verify_integrity(&conn)?;
     verify_schema(&conn)
+}
+
+pub(crate) fn open_keyed_connection(
+    path: &Path,
+    key: &str,
+    flags: OpenFlags,
+) -> StartupResult<Connection> {
+    // SQLite can report its initialization before SQLCipher finishes its extra init.
+    static OPEN_LOCK: Mutex<()> = Mutex::new(());
+    let _guard = OPEN_LOCK
+        .lock()
+        .map_err(|_| "inicialização de conexão cifrada interrompida")?;
+    let conn = Connection::open_with_flags(path, flags)?;
+    conn.pragma_update(None, "key", key)?;
+    Ok(conn)
 }
 
 fn verify_schema(conn: &Connection) -> StartupResult<i64> {
