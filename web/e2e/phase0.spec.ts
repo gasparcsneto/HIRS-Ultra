@@ -1213,6 +1213,43 @@ test('reconhecimento visual separa os dois padrões da consulta e conserva o ras
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('pares de figura e palavra conservam as exposições e a resposta a recombinações', async ({ page, request, baseURL }) => {
+  const stimuli = JSON.parse(await readFile(new URL('../../catalog/hmaa-binary-stimuli.json', import.meta.url), 'utf8'))
+  const trials = stimuli.pares_figura_palavra.trials.slice(0, 2)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares?escopo=baddeley-sistemas&protocolo=pares_figura_palavra&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Reconhecer pares de figura e palavra/ }).click()
+  const task = page.getByRole('group', { name: 'Reconhecimento original de pares de figura e palavra' })
+  const preview = task.locator('.cognitive-cue[role=status]')
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  for (const trial of trials) {
+    await start.click()
+    await expect(preview).toHaveText(trial.preview[0])
+    await expect(preview).toHaveText(trial.preview[1])
+    await expect(task.locator('.cognitive-cue:not([role=status])')).toHaveText(trial.display)
+    await expect(preview).toHaveCount(0)
+    await task.getByRole('button', { name: trial.expected ? 'Estavam juntas' : 'Estavam separadas' }).click()
+    await task.getByRole('button', { name: 'Média', exact: true }).click()
+  }
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(task.getByText(/2 de 16 tentativas/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('pista espacial precede o alvo e o rascunho mantém a escolha original', async ({ page, request, baseURL }) => {
   const stimuli = JSON.parse(await readFile(new URL('../../catalog/hmaa-binary-stimuli.json', import.meta.url), 'utf8'))
   const { preview: [cue], display } = stimuli.pista_espacial.trials[0]

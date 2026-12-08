@@ -1465,7 +1465,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 139);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 140);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2702,6 +2702,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "reconhecimento_arranjos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
+        ("baddeley-sistemas", "pares_figura_palavra"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2735,7 +2736,9 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 });
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
-                let response = expected ^ (recognition && [1, 3].contains(&index));
+                let intentional_error = (recognition && [1, 3].contains(&index))
+                    || (kind == "pares_figura_palavra" && index == 1);
+                let response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
                     "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
@@ -2816,6 +2819,18 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 .unwrap();
             assert_eq!(trials[0]["preview_ms"], 900);
             assert_eq!(trials[1]["preview_ms"], 900);
+        }
+        if kind == "pares_figura_palavra" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["recognition"]["false_alarms"], 1);
+            assert_eq!(conditions[0]["recognition"]["hits"], 4);
+            assert_eq!(conditions[1]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["recognition"]["hits"], 3);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials[0]["preview_ms"], 1800);
+            assert_eq!(trials[1]["preview_ms"], 1800);
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
         assert_eq!(

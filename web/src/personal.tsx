@@ -180,6 +180,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   }))
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
+  const recognizedFormat = draft.block.kind === 'pares_figura_palavra' ? 'pares' : 'padrões'
   const node = design?.indicator ?? (serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
@@ -194,7 +195,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition }) => <div key={label}>
       <dt>{label}</dt>
       <dd>{recognition
-        ? `${recognition.hits} reconhecimentos corretos · ${recognition.false_alarms} falsos reconhecimentos · ${recognition.misses} padrões vistos rejeitados · ${recognition.correct_rejections} distratores rejeitados`
+        ? `${recognition.hits} reconhecimentos corretos · ${recognition.false_alarms} falsos reconhecimentos · ${recognition.misses} ${recognizedFormat} vistos rejeitados · ${recognition.correct_rejections} distratores rejeitados`
         : `${condition.correct} ${draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · ${condition.errors} divergências`}
         {' · '}{condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
     </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`

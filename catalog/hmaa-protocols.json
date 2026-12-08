@@ -3989,6 +3989,36 @@
       }
     },
     {
+      "id": "pares_figura_palavra",
+      "title": "Reconhecer pares de figura e palavra",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe em sequência dois pares, cada um com uma figura e uma palavra. Após a espera, indique se a figura e a palavra mostradas estavam juntas na apresentação. Você pode registrar a confiança.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "baddeley-sistemas",
+      "protocol": {
+        "atlas_node": "hirs35-conjuncao-temporaria-duas-modalidades",
+        "purpose": "Descrever reconhecimentos e falsas identificações de combinações de figura e palavra após um intervalo nominal.",
+        "completion": "Salvar as 16 tentativas com escolhas, condição da figura consultada, confiança opcional, marcas do navegador e omissões.",
+        "limitation": "Figuras e palavras são apresentadas visualmente. A série curta tem ordem fixa. Familiaridade, leitura e estratégia podem influenciar as contagens. A tarefa descreve esta execução.",
+        "consent": "Autorizo guardar nesta instalação cifrada minhas respostas, omissões, confiança opcional, contexto e marcas de software desta tarefa de pares. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Os pares e a sequência de exposição são materiais autorais da edição.",
+          "steps": [],
+          "experiment": "pares_figura_palavra"
+        }
+      }
+    },
+    {
       "id": "reconhecimento_arranjos",
       "title": "Reconhecer padrões visuais originais",
       "route": "#avaliacoes-modulares",

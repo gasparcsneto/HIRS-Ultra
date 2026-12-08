@@ -297,3 +297,10 @@ indicadores candidatos e 488 elementos com indicador direto.
 O próximo estudo explora o reconhecimento de pares formados
 por uma figura e uma palavra, com materiais autorais.
 [Observáveis conceituais](confiabilidade-multimetodo.md#observáveis-conceituais-do-atlas-0290)
+
+O reconhecimento de pares de figura e palavra acrescenta uma
+observação descritiva de combinações previamente expostas. O
+Atlas acompanha os 19 experimentos automatizados e mantém
+consentimento próprio por protocolo. A curadoria em escala segue
+com revisão de fontes, direitos e equivalências conceituais.
+[Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)

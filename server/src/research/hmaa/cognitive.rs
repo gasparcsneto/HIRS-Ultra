@@ -96,6 +96,7 @@ pub enum Kind {
     PadraoNumerico,
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
+    ParesFiguraPalavra,
     AtualizacaoMemoria,
     TrocaRegra,
     MonitoramentoSequencial,
@@ -228,6 +229,7 @@ pub enum Block {
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
+    ParesFiguraPalavra { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
     MonitoramentoSequencial { trials: Vec<Detection> },
@@ -370,6 +372,7 @@ impl Block {
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
+            Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
             Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
@@ -657,6 +660,7 @@ impl Submission {
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
+            | Block::ParesFiguraPalavra { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
             | Block::MonitoramentoSequencial { .. }
@@ -670,8 +674,11 @@ impl Submission {
                     .map(|label| ConditionResult {
                         label: label.clone(),
                         counts: VisualCounts::default(),
-                        recognition: (kind == Kind::ReconhecimentoArranjos)
-                            .then(DetectionCounts::default),
+                        recognition: matches!(
+                            kind,
+                            Kind::ReconhecimentoArranjos | Kind::ParesFiguraPalavra
+                        )
+                        .then(DetectionCounts::default),
                     })
                     .collect();
                 summary.trials = trials.len();
@@ -825,6 +832,7 @@ mod tests {
         for (kind, code) in [
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
+            (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
             (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AvisoTemporal, "aviso_temporal"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),

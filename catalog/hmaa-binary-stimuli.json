@@ -471,6 +471,166 @@
     "preview_step_ms": 1800,
     "legend": "Reconhecimento original de palavras"
   },
+  "pares_figura_palavra": {
+    "labels": [
+      "Consulta pela primeira figura",
+      "Consulta pela segunda figura"
+    ],
+    "indicator": "hirs35-conjuncao-temporaria-duas-modalidades",
+    "prompt": "A figura e a palavra estavam juntas?",
+    "yes": "Estavam juntas",
+    "no": "Estavam separadas",
+    "limit_ms": 3800,
+    "legend": "Reconhecimento original de pares de figura e palavra",
+    "preview_step_ms": 900,
+    "post_preview_ms": 700,
+    "trials": [
+      {
+        "condition": 1,
+        "preview": [
+          "△ · vaso",
+          "□ · mola"
+        ],
+        "display": "□ · mola",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "△ · copo",
+          "○ · jato"
+        ],
+        "display": "△ · jato",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ · cama",
+          "◇ · mapa"
+        ],
+        "display": "◇ · cama",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "○ · lago",
+          "□ · duna"
+        ],
+        "display": "○ · lago",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "△ · pera",
+          "○ · laje"
+        ],
+        "display": "○ · pera",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "◇ · pote",
+          "△ · fita"
+        ],
+        "display": "◇ · pote",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ · selo",
+          "△ · tela"
+        ],
+        "display": "△ · tela",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "□ · vela",
+          "△ · cabo"
+        ],
+        "display": "□ · cabo",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "○ · rolo",
+          "◇ · lodo"
+        ],
+        "display": "○ · lodo",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ · voto",
+          "◇ · pato"
+        ],
+        "display": "◇ · pato",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "△ · sino",
+          "◇ · dedo"
+        ],
+        "display": "△ · sino",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ · pano",
+          "□ · urna"
+        ],
+        "display": "□ · pano",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "□ · teto",
+          "○ · lupa"
+        ],
+        "display": "□ · teto",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ · talo",
+          "△ · ramo"
+        ],
+        "display": "△ · talo",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "◇ · feno",
+          "□ · saco"
+        ],
+        "display": "◇ · saco",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ · nota",
+          "○ · muro"
+        ],
+        "display": "○ · muro",
+        "expected": true
+      }
+    ]
+  },
   "reconhecimento_arranjos": {
     "labels": [
       "Exposições com padrões mais semelhantes",

@@ -242,8 +242,8 @@ seus vínculos diretos mantêm as contagens de 450 e 429, respectivamente.
 
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 139 protocolos, dos quais 126 originais
-(108 roteiros e 18 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 140 protocolos, dos quais 127 originais
+(108 roteiros e 19 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve
@@ -310,6 +310,26 @@ antecipação. O vínculo usa `fan-alerta` e
 temporal e orientação espacial. A fundação sintética confirma
 254 elementos com atividade e 356 alvos com indicador direto ainda
 sem atividade. [Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
+
+O reconhecimento de pares apresenta duas combinações de figura e
+palavra. A consulta usa componentes já exibidos, seja na
+combinação original, seja recombinados. As 16 tentativas cruzam
+posição consultada, recombinação e figura. Cada grupo de posição
+e resposta esperada, bem como cada figura consultada, tem posição
+média de 8,5. As 32 palavras escolhidas são distintas e têm quatro
+letras. A edição conserva duas exposições nominais de 900 ms,
+uma espera nominal de 700 ms e as contagens de reconhecimento,
+falsos reconhecimentos e omissões.
+
+Os dois formatos são apresentados visualmente. A ordem fixa,
+familiaridade lexical e estratégia podem alterar a observação.
+O protocolo liga `baddeley-episodico` ao indicador
+`hirs35-conjuncao-temporaria-duas-modalidades` na revisão 1.
+A fonte `baddeley-buffer-2000` sustenta o conceito teórico.
+A tarefa produz registros situados de combinações reconhecidas.
+A fundação sintética confirma 256 elementos com atividade e 362
+alvos com indicador direto que ainda aguardam atividade.
+[Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
 
 ### Indicadores candidatos do Atlas 0.26.0
 
