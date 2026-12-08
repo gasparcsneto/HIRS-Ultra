@@ -635,7 +635,8 @@ emoção, a intenção de ajuste, a tentativa e a mudança percebida têm papéi
 distintos. Nas escolhas cotidianas, a confiança informada fica vinculada ao
 momento do relato. A acurácia exige evidência sobre o resultado.
 Registros afetivos positivos e negativos podem compartilhar uma janela e
-origem. A aplicação do PANAS tem dossiê e requisitos próprios.
+origem. A eventual aplicação do PANAS exige dossiê de prontidão específico
+e autorização para a edição escolhida.
 
 Para cada lapso percebido, a ficha registra a forma de detecção e uma
 possível lacuna de informação. Múltiplos registros do mesmo episódio
@@ -643,6 +644,23 @@ mantêm a origem compartilhada. Causa, persistência e habilidade geral
 permanecem em aberto. A seleção de futuras atividades exige finalidade
 distinta, consentimento e contexto compatível com o que a ficha descreve.
 [Fichas de aquisição](../catalog/sources/hio-indicadores-afeto-metas.tsv) · [Janela e método no Atlas](../catalog/ontology-observation-guides.json)
+
+## Roteiros para lacunas operacionais do Atlas
+
+Oito novos roteiros cobrem meta declarada, ajuste emocional, desvio
+percebido de ação, autodescrição grupal, repouso, manutenção de contato,
+atenção à própria apresentação e sentido atribuído à vida. A família HMAA
+reaproveita as três etapas, com fonte, indicador e consentimento próprios.
+Os roteiros chegam aos níveis Essential, Standard e Advanced, com acesso
+pelos níveis cumulativos seguintes.
+
+O registro de repouso coleta a impressão situada após despertar. O ato
+de manter contato tem como unidade a iniciativa própria. A autodescrição
+grupal registra o atributo usado em uma ocasião. O relato de sentido
+liga uma ocasião ao que dá sentido à própria vida. A revisão adiou um
+roteiro adicional de confiança em impressões iniciais por sobreposição
+com atividades de decisão e previsão.
+[Roteiros e procedimentos](../catalog/hmaa-guide-family.json) · [Fichas e contextos](../catalog/ontology-observation-guides.json)
 
 ## Experimento sintético MTMM
 

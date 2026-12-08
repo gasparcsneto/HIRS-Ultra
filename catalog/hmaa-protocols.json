@@ -6417,6 +6417,366 @@
           ]
         }
       }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "registrar_criterio_e_direcao_de_meta",
+      "title": "Descrever o que orienta uma meta antes da tarefa",
+      "instruction": "Escolha uma tarefa cotidiana já prevista. Descreva a meta e o padrão de comparação em palavras próprias.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "elliot-metas-realizacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o padrão de referência e a direção da meta em uma única coleta.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "A atividade descreve a meta declarada. O que a pessoa efetivamente fez e o resultado exigem registros próprios.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para descrever o que orienta uma meta antes da tarefa. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs39-meta-criterio-direcao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs39-meta-criterio-direcao, revisão 1. Fonte elliot-mcgregor-metas-realizacao-2001. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa e qual meta você quer registrar?",
+              "observable": "Situação e meta declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que referência ajuda a decidir se a meta foi atendida?",
+              "observable": "Referência de domínio, comparação ou referência ainda incerta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que quer atingir ou evitar? Há razões mistas ou dados ausentes?",
+              "observable": "Direção, coexistência e lacunas da meta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ajuste_de_resposta_emocional",
+      "title": "Registrar uma tentativa de ajustar a resposta a uma emoção",
+      "instruction": "Escolha uma experiência emocional cotidiana, com liberdade para omitir conteúdo íntimo. Use seus próprios termos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "gratz-recorte-conceitual-regulacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o ajuste desejado, a tentativa e a mudança percebida em uma ocasião.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "O relato preserva a ordem percebida. Para avaliar uma estratégia específica ou a causa da mudança, é preciso outro desenho.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para registrar uma tentativa de ajustar a resposta a uma emoção. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs39-resposta-emocional-ajuste",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs39-resposta-emocional-ajuste, revisão 1. Fonte gratz-roemer-regulacao-afetiva-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que parte da resposta à experiência você quis ajustar, se houve essa intenção?",
+              "observable": "Resposta percebida e aspecto a ajustar"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve tentativa de ajuste? O que é possível registrar sobre o momento?",
+              "observable": "Tentativa, ausência ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que mudança percebeu depois? O que ficou incerto?",
+              "observable": "Mudança percebida e limitações"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_desvio_imprevisto_de_acao",
+      "title": "Registrar um desvio percebido entre plano e ação",
+      "instruction": "Use uma ação comum, já encerrada, que tenha acontecido de modo diferente do que pretendia. Descreva só o que observou ou pôde conferir.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "broadbent-lapsos-cotidianos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir ação pretendida, ação percebida e como a diferença foi notada.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "O relatório fica circunscrito à ocasião e à origem do relato. A causa do desvio fica em aberto.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para registrar um desvio percebido entre plano e ação. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs39-lapso-execucao-notado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs39-lapso-execucao-notado, revisão 1. Fonte broadbent-falhas-relatadas-1982. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que pretendia fazer, em termos gerais?",
+              "observable": "Ação inicialmente pretendida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação aconteceu e como você notou a diferença?",
+              "observable": "Ação percebida e origem da detecção"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve mudança de decisão, interrupção ou informação que faltou?",
+              "observable": "Mudança, interrupção e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_atributo_do_grupo_ao_falar_de_si",
+      "title": "Descrever uma característica de grupo que você usou para falar de si",
+      "instruction": "Escolha uma pertença que se sinta à vontade em mencionar genericamente. Use uma ocasião concreta e preserve o anonimato.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "identificacao-grupal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma atribuição grupal usada na própria descrição em determinada ocasião.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "O recorte descreve a atribuição que a pessoa fez. As propriedades do grupo e a estabilidade da identificação exigem evidências próprias.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para descrever uma característica de grupo que você usou para falar de si. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs34-atributo-grupo-usado-proprio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_grupo_centralidade, edição 1.0.0. Indicador hirs34-atributo-grupo-usado-proprio, revisão 1. Fonte leach-identificacao-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que pertença você pode descrever em termos gerais e em que ocasião falou de si?",
+              "observable": "Pertença e ocasião escolhidas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que característica que você atribui a esse grupo usou para se descrever?",
+              "observable": "Atributo usado na própria descrição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que alcance da situação esse atributo fez sentido? O que prefere deixar em aberto?",
+              "observable": "Aplicabilidade, recusa e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_reparo_percebido_ao_acordar",
+      "title": "Descrever como se sentiu após repousar",
+      "instruction": "Escolha um período de repouso já concluído. Anote onde isso cabe no seu dia, com a precisão de horário que puder informar.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "promis-experiencia-sono",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a sensação de repouso na janela após despertar.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "O relato é uma impressão situada de repouso. A qualidade fisiológica e comparações clínicas exigem medidas apropriadas.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para descrever como se sentiu após repousar. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs35-sono-satisfacao-reparo-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_sono_descritor, edição 1.0.0. Indicador hirs35-sono-satisfacao-reparo-ocasiao, revisão 1. Fonte promis-adult-core-domains. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que período de repouso e que momento depois de acordar você quer registrar?",
+              "observable": "Repouso e janela de referência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como você descreve a sensação de reparação ou descanso daquela ocasião?",
+              "observable": "Sensação relatada após despertar"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quando fez o registro e que circunstâncias ou informações ficaram em aberto?",
+              "observable": "Momento do registro e limitações"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ato_proprio_de_manter_contato",
+      "title": "Descrever uma ação própria para manter contato",
+      "instruction": "Escolha uma situação cotidiana em que tomou uma iniciativa de contato. Use papéis genéricos e preserve o anonimato das pessoas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc20-afiliacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma ação própria com finalidade declarada de manter um vínculo.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "A ação e sua finalidade são descrições do participante. Reciprocidade, efeitos e qualidade do vínculo exigem evidência adicional.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para descrever uma ação própria para manter contato. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs34-ato-manter-contato-relatado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs34-ato-manter-contato-relatado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de situação quis manter contato?",
+              "observable": "Ocasião e finalidade declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual ação própria de contato ocorreu, se ocorreu?",
+              "observable": "Ato de contato ou ausência de ação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que conseguiu observar sobre a ocasião? O que ficou desconhecido?",
+              "observable": "Limites e lacunas da observação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_atencao_ao_eu_publico_em_ocasiao",
+      "title": "Descrever em que aspecto da sua apresentação prestou atenção",
+      "instruction": "Escolha uma situação social comum em que tenha prestado atenção à maneira como se apresentava. Preserve o anonimato das pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "fenigstein-autoconsciencia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar a atenção relatada a um aspecto publicamente perceptível de si.",
+        "completion": "Registrar as três etapas possíveis e marcar os campos que ficaram desconhecidos ou que prefere omitir.",
+        "limitation": "A atividade registra a própria perspectiva. O que outras pessoas perceberam exige evidência própria.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro autoral para descrever em que aspecto da sua apresentação prestou atenção. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs39-autofoco-publico-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs39-autofoco-publico-ocasiao, revisão 1. Fonte fenigstein-autoconsciencia-1975. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de situação você reparou na sua própria apresentação?",
+              "observable": "Contexto social e ocasião"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A que aspecto da sua apresentação prestou atenção naquele momento?",
+              "observable": "Aspecto publicamente perceptível relatado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que percebeu naquele momento e o que só formulou depois?",
+              "observable": "Momento da percepção e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_presenca_de_sentido_em_ocasiao",
+      "title": "Descrever uma ocasião ligada ao sentido que você atribui à própria vida",
+      "instruction": "Escolha uma ocasião que queira descrever de modo geral. Considere como ela se relacionou ao sentido que atribui à própria vida, com liberdade para omitir detalhes íntimos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sentido-presenca-busca",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o vínculo percebido entre uma ocasião e o sentido atribuído à própria vida.",
+        "completion": "Registrar os passos aplicáveis e marcar campos desconhecidos ou que prefere omitir.",
+        "limitation": "O relato descreve esse vínculo em uma ocasião. Persistência e busca de sentido exigem observações próprias.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato sobre o vínculo de uma ocasião com o sentido que atribuo à minha vida. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs35-significado-proprio-situado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_recursos_de_transicao, edição 1.0.0. Indicador hirs35-significado-proprio-situado, revisão 1. Fonte steger-sentido-2006. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ocasião quer descrever e que referência temporal tem?",
+              "observable": "Ocasião e janela de referência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como essa ocasião se ligava, para você, ao sentido da própria vida? Indique se o vínculo ficou incerto.",
+              "observable": "Vínculo declarado com o sentido da própria vida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como distingue o que sentiu então do que passou a pensar depois?",
+              "observable": "Origem do relato e interpretação posterior"
+            }
+          ]
+        }
+      }
     }
   ]
 }

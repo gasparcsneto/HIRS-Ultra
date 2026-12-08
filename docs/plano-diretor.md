@@ -365,3 +365,9 @@ cada relato pode sustentar. A próxima seleção de roteiros considera a
 reutilização de atividades existentes, as lacunas por macrodomínio e a
 dependência de campos derivados da mesma ocasião.
 [Fichas e limites](confiabilidade-multimetodo.md#observáveis-de-afeto-metas-e-lapsos-cotidianos)
+
+A biblioteca passa a 149 protocolos originais, dos quais 20 são
+experimentos automatizados. Os oito novos roteiros usam indicadores
+vigentes em áreas com pouca oferta de atividades. O conjunto mantém o
+controle de consentimento, a procedência e o escopo descritivo.
+[Roteiros para lacunas operacionais](confiabilidade-multimetodo.md#roteiros-para-lacunas-operacionais-do-atlas)

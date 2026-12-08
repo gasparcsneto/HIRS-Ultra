@@ -114,11 +114,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 154)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 121)
+        self.assertEqual(len({row["id"] for row in protocols}), 162)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 129)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 48, 3: 49, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 20, 2: 53, 3: 51, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -161,6 +161,10 @@ class CatalogTest(unittest.TestCase):
             "hirs38-razao-distintividade-identitaria", "hirs38-contraste-saliencia-mesma-tarefa",
             "hirs38-expressao-emocional-ato-proprio", "hirs38-amparo-emocional-necessidade-declarada",
             "hirs38-cuidado-consigo-apos-dificuldade",
+            "hirs39-meta-criterio-direcao", "hirs39-resposta-emocional-ajuste", "hirs39-lapso-execucao-notado",
+            "hirs34-atributo-grupo-usado-proprio", "hirs35-sono-satisfacao-reparo-ocasiao",
+            "hirs34-ato-manter-contato-relatado", "hirs39-autofoco-publico-ocasiao",
+            "hirs35-significado-proprio-situado",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
