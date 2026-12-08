@@ -325,3 +325,9 @@ acompanha decisões e omissões em duas condições de número.
 As próximas atividades priorizam vincular observáveis já catalogados
 a protocolos compatíveis e ampliar a cobertura direta com fontes verificadas.
 [Desenho e limites](confiabilidade-multimetodo.md#experimento-autoral-de-concordância-escrita)
+
+A biblioteca chega a 134 protocolos originais com seis roteiros de
+Linguagem e Temperamento vinculados a indicadores vigentes. O próximo
+incremento prioriza alvos com pouca cobertura direta e as fontes já
+disponíveis, mantendo a revisão de duplicidade e o escopo descritivo.
+[Roteiros e procedência](confiabilidade-multimetodo.md#roteiros-de-linguagem-e-temperamento)

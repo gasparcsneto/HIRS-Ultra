@@ -475,6 +475,28 @@ A atividade no HIRS envolve julgamento explícito em outra modalidade,
 com materiais próprios e uma janela operacional uniforme.
 [Estudo de compreensão](https://doi.org/10.1016/j.jml.2009.04.002) · [Estudo de produção](https://doi.org/10.17851/2237-2083.34.2.246-266)
 
+## Roteiros de Linguagem e Temperamento
+
+A família de observação justificada reúne seis novas coletas. Os
+roteiros em Linguagem registram uma paráfrase após apresentação oral
+e comparam duas versões autorais efetivamente produzidas. Na primeira
+atividade, o participante escreve a própria paráfrase e guarda a lacuna
+como rascunho quando falta material oral apropriado. A coleta recebe
+texto próprio, com instruções para excluir áudio, transcrições literais,
+nomes e outros dados de terceiros.
+
+Os quatro roteiros de Temperamento descrevem associação espontânea,
+desconforto sensorial, intensidade percebida e prazer em episódios
+cotidianos já ocorridos. O roteiro social distingue uma troca que
+ocorreu, prazer ausente ou desconhecido e a inaplicabilidade da pergunta
+quando faltou uma troca. O participante pode pausar ou recusar a coleta.
+
+A estrutura de três etapas é reaproveitada, com consentimento,
+registro e revisão de indicador próprios para cada roteiro. O Atlas
+relaciona o diário aos indicadores em termos descritivos. A interpretação
+se limita à ocasião, às condições declaradas e à procedência do registro.
+[Variantes versionadas](../catalog/hmaa-guide-family.json)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

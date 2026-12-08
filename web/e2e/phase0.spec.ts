@@ -582,6 +582,33 @@ test('salva e retoma roteiro e consulta o grafo sem divulgar a narrativa', async
   })
 })
 
+test('registra a falta de mensagem oral em rascunho privado', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gc&protocolo=parafrasear_mensagem_ouvida&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /Iniciar Parafrasear uma mensagem ouvida/ }).click()
+  await expect(page.getByText(/livre de áudio, transcrição literal, nomes e dados de terceiros/)).toBeVisible()
+  const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+  await expect(guide.locator('input[type=file], audio, video')).toHaveCount(0)
+  await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
+  await guide.getByRole('textbox').first().fill('Ocasião sintética sem apresentação oral disponível.')
+  await expect(guide.getByRole('button', { name: 'Salvar rascunho' })).toBeDisabled()
+  await guide.getByRole('checkbox').check()
+  await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await expect(guide.getByRole('button', { name: 'Concluir roteiro salvo' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(guide.getByRole('textbox').first()).toHaveValue('Ocasião sintética sem apresentação oral disponível.')
+  await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
+})
+
 test('retoma experimento de memória e abre suas evidências no Atlas', async ({ page, request, baseURL }) => {
   test.setTimeout(60_000)
   const headers = { Origin: baseURL! }

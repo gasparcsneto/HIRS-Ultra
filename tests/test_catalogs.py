@@ -93,11 +93,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 141)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 108)
+        self.assertEqual(len({row["id"] for row in protocols}), 147)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 114)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 46, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 44, 3: 46, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -133,6 +133,9 @@ class CatalogTest(unittest.TestCase):
             "hirs23-opcoes-identitarias", "hirs23-compromisso-relatado", "hirs28-evento-impacto",
             "hirs24-ativacao-contextual", "hirs24-intencao-acao", "hirs24-incentivo-acao",
             "hirs27-benevolencia-incidente", "schwartz21-motivo-declarado",
+            "hirs37-parafrase-mensagem-oral", "hirs37-reformulacao-para-destinatario",
+            "hirs37-associacao-espontanea-relatada", "hirs37-desconforto-sensorial-episodio",
+            "hirs37-prazer-estimulacao-intensa-episodio", "hirs37-prazer-troca-social-episodio",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))

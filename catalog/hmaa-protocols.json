@@ -5832,6 +5832,276 @@
           "experiment": "concordancia_gramatical"
         }
       }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "reformular_mensagem_destinatario",
+      "title": "Comparar duas versões de uma mensagem própria",
+      "instruction": "Use duas versões autorais que você efetivamente produziu. Descreva as situações dos destinatários em termos gerais, preservando o anonimato.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "chc21-gc",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar duas versões de uma mensagem própria.",
+        "completion": "Preencher as três etapas ou identificar a informação que faltou.",
+        "limitation": "A comparação descreve a reformulação realizada e deixa indeterminada a compreensão de quem receberia a mensagem.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para comparar duas versões de uma mensagem própria. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-reformulacao-para-destinatario",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs37-reformulacao-para-destinatario, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a finalidade da mensagem e que situação distinguia os destinatários?",
+              "observable": "Contexto e intenção"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que informação ou trecho você acrescentou, retirou ou manteve na segunda versão?",
+              "observable": "Alteração realizada em relação à versão de referência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que versão ou condição ficou indisponível para comparação?",
+              "observable": "Lacuna de observação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_associacao_espontanea",
+      "title": "Descrever uma associação lembrada",
+      "instruction": "Use uma ocasião espontânea já ocorrida. O conteúdo da associação é opcional.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "atq-orientacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever uma associação lembrada.",
+        "completion": "Preencher as três etapas ou identificar a informação que faltou.",
+        "limitation": "Lembrança seletiva e incerteza sobre o início da associação limitam o registro.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para descrever uma associação lembrada. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-associacao-espontanea-relatada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs37-associacao-espontanea-relatada, revisão 1. Fonte rothbart-atq-temperamento. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Onde a associação aconteceu, em termos gerais, e quando você a anotou?",
+              "observable": "Ocasião e intervalo do relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você a percebeu antes de uma solicitação, após uma solicitação ou teve dúvida sobre a origem?",
+              "observable": "Condição declarada de emergência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou ausente ou você preferiu omitir?",
+              "observable": "Informação ausente ou voluntariamente omitida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_desconforto_sensorial",
+      "title": "Registrar desconforto sensorial após uma ocasião",
+      "instruction": "Observe retrospectivamente uma ocasião cotidiana de baixo risco já encerrada. Não altere a intensidade dos estímulos para executar esta atividade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "atq-negativo",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar desconforto sensorial após uma ocasião.",
+        "completion": "Preencher as três etapas ou identificar a informação que faltou.",
+        "limitation": "Outras condições físicas e contextuais podem influenciar o relato, que tem escopo de episódio.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para registrar desconforto sensorial após uma ocasião. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-desconforto-sensorial-episodio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs37-desconforto-sensorial-episodio, revisão 1. Fonte rothbart-atq-temperamento. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual condição sensorial percebeu e durante quanto tempo aproximadamente?",
+              "observable": "Característica do estímulo e duração percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Na ocasião, percebeu desconforto, ausência de desconforto ou ficou incerto?",
+              "observable": "Resposta declarada distinta do estímulo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outras condições ocorreram ou que informação não está disponível?",
+              "observable": "Contexto associado ou ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_prazer_e_intensidade",
+      "title": "Separar intensidade percebida e prazer ocorrido",
+      "instruction": "Escolha uma experiência cotidiana de baixo risco já concluída. Registre as percepções que você teve na ocasião.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "atq-surgencia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar intensidade percebida e prazer ocorrido.",
+        "completion": "Preencher as três etapas ou identificar a informação que faltou.",
+        "limitation": "As percepções de intensidade e prazer dependem da ocasião e do relato. A atividade descreve um episódio.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para separar intensidade percebida e prazer ocorrido. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-prazer-estimulacao-intensa-episodio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs37-prazer-estimulacao-intensa-episodio, revisão 1. Fonte rothbart-atq-temperamento. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que experiência ocorreu e o que a tornou intensa em sua percepção?",
+              "observable": "Contexto e intensidade percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Durante a experiência, houve prazer relatado, ausência ou incerteza?",
+              "observable": "Prazer ocorrido separado da intensidade"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Antes, você procurou essa experiência? Se não lembrar, indique a lacuna.",
+              "observable": "Busca antecipada ou informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "parafrasear_mensagem_ouvida",
+      "title": "Parafrasear uma mensagem ouvida",
+      "instruction": "Escolha uma mensagem oral curta de fonte pública ou autoral, já disponível e autorizada para ouvir. Escreva uma paráfrase própria. Mantenha o registro livre de áudio, transcrição literal, nomes e dados de terceiros. Se faltou material oral adequado, salve a lacuna no rascunho e pause ou recuse.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "chc21-gc",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Parafrasear uma mensagem ouvida.",
+        "completion": "Conclua após uma apresentação oral adequada e uma paráfrase própria. Se faltou material oral, registre a lacuna no rascunho e pause ou recuse a atividade.",
+        "limitation": "O resultado descreve uma paráfrase autorrelatada. Clareza, repetição, memória e condições da escuta podem alterar o registro. Use uma mensagem apresentada oralmente.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para parafrasear uma mensagem ouvida. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-parafrase-mensagem-oral",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs37-parafrase-mensagem-oral, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que situação ouviu a mensagem oral? Houve repetição ou interrupção? Descreva o contexto sem identificar a fonte pessoal.",
+              "observable": "Modalidade oral e condições"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como você reexpressa a informação ouvida em palavras próprias, preservando o anonimato de outras pessoas?",
+              "observable": "Informação relatada e paráfrase"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que conseguiu conferir e o que permaneceu ausente ou incerto?",
+              "observable": "Comparação e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_prazer_em_uma_troca",
+      "title": "Descrever prazer em uma troca social",
+      "instruction": "Use uma troca recente e descreva os demais participantes em termos gerais. Preserve o anonimato. Se não houve troca, guarde a inaplicabilidade no rascunho e pause ou recuse.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "atq-surgencia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever prazer em uma troca social.",
+        "completion": "Conclua com o relato de uma troca ocorrida. Se não houve troca, registre a inaplicabilidade no rascunho e pause ou recuse a atividade.",
+        "limitation": "O prazer de uma troca depende do contexto, da familiaridade e da oportunidade. O alcance é a ocasião descrita.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu registro descritivo para descrever prazer em uma troca social. Posso interromper ou excluir o registro.",
+        "atlas_node": "hirs37-prazer-troca-social-episodio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs37-prazer-troca-social-episodio, revisão 1. Fonte rothbart-atq-temperamento. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Houve oportunidade de interação? Identifique a ocasião de modo geral.",
+              "observable": "Contexto e oportunidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que troca ocorreu ou não ocorreu de fato?",
+              "observable": "Participação ou ausência de troca"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em uma troca ocorrida, como descreve o prazer sentido, ausente ou desconhecido? Se não houve troca, registre que a pergunta sobre prazer não se aplica.",
+              "observable": "Prazer relatado, ausente, desconhecido ou inaplicável"
+            }
+          ]
+        }
+      }
     }
   ]
 }
