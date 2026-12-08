@@ -341,6 +341,32 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(len(outcomes), 7)
         self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"] for node in outcomes))
         mapping.update(classes.overrides(affect_sheet))
+        context = review.load(catalog / "ontology-context-taxonomies-coverage-batch.json")
+        context_release = self.atlas_release(catalog, context["release"])
+        context_base = preceding(context_release, context)
+        context_sheet = catalog / "sources/hio-taxonomias-contextos-metacognicao.tsv"
+        context_sources = review.load(catalog / "sources/hio-taxonomias-contextos-metacognicao-fontes.json")
+        self.assertEqual(classes.batch(context_base, context_sheet, context_sources,
+                                       context_release["release"]), context)
+        self.assertEqual(review.expand_batch(context_base, context), context_release)
+        review.assess(context_base, context_release)
+        context_overrides = classes.overrides(context_sheet)
+        self.assertEqual({name for _, name in context_overrides.values()},
+                         {"agrupamento", "contexto", "crenca", "faceta", "indicador"})
+        kaufman = [node for node in context["nodes"] if node["id"].startswith("kaufman-2012-contexto-")]
+        self.assertEqual(len(kaufman), 5)
+        self.assertTrue(all(context_overrides[node["id"]] == (1, "contexto") for node in kaufman))
+        targets = {edge["to"]["id"] for edge in context["relations"] if edge["predicate"] == "operacionaliza"}
+        self.assertEqual(len(targets), sum(node["kind"] == "indicador" for node in context["nodes"]))
+        prior_targets = {edge["to"]["id"] for edge in context_base["relations"] if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(targets.isdisjoint(prior_targets))
+        self.assertTrue(targets.isdisjoint({"schraw-moshman-teoria-tacita", "schraw-moshman-teoria-formal"}))
+        self.assertTrue(all(node["status"] == "candidato" for node in context["nodes"]))
+        for node in context["nodes"]:
+            if node["kind"] == "indicador":
+                self.assertTrue(all(guides["indicators"][node["id"]][key].strip()
+                                    for key in ("method", "context", "window", "limitation")))
+        mapping.update(context_overrides)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

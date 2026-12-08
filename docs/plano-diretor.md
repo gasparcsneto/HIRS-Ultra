@@ -413,3 +413,11 @@ necessidades, autoavaliação situada e motivos de escolhas. A próxima
 curadoria deve ampliar características com fontes verificáveis e
 priorizar alvos sem indicador em classes ainda pouco representadas.
 [Observáveis de afeto e valores](confiabilidade-multimetodo.md#observáveis-situados-de-afeto-valores-e-autoavaliação)
+
+O Atlas 0.43.0 amplia a cobertura de metacognição, contexto, afetividade,
+custo educacional e interação social. As categorias de autodescrição
+criativa têm classe de contexto. Os indicadores registram estratégias
+declaradas, condições, relatos e operações em materiais autorais.
+Os marcos de cobertura são aferidos em dados sintéticos e a
+elegibilidade instrumental continua vinculada à revisão humana.
+[Contextos e evidências](confiabilidade-multimetodo.md#contextos-metacognição-e-cobertura-científica)

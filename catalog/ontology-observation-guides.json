@@ -1,6 +1,6 @@
 {
   "version": "1.15.0",
-  "ontology_release": "0.42.0",
+  "ontology_release": "0.43.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2983,6 +2983,162 @@
       "context": "Escolha leve com ação e desfecho separáveis, descritos pela própria pessoa",
       "window": "Antes da ação, com resultado preservado em registro posterior se houver",
       "limitation": "Distinguir probabilidade percebida de conseguir agir de expectativa do efeito. Manter a mesma procedência se ambos forem coletados na ocasião."
+    },
+    "hirs43-sequencia-de-procedimento-declarada": {
+      "method": "Descrição de procedimento em tarefa autoral",
+      "context": "Tarefa voluntária simples em que mais de um procedimento cabe",
+      "window": "Após explicitar o procedimento e antes de ver uma solução",
+      "limitation": "Separar sequência declarada de sequência executada. Eventual execução requer evento próprio da mesma procedência."
+    },
+    "hirs43-condicao-de-escolha-da-estrategia": {
+      "method": "Comparação de estratégias declaradas entre situações",
+      "context": "Dois cenários autorais com demandas distintas e materiais equivalentes quando possível",
+      "window": "Na mesma sequência de comparação, antes de feedback",
+      "limitation": "Registrar quando, por que e informação ausente. A explicação condicional não demonstra capacidade de escolher estratégia sob pressão."
+    },
+    "hirs43-esforco-atribuido-ao-estudo": {
+      "method": "Autorrelato situado de custo",
+      "context": "Atividade de aprendizagem voluntária e delimitada",
+      "window": "Antes como previsão ou após como relato; guardar separadamente",
+      "limitation": "Separar esforço percebido, duração registrada e custo avaliado. Não tratar tempo investido como prejuízo sem avaliação da pessoa."
+    },
+    "hirs43-esforco-concorrente-na-janela-de-estudo": {
+      "method": "Autorrelato situado de demandas simultâneas",
+      "context": "Ocasião de estudo em janela declarada, sem identificar terceiros",
+      "window": "No planejamento e na ocasião, distinguindo os dois registros",
+      "limitation": "Exigir que a fonte identifique o que é demanda externa percebida; coexistência não prova efeito sobre desempenho."
+    },
+    "hirs43-outra-atividade-adiada-em-favor-do-estudo": {
+      "method": "Registro de renúncia em escolha situada",
+      "context": "Duas atividades possíveis em uma janela cotidiana sem consequências graves",
+      "window": "Na decisão ou em relato posterior marcado",
+      "limitation": "Separar alternativa imaginada, disponível e de fato adiada. Uma coleta pode compartilhar razões com outros recortes de custo."
+    },
+    "hirs43-experiencia-avaliada-como-custo-de-estudo": {
+      "method": "Autorrelato de atribuição",
+      "context": "Ocasião cotidiana voluntária já ocorrida, de baixa intensidade",
+      "window": "Registrar avaliação durante ou após e o objeto indicado",
+      "limitation": "Não provocar sofrimento nem atribuir causa. Preservar coexistência de prazer e custo e ausência de informação."
+    },
+    "hirs43-autoavaliacao-severa-em-dificuldade": {
+      "method": "Reflexão descritiva voluntária",
+      "context": "Dificuldade cotidiana de baixo risco escolhida pela pessoa",
+      "window": "Na ocasião ou quando relatada, indicando recordação",
+      "limitation": "Não solicitar exposição íntima nem converter presença de críticas em medida clínica. Adiar se duplicar fielmente outra operação."
+    },
+    "hirs43-isolamento-percebido-em-dificuldade": {
+      "method": "Reflexão descritiva voluntária",
+      "context": "Dificuldade cotidiana já encerrada e leve, aceita pela pessoa",
+      "window": "Ocasião e momento do relato",
+      "limitation": "Limitar-se a isolamento percebido em relação à experiência pessoal. Excluir dedução de ausência de vínculos ou exclusão interpessoal."
+    },
+    "hirs43-afeto-positivo-antes-de-acao-precipitada": {
+      "method": "Registro retrospectivo de sequência",
+      "context": "Atividade cotidiana inócua já ocorrida e escolhida pela pessoa",
+      "window": "Momentos aproximados de emoção e ação, com ordem declarada",
+      "limitation": "Nenhuma instrução para agir precipitadamente. Preservar ausência e causas alternativas; não inferir disposição."
+    },
+    "hirs43-afeto-negativo-antes-de-acao-precipitada": {
+      "method": "Registro retrospectivo de sequência",
+      "context": "Atividade cotidiana inócua já ocorrida e escolhida pela pessoa",
+      "window": "Momentos aproximados de emoção e ação, com ordem declarada",
+      "limitation": "Não solicitar episódios de violência, dano ou trauma. Identificar valência mista e origem comum quando campos compartilharem um relato."
+    },
+    "hirs43-aprendizagem-declarada-apos-emocao": {
+      "method": "Relato de aprendizagem após a ocorrência",
+      "context": "Experiência leve, voluntária e já encerrada",
+      "window": "Ocasião da experiência e da interpretação de aprendizagem",
+      "limitation": "Separar experiência emocional, evidência consultada e aprendizagem declarada. Evitar generalização ou inferência sobre emoções alheias."
+    },
+    "hirs43-experiencia-emocional-incomum-relatada": {
+      "method": "Comparação retrospectiva descritiva",
+      "context": "Episódio emocional voluntário de baixa intensidade",
+      "window": "Da ocasião à comparação declarada com experiências conhecidas",
+      "limitation": "Novidade é autorreferida, não estatística. Ausência de lembranças ou de comparação não indica baixa criatividade emocional."
+    },
+    "hirs43-principio-de-conduta-em-cenario": {
+      "method": "Justificativa em leitura de cenário autoral",
+      "context": "Interação fictícia de baixo risco com regras explícitas e escolha observável",
+      "window": "Durante o registro da justificativa",
+      "limitation": "Distinguir justiça atribuída, acolhimento percebido e adesão a regra informada. Não inferir traço do participante ou moralidade real do personagem."
+    },
+    "hirs43-releitura-ludica-autoral": {
+      "method": "Registro de formulação autoral",
+      "context": "Situação fictícia neutra, evitando insultos e exposição",
+      "window": "Ao descrever uma releitura e sua finalidade",
+      "limitation": "O registro preserva interpretação de quem escreveu, sem pontuar graça, recepção ou traço."
+    },
+    "hirs43-acao-de-aprofundamento-apos-exposicao": {
+      "method": "Registro de sequência de aprendizagem",
+      "context": "Tema do próprio interesse com oportunidade real de aprofundar",
+      "window": "De um primeiro encontro a uma ação posterior, com datas declaradas",
+      "limitation": "Separar curiosidade inicial, aprofundamento realizado e exigência externa. Sem inferir amor estável pela aprendizagem."
+    },
+    "hirs43-criterio-em-dois-casos-equivalentes": {
+      "method": "Comparação de decisões em cenário autoral",
+      "context": "Dois casos equivalentes segundo regra verificável e sem consequências reais",
+      "window": "Mesma sessão, ordem alternada quando houver banco",
+      "limitation": "Separar critérios de justiça defendidos, resultado dependente da regra e tratamento observado. Sem classificação moral."
+    },
+    "hirs43-contribuicao-propria-em-atividade-coletiva": {
+      "method": "Diário breve de contribuição",
+      "context": "Atividade coletiva anonimizada de baixo risco",
+      "window": "Na etapa reportada, distinguir plano e execução",
+      "limitation": "Separar contribuição como membro, organização do grupo e resultado coletivo."
+    },
+    "hirs43-objeto-identificado-por-regioes-sequenciais": {
+      "method": "Observação candidata em tarefa visual autoral",
+      "context": "Formas geométricas autorais distinguíveis, com apresentação controlada",
+      "window": "Na apresentação e na resposta, registrar interrupção",
+      "limitation": "Requer materiais e condições de cada forma, contrabalanceamento e controle de dificuldade. Tempo de software não é latência física."
+    },
+    "hirs43-mudancas-descritivas-de-estrategia-figural": {
+      "method": "Observação candidata de produções sequenciais",
+      "context": "Figuras autorais simples com critérios de diferença previamente definidos",
+      "window": "Mesma janela, com sequência preservada",
+      "limitation": "Contar diferenças segundo regra auditável sem inferir criatividade geral. Separar número de desenhos e diversidade de estratégia."
+    },
+    "hirs43-informacao-potencialmente-enganosa-cenario": {
+      "method": "Leitura crítica de cenário autoral",
+      "context": "Situação neutra de jogo fictício, sem pessoas reais, com regras e informação delimitadas",
+      "window": "Durante a leitura, antes de informar o desfecho",
+      "limitation": "Registrar possibilidade percebida, eventual incerteza e indício citado. Não inferir desonestidade de uma pessoa real."
+    },
+    "hirs43-caracteristica-desagradavel-da-situacao": {
+      "method": "Descrição de situação voluntária",
+      "context": "Situação cotidiana já encerrada e de baixo risco",
+      "window": "No registro da mesma ocasião, com intervalo declarado",
+      "limitation": "Distinguir avaliação da situação de sua emoção e de uma classificação externa. Não provocar experiência aversiva."
+    },
+    "hirs43-detalhe-sensorial-sutil-relatado": {
+      "method": "Registro pontual de percepção",
+      "context": "Ambiente familiar e estímulo de baixa intensidade que já ocorre naturalmente",
+      "window": "Na ocasião ou retrospectivamente, marcar a diferença",
+      "limitation": "Detectar propriedade em um episódio não demonstra limiar, acuidade sensorial ou perigo. Não provocar exposição."
+    },
+    "hirs43-ausencia-de-intencao-explicitada": {
+      "method": "Relato voltado à presença de intenção",
+      "context": "Ocasião leve em que a atividade esteve disponível",
+      "window": "Na ocasião, distinguir não resposta posterior",
+      "limitation": "Distinguir relatar ausência de intenção, não poder agir ou optar por não registrar. Não classificar apatia nem pontuar motivação."
+    },
+    "hirs43-acao-apos-aprovacao-percebida": {
+      "method": "Registro retrospectivo de sequência comportamental",
+      "context": "Ação cotidiana leve, de participação voluntária",
+      "window": "Ocasião de aprovação percebida e episódio posterior, preservando incerteza cronológica",
+      "limitation": "Separar aprovação percebida, ação posterior e interpretação da ligação. Não inferir mecanismo causal ou dependência de recompensa estável."
+    },
+    "hirs43-continuidade-de-pratica-herdada-como-motivo": {
+      "method": "Autorrelato situado de escolha",
+      "context": "Prática voluntária cotidiana em termos gerais, sem solicitar crenças sensíveis",
+      "window": "Identificar decisão e momento aproximado",
+      "limitation": "Distinguir manutenção por conveniência de motivo declarado para preservar prática, sem inferir adesão religiosa ou cultural."
+    },
+    "hirs43-manter-compromisso-como-motivo-declarado": {
+      "method": "Motivo relatado em registro de um compromisso",
+      "context": "Decisão cotidiana sobre acordo simples, sem identificação de terceiros",
+      "window": "No compromisso e na ocasião em que pode ser cumprido",
+      "limitation": "Separar motivo de manter-se confiável, cumprimento e avaliação de terceiros. Não inferir confiabilidade estável."
     }
   }
 }

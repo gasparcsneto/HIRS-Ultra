@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.42.0",
+  "release": "0.43.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -25391,6 +25391,800 @@
         "bandura-autoeficacia-1977"
       ],
       "operationalization": "Antes de uma ação bem definida, registrar o que a pessoa espera que aconteça se a executar. Conservar expectativa de conseguir executar e eventual resultado posterior separadamente, sem preencher observações ausentes."
+    },
+    {
+      "id": "abele-facetas-agencia-comunhao",
+      "kind": "subdominio",
+      "label": "Recortes de agência e comunhão na formulação de Abele",
+      "definition": "Abele e colegas distinguem dois recortes de agência e dois de comunhão em um modelo de conteúdo da descrição de pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-agencia-competencia",
+      "kind": "faceta",
+      "label": "Competência descrita na agência",
+      "definition": "Conteúdo de uma descrição de pessoas relativo à capacidade considerada necessária para perseguir objetivos com eficácia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-agencia-assertividade",
+      "kind": "faceta",
+      "label": "Assertividade na agência",
+      "definition": "Conteúdo atribuído à disposição motivacional para perseguir objetivos, incluindo ambição e confiança nessa busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-comunhao-afabilidade",
+      "kind": "faceta",
+      "label": "Afabilidade na comunhão",
+      "definition": "Conteúdo de uma descrição de pessoas relativo a conduzir relações de forma amistosa, acolhedora e cooperativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-comunhao-moralidade",
+      "kind": "faceta",
+      "label": "Moralidade na comunhão",
+      "definition": "Conteúdo relativo a tratar outras pessoas com justiça e confiabilidade por adesão a princípios de conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "averill-criatividade-emocional",
+      "kind": "subdominio",
+      "label": "Criatividade emocional na formulação de Averill",
+      "definition": "A organização proposta por Averill distingue aprendizagem emocional, novidade da experiência e efetividade aliada à autenticidade na expressão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "id": "averill-aprendizagem-emocional",
+      "kind": "faceta",
+      "label": "Disposição para aprender com emoções",
+      "definition": "Orientação para entender e aprender com a própria experiência emocional e com a emoção de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "id": "averill-novidade-emocional",
+      "kind": "faceta",
+      "label": "Novidade da experiência emocional",
+      "definition": "Capacidade proposta de ter experiências emocionais consideradas fora do comum.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "id": "averill-expressao-efetiva-autentica",
+      "kind": "faceta",
+      "label": "Efetividade e autenticidade da expressão emocional",
+      "definition": "Faceta combinada que descreve expressar emoções de forma hábil e coerente com a própria experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "id": "cyders-urgencia-afetiva",
+      "kind": "subdominio",
+      "label": "Urgência em estados emocionais intensos",
+      "definition": "Distinção proposta entre duas disposições para agir de modo precipitado segundo a valência do estado emocional intenso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "id": "cyders-urgencia-positiva",
+      "kind": "faceta",
+      "label": "Urgência sob afeto positivo intenso",
+      "definition": "Disposição a agir de modo precipitado quando se sente afeto positivo de intensidade elevada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "id": "cyders-urgencia-negativa",
+      "kind": "faceta",
+      "label": "Urgência sob afeto negativo intenso",
+      "definition": "Disposição a agir de modo precipitado quando se sente afeto negativo de intensidade elevada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "id": "neff-autocompaixao-processos-contrarios",
+      "kind": "subdominio",
+      "label": "Processos contrapostos à autocompaixão no modelo de Neff",
+      "definition": "No modelo de seis componentes retomado em 2023, reúne autojulgamento, isolamento percebido e absorção na experiência de sofrimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "id": "neff-autojulgamento",
+      "kind": "faceta",
+      "label": "Autocrítica severa diante da própria dificuldade",
+      "definition": "Padrão de se avaliar de maneira severa diante da própria imperfeição, falha ou sofrimento no modelo de Neff.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "id": "neff-isolamento-dificuldade",
+      "kind": "faceta",
+      "label": "Isolamento percebido diante da própria dificuldade",
+      "definition": "Experiência em que a dificuldade parece separar a pessoa das demais, como se não fosse compartilhada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "id": "neff-sobreidentificacao",
+      "kind": "faceta",
+      "label": "Absorção pela experiência da própria dificuldade",
+      "definition": "Envolvimento na experiência dolorosa no qual pensamentos ou emoções associadas passam a dominar a perspectiva sobre a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "id": "barrett-diferenciacao-emocional",
+      "kind": "subdominio",
+      "label": "Diferenciação de experiências emocionais",
+      "definition": "Recorte de pesquisa sobre distinguir experiências emocionais em vez de tratar termos de uma valência semelhante como intercambiáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "id": "barrett-diferenciacao-positiva",
+      "kind": "faceta",
+      "label": "Distinção entre experiências emocionais positivas",
+      "definition": "Recorte de pesquisa sobre distinguir experiências de afeto positivo entre si em relatos repetidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "id": "barrett-diferenciacao-negativa",
+      "kind": "faceta",
+      "label": "Distinção entre experiências emocionais negativas",
+      "definition": "Recorte de pesquisa sobre distinguir experiências de afeto negativo entre si em relatos repetidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "id": "kaufman-2012-dominios-autodescricao-criativa",
+      "kind": "subdominio",
+      "label": "Contextos de autodescrição de criatividade no estudo de Kaufman",
+      "definition": "Organização proposta de domínios sobre os quais estudantes descreveram a própria criatividade no estudo de origem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "kaufman-2012-contexto-cotidiano",
+      "kind": "faceta",
+      "label": "Contexto pessoal e cotidiano da criatividade",
+      "definition": "Situações de relevância pessoal e da vida cotidiana às quais a própria pessoa atribui criatividade, no recorte de Kaufman.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "kaufman-2012-contexto-academico",
+      "kind": "faceta",
+      "label": "Contexto acadêmico da criatividade",
+      "definition": "Situações de estudo e produção acadêmica às quais o estudo de Kaufman refere autodescrições de criatividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "kaufman-2012-contexto-expressivo",
+      "kind": "faceta",
+      "label": "Contexto expressivo de desempenho criativo",
+      "definition": "Domínio de desempenho criativo no estudo de Kaufman que abrange produções como escrita e música.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "kaufman-2012-contexto-mecanico-cientifico",
+      "kind": "faceta",
+      "label": "Contexto mecânico ou científico da criatividade",
+      "definition": "Domínio agrupado no estudo de Kaufman que refere autodescrições de criatividade em situações mecânicas e científicas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "kaufman-2012-contexto-artistico",
+      "kind": "faceta",
+      "label": "Contexto artístico da criatividade",
+      "definition": "Domínio de produção artística distinguido no estudo de Kaufman de outros contextos nas autodescrições de criatividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "id": "flake-custo-atividade-educacional",
+      "kind": "subdominio",
+      "label": "Custo percebido da atividade educacional",
+      "definition": "Proposta inicial de classificação do investimento, esforço e renúncias percebidos para participar de uma atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "id": "flake-esforco-propria-atividade",
+      "kind": "faceta",
+      "label": "Esforço percebido para a atividade de estudo",
+      "definition": "Tempo, esforço ou trabalho que a pessoa atribui à participação na própria atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "id": "flake-esforco-demandas-externas",
+      "kind": "faceta",
+      "label": "Esforço percebido em demandas concorrentes",
+      "definition": "Tempo, trabalho ou esforço requerido por outras tarefas que coexistem com a atividade de estudo em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "id": "flake-renuncia-alternativas",
+      "kind": "faceta",
+      "label": "Renúncia percebida a alternativas valorizadas",
+      "definition": "Perder a oportunidade percebida de fazer outras atividades valorizadas para se dedicar à atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "id": "flake-custo-psicologico-emocional",
+      "kind": "faceta",
+      "label": "Custo emocional ou psicológico percebido na atividade",
+      "definition": "Experiência psicológica ou emocional descrita como parte do custo percebido de se dedicar à atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "id": "schraw-moshman-conhecimento-cognicao",
+      "kind": "subdominio",
+      "label": "Formas de conhecimento sobre a cognição",
+      "definition": "A revisão distingue conhecimento declarativo, procedimental e condicional da cognição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-conhecimento-declarativo",
+      "kind": "faceta",
+      "label": "Conhecimento declarativo sobre a cognição",
+      "definition": "Conhecimento sobre si como aprendiz e sobre condições que afetam o próprio desempenho cognitivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-conhecimento-procedimental",
+      "kind": "faceta",
+      "label": "Conhecimento procedimental sobre a cognição",
+      "definition": "Conhecimento de como executar e organizar procedimentos ao realizar ações cognitivas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-conhecimento-condicional",
+      "kind": "faceta",
+      "label": "Conhecimento condicional sobre a cognição",
+      "definition": "Conhecimento de quando e por que uma estratégia cognitiva pode ser apropriada em condições específicas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-formas-teoria",
+      "kind": "subdominio",
+      "label": "Organização de teorias metacognitivas em Schraw e Moshman",
+      "definition": "A revisão propõe distinguir formas tácitas, explícitas informais e explícitas formais de organizar o conhecimento metacognitivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-teoria-tacita",
+      "kind": "faceta",
+      "label": "Organização tácita de crenças metacognitivas",
+      "definition": "Organização de ideias sobre a cognição sem reconhecimento explícito, pela pessoa, da teoria que orienta suas interpretações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-teoria-informal",
+      "kind": "faceta",
+      "label": "Organização metacognitiva explícita informal",
+      "definition": "Reconhecimento de algumas crenças e suposições sobre a cognição sem uma estrutura que integre e justifique todas essas crenças.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-teoria-formal",
+      "kind": "faceta",
+      "label": "Organização metacognitiva explícita formal",
+      "definition": "Organização sistematizada de crenças sobre a cognição em uma estrutura explícita que permite discutir sua coerência e suas evidências.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "hirs43-sequencia-de-procedimento-declarada",
+      "kind": "indicador",
+      "label": "Passos declarados para utilizar uma estratégia",
+      "definition": "Passos que a pessoa descreve para executar uma estratégia cognitiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Antes de consultar uma solução, registrar a sequência que a pessoa diz que usaria. Preservar passos incertos, ausentes ou desconhecidos. Se houver execução, guardar os eventos observados em campo separado."
+    },
+    {
+      "id": "hirs43-condicao-de-escolha-da-estrategia",
+      "kind": "indicador",
+      "label": "Condições citadas para escolher uma estratégia",
+      "definition": "Condições nas quais a pessoa julga uma estratégia cognitiva apropriada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Apresentar dois casos autorais com demandas diferentes e registrar quando e por que a pessoa considera apropriada cada opção. Separar condição declarada, escolha efetiva e resultado."
+    },
+    {
+      "id": "hirs43-esforco-atribuido-ao-estudo",
+      "kind": "indicador",
+      "label": "Esforço percebido da própria atividade de estudo",
+      "definition": "Tempo ou esforço que a pessoa atribui à própria atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ],
+      "operationalization": "Identificar qual atividade de estudo está em foco. Guardar esforço ou tempo percebido antes ou depois da atividade em campos diferentes. Preservar duração efetiva se estiver disponível."
+    },
+    {
+      "id": "hirs43-esforco-concorrente-na-janela-de-estudo",
+      "kind": "indicador",
+      "label": "Esforço de outras demandas na janela de estudo",
+      "definition": "Esforço de demandas externas relatadas na mesma janela da atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ],
+      "operationalization": "Identificar o tipo genérico de demanda externa que coexistiu com o estudo e o esforço que a pessoa atribui a ela. Registrar janela e incerteza, sem identificar terceiros ou inferir o efeito na atividade principal."
+    },
+    {
+      "id": "hirs43-outra-atividade-adiada-em-favor-do-estudo",
+      "kind": "indicador",
+      "label": "Alternativa valorizada adiada em favor do estudo",
+      "definition": "Alternativa valorizada que a pessoa relata adiar ou deixar de realizar para estudar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ],
+      "operationalization": "Preservar qual alternativa a pessoa dizia valorizar em termos gerais. Registrar se estava disponível e se foi de fato mantida, adiada ou abandonada. Dados das mesmas escolhas mantêm origem comum."
+    },
+    {
+      "id": "hirs43-experiencia-avaliada-como-custo-de-estudo",
+      "kind": "indicador",
+      "label": "Experiência percebida como custo de estudar",
+      "definition": "Experiência emocional que a pessoa descreve como custo naquela atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ],
+      "operationalization": "Identificar a atividade e o aspecto psicológico ou emocional que a pessoa avalia como custo, se quiser registrar. Preservar caso a atividade também tenha sido considerada prazerosa ou importante."
+    },
+    {
+      "id": "hirs43-autoavaliacao-severa-em-dificuldade",
+      "kind": "indicador",
+      "label": "Autoavaliação severa relatada diante de dificuldade",
+      "definition": "Avaliação severa sobre si que a pessoa queira mencionar após dificuldade leve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ],
+      "operationalization": "Anotar, em termos próprios, como a pessoa relata ter avaliado a si diante de dificuldade leve. Preservar a autoavaliação apenas quando oferecida, distinguir autoavaliação de resultado da tentativa e preservar recusa."
+    },
+    {
+      "id": "hirs43-isolamento-percebido-em-dificuldade",
+      "kind": "indicador",
+      "label": "Isolamento percebido em relação à própria dificuldade",
+      "definition": "Sensação de estar sozinho diante da própria dificuldade que a pessoa opta por relatar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ],
+      "operationalization": "Guardar se a pessoa informa ter percebido a própria dificuldade como algo que a separava da experiência de outras pessoas. Registrar contexto geral e tempo. Conservar informação insuficiente e evitar concluir disponibilidade de vínculos."
+    },
+    {
+      "id": "hirs43-afeto-positivo-antes-de-acao-precipitada",
+      "kind": "indicador",
+      "label": "Afeto positivo relatado antes de ação descrita como precipitada",
+      "definition": "Estado positivo intenso declarado antes de uma ação que a pessoa descreve como precipitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ],
+      "operationalization": "Relatar, se quiser, uma ação cotidiana inócua já ocorrida e a emoção que diz ter sentido antes. Guardar intensidade em palavras próprias, ordem declarada e a razão pela qual descreve a ação como precipitada."
+    },
+    {
+      "id": "hirs43-afeto-negativo-antes-de-acao-precipitada",
+      "kind": "indicador",
+      "label": "Afeto negativo relatado antes de ação descrita como precipitada",
+      "definition": "Estado negativo intenso declarado antes de uma ação que a pessoa descreve como precipitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ],
+      "operationalization": "Registrar uma ação cotidiana inócua que a pessoa descreva como precipitada e a experiência negativa que diz ter percebido antes. Guardar sequência, emoção mista ou incerta e possibilidade de não responder."
+    },
+    {
+      "id": "hirs43-aprendizagem-declarada-apos-emocao",
+      "kind": "indicador",
+      "label": "Aprendizagem declarada após examinar uma emoção",
+      "definition": "Aspecto que a pessoa diz ter aprendido ao examinar emoção própria em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ],
+      "operationalization": "Anotar uma experiência leve já encerrada e se a pessoa descreve ter aprendido algo ao investigá-la. Preservar evento, interpretação e ação subsequente em campos separados."
+    },
+    {
+      "id": "hirs43-experiencia-emocional-incomum-relatada",
+      "kind": "indicador",
+      "label": "Experiência emocional percebida como incomum",
+      "definition": "Aspecto que a pessoa descreve como incomum em relação às suas próprias experiências.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ],
+      "operationalization": "Em um episódio escolhido, registrar o aspecto que a pessoa considera incomum em relação à sua experiência prévia, se houver. Guardar base da comparação e preservar relato sem referência comparável."
+    },
+    {
+      "id": "hirs43-principio-de-conduta-em-cenario",
+      "kind": "indicador",
+      "label": "Princípio citado ao interpretar conduta fictícia",
+      "definition": "Princípio de conduta citado para interpretar ação de personagem fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Em cenário autoral neutro, registrar o princípio que a pessoa considera relevante, a conduta apresentada e sua interpretação. Guardar consideração concomitante de afabilidade, dúvida e regra formal como campos próprios."
+    },
+    {
+      "id": "hirs43-releitura-ludica-autoral",
+      "kind": "indicador",
+      "label": "Releitura lúdica de uma situação fictícia",
+      "definition": "Reenquadramento lúdico criado para situação cotidiana fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Registrar uma formulação própria de leitura lúdica ou a opção de não formulá-la. Guardar a situação de origem e a descrição de intenção da pessoa, se fornecida."
+    },
+    {
+      "id": "hirs43-acao-de-aprofundamento-apos-exposicao",
+      "kind": "indicador",
+      "label": "Ação de aprofundamento após primeiro contato",
+      "definition": "Ação de aprofundar um tema escolhido além da exposição inicial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Registrar uma ação de aprofundamento que a pessoa relata ter realizado depois de uma exposição inicial. Guardar se houve oportunidade e se a ação era voluntária ou exigida."
+    },
+    {
+      "id": "hirs43-criterio-em-dois-casos-equivalentes",
+      "kind": "indicador",
+      "label": "Critério usado para decidir em casos equivalentes",
+      "definition": "Critério escolhido e aplicado a casos fictícios equivalentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Apresentar dois casos autorais equivalentes nas condições pertinentes. Registrar critério declarado, escolha em cada caso e a ordem apresentada. Preservar quando o participante identifica diferença nas condições ou prefere parar."
+    },
+    {
+      "id": "hirs43-contribuicao-propria-em-atividade-coletiva",
+      "kind": "indicador",
+      "label": "Contribuição própria descrita em atividade coletiva",
+      "definition": "Contribuição própria descrita e etapa de realização de uma tarefa comum.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Anotar uma contribuição realizada ou planejada para uma tarefa comum. Registrar etapa e oportunidade de participar, distinguindo colaboração de coordenação e omitindo identificação de terceiros."
+    },
+    {
+      "id": "hirs43-objeto-identificado-por-regioes-sequenciais",
+      "kind": "indicador",
+      "label": "Identificação de objeto por regiões em sequência",
+      "definition": "Objeto identificado após apresentação sequencial de suas regiões.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Usar formas originais com regiões e sequência fixadas. Guardar objeto indicado, versão do estímulo, ordem, ausência e interrupção. A operação exige teste prévio da discriminabilidade e das condições de apresentação."
+    },
+    {
+      "id": "hirs43-mudancas-descritivas-de-estrategia-figural",
+      "kind": "indicador",
+      "label": "Mudanças de estratégia em soluções figurais",
+      "definition": "Mudanças verificáveis de estratégia figural numa situação com restrições explícitas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em atividade autoral com restrições explícitas, registrar a sequência de soluções e diferenças de estratégia segundo critérios definidos com antecedência. Manter número de desenhos separado de mudanças de estratégia."
+    },
+    {
+      "id": "hirs43-informacao-potencialmente-enganosa-cenario",
+      "kind": "indicador",
+      "label": "Possibilidade percebida de engano em cenário fictício",
+      "definition": "Aspecto de cenário fictício que parece permitir informação incompleta ou falsa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Apresentar um cenário original neutro com informação limitada. Registrar se a pessoa percebe possibilidade de informação falsa ou incompleta e qual indício citou. Conservar desconhecimento e ausência de justificativa."
+    },
+    {
+      "id": "hirs43-caracteristica-desagradavel-da-situacao",
+      "kind": "indicador",
+      "label": "Característica desagradável atribuída à situação",
+      "definition": "Elemento desagradável da situação identificado pela pessoa e percepção de sua intensidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Registrar em termos gerais o aspecto da situação que a pessoa identifica como desagradável e a força percebida, se fornecida. A avaliação da situação e a emoção própria são campos distintos."
+    },
+    {
+      "id": "hirs43-detalhe-sensorial-sutil-relatado",
+      "kind": "indicador",
+      "label": "Detalhe sensorial relatado em situação neutra",
+      "definition": "Propriedade sensorial sutil relatada em situação neutra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Recuperar a descrição de um aspecto sensorial percebido em ambiente familiar. Conservar o detalhe, o modo de perceber e a informação faltante, sem provocar exposição ou inferir limiar físico."
+    },
+    {
+      "id": "hirs43-ausencia-de-intencao-explicitada",
+      "kind": "indicador",
+      "label": "Ausência de intenção declarada para atividade",
+      "definition": "Falta de intenção para uma atividade explicitamente declarada na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Identificar quais oportunidades de realizar a atividade a pessoa relata e se ela disse que não pretendia realizá-la. Guardar impedimento, ausência de oportunidade, recusa de registrar e falta de informação separadamente."
+    },
+    {
+      "id": "hirs43-acao-apos-aprovacao-percebida",
+      "kind": "indicador",
+      "label": "Manutenção relatada de ação após aprovação",
+      "definition": "Manutenção relatada de uma ação antes associada a aprovação em uma janela posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "tci-cloninger-1993"
+      ],
+      "operationalization": "Registrar uma ação associada pela pessoa a ocasião prévia de aprovação e se relata ter mantido essa ação em outra ocasião. Preservar oportunidade, ordem incerta e interpretação da associação separadamente."
+    },
+    {
+      "id": "hirs43-continuidade-de-pratica-herdada-como-motivo",
+      "kind": "indicador",
+      "label": "Continuidade de prática herdada citada como motivo",
+      "definition": "Continuidade de prática herdada citada como razão para mantê-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Registrar se preservar uma prática herdada em termos gerais foi razão informada para a escolha. A pessoa pode omitir o conteúdo e registrar outro motivo, contexto indisponível ou recusa."
+    },
+    {
+      "id": "hirs43-manter-compromisso-como-motivo-declarado",
+      "kind": "indicador",
+      "label": "Compromisso com pessoas próximas citado como motivo",
+      "definition": "Compromisso assumido com pessoas próximas citado para justificar uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Registrar compromisso definido em termos gerais e se manter a palavra ou poder contar com a pessoa foi citado como razão para agir. Guardar realização ou falta de informação separadamente, sem identificação de terceiros."
     }
   ],
   "relations": [
@@ -56452,6 +57246,1037 @@
       "source_ids": [
         "bandura-autoeficacia-1977"
       ]
+    },
+    {
+      "from": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016",
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016",
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-assertividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-comunhao-afabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-comunhao-afabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016",
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-comunhao-moralidade",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "averill-criatividade-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "averill-aprendizagem-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-criatividade-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "averill-novidade-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-criatividade-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "averill-expressao-efetiva-autentica",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-criatividade-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "cyders-urgencia-afetiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "cyders-urgencia-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cyders-urgencia-afetiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "cyders-urgencia-negativa",
+        "version": 1
+      },
+      "to": {
+        "id": "cyders-urgencia-afetiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-autocompaixao-processos-contrarios",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-autocompaixao-processos-contrarios",
+        "version": 1
+      },
+      "to": {
+        "id": "scs-autocompaixao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023",
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-autojulgamento",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-processos-contrarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-isolamento-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-processos-contrarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-sobreidentificacao",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-processos-contrarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "barrett-diferenciacao-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "barrett-diferenciacao-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "barrett-diferenciacao-negativa",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "to": {
+        "id": "criatividade-quatro-c",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012",
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "kb-little",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012",
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-academico",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-expressivo",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-mecanico-cientifico",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "kaufman-2012-contexto-artistico",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-dominios-autodescricao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "flake-custo-atividade-educacional",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "flake-esforco-propria-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-custo-atividade-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "flake-esforco-demandas-externas",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-custo-atividade-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "flake-renuncia-alternativas",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-custo-atividade-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "flake-custo-psicologico-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-custo-atividade-educacional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-cognicao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-cognicao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995",
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-declarativo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-cognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-declarativo",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995",
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-procedimental",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-cognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-conhecimento-condicional",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-cognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-teoria-tacita",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-teoria-informal",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-teoria-formal",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-sequencia-de-procedimento-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-procedimental",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-condicao-de-escolha-da-estrategia",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-condicional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-esforco-atribuido-ao-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-esforco-propria-atividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-esforco-concorrente-na-janela-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-esforco-demandas-externas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-outra-atividade-adiada-em-favor-do-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-renuncia-alternativas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-experiencia-avaliada-como-custo-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "flake-custo-psicologico-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "flake-custo-dissertacao-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-autoavaliacao-severa-em-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autojulgamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-isolamento-percebido-em-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-isolamento-dificuldade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-afeto-positivo-antes-de-acao-precipitada",
+        "version": 1
+      },
+      "to": {
+        "id": "cyders-urgencia-positiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-afeto-negativo-antes-de-acao-precipitada",
+        "version": 1
+      },
+      "to": {
+        "id": "cyders-urgencia-negativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-aprendizagem-declarada-apos-emocao",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-aprendizagem-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-experiencia-emocional-incomum-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-novidade-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-principio-de-conduta-em-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-comunhao-moralidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-releitura-ludica-autoral",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-humor",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-acao-de-aprofundamento-apos-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-aprendizagem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-criterio-em-dois-casos-equivalentes",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-imparcialidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-contribuicao-propria-em-atividade-coletiva",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-equipe",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-objeto-identificado-por-regioes-sequenciais",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-pi",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-mudancas-descritivas-de-estrategia-figural",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-fx",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-informacao-potencialmente-enganosa-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-engano",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-caracteristica-desagradavel-da-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-negatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-detalhe-sensorial-sutil-relatado",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-perceptiva-neutra",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-ausencia-de-intencao-explicitada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-amotivacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-acao-apos-aprovacao-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dependencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "tci-cloninger-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-continuidade-de-pratica-herdada-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-tradicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs43-manter-compromisso-como-motivo-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-benevolencia-confiabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
     }
   ],
   "sources": [
@@ -57281,6 +59106,54 @@
       "id": "pekrun-controle-valor-2024",
       "citation": "Pekrun R (2024). Control-Value Theory: From Achievement Emotion to a General Theory of Human Emotions. Educational Psychology Review. Tabela 2, p. 10, e seção Control-Value Appraisals, pp. 11–12, no texto depositado na University of Essex.",
       "locator": "https://doi.org/10.1007/s10648-024-09909-7",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "abele-agencia-comunhao-facetas-2016",
+      "citation": "Abele AE, Hauke N, Peters K, Louvet E, Szymkow A e Duan Y (2016). Facets of the Fundamental Content Dimensions: Agency with Competence and Assertiveness—Communion with Warmth and Morality. Frontiers in Psychology. Definições na seção Facets of agency and communion, PMC5118442.",
+      "locator": "https://doi.org/10.3389/fpsyg.2016.01810",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "averill-criatividade-emocional-1999",
+      "citation": "Averill JR (1999). Individual Differences in Emotional Creativity: Structure and Correlates. Journal of Personality. Facetas e definições apresentadas no resumo do estudo.",
+      "locator": "https://doi.org/10.1111/1467-6494.00058",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "cyders-smith-urgencia-2008",
+      "citation": "Cyders MA e Smith GT (2008). Emotion-based dispositions to rash action: Positive and negative urgency. Psychological Bulletin. Distinção teórica no resumo da revisão.",
+      "locator": "https://doi.org/10.1037/a0013341",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "neff-autocompaixao-revisao-2023",
+      "citation": "Neff KD (2023). Self-Compassion: Theory, Method, Research, and Intervention. Annual Review of Psychology. Seis componentes do modelo apresentados no resumo e na revisão da autora.",
+      "locator": "https://doi.org/10.1146/annurev-psych-032420-031047",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "barrett-diferenciacao-emocional-2001",
+      "citation": "Barrett LF, Gross J, Christensen TC e Benvenuto M (2001). Knowing what you're feeling and knowing what to do about it: Mapping the relation between emotion differentiation and emotion regulation. Cognition and Emotion. Duas operacionalizações separadas por valência no resumo.",
+      "locator": "https://doi.org/10.1080/02699930143000239",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "kaufman-dominios-criatividade-2012",
+      "citation": "Kaufman JC (2012). Counting the muses: Development of the Kaufman Domains of Creativity Scale (K-DOCS). Psychology of Aesthetics, Creativity, and the Arts. Cinco contextos de autodescrição no resumo.",
+      "locator": "https://doi.org/10.1037/a0029751",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "flake-custo-dissertacao-2012",
+      "citation": "Flake JK (2012). Measuring cost: The forgotten component of expectancy value theory. Dissertação, James Madison University. Tabela 17, p. 49, e discussão da revisão por especialistas, pp. 76–79.",
+      "locator": "https://commons.lib.jmu.edu/master201019/208/",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "schraw-moshman-teorias-metacognitivas-1995",
+      "citation": "Schraw G e Moshman D (1995). Metacognitive theories. Educational Psychology Review, 7, 351–371. Knowledge of Cognition, pp. 352–354, e Types of Metacognitive Theories, pp. 358–361, em cópia aberta na University of Nebraska–Lincoln.",
+      "locator": "https://doi.org/10.1007/BF02212307",
       "accessed_on": "2026-12-08"
     }
   ]

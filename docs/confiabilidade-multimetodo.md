@@ -834,6 +834,38 @@ seleção preserva a distinção entre ficha operacional, atividade disponível
 e evidência psicométrica.
 [Fichas e condições](../catalog/sources/hio-indicadores-afeto-valores.tsv) · [Métodos e janelas](../catalog/ontology-observation-guides.json)
 
+## Contextos, metacognição e cobertura científica
+
+O Atlas 0.43.0 acrescenta nove subdomínios, 29 fichas candidatas de
+características e 26 indicadores operacionais. A classificação das 29
+fichas mantém 21 facetas, três crenças e cinco contextos em contagens
+separadas. Os contextos seguem as categorias de autodescrição de
+criatividade do estudo de Kaufman e permanecem associados a situações
+de produção e autodescrição.
+
+A revisão de Schraw e Moshman distingue conhecimento declarativo,
+procedimental e condicional. Os observáveis descrevem passos declarados
+ou condições para escolher uma estratégia. A execução efetiva tem
+proveniência própria. A forma tácita ou formal das teorias metacognitivas
+continua sem indicador direto até haver um desenho capaz de investigar
+essa distinção.
+
+A dissertação de Flake fundamenta os recortes de custo percebido da
+atividade educacional. Tempo efetivo, esforço percebido, demandas
+concorrentes e renúncia relatada podem compartilhar a mesma ocorrência.
+Concordância entre esses campos requer interpretação que preserve a
+proveniência. A ficha remete à dissertação de 2012 e mantém a identidade
+do artigo posterior em separado.
+
+Os recortes de Abele, Averill, Cyders e Smith, Neff e Barrett e colegas
+preservam o contexto de cada formulação. O registro do afeto que antecede
+uma ação descrita como precipitada limita-se a situações inócuas já
+ocorridas, com possibilidade de deixar o campo vazio. Relatos de custo,
+autojulgamento e isolamento são voluntários e circunscritos à situação.
+Equivalência entre taxonomias, elegibilidade instrumental e avaliação
+psicométrica continuam vinculadas à revisão específica de cada uso.
+[Fichas e relações](../catalog/sources/hio-taxonomias-contextos-metacognicao.tsv) · [Fontes e edições](../catalog/sources/hio-taxonomias-contextos-metacognicao-fontes.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um
