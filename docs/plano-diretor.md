@@ -331,3 +331,9 @@ Linguagem e Temperamento vinculados a indicadores vigentes. O próximo
 incremento prioriza alvos com pouca cobertura direta e as fontes já
 disponíveis, mantendo a revisão de duplicidade e o escopo descritivo.
 [Roteiros e procedência](confiabilidade-multimetodo.md#roteiros-de-linguagem-e-temperamento)
+
+O Atlas 0.32.0 chega a 235 subdomínios e 1.088 características
+candidatas com curadoria de planejamento, identidade, temperamento
+e contexto executivo. A próxima etapa prioriza observáveis diretamente
+ligados a características com procedência e contexto de coleta definidos.
+[Curadoria e limites](confiabilidade-multimetodo.md#curadoria-de-planejamento-identidade-temperamento-e-contexto-executivo)

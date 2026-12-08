@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.31.0",
+  "ontology_release": "0.32.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -939,6 +939,8 @@
     "fan-alerta": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "fan-conflito": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "fan-orientacao": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "fcbti-forma-energetica-1993": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "fcbti-forma-temporal-1993": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "flanker-latencia-por-condicao": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "flavell-acao": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "flavell-conhecimento": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
@@ -957,6 +959,10 @@
     "gdms-evitativo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "gdms-intuitivo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "gdms-racional": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "gollwitzer-meta-assumida": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "gollwitzer-ocasiao-antecipada": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "gollwitzer-planejamento-contingente": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "gollwitzer-resposta-planejada": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "gross-estagios": {"revision": 1, "class": "agrupamento", "basis": "tipo_de_registro"},
     "gross-processos": {"revision": 1, "class": "agrupamento", "basis": "tipo_de_registro"},
     "gross-processos-atencao": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
@@ -1872,6 +1878,13 @@
     "vig-monitoramento": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "vig-tempo-tarefa": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "vigilancia-prolongada": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "vignoles-autoestima-identitaria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "vignoles-continuidade-identitaria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "vignoles-distintividade-identitaria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "vignoles-eficacia-identitaria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "vignoles-motivos-identitarios": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "vignoles-pertencimento-identitario": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "vignoles-sentido-identitario": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "wason-condicional": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "whoqol-ambiente": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
     "whoqol-fisico": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
@@ -1892,6 +1905,9 @@
     "yonelinas-familiaridade": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "yonelinas-recolhimento": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "yonelinas-reconhecimento": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
-    "yonelinas-reconhecimento-verbal": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"}
+    "yonelinas-reconhecimento-verbal": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "zelazo-contexto-relativamente-neutro": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "zelazo-contexto-saliente": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "zelazo-contextualidade-executiva": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"}
   }
 }

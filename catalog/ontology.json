@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.31.0",
+  "release": "0.32.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -22827,6 +22827,198 @@
         "rothbart-atq-temperamento"
       ],
       "operationalization": "Anotar ocasião e tipo geral de troca, sem identificação de participantes. Separar oportunidade, participação e prazer relatado. Distinguir ocasião sem troca, troca sem prazer e resposta não informada. O registro não estima sociabilidade estável."
+    },
+    {
+      "id": "gollwitzer-planejamento-contingente",
+      "kind": "subdominio",
+      "label": "Planejamento contingente de uma ação (Gollwitzer)",
+      "definition": "Organização prospectiva que vincula uma ocasião antecipada a uma resposta escolhida para uma meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-meta-assumida",
+      "kind": "faceta",
+      "label": "Meta a que o plano serve (Gollwitzer)",
+      "definition": "Resultado ou finalidade assumida que orienta a escolha da ação no plano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-ocasiao-antecipada",
+      "kind": "faceta",
+      "label": "Ocasião antecipada como sinal de ação (Gollwitzer)",
+      "definition": "Circunstância especificada de antemão para dar ocasião à resposta escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-resposta-planejada",
+      "kind": "faceta",
+      "label": "Ação escolhida para a ocasião prevista (Gollwitzer)",
+      "definition": "Resposta escolhida prospectivamente para realizar quando a circunstância especificada ocorrer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "vignoles-motivos-identitarios",
+      "kind": "subdominio",
+      "label": "Motivos na construção da identidade (Vignoles)",
+      "definition": "Recorte de seis motivos propostos para manter ou ampliar qualidades percebidas nos elementos da própria identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-autoestima-identitaria",
+      "kind": "faceta",
+      "label": "Motivo de estima de si na identidade (Vignoles)",
+      "definition": "Busca de sustentar uma avaliação positiva de si por meio de elementos identitários.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-continuidade-identitaria",
+      "kind": "faceta",
+      "label": "Motivo de continuidade na identidade (Vignoles)",
+      "definition": "Busca de conservar uma conexão percebida entre formas de se reconhecer ao longo do tempo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-distintividade-identitaria",
+      "kind": "faceta",
+      "label": "Motivo de distintividade na identidade (Vignoles)",
+      "definition": "Busca de reconhecer elementos identitários próprios que permitem diferenciar-se de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-pertencimento-identitario",
+      "kind": "faceta",
+      "label": "Motivo de pertencimento na identidade (Vignoles)",
+      "definition": "Busca de sustentar a sensação de inclusão por meio de elementos de identificação própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-eficacia-identitaria",
+      "kind": "faceta",
+      "label": "Motivo de eficácia na identidade (Vignoles)",
+      "definition": "Busca de elementos identitários que amparem a percepção de poder atuar diante de circunstâncias relevantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-sentido-identitario",
+      "kind": "faceta",
+      "label": "Motivo de sentido na identidade (Vignoles)",
+      "definition": "Busca de significado nos elementos usados para compreender quem se é.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "fcbti-forma-temporal-1993",
+      "kind": "subdominio",
+      "label": "Organização temporal do temperamento (FCB-TI de 1993)",
+      "definition": "Agrupamento de características formais da dinâmica temporal da conduta. A edição original reúne vivacidade comportamental e perseveração nessa classe.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "strelau-zawadzki-fcbti-1993"
+      ]
+    },
+    {
+      "id": "fcbti-forma-energetica-1993",
+      "kind": "subdominio",
+      "label": "Organização energética do temperamento (FCB-TI de 1993)",
+      "definition": "Agrupamento de características formais da energia na conduta. A edição original inclui sensibilidade sensorial, resistência, reatividade emocional e atividade nessa classe.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "strelau-zawadzki-fcbti-1993"
+      ]
+    },
+    {
+      "id": "zelazo-contextualidade-executiva",
+      "kind": "subdominio",
+      "label": "Saliência motivacional em tarefas executivas (Zelazo e Carlson)",
+      "definition": "Recorte de situações de autorregulação que variam quanto à importância emocional ou motivacional para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "id": "zelazo-contexto-saliente",
+      "kind": "faceta",
+      "label": "Situação executiva com saliência emocional ou motivacional",
+      "definition": "Condição de investigação em que a situação ou suas consequências têm importância emocional ou motivacional para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "id": "zelazo-contexto-relativamente-neutro",
+      "kind": "faceta",
+      "label": "Situação executiva relativamente neutra",
+      "definition": "Condição de investigação escolhida por apresentar menor saliência emocional ou motivacional em relação à comparação adotada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
     }
   ],
   "relations": [
@@ -50317,6 +50509,320 @@
       "source_ids": [
         "rothbart-atq-temperamento"
       ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-padrao-se-entao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999",
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-meta-assumida",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-meta-assumida",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-intencao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999",
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-ocasiao-antecipada",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-resposta-planejada",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-autoestima-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-continuidade-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-continuidade-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "reese21-tema",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006",
+        "reese-coerencia-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-distintividade-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-pertencimento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-pertencimento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-vinculo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-eficacia-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-eficacia-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-sentido-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-sentido-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-significado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006",
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "fcbti-forma-temporal-1993",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "strelau-zawadzki-fcbti-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "fcbti-forma-energetica-1993",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "strelau-zawadzki-fcbti-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "zelazo-contextualidade-executiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "zelazo-contexto-saliente",
+        "version": 1
+      },
+      "to": {
+        "id": "zelazo-contextualidade-executiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "zelazo-contexto-relativamente-neutro",
+        "version": 1
+      },
+      "to": {
+        "id": "zelazo-contextualidade-executiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "zelazo-carlson-contextos-executivos-2012"
+      ]
     }
   ],
   "sources": [
@@ -50996,6 +51502,30 @@
       "id": "condon-sapa-spi-preprint-v1",
       "citation": "Condon DM. The SAPA Personality Inventory: An Empirically-Derived, Hierarchically-Organized Self-Report Personality Assessment Model. PsyArXiv, versão 1 depositada em 2018, manuscrito datado de 2017. Tabela 25 e seção 10.2.",
       "locator": "https://doi.org/10.31234/osf.io/sc4p9",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "gollwitzer-intencoes-implementacao-1999",
+      "citation": "Gollwitzer PM (1999). Implementation Intentions: Strong Effects of Simple Plans. American Psychologist. Seção Implementation Intentions, cotejada na cópia institucional da Universidade de Constança.",
+      "locator": "https://doi.org/10.1037/0003-066X.54.7.493",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "vignoles-motivos-identidade-2006",
+      "citation": "Vignoles VL et al. (2006). Beyond self-esteem: Influence of multiple motives on identity construction. Journal of Personality and Social Psychology. Seis motivos nomeados no resumo do estudo.",
+      "locator": "https://doi.org/10.1037/0022-3514.90.2.308",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "strelau-zawadzki-fcbti-1993",
+      "citation": "Strelau J, Zawadzki B (1993). The Formal Characteristics of Behaviour–Temperament Inventory (FCB-TI): Theoretical assumptions and scale construction. European Journal of Personality. Agrupamentos documentados no resumo da edição original.",
+      "locator": "https://doi.org/10.1002/per.2410070504",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "zelazo-carlson-contextos-executivos-2012",
+      "citation": "Zelazo PD, Carlson SM (2012). Hot and Cool Executive Function in Childhood and Adolescence: Development and Plasticity. Child Development Perspectives. Revisão conceitual sobre saliência motivacional e emocional.",
+      "locator": "https://doi.org/10.1111/j.1750-8606.2012.00246.x",
       "accessed_on": "2026-12-08"
     }
   ]

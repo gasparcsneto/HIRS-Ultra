@@ -497,6 +497,30 @@ relaciona o diário aos indicadores em termos descritivos. A interpretação
 se limita à ocasião, às condições declaradas e à procedência do registro.
 [Variantes versionadas](../catalog/hmaa-guide-family.json)
 
+## Curadoria de planejamento, identidade, temperamento e contexto executivo
+
+O Atlas 0.32.0 inclui cinco subdomínios e onze facetas candidatas.
+Em Gollwitzer, a meta assumida, a ocasião antecipada e a ação planejada
+têm funções próprias no plano. O vínculo com o CAPS indica a forma
+condicional compartilhada com padrões investigados nesse modelo. A ficha
+de meta indica sobreposição candidata com a intenção de Ajzen. O plano
+registra uma decisão anterior à ocasião. A ação efetivamente realizada
+e sua possível automaticidade exigem observação própria.
+
+O resumo de Vignoles e colegas documenta seis motivos na construção
+da identidade. As fichas preservam o recorte motivacional e registram
+sobreposições com conceitos vigentes. Os agrupamentos energéticos e
+temporais do FCB-TI se limitam à edição original de 1993. As definições
+das facetas do FCB-TI e do IRI aguardam cotejo textual da edição. Em
+Zelazo e Carlson, a saliência emocional ou motivacional classifica a
+condição da tarefa executiva. A neutralidade é relativa à comparação.
+Os dois contextos têm classe transversal de contexto.
+
+O lote usa descrições próprias e fontes com edição identificada.
+A aplicação de instrumentos permanece sujeita à revisão científica e
+de direitos. Os registros acrescentados têm status de candidato.
+[Fichas conceituais](../catalog/sources/hio-taxonomias-principais.tsv) · [Lote versionado](../catalog/ontology-primary-taxonomy-batch.json)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

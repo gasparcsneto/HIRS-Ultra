@@ -250,13 +250,31 @@ class OntologyExpansionTest(unittest.TestCase):
                             and set(edge["source_ids"]) == {"neff-autocompaixao-teoria-2003", "scs-autocompaixao-origem"}
                             for edge in focused["relations"]))
         mapping.update(classes.overrides(focused_sheet))
+        primary = review.load(catalog / "ontology-primary-taxonomy-batch.json")
+        primary_release = self.atlas_release(catalog, primary["release"])
+        primary_base = preceding(primary_release, primary)
+        primary_sheet = catalog / "sources/hio-taxonomias-principais.tsv"
+        primary_sources = review.load(catalog / "sources/hio-taxonomias-principais-fontes.json")
+        self.assertEqual(classes.batch(primary_base, primary_sheet, primary_sources, primary_release["release"]), primary)
+        self.assertEqual(review.expand_batch(primary_base, primary), primary_release)
+        review.assess(primary_base, primary_release)
+        self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
+                            for node in primary["nodes"]))
+        fcbti = [n["kind"] for n in primary["nodes"] if n["id"].startswith("fcbti-")]
+        vignoles = [n["kind"] for n in primary["nodes"] if n["id"].startswith("vignoles-")]
+        self.assertEqual(fcbti, ["subdominio", "subdominio"])
+        self.assertEqual(vignoles.count("faceta"), 6)
+        self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "caps-padrao-se-entao"
+                            and len(edge["source_ids"]) == 2 for edge in primary["relations"]))
+        mapping.update(classes.overrides(primary_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
                     "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca",
                     "occ-eventos":"agrupamento", "ryff-proposito-vida":"faceta",
-                    "amabile-ambiente-social":"contexto"}
+                    "amabile-ambiente-social":"contexto", "gollwitzer-ocasiao-antecipada":"contexto",
+                    "zelazo-contexto-saliente":"contexto", "zelazo-contexto-relativamente-neutro":"contexto"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
