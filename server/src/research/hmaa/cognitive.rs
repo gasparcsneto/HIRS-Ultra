@@ -97,6 +97,7 @@ pub enum Kind {
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
     ParesFiguraPalavra,
+    ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
     MonitoramentoSequencial,
@@ -230,6 +231,7 @@ pub enum Block {
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
     ParesFiguraPalavra { trials: Vec<Detection> },
+    ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
     MonitoramentoSequencial { trials: Vec<Detection> },
@@ -373,6 +375,7 @@ impl Block {
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
             Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
+            Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
             Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
@@ -661,6 +664,7 @@ impl Submission {
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
             | Block::ParesFiguraPalavra { .. }
+            | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
             | Block::MonitoramentoSequencial { .. }

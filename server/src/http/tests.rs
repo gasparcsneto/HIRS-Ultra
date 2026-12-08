@@ -1484,7 +1484,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 140);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 141);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2721,6 +2721,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("baddeley-sistemas", "pares_figura_palavra"),
+        ("chc21-gc", "concordancia_gramatical"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2849,6 +2850,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 .unwrap();
             assert_eq!(trials[0]["preview_ms"], 1800);
             assert_eq!(trials[1]["preview_ms"], 1800);
+        }
+        if kind == "concordancia_gramatical" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["trials"], 8);
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["correct"], 8);
+            assert!(conditions[0].get("recognition").is_none());
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
         assert_eq!(

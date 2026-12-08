@@ -450,6 +450,31 @@ As novas fichas documentam possibilidades de observação descritiva
 e mantêm a avaliação psicométrica condicionada à elegibilidade instrumental.
 [Ficha de observáveis](../catalog/sources/hio-observaveis-macrodominios.tsv) · [Lote versionado](../catalog/ontology-undercovered-operational-batch.json)
 
+## Experimento autoral de concordância escrita
+
+O participante verifica a concordância sujeito–verbo segundo uma
+convenção escrita do português brasileiro, apresentada nas instruções.
+Dezesseis frases de cinco palavras cruzam o número do núcleo, o
+número do substantivo interveniente e a concordância formal. Cada
+combinação tem dois ensaios, um núcleo de cada gênero e posição serial
+média de 8,5. A ordem é fixa. Os botões mantêm as posições e a resposta
+esperada distribui-se igualmente entre eles.
+
+O relatório apresenta decisões, divergências, omissões e confiança
+opcional por condição. O Atlas relaciona o registro à ficha de
+relação gramatical em enunciado autoral. O laboratório guarda o
+contexto, interrupções e marcas de software mediante consentimento
+do protocolo. Familiaridade das palavras, práticas linguísticas,
+leitura e formato de apresentação podem influenciar a execução.
+O alcance é descritivo e restrito às frases apresentadas.
+
+Wagers e colegas estudaram leitura automonitorada em inglês. Scher e
+Faria estudaram produção de crianças falantes de português brasileiro.
+As referências fundamentam o contraste entre os números dos substantivos.
+A atividade no HIRS envolve julgamento explícito em outra modalidade,
+com materiais próprios e uma janela operacional uniforme.
+[Estudo de compreensão](https://doi.org/10.1016/j.jml.2009.04.002) · [Estudo de produção](https://doi.org/10.17851/2237-2083.34.2.246-266)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

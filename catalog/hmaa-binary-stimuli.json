@@ -1196,5 +1196,99 @@
       }
     ],
     "legend": "Declarar confiança em conclusões"
+  },
+  "concordancia_gramatical": {
+    "labels": [
+      "Substantivos no mesmo número",
+      "Substantivos em números diferentes"
+    ],
+    "indicator": "hirs37-relacao-gramatical-enunciado",
+    "prompt": "O verbo concorda em número com o núcleo do sujeito?",
+    "yes": "Sim, concorda",
+    "no": "Não concorda",
+    "limit_ms": 12000,
+    "legend": "Decisões de concordância segundo a convenção escrita indicada",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "O mapa do ciclista desbotam.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "O caderno dos artistas amarelam.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "A lista do grupo muda.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "A pasta dos desenhistas rasga.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "As placas do estacionamento brilha.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Os livros dos alunos pesam.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Os relógios do estúdio atrasam.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "As caixas dos feirantes tomba.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Os bilhetes dos músicos circula.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "As chaves do portão emperram.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "As fichas dos técnicos secam.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Os envelopes do correio chega.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "O cartão dos visitantes vence.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "O monitor do laboratório falha.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "A janela dos apartamentos fecham.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "A luminária do corredor piscam.",
+        "expected": false
+      }
+    ]
   }
 }

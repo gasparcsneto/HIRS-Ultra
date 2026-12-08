@@ -5802,6 +5802,36 @@
           ]
         }
       }
+    },
+    {
+      "id": "concordancia_gramatical",
+      "title": "Verificar a concordância em frases autorais",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Em cada frase, observe o núcleo do sujeito. Pela convenção escrita usada aqui, o verbo acompanha o número desse núcleo: singular ou plural. Escolha se o verbo acompanha esse número. Você pode registrar sua confiança.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 6,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gc",
+      "protocol": {
+        "atlas_node": "hirs37-relacao-gramatical-enunciado",
+        "purpose": "Descrever decisões sobre concordância sujeito–verbo em frases escritas de cinco palavras, com números iguais ou diferentes entre o núcleo e o substantivo interveniente.",
+        "completion": "Salvar 16 tentativas com condição, resposta ou omissão, marcas do navegador e confiança opcional.",
+        "limitation": "As frases seguem uma convenção de escrita declarada. A ordem é fixa e o conjunto é curto. Familiaridade, leitura, diferenças linguísticas e dispositivo podem afetar as respostas. As contagens descrevem esta execução.",
+        "consent": "Autorizo guardar nesta instalação cifrada minhas decisões, omissões, confiança opcional, contexto e marcas de software desta tarefa. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "O material autoral fixa o número dos substantivos e a concordância formal de cada frase.",
+          "steps": [],
+          "experiment": "concordancia_gramatical"
+        }
+      }
     }
   ]
 }

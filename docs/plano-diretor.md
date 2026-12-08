@@ -318,3 +318,10 @@ e Temperamento. Os métodos e os limites de cada ocasião acompanham
 as fichas. A próxima etapa coteja uma tarefa original de concordância
 gramatical para ampliar a cobertura experimental em Linguagem.
 [Vínculos diretos](confiabilidade-multimetodo.md#vínculos-diretos-em-linguagem-e-temperamento)
+
+O laboratório chega a 20 experimentos automatizados com a tarefa
+autoral de concordância escrita. A integração do HMAA e do Atlas
+acompanha decisões e omissões em duas condições de número.
+As próximas atividades priorizam vincular observáveis já catalogados
+a protocolos compatíveis e ampliar a cobertura direta com fontes verificadas.
+[Desenho e limites](confiabilidade-multimetodo.md#experimento-autoral-de-concordância-escrita)

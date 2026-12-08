@@ -93,11 +93,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 140)
+        self.assertEqual(len({row["id"] for row in protocols}), 141)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 108)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 45, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 46, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -213,13 +213,27 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(crossed["cenarios"]["transferencia_da_condicao_anterior"]["vies_em_posicoes"], .025)
         self.assertGreater(designs["cruzado_sem_uma_forma"]["equilibrio"]["desequilibrio_maximo_por_posicao"], 0)
 
+    def test_grammar_task_balances_number_condition_and_serial_position(self):
+        trials = read("catalog/hmaa-binary-stimuli.json")["concordancia_gramatical"]["trials"]
+        cells = {}
+        self.assertEqual(len({trial["display"] for trial in trials}), 16)
+        for position, trial in enumerate(trials, 1):
+            article, _, connector, _, _ = trial["display"].split()
+            cell = (article.endswith("s"), connector == "dos", trial["expected"])
+            cells.setdefault(cell, []).append((position, article.startswith("A")))
+        self.assertEqual(len(cells), 8)
+        for rows in cells.values():
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(sum(position for position, _ in rows), 17)
+            self.assertEqual({gender for _, gender in rows}, {False, True})
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra"}:
+            if name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra", "concordancia_gramatical"}:
                 self.assertEqual(len(trials), 16)
                 for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):
                     group = [row for row in trials if row["condition"] == condition]
@@ -261,6 +275,14 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual(trial["display"] in trial["preview"][0].split(" · "), trial["expected"])
                 elif name in {"reconhecimento_arranjos", "pares_figura_palavra"}:
                     self.assertEqual(trial["display"] in trial["preview"], trial["expected"])
+                elif name == "concordancia_gramatical":
+                    article, _, connector, _, verb = trial["display"].removesuffix(".").split()
+                    self.assertIn(article, {"O", "A", "Os", "As"})
+                    self.assertIn(connector, {"do", "dos"})
+                    head_plural = article.endswith("s")
+                    intervening_plural = connector == "dos"
+                    self.assertEqual(int(head_plural != intervening_plural), trial["condition"])
+                    self.assertEqual(head_plural == verb.endswith("m"), trial["expected"])
                 elif name == "monitoramento_sequencial":
                     self.assertEqual(len(trial["preview"]), (5, 8)[trial["condition"]])
                     self.assertEqual("7" in trial["preview"], trial["expected"])
