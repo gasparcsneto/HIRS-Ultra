@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.37.0",
+  "release": "0.38.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -23825,6 +23825,32 @@
       "source_ids": [
         "mcgrew-chc-codebook-2014"
       ]
+    },
+    {
+      "id": "hirs40-estimativa-visual-comprimento-referencia",
+      "kind": "indicador",
+      "label": "Estimativa visual e leitura de comprimento do mesmo objeto",
+      "definition": "Estimativa visual inicial, seguida por leitura de referência do comprimento do mesmo objeto na mesma unidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar a dimensão escolhida, a estimativa antes de consultar a referência e a leitura posterior na mesma unidade. Conservar a ordem declarada e a fonte da leitura. Assinalar referência ausente, unidade divergente ou ocasião não comparável. A diferença corresponde àquela comparação, sem representar uma capacidade geral."
+    },
+    {
+      "id": "hirs40-vividez-imagem-mental-declarada",
+      "kind": "indicador",
+      "label": "Vividez visual descrita após imaginar uma forma",
+      "definition": "Vividez visual que a pessoa diz experimentar após uma instrução autoral sem imagem exposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar a instrução, o momento da percepção e como a pessoa descreve a vividez em palavras próprias. Distinguir imagem percebida, ausência informada, relato retrospectivo, falta de informação e recusa. A quantidade de detalhes tem outra unidade e fica fora desta leitura."
     }
   ],
   "relations": [
@@ -52699,6 +52725,34 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs40-estimativa-visual-comprimento-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-le",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs40-vividez-imagem-mental-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-im",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "mcgrew-chc-codebook-2014"
       ]

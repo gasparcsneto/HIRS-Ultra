@@ -1,6 +1,6 @@
 {
-  "version": "1.13.0",
-  "ontology_release": "0.37.0",
+  "version": "1.14.0",
+  "ontology_release": "0.38.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2659,6 +2659,18 @@
       "context": "Atividade habitual e ação de baixo risco.",
       "window": "Da intenção inicial até a percepção do desvio.",
       "limitation": "Os relatos do mesmo episódio podem ter uma origem comum. A causa do desvio permanece indeterminada."
+    },
+    "hirs40-estimativa-visual-comprimento-referencia": {
+      "method": "Estimativa e leitura direta declaradas",
+      "context": "Objeto comum com uma dimensão definida e referência doméstica disponível, se houver.",
+      "window": "Uma ocasião, com a ordem da estimativa e da consulta informada.",
+      "limitation": "A leitura de referência depende da régua e das condições da ocasião. Comparações exigem a mesma grandeza e unidade."
+    },
+    "hirs40-vividez-imagem-mental-declarada": {
+      "method": "Autorrelato logo após imaginação visual",
+      "context": "Instrução breve, de baixo risco, com situação visual genérica e sem imagem exibida.",
+      "window": "Após uma tentativa definida no protocolo. Assinalar relato retrospectivo.",
+      "limitation": "Vividez autorrelatada descreve a experiência na ocasião. Contagens de detalhes e desempenho visual têm evidências próprias."
     }
   }
 }

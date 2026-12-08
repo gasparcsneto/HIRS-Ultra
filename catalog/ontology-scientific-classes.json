@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.37.0",
+  "ontology_release": "0.38.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1320,6 +1320,8 @@
     "hirs39-prevencao-razao-declarada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs39-promocao-razao-declarada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs39-resposta-emocional-ajuste": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs40-estimativa-visual-comprimento-referencia": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs40-vividez-imagem-mental-declarada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

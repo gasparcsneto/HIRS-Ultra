@@ -377,3 +377,10 @@ do CHC de 2014. O Atlas 0.37.0 corrige a ficha UM, seleciona a revisão
 vigente na interface e preserva as duas revisões na API, com o mesmo total
 de características.
 [Capacidades e edições CHC](confiabilidade-multimetodo.md#capacidades-específicas-no-chc-de-2014)
+
+O Atlas 0.38.0 associa observáveis candidatos à estimativa visual de
+comprimento e à vividez declarada de imagem mental. A biblioteca chega
+a 150 protocolos originais, incluindo 20 experimentos automatizados.
+O roteiro de comprimento guarda estimativa, leitura comparável ou
+lacuna no contexto da mesma ocasião.
+[Observação e roteiro](confiabilidade-multimetodo.md#estimativa-visual-e-vividez-de-imagens-mentais)

@@ -51,7 +51,8 @@ class CatalogTest(unittest.TestCase):
                             ("contextual-indicators", "hio-observaveis-conceituais"),
                             ("undercovered-operational", "hio-observaveis-macrodominios"),
                             ("plans-and-context", "hio-observaveis-planos-contextos"),
-                            ("affect-goals-observation", "hio-indicadores-afeto-metas")):
+                            ("affect-goals-observation", "hio-indicadores-afeto-metas"),
+                            ("chc-observation", "hio-indicadores-chc-2014")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -101,6 +102,11 @@ class CatalogTest(unittest.TestCase):
         for node in affect["nodes"]:
             item = guides[node["id"]]
             self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        chc = read("catalog/ontology-chc-observation-batch.json")
+        self.assertEqual({r["to"]["id"] for r in chc["relations"]}, {"chc21-gv-le", "chc21-gv-im"})
+        for node in chc["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
 
     def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
         protocols = read("catalog/hmaa-protocols.json")["activities"]
@@ -114,11 +120,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 162)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 129)
+        self.assertEqual(len({row["id"] for row in protocols}), 163)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 130)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 20, 2: 53, 3: 51, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 20, 2: 54, 3: 51, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -165,6 +171,7 @@ class CatalogTest(unittest.TestCase):
             "hirs34-atributo-grupo-usado-proprio", "hirs35-sono-satisfacao-reparo-ocasiao",
             "hirs34-ato-manter-contato-relatado", "hirs39-autofoco-publico-ocasiao",
             "hirs35-significado-proprio-situado",
+            "hirs40-estimativa-visual-comprimento-referencia",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))

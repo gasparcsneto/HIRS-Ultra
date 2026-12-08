@@ -6777,6 +6777,51 @@
           ]
         }
       }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_estimativa_e_leitura_de_comprimento",
+      "title": "Estimar visualmente um comprimento e conferir com uma régua",
+      "instruction": "Escolha um objeto comum e uma dimensão fácil de identificar. Escolha a unidade e registre sua estimativa visual antes de olhar a régua. Se não tiver uma referência disponível, pode registrar a ausência.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-gv",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever, na mesma unidade, a estimativa inicial e a leitura de referência daquele comprimento.",
+        "completion": "Registrar a estimativa, a ordem das ações e a leitura da régua, se disponível. Assinalar a ausência ou uma diferença de unidade.",
+        "limitation": "A diferença descreve a ocasião com a referência e ordem informadas. Sem leitura comparável, o resultado fica em aberto. A atividade preserva a revisão descritiva e exige outro desenho para examinar capacidade ou precisão física.",
+        "consent": "Autorizo guardar no laboratório cifrado a estimativa e a eventual leitura dessa dimensão. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs40-estimativa-visual-comprimento-referencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs40-estimativa-visual-comprimento-referencia, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que dimensão escolheu, em que unidade, e qual foi a sua estimativa antes de consultar a régua?",
+              "observable": "Dimensão, unidade e estimativa inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você conferiu com uma régua? Se sim, registre a leitura da mesma dimensão e indique quando consultou a régua.",
+              "observable": "Leitura, referência usada e ordem declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se a leitura foi da mesma dimensão e na mesma unidade, que diferença observou? Se não, indique o que ficou sem comparação.",
+              "observable": "Comparabilidade, diferença ou lacuna"
+            }
+          ]
+        }
+      }
     }
   ]
 }

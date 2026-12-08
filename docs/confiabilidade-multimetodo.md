@@ -689,6 +689,29 @@ adicional. As dez fichas novas descrevem capacidades candidatas. O
 desempenho de participantes exige atividades e evidências adequadas.
 [Fichas versionadas](../catalog/sources/hio-chc-2014-complemento.tsv) · [Guia CHC de 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
 
+## Estimativa visual e vividez de imagens mentais
+
+O Atlas 0.38.0 associa dois observáveis candidatos a fichas do CHC de
+2014. O roteiro autoral de nível Standard registra a estimativa visual
+inicial e, quando possível, a leitura direta da mesma dimensão com uma
+régua. O participante informa a ordem, a dimensão e a unidade. A mesma
+grandeza e unidade permitem uma comparação descritiva na ocasião. Quando
+falta referência ou as unidades divergem, a ficha recebe a lacuna.
+
+A atividade reutiliza a família HMAA com consentimento próprio, rascunho
+cifrado e vínculo com a edição vigente. O roteiro existente de ancoragem
+continua servindo à análise de mudança de palpite depois de consultar uma
+referência. A leitura de comprimento fornece um resultado de referência
+para a comparação situada. A precisão da régua e a capacidade geral do
+participante exigem outros desenhos.
+
+A vividez visual permanece um relato candidato, registrado em palavras
+próprias após uma instrução definida. Quantidade de detalhes e desempenho
+visual requerem evidência própria. Uma atividade de reconhecimento breve
+para UM aguarda condições que distingam audibilidade, discriminação e
+retenção de padrões sonoros.
+[Fichas e condições](../catalog/sources/hio-indicadores-chc-2014.tsv) · [Roteiro original](../catalog/hmaa-guide-family.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um
