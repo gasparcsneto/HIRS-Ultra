@@ -391,3 +391,10 @@ autoconceito, identidade e horizonte subjetivo. A etapa de operacionalização
 deve distinguir atribuições, estratégias relatadas e ações observáveis,
 preservando a procedência compartilhada e as limitações de cada método.
 [Taxonomias e limites](confiabilidade-multimetodo.md#percepção-social-regulação-interpessoal-e-identidade)
+
+O Atlas 0.40.0 registra 561 indicadores candidatos e 540 elementos com
+indicador direto. As fichas sociais e identitárias distinguem ação,
+expectativa, motivo declarado, hipótese e evidência ausente. As metas
+seguintes priorizam novas características com definições verificáveis e
+observáveis em áreas ainda pouco cobertas.
+[Observáveis e limites](confiabilidade-multimetodo.md#observáveis-sociais-e-identitários-situados)

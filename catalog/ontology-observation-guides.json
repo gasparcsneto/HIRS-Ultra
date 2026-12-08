@@ -1,6 +1,6 @@
 {
-  "version": "1.14.0",
-  "ontology_release": "0.39.0",
+  "version": "1.15.0",
+  "ontology_release": "0.40.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2671,6 +2671,108 @@
       "context": "Instrução breve, de baixo risco, com situação visual genérica e sem imagem exibida.",
       "window": "Após uma tentativa definida no protocolo. Assinalar relato retrospectivo.",
       "limitation": "Vividez autorrelatada descreve a experiência na ocasião. Contagens de detalhes e desempenho visual têm evidências próprias."
+    },
+    "hirs41-alvo-regulacao-interpessoal": {
+      "method": "Relato situado de interação",
+      "context": "Interação cotidiana voluntária, com papéis genéricos.",
+      "window": "Uma interação e o momento do relato.",
+      "limitation": "A dependência descrita permanece uma hipótese contextual. Nenhuma característica de terceiros é registrada."
+    },
+    "hirs41-companhia-para-afeto-positivo": {
+      "method": "Relato de iniciativa interpessoal",
+      "context": "Ocasião cotidiana agradável, descrita sem identificação de terceiros.",
+      "window": "Entre a intenção e eventual contato, com procedência registrada.",
+      "limitation": "A iniciativa não estabelece a qualidade do vínculo nem a causa de mudança afetiva."
+    },
+    "hirs41-outra-perspectiva-em-preocupacao": {
+      "method": "Relato de ação de contextualização",
+      "context": "Preocupação cotidiana de baixo risco escolhida por quem registra.",
+      "window": "Ocasião de busca ou escuta declarada.",
+      "limitation": "Recorrer a uma perspectiva diz respeito à própria preocupação e não mede a inferência de estados mentais alheios."
+    },
+    "hirs41-manejo-alheio-referencia": {
+      "method": "Relato de modelagem social",
+      "context": "Situação comum, sem descrição identificável de outras pessoas.",
+      "window": "Da observação à decisão própria relatada, quando distinguíveis.",
+      "limitation": "A observação não demonstra a intenção ou a eficácia do manejo adotado por outra pessoa."
+    },
+    "hirs41-ajuste-estimativa-outra-perspectiva": {
+      "method": "Comparação de estimativas em cenário fictício",
+      "context": "Cenário autoral com personagem e nova informação claramente delimitados.",
+      "window": "Dentro de uma mesma série de resposta declarada.",
+      "limitation": "A mudança e o motivo declarado de encerramento descrevem o cenário. Acurácia e mecanismo de ajuste requerem outras evidências."
+    },
+    "hirs41-comparar-opiniao-referencia": {
+      "method": "Autorrelato de avaliação de opinião",
+      "context": "Assunto cotidiano escolhido, sem identificar pessoas ou grupos.",
+      "window": "Uma ocasião, com ordem inicial e posterior declarada.",
+      "limitation": "O relato descreve a avaliação da opinião, sem inferir conformidade geral ou acerto objetivo."
+    },
+    "hirs41-comparar-habilidade-percebida-referencia": {
+      "method": "Autorrelato de comparação de habilidade",
+      "context": "Atividade comum sem identificar pessoas comparadas.",
+      "window": "Uma ocasião de avaliação própria.",
+      "limitation": "Avaliar a própria habilidade e observar desempenho são alvos diferentes."
+    },
+    "hirs41-corruminacao-participacao-episodio": {
+      "method": "Relato da própria participação em conversa",
+      "context": "Interação voluntária sobre dificuldade comum, sem material íntimo obrigatório.",
+      "window": "Episódio delimitado, com retomadas descritas dentro da mesma origem.",
+      "limitation": "O registro descreve a própria participação e seus limites. O estado de outras pessoas permanece indeterminado."
+    },
+    "hirs41-clareza-enunciar-crenca-sobre-si": {
+      "method": "Relato de definição e segurança percebida",
+      "context": "Autodescrição voluntária de baixo risco, com tema escolhido.",
+      "window": "Uma ocasião declarada de autorreflexão.",
+      "limitation": "A clareza daquela formulação não estabelece clareza geral do autoconceito."
+    },
+    "hirs41-consistencia-crenca-contexto": {
+      "method": "Confronto descritivo de crenças próprias",
+      "context": "Duas formulações próprias comparáveis quanto ao contexto.",
+      "window": "Uma sessão ou episódio explicitamente delimitado.",
+      "limitation": "Diferenças entre contextos podem alterar a interpretação. A compatibilidade percebida depende das formulações."
+    },
+    "hirs41-continuidade-crenca-em-dois-momentos": {
+      "method": "Comparação temporal descritiva",
+      "context": "Dois registros próprios com finalidade compatível e contexto identificável.",
+      "window": "Dois momentos datados, sem impor intervalo de validade psicométrica.",
+      "limitation": "Comparabilidade e estabilidade entre outros contextos exigem observações próprias."
+    },
+    "hirs41-horizonte-temporal-social-declarado": {
+      "method": "Relato da perspectiva temporal",
+      "context": "Deliberação social cotidiana com horizonte voluntariamente descrito.",
+      "window": "Uma ocasião e o horizonte a que ela se refere.",
+      "limitation": "O horizonte subjetivo não equivale a um prazo objetivo e pode variar por decisão."
+    },
+    "hirs41-escolha-compromisso-identitario": {
+      "method": "Relato de escolha identitária",
+      "context": "Domínio identitário de baixo risco escolhido pela pessoa.",
+      "window": "Até a escolha declarada, com data ou etapa conhecida.",
+      "limitation": "Escolha não demonstra identificação duradoura ou execução da decisão."
+    },
+    "hirs41-congruencia-com-compromisso-identitario": {
+      "method": "Relato sobre identificação com compromisso",
+      "context": "Compromisso existente voluntariamente escolhido.",
+      "window": "Uma ocasião em que a pessoa refletiu sobre um compromisso já assumido.",
+      "limitation": "A congruência declarada depende do contexto e não estabelece um estado identitário."
+    },
+    "hirs41-alternativas-antes-compromisso-identitario": {
+      "method": "Relato de opções consideradas",
+      "context": "Domínio da própria identidade em que houve possibilidade de escolha.",
+      "window": "Antes da escolha ou registro retrospectivo marcado.",
+      "limitation": "O número de alternativas relatadas não mede maturidade identitária."
+    },
+    "hirs41-exame-compromisso-assumido": {
+      "method": "Relato de reexame de compromisso",
+      "context": "Compromisso existente em domínio voluntário, sem dados identificáveis de terceiros.",
+      "window": "Uma ocasião de revisão posterior à escolha.",
+      "limitation": "Relato de revisão não estabelece instabilidade nem exploração ruminativa medida."
+    },
+    "hirs41-prioridades-declaradas-meta-social": {
+      "method": "Relato da prioridade de uma meta",
+      "context": "Meta social escolhida, em situação de baixo risco.",
+      "window": "Uma decisão com referência temporal identificável.",
+      "limitation": "O relato conserva razões coexistentes. Horizonte subjetivo, prazo e efeito da escolha exigem campos ou registros próprios."
     }
   }
 }

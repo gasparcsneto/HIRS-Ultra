@@ -746,6 +746,30 @@ Direitos, autorização de aplicação e evidência para o uso brasileiro
 continuam vinculados à curadoria específica de cada edição instrumental.
 [Fichas e vínculos](../catalog/sources/hio-taxonomias-sociais-aprendizagem.tsv) · [Fontes primárias](../catalog/sources/hio-taxonomias-sociais-aprendizagem-fontes.json)
 
+## Observáveis sociais e identitários situados
+
+O Atlas 0.40.0 acrescenta 17 observáveis candidatos com método, janela,
+contexto e limitações. Na regulação interpessoal, ação declarada, alvo,
+resposta esperada e resposta observada têm campos próprios. A alegação de
+dependência entre resposta e efeito descrito permanece aberta à investigação.
+A busca de conforto continua em cotejo com a coleta existente de necessidade
+e pedido de amparo. As atribuições intergrupais aguardam revisão de um cenário
+fictício apropriado.
+
+No cenário fictício de revisão da perspectiva alheia, a estimativa inicial,
+a informação seguinte e a estimativa final pertencem à mesma coleta. A razão
+para encerrar a revisão integra esse registro. Comparar opiniões e comparar
+percepções de capacidade têm unidades próprias. A descrição de ruminação em
+conversas limita-se à participação relatada e preserva anonimato e lacunas.
+
+O horizonte subjetivo e as prioridades de metas são observáveis distintos.
+O registro das prioridades aceita razões coexistentes. Clareza, consistência
+e continuidade de crenças sobre si exigem formulações e contextos comparáveis.
+As quatro formas de exploração e compromisso preservam o momento da decisão
+e a origem compartilhada quando vierem da mesma coleta. A disponibilidade de
+roteiros continua indicada separadamente no Atlas.
+[Fichas e condições](../catalog/sources/hio-indicadores-sociais-identidade.tsv) · [Métodos e janelas](../catalog/ontology-observation-guides.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um

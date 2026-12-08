@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.39.0",
+  "release": "0.40.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -24259,6 +24259,227 @@
       "source_ids": [
         "luyckx-exploracao-compromisso-2006"
       ]
+    },
+    {
+      "id": "hirs41-alvo-regulacao-interpessoal",
+      "kind": "indicador",
+      "label": "Alvo emocional declarado e papel da resposta em uma interação",
+      "definition": "Alvo declarado de uma ação de regulação e dependência percebida de uma resposta interpessoal naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ],
+      "operationalization": "Registrar de quem era a experiência que se pretendia afetar, que ação ocorreu e qual resposta foi esperada ou observada em campos separados. Assinalar alvo misto ou indeterminado. Quando houver dependência alegada, preservá-la como explicação da pessoa."
+    },
+    {
+      "id": "hirs41-companhia-para-afeto-positivo",
+      "kind": "indicador",
+      "label": "Procura declarada de companhia para compartilhar afeto positivo",
+      "definition": "Iniciativa própria de procurar outra pessoa com a finalidade declarada de ampliar ou compartilhar afeto positivo numa ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ],
+      "operationalization": "Registrar eventual iniciativa própria, finalidade e situação. Separar emoção já percebida, busca de companhia e mudança posteriormente relatada. Se a situação não ocorreu, assinalar intenção ou lacuna."
+    },
+    {
+      "id": "hirs41-outra-perspectiva-em-preocupacao",
+      "kind": "indicador",
+      "label": "Procura declarada de outra perspectiva diante de preocupação própria",
+      "definition": "Ação própria para ouvir um ponto de referência alternativo sobre uma preocupação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ],
+      "operationalization": "Registrar preocupação em termos gerais, ação para solicitar ou ouvir outra perspectiva e, separadamente, se algo foi ouvido. Conservar ausência, recusa e informação faltante. A formulação de resposta de outras pessoas não precisa ser reproduzida."
+    },
+    {
+      "id": "hirs41-manejo-alheio-referencia",
+      "kind": "indicador",
+      "label": "Uso relatado de uma estratégia observada como referência própria",
+      "definition": "Referência declarada a uma ação alheia observada ao considerar como lidar com a própria situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ],
+      "operationalization": "Registrar a ação observada em termos gerais, a situação própria e se usou a observação como referência. Distinguir observar, imitar ou decidir adotar outro manejo. Conservar informação ausente."
+    },
+    {
+      "id": "hirs41-ajuste-estimativa-outra-perspectiva",
+      "kind": "indicador",
+      "label": "Estimativa inicial e revisão sobre uma perspectiva alheia fictícia",
+      "definition": "Estimativa inicial declarada e eventual revisão após nova informação de um cenário fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ],
+      "operationalization": "Identificar cenário fictício, estimativa inicial, informação nova, estimativa final ou ausência de revisão. Se a pessoa encerrou o ajuste, registrar plausibilidade percebida, falta de tempo ou informação como razões declaradas do mesmo registro. Marcar ordem retrospectiva ou incerta."
+    },
+    {
+      "id": "hirs41-comparar-opiniao-referencia",
+      "kind": "indicador",
+      "label": "Uso declarado de uma opinião alheia para avaliar a própria",
+      "definition": "Referência a uma opinião percebida ao reexaminar a opinião própria em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ],
+      "operationalization": "Registrar o assunto em termos gerais, opinião inicial, tipo de referência usada e eventual revisão. Distinguir opinião mantida de informação indisponível. Guardar apenas conteúdo próprio, sem citação de terceiros."
+    },
+    {
+      "id": "hirs41-comparar-habilidade-percebida-referencia",
+      "kind": "indicador",
+      "label": "Uso declarado de comparação para avaliar a própria habilidade",
+      "definition": "Uso relatado de um parâmetro percebido em outras pessoas para avaliar o que a pessoa considera capaz de fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ],
+      "operationalization": "Definir a atividade e o parâmetro de comparação em termos genéricos. Descrever como a pessoa avaliou sua capacidade e se houve realização observável em registro separado. Assinalar lacunas no parâmetro de referência."
+    },
+    {
+      "id": "hirs41-corruminacao-participacao-episodio",
+      "kind": "indicador",
+      "label": "Retorno a uma dificuldade em conversa relatada pelo participante",
+      "definition": "Relato da própria participação em uma conversa que voltou à mesma dificuldade e às emoções associadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ],
+      "operationalization": "Registrar ocasião, retomada do problema, foco na dificuldade ou nas emoções e contribuição própria, em termos genéricos. Distinguir conversa única de retorno recorrente e lacuna de informação. Preservar diferenças de foco e omitir identificação ou falas de terceiros."
+    },
+    {
+      "id": "hirs41-clareza-enunciar-crenca-sobre-si",
+      "kind": "indicador",
+      "label": "Definição relatada de uma crença sobre si na ocasião",
+      "definition": "Crença que a pessoa consegue enunciar em palavras próprias e grau de clareza que diz perceber.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ],
+      "operationalization": "Escolher crença que queira relatar e registrar o alcance em que a considera clara. Assinalar dúvida, recusa ou ausência de definição. A confiança declarada pode compartilhar a origem sem virar um resultado separado."
+    },
+    {
+      "id": "hirs41-consistencia-crenca-contexto",
+      "kind": "indicador",
+      "label": "Compatibilidade descrita entre crenças sobre si no mesmo contexto",
+      "definition": "Compatibilidade ou tensão que a pessoa percebe entre duas crenças próprias em condições semelhantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ],
+      "operationalization": "Registrar as crenças, contexto e o que as torna compatíveis ou diferentes segundo a pessoa. Guardar condições não comparáveis e discordância em vez de resumir em um escore."
+    },
+    {
+      "id": "hirs41-continuidade-crenca-em-dois-momentos",
+      "kind": "indicador",
+      "label": "Continuidade de uma crença sobre si em dois registros comparáveis",
+      "definition": "Continuidade ou mudança declarada de uma crença própria ao cotejar registros de dois momentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ],
+      "operationalization": "Conservar as ocasiões de origem, as duas formulações próprias e a mudança ou continuidade descrita. Identificar se uma formulação é retrospectiva e se os contextos podem ser comparados."
+    },
+    {
+      "id": "hirs41-horizonte-temporal-social-declarado",
+      "kind": "indicador",
+      "label": "Horizonte futuro declarado para uma decisão social",
+      "definition": "Horizonte como limitado, aberto ou incerto segundo a perspectiva declarada da pessoa em uma decisão social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Registrar a decisão geral e como a pessoa descreve o horizonte. Conservar a coexistência de prazos diferentes, motivo declarado e falta de informação. Evitar inferir idade, saúde ou vida restante."
+    },
+    {
+      "id": "hirs41-prioridades-declaradas-meta-social",
+      "kind": "indicador",
+      "label": "Razões declaradas para priorizar uma meta social",
+      "definition": "Razões emocionais, instrumentais ou de conhecimento que a pessoa relata ter considerado para dar prioridade a uma meta social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Registrar meta, ocasião e razões em palavras próprias, incluindo possibilidades coexistentes. Distinguir razões declaradas, horizonte futuro subjetivo e prazos objetivos. Assinalar ausência ou ambiguidade."
+    },
+    {
+      "id": "hirs41-escolha-compromisso-identitario",
+      "kind": "indicador",
+      "label": "Compromisso identitário próprio declarado como escolhido",
+      "definition": "Direção que a pessoa relata ter escolhido para um compromisso identitário, em tempo e domínio delimitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ],
+      "operationalization": "Anotar domínio genérico, escolha declarada e ocasião. Distinguir opção considerada, compromisso escolhido e informação ainda em aberto. Proteger o anonimato e permitir recusa."
+    },
+    {
+      "id": "hirs41-congruencia-com-compromisso-identitario",
+      "kind": "indicador",
+      "label": "Congruência declarada de um compromisso com a própria identidade",
+      "definition": "Razão pela qual a pessoa relata perceber um compromisso existente como congruente com a própria identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ],
+      "operationalization": "Registrar compromisso em termos gerais, razão e situação recente. Diferenciar adequação percebida, adesão prática, dúvida e ausência. O relato pode preservar ambivalência."
+    },
+    {
+      "id": "hirs41-alternativas-antes-compromisso-identitario",
+      "kind": "indicador",
+      "label": "Alternativas identitárias relatadas antes de uma escolha",
+      "definition": "Alternativas que a pessoa informa ter considerado antes de formar um compromisso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ],
+      "operationalization": "Registrar domínio, alternativas realmente consideradas e sequência declarada. Distinguir consideração, disponibilidade percebida e esquecimento. Preservar relação com eventual escolha se a mesma coleta contiver ambos."
+    },
+    {
+      "id": "hirs41-exame-compromisso-assumido",
+      "kind": "indicador",
+      "label": "Reexame relatado de um compromisso identitário já assumido",
+      "definition": "Ato próprio de reexaminar razões ou adequação de um compromisso existente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ],
+      "operationalization": "Registrar compromisso em termos gerais, o que a pessoa procurou verificar e se houve mudança informada. Distinguir revisar, abandonar, permanecer e desconhecer o resultado."
     }
   ],
   "relations": [
@@ -53789,6 +54010,244 @@
       "source_ids": [
         "luyckx-exploracao-compromisso-2006",
         "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-alvo-regulacao-interpessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-companhia-para-afeto-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-ampliar-afeto-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-outra-perspectiva-em-preocupacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-recontextualizar-preocupacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-manejo-alheio-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-observar-como-outros-manejam",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-ajuste-estimativa-outra-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "epley-ajustar-estimativa-perspectiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-comparar-opiniao-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "festinger-avaliacao-opiniao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-comparar-habilidade-percebida-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "festinger-avaliacao-habilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "festinger-comparacao-social-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-corruminacao-participacao-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-corruminacao-relatada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-clareza-enunciar-crenca-sobre-si",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-autoconceito-definicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-consistencia-crenca-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-autoconceito-consistencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-continuidade-crenca-em-dois-momentos",
+        "version": 1
+      },
+      "to": {
+        "id": "campbell-autoconceito-estabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "campbell-clareza-autoconceito-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-horizonte-temporal-social-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-tempo-futuro-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-prioridades-declaradas-meta-social",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-escolha-compromisso-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-escolher-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-congruencia-com-compromisso-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-identificacao-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-alternativas-antes-compromisso-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-exploracao-amplitude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs41-exame-compromisso-assumido",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-exploracao-profundidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luyckx-exploracao-compromisso-2006"
       ]
     }
   ],

@@ -52,7 +52,8 @@ class CatalogTest(unittest.TestCase):
                             ("undercovered-operational", "hio-observaveis-macrodominios"),
                             ("plans-and-context", "hio-observaveis-planos-contextos"),
                             ("affect-goals-observation", "hio-indicadores-afeto-metas"),
-                            ("chc-observation", "hio-indicadores-chc-2014")):
+                            ("chc-observation", "hio-indicadores-chc-2014"),
+                            ("social-identity-observation", "hio-indicadores-sociais-identidade")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -105,6 +106,17 @@ class CatalogTest(unittest.TestCase):
         chc = read("catalog/ontology-chc-observation-batch.json")
         self.assertEqual({r["to"]["id"] for r in chc["relations"]}, {"chc21-gv-le", "chc21-gv-im"})
         for node in chc["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        social = read("catalog/ontology-social-identity-observation-batch.json")
+        targets = {edge["to"]["id"] for edge in social["relations"]}
+        self.assertEqual(len(targets), 17)
+        self.assertEqual({id_ for id_ in targets if id_.startswith("epley-")}, {"epley-ajustar-estimativa-perspectiva"})
+        self.assertEqual({id_ for id_ in targets if id_.startswith("lang-")},
+                         {"lang-carstensen-horizonte-metas", "lang-carstensen-tempo-futuro-percebido"})
+        self.assertNotIn("ierq-buscar-conforto", targets)
+        self.assertFalse(any(id_.startswith("fiske-") for id_ in targets))
+        for node in social["nodes"]:
             item = guides[node["id"]]
             self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
 
