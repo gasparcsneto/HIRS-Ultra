@@ -104,11 +104,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 147)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 114)
+        self.assertEqual(len({row["id"] for row in protocols}), 154)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 121)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 44, 3: 46, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 48, 3: 49, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -147,6 +147,10 @@ class CatalogTest(unittest.TestCase):
             "hirs37-parafrase-mensagem-oral", "hirs37-reformulacao-para-destinatario",
             "hirs37-associacao-espontanea-relatada", "hirs37-desconforto-sensorial-episodio",
             "hirs37-prazer-estimulacao-intensa-episodio", "hirs37-prazer-troca-social-episodio",
+            "hirs38-acao-condicional-planejada", "hirs38-razao-continuidade-identitaria",
+            "hirs38-razao-distintividade-identitaria", "hirs38-contraste-saliencia-mesma-tarefa",
+            "hirs38-expressao-emocional-ato-proprio", "hirs38-amparo-emocional-necessidade-declarada",
+            "hirs38-cuidado-consigo-apos-dificuldade",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))

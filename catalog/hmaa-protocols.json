@@ -6102,6 +6102,321 @@
           ]
         }
       }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "registrar_plano_condicional_prospectivo",
+      "title": "Registrar um plano condicional antes da ocasião",
+      "instruction": "Escolha uma oportunidade cotidiana ainda futura e uma ação de baixo risco. Sinal e ação compõem o mesmo plano.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "gollwitzer-planejamento-contingente",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar um plano condicional antes da ocasião.",
+        "completion": "Registre o sinal e a ação escolhida antes da ocasião prevista. Se a ocasião já passou e falta um registro prospectivo, guarde a lacuna no rascunho.",
+        "limitation": "O relato documenta uma escolha antecipada. A ocorrência do sinal e a ação realizada exigem acompanhamento próprio.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para registrar um plano condicional antes da ocasião. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-acao-condicional-planejada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de previsao_registrada, edição 1.0.0. Indicador hirs38-acao-condicional-planejada, revisão 1. Fonte gollwitzer-intencoes-implementacao-1999. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual ocasião futura serve de sinal e em que período espera reconhecê-la?",
+              "observable": "Sinal e janela previstos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação concreta decidiu realizar se esse sinal ocorrer?",
+              "observable": "Ação condicional escolhida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais limites, condições ou informações ausentes precisam acompanhar o plano?",
+              "observable": "Condições do plano e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_motivo_continuidade_identitaria",
+      "title": "Descrever um motivo de continuidade na identidade",
+      "instruction": "Use um elemento de identidade que queira descrever em termos gerais. A atividade registra sua razão, sem exigir informações íntimas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "vignoles-motivos-identitarios",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever um motivo de continuidade na identidade.",
+        "completion": "Registre as fases aproximadas e a razão, quando disponível.",
+        "limitation": "A razão declarada depende da ocasião e da memória. A coleta não classifica a coerência da narrativa.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um motivo de continuidade na identidade. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-razao-continuidade-identitaria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_recursos_de_transicao, edição 1.0.0. Indicador hirs38-razao-continuidade-identitaria, revisão 1. Fonte vignoles-motivos-identidade-2006. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais duas fases ou situações você relaciona, em termos gerais?",
+              "observable": "Fases referidas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que elemento de identidade você deseja manter e como o relaciona às duas fases?",
+              "observable": "Elemento e razão declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da conexão permanece incerta ou você preferiu omitir?",
+              "observable": "Limite ou informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "relatar_motivo_distintividade_identitaria",
+      "title": "Descrever um motivo de distintividade na identidade",
+      "instruction": "Escolha uma ocasião em que percebeu valor em uma característica sua por ela diferenciá-lo de outras pessoas. Use uma descrição voluntária e geral.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "vignoles-motivos-identitarios",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever um motivo de distintividade na identidade.",
+        "completion": "Registre o elemento e a razão declarada ou preserve a ausência em rascunho.",
+        "limitation": "A resposta descreve uma razão própria. Não representa comparação objetiva com outras pessoas.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um motivo de distintividade na identidade. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-razao-distintividade-identitaria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs38-razao-distintividade-identitaria, revisão 1. Fonte vignoles-motivos-identidade-2006. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual situação recente permite descrever o elemento em termos gerais?",
+              "observable": "Ocasião"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que razão de diferenciação você atribui à importância desse elemento?",
+              "observable": "Razão declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outros motivos coexistiram ou que informação não está disponível?",
+              "observable": "Outras razões e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_saliencia_da_mesma_tarefa",
+      "title": "Comparar a importância da mesma tarefa em duas ocasiões",
+      "instruction": "Escolha duas ocorrências já disponíveis da mesma tarefa de baixo risco, feita com a mesma regra. Registre a importância percebida em cada ocasião e se ela foi anotada previamente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "zelazo-contextualidade-executiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar a importância da mesma tarefa em duas ocasiões.",
+        "completion": "Conclua quando houver duas ocasiões com informação comparável. Quando faltar uma, salve a ausência em rascunho.",
+        "limitation": "O registro descreve o contraste contextual e deixa indeterminadas diferenças de capacidade executiva.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para comparar a importância da mesma tarefa em duas ocasiões. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-contraste-saliencia-mesma-tarefa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_trabalho_oportunidade, edição 1.0.0. Indicador hirs38-contraste-saliencia-mesma-tarefa, revisão 1. Fonte zelazo-carlson-contextos-executivos-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa e qual regra se repetiram? Que outras condições foram comparáveis nas duas ocasiões?",
+              "observable": "Tarefa, regra e condições comparáveis"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que importância emocional ou motivacional você declarou em cada ocasião?",
+              "observable": "Contraste de relevância relatado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais diferenças de contexto, lacunas ou registros retrospectivos devem ser marcados?",
+              "observable": "Procedência temporal e limitações"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ato_de_expressao_emocional",
+      "title": "Descrever um ato próprio de expressão emocional",
+      "instruction": "Use uma situação cotidiana já encerrada. Descreva apenas o seu ato e a sua perspectiva, com termos gerais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever um ato próprio de expressão emocional.",
+        "completion": "Registre o ato, a ocasião e a informação ausente quando pertinente.",
+        "limitation": "A coleta descreve a relação declarada entre uma emoção e um ato próprio. A reação alheia permanece desconhecida quando não observada.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um ato próprio de expressão emocional. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-expressao-emocional-ato-proprio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs38-expressao-emocional-ato-proprio, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de situação ocorreu o ato?",
+              "observable": "Ocasião geral"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual emoção você relata ter sentido e que ato próprio realizou?",
+              "observable": "Emoção sentida e ato próprio"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou indisponível ou você prefere deixar em branco no relato?",
+              "observable": "Lacuna voluntária"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_necessidade_de_amparo",
+      "title": "Relatar uma necessidade de amparo emocional",
+      "instruction": "Escolha uma situação cotidiana de baixo risco. Descreva condições e papéis em termos gerais para preservar o anonimato.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Relatar uma necessidade de amparo emocional.",
+        "completion": "Registre separadamente a necessidade, o pedido quando houve e informações ausentes.",
+        "limitation": "O motivo de procurar apoio é situado. Necessidade percebida, pedido e recebimento têm papéis distintos.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para relatar uma necessidade de amparo emocional. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-amparo-emocional-necessidade-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs38-amparo-emocional-necessidade-declarada, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de ocasião você percebeu, ou não, necessidade de amparo?",
+              "observable": "Ocasião e necessidade percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se pediu amparo, que tipo geral de pedido fez?",
+              "observable": "Pedido ocorrido, ausente ou inaplicável"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que aspecto da necessidade que você percebeu ficou incerto ou sem registro naquela ocasião?",
+              "observable": "Limites e lacunas sobre a necessidade percebida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ato_de_cuidado_consigo",
+      "title": "Descrever um ato de cuidado consigo após uma dificuldade",
+      "instruction": "Use uma dificuldade cotidiana de baixo risco, em termos gerais e voluntários. Registre uma ação ou formulação de apoio que você relata ter adotado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "neff-autocompaixao-componentes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever um ato de cuidado consigo após uma dificuldade.",
+        "completion": "Registre ocasião e ação, mantendo intenção e informação ausente em campos separados.",
+        "limitation": "A observação cobre o ato declarado na ocasião. O participante pode omitir detalhes ou recusar a atividade.",
+        "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um ato de cuidado consigo após uma dificuldade. Posso interromper ou excluir este registro.",
+        "atlas_node": "hirs38-cuidado-consigo-apos-dificuldade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs38-cuidado-consigo-apos-dificuldade, revisão 1. Fonte neff-autocompaixao-teoria-2003. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a dificuldade geral ou quando ocorreu?",
+              "observable": "Ocasião"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação ou formulação de apoio consigo você relata ter adotado?",
+              "observable": "Ato de cuidado relatado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou apenas como intenção ou está ausente no relato?",
+              "observable": "Intenção, ação e lacunas"
+            }
+          ]
+        }
+      }
     }
   ]
 }

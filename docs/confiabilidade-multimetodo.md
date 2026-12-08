@@ -568,6 +568,29 @@ pelos metadados disponíveis. O sistema se abstém de confirmar
 características por concordância. Os cinco níveis e as seis
 perspectivas continuam independentes. [Fundamento MTMM](https://doi.org/10.1037/h0046016)
 
+## Roteiros de planejamento, identidade e contexto
+
+Sete roteiros originais usam a estrutura de três etapas da família HMAA.
+Cada roteiro tem finalidade, consentimento e indicador próprios. As novas
+coletas chegam a planejamento, identidade, funções executivas, personalidade
+e autoconceito. O plano prospectivo reúne sinal e ação pretendida em um
+registro com origem comum. A ocorrência futura do sinal e a ação efetivamente
+realizada exigem observação posterior.
+
+Os roteiros de continuidade e distintividade registram razões declaradas no
+contexto da identidade. O contraste de saliência usa duas ocasiões em que
+tarefa e regra se repetiram. Se forem diferentes, a comparação fica incompleta.
+Ato de expressão emocional, necessidade percebida de amparo e cuidado próprio
+são registros de ocasiões situadas. O roteiro de amparo distingue a necessidade
+do pedido que ocorreu e deixa o apoio recebido e oferecido para outros registros.
+Experiências reutilizadas em roteiros distintos podem compartilhar procedência.
+
+Rascunhos, pausas, recusas, exclusões e exportações continuam regidos pelo
+consentimento de cada coleta. Os vínculos levam ao indicador versionado e à
+característica correspondente no Atlas. Os registros descrevem a investigação e
+deixam indeterminadas as pontuações psicológicas individuais.
+[Família e edições HMAA](../catalog/hmaa-guide-family.json) · [Fichas de observação](../catalog/sources/hio-observaveis-planos-contextos.tsv)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um

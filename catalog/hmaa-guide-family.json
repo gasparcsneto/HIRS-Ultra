@@ -747,6 +747,279 @@
           "observable": "Prazer relatado, ausente, desconhecido ou inaplicável"
         }
       ]
+    },
+    {
+      "id": "registrar_plano_condicional_prospectivo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "previsao_registrada",
+        "edition": "1.0.0"
+      },
+      "scope": "gollwitzer-planejamento-contingente",
+      "indicator": {
+        "id": "hirs38-acao-condicional-planejada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gollwitzer-resposta-planejada",
+        "version": 1
+      },
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "title": "Registrar um plano condicional antes da ocasião",
+      "instruction": "Escolha uma oportunidade cotidiana ainda futura e uma ação de baixo risco. Sinal e ação compõem o mesmo plano.",
+      "method": "reflexao",
+      "purpose": "Registrar um plano condicional antes da ocasião.",
+      "completion": "Registre o sinal e a ação escolhida antes da ocasião prevista. Se a ocasião já passou e falta um registro prospectivo, guarde a lacuna no rascunho.",
+      "limitation": "O relato documenta uma escolha antecipada. A ocorrência do sinal e a ação realizada exigem acompanhamento próprio.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para registrar um plano condicional antes da ocasião. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Qual ocasião futura serve de sinal e em que período espera reconhecê-la?",
+          "observable": "Sinal e janela previstos"
+        },
+        {
+          "prompt": "Que ação concreta decidiu realizar se esse sinal ocorrer?",
+          "observable": "Ação condicional escolhida"
+        },
+        {
+          "prompt": "Quais limites, condições ou informações ausentes precisam acompanhar o plano?",
+          "observable": "Condições do plano e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "relatar_motivo_continuidade_identitaria",
+      "edition": "1.0.0",
+      "template": {
+        "id": "descrever_recursos_de_transicao",
+        "edition": "1.0.0"
+      },
+      "scope": "vignoles-motivos-identitarios",
+      "indicator": {
+        "id": "hirs38-razao-continuidade-identitaria",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "vignoles-continuidade-identitaria",
+        "version": 1
+      },
+      "source": "vignoles-motivos-identidade-2006",
+      "title": "Descrever um motivo de continuidade na identidade",
+      "instruction": "Use um elemento de identidade que queira descrever em termos gerais. A atividade registra sua razão, sem exigir informações íntimas.",
+      "method": "reflexao",
+      "purpose": "Descrever um motivo de continuidade na identidade.",
+      "completion": "Registre as fases aproximadas e a razão, quando disponível.",
+      "limitation": "A razão declarada depende da ocasião e da memória. A coleta não classifica a coerência da narrativa.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um motivo de continuidade na identidade. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Quais duas fases ou situações você relaciona, em termos gerais?",
+          "observable": "Fases referidas"
+        },
+        {
+          "prompt": "Que elemento de identidade você deseja manter e como o relaciona às duas fases?",
+          "observable": "Elemento e razão declarada"
+        },
+        {
+          "prompt": "Que parte da conexão permanece incerta ou você preferiu omitir?",
+          "observable": "Limite ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "relatar_motivo_distintividade_identitaria",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_meta",
+        "edition": "1.0.0"
+      },
+      "scope": "vignoles-motivos-identitarios",
+      "indicator": {
+        "id": "hirs38-razao-distintividade-identitaria",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "vignoles-distintividade-identitaria",
+        "version": 1
+      },
+      "source": "vignoles-motivos-identidade-2006",
+      "title": "Descrever um motivo de distintividade na identidade",
+      "instruction": "Escolha uma ocasião em que percebeu valor em uma característica sua por ela diferenciá-lo de outras pessoas. Use uma descrição voluntária e geral.",
+      "method": "reflexao",
+      "purpose": "Descrever um motivo de distintividade na identidade.",
+      "completion": "Registre o elemento e a razão declarada ou preserve a ausência em rascunho.",
+      "limitation": "A resposta descreve uma razão própria. Não representa comparação objetiva com outras pessoas.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um motivo de distintividade na identidade. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Qual situação recente permite descrever o elemento em termos gerais?",
+          "observable": "Ocasião"
+        },
+        {
+          "prompt": "Que razão de diferenciação você atribui à importância desse elemento?",
+          "observable": "Razão declarada"
+        },
+        {
+          "prompt": "Que outros motivos coexistiram ou que informação não está disponível?",
+          "observable": "Outras razões e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "comparar_saliencia_da_mesma_tarefa",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_trabalho_oportunidade",
+        "edition": "1.0.0"
+      },
+      "scope": "zelazo-contextualidade-executiva",
+      "indicator": {
+        "id": "hirs38-contraste-saliencia-mesma-tarefa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "zelazo-contexto-saliente",
+        "version": 1
+      },
+      "source": "zelazo-carlson-contextos-executivos-2012",
+      "title": "Comparar a importância da mesma tarefa em duas ocasiões",
+      "instruction": "Escolha duas ocorrências já disponíveis da mesma tarefa de baixo risco, feita com a mesma regra. Registre a importância percebida em cada ocasião e se ela foi anotada previamente.",
+      "method": "reflexao",
+      "purpose": "Comparar a importância da mesma tarefa em duas ocasiões.",
+      "completion": "Conclua quando houver duas ocasiões com informação comparável. Quando faltar uma, salve a ausência em rascunho.",
+      "limitation": "O registro descreve o contraste contextual e deixa indeterminadas diferenças de capacidade executiva.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para comparar a importância da mesma tarefa em duas ocasiões. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa e qual regra se repetiram? Que outras condições foram comparáveis nas duas ocasiões?",
+          "observable": "Tarefa, regra e condições comparáveis"
+        },
+        {
+          "prompt": "Que importância emocional ou motivacional você declarou em cada ocasião?",
+          "observable": "Contraste de relevância relatado"
+        },
+        {
+          "prompt": "Quais diferenças de contexto, lacunas ou registros retrospectivos devem ser marcados?",
+          "observable": "Procedência temporal e limitações"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ato_de_expressao_emocional",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "scope": "sapa-fatores-estreitos",
+      "indicator": {
+        "id": "hirs38-expressao-emocional-ato-proprio",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sapa-expressividade-emocional",
+        "version": 1
+      },
+      "source": "condon-sapa-spi-preprint-v1",
+      "title": "Descrever um ato próprio de expressão emocional",
+      "instruction": "Use uma situação cotidiana já encerrada. Descreva apenas o seu ato e a sua perspectiva, com termos gerais.",
+      "method": "reflexao",
+      "purpose": "Descrever um ato próprio de expressão emocional.",
+      "completion": "Registre o ato, a ocasião e a informação ausente quando pertinente.",
+      "limitation": "A coleta descreve a relação declarada entre uma emoção e um ato próprio. A reação alheia permanece desconhecida quando não observada.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um ato próprio de expressão emocional. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de situação ocorreu o ato?",
+          "observable": "Ocasião geral"
+        },
+        {
+          "prompt": "Qual emoção você relata ter sentido e que ato próprio realizou?",
+          "observable": "Emoção sentida e ato próprio"
+        },
+        {
+          "prompt": "O que ficou indisponível ou você prefere deixar em branco no relato?",
+          "observable": "Lacuna voluntária"
+        }
+      ]
+    },
+    {
+      "id": "relatar_necessidade_de_amparo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "scope": "hexaco-taxonomia",
+      "indicator": {
+        "id": "hirs38-amparo-emocional-necessidade-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "hexaco-faceta-apoio-emocional",
+        "version": 1
+      },
+      "source": "hexaco-official-facets",
+      "title": "Relatar uma necessidade de amparo emocional",
+      "instruction": "Escolha uma situação cotidiana de baixo risco. Descreva condições e papéis em termos gerais para preservar o anonimato.",
+      "method": "reflexao",
+      "purpose": "Relatar uma necessidade de amparo emocional.",
+      "completion": "Registre separadamente a necessidade, o pedido quando houve e informações ausentes.",
+      "limitation": "O motivo de procurar apoio é situado. Necessidade percebida, pedido e recebimento têm papéis distintos.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para relatar uma necessidade de amparo emocional. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de ocasião você percebeu, ou não, necessidade de amparo?",
+          "observable": "Ocasião e necessidade percebida"
+        },
+        {
+          "prompt": "Se pediu amparo, que tipo geral de pedido fez?",
+          "observable": "Pedido ocorrido, ausente ou inaplicável"
+        },
+        {
+          "prompt": "Que aspecto da necessidade que você percebeu ficou incerto ou sem registro naquela ocasião?",
+          "observable": "Limites e lacunas sobre a necessidade percebida"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ato_de_cuidado_consigo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "scope": "neff-autocompaixao-componentes",
+      "indicator": {
+        "id": "hirs38-cuidado-consigo-apos-dificuldade",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "neff-gentileza-consigo",
+        "version": 1
+      },
+      "source": "neff-autocompaixao-teoria-2003",
+      "title": "Descrever um ato de cuidado consigo após uma dificuldade",
+      "instruction": "Use uma dificuldade cotidiana de baixo risco, em termos gerais e voluntários. Registre uma ação ou formulação de apoio que você relata ter adotado.",
+      "method": "reflexao",
+      "purpose": "Descrever um ato de cuidado consigo após uma dificuldade.",
+      "completion": "Registre ocasião e ação, mantendo intenção e informação ausente em campos separados.",
+      "limitation": "A observação cobre o ato declarado na ocasião. O participante pode omitir detalhes ou recusar a atividade.",
+      "consent": "Autorizo guardar neste laboratório cifrado meu relato voluntário para descrever um ato de cuidado consigo após uma dificuldade. Posso interromper ou excluir este registro.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a dificuldade geral ou quando ocorreu?",
+          "observable": "Ocasião"
+        },
+        {
+          "prompt": "Que ação ou formulação de apoio consigo você relata ter adotado?",
+          "observable": "Ato de cuidado relatado"
+        },
+        {
+          "prompt": "O que ficou apenas como intenção ou está ausente no relato?",
+          "observable": "Intenção, ação e lacunas"
+        }
+      ]
     }
   ]
 }

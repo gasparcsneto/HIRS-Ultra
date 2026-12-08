@@ -344,3 +344,10 @@ plano, motivos identitários e diferenças contextuais percebidas.
 Os protocolos seguintes devem preservar a procedência compartilhada
 quando os campos vierem do mesmo episódio.
 [Observáveis de planos e contexto](confiabilidade-multimetodo.md#observáveis-de-planos-motivos-e-contexto)
+
+A biblioteca oferece 141 protocolos originais. Os sete novos roteiros
+permitem aplicar observáveis de planejamento, identidade, saliência e
+emoção por uma estrutura comum, com consentimento, fonte e finalidade
+específicos. A próxima curadoria prioriza subdomínios pouco representados
+e a revisão de vínculos diretos com definições de fontes primárias.
+[Roteiros e procedência](confiabilidade-multimetodo.md#roteiros-de-planejamento-identidade-e-contexto)
