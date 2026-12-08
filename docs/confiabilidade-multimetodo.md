@@ -430,6 +430,26 @@ As descrições autorais e classificações candidatas ficam vinculadas às
 fontes, sem publicar itens ou regras de pontuação.
 [Fichas e fontes](../catalog/sources/hio-taxonomia-cognitiva-curada.tsv) · [Lote versionado](../catalog/ontology-focused-cognitive-batch.json)
 
+## Vínculos diretos em Linguagem e Temperamento
+
+O Atlas 0.31.0 publica sete indicadores candidatos com método,
+contexto, janela e limites documentados. Em Linguagem, o lote
+separa a relação gramatical indicada, a paráfrase de mensagem oral
+e a reformulação efetivamente realizada. Em Temperamento, as fichas
+descrevem episódios de associação espontânea, desconforto sensorial,
+prazer durante estimulação intensa e prazer em uma troca social.
+Intensidade percebida, prazer ocorrido e busca antecipada ficam
+em campos distintos. Ausência de resposta ou de oportunidade tem
+tratamento próprio.
+
+A triagem preservou o indicador prospectivo de Ajzen já disponível.
+Participação comunitária, cultura e retorno após avisos já têm fichas
+vinculadas a nós mais específicos. Os casos revisados ficaram nos
+respectivos recortes. O catálogo reúne 127 protocolos originais.
+As novas fichas documentam possibilidades de observação descritiva
+e mantêm a avaliação psicométrica condicionada à elegibilidade instrumental.
+[Ficha de observáveis](../catalog/sources/hio-observaveis-macrodominios.tsv) · [Lote versionado](../catalog/ontology-undercovered-operational-batch.json)
+
 ### Observáveis conceituais do Atlas 0.29.0
 
 Sete fichas propõem observações situadas para facetas já

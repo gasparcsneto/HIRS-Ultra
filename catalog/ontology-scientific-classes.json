@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.30.0",
+  "ontology_release": "0.31.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1246,6 +1246,13 @@
     "hirs36-novo-uso-recurso-proprio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs36-passos-revisao-artefato-autor": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs36-recurso-dominio-usado-em-producao": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-associacao-espontanea-relatada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-desconforto-sensorial-episodio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-parafrase-mensagem-oral": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-prazer-estimulacao-intensa-episodio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-prazer-troca-social-episodio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-reformulacao-para-destinatario": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs37-relacao-gramatical-enunciado": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

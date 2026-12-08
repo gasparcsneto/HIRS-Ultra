@@ -311,3 +311,10 @@ A próxima etapa prioriza vínculos operacionais nos macrodomínios
 com menos indicadores diretamente ligados. O acervo da API do
 Cognitive Atlas aguarda confirmação das condições de reutilização.
 [Curadoria conceitual](confiabilidade-multimetodo.md#curadoria-conceitual-do-atlas-0300)
+
+O Atlas 0.31.0 registra 516 indicadores candidatos e 495 elementos
+com indicador direto. Os sete observáveis novos detalham Linguagem
+e Temperamento. Os métodos e os limites de cada ocasião acompanham
+as fichas. A próxima etapa coteja uma tarefa original de concordância
+gramatical para ampliar a cobertura experimental em Linguagem.
+[Vínculos diretos](confiabilidade-multimetodo.md#vínculos-diretos-em-linguagem-e-temperamento)

@@ -48,7 +48,8 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(classes["ontology_release"], atlas["release"])
         for name, sheet in (("direct-indicators", "hio-indicadores-situados"),
                             ("expanded-coverage", "hio-cobertura-ampliada"),
-                            ("contextual-indicators", "hio-observaveis-conceituais")):
+                            ("contextual-indicators", "hio-observaveis-conceituais"),
+                            ("undercovered-operational", "hio-observaveis-macrodominios")):
             with self.subTest(batch=name):
                 batch = read(f"catalog/ontology-{name}-batch.json")
                 base = {
@@ -69,6 +70,16 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual((node["kind"], node["status"]), ("indicador", "candidato"))
                     self.assertTrue(node["operationalization"])
                     self.assertEqual(classes["nodes"][node["id"]]["class"], "indicador")
+        added = read("catalog/ontology-undercovered-operational-batch.json")
+        guides = read("catalog/ontology-observation-guides.json")["indicators"]
+        self.assertEqual({relation["to"]["id"] for relation in added["relations"]}, {
+            "chc21-gc-my", "chc21-gc-ls", "chc21-gc-cm", "atq-associativa",
+            "atq-desconforto", "atq-prazer-intenso", "atq-sociabilidade",
+        })
+        for node in added["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        self.assertIn("oral", guides["hirs37-parafrase-mensagem-oral"]["method"])
 
     def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
         protocols = read("catalog/hmaa-protocols.json")["activities"]

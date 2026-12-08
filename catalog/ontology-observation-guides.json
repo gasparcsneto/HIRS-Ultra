@@ -1,6 +1,6 @@
 {
-  "version": "1.10.0",
-  "ontology_release": "0.30.0",
+  "version": "1.11.0",
+  "ontology_release": "0.31.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -2461,6 +2461,48 @@
       "context": "Sessão individual com estímulos originais no navegador.",
       "window": "Tentativas versionadas com janela de resposta; separar interrupções.",
       "limitation": "O erro quadrático descreve as respostas nesta execução. Poucas tentativas e cobertura restrita impedem inferência de calibração estável."
+    },
+    "hirs37-relacao-gramatical-enunciado": {
+      "method": "Tarefa de linguagem com enunciado autoral",
+      "context": "Variedade linguística declarada e enunciado apresentado nas mesmas condições.",
+      "window": "Uma decisão com ocasião identificada.",
+      "limitation": "Leitura, convenções linguísticas e familiaridade podem influir."
+    },
+    "hirs37-parafrase-mensagem-oral": {
+      "method": "Paráfrase de mensagem oral",
+      "context": "Informação-alvo desidentificada ou fictícia, em apresentação oral voluntária.",
+      "window": "Uma apresentação com repetição ou interrupção identificada.",
+      "limitation": "Clareza, qualidade acústica, vocabulário e memória influem na paráfrase."
+    },
+    "hirs37-reformulacao-para-destinatario": {
+      "method": "Comparação descritiva de formulações próprias",
+      "context": "Destinatários descritos em termos gerais, com mensagens autorais de baixo risco.",
+      "window": "Duas versões de uma mensagem no período registrado.",
+      "limitation": "A comparação descreve alterações e deixa indeterminada a compreensão do destinatário."
+    },
+    "hirs37-associacao-espontanea-relatada": {
+      "method": "Registro voluntário de associação relatada",
+      "context": "Ocasião cotidiana espontânea, com conteúdo opcional.",
+      "window": "Uma ocasião próxima à anotação.",
+      "limitation": "Lembrança seletiva e ambiguidade sobre o início da associação restringem a interpretação."
+    },
+    "hirs37-desconforto-sensorial-episodio": {
+      "method": "Registro de desconforto percebido",
+      "context": "Condição sensorial cotidiana já ocorrida, sem indução de estímulo.",
+      "window": "Um episódio com duração percebida quando disponível.",
+      "limitation": "Outros aspectos do contexto e do estado físico podem influenciar o relato."
+    },
+    "hirs37-prazer-estimulacao-intensa-episodio": {
+      "method": "Registro descritivo de prazer e intensidade",
+      "context": "Experiência de baixo risco concluída e espontaneamente mencionada.",
+      "window": "Uma ocasião com ordem temporal explicitada quando lembrada.",
+      "limitation": "A intensidade percebida varia conforme a pessoa e a ocasião."
+    },
+    "hirs37-prazer-troca-social-episodio": {
+      "method": "Registro descritivo de participação e prazer",
+      "context": "Interação de baixo risco desidentificada e voluntariamente relatada.",
+      "window": "Uma troca em uma ocasião identificada.",
+      "limitation": "A oportunidade, a familiaridade e o contexto podem afetar o prazer relatado."
     }
   }
 }
