@@ -1,0 +1,1298 @@
+{
+  "base_release": "0.40.0",
+  "release": "0.41.0",
+  "nodes": [
+    {
+      "id": "hexaco-faceta-ansiedade",
+      "kind": "faceta",
+      "label": "Preocupação em diferentes contextos no HEXACO",
+      "definition": "Disposição a ficar preocupado ao lidar com dificuldades em contextos diversos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-autoestima-social",
+      "kind": "faceta",
+      "label": "Autoapreço em situações sociais no HEXACO",
+      "definition": "Avaliar-se favoravelmente, em particular ao considerar a própria convivência social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-desenvoltura-social",
+      "kind": "faceta",
+      "label": "Confiança para participar de interações no HEXACO",
+      "definition": "Disposição a sentir confiança ao se manifestar em grupos ou iniciar interações sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-vivacidade",
+      "kind": "faceta",
+      "label": "Energia e entusiasmo típicos no HEXACO",
+      "definition": "Disposição a experimentar energia, entusiasmo e ânimo na vida cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-perdao",
+      "kind": "faceta",
+      "label": "Disposição a restabelecer confiança após ofensa no HEXACO",
+      "definition": "Disposição a reconstruir confiança e vínculo amistoso depois de considerar que outra pessoa causou uma ofensa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-brandura",
+      "kind": "faceta",
+      "label": "Brandura no julgamento interpessoal no HEXACO",
+      "definition": "Disposição a lidar com outras pessoas e avaliá-las de maneira pouco severa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-paciencia",
+      "kind": "faceta",
+      "label": "Calma diante de irritação no HEXACO",
+      "definition": "Disposição a manter a calma diante de situações que podem despertar raiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-organizacao",
+      "kind": "faceta",
+      "label": "Busca de ordem no HEXACO",
+      "definition": "Disposição a organizar o ambiente e estruturar a condução de tarefas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-diligencia",
+      "kind": "faceta",
+      "label": "Disposição a empenhar esforço no HEXACO",
+      "definition": "Disposição a trabalhar com esforço ao buscar uma realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-minucia",
+      "kind": "faceta",
+      "label": "Minúcia e conferência de detalhes na faceta Perfectionism do HEXACO",
+      "definition": "Disposição a realizar tarefas com minúcia e conferir erros e possibilidades de melhoria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-apreco-estetico",
+      "kind": "faceta",
+      "label": "Apreço por arte e natureza no HEXACO",
+      "definition": "Disposição a apreciar beleza em formas de arte e na natureza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-curiosidade",
+      "kind": "faceta",
+      "label": "Busca de conhecer o mundo no HEXACO",
+      "definition": "Disposição a buscar informações e experiências para conhecer aspectos do mundo natural e social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-altruismo-intersticial",
+      "kind": "faceta",
+      "label": "Altruísmo versus antagonismo na escala intersticial do HEXACO",
+      "definition": "Disposição de considerar o sofrimento alheio, evitar causar dano e reagir com generosidade a quem precisa de apoio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "bpnt-frustracao-necessidades",
+      "kind": "subdominio",
+      "label": "Frustração de necessidades psicológicas (BPNT)",
+      "definition": "Experiências de frustração nas necessidades de autonomia, competência e vínculo distinguidas da satisfação no estudo de Chen e colegas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "id": "bpnt-frustracao-autonomia",
+      "kind": "faceta",
+      "label": "Frustração da necessidade de autonomia",
+      "definition": "Experiência de pressão para agir em desacordo com a própria vontade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "id": "bpnt-frustracao-competencia",
+      "kind": "faceta",
+      "label": "Frustração da necessidade de competência",
+      "definition": "Experiência em que a pessoa percebe fracasso ou insuficiência da própria capacidade no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "id": "bpnt-frustracao-vinculo",
+      "kind": "faceta",
+      "label": "Frustração da necessidade de vínculo",
+      "definition": "Experiência de isolamento, rejeição ou exclusão percebida na relação com outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "id": "bpnt-importancia-desejo",
+      "kind": "subdominio",
+      "label": "Importância atribuída e desejo de satisfazer uma necessidade",
+      "definition": "Distinção entre atribuir importância a uma necessidade psicológica e desejar que ela seja satisfeita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "id": "bpnt-importancia-declarada",
+      "kind": "faceta",
+      "label": "Importância declarada de uma necessidade psicológica",
+      "definition": "Valor ou importância que a pessoa declara atribuir a uma necessidade psicológica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "id": "bpnt-desejo-de-satisfacao",
+      "kind": "faceta",
+      "label": "Desejo declarado de satisfazer uma necessidade psicológica",
+      "definition": "Desejo relatado de que determinada necessidade psicológica seja atendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "id": "pekrun-avaliacoes-realizacao",
+      "kind": "subdominio",
+      "label": "Avaliações de controle e valor na teoria das emoções de realização",
+      "definition": "Recorte de avaliações que o modelo de Pekrun propõe associar a emoções em contextos acadêmicos e de realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-controle-percebido",
+      "kind": "faceta",
+      "label": "Controle percebido em uma situação de realização",
+      "definition": "Avaliação de quanto controle a pessoa percebe sobre a atividade de realização ou seu resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-valor-atribuido",
+      "kind": "faceta",
+      "label": "Valor atribuído à atividade ou ao resultado de realização",
+      "definition": "Avaliação da importância ou valor de uma atividade de realização ou de seu resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-emocoes-atividade",
+      "kind": "subdominio",
+      "label": "Emoções relacionadas à atividade de aprendizagem e realização",
+      "definition": "Emoções cujo objeto é a própria atividade de aprender ou realizar, segundo a teoria de controle e valor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-atividade-prazer",
+      "kind": "faceta",
+      "label": "Experiência de prazer na atividade de aprendizagem",
+      "definition": "Experiência de prazer em relação à própria atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-atividade-frustracao",
+      "kind": "faceta",
+      "label": "Experiência de frustração na atividade de aprendizagem",
+      "definition": "Experiência de frustração em relação à própria atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-atividade-tedio",
+      "kind": "faceta",
+      "label": "Experiência de tédio na atividade de aprendizagem",
+      "definition": "Experiência de tédio em relação à própria atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-emocoes-resultado",
+      "kind": "subdominio",
+      "label": "Emoções relacionadas aos resultados de realização",
+      "definition": "Recortes de emoções ligados a um resultado de realização, com distinção entre expectativa de desfecho e interpretação de resultado percebido como ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-alegria",
+      "kind": "faceta",
+      "label": "Alegria retrospectiva ligada a um resultado de realização",
+      "definition": "Alegria em relação a um resultado favorável de realização que a pessoa considera já ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-esperanca",
+      "kind": "faceta",
+      "label": "Esperança diante de um resultado de realização ainda incerto",
+      "definition": "Emoção prospectiva voltada à possibilidade de alcançar um resultado desejado de realização cujo desfecho é incerto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-orgulho",
+      "kind": "faceta",
+      "label": "Orgulho após um resultado de realização",
+      "definition": "Emoção retrospectiva associada à forma como a pessoa atribui significado e participação própria em um resultado favorável de realização já percebido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-ansiedade",
+      "kind": "faceta",
+      "label": "Ansiedade diante de um possível insucesso de realização",
+      "definition": "Emoção prospectiva ligada à possibilidade percebida de insucesso em um resultado de realização ainda incerto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-desesperanca",
+      "kind": "faceta",
+      "label": "Desesperança diante de um insucesso de realização tido como certo",
+      "definition": "Emoção prospectiva ligada à percepção de que um resultado de realização desejado não será alcançado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-vergonha",
+      "kind": "faceta",
+      "label": "Vergonha após um insucesso de realização",
+      "definition": "Emoção retrospectiva associada à interpretação de um resultado de realização percebido como desfavorável e à atribuição de participação própria nesse desfecho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-resultado-raiva",
+      "kind": "faceta",
+      "label": "Raiva após um insucesso de realização",
+      "definition": "Emoção retrospectiva ligada à interpretação de um resultado de realização desfavorável já ocorrido, em que a pessoa pode atribuir responsabilidade a fatores externos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "kunda-direcao-raciocinio-motivado",
+      "kind": "subdominio",
+      "label": "Finalidades no raciocínio motivado (Kunda)",
+      "definition": "Modelo proposto que diferencia a motivação para alcançar uma conclusão acurada e a motivação para chegar a determinada conclusão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "kunda-meta-acuracia",
+      "kind": "faceta",
+      "label": "Busca de acurácia no raciocínio",
+      "definition": "Orientação para chegar à conclusão que se considera mais acurada, procurando crenças ou estratégias julgadas apropriadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "kunda-meta-conclusao-desejada",
+      "kind": "faceta",
+      "label": "Busca de uma conclusão desejada no raciocínio",
+      "definition": "Orientação para chegar a uma conclusão preferida, selecionando ou avaliando razões que pareçam sustentá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hexaco-faceta-ansiedade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-emocionalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-ansiedade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-ansiedade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-autoestima-social",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-extroversao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-desenvoltura-social",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-extroversao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-desenvoltura-social",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-assertividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-vivacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-extroversao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-vivacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-energia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-vivacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-positivo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-perdao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-amabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-perdao",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-perdao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-brandura",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-amabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-brandura",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-respeito",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-paciencia",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-amabilidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-paciencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-volatilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-organizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-organizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-organizacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-produtividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-minucia",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-apreco-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-abertura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-apreco-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-estetica",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-curiosidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-abertura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-curiosidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-curiosidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-altruismo-intersticial",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-taxonomia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-altruismo-intersticial",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-compaixao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-altruismo-intersticial",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-gentileza",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "hexaco-official-facets",
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-autonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-autonomia",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-autonomia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-competencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-competencia",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-competencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-frustracao-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-vinculo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-importancia-desejo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-importancia-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-importancia-desejo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bpnt-desejo-de-satisfacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-importancia-desejo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-controle-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-controle-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-controle",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "pekrun-controle-valor-2006",
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valor-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-atividade-prazer",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-atividade-frustracao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-atividade-tedio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-47",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-alegria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-esperanca",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-orgulho",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-ansiedade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-desesperanca",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-vergonha",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-resultado-raiva",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-direcao-raciocinio-motivado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-meta-acuracia",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-direcao-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-meta-conclusao-desejada",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-direcao-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "chen-bpnt-satisfacao-frustracao-2015",
+      "citation": "Chen B et al. (2015). Basic psychological need satisfaction, need frustration, and need strength across four cultures. Motivation and Emotion. Resumo da editora, publicado em abril de 2015.",
+      "locator": "https://doi.org/10.1007/s11031-014-9450-1",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "pekrun-controle-valor-2006",
+      "citation": "Pekrun R (2006). The Control-Value Theory of Achievement Emotions: Assumptions, Corollaries, and Implications for Educational Research and Practice. Educational Psychology Review. Resumo da editora e recortes de atividade e resultado.",
+      "locator": "https://doi.org/10.1007/s10648-006-9029-9",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "kunda-raciocinio-motivado-1990",
+      "citation": "Kunda Z (1990). The case for motivated reasoning. Psychological Bulletin. Distinção proposta entre motivações de acurácia e de conclusão desejada no resumo.",
+      "locator": "https://doi.org/10.1037/0033-2909.108.3.480",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "sdt-bpnsfs-distincao-descricoes",
+      "citation": "Center for Self-Determination Theory. Descrição da Basic Psychological Need Satisfaction and Frustration Scale. Seção de distinção entre baixa satisfação e frustração de autonomia, competência e vínculo.",
+      "locator": "https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "pekrun-controle-valor-2024",
+      "citation": "Pekrun R (2024). Control-Value Theory: From Achievement Emotion to a General Theory of Human Emotions. Educational Psychology Review. Tabela 2, p. 10, e seção Control-Value Appraisals, pp. 11–12, no texto depositado na University of Essex.",
+      "locator": "https://doi.org/10.1007/s10648-024-09909-7",
+      "accessed_on": "2026-12-08"
+    }
+  ]
+}

@@ -320,6 +320,27 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
         self.assertEqual(sum(n["id"].startswith("luyckx-") and n["kind"] == "faceta" for n in social["nodes"]), 4)
         mapping.update(classes.overrides(social_sheet))
+        affect = review.load(catalog / "ontology-personality-motivation-affect-batch.json")
+        affect_release = self.atlas_release(catalog, affect["release"])
+        affect_base = preceding(affect_release, affect)
+        affect_sheet = catalog / "sources/hio-personalidade-motivacao-afeto.tsv"
+        affect_sources = review.load(catalog / "sources/hio-personalidade-motivacao-afeto-fontes.json")
+        self.assertEqual(classes.batch(affect_base, affect_sheet, affect_sources, affect_release["release"]), affect)
+        self.assertEqual(review.expand_batch(affect_base, affect), affect_release)
+        review.assess(affect_base, affect_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in affect["nodes"]), 6)
+        self.assertEqual(sum(n["kind"] == "faceta" for n in affect["nodes"]), 32)
+        self.assertTrue(all(node["status"] == "candidato" for node in affect["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in affect["relations"]))
+        self.assertEqual(
+            [edge["to"]["id"] for edge in affect["relations"]
+             if edge["from"]["id"] == "hexaco-altruismo-intersticial" and edge["predicate"] == "parte_de"],
+            ["hexaco-taxonomia"],
+        )
+        outcomes = [node for node in affect["nodes"] if node["id"].startswith("pekrun-resultado-")]
+        self.assertEqual(len(outcomes), 7)
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"] for node in outcomes))
+        mapping.update(classes.overrides(affect_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -336,7 +357,10 @@ class OntologyExpansionTest(unittest.TestCase):
                     "chc21-ga-u1-u9":"capacidade_cognitiva",
                     "fiske-competencia-atribuida":"crenca", "rose-corruminacao-relatada":"comportamento",
                     "lang-carstensen-tempo-futuro-percebido":"crenca",
-                    "lang-carstensen-meta-conhecimento":"preferencia"}
+                    "lang-carstensen-meta-conhecimento":"preferencia",
+                    "bpnt-frustracao-autonomia":"estado", "bpnt-importancia-declarada":"preferencia",
+                    "pekrun-controle-percebido":"crenca", "pekrun-resultado-alegria":"estado",
+                    "pekrun-resultado-esperanca":"estado"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):

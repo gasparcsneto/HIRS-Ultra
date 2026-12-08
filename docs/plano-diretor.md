@@ -398,3 +398,11 @@ expectativa, motivo declarado, hipótese e evidência ausente. As metas
 seguintes priorizam novas características com definições verificáveis e
 observáveis em áreas ainda pouco cobertas.
 [Observáveis e limites](confiabilidade-multimetodo.md#observáveis-sociais-e-identitários-situados)
+
+O Atlas 0.41.0 acrescenta seis subdomínios e 32 características
+candidatas. As fichas completam facetas do HEXACO e distinguem
+frustração de necessidades, avaliações e emoções de realização, e
+orientações teóricas do raciocínio motivado. A operacionalização
+seguinte deve preservar a temporalidade, a origem de cada coleta
+e as diferenças entre taxonomias.
+[Facetas, estados e fontes](confiabilidade-multimetodo.md#facetas-de-personalidade-e-estados-situados-de-motivação-e-aprendizagem)

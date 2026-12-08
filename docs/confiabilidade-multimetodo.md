@@ -770,6 +770,36 @@ e a origem compartilhada quando vierem da mesma coleta. A disponibilidade de
 roteiros continua indicada separadamente no Atlas.
 [Fichas e condições](../catalog/sources/hio-indicadores-sociais-identidade.tsv) · [Métodos e janelas](../catalog/ontology-observation-guides.json)
 
+## Facetas de personalidade e estados situados de motivação e aprendizagem
+
+No Atlas 0.41.0, as descrições oficiais do HEXACO acrescentam 12 facetas
+e o altruísmo intersticial, associado à taxonomia geral. As sobreposições
+com BFI-2, ATQ e VIA indicam proximidade conceitual para revisão. Por
+exemplo, a vivacidade no HEXACO inclui energia e entusiasmo habituais,
+enquanto o afeto positivo no ATQ descreve manifestações de prazer.
+
+Chen e colegas distinguem atribuir importância a uma necessidade de
+desejar que ela seja satisfeita. A descrição oficial da BPNSFS distingue
+baixa satisfação de frustração. A classificação indica estados situados
+para as experiências de pressão contrária à própria vontade, insuficiência
+percebida e exclusão ou rejeição percebida. A elegibilidade para aplicar a
+escala segue a revisão específica de edição, finalidade e direitos.
+
+A teoria de controle e valor de Pekrun distingue avaliações de controle
+e valor e emoções relativas à atividade ou a seu resultado. A revisão de
+2024 detalha a temporalidade. Esperança e ansiedade referem-se ao desfecho
+ainda incerto, enquanto a desesperança se refere a um desfecho desfavorável
+tido como certo. As fichas de alegria, orgulho, vergonha e raiva desta
+edição tratam de resultados já percebidos. A alegria antecipatória e a
+raiva durante a atividade pertencem a outros recortes da teoria.
+
+No raciocínio motivado de Kunda, procurar uma conclusão acurada e
+procurar uma conclusão preferida são orientações teóricas. A intenção
+declarada, a seleção de informação e o viés demonstrado requerem
+registros próprios. Os novos recortes permanecem candidatos e os usos
+instrumentais continuam sujeitos aos seus próprios requisitos.
+[Fichas e relações](../catalog/sources/hio-personalidade-motivacao-afeto.tsv) · [Referências e proveniência](../catalog/sources/hio-personalidade-motivacao-afeto-fontes.json)
+
 ## Experimento sintético MTMM
 
 O ensaio tem dois traços em escala unitária, dois métodos com um
