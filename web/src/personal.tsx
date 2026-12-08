@@ -179,6 +179,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined,
   }))
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
+  const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
   const node = design?.indicator ?? (serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
@@ -215,7 +216,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
             ? `${design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].preview?.join(' / ') ? 'Material apresentado ' + design.trials[index].preview?.join(' / ') + ' · ' : ''}${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? design.yes : design.no}${draft.block.kind === 'previsao_com_retorno' ? ' · Retorno ' + (trial.signal_present ? 'círculo' : 'quadrado') : ''}`
               : structure
               ? `${visualStimuli[index].focus === 'global' ? 'Figura inteira' : 'Símbolos pequenos'} · Forma pedida ${trial.signal_present ? 'cruz' : 'quadrado'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu cruz' : 'Respondeu quadrado'}`
-              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · Exposição anterior ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : confidenceLabels(draft.block.kind)[trial.confidence - 1]}`
+              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · ' + previewLabel + ' ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : confidenceLabels(draft.block.kind)[trial.confidence - 1]}`
           : 'pair' in trial
             ? `Par ${trial.pair} · ${verbalInterference.labels[trial.condition]} · Palavras ${trial.target.map((i) => verbalInterference.word_bank[i]).join(', ')} · Resposta ${trial.choice.map((i) => i === null ? 'omissão' : verbalInterference.word_bank[i] ?? 'intrusão não transcrita').join(', ')} · Exposição ${trial.presentation_ms} ms · Intervalo ${trial.interval_ms} ms · Evocação ${trial.recall_ms} ms`
           : 'option_order' in trial

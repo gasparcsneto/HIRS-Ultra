@@ -1253,6 +1253,65 @@ test('pista espacial precede o alvo e o rascunho mantém a escolha original', as
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('aviso temporal mantém a espera silenciosa quando o aviso está ausente', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares?escopo=atencao-redes&protocolo=aviso_temporal&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Identificar formas com e sem aviso temporal/ }).click()
+  const task = page.getByRole('group', { name: 'Resposta original com e sem aviso temporal' })
+  const waiting = task.locator('.cognitive-cue[aria-hidden=true]')
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(waiting).toHaveText('+')
+  const height = await waiting.evaluate((node) => node.getBoundingClientRect().height)
+  await expect(task.locator('.cognitive-cue:not([aria-hidden=true])')).toHaveText('■')
+  await task.getByRole('button', { name: 'Sim, preenchido' }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await start.click()
+  await expect(waiting).toHaveText('')
+  const trace = await task.evaluate((scope) => new Promise<{ heights: number[]; silent: boolean }>((resolve, reject) => {
+    const heights: number[] = []
+    let silent = true
+    const observer = new MutationObserver(sample)
+    const deadline = window.setTimeout(() => {
+      observer.disconnect()
+      reject(new Error('O alvo da tentativa sem aviso não apareceu.'))
+    }, 5000)
+    function sample() {
+      const windowNode = scope.querySelector('.cognitive-cue[aria-hidden=true]')
+      if (windowNode) {
+        heights.push(windowNode.getBoundingClientRect().height)
+        silent = silent && !windowNode.textContent?.trim() && !scope.textContent?.includes('Aguarde o sinal.')
+      }
+      if (scope.querySelector('.cognitive-cue:not([aria-hidden=true])')?.textContent === '□') {
+        clearTimeout(deadline)
+        observer.disconnect()
+        resolve({ heights, silent })
+      }
+    }
+    observer.observe(scope, { childList: true, characterData: true, subtree: true })
+    sample()
+  }))
+  expect(trace.silent).toBe(true)
+  expect([...new Set(trace.heights)]).toEqual([height])
+  await task.getByRole('button', { name: 'Não, contorno' }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

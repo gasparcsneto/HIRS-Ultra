@@ -3929,6 +3929,36 @@
       }
     },
     {
+      "id": "aviso_temporal",
+      "title": "Identificar formas com e sem aviso temporal",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe o centro da tela. Um sinal de mais pode aparecer antes da forma. Quando a forma surgir, indique se ela está preenchida ou aparece só em contorno. Se desejar, registre confiança.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "atencao-redes",
+      "protocol": {
+        "atlas_node": "hirs35-aviso-sem-localizacao-prontidao",
+        "purpose": "Descrever respostas a formas centrais em condições com e sem um aviso visual anterior, sem informar posição ou forma.",
+        "completion": "Salvar 16 tentativas com condição de aviso, respostas, janela anterior, tempos do navegador e omissões.",
+        "limitation": "A ordem é fixa e o intervalo repetido pode favorecer antecipação. O relógio do navegador, a visibilidade, a entrada e a compreensão da tarefa limitam a comparação. A execução não estima prontidão isolada ou latência física.",
+        "consent": "Autorizo guardar nesta instalação cifrada as respostas, omissões, confiança opcional, tempo de software e contexto desta tarefa de aviso temporal. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "A edição fixa a janela anterior, o aviso opcional e as formas centrais autorais para reprodução descritiva.",
+          "steps": [],
+          "experiment": "aviso_temporal"
+        }
+      }
+    },
+    {
       "id": "pista_espacial",
       "title": "Localizar um alvo após uma pista espacial",
       "route": "#avaliacoes-modulares",

@@ -43,6 +43,7 @@ struct BinaryStimulus {
 struct BinaryDesign {
     labels: Vec<String>,
     preview_step_ms: Option<u32>,
+    post_preview_ms: Option<u32>,
     limit_ms: u32,
     trials: Vec<BinaryStimulus>,
 }
@@ -91,6 +92,7 @@ pub enum Kind {
     EstruturaVisual,
     BuscaVisual,
     PistaEspacial,
+    AvisoTemporal,
     PadraoNumerico,
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
@@ -222,6 +224,7 @@ pub enum Block {
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
     PistaEspacial { trials: Vec<Detection> },
+    AvisoTemporal { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
@@ -363,6 +366,7 @@ impl Block {
         let (trials, kind) = match self {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
             Self::PistaEspacial { trials } => (trials, Kind::PistaEspacial),
+            Self::AvisoTemporal { trials } => (trials, Kind::AvisoTemporal),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
@@ -424,6 +428,9 @@ impl Detection {
                 !stimulus.preview.is_empty()
                     && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
                     && ms < self.onset_ms
+                    && design
+                        .post_preview_ms
+                        .is_none_or(|gap| self.onset_ms - ms >= gap)
             }
             _ => false,
         }
@@ -646,6 +653,7 @@ impl Submission {
             }
             Block::BuscaVisual { .. }
             | Block::PistaEspacial { .. }
+            | Block::AvisoTemporal { .. }
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
@@ -818,6 +826,7 @@ mod tests {
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::PistaEspacial, "pista_espacial"),
+            (Kind::AvisoTemporal, "aviso_temporal"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
             (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
         ] {
@@ -834,6 +843,15 @@ mod tests {
             );
             let mut recorded = record;
             recorded["block"]["trials"][0]["preview_ms"] = json!(nominal);
+            if let Some(gap) = d.post_preview_ms {
+                let mut early = recorded.clone();
+                early["block"]["trials"][0]["onset_ms"] = json!(nominal + gap - 1);
+                assert!(
+                    !serde_json::from_value::<Submission>(early)
+                        .unwrap()
+                        .valid(kind, false)
+                );
+            }
             let draft = serde_json::from_value::<Submission>(recorded).unwrap();
             assert!(draft.valid(kind, false));
             assert!(!draft.valid(kind, true));

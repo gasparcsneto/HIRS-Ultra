@@ -81,11 +81,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 138)
+        self.assertEqual(len({row["id"] for row in protocols}), 139)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 108)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 43, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 19, 2: 38, 3: 44, 4: 24, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -204,10 +204,10 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name in {"previsao_com_retorno", "pista_espacial"}:
+            if name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal"}:
                 self.assertEqual(len(trials), 16)
                 for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):
                     group = [row for row in trials if row["condition"] == condition]
@@ -235,6 +235,9 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual((left + right).count("◆"), 1)
                     self.assertEqual("◆" in left, trial["expected"])
                     self.assertEqual(trial["preview"], [["←", "→"][trial["condition"] ^ int(not trial["expected"])]])
+                elif name == "aviso_temporal":
+                    self.assertEqual(trial["expected"], trial["display"] in {"◆", "■"})
+                    self.assertEqual(trial["preview"], [["+", ""][trial["condition"]]])
                 elif name == "padrao_numerico":
                     examples, proposed = trial["display"].split(" → ")
                     numbers = list(map(int, examples.split(", ")))
@@ -323,6 +326,18 @@ class CatalogTest(unittest.TestCase):
             order[condition, side] += index
         self.assertEqual(positions, {(c, s, p): 1 for c in (0, 1) for s in (0, 1) for p in range(4)})
         self.assertEqual(order, {(c, s): 34 for c in (0, 1) for s in (0, 1)})
+
+    def test_temporal_warning_balances_targets_and_nominal_intervals(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["aviso_temporal"]
+        self.assertEqual((design["preview_step_ms"], design["post_preview_ms"]), (900, 700))
+        positions = Counter()
+        order = Counter()
+        for index, trial in enumerate(design["trials"], start=1):
+            cell = (trial["condition"], trial["display"])
+            positions[cell] += 1
+            order[cell] += index
+        self.assertEqual(positions, {(c, symbol): 2 for c in (0, 1) for symbol in "◇◆□■"})
+        self.assertEqual(order, {(c, symbol): 17 for c in (0, 1) for symbol in "◇◆□■"})
 
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")

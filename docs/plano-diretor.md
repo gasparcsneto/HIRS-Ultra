@@ -284,3 +284,9 @@ A expansão mantém sobreposições entre teorias explicitamente ligadas
 às fontes. A próxima etapa prioriza novos experimentos autorais e
 vínculos de observação para características ainda sem indicador direto.
 [Taxonomias documentadas](confiabilidade-multimetodo.md#taxonomias-documentadas-do-atlas-0280)
+
+O experimento autoral de aviso temporal dispõe as duas condições
+em uma espera visual equivalente e conserva respostas e registros
+do navegador. A edição descreve a execução e mantém explícitas
+as limitações de ordem, antecipação e dispositivo.
+[Protocolos e Atlas individual](confiabilidade-multimetodo.md#protocolos-e-atlas-individual)

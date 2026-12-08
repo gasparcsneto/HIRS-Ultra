@@ -7,7 +7,7 @@ import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 type BinaryKind = keyof typeof binaryDesigns
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
-  limit_ms: number; legend?: string; preview_step_ms?: number
+  limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[] }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
@@ -121,6 +121,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   save: (context: Context, observation: Observation) => void
 }) {
   const design = binaryDesign(kind)
+  const silentWait = kind === 'aviso_temporal'
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
   const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
@@ -237,7 +238,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       const signalPresent = fixed?.expected ?? (stimulus
         ? stimulus.focus === 'global' ? stimulus.whole_cross : stimulus.parts_cross
         : block.kind === 'deteccao_visual' && randomIndex(8 - block.trials.length) < 4 - shown)
-      const presentQuestion = () => schedule(500 + randomIndex(700), () => {
+      const presentQuestion = () => schedule(design?.post_preview_ms ?? (500 + randomIndex(700)), () => {
         setScreen(block.kind === 'escolha_visual' ? { view: 'escolha', target } : { view: 'deteccao', signalPresent })
         requestAnimationFrame((previous) => requestAnimationFrame((current) => {
           if (cycle.current !== token) return
@@ -391,10 +392,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       }}>
       <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit(kind)} />
       <p role="status">{total} de {trialLimit(kind)} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
-      {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
+      {screen.view === 'aguarde' && !silentWait && <p>Aguarde o sinal.</p>}
       {kind === 'previsao_com_retorno' && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
         <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
-      {screen.view === 'antecedente' && <p className="cognitive-cue numerical-stimulus" role="status">{screen.shown}</p>}
+      {(screen.view === 'antecedente' || (silentWait && screen.view === 'aguarde')) &&
+        <p className="cognitive-cue numerical-stimulus" role={silentWait ? undefined : 'status'} aria-hidden={silentWait || undefined}>
+          {(screen.view === 'antecedente' && screen.shown) || '\u00a0'}
+        </p>}
       {kind === 'escolha_visual' && screen.view === 'escolha' && <>
         <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
         <div className="actions">{sideNames.map((name, index) => <button key={name} type="button" className="button secondary"

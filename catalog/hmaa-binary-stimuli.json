@@ -1,4 +1,148 @@
 {
+  "aviso_temporal": {
+    "labels": [
+      "Com aviso temporal",
+      "Sem aviso temporal"
+    ],
+    "indicator": "hirs35-aviso-sem-localizacao-prontidao",
+    "prompt": "O símbolo exibido está preenchido?",
+    "yes": "Sim, preenchido",
+    "no": "Não, contorno",
+    "limit_ms": 3300,
+    "legend": "Resposta original com e sem aviso temporal",
+    "preview_step_ms": 900,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "■",
+        "expected": true
+      }
+    ],
+    "post_preview_ms": 700
+  },
   "pista_espacial": {
     "labels": [
       "Pista e alvo do mesmo lado",

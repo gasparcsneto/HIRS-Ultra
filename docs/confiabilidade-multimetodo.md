@@ -242,8 +242,8 @@ seus vínculos diretos mantêm as contagens de 450 e 429, respectivamente.
 
 ## Protocolos e Atlas individual
 
-A biblioteca inclui 138 protocolos, dos quais 125 originais
-(108 roteiros e 17 experimentos automatizados) e 13 externos. A
+A biblioteca inclui 139 protocolos, dos quais 126 originais
+(108 roteiros e 18 experimentos automatizados) e 13 externos. A
 produção divergente segue um roteiro livre com contexto,
 restrições, alternativas e justificativas. Para automação dessa
 atividade, ainda seria necessário um desenho que preserve
@@ -293,6 +293,21 @@ O vínculo liga `fan-orientacao` e
 A fundação sintética confirma 252 elementos com atividade e 357
 alvos com indicador direto ainda sem atividade.
 [Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
+
+No experimento de aviso temporal, formas centrais são classificadas
+como preenchidas ou em contorno. Os 16 ensaios cruzam presença do
+aviso, duas formas e dois preenchimentos. Cada combinação tem duas
+repetições e posição média de 8,5. A espera mantém o mesmo espaço
+visual, com um sinal `+` de 900 ms somente na condição com aviso.
+O intervalo nominal após a janela é de 700 ms nas duas condições.
+O protocolo registra condição, respostas, omissões e marcas de
+software. A ordem fixa e o período repetido podem favorecer
+antecipação. O vínculo usa `fan-alerta` e
+`hirs35-aviso-sem-localizacao-prontidao` na revisão 1. A fonte
+`fan-atencao-2002` fundamenta a distinção conceitual entre aviso
+temporal e orientação espacial. A fundação sintética confirma
+254 elementos com atividade e 356 alvos com indicador direto ainda
+sem atividade. [Estímulos e condições](../catalog/hmaa-binary-stimuli.json)
 
 ### Indicadores candidatos do Atlas 0.26.0
 
