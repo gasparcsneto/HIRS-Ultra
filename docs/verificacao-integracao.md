@@ -31,6 +31,10 @@ histórico. O Atlas recebe a identidade e a revisão da evidência sem o
 texto da narrativa. A exclusão em Advanced verifica a remoção do vínculo
 no Atlas e no relatório. O caso Ultra exige zero instrumentos liberados
 pelo plano. Os testes mantêm as larguras e a navegação por teclado.
+O preflight inicial detectou nomes acessíveis duplicados para dois
+links do relatório Deep. O vínculo de evidência ganhou um nome próprio
+e o teste verifica o destino dos dois links. A revisão reprovada ficou
+somente no histórico local do ramo de desenvolvimento até a correção.
 
 A proposta isolada de CI `325327b45335e23a7399af204cc01a4be953de63`
 passou em leitura YAML, checagem Bash e fixtures APT nos formatos

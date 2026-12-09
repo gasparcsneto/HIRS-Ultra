@@ -557,7 +557,9 @@ function AssessmentReport({ data }: { data: Snapshot }) {
         <h3>Proveniência e reutilização</h3>
         {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
           <li key={source.link_id}>
-            <a href={atlasLink(source.node)}>{report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}</a>
+            <a href={atlasLink(source.node)}>
+              Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
+            </a>
             {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
             {' · '}{reportDirections[source.direction] ?? source.direction}
           </li>
