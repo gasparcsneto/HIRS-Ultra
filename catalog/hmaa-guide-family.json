@@ -1371,6 +1371,162 @@
           "observable": "Comparabilidade, diferença ou lacuna"
         }
       ]
+    },
+    {
+      "id": "explicitar_passos_de_uma_estrategia",
+      "title": "Explicar os passos de uma estratégia escolhida",
+      "instruction": "Escolha uma tarefa autoral simples, como organizar uma lista curta, que admita mais de um procedimento. Antes de consultar uma solução ou executar a tarefa, descreva o procedimento que pretende usar.",
+      "purpose": "Documentar os passos declarados para uma estratégia cognitiva numa tarefa concreta.",
+      "completion": "Identificar a tarefa, registrar os passos na ordem pretendida e dizer se chegou a executá-los.",
+      "limitation": "A sequência declarada descreve a estratégia no momento do registro. Uma eventual execução requer observação própria. Uma estimativa de capacidade metacognitiva exige outro desenho de medida.",
+      "consent": "Autorizo guardar no laboratório cifrado a descrição da tarefa e a sequência que declarei. Posso parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-conhecimento-cognicao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "registrar_ordem_de_categorias",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-moshman-conhecimento-procedimental",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-sequencia-de-procedimento-declarada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual tarefa autoral escolheu e quais alternativas de procedimento percebeu antes de consultar uma solução?",
+          "observable": "Tarefa e alternativas declaradas"
+        },
+        {
+          "prompt": "Que passos pretende seguir e em que ordem?",
+          "observable": "Sequência do procedimento declarado"
+        },
+        {
+          "prompt": "A sequência ficou na descrição inicial ou você chegou a executar algum passo? Indique o que foi apenas declarado.",
+          "observable": "Distinção entre declaração e eventual execução"
+        }
+      ]
+    },
+    {
+      "id": "registrar_alternativa_adiada_no_estudo",
+      "title": "Registrar uma alternativa adiada para estudar",
+      "instruction": "Escolha uma decisão cotidiana de baixo risco entre estudar e uma atividade que você valorizava. Registre no momento da escolha ou marque que o relato foi reconstruído depois.",
+      "purpose": "Observar se uma alternativa disponível foi adiada em uma decisão de estudo.",
+      "completion": "Descrever a janela da decisão, a alternativa e se ela estava disponível e foi adiada. Indicar quando registrou o episódio.",
+      "limitation": "A disponibilidade e o adiamento são declarados pela pessoa. A decisão pode compartilhar motivos com outros custos de estudo. O roteiro descreve somente este episódio.",
+      "consent": "Autorizo guardar no laboratório cifrado a escolha de estudo e a alternativa descrita, sem identificar outras pessoas. Posso excluir o registro.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "flake-custo-atividade-educacional",
+      "source": "flake-custo-dissertacao-2012",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "flake-renuncia-alternativas",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-outra-atividade-adiada-em-favor-do-estudo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que janela fez a escolha de estudar? Você registrou no momento ou lembrou depois?",
+          "observable": "Janela e procedência do relato"
+        },
+        {
+          "prompt": "Que outra atividade valorizava naquela ocasião? Ela chegou a estar disponível?",
+          "observable": "Alternativa e disponibilidade declaradas"
+        },
+        {
+          "prompt": "A alternativa foi adiada, abandonada, realizada depois ou ficou incerta?",
+          "observable": "Desfecho declarado da alternativa"
+        }
+      ]
+    },
+    {
+      "id": "registrar_aprendizagem_apos_uma_emocao",
+      "title": "Registrar o que percebeu após uma emoção cotidiana",
+      "instruction": "Escolha uma experiência leve, encerrada e confortável de recordar. Descreva quando ocorreu e o que percebeu depois, deixando de fora informações de terceiros.",
+      "purpose": "Documentar aprendizagem declarada após examinar uma experiência emocional específica.",
+      "completion": "Distinguir a ocasião, o que foi consultado ou observado depois e a eventual aprendizagem. Indicar lacunas de memória.",
+      "limitation": "O relato separa a experiência, a interpretação e a aprendizagem declarada. A interpretação fica restrita à própria experiência relatada naquela ocasião.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da ocasião e do que percebi depois. Posso omitir detalhes, parar ou excluir.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "averill-criatividade-emocional",
+      "source": "averill-criatividade-emocional-1999",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "averill-aprendizagem-emocional",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-aprendizagem-declarada-apos-emocao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Quando ocorreu a ocasião cotidiana e o que você sentiu na sua própria descrição?",
+          "observable": "Ocasião e experiência autorrelatada"
+        },
+        {
+          "prompt": "O que observou, consultou ou examinou depois da ocasião?",
+          "observable": "Procedência da observação posterior"
+        },
+        {
+          "prompt": "O que considera ter aprendido, se algo? O que permaneceu incerto ou sem apoio suficiente?",
+          "observable": "Aprendizagem declarada e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "descrever_contribuicao_em_atividade_coletiva",
+      "title": "Descrever sua contribuição numa atividade coletiva",
+      "instruction": "Escolha uma atividade voluntária de baixo risco, como arrumar um espaço comum. Registre apenas a sua participação na etapa escolhida e omita nomes e dados de outras pessoas.",
+      "purpose": "Documentar a contribuição própria e a etapa de realização de uma tarefa comum.",
+      "completion": "Identificar a tarefa anonimizada, o que planejou fazer e o que relata ter feito. Separar a contribuição do resultado coletivo.",
+      "limitation": "O caderno registra a participação segundo quem escreveu. A ação própria, a organização do grupo e o resultado comum são observações diferentes. A interpretação fica restrita à ocasião e à perspectiva de quem escreveu.",
+      "consent": "Autorizo guardar no laboratório cifrado a descrição anonimizada da minha contribuição nessa atividade. Posso parar ou excluir o registro.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "template": {
+        "id": "descrever_uma_mudanca_de_papel",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "via24-equipe",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-contribuicao-propria-em-atividade-coletiva",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que atividade coletiva escolheu, em que etapa e o que planejou fazer?",
+          "observable": "Atividade anonimizada, etapa e plano próprio"
+        },
+        {
+          "prompt": "O que você fez nessa etapa? Descreva sua ação sem identificar outras pessoas.",
+          "observable": "Contribuição própria relatada"
+        },
+        {
+          "prompt": "O que foi resultado do grupo ou ficou indisponível para observação?",
+          "observable": "Limite entre ação própria, resultado coletivo e lacunas"
+        }
+      ]
     }
   ]
 }

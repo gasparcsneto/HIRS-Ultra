@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 163)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 130)
+        self.assertEqual(len({row["id"] for row in protocols}), 167)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 134)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 20, 2: 54, 3: 51, 4: 24, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 55, 3: 52, 4: 25, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -195,6 +195,8 @@ class CatalogTest(unittest.TestCase):
             "hirs34-ato-manter-contato-relatado", "hirs39-autofoco-publico-ocasiao",
             "hirs35-significado-proprio-situado",
             "hirs40-estimativa-visual-comprimento-referencia",
+            "hirs43-sequencia-de-procedimento-declarada", "hirs43-outra-atividade-adiada-em-favor-do-estudo",
+            "hirs43-aprendizagem-declarada-apos-emocao", "hirs43-contribuicao-propria-em-atividade-coletiva",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))

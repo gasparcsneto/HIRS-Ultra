@@ -152,3 +152,20 @@ A aplicação online do estudo constitui evidência sobre sua modalidade
 de coleta. Equivalência com a interface do HIRS permanece em revisão.
 As duas edições continuam bloqueadas para aplicação.
 [Texto primário BFI](https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/) · [Texto primário ERQ](https://pmc.ncbi.nlm.nih.gov/articles/PMC8317548/)
+
+### Triagem de estudos posteriores
+
+A busca por WHO-5, Brasil e português no Europe PMC localizou 15
+resultados. Três textos primários esclareceram o escopo das evidências.
+O cotejo usou seus métodos de aplicação e a identificação do formato.
+
+| Estudo | Forma ou população registrada | Consequência para a curadoria |
+| --- | --- | --- |
+| Estudantes em instituição federal do Sul do Brasil | Idades de 14 a 20 anos. Cinco respostas de 0 a 3, com total de 0 a 15, para rastreio no estudo. | Forma com amplitude distinta da revisão de 1998 descrita por de Souza e Hidalgo e da publicação OMS de 2024. Manter a evidência ligada àquela forma e finalidade. |
+| Ensaio comunitário em Paraisópolis | Adultos de 18 a 60 anos. O artigo descreve cinco categorias e, ao mesmo tempo, soma multiplicada por quatro para escala 0 a 100. | O relato de categorias e a transformação requerem confirmação. O estudo documenta uso, com edição aplicada pendente de identificação. |
+| Estudo de desempenho em Portugal | 1.916 estudantes adolescentes. O método descreve duas semanas, respostas de 0 a 5 e formulário em material suplementar. | Evidência da amostra em Portugal. A identificação documental, equivalência e autorização para adultos em português brasileiro ficam em aberto. |
+
+As três fontes ajudam a separar formas e populações. O pareamento do
+formulário brasileiro com a validação de 2012 e a licença de
+incorporação digital permanecem pendentes.
+[Estudantes no Brasil](https://doi.org/10.1590/2237-6089-2019-0098) · [Ensaio em Paraisópolis](https://doi.org/10.3389/fpubh.2025.1463401) · [Adolescentes em Portugal](https://doi.org/10.1159/000543728)

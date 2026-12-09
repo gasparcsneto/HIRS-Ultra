@@ -440,3 +440,21 @@ registros vigentes por método, contexto e revisão. As decisões longitudinais
 continuam sob as regras do HMAA. Os marcos de catalogação e a autorização de
 medidas continuam sob seus respectivos critérios científicos.
 [Atlas integrado](atlas-integrado.md)
+
+O segundo incremento usa as razões de seleção do HMAA na visão geral e
+oferece retorno ao mesmo relatório a partir do ASIE sintético. O catálogo
+de protocolos 1.9.0 materializa quatro variantes da família de roteiro
+existente com revisões e consentimentos próprios. São registros de
+procedimento declarado, alternativa adiada para estudar, aprendizagem
+percebida após uma emoção cotidiana e contribuição própria em atividade
+coletiva.
+
+O servidor em loopback reportou 154 protocolos originais, dos quais
+134 são orientados e 20 automatizados, além das 13 atividades externas
+preservadas. O número de elementos com atividade associada chegou a
+310. Na fila por nó, os alvos com indicador direto e sem atividade
+diminuíram de 452 para 448. A contagem cobre a disponibilidade de
+atividades. A documentação psicométrica aplicável do Atlas segue em zero.
+O cotejo do WHO-5 registrou diferenças entre formas e populações para
+orientar a revisão da edição brasileira.
+[HMAA](hmaa.md) · [ASIE](investigacao-adaptativa.md) · [Cotejo WHO-5](primeira-bateria-cotejo.md#triagem-de-estudos-posteriores)
