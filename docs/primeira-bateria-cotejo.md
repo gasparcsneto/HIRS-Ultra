@@ -128,3 +128,27 @@ pela licença confirma a incorporação da redação. Os
 revisores de medida e de prática profissional atuam em
 duas etapas em ambas as frentes. Primeiro confirmam a edição
 e depois avaliam a adequação ao uso individual digital. [BFI brasileiro](https://doi.org/10.47626/2237-6089-2021-0458) · [ERQ brasileiro](https://doi.org/10.47626/2237-6089-2020-0015)
+
+### Evidência verificada para as edições brasileiras
+
+O Crossref confirmou os dois DOIs. O texto dos estudos primários foi
+consultado no PubMed Central em 9 de dezembro de 2026. O BFI teve
+publicação online em 2022 e consta no volume de 2023. O ERQ está no
+volume de 2021. O registro Europe PMC marca os artigos como acesso
+aberto CC BY. A licença do artigo deve ser cotejada separadamente
+com os direitos sobre o formulário, a redação dos itens e sua
+incorporação ao software.
+[Crossref BFI](https://api.crossref.org/works/10.47626/2237-6089-2021-0458) · [Crossref ERQ](https://api.crossref.org/works/10.47626/2237-6089-2020-0015)
+
+| Edição candidata | Evidências e limitações observadas | Pendência para aplicação |
+| --- | --- | --- |
+| BFI original em português brasileiro, 44 itens | O estudo descreve tradução, comitê, retrotradução e uso com 490 adultos. O modelo M3 de 44 itens apresentou CFI e GFI abaixo de 0,90. O modelo M8 de 25 itens apresentou melhor ajuste na mesma amostra. O artigo registra alfa de 0,632 para amabilidade. | Confirmar edição e chave compatíveis com a finalidade. A evidência sobre M8 não pode ser transferida para M3. Resolver direitos do formulário e comparabilidade digital. |
+| ERQ de Gross e John, tradução brasileira atribuída a Boian e colaboradores, 10 itens | O artigo investigou os dois fatores, invariância por gênero, estabilidade e associações com afeto. Os 813 adultos voluntários responderam online. O alfa foi de 0,83 para reavaliação e 0,71 para supressão. O estudo descreve amostra de conveniência e condições de resposta sem controle. | Cotejar o formulário, a chave e o procedimento eletrônico com o HIRS. Confirmar direitos de incorporação, comparabilidade entre modalidades e enquadramento profissional. |
+
+Nos resultados do ERQ, a correlação de Pearson de teste-reteste para
+supressão é 0,75. Na discussão, aparece 0,73. A divergência permanece
+no dossiê. Esse coeficiente não é usado para decisão de elegibilidade.
+A aplicação online do estudo constitui evidência sobre sua modalidade
+de coleta. Equivalência com a interface do HIRS permanece em revisão.
+As duas edições continuam bloqueadas para aplicação.
+[Texto primário BFI](https://pmc.ncbi.nlm.nih.gov/articles/PMC10416253/) · [Texto primário ERQ](https://pmc.ncbi.nlm.nih.gov/articles/PMC8317548/)
