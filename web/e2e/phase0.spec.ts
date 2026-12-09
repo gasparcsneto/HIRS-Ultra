@@ -977,6 +977,11 @@ for (const [index, journey] of participantJourneys.entries()) {
     await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
     if (index === 0) {
       await openPage(page, 'Visão geral')
+      const suggestion = page.getByRole('region', { name: 'Próxima atividade sugerida' })
+      await suggestion.getByText('Por que esta atividade foi sugerida', { exact: true }).click()
+      await expect(suggestion.getByText('Cabe no orçamento', { exact: true })).toBeVisible()
+      await expect(suggestion.getByText('Atividade autorizada', { exact: true })).toBeVisible()
+      await expect(suggestion.getByText('O ganho de informação individual permanece indeterminado.', { exact: false })).toBeVisible()
       await page.getByRole('link', { name: 'Ver atividade no plano' }).click()
       await expect(page.getByRole('heading', { name: 'Plano de atividades' })).toBeFocused()
     }
@@ -1043,6 +1048,23 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
       const after = await request.get('/api/personal/hmaa')
       expect(await after.json()).toMatchObject({ revision, settings })
+      const personalCalls: string[] = []
+      const recordPersonalCall = (req: import('@playwright/test').Request) => {
+        const path = new URL(req.url()).pathname
+        if (path.startsWith('/api/personal')) personalCalls.push(path)
+      }
+      page.on('request', recordPersonalCall)
+      await page.getByRole('link', { name: 'Consultar planejamento e testagem adaptativa sintéticos no ASIE' }).click()
+      await expect(page.getByRole('heading', { name: 'Cenário sintético' })).toBeVisible()
+      await expect(page.getByText('Observação repetida', { exact: true })).toBeVisible()
+      await page.getByLabel('Preferência e orçamento').selectOption('tempo_insuficiente')
+      await expect(page.getByText('Abstenção. Nenhuma atividade elegível', { exact: false })).toBeVisible()
+      page.off('request', recordPersonalCall)
+      expect(personalCalls).toEqual([])
+      await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
+      await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
+      await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
+      expect(await (await request.get('/api/personal/hmaa')).json()).toMatchObject({ revision, settings })
       expect((await request.delete('/api/dpe/sources/' + source, { headers })).status()).toBe(204)
       expect((await (await request.get(dossierPath)).json()).atlas_evidence.observations).toHaveLength(1)
     }

@@ -1,5 +1,11 @@
 # Avaliações modulares do HIRS Ultra
 
+A visão geral abre a investigação no plano e mostra o tempo e o esforço
+previstos da próxima atividade elegível. As razões vêm da mesma seleção
+que alimenta o plano, incluindo lacuna de registro, condições de
+reutilização, finalidade e orçamento quando aplicáveis. O ganho de
+informação individual permanece indeterminado.
+
 O HMAA 1.2 organiza a investigação individual em profundidades cumulativas.
 Quem participa pode ajustar separadamente profundidade, áreas cobertas,
 métodos, tempo e temporalidade. O perfil muda a profundidade padrão.

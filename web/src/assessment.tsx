@@ -110,6 +110,10 @@ const reasons: Record<string, string> = {
   comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
 }
+export function planningReasons(codes: string[]) {
+  return codes.map((code) => reasons[code]).filter(Boolean)
+}
+
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
 const reportDirections: Record<string, string> = {
   relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
@@ -373,7 +377,7 @@ export function ModularAssessment() {
             <li key={scope + activity.id}>
               <h3>{activity.title}</h3>
               <p>{scope_label} · {planningMethods[activity.method]} · {activity.minutes} min · Esforço {activity.effort}</p>
-              <p>{explanation.map((item) => reasons[item]).filter(Boolean).join(' · ')}</p>
+              <p>{planningReasons(explanation).join(' · ')}</p>
               <div className="actions">
                 <button className="button" disabled={busy} aria-label={`Iniciar ${activity.title} em ${scope_label}`}
                   onClick={() => operate('iniciar', { scope, activity: activity.id })}>Iniciar</button>
@@ -383,7 +387,7 @@ export function ModularAssessment() {
             </li>
           ))}
         </ul>}
-        <p><a href="#planejamento">Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
+        <p><a href={'#planejamento?' + new URLSearchParams({ relatorio: reportScope })}>Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
         <ProtocolLibrary protocolId={protocolId} activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
           chooseScope={(scope) => update({ focus: scope })}
           enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />

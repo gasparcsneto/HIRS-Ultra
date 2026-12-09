@@ -1,5 +1,14 @@
 # ASIE · Planejamento adaptativo de investigação
 
+O plano HMAA abre o ensaio sintético do ASIE e oferece retorno ao mesmo
+escopo de relatório. Esse identificador serve para navegação. A requisição
+do cenário consulta `/api/research/asie-demo` sem os registros individuais
+e aceitar, recusar ou interromper nesse ensaio altera apenas a tela.
+Os laboratórios de psicometria e de modelos temporais e contextuais
+continuam disponíveis para examinar informação, calibração e abstenção
+em dados simulados. No plano pessoal, as justificativas descrevem a
+cobertura disponível e as condições operacionais da sugestão.
+
 O ensaio público enumera os subconjuntos de cinco atividades simuladas.
 Cada atividade declara sinais cobertos, qualidade presumida da evidência,
 precisão hipotética, minutos, esforço, disponibilidade e autorização.
