@@ -16,6 +16,30 @@ para o dossiê. Em MacBook e iPhone físicos, verifique instalação,
 certificado e acesso HTTPS privado, login, revogação e visualização.
 Os testes de WebKit móvel usam emulação. [Manual da alpha](alpha-operacao.md)
 
+## Prontidão da beta privada
+
+A base `65739012e03781a9b4970c7db6667582a8efcfaf` acumula 41 commits e
+73 arquivos em relação à base do PR #33. São 49 arquivos de catálogo,
+seis de documentação, cinco scripts, três arquivos Rust, quatro arquivos
+de testes Python e seis arquivos do frontend e da sua suíte. O delta
+preserva as dependências travadas, o workflow e as onze migrações. A
+referência operacional do PR #27 está no histórico.
+
+O diagnóstico da jornada reutiliza os cinco casos Playwright. Cada nível
+confere as seções cumulativas do relatório individual e a entrada no
+histórico. O Atlas recebe a identidade e a revisão da evidência sem o
+texto da narrativa. A exclusão em Advanced verifica a remoção do vínculo
+no Atlas e no relatório. O caso Ultra exige zero instrumentos liberados
+pelo plano. Os testes mantêm as larguras e a navegação por teclado.
+
+A proposta isolada de CI `325327b45335e23a7399af204cc01a4be953de63`
+passou em leitura YAML, checagem Bash e fixtures APT nos formatos
+`.list` e `.sources`. A troca de espelho é idempotente e conserva
+`Signed-By`, as origens independentes, permissões e todos os comandos
+de teste. O endereço oficial retornou HTTP 200 para o índice Noble.
+A execução no runner Ubuntu 24.04 e a publicação permanecem no aceite
+humano do workflow. [Procedimento da CI](engenharia-ci.md)
+
 ## Dependências e prevenção
 
 A árvore bloqueada mostra `hirs-server → nalgebra 0.34.2 → simba 0.9.1 → paste 1.0.15`.

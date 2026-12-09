@@ -979,25 +979,67 @@ for (const [index, journey] of participantJourneys.entries()) {
     await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
     const guide = page.getByRole('group', { name: 'Roteiro guiado' })
     await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
-    for (const textbox of await guide.getByRole('textbox').all()) await textbox.fill('Observação sintética de usabilidade.')
+    const observation = 'Observação sintética de usabilidade.'
+    for (const textbox of await guide.getByRole('textbox').all()) await textbox.fill(observation)
     await guide.getByRole('checkbox').check()
     await guide.getByRole('button', { name: 'Salvar rascunho' }).click()
     await guide.getByRole('button', { name: 'Concluir roteiro salvo' }).click()
     await expect(page.getByRole('heading', { name: `Relatório HIRS ${journey.name}` })).toBeVisible()
-    await visit(page, 'Histórico e acompanhamento')
-    await expect(page.getByText(journey.protocol, { exact: false })).toBeVisible()
+    for (const [position, section] of [
+      'Objetivo e progresso', 'Cobertura descritiva', 'Proveniência e reutilização',
+      'Temporalidade e discordâncias', 'Elegibilidade e lacunas',
+    ].entries()) {
+      await expect(page.getByRole('heading', { name: section, exact: true })).toHaveCount(position <= index ? 1 : 0)
+    }
+    await expect(page.getByText('a precisão psicométrica permanece indeterminada', { exact: false })).toBeVisible()
+    if (journey.name === 'Ultra') {
+      await expect(page.getByText(/^0 instrumentos liberados pelo plano/)).toBeVisible()
+    }
+    const reportResponse = await request.get('/api/personal/hmaa')
+    expect(reportResponse.ok()).toBeTruthy()
+    const { report } = await reportResponse.json()
+    await page.getByRole('link', { name: 'Abrir histórico pessoal' }).click()
+    await expect(page.getByRole('heading', { name: 'Histórico e acompanhamento', exact: true })).toBeVisible()
+    const entry = page.locator('.history details').filter({ has: page.locator('summary').filter({ hasText: journey.protocol }) })
+    await entry.locator('summary').click()
+    await expect(entry.getByText(observation, { exact: false })).toBeVisible()
     await openPage(page, 'Visão geral')
     await expect(page.getByRole('heading', { name: `HIRS ${journey.name}`, exact: true })).toBeVisible()
     await page.getByRole('heading', { name: 'Evidências recentes' }).locator('..').getByRole('link').first().click()
     await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
     await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
     await expect(page.getByText('Grafo científico da característica', { exact: true })).toBeVisible()
+    const evidencePath = '/api/personal/evidence/' + journey.node
+    const evidenceResponse = await request.get(evidencePath)
+    expect(evidenceResponse.ok()).toBeTruthy()
+    const dossier = await evidenceResponse.json()
+    const [linked] = dossier.atlas_evidence.observations
+    expect(dossier.atlas_evidence.observations).toHaveLength(1)
+    expect(linked).toMatchObject({ node: journey.node, revision: dossier.node.version })
+    expect(JSON.stringify(dossier)).not.toContain(observation)
+    if (index >= 2) {
+      expect(report.provenance).toContainEqual(expect.objectContaining({
+        link_id: linked.link_id, node: linked.node, node_version: linked.revision,
+      }))
+    }
     await page.getByText('Relatórios sintéticos de demonstração', { exact: true }).click()
     await page.getByLabel('Nível do relatório de demonstração').selectOption(level)
     await expect(page.getByRole('heading', { name: `HIRS ${journey.name} · demonstração sintética` })).toBeVisible()
     await verifyWidths(page, async () => {
       await expect(page.getByLabel('Nível do relatório de demonstração')).toBeVisible()
     })
+    if (journey.name === 'Advanced') {
+      await visit(page, 'Histórico e acompanhamento')
+      await entry.locator('summary').click()
+      page.once('dialog', (dialog) => dialog.accept())
+      await entry.getByRole('button', { name: 'Excluir registro', exact: true }).click()
+      await expect(entry).toHaveCount(0)
+      await page.reload()
+      await expect(page.getByText('Nenhum registro pessoal salvo.')).toBeVisible()
+      await visit(page, 'Avaliações modulares')
+      await expect(page.getByText('Sem vínculos ativos nesta área.')).toBeVisible()
+      expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
+    }
   })
 }
 

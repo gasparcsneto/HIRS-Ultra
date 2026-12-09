@@ -111,6 +111,9 @@ const reasons: Record<string, string> = {
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
 }
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
+const reportDirections: Record<string, string> = {
+  relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
+}
 export const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
@@ -536,11 +539,12 @@ function AssessmentReport({ data }: { data: Snapshot }) {
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
       <p><a href={atlasHref(scope.id, 'estrutural')}>Abrir este escopo no Atlas</a>
-        {' · '}<a href={atlasHref(scope.id, 'temporal')}>Consultar a perspectiva temporal</a></p>
+        {' · '}<a href={atlasHref(scope.id, 'temporal')}>Consultar a perspectiva temporal</a>
+        {' · '}<a href="#historico">Abrir histórico pessoal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
       <p>{scope.observed_indicators} de {scope.candidate_indicators} indicadores candidatos com vínculo no escopo.</p>
-      <p>O progresso registra atividades. A incerteza psicométrica permanece indeterminada enquanto faltarem medidas validadas.</p>
+      <p>O progresso registra atividades concluídas. Os vínculos indicam registros disponíveis. Hipóteses exigem investigação e a precisão psicométrica permanece indeterminada.</p>
       {report.level >= 2 && <>
         <h3>Cobertura descritiva</h3>
         <p>{report.observed_nodes} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} vínculos de evidência no escopo.</p>
@@ -552,7 +556,11 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>
         {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
-          <li key={source.link_id}><a href={atlasLink(source.node)}>{source.node}</a> · Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
+          <li key={source.link_id}>
+            <a href={atlasLink(source.node)}>{report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}</a>
+            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
+            {' · '}{reportDirections[source.direction] ?? source.direction}
+          </li>
         ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
           <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)} · janela operacional de {record.activity.reuse_days} dias{record.evidence_id ? ' · observação vinculada' : ''}</li>
