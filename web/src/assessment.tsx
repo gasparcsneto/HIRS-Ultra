@@ -156,6 +156,7 @@ export function ModularAssessment() {
   const protocolId = route.get('protocolo')
   const prepare = route.get('preparar') === '1'
   const jumpToPlan = route.get('ir') === 'atividade'
+  const jumpToReport = route.get('ir') === 'relatorio'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
   const [editScope, setEditScope] = useState('')
@@ -202,7 +203,8 @@ export function ModularAssessment() {
   const planLoaded = snapshot !== undefined && draft !== undefined
   useEffect(() => {
     if (jumpToPlan && planLoaded) document.getElementById('hmaa-plan')?.focus()
-  }, [jumpToPlan, planLoaded])
+    if (jumpToReport && planLoaded) document.getElementById('hmaa-report')?.focus()
+  }, [jumpToPlan, jumpToReport, planLoaded])
 
   function update(patch: Partial<Settings>) {
     setDraft((current) => current && { ...current, ...patch })
@@ -535,11 +537,11 @@ function AssessmentReport({ data }: { data: Snapshot }) {
   const scope = data.scopes.find((entry) => entry.id === report.scope)
   const level = levels.find((entry) => entry.id === report.level)
   return <>
-    <h2 id="hmaa-report">{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
+    <h2 id="hmaa-report" tabIndex={-1}>{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
       <p><a href={atlasHref(scope.id, 'estrutural')}>Abrir este escopo no Atlas</a>
-        {' · '}<a href={atlasHref(scope.id, 'temporal')}>Consultar a perspectiva temporal</a>
+        {' · '}<a href={atlasHref(scope.id, 'temporal', scope.id)}>Consultar a perspectiva temporal</a>
         {' · '}<a href="#historico">Abrir histórico pessoal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
@@ -574,6 +576,12 @@ function AssessmentReport({ data }: { data: Snapshot }) {
           ? `${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}`
           : 'Sem período observado.'} · {report.timing.contrary} vínculos contrários · {report.timing.inconclusive} inconclusivos.</p>
         <p>Métodos {report.timing.methods.map((method) => methods[method] ?? method).join(', ') || 'indisponíveis'}. Contextos {report.timing.contexts.join(', ') || 'indisponíveis'}.</p>
+        {report.characteristics.length > 0 && <>
+          <h4>Cronologia por característica</h4>
+          <ul>{report.characteristics.map((node) => <li key={node.id}>
+            <a href={atlasHref(node.id, 'temporal', scope.id)}>Cronologia de {node.label}</a>
+          </li>)}</ul>
+        </>}
       </>}
       {report.level === 5 && <>
         <h3>Elegibilidade e lacunas</h3>

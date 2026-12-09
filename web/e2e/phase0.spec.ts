@@ -1001,7 +1001,51 @@ for (const [index, journey] of participantJourneys.entries()) {
     }
     const reportResponse = await request.get('/api/personal/hmaa')
     expect(reportResponse.ok()).toBeTruthy()
-    const { report } = await reportResponse.json()
+    const { report, settings, revision } = await reportResponse.json()
+    if (journey.name === 'Deep') {
+      const note = crypto.randomUUID()
+      const source = crypto.randomUUID()
+      const target = report.provenance.find(({ node }: { node: string }) => node === journey.node)
+      expect(target).toBeTruthy()
+      const entryPath = '/api/personal/entries/' + note
+      const dossierPath = '/api/personal/evidence/' + journey.node
+      expect((await request.post('/api/personal/entries', { headers, data: {
+        id: note, activity_id: 'trajetoria', activity_version: '1.0.0', context: 'estudo',
+        narrative: 'Segunda observação sintética de estudo.',
+      } })).status()).toBe(200)
+      expect((await request.post('/api/dpe/import', { headers, data: {
+        id: source, channel: 'texto_colado', context: 'trabalho', accepted: true, consent_version: '1.0.0',
+        content: { kind: 'texto', text: 'Texto sintético de outro método e contexto.' },
+      } })).status()).toBe(201)
+      for (const [method, source_id] of [['caderno', note], ['dpe', source]]) {
+        expect((await request.post('/api/personal/evidence', { headers, data: {
+          node_id: journey.node, node_version: target.node_version, source_id, method,
+          direction: 'relacionada', accepted: true,
+        } })).status()).toBe(204)
+      }
+      const characteristic = report.characteristics.find(({ id }: { id: string }) => id === journey.node)
+      expect(characteristic).toBeTruthy()
+      await page.getByRole('link', { name: `Cronologia de ${characteristic.label}`, exact: true }).click()
+      const temporal = page.getByRole('region', { name: 'Temporal', exact: true })
+      await expect(temporal.getByRole('status')).toHaveText('3 de 3 vínculos exibidos.')
+      await temporal.getByLabel('Método do registro').selectOption('dpe')
+      await expect(temporal.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+      await temporal.getByLabel('Contexto do registro').selectOption('estudo')
+      await expect(temporal.getByText('Sem vínculos para a combinação de filtros.')).toBeVisible()
+      await temporal.getByLabel('Método do registro').selectOption('caderno')
+      await expect(temporal.getByRole('status')).toHaveText('2 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Segunda observação sintética de estudo.', { exact: true })).toHaveCount(0)
+      expect((await request.delete(entryPath, { headers })).status()).toBe(204)
+      await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+      await expect(temporal.getByRole('status')).toHaveText('1 de 2 vínculos exibidos.')
+      await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
+      await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
+      await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
+      const after = await request.get('/api/personal/hmaa')
+      expect(await after.json()).toMatchObject({ revision, settings })
+      expect((await request.delete('/api/dpe/sources/' + source, { headers })).status()).toBe(204)
+      expect((await (await request.get(dossierPath)).json()).atlas_evidence.observations).toHaveLength(1)
+    }
     await page.getByRole('link', { name: 'Abrir histórico pessoal' }).click()
     await expect(page.getByRole('heading', { name: 'Histórico e acompanhamento', exact: true })).toBeVisible()
     const entry = page.locator('.history details').filter({ has: page.locator('summary').filter({ hasText: journey.protocol }) })

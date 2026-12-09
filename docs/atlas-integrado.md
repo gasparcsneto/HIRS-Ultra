@@ -15,6 +15,20 @@ O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação inde
 
 As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos duas fontes distintas ligadas ao mesmo nó e à mesma revisão. A interface mantém a contagem de métodos independente da contagem de fontes. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
 
+No relatório HMAA, a perspectiva temporal abre o dossiê do escopo escolhido.
+Nos níveis Deep e Ultra, a seção de temporalidade oferece também a cronologia
+dos nós com vínculos. O retorno foca o relatório no escopo original. A navegação
+consulta o estado salvo e preserva a configuração vigente. Um dossiê de
+macrodomínio segue o recorte do Atlas e pode ficar sem observações, mesmo
+quando o relatório do HMAA inclui evidência em nós descendentes.
+
+A cronologia mostra data, revisão, método, contexto e tipo de resultado. Os
+filtros selecionam metadados dos vínculos fornecidos pelo HIIE. A contagem
+indica vínculos exibidos e mantém visíveis as diferenças de método e contexto
+quando os filtros estão abertos. A comparação longitudinal segue os critérios
+vigentes do HMAA para consentimento, protocolo, revisão, contexto e intervalo.
+[Acompanhamento longitudinal](hmaa.md)
+
 A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
 
 ## Cobertura e curadoria

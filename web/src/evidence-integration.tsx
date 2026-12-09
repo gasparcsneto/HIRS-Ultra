@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactElement } from 'react'
 import { api, latestOntologyNodes, send, type Foundation } from './api'
 import { PersonalPlanner } from './personal-planner'
 
@@ -25,10 +25,14 @@ export const perspectives = {
   contextual: 'Contextual', temporal: 'Temporal', integrativa: 'Integrativa',
 } as const
 export type Perspective = keyof typeof perspectives
-export function atlasHref(id: string, perspective: Perspective = 'integrativa') {
+export function atlasHref(id: string, perspective: Perspective = 'integrativa', reportScope?: string) {
   const navigation = new URLSearchParams({ caracteristica: id })
   if (perspective !== 'integrativa') navigation.set('perspectiva', perspective)
+  if (reportScope) navigation.set('relatorio', reportScope)
   return '#atlas?' + navigation.toString()
+}
+export function assessmentReportHref(scope: string) {
+  return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, ir: 'relatorio' }).toString()
 }
 const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
@@ -81,6 +85,7 @@ function observationLabel(row: Observation) {
 const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
 export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
+  const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
   const [perspective, setPerspective] = useState<Perspective>(() => {
     const requested = new URLSearchParams(location.hash.split('?')[1]).get('perspectiva')
     return requested && Object.hasOwn(perspectives, requested) ? requested as Perspective : 'integrativa'
@@ -88,7 +93,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [query, setQuery] = useState(initialNode)
   const [node, setNode] = useState(initialNode)
   const [dossier, setDossier] = useState<Dossier>()
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState(Boolean(requestedReport && initialNode))
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
@@ -101,6 +106,23 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
   const selected = candidates.find((item) => item.id === node)
+  const returnScope = requestedReport && candidates.find(({ id, kind }) => id === requestedReport &&
+    (kind === 'macrodominio' || kind === 'subdominio'))
+
+  useEffect(() => {
+    if (!returnScope || !initialNode) {
+      setBusy(false)
+      return
+    }
+    const controller = new AbortController()
+    void api<Dossier>('/personal/evidence/' + encodeURIComponent(initialNode), { signal: controller.signal })
+      .then(setDossier)
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'Dossiê indisponível.')
+      })
+      .finally(() => { if (!controller.signal.aborted) setBusy(false) })
+    return () => controller.abort()
+  }, [returnScope, initialNode])
 
   async function refresh(id: string) {
     setDossier(await api<Dossier>('/personal/evidence/' + encodeURIComponent(id)))
@@ -131,6 +153,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
 
   return <section className="history">
     <h2>Integração de evidências</h2>
+    {returnScope && <a className="button secondary" href={assessmentReportHref(returnScope.id)}>Voltar ao relatório da área</a>}
     <div className="digital-fields">
       <label>Perspectiva científica<select value={perspective} onChange={(event) => setPerspective(event.target.value as Perspective)}>
         {Object.entries(perspectives).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -176,7 +199,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         <h3>{dossier.node.label}</h3>
         <p>Revisão {dossier.node.version} · {dossier.node.id}</p>
         <p>{dossier.uncertainty}</p>
-        <PerspectiveView dossier={dossier} perspective={perspective}
+        <PerspectiveView dossier={dossier} perspective={perspective} reportScope={returnScope ? returnScope.id : undefined}
           label={(id) => latest.get(id)?.label ?? id} />
         <h4>Proveniência e instrumentos candidatos</h4>
         <ul>
@@ -249,14 +272,14 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
 }
 
 
-function PerspectiveView({ dossier, perspective, label }: {
-  dossier: Dossier; perspective: Perspective; label: (id: string) => string
+function PerspectiveView({ dossier, perspective, label, reportScope }: {
+  dossier: Dossier; perspective: Perspective; label: (id: string) => string; reportScope?: string
 }) {
   const records = dossier.atlas_evidence
   const study = dossier.study
   const observationRow = (entry: AtlasObservation) => <li key={entry.link_id}>
     <div className="observation-kind">{resultKinds[entry.result_kind]}</div>
-    <a href={atlasHref(entry.node, perspective)}>{label(entry.node)}</a> · Revisão {entry.revision}
+    <a href={atlasHref(entry.node, perspective, reportScope)}>{label(entry.node)}</a> · Revisão {entry.revision}
     <div className="observation-meta">{methods[entry.method]} · {directions[entry.direction]}</div>
     <div className="observation-meta"><time dateTime={entry.observed_at.slice(0, 10)}>
       {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
@@ -299,7 +322,9 @@ function PerspectiveView({ dossier, perspective, label }: {
     </>}
     {perspective === 'temporal' && <>
       <p>Datas de observação em ordem cronológica. A sequência preserva as diferenças de contexto e método.</p>
-      {records.observations.length ? <ol className="observation-list timeline">{[...records.observations].sort((a, b) => a.observed_at.localeCompare(b.observed_at)).map(observationRow)}</ol> : empty}
+      {records.observations.length > 0
+        ? <Timeline key={dossier.node.id} entries={records.observations} row={observationRow} />
+        : empty}
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.window}</p>)}
     </>}
     {perspective === 'integrativa' && <>
@@ -319,6 +344,32 @@ function PerspectiveView({ dossier, perspective, label }: {
       {!records.observations.length && empty}
     </>}
   </section>
+}
+
+function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: AtlasObservation) => ReactElement }) {
+  const [method, setMethod] = useState('')
+  const [context, setContext] = useState('')
+  const visible = entries
+    .filter((entry) => (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context))
+    .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
+  return <>
+    <fieldset className="digital-fields">
+      <legend>Filtros da cronologia</legend>
+      <label>Método do registro<select value={method} onChange={(event) => setMethod(event.target.value)}>
+        <option value="">Todos os métodos</option>
+        {Object.entries(methods).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
+      </select></label>
+      <label>Contexto do registro<select value={context} onChange={(event) => setContext(event.target.value)}>
+        <option value="">Todos os contextos</option>
+        {Object.entries(contexts).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
+        <option value="ausente">Contexto indisponível</option>
+      </select></label>
+    </fieldset>
+    <p role="status">{visible.length} de {entries.length} vínculos exibidos.</p>
+    {visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
+      : <p>Sem vínculos para a combinação de filtros.</p>}
+    <p>O acompanhamento longitudinal depende de observações com protocolo, revisão, contexto e janela compatíveis. A cronologia documenta as condições de cada registro.</p>
+  </>
 }
 
 const coverageLabels: Record<string, string> = {

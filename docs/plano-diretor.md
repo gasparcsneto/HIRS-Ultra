@@ -421,3 +421,22 @@ declaradas, condições, relatos e operações em materiais autorais.
 Os marcos de cobertura são aferidos em dados sintéticos e a
 elegibilidade instrumental continua vinculada à revisão humana.
 [Contextos e evidências](confiabilidade-multimetodo.md#contextos-metacognição-e-cobertura-científica)
+
+### Human Identity Experience and Scientific Integration
+
+A etapa parte da candidata privada `187289726aaed51becb462afab4c00d7dbae4dd1`.
+A leitura do Atlas 0.43.0 registrou 265 subdomínios, 1.206 características,
+622 indicadores candidatos, 601 elementos com indicador direto e 302 com
+atividade associada. A biblioteca tem 150 protocolos originais, dos quais
+20 automatizados. Os próximos marcos candidatos são 300 subdomínios,
+1.500 características, 1.000 indicadores, 900 elementos com indicador direto,
+450 com atividade associada, 200 protocolos originais e 30 experimentos
+automatizados. A expansão prioriza indicadores já catalogados que ainda
+carecem de método ou atividade apropriada.
+
+O primeiro incremento liga os relatórios modulares à cronologia do HIIE no
+Atlas e preserva o escopo do relatório no retorno. A consulta descreve os
+registros vigentes por método, contexto e revisão. As decisões longitudinais
+continuam sob as regras do HMAA. Os marcos de catalogação e a autorização de
+medidas continuam sob seus respectivos critérios científicos.
+[Atlas integrado](atlas-integrado.md)
