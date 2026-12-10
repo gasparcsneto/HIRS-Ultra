@@ -35,6 +35,7 @@ static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::
 struct BinaryStimulus {
     condition: usize,
     expected: bool,
+    object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
 }
@@ -93,6 +94,7 @@ pub enum Kind {
     BuscaVisual,
     PistaEspacial,
     AvisoTemporal,
+    IntegracaoRegioesVisuais,
     PadraoNumerico,
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
@@ -212,6 +214,8 @@ pub struct Detection {
     input: Option<Input>,
     confidence: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    object_choice: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     preview_ms: Option<u32>,
 }
 
@@ -227,6 +231,7 @@ pub enum Block {
     BuscaVisual { trials: Vec<Detection> },
     PistaEspacial { trials: Vec<Detection> },
     AvisoTemporal { trials: Vec<Detection> },
+    IntegracaoRegioesVisuais { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
@@ -371,6 +376,7 @@ impl Block {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
             Self::PistaEspacial { trials } => (trials, Kind::PistaEspacial),
             Self::AvisoTemporal { trials } => (trials, Kind::AvisoTemporal),
+            Self::IntegracaoRegioesVisuais { trials } => (trials, Kind::IntegracaoRegioesVisuais),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
@@ -426,6 +432,14 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 }
 
 impl Detection {
+    fn object_matches(&self, key: Option<u8>) -> bool {
+        match (key, self.object_choice, self.response) {
+            (None, None, _) | (Some(_), None, None) => true,
+            (Some(key), Some(choice), Some(correct)) => choice < 4 && correct == (choice == key),
+            _ => false,
+        }
+    }
+
     fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
         match (design.preview_step_ms, self.preview_ms) {
             (None, None) => stimulus.preview.is_empty(),
@@ -484,6 +498,7 @@ impl Submission {
                 && length(trials.len(), design.trials.len())
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
                     trial.signal_present == stimulus.expected
+                        && trial.object_matches(stimulus.object_key)
                         && trial.preview_matches(design, stimulus)
                         && trial.valid(self.duration_ms, design.limit_ms)
                 });
@@ -544,6 +559,7 @@ impl Submission {
                     && trials.len() - present <= DETECTION_TRIALS / 2
                     && trials.iter().all(|trial| {
                         trial.preview_ms.is_none()
+                            && trial.object_matches(None)
                             && trial.valid(self.duration_ms, REACTION_LIMIT_MS)
                     })
             }
@@ -558,6 +574,7 @@ impl Submission {
                                 Focus::Local => stimulus.parts_cross,
                             };
                             trial.signal_present == expected
+                                && trial.object_matches(None)
                                 && trial.preview_ms.is_none()
                                 && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS)
                         })
@@ -660,6 +677,7 @@ impl Submission {
             Block::BuscaVisual { .. }
             | Block::PistaEspacial { .. }
             | Block::AvisoTemporal { .. }
+            | Block::IntegracaoRegioesVisuais { .. }
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
@@ -839,6 +857,7 @@ mod tests {
             (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
             (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AvisoTemporal, "aviso_temporal"),
+            (Kind::IntegracaoRegioesVisuais, "integracao_regioes_visuais"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
             (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
         ] {
@@ -871,6 +890,26 @@ mod tests {
             assert_eq!(report["summary"]["omissions"], 1);
             assert_eq!(report["draft"]["block"]["trials"][0]["preview_ms"], nominal);
         }
+    }
+
+    #[test]
+    fn visual_identification_requires_the_chosen_figure_to_match_correctness() {
+        let kind = Kind::IntegracaoRegioesVisuais;
+        let mut value = json!({"device":"celular","interruptions":0,"duration_ms":5000,
+            "block": {"kind":"integracao_regioes_visuais","trials":[{"signal_present":true,"response":true,
+                "onset_ms":2000,"response_ms":2500,"frame_ms":16,"input":"toque","confidence":null,
+                "preview_ms":1300, "object_choice":1}]}});
+        assert!(
+            !serde_json::from_value::<Submission>(value.clone())
+                .unwrap()
+                .valid(kind, false)
+        );
+        value["block"]["trials"][0]["object_choice"] = json!(0);
+        assert!(
+            serde_json::from_value::<Submission>(value)
+                .unwrap()
+                .valid(kind, false)
+        );
     }
 
     #[test]

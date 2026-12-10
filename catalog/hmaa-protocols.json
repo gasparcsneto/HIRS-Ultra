@@ -1,5 +1,5 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -7225,6 +7225,36 @@
               "observable": "Novidade percebida, intensidade relatada e aprendizagem declarada"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "integracao_regioes_visuais",
+      "title": "Identificar a figura formada por duas regiões visuais",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe dois quadros. As regiões podem aparecer separadas no tempo ou juntas no mesmo quadro. Os pontos mostram a grade. Após os dois quadros, escolha a figura inteira que corresponde às duas regiões vistas.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "hirs43-objeto-identificado-por-regioes-sequenciais",
+        "purpose": "Descrever a identificação de figuras autorais após a apresentação sucessiva ou simultânea de duas regiões.",
+        "completion": "Registrar 16 tentativas com a figura escolhida ou omissão, ordem dos quadros, tempo de software e confiança opcional.",
+        "limitation": "A sequência também demanda memória breve. A ordem fixa, as diferenças entre figuras e o navegador limitam a comparação. O resultado não mede capacidade cognitiva isolada nem latência física.",
+        "consent": "Autorizo guardar nesta instalação cifrada as respostas, omissões, confiança opcional, interrupções, tempo de software e contexto desta tarefa de regiões visuais. Posso recusar, pausar ou excluir.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Dois quadros autorais, quatro alternativas cruzadas por tentativa e quatro posições temporais balanceadas. Vínculo CHC PI rev. 1, McGrew 2014.",
+          "steps": [],
+          "experiment": "integracao_regioes_visuais"
         }
       }
     }

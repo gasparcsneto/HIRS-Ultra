@@ -398,3 +398,16 @@ Standard, uma atividade com referência a Averill (1999) registra a
 novidade emocional declarada, a referência pessoal e sua eventual
 ausência. Intensidade e aprendizagem têm observações próprias. Os dois
 roteiros usam consentimento independente e dispensam pontuação psicológica.
+
+A tarefa de integração de regiões visuais do HMAA 1.13.0 usa 16 figuras
+autorais em grades de seis por seis. As regiões aparecem em dois quadros
+de 650 ms, sucessivamente ou juntas, com posição temporal balanceada.
+Cada região fica visível em um único quadro. A resposta abre depois de
+500 ms e tem janela de quatro segundos. A continuidade do material depende do
+alinhamento dos extremos. Dentro de cada condição, uma região isolada
+pode integrar tanto figuras contínuas quanto separadas. A sequência também
+demanda memória breve. As figuras são distintas e a ordem é fixa.
+Quatro alternativas combinam duas variantes de cada região. Uma região
+sozinha deixa duas opções compatíveis. O registro guarda a figura escolhida,
+omissões, confiança, interrupções e tempo
+de software. O vínculo CHC PI rev. 1 usa McGrew (2014).

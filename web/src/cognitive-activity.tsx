@@ -8,7 +8,8 @@ type BinaryKind = keyof typeof binaryDesigns
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
-  trials: { condition: number; display: string; expected: boolean; preview?: string[] }[]
+  trials: { condition: number; display: string; expected: boolean; preview?: string[];
+    object_key?: number; figures?: string[] }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
@@ -29,7 +30,7 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 }
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
-  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number }
+  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
@@ -121,7 +122,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   save: (context: Context, observation: Observation) => void
 }) {
   const design = binaryDesign(kind)
-  const silentWait = kind === 'aviso_temporal'
+  const regionFrames = kind === 'integracao_regioes_visuais'
+  const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
   const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
@@ -306,7 +308,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     })
   }
 
-  function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null): Detection {
+  function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null, objectChoice?: number): Detection {
     const onset = Math.round(timing.current.signal - timing.current.start)
     const responseTime = Math.max(onset + 1, Math.round(performance.now() - timing.current.start))
     const accepted = response !== null && responseTime - onset <= answerMillis
@@ -315,12 +317,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       response_ms: accepted ? responseTime : null, input: accepted ? input : null,
       frame_ms: timing.current.frame, confidence: null,
       ...(timing.current.preview === null ? {} : { preview_ms: timing.current.preview }),
+      ...(!accepted || objectChoice === undefined ? {} : { object_choice: objectChoice }),
     }
   }
 
-  function chooseDetection(response: boolean, input: Input) {
+  function chooseDetection(response: boolean, input: Input, objectChoice?: number) {
     if (screen.view !== 'deteccao' || !timing.current.signal || !running.current) return
-    const draft = detectionTrial(screen.signalPresent, response, input)
+    const draft = detectionTrial(screen.signalPresent, response, input, objectChoice)
     if (draft.response === null) {
       keep(draft)
       return
@@ -381,7 +384,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
       onKeyDown={(event) => {
         if (event.repeat) return
-        if (screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+        if (!regionFrames && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
           event.preventDefault()
           chooseDetection(event.key.toLowerCase() === 's', 'teclado')
         }
@@ -395,7 +398,12 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'aguarde' && !silentWait && <p>Aguarde o sinal.</p>}
       {kind === 'previsao_com_retorno' && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
         <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
-      {(screen.view === 'antecedente' || (silentWait && screen.view === 'aguarde')) &&
+      {regionFrames && (screen.view === 'antecedente' || screen.view === 'aguarde') &&
+        <pre className="cognitive-cue numerical-stimulus" aria-hidden="true"
+          style={{ fontFamily: 'monospace', lineHeight: 1.15, letterSpacing: '0.16em' }}>
+          {screen.view === 'antecedente' ? screen.shown : Array(6).fill('······').join('\n')}
+        </pre>}
+      {!regionFrames && (screen.view === 'antecedente' || (silentWait && screen.view === 'aguarde')) &&
         <p className="cognitive-cue numerical-stimulus" role={silentWait ? undefined : 'status'} aria-hidden={silentWait || undefined}>
           {(screen.view === 'antecedente' && screen.shown) || '\u00a0'}
         </p>}
@@ -411,7 +419,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>
-            : <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
+            : fixed.display && <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
         </> : visual ? <>
           <p><strong>{visual.focus === 'global' ? 'Olhe a figura inteira.' : 'Olhe os símbolos pequenos.'}</strong> A forma pedida é uma cruz?</p>
           <div role="img" aria-label="Estímulo visual composto" className="cognitive-grid structure-stimulus">
@@ -422,10 +430,16 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </> : <p className="cognitive-cue" aria-label={screen.signalPresent ? 'Círculo e triângulo entre os traços' : 'Dois círculos entre os traços'}>
           {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
         </p>}
-        <div className="actions">
+        {regionFrames && fixed?.figures ? <div className="actions">
+          {fixed.figures.map((figure, index) => <button key={figure} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed.object_key, inputFor(event), index)}>
+            <span aria-hidden="true" style={{ display: 'block', whiteSpace: 'pre', fontFamily: 'monospace', lineHeight: 1.15 }}>{figure}</span>
+            Figura {index + 1}
+          </button>)}
+        </div> : <div className="actions">
           <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(true, inputFor(event))}>{design?.yes ?? (visual ? 'É uma cruz' : 'Vi um triângulo')}</button>
           <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(false, inputFor(event))}>{design?.no ?? (visual ? 'É um quadrado' : 'Não vi um triângulo')}</button>
-        </div>
+        </div>}
       </>}
       {screen.view === 'confianca' && <>
         <p>{kind === 'confianca_logica' ? 'Qual a chance de sua resposta estar certa?' : 'Quanta confiança você tem na resposta?'}</p>

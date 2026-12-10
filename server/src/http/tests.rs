@@ -1484,7 +1484,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 172);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 173);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2720,6 +2720,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "reconhecimento_arranjos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
+        ("chc21-gv", "integracao_regioes_visuais"),
         ("baddeley-sistemas", "pares_figura_palavra"),
         ("chc21-gc", "concordancia_gramatical"),
     ] {
@@ -2763,6 +2764,9 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                     "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
                 if let Some(preview) = preview {
                     trial["preview_ms"] = json!(preview);
+                }
+                if answered && !stimulus["object_key"].is_null() {
+                    trial["object_choice"] = stimulus["object_key"].clone();
                 }
                 trial
             })
@@ -2838,6 +2842,25 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 .unwrap();
             assert_eq!(trials[0]["preview_ms"], 900);
             assert_eq!(trials[1]["preview_ms"], 900);
+        }
+        if kind == "integracao_regioes_visuais" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 4);
+            assert!(
+                conditions
+                    .iter()
+                    .all(|condition| condition["counts"]["trials"] == 4)
+            );
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials.len(), 16);
+            assert!(trials.iter().all(|trial| trial["preview_ms"] == 1300));
+            assert!(trials[0].get("object_choice").is_none());
+            assert_eq!(
+                trials[1]["object_choice"],
+                fixtures[kind]["trials"][1]["object_key"]
+            );
         }
         if kind == "pares_figura_palavra" {
             let conditions = &summary["conditions"];

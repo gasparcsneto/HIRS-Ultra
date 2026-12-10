@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 172)
+        self.assertEqual(len({row["id"] for row in protocols}), 173)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 139)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 57, 3: 55, 4: 25, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 57, 3: 56, 4: 25, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -294,13 +294,54 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(sum(position for position, _ in rows), 17)
             self.assertEqual({gender for _, gender in rows}, {False, True})
 
+    def test_visual_regions_have_balanced_exposure_and_no_single_region_key(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["integracao_regioes_visuais"]
+        graph = read("catalog/ontology.json")
+        self.assertTrue(any(r["from"] == {"id": design["indicator"], "version": 1}
+                            and r["to"] == {"id": "chc21-gv-pi", "version": 1}
+                            and r["predicate"] == "operacionaliza"
+                            and "mcgrew-chc-codebook-2014" in r["source_ids"] for r in graph["relations"]))
+        self.assertEqual((design["preview_step_ms"], design["post_preview_ms"]), (650, 500))
+        marginal = Counter()
+        shapes = set()
+        for trial in design["trials"]:
+            condition, connected = trial["condition"], trial["connected"]
+            frames = [frame.splitlines() for frame in trial["preview"]]
+            self.assertEqual([len(rows) for rows in frames], [6, 6])
+            self.assertTrue(all(len(row) == 6 and set(row) <= {"■", "·"} for rows in frames for row in rows))
+            frame = condition % 2
+            if condition < 2:
+                top, bottom = tuple(frames[frame][:3]), tuple(frames[1 - frame][3:])
+                self.assertEqual(frames[frame][3:] + frames[1 - frame][:3], ["······"] * 6)
+            else:
+                top, bottom = tuple(frames[frame][:3]), tuple(frames[frame][3:])
+                self.assertEqual(frames[1 - frame], ["······"] * 6)
+            self.assertEqual([sum(row.count("■") for row in region) for region in (top, bottom)], [4, 4])
+            self.assertEqual(top[-1].index("■") == bottom[0].index("■"), connected)
+            options = [tuple(figure.splitlines()) for figure in trial["figures"]]
+            self.assertEqual(len(set(options)), 4)
+            self.assertEqual(options[trial["object_key"]], top + bottom)
+            self.assertEqual(sum(figure[:3] == top for figure in options), 2)
+            self.assertEqual(sum(figure[3:] == bottom for figure in options), 2)
+            self.assertTrue(trial["expected"])
+            self.assertNotIn((top, bottom), shapes)
+            shapes.add((top, bottom))
+            for side, region in enumerate((top, bottom)):
+                marginal[condition, side, region, connected] += 1
+        self.assertTrue(all(marginal[condition, side, region, not expected] == count
+                            for (condition, side, region, expected), count in marginal.items()))
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra", "concordancia_gramatical"}:
+            if name == "integracao_regioes_visuais":
+                self.assertEqual(len(trials), 16)
+                self.assertEqual(Counter((row["condition"], row["object_key"]) for row in trials),
+                                 {(condition, answer): 1 for condition in range(4) for answer in range(4)})
+            elif name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra", "concordancia_gramatical"}:
                 self.assertEqual(len(trials), 16)
                 for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):
                     group = [row for row in trials if row["condition"] == condition]
@@ -372,7 +413,7 @@ class CatalogTest(unittest.TestCase):
                     for _ in edges:
                         reachable |= {end for origin, end in edges if origin in reachable}
                     self.assertEqual(goal in reachable, trial["expected"])
-                else:
+                elif name == "atualizacao_memoria":
                     values = {letter: int(value) for letter, value in re.findall(r"([AB]) vale (\d+)", trial["preview"][0])}
                     if trial["condition"]:
                         direction, amount, letter = re.match(r"(Some|Subtraia) (\d+) [ad]e? ([AB])", trial["display"]).groups()

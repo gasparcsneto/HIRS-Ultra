@@ -1547,6 +1547,40 @@ test('aviso temporal mantém a espera silenciosa quando o aviso está ausente', 
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('integração visual apresenta os quadros antes da resposta e retoma o rascunho', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gv&protocolo=integracao_regioes_visuais&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Identificar a figura formada/ }).click()
+  const task = page.getByRole('group', { name: 'Integração de regiões visuais' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const frame = task.locator('pre[aria-hidden=true]')
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(frame).toContainText('■')
+  const first = await frame.textContent()
+  const height = await frame.evaluate((node) => node.getBoundingClientRect().height)
+  await expect(task.getByRole('button', { name: 'Figura 1' })).toHaveCount(0)
+  await expect(frame).not.toHaveText(first!)
+  expect(await frame.evaluate((node) => node.getBoundingClientRect().height)).toBe(height)
+  await expect(task.getByRole('button', { name: /^Figura \d$/ })).toHaveCount(4)
+  await task.getByRole('button', { name: 'Figura 1' }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

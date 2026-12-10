@@ -224,6 +224,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
             ? `Palavras ${trial.target.map((i) => verbalWords[i]).join(', ')} · Resposta ${trial.choice.map((i) => verbalWords[i]).join(', ')} · Ordem das opções ${trial.option_order.map((i) => verbalWords[i]).join(', ')} · Exposição ${trial.presentation_ms} ms · Seleção ${trial.recall_ms} ms`
           : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}
         {trial.input && ' · ' + inputs[trial.input]}
+        {'object_choice' in trial && trial.object_choice !== undefined && ` · Escolheu figura ${trial.object_choice + 1}`}
       </li>)}</ol>
       {!!draft.interruption_events?.length && <ul>{draft.interruption_events.map((event, index) => <li key={index}>
         {({ pagina_oculta: 'Página oculta', perda_de_foco: 'Perda de foco', manual: 'Interrupção manual ou pausa' })[event.reason]}

@@ -475,3 +475,11 @@ registra decisões fictícias e o critério declarado em casos comparáveis.
 O segundo registra novidade emocional percebida com referência pessoal
 ou ausência de comparação. As relações com o Atlas mantêm fonte, revisão,
 procedência, limites e consentimento separado por atividade.
+
+No HMAA 1.13.0, a família de tarefas binárias passa a incluir uma
+comparação descritiva de regiões visuais sucessivas e simultâneas.
+Os quadros e o intervalo de resposta têm as mesmas durações, com
+posição temporal e posições das figuras corretas balanceadas. A escolha
+entre quatro figuras precisa das duas regiões. A atividade preserva o
+registro local consentido, as omissões e a abstenção sobre capacidade
+cognitiva isolada.
