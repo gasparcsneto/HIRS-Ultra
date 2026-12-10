@@ -390,6 +390,32 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         mapping.update(epistemic_classes)
+        regulation = review.load(catalog / "ontology-metacognitive-regulation-batch.json")
+        regulation_release = self.atlas_release(catalog, regulation["release"])
+        regulation_base = preceding(regulation_release, regulation)
+        regulation_sheet = catalog / "sources/hio-regulacao-metacognitiva.tsv"
+        self.assertEqual(regulation["sources"], [])
+        self.assertEqual(classes.batch(regulation_base, regulation_sheet, [], regulation_release["release"]),
+                         regulation)
+        self.assertEqual(review.expand_batch(regulation_base, regulation), regulation_release)
+        review.assess(regulation_base, regulation_release)
+        regulation_classes = classes.overrides(regulation_sheet)
+        self.assertEqual(regulation_classes["schraw-moshman-regulacao-cognicao"], (1, "agrupamento"))
+        operations = {"schraw-moshman-regulacao-planejamento", "schraw-moshman-regulacao-avaliacao"}
+        self.assertEqual({id for id, value in regulation_classes.items() if value == (1, "capacidade_cognitiva")},
+                         operations)
+        self.assertTrue(all(node["source_ids"] == ["schraw-moshman-teorias-metacognitivas-1995"]
+                            and node["status"] == "candidato" for node in regulation["nodes"]))
+        overlaps = [edge for edge in regulation["relations"] if edge["predicate"] == "sobrepoe"]
+        self.assertEqual([(edge["from"]["id"], edge["to"]["id"]) for edge in overlaps],
+                         [("schraw-moshman-regulacao-cognicao", "flavell-monitoramento")])
+        self.assertEqual(set(overlaps[0]["source_ids"]),
+                         {"schraw-moshman-teorias-metacognitivas-1995", "flavell-monitoramento-1979"})
+        observed = [edge for edge in regulation["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["to"]["id"] for edge in observed}, operations)
+        self.assertEqual(len(observed), 2)
+        self.assertTrue(all(guides["indicators"][edge["from"]["id"]]["window"].strip() for edge in observed))
+        mapping.update(regulation_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

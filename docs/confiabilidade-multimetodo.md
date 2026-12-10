@@ -984,3 +984,21 @@ exatidão e compreensão declarada permanecem em campos distintos.
 Quando os registros vêm da mesma pessoa ou ocasião, preserve a
 possível dependência. Eventual concordância nesses relatos pode
 refletir a fonte comum.
+
+O Atlas 0.45.0 usa a seção de regulação da cognição de Schraw e
+Moshman (1995, pp. 354–355). O planejamento reúne a seleção de
+estratégia e a alocação de recursos antes de uma tarefa. A avaliação
+posterior distingue a apreciação do produto da apreciação do
+processo. O lote reutiliza o monitoramento de Flavell por meio de
+sobreposição explícita entre recortes, com as duas fontes no vínculo.
+As classes de planejamento e avaliação são capacidades cognitivas
+candidatas.
+
+O indicador de planejamento guarda a ação prevista, os recursos
+declarados e a janela do registro. A formulação condicional sobre
+quando ou por que usar uma estratégia permanece em sua ficha própria.
+Uma intenção formulada como sinal e ação também permanece distinguida
+do plano de recursos. O indicador posterior separa critério,
+produto observado, comentário sobre o processo e eventual correção.
+Registros antes e depois podem compartilhar procedência. Marque
+lacunas e recordações antes de comparar as observações.

@@ -498,3 +498,10 @@ O lote usa o importador de fichas existente, a mesma edição da fonte
 e as revisões vigentes dos nós. As atividades, os instrumentos e as
 inferências preservam suas regras de revisão e elegibilidade.
 [Confiabilidade multimétodo](confiabilidade-multimetodo.md)
+
+O Atlas 0.45.0 incorpora o recorte de regulação da cognição de
+Schraw e Moshman, com duas capacidades candidatas e dois indicadores
+situados. A sobreposição documentada reutiliza o monitoramento de
+Flavell. O planejamento anterior, a observação durante a tarefa e
+a avaliação posterior preservam janelas e procedências distintas.
+[Confiabilidade multimétodo](confiabilidade-multimetodo.md)

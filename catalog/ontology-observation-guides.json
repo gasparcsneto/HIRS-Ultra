@@ -1,6 +1,6 @@
 {
-  "version": "1.16.0",
-  "ontology_release": "0.44.0",
+  "version": "1.17.0",
+  "ontology_release": "0.45.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3157,6 +3157,18 @@
       "context": "Leitura ou atividade de aprendizagem não privativa com informações distintas que a pessoa pode comparar",
       "window": "Durante o contato ou logo após, antes de receber uma explicação",
       "limitation": "Manter separadas a contradição percebida, a exatidão da informação, a dificuldade declarada e o eventual erro. Guardar ausência ou incerteza quando não houver comparação suficiente."
+    },
+    "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa": {
+      "method": "Registro prospectivo da estratégia e dos recursos previstos",
+      "context": "Tarefa voluntária de aprendizagem em que é possível escolher estratégias ou distribuir tempo e atenção",
+      "window": "Antes do início da tarefa. Se lembrado depois, marcar como recordação.",
+      "limitation": "Um plano declarado não demonstra sua execução ou eficácia. Quando a estratégia, o recurso ou o momento estiverem ausentes, preservar a lacuna."
+    },
+    "hirs45-avaliacao-de-produto-e-processo-apos-tarefa": {
+      "method": "Registro retrospectivo com critério explícito de produto e processo",
+      "context": "Tarefa voluntária de aprendizagem com um resultado próprio e um processo que a pessoa possa descrever",
+      "window": "Depois da tarefa e antes de eventual revisão. Registrar separadamente uma correção posterior.",
+      "limitation": "Distinguir a avaliação da pessoa, o produto observado, o monitoramento durante a tarefa e uma alteração posterior. Relatos da mesma ocasião podem depender da mesma fonte."
     }
   }
 }

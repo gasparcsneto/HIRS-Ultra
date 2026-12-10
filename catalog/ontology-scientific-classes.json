@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.44.0",
+  "ontology_release": "0.45.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1457,6 +1457,8 @@
     "hirs44-confusao-ante-informacao-contraditoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs44-desejo-de-saber-ante-lacuna": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs44-surpresa-apos-expectativa-contrariada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs45-avaliacao-de-produto-e-processo-apos-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
@@ -1999,6 +2001,9 @@
     "schraw-moshman-conhecimento-declarativo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "schraw-moshman-conhecimento-procedimental": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "schraw-moshman-formas-teoria": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-regulacao-avaliacao": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-regulacao-cognicao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-regulacao-planejamento": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "schraw-moshman-teoria-formal": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
     "schraw-moshman-teoria-informal": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
     "schraw-moshman-teoria-tacita": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
