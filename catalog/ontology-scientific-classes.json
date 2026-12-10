@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.54.0",
+  "ontology_release": "0.55.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1875,6 +1875,7 @@
     "pekrun-controle-percebido": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
     "pekrun-emocoes-atividade": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "pekrun-emocoes-epistemicas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "pekrun-emocoes-existenciais-saude": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "pekrun-emocoes-resultado": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "pekrun-emocoes-sociais-sobre-outras-pessoas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "pekrun-emocoes-sociais-sobre-si": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
@@ -1883,6 +1884,12 @@
     "pekrun-epistemica-deleite": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "pekrun-epistemica-frustracao": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "pekrun-epistemica-surpresa": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-alivio-apos-recuperacao": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-ansiedade-por-desfecho-incerto": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-desesperanca-ante-desfecho-adverso": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-esperanca-ante-melhora": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-felicidade-ligada-a-saude": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "pekrun-existencial-tristeza-por-alteracao-de-saude": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "pekrun-resultado-alegria": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "pekrun-resultado-ansiedade": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "pekrun-resultado-desesperanca": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},

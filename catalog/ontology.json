@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.54.0",
+  "release": "0.55.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -27142,6 +27142,90 @@
         "mcgrew-chc-codebook-2014"
       ],
       "operationalization": "Apresentar pares autorais geometricamente iguais e desiguais em condições neutra e contextual, com ordem controlada e referenciais equivalentes. Guardar respostas maior, menor, igual ou indeterminada, condição e omissão. Registrar a razão geométrica no desenho."
+    },
+    {
+      "id": "pekrun-emocoes-existenciais-saude",
+      "kind": "subdominio",
+      "label": "Emoções existenciais na teoria generalizada de controle e valor",
+      "definition": "Recorte de emoções cujo objeto é a própria existência ou saúde, em situações presentes, futuras ou passadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-felicidade-ligada-a-saude",
+      "kind": "faceta",
+      "label": "Felicidade ligada à saúde percebida",
+      "definition": "Experiência agradável que a pessoa relaciona ao próprio estado de saúde no presente ou em retrospecto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-alivio-apos-recuperacao",
+      "kind": "faceta",
+      "label": "Alívio após recuperação percebida da saúde",
+      "definition": "Alívio associado à percepção de que um problema de saúde se resolveu ou diminuiu após ter sido motivo de preocupação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-ansiedade-por-desfecho-incerto",
+      "kind": "faceta",
+      "label": "Ansiedade diante de desfecho de saúde incerto",
+      "definition": "Ansiedade prospectiva referida à possibilidade incerta de um desfecho adverso para a própria saúde ou vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-desesperanca-ante-desfecho-adverso",
+      "kind": "faceta",
+      "label": "Desesperança diante de desfecho de saúde tido como inevitável",
+      "definition": "Desesperança prospectiva ligada à percepção de que um desfecho de saúde adverso não poderá ser evitado ou de que a melhora desejada não é alcançável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-esperanca-ante-melhora",
+      "kind": "faceta",
+      "label": "Esperança diante de perspectiva de melhora de saúde",
+      "definition": "Esperança prospectiva referida à possibilidade valorizada de preservar ou recuperar a saúde enquanto o desfecho é percebido como em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-existencial-tristeza-por-alteracao-de-saude",
+      "kind": "faceta",
+      "label": "Tristeza diante de alteração percebida da própria saúde",
+      "definition": "Tristeza que a pessoa relaciona a alteração de saúde ou doença percebida no presente ou já vivida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
     }
   ],
   "relations": [
@@ -60356,6 +60440,104 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-felicidade-ligada-a-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-alivio-apos-recuperacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-ansiedade-por-desfecho-incerto",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-desesperanca-ante-desfecho-adverso",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-esperanca-ante-melhora",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-existencial-tristeza-por-alteracao-de-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-existenciais-saude",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
       ]
     }
   ],

@@ -607,3 +607,12 @@ variação do entorno. As fichas especificam a condição, a janela, a origem
 comum e a distinção entre erro, omissão e incerteza quando aplicável. A
 curadoria oferece desenhos de observação e ainda requer protocolos
 específicos para disponibilização. [McGrew (2014), pp. 22–23, 26 e 36–38](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O Atlas 0.55.0 inclui em Afetividade um subdomínio teórico de emoções
+existenciais ligadas à própria saúde. Seis estados candidatos distinguem
+felicidade e tristeza ligadas à saúde vivida, alívio após recuperação
+percebida, esperança de melhora, ansiedade diante de um desfecho incerto
+e desesperança diante de um desfecho percebido como inevitável. As
+definições descrevem objetos e janelas temporais na teoria de controle e
+valor. Permanecem no catálogo conceitual, sem coleta, indicadores
+operacionais, rastreio clínico ou instrumentos. [Pekrun (2024), tabela 2 e seção Existential Emotions](https://doi.org/10.1007/s10648-024-09909-7)

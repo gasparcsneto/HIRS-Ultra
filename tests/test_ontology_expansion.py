@@ -683,6 +683,40 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
             self.assertIn("origem comum", guide["limitation"])
         mapping.update(classes.overrides(chc_sheet))
+        existential = review.load(catalog / "ontology-pekrun-existential-emotions-batch.json")
+        existential_release = self.atlas_release(catalog, existential["release"])
+        existential_base = preceding(existential_release, existential)
+        existential_sheet = catalog / "sources/hio-emocoes-existenciais-pekrun-2024.tsv"
+        self.assertEqual(classes.batch(existential_base, existential_sheet, [],
+                                       existential_release["release"]), existential)
+        self.assertEqual(review.expand_batch(existential_base, existential), existential_release)
+        review.assess(existential_base, existential_release)
+        domain = "pekrun-emocoes-existenciais-saude"
+        states = {
+            "pekrun-existencial-felicidade-ligada-a-saude",
+            "pekrun-existencial-alivio-apos-recuperacao",
+            "pekrun-existencial-ansiedade-por-desfecho-incerto",
+            "pekrun-existencial-desesperanca-ante-desfecho-adverso",
+            "pekrun-existencial-esperanca-ante-melhora",
+            "pekrun-existencial-tristeza-por-alteracao-de-saude",
+        }
+        self.assertEqual({node["id"]: node["kind"] for node in existential["nodes"]},
+                         {domain: "subdominio", **dict.fromkeys(states, "faceta")})
+        self.assertTrue(all(node["status"] == "candidato" and "operationalization" not in node
+                            and node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            for node in existential["nodes"]))
+        self.assertEqual(existential["sources"], [])
+        self.assertEqual(len(existential["relations"]), 7)
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"])
+                          for edge in existential["relations"]}, {
+                              domain: ("parte_de", {"id": "macro-03", "version": 1}),
+                              **dict.fromkeys(states, ("parte_de", {"id": domain, "version": 1})),
+                          })
+        self.assertTrue((states | {domain}).isdisjoint(guides["indicators"]))
+        existential_classes = classes.overrides(existential_sheet)
+        self.assertEqual(existential_classes,
+                         {domain: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
+        mapping.update(existential_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
