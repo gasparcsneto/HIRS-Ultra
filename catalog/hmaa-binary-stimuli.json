@@ -1580,5 +1580,167 @@
         ]
       }
     ]
+  },
+  "atribuicao_fonte_externa": {
+    "legend": "Atribuição de fonte externa",
+    "labels": [
+      "Palavra na primeira exposição",
+      "Palavra na segunda exposição",
+      "Figura na primeira exposição",
+      "Figura na segunda exposição"
+    ],
+    "indicator": "hirs51-atribuicao-de-fonte-em-consulta-controlada",
+    "prompt": "De qual fonte veio o item mostrado agora?",
+    "yes": "Fonte A",
+    "no": "Fonte B",
+    "limit_ms": 5000,
+    "preview_step_ms": 800,
+    "post_preview_ms": 650,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "caixa",
+        "expected": true,
+        "preview": [
+          "Fonte A · caixa",
+          "Fonte B · rampa"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "pedra",
+        "expected": false,
+        "preview": [
+          "Fonte A · corda",
+          "Fonte B · pedra"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "△□",
+        "expected": true,
+        "preview": [
+          "Fonte B · △△",
+          "Fonte A · △□"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "○○",
+        "expected": true,
+        "preview": [
+          "Fonte A · ○○",
+          "Fonte B · ○◇"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "papel",
+        "expected": false,
+        "preview": [
+          "Fonte B · papel",
+          "Fonte A · cesto"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "○△",
+        "expected": false,
+        "preview": [
+          "Fonte A · ◇◇",
+          "Fonte B · ○△"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "farol",
+        "expected": true,
+        "preview": [
+          "Fonte B · haste",
+          "Fonte A · farol"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "□□",
+        "expected": false,
+        "preview": [
+          "Fonte B · □□",
+          "Fonte A · ○□"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "△◇",
+        "expected": false,
+        "preview": [
+          "Fonte B · △◇",
+          "Fonte A · △○"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "vidro",
+        "expected": true,
+        "preview": [
+          "Fonte B · trigo",
+          "Fonte A · vidro"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "◇○",
+        "expected": false,
+        "preview": [
+          "Fonte A · □△",
+          "Fonte B · ◇○"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "vento",
+        "expected": false,
+        "preview": [
+          "Fonte B · vento",
+          "Fonte A · folha"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "□◇",
+        "expected": true,
+        "preview": [
+          "Fonte A · □◇",
+          "Fonte B · □○"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "◇△",
+        "expected": true,
+        "preview": [
+          "Fonte B · ◇□",
+          "Fonte A · ◇△"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "telha",
+        "expected": false,
+        "preview": [
+          "Fonte A · torre",
+          "Fonte B · telha"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "linha",
+        "expected": true,
+        "preview": [
+          "Fonte A · linha",
+          "Fonte B · porta"
+        ]
+      }
+    ]
   }
 }

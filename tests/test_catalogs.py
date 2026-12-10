@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 193)
+        self.assertEqual(len({row["id"] for row in protocols}), 194)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 159)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 65, 4: 27, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 65, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -366,13 +366,53 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "integracao_regioes_visuais":
                 self.assertEqual(len(trials), 16)
                 self.assertEqual(Counter((row["condition"], row["object_key"]) for row in trials),
                                  {(condition, answer): 1 for condition in range(4) for answer in range(4)})
+            elif name == "atribuicao_fonte_externa":
+                self.assertEqual(len(trials), 16)
+                positions = {}
+                observed_items = set()
+                word_endings, visual_positions, repetitions = Counter(), Counter(), Counter()
+                for index, row in enumerate(trials, start=1):
+                    sources = [entry.split(" · ", 1) for entry in row["preview"]]
+                    self.assertEqual({source for source, _ in sources}, {"Fonte A", "Fonte B"})
+                    self.assertEqual(len({item for _, item in sources}), 2)
+                    self.assertTrue(all(item.isalpha() == (row["condition"] < 2) for _, item in sources))
+                    matching = [i for i, (_, item) in enumerate(sources) if item == row["display"]]
+                    self.assertEqual(matching, [row["condition"] % 2])
+                    self.assertEqual(row["expected"], sources[matching[0]][0] == "Fonte A")
+                    positions.setdefault((row["condition"], row["expected"]), []).append(index)
+                    observed_items.update(item for _, item in sources)
+                    for source, item in sources:
+                        queried = item == row["display"]
+                        if row["condition"] < 2:
+                            self.assertEqual(len(item), 5)
+                            word_endings[source, queried, item[-1]] += 1
+                        else:
+                            self.assertEqual(len(item), 2)
+                            for slot, glyph in enumerate(item):
+                                visual_positions[source, queried, slot, glyph] += 1
+                            if item[0] == item[1]:
+                                repetitions[source, queried, row["condition"]] += 1
+                self.assertEqual(len(observed_items), 32)
+                self.assertEqual(set(positions), {(i, expected) for i in range(4) for expected in (False, True)})
+                self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+                self.assertEqual(visual_positions, {
+                    (source, queried, slot, glyph): 1 for source in ("Fonte A", "Fonte B")
+                    for queried in (False, True) for slot in (0, 1) for glyph in "○△□◇"
+                })
+                self.assertEqual(repetitions, {
+                    (source, queried, 2 if queried else 3): 1
+                    for source in ("Fonte A", "Fonte B") for queried in (False, True)
+                })
+                for (_, queried, ending) in word_endings:
+                    self.assertEqual(word_endings["Fonte A", queried, ending],
+                                     word_endings["Fonte B", queried, ending])
             elif name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra", "concordancia_gramatical"}:
                 self.assertEqual(len(trials), 16)
                 for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):

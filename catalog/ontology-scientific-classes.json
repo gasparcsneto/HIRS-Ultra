@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.50.0",
+  "ontology_release": "0.51.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1486,6 +1486,7 @@
     "hirs50-interferencia-cognitiva-atribuida-em-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs50-lembranca-nao-verbal-percebida-em-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs50-lembranca-verbal-percebida-em-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs51-atribuicao-de-fonte-em-consulta-controlada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

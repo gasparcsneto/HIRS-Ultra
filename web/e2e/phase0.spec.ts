@@ -1623,6 +1623,40 @@ test('integração visual apresenta os quadros antes da resposta e retoma o rasc
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('atribuição de fonte oculta a origem antes da escolha e preserva o rascunho', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=johnson-monitoramento-fonte&protocolo=atribuicao_fonte_externa&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('4')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Indicar a fonte de um item já visto/ }).click()
+  const task = page.getByRole('group', { name: 'Atribuição de fonte externa' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(task.getByText('Fonte A · caixa', { exact: true })).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Fonte A', exact: true })).toHaveCount(0)
+  await expect(task.getByText('Fonte B · rampa', { exact: true })).toBeVisible()
+  await expect(task.getByText('De qual fonte veio o item mostrado agora?', { exact: true })).toBeVisible()
+  await expect(task.getByText('caixa', { exact: true })).toBeVisible()
+  await expect(task.getByText('Fonte A · caixa', { exact: true })).toHaveCount(0)
+  await task.getByRole('button', { name: 'Fonte A', exact: true }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

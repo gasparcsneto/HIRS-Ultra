@@ -568,3 +568,10 @@ atividade. A percepção sobre o que outra pessoa notou e o impacto percebido
 na qualidade de vida permanecem em curadoria conceitual. Os registros
 preservam procedência, janela e limites de comparabilidade.
 [Definições dos domínios adultos do PROMIS](https://healthmeasures.net/promis-basics/promis-domains/)
+
+O Atlas 0.51.0 inclui um indicador de atribuição de origem sob consulta
+controlada. O HMAA 1.18.0 oferece uma atividade experimental com consulta
+a item já apresentado, duas fontes fictícias e condições balanceadas.
+Os resultados descrevem a execução e distinguem erro de omissão. O
+roteiro de relato mantém seu vínculo e sua finalidade.
+[Atividades autorizadas](hmaa.md)

@@ -446,3 +446,15 @@ situam a reciprocidade percebida, observam a resposta própria a divergência
 e registram a disposição de contribuir ligada à pertença a um grupo.
 A procedência permanece comum quando dois registros vêm da mesma ocasião.
 O participante pode indicar ausência, incerteza ou recusa em cada roteiro.
+
+O HMAA 1.18.0 acrescenta um experimento de atribuição de fonte. A série
+autoral apresenta dois itens marcados com fontes fictícias distintas e
+reexibe um deles sem a marca. As 16 tentativas cruzam fonte, posição
+de exposição e material, com duas ocorrências por célula em posições
+com média 8,5. O servidor confere a fonte a partir da exposição
+catalogada. Os materiais também balanceiam o comprimento e a última
+letra das palavras, assim como a posição dos glifos e suas repetições.
+Respostas, erros, omissões e confiança opcional integram
+um registro cifrado vinculado à edição. As marcas temporais descrevem
+eventos do navegador. O roteiro guiado de recordação espontânea mantém
+seu próprio vínculo no Atlas. [Johnson, Hashtroudi e Lindsay (1993)](https://doi.org/10.1037/0033-2909.114.1.3)

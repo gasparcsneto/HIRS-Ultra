@@ -35,9 +35,29 @@ static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::
 struct BinaryStimulus {
     condition: usize,
     expected: bool,
+    display: String,
     object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
+}
+
+impl BinaryStimulus {
+    fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind != Kind::AtribuicaoFonteExterna {
+            return Some(self.expected);
+        }
+        self.preview.iter().find_map(|entry| {
+            let (source, item) = entry.split_once(" · ")?;
+            if item != self.display {
+                return None;
+            }
+            match source {
+                "Fonte A" => Some(true),
+                "Fonte B" => Some(false),
+                _ => None,
+            }
+        })
+    }
 }
 
 #[derive(Deserialize)]
@@ -99,6 +119,7 @@ pub enum Kind {
     ReconhecimentoVerbal,
     ReconhecimentoArranjos,
     ParesFiguraPalavra,
+    AtribuicaoFonteExterna,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -236,6 +257,7 @@ pub enum Block {
     ReconhecimentoVerbal { trials: Vec<Detection> },
     ReconhecimentoArranjos { trials: Vec<Detection> },
     ParesFiguraPalavra { trials: Vec<Detection> },
+    AtribuicaoFonteExterna { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -381,6 +403,7 @@ impl Block {
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
             Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
+            Self::AtribuicaoFonteExterna { trials } => (trials, Kind::AtribuicaoFonteExterna),
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -497,7 +520,7 @@ impl Submission {
             return kind == expected_kind
                 && length(trials.len(), design.trials.len())
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
-                    trial.signal_present == stimulus.expected
+                    Some(trial.signal_present) == stimulus.expected_response(kind)
                         && trial.object_matches(stimulus.object_key)
                         && trial.preview_matches(design, stimulus)
                         && trial.valid(self.duration_ms, design.limit_ms)
@@ -682,6 +705,7 @@ impl Submission {
             | Block::ReconhecimentoVerbal { .. }
             | Block::ReconhecimentoArranjos { .. }
             | Block::ParesFiguraPalavra { .. }
+            | Block::AtribuicaoFonteExterna { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
@@ -855,6 +879,7 @@ mod tests {
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
+            (Kind::AtribuicaoFonteExterna, "atribuicao_fonte_externa"),
             (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AvisoTemporal, "aviso_temporal"),
             (Kind::IntegracaoRegioesVisuais, "integracao_regioes_visuais"),
@@ -879,6 +904,15 @@ mod tests {
                 early["block"]["trials"][0]["onset_ms"] = json!(nominal + gap - 1);
                 assert!(
                     !serde_json::from_value::<Submission>(early)
+                        .unwrap()
+                        .valid(kind, false)
+                );
+            }
+            if kind == Kind::AtribuicaoFonteExterna {
+                let mut wrong = recorded.clone();
+                wrong["block"]["trials"][0]["signal_present"] = json!(!trial.expected);
+                assert!(
+                    !serde_json::from_value::<Submission>(wrong)
                         .unwrap()
                         .valid(kind, false)
                 );

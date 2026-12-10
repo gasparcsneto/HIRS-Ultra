@@ -1,5 +1,5 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -8155,6 +8155,36 @@
               "observable": "Limite da evidência e opção de recusa"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "atribuicao_fonte_externa",
+      "title": "Indicar a fonte de um item já visto",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe em sequência dois itens, cada um marcado com uma fonte fictícia. Depois da espera, um deles reaparece sem marca. Indique se veio da Fonte A ou da Fonte B. Você pode registrar sua confiança ou aguardar a omissão.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 4,
+      "minutes": 8,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "johnson-monitoramento-fonte",
+      "protocol": {
+        "atlas_node": "hirs51-atribuicao-de-fonte-em-consulta-controlada",
+        "purpose": "Descrever atribuições de origem de itens apresentados nesta série com fontes fictícias e consulta sem marca de origem.",
+        "completion": "Salvar 16 tentativas com seleção da fonte, condição e marcas de software. Omissões e confiança opcional ficam registradas separadamente.",
+        "limitation": "A ordem é fixa e cada item consultado foi apresentado. Familiaridade, forma do material e estratégia podem influenciar as respostas. As contagens descrevem esta execução.",
+        "consent": "Autorizo guardar nesta instalação cifrada minhas escolhas de fonte, omissões, confiança opcional, contexto e marcas de software. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "A sequência e as fontes fictícias são autorais e definidas na edição. A consulta apresenta um item já exposto.",
+          "steps": [],
+          "experiment": "atribuicao_fonte_externa"
         }
       }
     }

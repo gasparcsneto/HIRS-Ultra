@@ -590,6 +590,23 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         mapping.update(perceived_classes)
+        source_task = review.load(catalog / "ontology-source-attribution-batch.json")
+        source_release = self.atlas_release(catalog, source_task["release"])
+        source_base = preceding(source_release, source_task)
+        self.assertEqual(review.expand_batch(source_base, source_task), source_release)
+        review.assess(source_base, source_release)
+        self.assertEqual(source_task["sources"], [])
+        experiment_node, = source_task["nodes"]
+        relation, = source_task["relations"]
+        self.assertEqual(experiment_node["kind"], "indicador")
+        self.assertEqual(experiment_node["status"], "candidato")
+        self.assertEqual(relation["predicate"], "operacionaliza")
+        self.assertEqual(relation["to"], {"id": "johnson-fonte-externa", "version": 1})
+        self.assertEqual(relation["from"], {"id": experiment_node["id"], "version": 1})
+        self.assertEqual(relation["source_ids"], ["johnson-monitoramento-fonte-1993"])
+        _, _, source_indicators = current_graph(source_release)
+        self.assertTrue({"hirs30-fonte-externa", experiment_node["id"]}
+                        .issubset(source_indicators["johnson-fonte-externa"]))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

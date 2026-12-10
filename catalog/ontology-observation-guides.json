@@ -1,6 +1,6 @@
 {
-  "version": "1.22.0",
-  "ontology_release": "0.50.0",
+  "version": "1.23.0",
+  "ontology_release": "0.51.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3337,6 +3337,12 @@
       "context": "Atividade cotidiana de baixo risco escolhida pela pessoa, sem dados identificáveis de terceiros",
       "window": "Na ocasião ou após recordar uma atividade identificável",
       "limitation": "A consequência e sua explicação atribuída têm estatutos distintos. Um episódio não demonstra comprometimento funcional persistente."
+    },
+    "hirs51-atribuicao-de-fonte-em-consulta-controlada": {
+      "method": "Experimento original de escolha de uma fonte fictícia para um item apresentado",
+      "context": "Dois itens autorais com fontes distintas, com cruzamento entre fonte, posição e material",
+      "window": "Consulta sem marcador depois da exposição sequencial e da espera nominal",
+      "limitation": "Material, ordem fixa, leitura e diferenças de dispositivo condicionam a tarefa. A latência é de software e as contagens não estabelecem capacidade geral."
     }
   }
 }
