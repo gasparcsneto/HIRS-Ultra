@@ -2502,6 +2502,318 @@
           "observable": "Limite da evidência e opção de recusa"
         }
       ]
+    },
+    {
+      "id": "destacar_explicacao_propria",
+      "title": "Comparar formas de investigar uma pergunta",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Imagine que você quer descobrir por que duas folhas de papel caem de modos diferentes. Você pode ler primeiro uma explicação pronta ou formular uma possibilidade e depois conferir. Não é preciso executar o que imaginou.",
+      "purpose": "Descrever a vontade declarada de formular uma explicação própria em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "Uma estratégia escolhida não permite estimar autonomia estável, capacidade de formular hipóteses ou qualidade da explicação.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a vontade declarada de formular uma explicação própria, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-autodirecao-pensamento",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs42-liberdade-para-formar-explicacao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual caminho você escolheria? Descreva o que faria primeiro e registre seus motivos iniciais, se quiser.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Ter espaço para formular sua própria explicação influenciaria a escolha? Diga como ou indique que esse motivo esteve ausente ou ficou incerto.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Separe o caminho escolhido, a razão declarada e o que você de fato fez, se a situação tiver ocorrido. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "identificar_motivo_de_manter_compromisso",
+      "title": "Examinar a decisão após assumir um compromisso",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Escolha uma situação cotidiana em que aceitou livremente uma tarefa simples e surgiu a possibilidade de mudar o combinado. Use papéis genéricos e deixe de fora compromissos sensíveis.",
+      "purpose": "Descrever a razão declarada de manter ou alterar um compromisso em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "Cumprimento, possibilidade de cumprir e intenção de ser confiável são informações distintas. O episódio não avalia confiabilidade pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a razão declarada de manter ou alterar um compromisso, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-benevolencia-confiabilidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-manter-compromisso-como-motivo-declarado",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual era o compromisso e quais alternativas surgiram depois? Registre o que considerou primeiro, sem identificar as pessoas envolvidas.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Em que ponto da decisão, se houve algum, contou a intenção de ser alguém com quem se pode contar? Distinga essa intenção de prazo, sanção, reciprocidade ou conveniência.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Registre a escolha e se houve cumprimento, alteração negociada ou desfecho desconhecido. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "explicitar_bem_estar_proximo",
+      "title": "Comparar opções e o bem-estar de alguém próximo",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Escolha uma situação cotidiana em que duas opções de baixo risco poderiam ter consequências diferentes para alguém próximo. Não inclua nomes, condições de saúde ou detalhes que permitam reconhecer a pessoa.",
+      "purpose": "Descrever a importância declarada do bem-estar de alguém próximo na escolha em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "Uma consequência esperada não confirma ajuda prestada nem melhora do bem-estar. Ausência de informação não indica falta de cuidado.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a importância declarada do bem-estar de alguém próximo na escolha, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-benevolencia-cuidado",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs48-bem-estar-proximo-priorizado-entre-opcoes",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Registre as opções, o que você sabia e os motivos considerados inicialmente. É possível descrever uma situação imaginada.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Qual aspecto do bem-estar da pessoa, se algum, pesou na decisão? Diga como, e se retribuir um favor ou esperar uma retribuição foi um motivo diferente.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Indique separadamente o efeito esperado, uma ação que de fato ocorreu e um efeito observado, se houver. Assinale quando o efeito é desconhecido. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_incomodo_em_espaco_compartilhado",
+      "title": "Escolher entre opções permitidas num espaço compartilhado",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Imagine uma sala de leitura onde tanto mover uma cadeira quanto usar outra que já está perto são opções permitidas. Mover a cadeira poderia produzir um ruído breve. Nenhuma reação de outra pessoa foi observada.",
+      "purpose": "Descrever a intenção declarada de evitar incômodo previsível em uma situação fictícia em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "As duas opções são permitidas no cenário. A escolha não mede submissão a regras, intenção alheia ou comportamento fora do cenário.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a intenção declarada de evitar incômodo previsível em uma situação fictícia, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-conformidade-interpessoal",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs42-evitar-incomodo-como-motivo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual opção você escolheria e que motivos aparecem primeiro? Se as duas forem equivalentes para você, pode registrar isso.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Evitar um possível incômodo para alguém entrou na decisão? Diga se foi um motivo principal, concorrente, ausente ou incerto.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Indique o que imaginou que poderia ocorrer. O cenário não fornece uma reação alheia para registrar como observada. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_peso_de_regra_explicita",
+      "title": "Refletir sobre uma escolha diante de uma regra explícita",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Imagine que um espaço empresta material. A regra exibida pede que as peças retornem à mesma caixa. Outra caixa vazia fica mais perto. É permitido pedir ajuda se não for possível usar a caixa indicada.",
+      "purpose": "Descrever o papel declarado de uma regra explícita em uma decisão fictícia em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "O cenário examina o critério declarado em uma escolha hipotética. Ele não estabelece adesão observada nem identifica a razão de uma ação em outro contexto.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre o papel declarado de uma regra explícita em uma decisão fictícia, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-conformidade-regras",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs34-regra-formal-motivo-declarado",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Registre o que faria, que alternativas percebe e os motivos que considerou antes de responder às perguntas seguintes.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Quanto contou a regra mostrada? Diferencie usá-la como critério próprio, sentir obrigação contra sua preferência e escolher o mesmo caminho por conveniência.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Qual foi sua escolha imaginada? Se lembrar de episódio distinto, deixe-o fora deste registro. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_prazer_sensorial_antecipado",
+      "title": "Comparar duas opções conhecidas e o prazer antecipado",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Pense em duas opções sensoriais familiares, como ouvir dois sons já conhecidos. Use opções parecidas em novidade, tempo e custo. Se não encontrar opções comparáveis, registre essa limitação.",
+      "purpose": "Descrever a sensação agradável esperada como razão declarada de escolha em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "Antecipação e experiência posterior correspondem a momentos distintos. Diferenças residuais entre materiais podem influenciar a escolha.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a sensação agradável esperada como razão declarada de escolha, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-hedonismo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs48-prazer-sensorial-citado-como-motivo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Quais opções você comparou, quão familiares eram e o que considerou antes de escolher? Registre a escolha ou a ausência de preferência.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Esperar uma sensação agradável contou na escolha? Distinga essa expectativa da procura de novidade e do prazer sentido depois, se a atividade ocorreu.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Indique se só imaginou as opções, se escolheu sem agir ou se chegou a perceber alguma sensação após a atividade. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_continuidade_de_pratica",
+      "title": "Comparar manter ou substituir uma prática aprendida",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Pense em um modo cotidiano de fazer algo que você aprendeu com outras pessoas, como organizar um objeto ou preparar um material. Compare mantê-lo ou substituí-lo por um modo que lhe pareça igualmente aceitável. Não é preciso indicar de quem veio.",
+      "purpose": "Descrever a continuidade de uma prática transmitida como razão declarada de escolha em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "A repetição de um costume não demonstra que preservá-lo foi o motivo. O registro não exige revelar religião, tradição familiar ou identidade.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre a continuidade de uma prática transmitida como razão declarada de escolha, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-tradicao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-continuidade-de-pratica-herdada-como-motivo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que prática e alternativa estão em jogo? Qual motivo você indicaria antes de examinar em detalhe por que poderia mantê-la?",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Dar continuidade ao modo aprendido influenciou sua escolha, ou ele apenas se repetiu por rotina, praticidade ou falta de alternativa? É possível registrar mais de uma razão.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Separe a razão informada da continuidade que de fato ocorreu e da possibilidade de experimentar outro modo. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_razao_ambiental_em_uso_de_material",
+      "title": "Considerar uma razão ambiental no uso de material",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "source": "schwartz-refinado-2012",
+      "instruction": "Imagine que você precisa anotar um lembrete curto e dispõe de uma folha nova e do lado em branco de uma folha usada. As duas opções são adequadas para anotar. Nenhuma estimativa de impacto foi fornecida.",
+      "purpose": "Descrever uma razão ambiental declarada na escolha de uso de material em uma escolha situada.",
+      "completion": "Registrar as opções, a origem do motivo informado e, quando aplicável, a escolha e o desfecho em campos separados. Pode indicar ausência, incerteza ou recusa.",
+      "limitation": "O exercício registra uma justificativa declarada. Ele não estima benefício ambiental, comportamento cotidiano ou prioridade estável.",
+      "consent": "Autorizo guardar no laboratório cifrado este registro voluntário sobre uma razão ambiental declarada na escolha de uso de material, com sua procedência. Posso omitir, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schwartz21-universalismo-natureza",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs34-preservacao-ambiental-motivo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que opção escolheria e que motivos surgem antes de examinar razões específicas? Pode indicar que qualquer opção serviria.",
+          "observable": "Opções e motivos na resposta inicial"
+        },
+        {
+          "prompt": "Uma razão ambiental contou na decisão? Escreva em seus próprios termos, com eventual custo ou outra razão concorrente. Pode dizer que a razão não entrou ou que é incerta.",
+          "observable": "Motivo situado e seu papel declarado"
+        },
+        {
+          "prompt": "Separe a consequência ambiental que imaginou, a escolha no cenário e o que permanece desconhecido. A razão consta de uma anotação anterior, você a indicou na resposta inicial sem se guiar pela pergunta focal, ou ela apareceu ao ler essa pergunta? Sem anotação anterior, o momento prévio pode ficar indeterminado. Indique origem comum quando os registros vêm da mesma situação. Você pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência da razão e desfecho separado"
+        }
+      ]
     }
   ]
 }

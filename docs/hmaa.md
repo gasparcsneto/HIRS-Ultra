@@ -471,3 +471,17 @@ e marcas do navegador compõem o registro descritivo cifrado. A ordem é
 fixa e visão, estratégia, tamanho da tela e familiaridade podem afetar o
 desempenho. A atividade não estima capacidade visual geral nem latência
 física. [McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.20.0 oferece oito roteiros de reflexão sobre motivos de escolha.
+No Essential, eles tratam de incômodo previsto, regra explícita,
+prazer sensorial antecipado e razão ambiental. No Standard, tratam de
+explicação própria, compromisso assumido, bem-estar de alguém próximo
+e continuidade de uma prática aprendida. Cada roteiro distingue
+anotação anterior, menção na resposta inicial e resposta à pergunta
+focal. A interface mostra as perguntas desde o início. A distinção
+temporal é declarada pelo participante, que pode indicá-la como
+indeterminada. As instruções pedem que motivo, escolha e desfecho sejam
+distinguidos no texto e que a origem comum seja explicitada quando
+pertinente. Cada etapa aceita respostas como “sem informação”, “não se
+aplica” ou “prefiro não responder”. Os relatos descrevem escolhas
+situadas e cenários fictícios. [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)

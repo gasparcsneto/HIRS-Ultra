@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 195)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 159)
+        self.assertEqual(len({row["id"] for row in protocols}), 203)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 167)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 66, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 25, 2: 70, 3: 66, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -212,6 +212,10 @@ class CatalogTest(unittest.TestCase):
             "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
             "hirs46-reciprocidade-relatada-em-ocasiao", "hirs35-resposta-perspectiva-divergente",
             "hirs35-motivo-solidario-pertenca", "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+            "hirs42-liberdade-para-formar-explicacao", "hirs43-manter-compromisso-como-motivo-declarado",
+            "hirs48-bem-estar-proximo-priorizado-entre-opcoes", "hirs42-evitar-incomodo-como-motivo",
+            "hirs34-regra-formal-motivo-declarado", "hirs48-prazer-sensorial-citado-como-motivo",
+            "hirs43-continuidade-de-pratica-herdada-como-motivo", "hirs34-preservacao-ambiental-motivo",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -233,6 +237,30 @@ class CatalogTest(unittest.TestCase):
         }
         self.assertEqual({item["id"]: (item["level"], item["method"]) for item in generated
                           if item["id"] in situated}, situated)
+        motives = {
+            "destacar_explicacao_propria": ("hirs42-liberdade-para-formar-explicacao", 2),
+            "identificar_motivo_de_manter_compromisso": ("hirs43-manter-compromisso-como-motivo-declarado", 2),
+            "explicitar_bem_estar_proximo": ("hirs48-bem-estar-proximo-priorizado-entre-opcoes", 2),
+            "registrar_incomodo_em_espaco_compartilhado": ("hirs42-evitar-incomodo-como-motivo", 1),
+            "registrar_peso_de_regra_explicita": ("hirs34-regra-formal-motivo-declarado", 1),
+            "registrar_prazer_sensorial_antecipado": ("hirs48-prazer-sensorial-citado-como-motivo", 1),
+            "registrar_continuidade_de_pratica": ("hirs43-continuidade-de-pratica-herdada-como-motivo", 2),
+            "registrar_razao_ambiental_em_uso_de_material": ("hirs34-preservacao-ambiental-motivo", 1),
+        }
+        observed = {item["id"]: item for item in generated if item["id"] in motives}
+        self.assertEqual({key: (item["protocol"]["atlas_node"], item["level"])
+                          for key, item in observed.items()}, motives)
+        self.assertEqual(len({item["protocol"]["execution"]["steps"][1]["prompt"]
+                              for item in observed.values()}), len(motives))
+        for item in observed.values():
+            execution = item["protocol"]["execution"]
+            self.assertIn("Fonte schwartz-refinado-2012.", execution["reason"])
+            first, focal, provenance = execution["steps"]
+            self.assertEqual([first["id"], focal["id"], provenance["id"]],
+                             ["contextualizar", "justificar", "qualificar"])
+            for marker in ("anotação anterior", "resposta inicial", "pergunta focal", "origem comum",
+                           "sem informação", "não se aplica", "prefiro não responder"):
+                self.assertIn(marker, provenance["prompt"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

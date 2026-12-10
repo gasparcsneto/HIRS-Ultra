@@ -590,3 +590,11 @@ candidato de identificação de contorno em malha. O HMAA 1.19.0 oferece
 consentimento próprios. A disposição balanceada serve à descrição
 experimental desta edição. A interpretação permanece condicionada à
 apresentação, ao material e à estratégia utilizada. [HMAA](hmaa.md)
+
+O HMAA 1.20.0 transforma oito indicadores candidatos de motivos
+de escolha em atividades de autorreflexão disponíveis no Essential
+ou no Standard. A família existente preserva consentimento e vínculos
+próprios por roteiro. Quando uma mesma ocasião produz mais de
+um registro, a procedência comum deve continuar visível. Os relatos
+distinguem a origem do motivo informado da decisão e do desfecho
+observado. [HMAA](hmaa.md) · [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
