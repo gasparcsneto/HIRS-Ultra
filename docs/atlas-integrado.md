@@ -15,12 +15,14 @@ O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação inde
 
 As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos duas fontes distintas ligadas ao mesmo nó e à mesma revisão. A interface mantém a contagem de métodos independente da contagem de fontes. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
 
-No relatório HMAA, a perspectiva temporal abre o dossiê do escopo escolhido.
-Nos níveis Deep e Ultra, a seção de temporalidade oferece também a cronologia
-dos nós com vínculos. O retorno foca o relatório no escopo original. A navegação
-consulta o estado salvo e preserva a configuração vigente. Um dossiê de
-macrodomínio segue o recorte do Atlas e pode ficar sem observações, mesmo
-quando o relatório do HMAA inclui evidência em nós descendentes.
+Os links de cobertura, proveniência e temporalidade do relatório HMAA abrem
+o dossiê correspondente no Atlas. Nos níveis Deep e Ultra, a seção de
+temporalidade também oferece a cronologia dos nós com vínculos. O retorno
+foca o título do relatório e recupera sua área, inclusive após recarga e
+quando a área difere do foco de planejamento salvo. O Atlas apresenta os
+metadados das evidências e a narrativa permanece no Histórico autorizado.
+Um dossiê de macrodomínio segue o recorte do Atlas e pode ficar sem
+observações quando o relatório inclui evidência em nós descendentes.
 
 A cronologia mostra data, revisão, método, contexto e tipo de resultado. Os
 filtros selecionam metadados dos vínculos fornecidos pelo HIIE. A contagem

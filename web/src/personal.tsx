@@ -27,6 +27,9 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
   const [entryId, setEntryId] = useState<string>()
   const activity = protocol.activities.find(({ id }) => id === activityId)
   const returnRoute = new URLSearchParams(location.hash.split('?')[1]).get('voltar') ?? ''
+  const showReturn = notebook?.profile?.active
+    && (returnRoute === '#avaliacoes-modulares' || returnRoute.startsWith('#avaliacoes-modulares?'))
+  const returnToReport = historyOnly && new URLSearchParams(returnRoute.split('?')[1]).get('ir') === 'relatorio'
 
   async function load() {
     setNotebook(await api<Notebook>('/personal'))
@@ -90,8 +93,9 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
       <p>{historyOnly ? 'Consulte sessões, registros descritivos e resultados externos com sua proveniência.' : 'Faça registros voluntários e acompanhe sua investigação neste dispositivo.'}</p>
     </div>
     {error && <p role="alert" className="alert">{error}</p>}
-    {notebook?.profile?.active && (returnRoute === '#avaliacoes-modulares' || returnRoute.startsWith('#avaliacoes-modulares?')) &&
-      <a className="button" href={returnRoute}>Voltar ao meu plano</a>}
+    {showReturn && <a className="button" href={returnRoute}>
+      {returnToReport ? 'Voltar ao relatório da área' : 'Voltar ao meu plano'}
+    </a>}
     {!notebook && busy && <p role="status">Carregando registros…</p>}
     {historyOnly && notebook && !notebook.profile && <p>O histórico aparece após o cadastro local. <a href="#pesquisa-pessoal">Abrir cadastro</a></p>}
     {!historyOnly && notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
@@ -161,7 +165,7 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
       <div className="actions">
         <a className="button secondary" href="#dados-digitais">Importar texto voluntariamente</a>
         <a className="button secondary" href="#academy">Estudar na HIRS Academy</a>
-        {historyOnly && <a className="button secondary" href="#avaliacoes-modulares">Voltar às avaliações modulares</a>}
+        {historyOnly && !showReturn && <a className="button secondary" href="#avaliacoes-modulares">Voltar às avaliações modulares</a>}
       </div>
     </section>
   </>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
-import { atlasHref } from './evidence-integration'
+import { assessmentReportHref, atlasHref } from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
@@ -544,9 +544,9 @@ function AssessmentReport({ data }: { data: Snapshot }) {
     <h2 id="hmaa-report" tabIndex={-1}>{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
-      <p><a href={atlasHref(scope.id, 'estrutural')}>Abrir este escopo no Atlas</a>
+      <p><a href={atlasHref(scope.id, 'estrutural', scope.id)}>Abrir este escopo no Atlas</a>
         {' · '}<a href={atlasHref(scope.id, 'temporal', scope.id)}>Consultar a perspectiva temporal</a>
-        {' · '}<a href="#historico">Abrir histórico pessoal</a></p>
+        {' · '}<a href={'#historico?' + new URLSearchParams({ voltar: assessmentReportHref(scope.id) })}>Abrir histórico pessoal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
       <p>{scope.observed_indicators} de {scope.candidate_indicators} indicadores candidatos com vínculo no escopo.</p>
@@ -554,7 +554,9 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.level >= 2 && <>
         <h3>Cobertura descritiva</h3>
         <p>{report.observed_nodes} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} vínculos de evidência no escopo.</p>
-        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => <li key={node.id}><a href={atlasLink(node.id)}>{node.label}</a></li>)}</ul>}
+        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => (
+          <li key={node.id}><a href={atlasHref(node.id, 'integrativa', scope.id)}>{node.label}</a></li>
+        ))}</ul>}
         {report.follow_up_wait_days !== null && <p>{report.follow_up_wait_days > 0
           ? `Retorno disponível em ${report.follow_up_wait_days} dia(s) se houver nova observação compatível.`
           : 'A janela de retorno está aberta para uma nova observação comparável.'}</p>}
@@ -563,7 +565,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
         <h3>Proveniência e reutilização</h3>
         {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
           <li key={source.link_id}>
-            <a href={atlasLink(source.node)}>
+            <a href={atlasHref(source.node, 'integrativa', scope.id)}>
               Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
             </a>
             {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}

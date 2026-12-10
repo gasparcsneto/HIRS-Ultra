@@ -129,8 +129,10 @@ Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
 As características com vínculos nos relatórios abrem seu dossiê
-no Atlas. Os relatórios mostram separadamente progresso,
-cobertura descritiva e proveniência. A confiabilidade e validade
+no Atlas. Os links do relatório para o Atlas e o Histórico oferecem
+retorno à mesma área com foco no título. A área consultada pode ser
+diferente do foco de planejamento salvo. Os relatórios mostram
+separadamente progresso, cobertura descritiva e proveniência. A confiabilidade e validade
 de escores dependem de revisão científica e dos dados apropriados.
 O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
 informação apenas quando há parâmetros conhecidos.
