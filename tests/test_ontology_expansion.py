@@ -557,6 +557,39 @@ class OntologyExpansionTest(unittest.TestCase):
         guide = guides["indicators"][indicator]
         self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         mapping.update(classifications)
+        perceived = review.load(catalog / "ontology-promis-perceived-cognition-batch.json")
+        perceived_release = self.atlas_release(catalog, perceived["release"])
+        perceived_base = preceding(perceived_release, perceived)
+        perceived_sheet = catalog / "sources/hio-cognicao-funcional-percebida.tsv"
+        self.assertEqual(perceived["sources"], [])
+        self.assertEqual(classes.batch(perceived_base, perceived_sheet, [], perceived_release["release"]),
+                         perceived)
+        self.assertEqual(review.expand_batch(perceived_base, perceived), perceived_release)
+        review.assess(perceived_base, perceived_release)
+        perceived_classes = classes.overrides(perceived_sheet)
+        group_contexts = {
+            "promis-cognicao-percebida-funcoes": "macro-14",
+            "promis-cognicao-percebida-repercussoes": "macro-38",
+        }
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in perceived["relations"]
+                          if edge["predicate"] == "parte_de" and edge["from"]["id"] in group_contexts},
+                         group_contexts)
+        self.assertEqual({key for key, value in perceived_classes.items() if value == (1, "agrupamento")},
+                         set(group_contexts))
+        appraisals = {key for key, value in perceived_classes.items() if value == (1, "crenca")}
+        self.assertEqual(len(appraisals), 7)
+        self.assertTrue(all(node["source_ids"] == ["promis-adult-core-domains"] and node["status"] == "candidato"
+                            for node in perceived["nodes"]))
+        self.assertEqual({edge["predicate"] for edge in perceived["relations"]}, {"parte_de", "operacionaliza"})
+        perceived_edges = [edge for edge in perceived["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual(len(perceived_edges), 5)
+        self.assertEqual({edge["to"]["id"] for edge in perceived_edges}, appraisals - {
+            "promis-cognicao-percebida-percepcao-notada", "promis-cognicao-percebida-impacto-qualidade-vida",
+        })
+        for edge in perceived_edges:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(perceived_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

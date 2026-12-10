@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.49.0",
+  "release": "0.50.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -26789,6 +26789,179 @@
         "nimh-rdoc-definitions"
       ],
       "operationalization": "Registrar a instrução, o marcador do sinal, o início do movimento e o critério de detecção em uma base temporal comum. Declarar unidade, resolução e incerteza do método. Distinguir ausência de movimento, perda do sinal e início não detectado. Quando houver somente latência de interface ou de resposta, registrar que o início físico ficou indeterminado."
+    },
+    {
+      "id": "promis-cognicao-percebida-funcoes",
+      "kind": "subdominio",
+      "label": "Funções cognitivas percebidas",
+      "definition": "Recorte de autoavaliações situadas sobre concentração, memória de conteúdos e fluência na comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-repercussoes",
+      "kind": "subdominio",
+      "label": "Repercussões percebidas de dificuldades cognitivas",
+      "definition": "Recorte de relatos sobre consequências percebidas no cotidiano e na qualidade de vida e de atribuições a reações alheias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-concentracao",
+      "kind": "faceta",
+      "label": "Concentração percebida",
+      "definition": "Avaliação própria da facilidade ou dificuldade de manter a atenção numa situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-memoria-verbal",
+      "kind": "faceta",
+      "label": "Lembrança percebida de material verbal",
+      "definition": "Avaliação própria da facilidade ou dificuldade de recuperar conteúdo constituído por palavras em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-memoria-nao-verbal",
+      "kind": "faceta",
+      "label": "Lembrança percebida de material não verbal",
+      "definition": "Avaliação própria da facilidade ou dificuldade de recuperar imagens, configurações ou trajetos em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-fluencia-verbal",
+      "kind": "faceta",
+      "label": "Fluência verbal percebida",
+      "definition": "Avaliação própria da facilidade ou dificuldade de encontrar e organizar palavras durante comunicação situada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-interferencia-cotidiana",
+      "kind": "faceta",
+      "label": "Interferência cognitiva percebida na atividade cotidiana",
+      "definition": "Consequência na realização de uma atividade que a própria pessoa atribui a dificuldade cognitiva na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-percepcao-notada",
+      "kind": "faceta",
+      "label": "Percepção de que a própria dificuldade cognitiva foi notada",
+      "definition": "Atribuição da própria pessoa de que alguém percebeu uma dificuldade cognitiva numa situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-cognicao-percebida-impacto-qualidade-vida",
+      "kind": "faceta",
+      "label": "Impacto percebido da dificuldade cognitiva na qualidade de vida",
+      "definition": "Repercussão na qualidade de vida que a própria pessoa atribui a dificuldades cognitivas durante um período de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "hirs50-concentracao-percebida-em-atividade",
+      "kind": "indicador",
+      "label": "Concentração percebida em atividade delimitada",
+      "definition": "Relato de facilidade ou dificuldade percebida para manter atenção na atividade escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Descrever a atividade, a etapa e a percepção de concentração. Registrar eventual distração observada separadamente e declarar ausência, incerteza ou recusa."
+    },
+    {
+      "id": "hirs50-lembranca-verbal-percebida-em-ocasiao",
+      "kind": "indicador",
+      "label": "Lembrança verbal percebida em uma ocasião",
+      "definition": "Relato de facilidade ou dificuldade percebida ao tentar lembrar palavras ou conteúdo verbal de uma situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Indicar o tipo de conteúdo verbal sem reproduzi-lo e se houve tentativa de lembrança. Registrar facilidade percebida e o que a pessoa relata ter recuperado em campos distintos. Preservar ausência, origem comum e incerteza."
+    },
+    {
+      "id": "hirs50-lembranca-nao-verbal-percebida-em-ocasiao",
+      "kind": "indicador",
+      "label": "Lembrança não verbal percebida em uma ocasião",
+      "definition": "Relato de facilidade ou dificuldade percebida ao tentar lembrar configuração visual ou trajeto próprio de uma situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Indicar o tipo de configuração ou trajeto de forma genérica, a ocorrência de tentativa e a facilidade percebida. Separar uso declarado de rótulos verbais, ausência, incerteza e eventual origem comum com relato verbal."
+    },
+    {
+      "id": "hirs50-fluencia-verbal-percebida-em-troca",
+      "kind": "indicador",
+      "label": "Fluência verbal percebida em uma troca",
+      "definition": "Relato de como a pessoa percebeu a facilidade de encontrar e organizar palavras numa ocasião de comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Identificar o tipo de situação e em que trecho percebeu palavras mais ou menos disponíveis. Separar percepção, pausa observada e ajustes na mensagem. Permitir ausência, recusa e incerteza, sem armazenar falas."
+    },
+    {
+      "id": "hirs50-interferencia-cognitiva-atribuida-em-atividade",
+      "kind": "indicador",
+      "label": "Interferência atribuída a dificuldade cognitiva em atividade cotidiana",
+      "definition": "Alteração, pausa ou adaptação que a pessoa atribui a dificuldade de concentração, lembrança ou comunicação numa atividade escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Registrar atividade, etapa e consequência descrita, distinguindo ocorrência, explicação atribuída e alternativa plausível. Indicar se a atividade continuou, mudou ou foi adiada. Admitir impacto ausente, incerto ou omitido."
     }
   ],
   "relations": [
@@ -59611,6 +59784,202 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-repercussoes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-concentracao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-memoria-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-memoria-nao-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-fluencia-verbal",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-interferencia-cotidiana",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-repercussoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-percepcao-notada",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-repercussoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-cognicao-percebida-impacto-qualidade-vida",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-repercussoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs50-concentracao-percebida-em-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-concentracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs50-lembranca-verbal-percebida-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-memoria-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs50-lembranca-nao-verbal-percebida-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-memoria-nao-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs50-fluencia-verbal-percebida-em-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-fluencia-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs50-interferencia-cognitiva-atribuida-em-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-interferencia-cotidiana",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
       ]
     }
   ],

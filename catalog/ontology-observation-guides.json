@@ -1,6 +1,6 @@
 {
-  "version": "1.21.0",
-  "ontology_release": "0.49.0",
+  "version": "1.22.0",
+  "ontology_release": "0.50.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3307,6 +3307,36 @@
       "context": "Condição motora segura e voluntária com instrução explícita e observação do movimento",
       "window": "Do sinal ocorrido ao primeiro início de movimento que atende ao critério declarado",
       "limitation": "A latência de interface não identifica o início físico. Atrasos do dispositivo, critério de detecção e preparação contextual limitam a interpretação. Sinal ausente, movimento ausente ou detecção indisponível exigem abstenção."
+    },
+    "hirs50-concentracao-percebida-em-atividade": {
+      "method": "Autorrelato situado com referência a uma atividade",
+      "context": "Atividade cotidiana de baixo risco descrita de forma genérica",
+      "window": "Durante uma pausa voluntária ou logo depois da atividade, com relato retrospectivo indicado quando aplicável",
+      "limitation": "A percepção e uma distração ocorrida são informações distintas. O relato isolado não estima capacidade de concentração nem estabelece causa."
+    },
+    "hirs50-lembranca-verbal-percebida-em-ocasiao": {
+      "method": "Autorrelato de lembrança percebida com classe do conteúdo declarada",
+      "context": "Ocasião de estudo ou conversa descrita em termos genéricos, sem falas ou dados de terceiros",
+      "window": "Após a tentativa de lembrança situada, com indicação do intervalo aproximado",
+      "limitation": "Conteúdo lembrado segundo o relato difere de acerto observado. Intervalo, exposição e contexto limitam comparações com outros materiais."
+    },
+    "hirs50-lembranca-nao-verbal-percebida-em-ocasiao": {
+      "method": "Autorrelato de lembrança percebida de conteúdo não verbal",
+      "context": "Ocasião cotidiana com imagem ou trajeto sem material protegido, localização específica ou dado de terceiro",
+      "window": "Após a tentativa de lembrança, registrando o intervalo aproximado e a origem retrospectiva quando aplicável",
+      "limitation": "Uma estratégia verbal pode contribuir para o resultado relatado. A comparação com memória verbal exige condições compatíveis e a recordação não estabelece capacidade."
+    },
+    "hirs50-fluencia-verbal-percebida-em-troca": {
+      "method": "Autorrelato de comunicação situada com tipo de episódio",
+      "context": "Troca cotidiana ou explicação oral de baixo risco, descrita sem registrar terceiros",
+      "window": "Após a ocasião, separando percepção na troca e avaliação retrospectiva",
+      "limitation": "A percepção relatada difere da contagem de palavras, de uma avaliação de fala ou de fluência medida em condições padronizadas."
+    },
+    "hirs50-interferencia-cognitiva-atribuida-em-atividade": {
+      "method": "Autorrelato de repercussão cotidiana com atribuição registrada separadamente",
+      "context": "Atividade cotidiana de baixo risco escolhida pela pessoa, sem dados identificáveis de terceiros",
+      "window": "Na ocasião ou após recordar uma atividade identificável",
+      "limitation": "A consequência e sua explicação atribuída têm estatutos distintos. Um episódio não demonstra comprometimento funcional persistente."
     }
   }
 }

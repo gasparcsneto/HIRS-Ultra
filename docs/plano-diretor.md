@@ -558,3 +558,13 @@ O planejamento continua com seu indicador próprio. A observação requer
 resolução, condição e método de detecção declarados. O registro indica
 abstenção se houver apenas tempo de interface ou perda de informação.
 [Definições do RDoC, NIMH](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O Atlas 0.50.0 organiza funções cognitivas percebidas e repercussões
+percebidas no cotidiano em dois agrupamentos de curadoria a partir da
+definição pública de domínio do PROMIS. As sete características são
+autoavaliações ou atribuições candidatas. Cinco indicadores descrevem
+concentração, lembrança verbal e não verbal, fluência e interferência em
+atividade. A percepção sobre o que outra pessoa notou e o impacto percebido
+na qualidade de vida permanecem em curadoria conceitual. Os registros
+preservam procedência, janela e limites de comparabilidade.
+[Definições dos domínios adultos do PROMIS](https://healthmeasures.net/promis-basics/promis-domains/)
