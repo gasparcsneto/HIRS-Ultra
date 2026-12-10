@@ -374,3 +374,12 @@ de verificação externa para comparações temporais.
 ## Preparação pela biblioteca e progresso
 
 O HMAA 1.9.0 aceita uma atividade original preferida no recorte do plano. A priorização ocorre depois das verificações vigentes e antes da seleção sob orçamento. Escolher a ficha na biblioteca prepara o foco, que só passa a valer após salvar a configuração. As conclusões da visão geral são contadas sob o consentimento atual, separadamente da cobertura por vínculos e da duração declarada. [Jornada e auditoria](auditoria-previa-alpha.md)
+
+Na revisão 1.10.0, o nível Advanced ganhou um roteiro de comparação de
+estratégias em dois cenários com o mesmo trecho e propósitos distintos,
+referenciado a Schraw e Moshman (1995). O nível Standard ganhou um roteiro
+de registro de demandas concorrentes no estudo, referenciado a Flake (2012).
+O primeiro preserva as justificativas e as condições declaradas de escolha.
+O segundo mantém separados a previsão, o relato situado e o esforço atribuído.
+Os dois usam consentimentos próprios e remetem aos indicadores vigentes do
+Atlas. O uso é descritivo e nenhuma tarefa produz escore psicométrico.

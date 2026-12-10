@@ -458,3 +458,9 @@ atividades. A documentação psicométrica aplicável do Atlas segue em zero.
 O cotejo do WHO-5 registrou diferenças entre formas e populações para
 orientar a revisão da edição brasileira.
 [HMAA](hmaa.md) · [ASIE](investigacao-adaptativa.md) · [Cotejo WHO-5](primeira-bateria-cotejo.md#triagem-de-estudos-posteriores)
+
+A revisão 1.10.0 do HMAA operacionaliza dois indicadores vigentes no Atlas
+por meio da família de roteiros guiados. Os vínculos cobrem conhecimento
+condicional de estratégias de estudo e demandas concorrentes na janela de
+estudo. A coleta conserva separadamente a justificativa, a informação ausente,
+a procedência e o momento do relato, com consentimento próprio por atividade.

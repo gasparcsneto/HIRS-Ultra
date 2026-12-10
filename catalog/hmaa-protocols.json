@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -6998,6 +6998,96 @@
               "id": "qualificar",
               "prompt": "O que foi resultado do grupo ou ficou indisponível para observação?",
               "observable": "Limite entre ação própria, resultado coletivo e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_condicoes_de_estrategias",
+      "title": "Comparar estratégias em duas situações de estudo",
+      "instruction": "Compare dois cenários fictícios com o mesmo trecho curto. Primeiro, organize as ideias para explicá-lo a outra pessoa. Depois, imagine que precisa conferir um detalhe específico no trecho. Antes de consultar qualquer resposta, descreva o que faria em cada situação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "schraw-moshman-conhecimento-cognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar quando e por que uma estratégia de estudo parece apropriada em duas situações com demandas diferentes.",
+        "completion": "Indicar a estratégia e a justificativa para cada situação, além do que poderia mudar a escolha.",
+        "limitation": "O roteiro registra justificativas declaradas. Execução, acerto, velocidade e capacidade de escolher sob pressão exigem observações separadas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas justificativas para as estratégias escolhidas nos dois cenários fictícios. Posso omitir uma resposta, parar ou excluir o registro.",
+        "atlas_node": "hirs43-condicao-de-escolha-da-estrategia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de aprender_explicando_etapa, edição 1.0.0. Indicador hirs43-condicao-de-escolha-da-estrategia, revisão 1. Fonte schraw-moshman-teorias-metacognitivas-1995. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual estratégia usaria para organizar as ideias e explicar o trecho? Por que ela parece apropriada?",
+              "observable": "Estratégia declarada para explicar e justificativa"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como conferiria um detalhe específico no mesmo trecho? Por que essa estratégia parece apropriada?",
+              "observable": "Estratégia declarada para conferir e justificativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que condição você manteria ou mudaria a estratégia? Que informação faltou para escolher?",
+              "observable": "Condição declarada da escolha e informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_demandas_concorrentes_de_estudo",
+      "title": "Registrar outras demandas durante um estudo",
+      "instruction": "Escolha uma janela habitual de estudo. Registre as demandas de fora do estudo que podem coincidir com ela e, se a janela já ocorreu, separe o que esperava do que de fato relata ter acontecido. Omita dados de terceiros.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "flake-custo-atividade-educacional",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o esforço percebido de outras demandas durante a mesma janela de estudo.",
+        "completion": "Registrar a janela, distinguir previsão e relato e indicar se houve demanda externa, se esteve ausente ou se ficou incerta.",
+        "limitation": "Separe demandas externas, esforço do estudo e atividades deixadas de lado. A coincidência no tempo não estabelece efeito sobre desempenho.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de demandas concorrentes naquela janela de estudo, sem identificar terceiros. Posso parar ou excluir o registro.",
+        "atlas_node": "hirs43-esforco-concorrente-na-janela-de-estudo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs43-esforco-concorrente-na-janela-de-estudo, revisão 1. Fonte flake-custo-dissertacao-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual janela de estudo escolheu? Você está planejando, registrando no momento ou lembrando depois?",
+              "observable": "Janela de estudo e procedência do registro"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que demanda externa esperava durante essa janela? Se nenhuma era prevista ou você não sabe, registre a opção correspondente.",
+              "observable": "Expectativa de demanda externa separada do relato"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que demanda de fato coincidiu com o estudo, se houve? Descreva o esforço que atribuiu a ela, o que estava ausente e o que ficou incerto.",
+              "observable": "Demanda relatada, esforço atribuído e informação ausente"
             }
           ]
         }

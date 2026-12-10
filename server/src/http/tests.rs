@@ -1484,7 +1484,7 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 167);
+    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 169);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2633,7 +2633,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 134);
+    assert_eq!(guided.len(), 136);
     for (activity, protocol) in guided {
         let root = private_test_root();
         let router = app(

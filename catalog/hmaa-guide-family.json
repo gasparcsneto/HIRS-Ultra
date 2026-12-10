@@ -1527,6 +1527,84 @@
           "observable": "Limite entre ação própria, resultado coletivo e lacunas"
         }
       ]
+    },
+    {
+      "id": "comparar_condicoes_de_estrategias",
+      "title": "Comparar estratégias em duas situações de estudo",
+      "instruction": "Compare dois cenários fictícios com o mesmo trecho curto. Primeiro, organize as ideias para explicá-lo a outra pessoa. Depois, imagine que precisa conferir um detalhe específico no trecho. Antes de consultar qualquer resposta, descreva o que faria em cada situação.",
+      "purpose": "Registrar quando e por que uma estratégia de estudo parece apropriada em duas situações com demandas diferentes.",
+      "completion": "Indicar a estratégia e a justificativa para cada situação, além do que poderia mudar a escolha.",
+      "limitation": "O roteiro registra justificativas declaradas. Execução, acerto, velocidade e capacidade de escolher sob pressão exigem observações separadas.",
+      "consent": "Autorizo guardar no laboratório cifrado minhas justificativas para as estratégias escolhidas nos dois cenários fictícios. Posso omitir uma resposta, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-conhecimento-cognicao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "aprender_explicando_etapa",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-moshman-conhecimento-condicional",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-condicao-de-escolha-da-estrategia",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual estratégia usaria para organizar as ideias e explicar o trecho? Por que ela parece apropriada?",
+          "observable": "Estratégia declarada para explicar e justificativa"
+        },
+        {
+          "prompt": "Como conferiria um detalhe específico no mesmo trecho? Por que essa estratégia parece apropriada?",
+          "observable": "Estratégia declarada para conferir e justificativa"
+        },
+        {
+          "prompt": "Em que condição você manteria ou mudaria a estratégia? Que informação faltou para escolher?",
+          "observable": "Condição declarada da escolha e informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "registrar_demandas_concorrentes_de_estudo",
+      "title": "Registrar outras demandas durante um estudo",
+      "instruction": "Escolha uma janela habitual de estudo. Registre as demandas de fora do estudo que podem coincidir com ela e, se a janela já ocorreu, separe o que esperava do que de fato relata ter acontecido. Omita dados de terceiros.",
+      "purpose": "Descrever o esforço percebido de outras demandas durante a mesma janela de estudo.",
+      "completion": "Registrar a janela, distinguir previsão e relato e indicar se houve demanda externa, se esteve ausente ou se ficou incerta.",
+      "limitation": "Separe demandas externas, esforço do estudo e atividades deixadas de lado. A coincidência no tempo não estabelece efeito sobre desempenho.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de demandas concorrentes naquela janela de estudo, sem identificar terceiros. Posso parar ou excluir o registro.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "flake-custo-atividade-educacional",
+      "source": "flake-custo-dissertacao-2012",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "flake-esforco-demandas-externas",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-esforco-concorrente-na-janela-de-estudo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual janela de estudo escolheu? Você está planejando, registrando no momento ou lembrando depois?",
+          "observable": "Janela de estudo e procedência do registro"
+        },
+        {
+          "prompt": "Que demanda externa esperava durante essa janela? Se nenhuma era prevista ou você não sabe, registre a opção correspondente.",
+          "observable": "Expectativa de demanda externa separada do relato"
+        },
+        {
+          "prompt": "Que demanda de fato coincidiu com o estudo, se houve? Descreva o esforço que atribuiu a ela, o que estava ausente e o que ficou incerto.",
+          "observable": "Demanda relatada, esforço atribuído e informação ausente"
+        }
+      ]
     }
   ]
 }
