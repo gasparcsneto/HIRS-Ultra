@@ -607,6 +607,34 @@ class OntologyExpansionTest(unittest.TestCase):
         _, _, source_indicators = current_graph(source_release)
         self.assertTrue({"hirs30-fonte-externa", experiment_node["id"]}
                         .issubset(source_indicators["johnson-fonte-externa"]))
+        sapa = review.load(catalog / "ontology-sapa-visibility-adaptability-batch.json")
+        sapa_release = self.atlas_release(catalog, sapa["release"])
+        sapa_base = preceding(sapa_release, sapa)
+        sapa_sheet = catalog / "sources/hio-sapa-visibilidade-adaptacao.tsv"
+        self.assertEqual(sapa["sources"], [])
+        self.assertEqual(classes.batch(sapa_base, sapa_sheet, [], sapa_release["release"]), sapa)
+        self.assertEqual(review.expand_batch(sapa_base, sapa), sapa_release)
+        review.assess(sapa_base, sapa_release)
+        sapa_classes = classes.overrides(sapa_sheet)
+        self.assertEqual(sapa_classes, {
+            "sapa-preferencia-por-imagem-comum": (1, "preferencia"),
+            "sapa-adaptabilidade-percebida": (1, "faceta"),
+            "hirs52-imagem-comum-preferida-em-ocasiao": (1, "indicador"),
+            "hirs52-ajuste-percebido-a-mudanca-de-rotina": (1, "indicador"),
+        })
+        self.assertEqual({edge["to"]["id"] for edge in sapa["relations"] if edge["predicate"] == "parte_de"},
+                         {"sapa-fatores-estreitos"})
+        self.assertTrue(all(node["source_ids"] == ["condon-sapa-spi-preprint-v1"]
+                            and node["status"] == "candidato" for node in sapa["nodes"]))
+        observed = [edge for edge in sapa["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in observed}, {
+            "hirs52-imagem-comum-preferida-em-ocasiao": "sapa-preferencia-por-imagem-comum",
+            "hirs52-ajuste-percebido-a-mudanca-de-rotina": "sapa-adaptabilidade-percebida",
+        })
+        for edge in observed:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(sapa_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

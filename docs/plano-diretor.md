@@ -575,3 +575,11 @@ a item já apresentado, duas fontes fictícias e condições balanceadas.
 Os resultados descrevem a execução e distinguem erro de omissão. O
 roteiro de relato mantém seu vínculo e sua finalidade.
 [Atividades autorizadas](hmaa.md)
+
+O Atlas 0.52.0 acrescenta dois recortes à solução SPI-27 já catalogada.
+Um descreve a preferência declarada por uma imagem social comum em uma
+ocasião. O outro registra a facilidade ou dificuldade de adaptação
+percebida diante de uma mudança de rotina. As fichas distinguem imagem
+desejada, reação alheia percebida, ajuste tentado e resultado observado.
+Ambos os vínculos são candidatos situados, com janela e procedência
+versionadas. [Preprint do SAPA Personality Inventory](https://doi.org/10.31234/osf.io/sc4p9)
