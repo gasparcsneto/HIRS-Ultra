@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 212)
+        self.assertEqual(len({row["id"] for row in protocols}), 213)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 176)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 28, 2: 74, 3: 68, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 28, 2: 74, 3: 69, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -458,13 +458,82 @@ class CatalogTest(unittest.TestCase):
         for base in range(4):
             self.assertEqual(sorted(offsets[base]), sorted(offsets[base + 4]))
 
+    def test_visual_transformations_control_reversed_order_and_visual_margins(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["transformacao_visual"]
+        self.assertEqual(len(design["labels"]), 8)
+        self.assertEqual(design["limit_ms"], 15000)
+
+        def rotate(grid):
+            return tuple("".join(column) for column in zip(*reversed(grid)))
+
+        def mirror(grid):
+            return tuple(row[::-1] for row in grid)
+
+        def distance(left, right):
+            return sum(a != b for a, b in zip("".join(left), "".join(right)))
+
+        def adjacency(grid):
+            return sum(a + b == "11" for line in (*grid, *zip(*grid))
+                       for a, b in zip(line, line[1:]))
+
+        keys = ("girar_90_horario", "espelhar_esquerda_direita")
+        positions, margins, costs, orbits = {}, Counter(), Counter(), set()
+        for position, case in enumerate(design["trials"], start=1):
+            condition = case["condition"]
+            expected = bool(condition & 4)
+            density = 2 + (condition & 1)
+            record = case["transform"]
+            reference, proposal = tuple(record["reference_grid"]), tuple(record["proposed_grid"])
+            for grid in [reference, proposal]:
+                self.assertEqual(len(grid), 5)
+                self.assertTrue(all(len(row) == 5 and set(row) <= {"0", "1"} for row in grid))
+                self.assertTrue(all(row.count("1") == density for row in (*grid, *zip(*grid))))
+            self.assertEqual(tuple(record["operations"]), keys[::-1] if condition & 2 else keys)
+            forward, inverse = ((rotate(mirror(reference)), mirror(rotate(reference)))
+                                if condition & 2 else (mirror(rotate(reference)), rotate(mirror(reference))))
+            self.assertNotEqual(forward, inverse)
+            single = [reference, rotate(reference), mirror(reference)]
+            self.assertTrue(set(single).isdisjoint({forward, inverse}))
+            self.assertEqual(case["expected"], expected)
+            self.assertEqual(proposal, forward if expected else inverse)
+            positions.setdefault(condition, []).append(position)
+            signature = tuple(distance(proposal, original) for original in single)
+            self.assertEqual(signature, tuple(distance(inverse if expected else forward, original)
+                                              for original in single))
+            costs[condition & 3, expected, (*signature, distance(forward, inverse))] += 1
+            for role, grid in enumerate((reference, proposal)):
+                margins[condition & 3, expected, role, "adjacency"] += adjacency(grid)
+                for index, cell in enumerate("".join(grid)):
+                    margins[condition & 3, expected, role, index] += int(cell)
+            symmetries = set()
+            rotated = reference
+            for _ in range(4):
+                symmetries.update({rotated, mirror(rotated)})
+                rotated = rotate(rotated)
+            self.assertEqual(len(symmetries), 8)
+            inverted = {tuple(row.translate(str.maketrans("01", "10")) for row in grid)
+                        for grid in symmetries}
+            orbits.add(min(symmetries | inverted))
+        self.assertEqual(len(orbits), 16)
+        self.assertEqual(set(positions), set(range(8)))
+        self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+        ordered = [row["condition"] for row in design["trials"]]
+        for bit in (1, 2, 4):
+            flags = [bool(condition & bit) for condition in ordered]
+            self.assertTrue(all(len({left, middle, right}) == 2
+                                for left, middle, right in zip(flags, flags[1:], flags[2:])))
+        for (group, expected, role, index), count in margins.items():
+            self.assertEqual(margins[group, not expected, role, index], count)
+        for (group, expected, signature), count in costs.items():
+            self.assertEqual(costs[group, not expected, signature], count)
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name == "contorno_embutido":
+            if name in {"contorno_embutido", "transformacao_visual"}:
                 self.assertEqual(len(trials), 16)
             elif name == "integracao_regioes_visuais":
                 self.assertEqual(len(trials), 16)

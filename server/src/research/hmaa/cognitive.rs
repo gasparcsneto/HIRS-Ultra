@@ -41,10 +41,68 @@ struct BinaryStimulus {
     preview: Vec<String>,
     contour: Option<[[u8; 4]; 5]>,
     segments: Option<Vec<[u8; 4]>>,
+    transform: Option<GridTransform>,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum GridOperation {
+    #[serde(rename = "girar_90_horario")]
+    GirarHorario,
+    EspelharEsquerdaDireita,
+}
+
+#[derive(Deserialize)]
+struct GridTransform {
+    reference_grid: [String; 5],
+    proposed_grid: [String; 5],
+    operations: [GridOperation; 2],
+}
+
+impl GridTransform {
+    fn mask(grid: &[String; 5]) -> Option<u32> {
+        grid.iter().enumerate().try_fold(0, |mask, (y, row)| {
+            if row.len() != 5 {
+                return None;
+            }
+            row.bytes()
+                .enumerate()
+                .try_fold(mask, |mask, (x, cell)| match cell {
+                    b'0' => Some(mask),
+                    b'1' => Some(mask | 1 << (5 * y + x)),
+                    _ => None,
+                })
+        })
+    }
+
+    fn apply(mask: u32, operation: GridOperation) -> u32 {
+        let mut result = 0;
+        for index in 0..25 {
+            if mask & (1 << index) == 0 {
+                continue;
+            }
+            let (x, y) = (index % 5, index / 5);
+            let (next_x, next_y) = match operation {
+                GridOperation::GirarHorario => (4 - y, x),
+                GridOperation::EspelharEsquerdaDireita => (4 - x, y),
+            };
+            result |= 1 << (5 * next_y + next_x);
+        }
+        result
+    }
+
+    fn matches(&self) -> Option<bool> {
+        let original = Self::mask(&self.reference_grid)?;
+        let proposed = Self::mask(&self.proposed_grid)?;
+        Some(self.operations.into_iter().fold(original, Self::apply) == proposed)
+    }
 }
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::TransformacaoVisual {
+            return self.transform.as_ref()?.matches();
+        }
         if kind == Kind::ContornoEmbutido {
             let contour = self.contour.as_ref()?;
             let segments = self.segments.as_ref()?;
@@ -138,6 +196,7 @@ pub enum Kind {
     ParesFiguraPalavra,
     AtribuicaoFonteExterna,
     ContornoEmbutido,
+    TransformacaoVisual,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -277,6 +336,7 @@ pub enum Block {
     ParesFiguraPalavra { trials: Vec<Detection> },
     AtribuicaoFonteExterna { trials: Vec<Detection> },
     ContornoEmbutido { trials: Vec<Detection> },
+    TransformacaoVisual { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -424,6 +484,7 @@ impl Block {
             Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
             Self::AtribuicaoFonteExterna { trials } => (trials, Kind::AtribuicaoFonteExterna),
             Self::ContornoEmbutido { trials } => (trials, Kind::ContornoEmbutido),
+            Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -727,6 +788,7 @@ impl Submission {
             | Block::ParesFiguraPalavra { .. }
             | Block::AtribuicaoFonteExterna { .. }
             | Block::ContornoEmbutido { .. }
+            | Block::TransformacaoVisual { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }

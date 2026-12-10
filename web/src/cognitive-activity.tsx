@@ -6,11 +6,18 @@ import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 
 type BinaryKind = keyof typeof binaryDesigns
 type Segment = number[]
+const gridOperations: Record<string, string> = {
+  girar_90_horario: 'Gire a grade 90 graus no sentido horário.',
+  espelhar_esquerda_direita: 'Troque esquerda e direita dentro de cada linha, como num espelho vertical.',
+}
+type GridTransform = {
+  reference_grid: string[]; proposed_grid: string[]; operations: string[]
+}
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
-    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[] }[]
+    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
@@ -130,6 +137,19 @@ function ContourBoard({ label, segments }: { label: string; segments: Segment[] 
           position: 'absolute', left: inset + spacing * x1 - 1, top: inset + spacing * y1 - 1,
           width: 2 + spacing * (x2 - x1), height: 2 + spacing * (y2 - y1), background: 'currentColor',
         }} />)}
+    </div>
+  </div>
+}
+
+function TransformationBoard({ label, rows }: { label: string; rows: string[] }) {
+  return <div>
+    <div>{label}</div>
+    <div role="img" aria-label={label} style={{
+      display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', inlineSize: 100, blockSize: 100, marginInline: 'auto',
+    }}>
+      {rows.join('').split('').map((cell, index) => <span key={index} aria-hidden="true" style={{
+        border: '1px solid currentColor', background: cell === '1' ? 'currentColor' : 'transparent',
+      }} />)}
     </div>
   </div>
 }
@@ -436,7 +456,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           {fixed.contour && fixed.segments ? <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
             <ContourBoard label="Contorno de referência" segments={fixed.contour} />
             <ContourBoard label="Malha de busca" segments={fixed.segments} />
-          </div> : kind === 'busca_visual'
+          </div> : fixed.transform ? <>
+            <ol>{fixed.transform.operations.map((operation) => <li key={operation}>{gridOperations[operation] ?? operation}</li>)}</ol>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+              <TransformationBoard label="Grade inicial" rows={fixed.transform.reference_grid} />
+              <TransformationBoard label="Grade proposta" rows={fixed.transform.proposed_grid} />
+            </div>
+          </> : kind === 'busca_visual'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>

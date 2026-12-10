@@ -504,3 +504,14 @@ ficam visíveis na mesma tela. O participante declara se a informação
 foi registrada antes, durante, reconstruída depois ou imaginada, e
 identifica origem comum quando pertinente. Cenários fictícios,
 recordações e ações relatadas mantêm suas procedências. [Ajzen (1991)](https://doi.org/10.1016/0749-5978%2891%2990020-T) · [Gollwitzer (1999)](https://doi.org/10.1037/0003-066X.54.7.493) · [Little (1983)](https://doi.org/10.1177/0013916583153002) · [Simon (1955)](https://doi.org/10.2307/1884852) · [Kunda (1990)](https://doi.org/10.1037/0033-2909.108.3.480) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O HMAA 1.22.0 acrescenta em Advanced a atividade de transformação de
+grades. O participante julga o resultado de giro e espelho na ordem
+indicada. As duas grades permanecem visíveis na mesma escala, sem quadros
+intermediários. As 16 tentativas cruzam ordem, presença do resultado
+correto e densidade. A proposta incorreta corresponde à ordem invertida.
+O servidor deriva a resposta por geometria e separa erro e omissão. A
+conferência inclui margens por posição e distância aos resultados de
+aplicar cada operação isoladamente. As escolhas descrevem o material
+e a execução. A atividade admite estratégias diferentes e o tempo é
+registrado pelo navegador. [McGrew (2014), p. 36](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

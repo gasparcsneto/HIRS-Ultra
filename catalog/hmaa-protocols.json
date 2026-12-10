@@ -1,5 +1,5 @@
 {
-  "version": "1.21.0",
+  "version": "1.22.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -8980,6 +8980,36 @@
               "observable": "Procedência, distinções do relato e recusa possível"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "transformacao_visual",
+      "title": "Julgar o resultado de duas transformações",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Use a grade inicial e faça mentalmente as duas operações na ordem indicada. Compare o resultado com a grade proposta, que permanece visível na mesma escala. Se não responder no tempo, a tentativa fica como omissão.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "hirs54-configuracao-prevista-apos-transformacoes",
+        "purpose": "Descrever escolhas sobre o resultado composto de giro e espelho em grades autorais.",
+        "completion": "Guardar as 16 tentativas com operação, condição, resposta, erro ou omissão e as marcas da interface. A confiança é opcional após uma resposta.",
+        "limitation": "A série tem ordem fixa. A pessoa pode usar pontos de referência ou simplificações. Visão, atenção, material, tamanho da tela e estratégia podem influir. A tarefa descreve decisões situadas e marcas da interface.",
+        "consent": "Autorizo guardar nesta instalação cifrada minhas respostas, omissões, confiança opcional, contexto e marcas da interface desta tarefa visual. Posso interromper ou excluir.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "As grades são autorais. O servidor aplica giro e espelho na ordem indicada. Nas propostas incorretas, o resultado corresponde à ordem invertida.",
+          "steps": [],
+          "experiment": "transformacao_visual"
         }
       }
     }

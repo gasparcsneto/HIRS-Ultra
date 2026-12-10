@@ -623,3 +623,9 @@ aprovação e pressão social preservam formulações separadas. Os
 registros de projeto distinguem a previsão de um passo de sua execução
 posterior, com janela e origem declaradas. A versão e o contexto da
 atividade são preservados no registro local. [HMAA](hmaa.md)
+
+O HMAA 1.22.0 liga um experimento autoral ao indicador vigente de
+configuração prevista após transformações. A comparação usa duas grades
+da mesma escala e propostas da ordem correta ou da ordem invertida.
+O desenho e as regras geométricas são versionados. As escolhas,
+omissões e condições descrevem a execução autorizada. [HMAA](hmaa.md)

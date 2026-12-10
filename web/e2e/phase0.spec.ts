@@ -1718,6 +1718,45 @@ test('mantém o contorno e a malha à mesma escala e retoma em largura de 320 px
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('mostra as operações na ordem e as duas grades na mesma escala a 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gv&protocolo=transformacao_visual&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Julgar o resultado de duas transformações/ }).click()
+  const task = page.getByRole('group', { name: 'Transformação da grade' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(task.locator('ol li')).toHaveText([
+    'Gire a grade 90 graus no sentido horário.',
+    'Troque esquerda e direita dentro de cada linha, como num espelho vertical.',
+  ])
+  const initial = task.getByRole('img', { name: 'Grade inicial' })
+  const proposal = task.getByRole('img', { name: 'Grade proposta' })
+  await expect(initial.locator('span')).toHaveCount(25)
+  await expect(proposal.locator('span')).toHaveCount(25)
+  await expect(initial).toBeVisible()
+  await expect(proposal).toBeVisible()
+  expect((await initial.boundingBox())?.width).toBe((await proposal.boundingBox())?.width)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await task.getByRole('button', { name: 'Não corresponde', exact: true }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)
