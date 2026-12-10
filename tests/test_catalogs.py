@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 182)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 148)
+        self.assertEqual(len({row["id"] for row in protocols}), 187)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 153)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 61, 3: 59, 4: 27, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 63, 3: 62, 4: 27, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -205,7 +205,20 @@ class CatalogTest(unittest.TestCase):
             "hirs43-informacao-potencialmente-enganosa-cenario",
             "hirs28-evento-valencia", "hirs34-variacoes-regras-estaveis",
             "hirs35-elementos-interpretacao-obra", "hirs34-reenquadramento-humor-relatado",
+            "hirs44-surpresa-apos-expectativa-contrariada", "hirs44-desejo-de-saber-ante-lacuna",
+            "hirs44-confusao-ante-informacao-contraditoria", "hirs47-frustracao-relatada-ante-impasse",
+            "hirs47-deleite-relatado-pela-explicacao",
         })
+        epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
+        self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
+            "relatar_surpresa_apos_expectativa": 3,
+            "relatar_curiosidade_antes_da_resposta": 2,
+            "descrever_confusao_ante_contradicao": 3,
+            "registrar_frustracao_no_impasse": 3,
+            "registrar_deleite_apos_esclarecimento": 2,
+        })
+        self.assertTrue(all(item["method"] == "reflexao" for item in epistemic))
+        self.assertEqual(len({item["protocol"]["atlas_node"] for item in epistemic}), len(epistemic))
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

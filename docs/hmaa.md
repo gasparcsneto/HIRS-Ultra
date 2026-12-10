@@ -427,3 +427,13 @@ com datas próprias, alternativas sob regras fixas, interpretação
 ancorada em um elemento percebido e releitura humorada relatada. Cada
 atividade tem um consentimento e uma ligação próprios com o Atlas.
 As transições conservam sua classificação como contexto.
+
+O HMAA 1.16.0 inclui cinco roteiros de autorreflexão sobre emoções
+epistêmicas, cada um com consentimento, registro e vínculo próprios.
+Surpresa, confusão e frustração diante de impasse estão no nível Advanced.
+Curiosidade antes da resposta e deleite pelo esclarecimento percebido estão
+no Standard. Os roteiros separam expectativa prévia, contradição percebida,
+tentativa de esclarecimento e reação relatada conforme a janela aplicável.
+Preserve indicação de origem comum quando vários registros vierem da mesma
+ocasião. As atividades descrevem relatos situados e preservam a possibilidade
+de recusa, omissão e exclusão. [Pekrun (2024)](https://doi.org/10.1007/s10648-024-09909-7)

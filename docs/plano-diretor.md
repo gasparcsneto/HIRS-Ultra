@@ -526,3 +526,9 @@ registros distinguem valoração de atributos ou ações, experiência afetiva
 relatada e comportamento observável. O recorte epistêmico registra
 separadamente impasse informacional e esclarecimento percebido.
 [Confiabilidade multimétodo](confiabilidade-multimetodo.md)
+
+O HMAA 1.16.0 acrescenta cinco protocolos originais para indicadores
+epistêmicos vigentes. Cada roteiro exige seu vínculo e consentimento próprios.
+A janela e a procedência permitem distinguir surpresa, curiosidade,
+confusão, impasse com frustração e deleite pelo esclarecimento percebido.
+[Atividades autorizadas](hmaa.md)

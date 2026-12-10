@@ -2073,6 +2073,201 @@
           "observable": "Interpretação posterior e incerteza sobre sequência"
         }
       ]
+    },
+    {
+      "id": "relatar_surpresa_apos_expectativa",
+      "title": "Relatar surpresa após uma expectativa contrariada",
+      "instruction": "Escolha uma ocasião cotidiana de busca de informação que seja confortável lembrar. Registre o que esperava, o que encontrou e sua reação em momentos separados.",
+      "purpose": "Descrever surpresa relatada em relação a uma expectativa anterior e a informação percebida depois.",
+      "completion": "Distinguir a expectativa, sua origem, o que ocorreu depois e a emoção declarada quando disponível. A falta de registro anterior pode ser indicada.",
+      "limitation": "A reconstrução posterior conserva sua origem retrospectiva. O relato descreve uma ocasião e não confirma a existência anterior da expectativa ou a intensidade da emoção.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre expectativa, informação encontrada e eventual surpresa. Posso omitir, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "pekrun-emocoes-epistemicas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registrar_preparo_e_troca",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-epistemica-surpresa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs44-surpresa-apos-expectativa-contrariada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que informação esperava encontrar? Indique se sua expectativa estava anotada, foi lembrada depois ou ficou indeterminada.",
+          "observable": "Expectativa com origem e ausência"
+        },
+        {
+          "prompt": "O que encontrou e em que aspecto lhe pareceu diferente do que esperava? Registre se a comparação não pôde ser feita.",
+          "observable": "Informação e diferença percebida"
+        },
+        {
+          "prompt": "Sentiu surpresa, outra reação ou ficou incerto? Separe a reação da informação e marque a recusa, se preferir.",
+          "observable": "Emoção relatada e limite"
+        }
+      ]
+    },
+    {
+      "id": "relatar_curiosidade_antes_da_resposta",
+      "title": "Relatar o desejo de saber antes de encontrar uma resposta",
+      "instruction": "Escolha uma pergunta cotidiana que deseja esclarecer, sem procurar uma resposta só para preencher o roteiro. Você pode descrever uma lembrança identificada e indicar quando a anotou.",
+      "purpose": "Descrever o que a pessoa queria saber enquanto uma lacuna era percebida.",
+      "completion": "Indicar a pergunta, a informação desejada e quando registrou o desejo em relação à resposta ou à persistência da dúvida.",
+      "limitation": "Desejo relatado difere de busca efetivamente iniciada, esforço e habilidade. Registros retrospectivos e contemporâneos conservam origens distintas.",
+      "consent": "Autorizo guardar no laboratório cifrado minha pergunta voluntária e o relato do que eu queria saber antes da resposta. Posso omitir, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "pekrun-emocoes-epistemicas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "situar_uma_duvida_de_leitura",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-epistemica-curiosidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs44-desejo-de-saber-ante-lacuna",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual pergunta ainda estava aberta e o que faltava compreender?",
+          "observable": "Pergunta e lacuna percebida"
+        },
+        {
+          "prompt": "O que desejava saber naquela etapa? Se faltou vontade ou o relato ficou incerto, registre isso nas suas palavras.",
+          "observable": "Informação desejada ou ausência relatada"
+        },
+        {
+          "prompt": "Você anotou isso antes de encontrar uma resposta ou está lembrando depois? Se a janela não se aplica, indique. Compartilhe só o que desejar.",
+          "observable": "Janela, origem e opção de recusa"
+        }
+      ]
+    },
+    {
+      "id": "descrever_confusao_ante_contradicao",
+      "title": "Descrever confusão diante de informações percebidas como contraditórias",
+      "instruction": "Escolha uma situação leve em que duas informações sobre o mesmo assunto pareceram difíceis de conciliar. Resuma-as em palavras próprias. Omita dados de terceiros.",
+      "purpose": "Registrar dificuldade de compreensão acompanhada de uma contradição percebida na ocasião.",
+      "completion": "Identificar as informações, a incompatibilidade que parecia existir e o que não foi possível compreender, com espaço para ausência ou recusa.",
+      "limitation": "A contradição e a dificuldade são percebidas. A atividade não verifica discrepância factual, erro de fonte ou capacidade cognitiva.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre informações que me pareceram contraditórias e minha dificuldade de compreendê-las. Posso omitir, parar ou excluir.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "pekrun-emocoes-epistemicas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-epistemica-confusao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs44-confusao-ante-informacao-contraditoria",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Quais informações comparou e em que ocasião? Use uma descrição genérica.",
+          "observable": "Informações comparadas e contexto"
+        },
+        {
+          "prompt": "Por que pareceram difíceis de conciliar? Distinga uma incompatibilidade que percebeu de um trecho de informação que simplesmente faltava.",
+          "observable": "Incompatibilidade percebida e lacuna"
+        },
+        {
+          "prompt": "O que você não compreendeu naquele momento? Pode registrar que não houve confusão, que não se lembra ou que prefere omitir.",
+          "observable": "Dificuldade relatada e ausência"
+        }
+      ]
+    },
+    {
+      "id": "registrar_frustracao_no_impasse",
+      "title": "Registrar frustração diante de um impasse informacional",
+      "instruction": "Escolha uma dúvida leve que você tenha tentado esclarecer. Limite o registro à etapa anterior à eventual solução. Não repita uma tarefa frustrante para criar um episódio.",
+      "purpose": "Descrever a frustração relatada diante de uma tentativa de esclarecimento que permaneceu sem resolução percebida.",
+      "completion": "Descrever a dúvida importante para a ocasião, uma tentativa de esclarecimento e se havia impasse ou frustração antes da eventual solução.",
+      "limitation": "O relato preserva falta de resolução percebida, confusão e frustração geral com a atividade como descrições distintas. Uma ocasião compartilhada mantém procedência comum.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre uma dúvida, uma tentativa de esclarecimento e eventual frustração. Posso omitir, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "pekrun-emocoes-epistemicas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-epistemica-frustracao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs47-frustracao-relatada-ante-impasse",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual dúvida ou discrepância queria esclarecer e por que importava naquela ocasião? Omita temas sensíveis.",
+          "observable": "Objeto do impasse e importância atribuída"
+        },
+        {
+          "prompt": "Qual tentativa de esclarecimento fez? O que ainda parecia sem resolução antes de encerrar ou encontrar uma resposta?",
+          "observable": "Tentativa e persistência percebida na janela"
+        },
+        {
+          "prompt": "Houve frustração com essa falta de esclarecimento, confusão, outra reação ou nenhuma? Indique incerteza ou a opção de não responder quando desejar.",
+          "observable": "Emoção associada ao impasse e limites"
+        }
+      ]
+    },
+    {
+      "id": "registrar_deleite_apos_esclarecimento",
+      "title": "Registrar deleite após um esclarecimento percebido",
+      "instruction": "Escolha uma dúvida cotidiana que lhe pareceu esclarecida. Registre em palavras próprias o que passou a fazer sentido e como reagiu, preservando a pergunta anterior quando estiver disponível.",
+      "purpose": "Descrever prazer relatado pelo entendimento de uma informação anteriormente difícil de conciliar.",
+      "completion": "Distinguir a dúvida anterior, a explicação que passou a fazer sentido e a emoção atribuída a esse esclarecimento. Marcar como ausente a pergunta anterior quando indisponível.",
+      "limitation": "Entendimento percebido e veracidade exigem evidências diferentes. Satisfação por encerrar uma tarefa também tem objeto distinto.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário de esclarecimento percebido e de eventual prazer associado. Posso omitir, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "pekrun-emocoes-epistemicas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-epistemica-deleite",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs47-deleite-relatado-pela-explicacao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual era a pergunta ou incompatibilidade percebida? Indique se foi anotada antes, lembrada ou ficou ausente.",
+          "observable": "Pergunta anterior e procedência"
+        },
+        {
+          "prompt": "O que passou a fazer sentido e em que ocasião? Registre a sua interpretação sem reproduzir a fonte.",
+          "observable": "Esclarecimento percebido e janela"
+        },
+        {
+          "prompt": "Qual foi a reação ao esclarecimento em si? Diferencie a reação de eventual satisfação por terminar. Pode indicar ausência, incerteza ou recusa.",
+          "observable": "Emoção vinculada ao entendimento e limite"
+        }
+      ]
     }
   ]
 }
