@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 187)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 153)
+        self.assertEqual(len({row["id"] for row in protocols}), 193)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 159)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 63, 3: 62, 4: 27, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 65, 4: 27, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -208,6 +208,10 @@ class CatalogTest(unittest.TestCase):
             "hirs44-surpresa-apos-expectativa-contrariada", "hirs44-desejo-de-saber-ante-lacuna",
             "hirs44-confusao-ante-informacao-contraditoria", "hirs47-frustracao-relatada-ante-impasse",
             "hirs47-deleite-relatado-pela-explicacao",
+            "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+            "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+            "hirs46-reciprocidade-relatada-em-ocasiao", "hirs35-resposta-perspectiva-divergente",
+            "hirs35-motivo-solidario-pertenca", "hirs46-integridade-atribuida-a-fonte-apos-correcao",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -219,6 +223,16 @@ class CatalogTest(unittest.TestCase):
         })
         self.assertTrue(all(item["method"] == "reflexao" for item in epistemic))
         self.assertEqual(len({item["protocol"]["atlas_node"] for item in epistemic}), len(epistemic))
+        situated = {
+            "registrar_plano_cognitivo_antes_da_tarefa": (3, "reflexao"),
+            "registrar_avaliacao_cognitiva_apos_tarefa": (3, "reflexao"),
+            "relatar_reciprocidade_em_ocasiao": (2, "reflexao"),
+            "observar_resposta_a_perspectiva_divergente": (2, "observacao"),
+            "relatar_disposicao_solidaria_em_grupo": (2, "reflexao"),
+            "julgar_integridade_de_fonte_ficticia": (3, "reflexao"),
+        }
+        self.assertEqual({item["id"]: (item["level"], item["method"]) for item in generated
+                          if item["id"] in situated}, situated)
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

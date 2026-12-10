@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -7883,6 +7883,276 @@
               "id": "qualificar",
               "prompt": "Qual foi a reação ao esclarecimento em si? Diferencie a reação de eventual satisfação por terminar. Pode indicar ausência, incerteza ou recusa.",
               "observable": "Emoção vinculada ao entendimento e limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_plano_cognitivo_antes_da_tarefa",
+      "title": "Registrar a estratégia e os recursos antes de uma tarefa",
+      "instruction": "Escolha uma tarefa própria curta que seja confortável planejar. Sempre que possível, anote a estratégia e o recurso antes de começar. Identifique como retrospectivo o plano reconstruído depois.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever estratégia e recursos previstos para uma tarefa, com a origem temporal do plano.",
+        "completion": "Nomear a tarefa de modo geral, indicar a estratégia, o recurso previsto e quando o plano foi registrado. Admitir plano ausente, incerto ou omitido.",
+        "limitation": "Intenção documentada, lembrança e execução têm procedências distintas. Se a mesma tarefa alimentar outro roteiro, indique a origem comum.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da tarefa, da estratégia e dos recursos que planejei. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_o_que_esta_sob_controle, edição 1.0.0. Indicador hirs45-estrategia-e-recursos-planejados-antes-da-tarefa, revisão 1. Fonte schraw-moshman-teorias-metacognitivas-1995. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tarefa pretende realizar e quando pretende começar? Se já a realizou, indique quando decidiu escrever sobre o plano.",
+              "observable": "Tarefa e momento do registro"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que estratégia e quais recursos pretendia usar? Indique se esses elementos estavam definidos, ausentes ou ficaram incertos.",
+              "observable": "Estratégia e recurso previstos"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O plano foi anotado antes ou reconstruído depois? Indique se também usou essa ocasião em outro roteiro, sem copiar registros.",
+              "observable": "Origem temporal e eventual origem comum"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_avaliacao_cognitiva_apos_tarefa",
+      "title": "Avaliar o produto e o processo depois de uma tarefa",
+      "instruction": "Escolha uma tarefa própria já concluída. Antes de uma eventual revisão, anote um critério para examinar o produto e descreva uma etapa do processo que ajude a explicar sua avaliação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a avaliação retrospectiva do que foi produzido e de como a tarefa foi executada.",
+        "completion": "Identificar o produto em termos gerais, o critério adotado, a etapa examinada e quando ocorreu a avaliação. Se houve correção depois, indique esse momento separadamente.",
+        "limitation": "O critério é declarado pela pessoa. Um relato após correção conserva sua origem retrospectiva e pode compartilhar a mesma ocasião do plano anterior.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário do que produzi, do critério adotado e da avaliação que fiz do processo. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs45-avaliacao-de-produto-e-processo-apos-tarefa, revisão 1. Fonte schraw-moshman-teorias-metacognitivas-1995. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que produziu, qual critério usou para apreciar o resultado e o que pôde observar?",
+              "observable": "Produto, critério e referência observada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que etapa do processo examinou e que limite viu na avaliação? Pode indicar que faltou informação.",
+              "observable": "Etapa comentada e limite declarado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A avaliação ocorreu antes de revisar? Marque correção posterior ou origem comum com um plano, se houver. Você pode omitir detalhes.",
+              "observable": "Janela, eventual correção e origem comum"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_reciprocidade_em_ocasiao",
+      "title": "Relatar as contribuições percebidas em uma troca cotidiana",
+      "instruction": "Escolha uma troca cotidiana confortável de lembrar, como ajuda numa tarefa simples. Descreva sua contribuição e a resposta percebida separadamente, sem nomes, mensagens ou dados de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ryff-bem-estar-eudaimonico",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever reciprocidade percebida ao situar a contribuição própria e o retorno percebido numa ocasião.",
+        "completion": "Descrever situação em termos gerais, a contribuição própria e eventual resposta percebida, indicando ausência, incerteza ou recusa quando aplicável.",
+        "limitation": "Os dois campos compartilham a origem do relato. A descrição situada não estabelece intenção alheia, qualidade do vínculo ou reciprocidade em outras ocasiões.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de uma contribuição própria e de eventual retorno percebido em uma troca. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs46-reciprocidade-relatada-em-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs46-reciprocidade-relatada-em-ocasiao, revisão 1. Fonte ryff-bem-estar-revisao-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de troca foi essa e você a registra agora ou em recordação posterior?",
+              "observable": "Ocasião e origem temporal"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que fez, ofereceu ou deixou de oferecer? Descreva só a sua contribuição observável ou relatada.",
+              "observable": "Contribuição própria e eventual ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como percebeu a resposta à troca? Diferencie observação, interpretação e falta de informação. Pode omitir qualquer detalhe.",
+              "observable": "Resposta percebida e limites"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "observar_resposta_a_perspectiva_divergente",
+      "title": "Observar a própria resposta a uma perspectiva divergente",
+      "instruction": "Se houver um contato voluntário com uma perspectiva divergente em um assunto leve, descreva o que você fez. Não provoque discussão, não registre a fala alheia e omita informações identificáveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "sses-abertura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a resposta própria observável em um contato cotidiano com uma perspectiva divergente.",
+        "completion": "Descrever contexto genérico, resposta própria, diferença entre convivência e concordância e eventual ausência de informação.",
+        "limitation": "A descrição registra ação em contexto. Não classifica valores, avalia terceiros nem estima um traço de tolerância.",
+        "consent": "Autorizo guardar no laboratório cifrado minha observação voluntária da própria ação em uma situação leve de divergência. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs35-resposta-perspectiva-divergente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de alternativas_em_estudo, edição 1.0.0. Indicador hirs35-resposta-perspectiva-divergente, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que contexto geral houve contato com outra perspectiva? Não identifique pessoas. Se a ocasião não se aplica, registre isso.",
+              "observable": "Contexto e pertinência da ocasião"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação própria pôde observar, como dar tempo para escutar ou encerrar a conversa? Se nada ocorreu, indique.",
+              "observable": "Ação própria ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que fez para conviver com a diferença e houve concordância? Pode indicar que uma dessas perguntas ficou sem resposta.",
+              "observable": "Convivência, concordância ou incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_disposicao_solidaria_em_grupo",
+      "title": "Relatar uma disposição de contribuir por pertencer a um grupo",
+      "instruction": "Escolha uma atividade coletiva comum de baixo risco, como um grupo de lazer. Em termos genéricos, descreva se pertencer ao grupo estava ligado à sua disposição de contribuir. Evite nomear grupos ou pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "identificacao-grupal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a ligação que a pessoa estabelece entre pertença e disposição solidária numa situação.",
+        "completion": "Identificar situação genérica, motivo atribuído à pertença e disposição ou ação própria, distinguindo esses registros.",
+        "limitation": "Pertença, intenção, contribuição realizada e reciprocidade são informações distintas. O relato não demonstra uma disposição estável de solidariedade.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de um motivo ligado à pertença e da disposição que descrevi. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs35-motivo-solidario-pertenca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de situar_uma_duvida_de_leitura, edição 1.0.0. Indicador hirs35-motivo-solidario-pertenca, revisão 1. Fonte leach-identificacao-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual situação coletiva escolheu? Use uma categoria ampla e indique o que significava pertencer ao grupo naquela situação.",
+              "observable": "Situação coletiva e sentido de pertença"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quis contribuir de alguma forma por fazer parte do grupo? Pode indicar outro motivo, ausência ou incerteza.",
+              "observable": "Motivo declarado e disposição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que se dispôs a fazer e o que chegou a fazer, se algo? Separe esses momentos e omita detalhes que não queira guardar.",
+              "observable": "Disposição e ação realizada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "julgar_integridade_de_fonte_ficticia",
+      "title": "Justificar uma impressão de integridade após correção",
+      "instruction": "Imagine um boletim fictício que anunciou uma oficina às 14h. Depois de receber o horário oficial do evento fictício, o boletim publicou uma correção para 15h e manteve o aviso acessível. Descreva sua impressão dessa forma de corrigir, se houver.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "confianca-epistemica",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o julgamento de integridade atribuído a uma fonte fictícia após uma correção explícita e o elemento que o sustenta.",
+        "completion": "Distinguir informação inicial, correção, impressão atribuída, justificativa e eventual insuficiência de evidência.",
+        "limitation": "A impressão situa o julgamento no cenário. A disponibilidade da correção não comprova intenção, perícia ou veracidade de outras informações.",
+        "consent": "Autorizo guardar no laboratório cifrado meu julgamento voluntário da forma como uma fonte fictícia publicou uma correção. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_preparo_e_troca, edição 1.0.0. Indicador hirs46-integridade-atribuida-a-fonte-apos-correcao, revisão 1. Fonte hendriks-meti-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual informação apareceu primeiro e qual mudança foi publicada depois?",
+              "observable": "Informação inicial e correção"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que aspecto da comunicação sustenta uma impressão de honestidade ou coerência, se alguma?",
+              "observable": "Impressão atribuída e justificativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação ajudaria a revisar sua impressão? Pode dizer que a evidência é insuficiente ou preferir não julgar.",
+              "observable": "Limite da evidência e opção de recusa"
             }
           ]
         }

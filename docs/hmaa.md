@@ -437,3 +437,12 @@ tentativa de esclarecimento e reação relatada conforme a janela aplicável.
 Preserve indicação de origem comum quando vários registros vierem da mesma
 ocasião. As atividades descrevem relatos situados e preservam a possibilidade
 de recusa, omissão e exclusão. [Pekrun (2024)](https://doi.org/10.1007/s10648-024-09909-7)
+
+O HMAA 1.17.0 oferece seis roteiros com vínculos distintos. Em Advanced,
+o planejamento cognitivo é registrado antes da tarefa e a avaliação do
+produto e do processo depois dela. Um cenário fictício registra a impressão
+sobre como uma fonte comunicou uma correção. Em Standard, os roteiros
+situam a reciprocidade percebida, observam a resposta própria a divergência
+e registram a disposição de contribuir ligada à pertença a um grupo.
+A procedência permanece comum quando dois registros vêm da mesma ocasião.
+O participante pode indicar ausência, incerteza ou recusa em cada roteiro.

@@ -532,3 +532,10 @@ epistêmicos vigentes. Cada roteiro exige seu vínculo e consentimento próprios
 A janela e a procedência permitem distinguir surpresa, curiosidade,
 confusão, impasse com frustração e deleite pelo esclarecimento percebido.
 [Atividades autorizadas](hmaa.md)
+
+O HMAA 1.17.0 incorpora seis protocolos originais em cinco macrodomínios.
+As operações tratam de planejamento cognitivo, avaliação posterior,
+reciprocidade percebida, resposta a perspectivas divergentes, disposição
+solidária e integridade atribuída a uma fonte fictícia. Cada roteiro usa
+um indicador vigente, consentimento próprio e limites de interpretação.
+[Atividades autorizadas](hmaa.md)

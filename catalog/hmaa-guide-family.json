@@ -2268,6 +2268,240 @@
           "observable": "Emoção vinculada ao entendimento e limite"
         }
       ]
+    },
+    {
+      "id": "registrar_plano_cognitivo_antes_da_tarefa",
+      "title": "Registrar a estratégia e os recursos antes de uma tarefa",
+      "method": "reflexao",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "instruction": "Escolha uma tarefa própria curta que seja confortável planejar. Sempre que possível, anote a estratégia e o recurso antes de começar. Identifique como retrospectivo o plano reconstruído depois.",
+      "purpose": "Descrever estratégia e recursos previstos para uma tarefa, com a origem temporal do plano.",
+      "completion": "Nomear a tarefa de modo geral, indicar a estratégia, o recurso previsto e quando o plano foi registrado. Admitir plano ausente, incerto ou omitido.",
+      "limitation": "Intenção documentada, lembrança e execução têm procedências distintas. Se a mesma tarefa alimentar outro roteiro, indique a origem comum.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da tarefa, da estratégia e dos recursos que planejei. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que tarefa pretende realizar e quando pretende começar? Se já a realizou, indique quando decidiu escrever sobre o plano.",
+          "observable": "Tarefa e momento do registro"
+        },
+        {
+          "prompt": "Que estratégia e quais recursos pretendia usar? Indique se esses elementos estavam definidos, ausentes ou ficaram incertos.",
+          "observable": "Estratégia e recurso previstos"
+        },
+        {
+          "prompt": "O plano foi anotado antes ou reconstruído depois? Indique se também usou essa ocasião em outro roteiro, sem copiar registros.",
+          "observable": "Origem temporal e eventual origem comum"
+        }
+      ]
+    },
+    {
+      "id": "registrar_avaliacao_cognitiva_apos_tarefa",
+      "title": "Avaliar o produto e o processo depois de uma tarefa",
+      "method": "reflexao",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "instruction": "Escolha uma tarefa própria já concluída. Antes de uma eventual revisão, anote um critério para examinar o produto e descreva uma etapa do processo que ajude a explicar sua avaliação.",
+      "purpose": "Descrever a avaliação retrospectiva do que foi produzido e de como a tarefa foi executada.",
+      "completion": "Identificar o produto em termos gerais, o critério adotado, a etapa examinada e quando ocorreu a avaliação. Se houve correção depois, indique esse momento separadamente.",
+      "limitation": "O critério é declarado pela pessoa. Um relato após correção conserva sua origem retrospectiva e pode compartilhar a mesma ocasião do plano anterior.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário do que produzi, do critério adotado e da avaliação que fiz do processo. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "O que produziu, qual critério usou para apreciar o resultado e o que pôde observar?",
+          "observable": "Produto, critério e referência observada"
+        },
+        {
+          "prompt": "Que etapa do processo examinou e que limite viu na avaliação? Pode indicar que faltou informação.",
+          "observable": "Etapa comentada e limite declarado"
+        },
+        {
+          "prompt": "A avaliação ocorreu antes de revisar? Marque correção posterior ou origem comum com um plano, se houver. Você pode omitir detalhes.",
+          "observable": "Janela, eventual correção e origem comum"
+        }
+      ]
+    },
+    {
+      "id": "relatar_reciprocidade_em_ocasiao",
+      "title": "Relatar as contribuições percebidas em uma troca cotidiana",
+      "method": "reflexao",
+      "scope": "ryff-bem-estar-eudaimonico",
+      "source": "ryff-bem-estar-revisao-2014",
+      "instruction": "Escolha uma troca cotidiana confortável de lembrar, como ajuda numa tarefa simples. Descreva sua contribuição e a resposta percebida separadamente, sem nomes, mensagens ou dados de terceiros.",
+      "purpose": "Descrever reciprocidade percebida ao situar a contribuição própria e o retorno percebido numa ocasião.",
+      "completion": "Descrever situação em termos gerais, a contribuição própria e eventual resposta percebida, indicando ausência, incerteza ou recusa quando aplicável.",
+      "limitation": "Os dois campos compartilham a origem do relato. A descrição situada não estabelece intenção alheia, qualidade do vínculo ou reciprocidade em outras ocasiões.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de uma contribuição própria e de eventual retorno percebido em uma troca. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "ryff-relacoes-positivas",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs46-reciprocidade-relatada-em-ocasiao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que tipo de troca foi essa e você a registra agora ou em recordação posterior?",
+          "observable": "Ocasião e origem temporal"
+        },
+        {
+          "prompt": "O que fez, ofereceu ou deixou de oferecer? Descreva só a sua contribuição observável ou relatada.",
+          "observable": "Contribuição própria e eventual ausência"
+        },
+        {
+          "prompt": "Como percebeu a resposta à troca? Diferencie observação, interpretação e falta de informação. Pode omitir qualquer detalhe.",
+          "observable": "Resposta percebida e limites"
+        }
+      ]
+    },
+    {
+      "id": "observar_resposta_a_perspectiva_divergente",
+      "title": "Observar a própria resposta a uma perspectiva divergente",
+      "method": "observacao",
+      "scope": "sses-abertura",
+      "source": "ocde-sses-2023",
+      "instruction": "Se houver um contato voluntário com uma perspectiva divergente em um assunto leve, descreva o que você fez. Não provoque discussão, não registre a fala alheia e omita informações identificáveis.",
+      "purpose": "Registrar a resposta própria observável em um contato cotidiano com uma perspectiva divergente.",
+      "completion": "Descrever contexto genérico, resposta própria, diferença entre convivência e concordância e eventual ausência de informação.",
+      "limitation": "A descrição registra ação em contexto. Não classifica valores, avalia terceiros nem estima um traço de tolerância.",
+      "consent": "Autorizo guardar no laboratório cifrado minha observação voluntária da própria ação em uma situação leve de divergência. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "sses-tolerancia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs35-resposta-perspectiva-divergente",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que contexto geral houve contato com outra perspectiva? Não identifique pessoas. Se a ocasião não se aplica, registre isso.",
+          "observable": "Contexto e pertinência da ocasião"
+        },
+        {
+          "prompt": "Que ação própria pôde observar, como dar tempo para escutar ou encerrar a conversa? Se nada ocorreu, indique.",
+          "observable": "Ação própria ou ausência"
+        },
+        {
+          "prompt": "O que fez para conviver com a diferença e houve concordância? Pode indicar que uma dessas perguntas ficou sem resposta.",
+          "observable": "Convivência, concordância ou incerteza"
+        }
+      ]
+    },
+    {
+      "id": "relatar_disposicao_solidaria_em_grupo",
+      "title": "Relatar uma disposição de contribuir por pertencer a um grupo",
+      "method": "reflexao",
+      "scope": "identificacao-grupal",
+      "source": "leach-identificacao-2008",
+      "instruction": "Escolha uma atividade coletiva comum de baixo risco, como um grupo de lazer. Em termos genéricos, descreva se pertencer ao grupo estava ligado à sua disposição de contribuir. Evite nomear grupos ou pessoas.",
+      "purpose": "Descrever a ligação que a pessoa estabelece entre pertença e disposição solidária numa situação.",
+      "completion": "Identificar situação genérica, motivo atribuído à pertença e disposição ou ação própria, distinguindo esses registros.",
+      "limitation": "Pertença, intenção, contribuição realizada e reciprocidade são informações distintas. O relato não demonstra uma disposição estável de solidariedade.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de um motivo ligado à pertença e da disposição que descrevi. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "situar_uma_duvida_de_leitura",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "grupo-solidariedade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs35-motivo-solidario-pertenca",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual situação coletiva escolheu? Use uma categoria ampla e indique o que significava pertencer ao grupo naquela situação.",
+          "observable": "Situação coletiva e sentido de pertença"
+        },
+        {
+          "prompt": "Quis contribuir de alguma forma por fazer parte do grupo? Pode indicar outro motivo, ausência ou incerteza.",
+          "observable": "Motivo declarado e disposição"
+        },
+        {
+          "prompt": "O que se dispôs a fazer e o que chegou a fazer, se algo? Separe esses momentos e omita detalhes que não queira guardar.",
+          "observable": "Disposição e ação realizada"
+        }
+      ]
+    },
+    {
+      "id": "julgar_integridade_de_fonte_ficticia",
+      "title": "Justificar uma impressão de integridade após correção",
+      "method": "reflexao",
+      "scope": "confianca-epistemica",
+      "source": "hendriks-meti-2015",
+      "instruction": "Imagine um boletim fictício que anunciou uma oficina às 14h. Depois de receber o horário oficial do evento fictício, o boletim publicou uma correção para 15h e manteve o aviso acessível. Descreva sua impressão dessa forma de corrigir, se houver.",
+      "purpose": "Registrar o julgamento de integridade atribuído a uma fonte fictícia após uma correção explícita e o elemento que o sustenta.",
+      "completion": "Distinguir informação inicial, correção, impressão atribuída, justificativa e eventual insuficiência de evidência.",
+      "limitation": "A impressão situa o julgamento no cenário. A disponibilidade da correção não comprova intenção, perícia ou veracidade de outras informações.",
+      "consent": "Autorizo guardar no laboratório cifrado meu julgamento voluntário da forma como uma fonte fictícia publicou uma correção. Posso omitir, parar ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registrar_preparo_e_troca",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "meti-integridade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual informação apareceu primeiro e qual mudança foi publicada depois?",
+          "observable": "Informação inicial e correção"
+        },
+        {
+          "prompt": "Que aspecto da comunicação sustenta uma impressão de honestidade ou coerência, se alguma?",
+          "observable": "Impressão atribuída e justificativa"
+        },
+        {
+          "prompt": "Que informação ajudaria a revisar sua impressão? Pode dizer que a evidência é insuficiente ou preferir não julgar.",
+          "observable": "Limite da evidência e opção de recusa"
+        }
+      ]
     }
   ]
 }
