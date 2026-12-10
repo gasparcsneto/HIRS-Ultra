@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.53.0",
+  "ontology_release": "0.54.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1490,6 +1490,14 @@
     "hirs52-ajuste-percebido-a-mudanca-de-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs52-imagem-comum-preferida-em-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs53-identificacao-de-contorno-em-malha": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "hirs54-associacoes-distintas-para-conceito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-configuracao-prevista-apos-transformacoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-formulacoes-da-mesma-mensagem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-identidade-atribuida-a-imagem-incompleta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-julgamento-de-igualdade-com-contexto-visual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-trajeto-seguido-em-campo-de-linhas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs54-unidades-de-sentido-lembradas-apos-narrativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

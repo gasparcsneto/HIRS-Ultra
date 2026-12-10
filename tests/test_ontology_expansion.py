@@ -647,6 +647,42 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(edge["to"], {"id": "chc21-gv-cf", "version": 1})
         self.assertEqual(edge["source_ids"], ["mcgrew-chc-codebook-2014"])
         self.assertTrue(guides["indicators"][node["id"]]["limitation"].strip())
+        chc = review.load(catalog / "ontology-chc-perception-memory-fluency-batch.json")
+        chc_release = self.atlas_release(catalog, chc["release"])
+        chc_base = preceding(chc_release, chc)
+        chc_sheet = catalog / "sources/hio-observaveis-chc-percepcao-memoria-fluencia.tsv"
+        self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
+        self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
+        review.assess(chc_base, chc_release)
+        targets = {
+            "hirs54-unidades-de-sentido-lembradas-apos-narrativa": "chc21-glr-aprender-mm",
+            "hirs54-associacoes-distintas-para-conceito": "chc21-glr-recuperar-fa",
+            "hirs54-formulacoes-da-mesma-mensagem": "chc21-glr-recuperar-fe",
+            "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum": "chc21-glr-recuperar-ff",
+            "hirs54-configuracao-prevista-apos-transformacoes": "chc21-gv-vz",
+            "hirs54-identidade-atribuida-a-imagem-incompleta": "chc21-gv-cs",
+            "hirs54-trajeto-seguido-em-campo-de-linhas": "chc21-gv-ss",
+            "hirs54-julgamento-de-igualdade-com-contexto-visual": "chc21-gv-il",
+        }
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in chc["relations"]}, targets)
+        self.assertEqual(len(chc["relations"]), len(targets))
+        self.assertEqual({row["id"] for row in chc["nodes"]}, set(targets))
+        self.assertEqual(chc["sources"], [])
+        self.assertTrue(all(row["kind"] == "indicador" and row["status"] == "candidato"
+                            for row in chc["nodes"]))
+        _, _, prior_links = current_graph(chc_base)
+        _, _, current_links = current_graph(chc_release)
+        for edge in chc["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], 1)
+            self.assertEqual(edge["source_ids"], ["mcgrew-chc-codebook-2014"])
+            self.assertFalse(prior_links.get(target))
+            self.assertEqual(set(current_links[target]), {indicator})
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        mapping.update(classes.overrides(chc_sheet))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

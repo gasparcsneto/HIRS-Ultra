@@ -1,6 +1,6 @@
 {
-  "version": "1.25.0",
-  "ontology_release": "0.53.0",
+  "version": "1.26.0",
+  "ontology_release": "0.54.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3361,6 +3361,54 @@
       "context": "Malhas autorais com 18 ou 24 traços e contorno de referência visível, à mesma escala e orientação",
       "window": "Escolha ou omissão durante a apresentação conjunta de uma malha e do contorno",
       "limitation": "Edição fixa e específica. Densidade, contraste, tamanho da tela e ordem podem influenciar o desempenho. As contagens são descritivas e a latência é apenas marca de software."
+    },
+    "hirs54-unidades-de-sentido-lembradas-apos-narrativa": {
+      "method": "Recordação livre de conteúdo de narrativa autoral",
+      "context": "Narrativa breve com unidades de sentido previstas no material; mesma condição de consulta e intervalo registrado",
+      "window": "Após o intervalo planejado, antes de consultar o texto ou receber correção",
+      "limitation": "A familiaridade, a compreensão da narrativa e a regra para aceitar paráfrases podem influenciar a contagem. Registre incerteza, intrusão e ausência separadamente. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-associacoes-distintas-para-conceito": {
+      "method": "Produção de associações distintas a um conceito em janela fixa",
+      "context": "Conceito cotidiano apresentado de modo constante, com possibilidade de explicar a ligação entre itens",
+      "window": "Uma janela declarada de produção, antes de comentários, exemplos adicionais ou consulta",
+      "limitation": "A contagem depende da distinção entre repetição, paráfrase e nova associação. Registre ligação incerta e resposta ausente. O registro não estabelece originalidade. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-formulacoes-da-mesma-mensagem": {
+      "method": "Reformulação da mesma mensagem para um destinatário constante",
+      "context": "Mensagem autoral curta com conteúdo de referência e destinatário declarados",
+      "window": "Janela de reformulação definida no desenho, sem trocar destinatário ou incluir retorno",
+      "limitation": "Preservação do sentido e diferença de formulação requerem regras explícitas. Uma mudança de conteúdo, omissão ou equivalência incerta deve ficar separada. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum": {
+      "method": "Produção figural a partir de um elemento geométrico comum",
+      "context": "Elemento autoral, ferramentas de desenho e condições de visão e de resposta registradas",
+      "window": "Uma janela fixa com início e fim declarados e critério prévio para distinguir produções",
+      "limitation": "Registre duplicatas e ausência. Diferenças de ferramenta, acesso visual ou motor podem influenciar a quantidade. A tarefa não avalia originalidade ou flexibilidade por si. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-configuracao-prevista-apos-transformacoes": {
+      "method": "Previsão de configuração visual após transformações declaradas",
+      "context": "Figura inicial completa, regras autorais explícitas e ausência de quadros intermediários",
+      "window": "Depois de ler a sequência e antes de mostrar ou consultar o resultado",
+      "limitation": "Registre consulta, erro, omissão ou regra ambígua separadamente. A escolha depende do material e da compreensão das instruções. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-identidade-atribuida-a-imagem-incompleta": {
+      "method": "Identificação inicial de uma imagem incompleta de identidade desconhecida",
+      "context": "Imagem autoral sem rótulo inicial; familiaridade com a categoria descrita quando disponível",
+      "window": "Primeira identificação ou omissão durante uma apresentação declarada, antes de qualquer pista adicional",
+      "limitation": "Ambiguidade e familiaridade podem afetar a resposta. Registre incerteza de identificação separadamente. O tempo de interface não mede latência física ou velocidade cognitiva geral. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-trajeto-seguido-em-campo-de-linhas": {
+      "method": "Rastreamento de linha até seu extremo em campo visual",
+      "context": "Traçado autoral sem ramificações, com ponto inicial identificável e cruzamentos resolvíveis",
+      "window": "Da apresentação da rota até a escolha de extremo, a omissão ou a interrupção",
+      "limitation": "Densidade, comprimento, visão, contraste e condições de entrada podem influir. O extremo escolhido não mede movimentos oculares; marcas da interface não medem latência física. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs54-julgamento-de-igualdade-com-contexto-visual": {
+      "method": "Julgamento de igualdade geométrica com e sem entorno visual",
+      "context": "Pares autorais com geometria conhecida e condições neutra e contextual, referencial e dispositivo registrados",
+      "window": "Durante a apresentação, antes de medir as figuras ou informar a geometria do par",
+      "limitation": "A tela, a ordem e o referencial podem alterar a resposta. Separe indeterminação, omissão e desacordo com a geometria. Um contraste situado não comprova suscetibilidade estável. Declare origem comum para registros da mesma apresentação."
     }
   }
 }

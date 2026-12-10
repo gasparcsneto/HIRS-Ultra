@@ -598,3 +598,12 @@ próprios por roteiro. Quando uma mesma ocasião produz mais de
 um registro, a procedência comum deve continuar visível. Os relatos
 distinguem a origem do motivo informado da decisão e do desfecho
 observado. [HMAA](hmaa.md) · [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
+
+O Atlas 0.54.0 acrescenta oito indicadores candidatos em agrupamentos CHC
+já catalogados. Eles descrevem recordação de sentido, fluências associativa,
+expressiva e figural, previsão de transformação visual, identificação de
+figura incompleta, rastreamento de linhas e julgamento geométrico sob
+variação do entorno. As fichas especificam a condição, a janela, a origem
+comum e a distinção entre erro, omissão e incerteza quando aplicável. A
+curadoria oferece desenhos de observação e ainda requer protocolos
+específicos para disponibilização. [McGrew (2014), pp. 22–23, 26 e 36–38](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
