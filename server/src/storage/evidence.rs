@@ -69,6 +69,14 @@ pub(super) struct Observation {
     pub(super) context: Option<String>,
     pub(super) observed_at: String,
     evidence: String,
+    #[serde(skip)]
+    pub(super) saved_versions: SavedProtocolVersions,
+}
+
+#[derive(Clone, Default, Serialize)]
+pub(super) struct SavedProtocolVersions {
+    activity_version: Option<String>,
+    protocol_guide_version: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -366,6 +374,8 @@ struct AtlasObservation {
     context: Option<String>,
     observed_at: String,
     result_kind: &'static str,
+    #[serde(flatten)]
+    saved_versions: SavedProtocolVersions,
 }
 
 #[derive(Serialize)]
@@ -437,6 +447,7 @@ fn atlas_evidence(
                 context: observation.context.clone(),
                 observed_at: observation.observed_at.clone(),
                 result_kind,
+                saved_versions: observation.saved_versions.clone(),
             }
         })
         .collect();
@@ -813,17 +824,26 @@ fn observation(row: &rusqlite::Row<'_>, first: usize) -> rusqlite::Result<Observ
         context: row.get(first + 2)?,
         observed_at: row.get(first + 3)?,
         evidence: row.get(first + 4)?,
+        saved_versions: SavedProtocolVersions::default(),
     })
 }
 
 pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>> {
     conn.prepare(
         "SELECT e.id, e.node_id, e.node_version, e.direction, e.linked_at, e.consent_version,
-                e.consent_accepted_at, s.method, s.id, s.context, s.observed_at, s.evidence
+                e.consent_accepted_at, s.method, s.id, s.context, s.observed_at, s.evidence,
+                p.activity_version, p.protocol_guide_version
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
+         LEFT JOIN personal_entries p ON s.method='caderno' AND s.id=p.id AND p.profile_id=e.profile_id
+            AND p.protocol_guide_version IS NOT NULL
          WHERE ?1 IS NULL OR e.node_id=?1 ORDER BY s.observed_at DESC, e.id",
     )?
     .query_map([id], |row| {
+        let mut observation = observation(row, 7)?;
+        observation.saved_versions = SavedProtocolVersions {
+            activity_version: row.get(12)?,
+            protocol_guide_version: row.get(13)?,
+        };
         Ok(Link {
             id: row.get(0)?,
             node_id: row.get(1)?,
@@ -832,7 +852,7 @@ pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>>
             linked_at: row.get(4)?,
             consent_version: row.get(5)?,
             consent_accepted_at: row.get(6)?,
-            observation: observation(row, 7)?,
+            observation,
         })
     })?
     .collect()

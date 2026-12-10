@@ -2265,6 +2265,11 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
     assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
     assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
     assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
+    for row in report["provenance"].as_array().unwrap() {
+        assert!(row["context"].as_str().is_some());
+        assert_eq!(row.get("activity_version"), Some(&Value::Null));
+        assert_eq!(row.get("protocol_guide_version"), Some(&Value::Null));
+    }
     assert!(report.get("score").is_none());
 }
 
@@ -2385,9 +2390,50 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
     assert!(!dossier.to_string().contains("A ação sintética"));
     assert_eq!(dossier["links"][0]["observation"]["evidence"], activity);
     let evidence_id = dossier["links"][0]["id"].as_str().unwrap();
+    let entry_id = dossier["links"][0]["observation"]["id"].as_str().unwrap();
+    let observed = &dossier["atlas_evidence"]["observations"][0];
+    assert_eq!(observed["activity_version"], "1.0.0");
+    assert_eq!(observed["protocol_guide_version"], "1.0.0");
+    let report_path = format!("{HMAA}?scope={scope}");
+    let report_in_scope = || async {
+        let (status, data) = local(&app, Method::GET, &report_path, Value::Null).await;
+        assert_eq!(status, StatusCode::OK);
+        data
+    };
+    let advanced = report_in_scope().await["report"]["provenance"][0].clone();
+    assert_eq!(advanced["link_id"], evidence_id);
+    assert!(advanced.get("context").is_none());
+    assert!(advanced.get("activity_version").is_none());
     let (_, exported) = local(&app, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(exported["assessment"]["drafts"], json!([]));
     assert!(exported.to_string().contains("A ação sintética"));
+    {
+        let path = root.path().join("data/hirs.sqlite3");
+        let db = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+        assert_eq!(
+            db.execute(
+                "UPDATE personal_entries SET activity_version='0.9.0', protocol_guide_version='0.8.0'
+                 WHERE id=?",
+                [entry_id],
+            )
+            .unwrap(),
+            1
+        );
+    }
+    let mut settings = configure(hmaa_get(&app).await["settings"].clone());
+    settings["level"] = json!(4);
+    assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
+    let (_, historical) = local(&app, Method::GET, route, Value::Null).await;
+    let observed = &historical["atlas_evidence"]["observations"][0];
+    let report = report_in_scope().await["report"]["provenance"][0].clone();
+    for row in [observed, &report] {
+        assert_eq!(row["link_id"], evidence_id);
+        assert_eq!(row["context"], "cotidiano");
+        assert_eq!(row["activity_version"], "0.9.0");
+        assert_eq!(row["protocol_guide_version"], "0.8.0");
+        assert!(!row.to_string().contains(entry_id));
+        assert!(!row.to_string().contains("A ação sintética"));
+    }
     assert_eq!(
         local(
             &app,
@@ -2399,9 +2445,7 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
         .0,
         StatusCode::NO_CONTENT
     );
-    let mut settings = configure(hmaa_get(&app).await["settings"].clone());
-    settings["level"] = json!(4);
-    assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
+    assert_eq!(report_in_scope().await["report"]["provenance"], json!([]));
     assert_eq!(post(app.clone(), start(8)).await, StatusCode::NO_CONTENT);
     assert_eq!(
         post(app.clone(), save(9, complete, true)).await,

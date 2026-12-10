@@ -11,9 +11,9 @@ O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação inde
 | Comportamental | Registros descritivos, experimentos originais e resultados externos com proveniência declarada |
 | Contextual | Observações agrupadas pelo contexto declarado, com categoria para contexto indisponível |
 | Temporal | Sequência observada, método, contexto e janela operacional |
-| Integrativa | Concordâncias declaradas entre fontes distintas, discordâncias, lacunas, proveniência e planejamento |
+| Integrativa | Concordâncias declaradas entre registros distintos, discordâncias, lacunas, proveniência e planejamento |
 
-As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos duas fontes distintas ligadas ao mesmo nó e à mesma revisão. A interface mantém a contagem de métodos independente da contagem de fontes. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
+As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos dois registros distintos ligados ao mesmo nó e à mesma revisão. A interface mostra separadamente a contagem de métodos. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
 
 Os links de cobertura, proveniência e temporalidade do relatório HMAA abrem
 o dossiê correspondente no Atlas. Nos níveis Deep e Ultra, a seção de
@@ -117,3 +117,18 @@ e um seletor relativo incompleto no teste do painel de alocação. A URL sem
 parâmetro de perspectiva voltou a abrir a integração por padrão. O teste
 do painel passou a localizar o cenário na seção correta, preservando a
 asserção numérica e a matriz responsiva.
+
+## Procedência dos registros na cronologia
+
+A cronologia mostra contexto, revisão do Atlas e as edições de protocolo
+e roteiro guardadas em cada registro autorizado, quando disponíveis.
+O relatório Deep ou Ultra utiliza os mesmos metadados por vínculo. As
+edições vêm do registro cifrado e continuam visíveis mesmo que o catálogo
+passe a outra edição. Registros sem edição de roteiro têm ausência
+explícita. A apresentação exclui os textos associados a esses vínculos e
+as condições de consentimento e exclusão continuam aplicáveis.
+
+Uma convergência declarada conta registros distintos vinculados à mesma
+revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
+A comparabilidade longitudinal e a independência dependem de evidências
+próprias.

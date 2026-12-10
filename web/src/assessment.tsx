@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
-import { assessmentReportHref, atlasHref } from './evidence-integration'
+import {
+  assessmentReportHref, atlasHref, observationContext, observationVersions, type RecordedProtocolVersions,
+} from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
@@ -74,7 +76,10 @@ export type Snapshot = {
     level: number
     observed_nodes: number
     characteristics: { id: string; label: string }[]
-    provenance: { link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string }[]
+    provenance: (RecordedProtocolVersions & {
+      link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string
+      context?: string | null
+    })[]
     follow_up_wait_days: number | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
     reused: { activity: Activity; scope: string; happened_at: string; evidence_id: string | null }[]
@@ -570,6 +575,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
             </a>
             {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
             {' · '}{reportDirections[source.direction] ?? source.direction}
+            {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
           </li>
         ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (

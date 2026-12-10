@@ -485,3 +485,12 @@ distinguidos no texto e que a origem comum seja explicitada quando
 pertinente. Cada etapa aceita respostas como “sem informação”, “não se
 aplica” ou “prefiro não responder”. Os relatos descrevem escolhas
 situadas e cenários fictícios. [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
+
+Os relatórios Deep e Ultra exibem o contexto de cada vínculo autorizado.
+Quando a atividade tem roteiro registrado, mostram também a edição da
+atividade e a versão do roteiro gravadas no momento do registro. A
+cronologia do Atlas apresenta os mesmos metadados. Para anotações
+manuais, fontes digitais e outros registros sem roteiro gravado,
+aparece a indicação de que as edições do protocolo estão indisponíveis.
+Comparações longitudinais continuam sujeitas à adequação do método, da
+janela, do contexto e das edições.

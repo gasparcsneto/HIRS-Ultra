@@ -1015,6 +1015,9 @@ for (const [index, journey] of participantJourneys.entries()) {
       const source = crypto.randomUUID()
       const target = report.provenance.find(({ node }: { node: string }) => node === journey.node)
       expect(target).toBeTruthy()
+      const savedVersions = { activity_version: '1.0.0', protocol_guide_version: '1.0.0' }
+      const noSavedVersions = { activity_version: null, protocol_guide_version: null }
+      expect(target).toMatchObject({ context: 'estudo', ...savedVersions })
       const entryPath = '/api/personal/entries/' + note
       const dossierPath = '/api/personal/evidence/' + journey.node
       expect((await request.post('/api/personal/entries', { headers, data: {
@@ -1031,6 +1034,20 @@ for (const [index, journey] of participantJourneys.entries()) {
           direction: 'relacionada', accepted: true,
         } })).status()).toBe(204)
       }
+      const scopedReport = '/api/personal/hmaa?scope=' + encodeURIComponent(report.scope)
+      const latest = (await (await request.get(scopedReport)).json()).report.provenance
+      const observations = (await (await request.get(dossierPath)).json()).atlas_evidence.observations
+      expect(latest).toHaveLength(3)
+      expect(observations).toHaveLength(3)
+      for (const rows of [latest, observations]) {
+        expect(rows).toEqual(expect.arrayContaining([
+          expect.objectContaining({ link_id: target.link_id, context: 'estudo', ...savedVersions }),
+          expect.objectContaining({ method: 'caderno', direction: 'relacionada', context: 'estudo', ...noSavedVersions }),
+          expect.objectContaining({ method: 'dpe', context: 'trabalho', ...noSavedVersions }),
+        ]))
+        expect(JSON.stringify(rows)).not.toContain(note)
+        expect(JSON.stringify(rows)).not.toContain(source)
+      }
       const characteristic = report.characteristics.find(({ id }: { id: string }) => id === journey.node)
       expect(characteristic).toBeTruthy()
       const focus = page.getByLabel('Foco do planejamento')
@@ -1046,6 +1063,9 @@ for (const [index, journey] of participantJourneys.entries()) {
       expect(baseline.settings.focus).toBe(savedFocus)
       const { settings, revision } = baseline
       await page.getByLabel('Área do relatório').selectOption(report.scope)
+      const recordedEdition = 'Edição do protocolo 1.0.0 · Versão do roteiro 1.0.0'
+      await expect(page.getByText(`Estudo · ${recordedEdition}`, { exact: true })).toBeVisible()
+      await expect(page.getByText('Trabalho · Edições registradas indisponíveis', { exact: true })).toBeVisible()
       const evidence = page.getByRole('link', { name: `Evidência sobre ${characteristic.label}`, exact: true }).first()
       await expect(evidence.locator('..')).toContainText(`Revisão ${target.node_version}`)
       await evidence.click()
@@ -1053,9 +1073,9 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
       await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
       const integrated = page.getByRole('region', { name: 'Integrativa', exact: true })
-      await expect(integrated.getByText(new RegExp(`2 fontes com relação declarada na revisão ${target.node_version}.*2 tipos`))).toBeVisible()
+      await expect(integrated.getByText(new RegExp(`2 registros distintos com relação declarada na revisão ${target.node_version}.*2 tipos`))).toBeVisible()
       await integrated.getByText('Métodos e possível origem comum', { exact: true }).click()
-      await expect(integrated.getByText(/2 registros distintos/)).toBeVisible()
+      await expect(integrated.getByText('Caderno ou entrevista · 2 registros distintos', { exact: true })).toBeVisible()
       await expect(integrated.getByText('Independência das fontes ainda não estabelecida.', { exact: false })).toBeVisible()
       await expect(page.getByText('Segunda observação sintética de estudo.', { exact: true })).toHaveCount(0)
       await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
@@ -1069,14 +1089,17 @@ for (const [index, journey] of participantJourneys.entries()) {
       })
       await historyEntry.locator('summary').click()
       await expect(historyEntry.getByText(observation, { exact: false })).toBeVisible()
+      await expect(historyEntry.getByText('Estudo · Versão 1.0.0 · Roteiro 1.0.0', { exact: true })).toBeVisible()
       await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
       await page.getByRole('link', { name: `Cronologia de ${characteristic.label}`, exact: true }).click()
       const temporal = page.getByRole('region', { name: 'Temporal', exact: true })
       await expect(temporal.getByRole('status')).toHaveText('3 de 3 vínculos exibidos.')
+      await expect(temporal.getByText(recordedEdition, { exact: true })).toBeVisible()
       await temporal.getByLabel('Método do registro').selectOption('dpe')
       await expect(temporal.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Edições registradas indisponíveis', { exact: true })).toBeVisible()
       await temporal.getByLabel('Contexto do registro').selectOption('estudo')
       await expect(temporal.getByText('Sem vínculos para a combinação de filtros.')).toBeVisible()
       await temporal.getByLabel('Método do registro').selectOption('caderno')
@@ -1085,11 +1108,14 @@ for (const [index, journey] of participantJourneys.entries()) {
       expect((await request.delete(entryPath, { headers })).status()).toBe(204)
       await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
       await expect(temporal.getByRole('status')).toHaveText('1 de 2 vínculos exibidos.')
+      await expect(temporal.getByText(recordedEdition, { exact: true })).toBeVisible()
+      await expect(temporal.getByText('Edições registradas indisponíveis', { exact: true })).toHaveCount(0)
       await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
       const after = await request.get('/api/personal/hmaa')
       expect(await after.json()).toMatchObject({ revision, settings })
+      expect((await (await request.get(scopedReport)).json()).report.provenance).toHaveLength(2)
       const personalCalls: string[] = []
       const recordPersonalCall = (req: import('@playwright/test').Request) => {
         const path = new URL(req.url()).pathname

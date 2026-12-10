@@ -782,6 +782,15 @@ struct Source<'a> {
     method: &'a str,
     observed_at: &'a str,
     direction: &'a str,
+    #[serde(flatten)]
+    recorded: Option<SourceDetail<'a>>,
+}
+
+#[derive(Serialize)]
+struct SourceDetail<'a> {
+    context: Option<&'a str>,
+    #[serde(flatten)]
+    saved_versions: &'a evidence::SavedProtocolVersions,
 }
 
 #[derive(Serialize)]
@@ -1161,6 +1170,10 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
                     method: &link.observation.method,
                     observed_at: &link.observation.observed_at,
                     direction: &link.direction,
+                    recorded: (level >= 4).then_some(SourceDetail {
+                        context: link.observation.context.as_deref(),
+                        saved_versions: &link.observation.saved_versions,
+                    }),
                 })
                 .collect()
         } else {

@@ -38,7 +38,11 @@ const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
   resultado_externo_declarado: 'Resultado externo com proveniência declarada',
 }
-type AtlasObservation = {
+export type RecordedProtocolVersions = {
+  activity_version?: string | null
+  protocol_guide_version?: string | null
+}
+type AtlasObservation = RecordedProtocolVersions & {
   link_id: string; node: string; revision: number; method: string; direction: string
   context: string | null; observed_at: string; result_kind: string
 }
@@ -79,6 +83,16 @@ const directions: Record<string, string> = {
   relacionada: 'Relação declarada', contraria: 'Contrária na opinião do participante', inconclusiva: 'Inconclusiva',
 }
 const contexts: Record<string, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
+export function observationContext(context?: string | null) {
+  return context ? (contexts[context] ?? context) : 'Contexto indisponível'
+}
+export function observationVersions({ activity_version, protocol_guide_version }: RecordedProtocolVersions) {
+  if (!activity_version && !protocol_guide_version) return 'Edições registradas indisponíveis'
+  return [
+    activity_version ? `Edição do protocolo ${activity_version}` : 'Edição do protocolo indisponível',
+    protocol_guide_version ? `Versão do roteiro ${protocol_guide_version}` : 'Versão do roteiro indisponível',
+  ].join(' · ')
+}
 function observationLabel(row: Observation) {
   return [methods[row.method], row.observed_at.slice(0, 10), row.context && contexts[row.context]].filter(Boolean).join(' · ')
 }
@@ -283,7 +297,8 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     <div className="observation-meta">{methods[entry.method]} · {directions[entry.direction]}</div>
     <div className="observation-meta"><time dateTime={entry.observed_at.slice(0, 10)}>
       {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
-      {' · '}{entry.context ? contexts[entry.context] : 'Contexto indisponível'}</div>
+      {' · '}{observationContext(entry.context)}</div>
+    {perspective === 'temporal' && <div className="observation-meta">{observationVersions(entry)}</div>}
   </li>
   const empty = <p>Sem vínculos vigentes nesta edição e nos indicadores diretamente associados.</p>
   const groups = [...Object.keys(contexts), 'ausente']
@@ -330,9 +345,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     {perspective === 'integrativa' && <>
       <p>{records.supporting} vínculos relacionados · {records.contrary} contrários · {records.inconclusive} inconclusivos.</p>
       {records.declared_agreement.length ? <ul>{records.declared_agreement.map((group) => <li key={group.node + group.revision}>
-        <a href={atlasHref(group.node, 'comportamental')}>{label(group.node)}</a> · {group.distinct_sources} fontes com relação declarada na revisão {group.revision}
+        <a href={atlasHref(group.node, 'comportamental')}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
-      </li>)}</ul> : <p>Sem convergência declarada entre fontes distintas para o mesmo registro de catálogo.</p>}
+      </li>)}</ul> : <p>Sem convergência declarada entre registros distintos para a mesma revisão do catálogo.</p>}
       {records.source_groups.length > 0 && <details>
         <summary>Métodos e possível origem comum</summary>
         <ul>{records.source_groups.map(({ method, records: count }) =>
