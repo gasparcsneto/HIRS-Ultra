@@ -383,3 +383,10 @@ O primeiro preserva as justificativas e as condições declaradas de escolha.
 O segundo mantém separados a previsão, o relato situado e o esforço atribuído.
 Os dois usam consentimentos próprios e remetem aos indicadores vigentes do
 Atlas. O uso é descritivo e nenhuma tarefa produz escore psicométrico.
+
+O HMAA 1.11.0 inclui no nível Advanced um roteiro de aprofundamento
+após o primeiro contato com um tema, com referência à classificação VIA
+de 2004. A atividade registra data ou ordem aproximada, oportunidade
+concreta, ação posterior, recusa e motivo declarado. Ela tem consentimento
+próprio e separa ação voluntária, exigida, mista e incerta. O relato descreve
+uma ocasião e não sustenta escores ou características estáveis.

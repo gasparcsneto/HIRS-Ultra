@@ -1605,6 +1605,45 @@
           "observable": "Demanda relatada, esforço atribuído e informação ausente"
         }
       ]
+    },
+    {
+      "id": "registrar_aprofundamento_apos_primeiro_contato",
+      "title": "Registrar como voltou a um tema de estudo",
+      "instruction": "Pense em um tema de seu interesse com que teve um primeiro contato recente e uma oportunidade real de ir além. Use um episódio de baixo risco e omita dados de terceiros. Você pode registrar que preferiu não prosseguir.",
+      "purpose": "Descrever a sequência entre o primeiro contato com um tema, uma oportunidade real e uma ação posterior de aprofundamento, quando houve.",
+      "completion": "Registrar as datas ou a ordem aproximada, a oportunidade e a ação que ocorreu ou ficou ausente. Informar se a ação foi escolhida, exigida, mista ou incerta.",
+      "limitation": "O relato se refere a uma ocasião. Interesse inicial, repetição e aprofundamento precisam de observações distintas. A ação relatada e suas condições não sustentam um traço estável nem permitem avaliar desempenho.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre o primeiro contato, a oportunidade e o que fiz depois. Posso omitir respostas, interromper ou excluir o registro.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "template": {
+        "id": "aprender_explicando_etapa",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "via24-aprendizagem",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-acao-de-aprofundamento-apos-exposicao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual tema encontrou pela primeira vez e quando? Descreva o contato inicial sem usar nomes ou dados de outras pessoas.",
+          "observable": "Primeiro contato relatado e data aproximada"
+        },
+        {
+          "prompt": "Que oportunidade concreta teve de se aprofundar depois? Quando surgiu? Que limite, ausência ou incerteza percebeu?",
+          "observable": "Oportunidade situada, limites e informação ausente"
+        },
+        {
+          "prompt": "Você fez algo além do primeiro contato? Registre quando e o que fez, se foi por escolha, exigência ou ambas. Se não fez ou prefere omitir, você pode indicar isso.",
+          "observable": "Ação posterior relatada, ausência ou recusa, data e motivo declarado"
+        }
+      ]
     }
   ]
 }

@@ -464,3 +464,8 @@ por meio da família de roteiros guiados. Os vínculos cobrem conhecimento
 condicional de estratégias de estudo e demandas concorrentes na janela de
 estudo. A coleta conserva separadamente a justificativa, a informação ausente,
 a procedência e o momento do relato, com consentimento próprio por atividade.
+
+A revisão 1.11.0 do HMAA torna investigável o indicador de aprofundamento
+após a primeira exposição. A atividade da família guiada registra a sequência
+entre contato, oportunidade e ação relatada. A fonte e a revisão do vínculo
+VIA são explícitas, assim como o consentimento próprio e os limites do relato.
