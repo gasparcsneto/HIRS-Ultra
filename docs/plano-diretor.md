@@ -483,3 +483,9 @@ posição temporal e posições das figuras corretas balanceadas. A escolha
 entre quatro figuras precisa das duas regiões. A atividade preserva o
 registro local consentido, as omissões e a abstenção sobre capacidade
 cognitiva isolada.
+
+A revisão 1.14.0 amplia a cobertura guiada do Atlas com observações
+situadas de expectativa de consequência, afeto estético, adiamento de
+divergência, detalhe sensorial neutro e informação potencialmente
+enganosa em jogo fictício. As cinco ligações preservam fontes,
+revisões e consentimentos independentes.

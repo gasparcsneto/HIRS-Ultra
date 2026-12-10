@@ -1,5 +1,5 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -7255,6 +7255,231 @@
           "reason": "Dois quadros autorais, quatro alternativas cruzadas por tentativa e quatro posições temporais balanceadas. Vínculo CHC PI rev. 1, McGrew 2014.",
           "steps": [],
           "experiment": "integracao_regioes_visuais"
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_expectativa_de_consequencia",
+      "title": "Registrar o que espera que aconteça se agir",
+      "instruction": "Antes de uma ação cotidiana voluntária e de baixo risco, registre o que você espera que aconteça se a realizar. Por exemplo, organize alguns materiais e antecipe o que pode ficar mais fácil de encontrar.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "eficacia-situada",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma consequência esperada antes da ação, separada da capacidade percebida de executá-la.",
+        "completion": "Anotar a ação, a consequência prevista, o contexto e o que ainda não se sabe. Se acompanhar o desfecho, registrá-lo depois em observação própria.",
+        "limitation": "O roteiro guarda uma expectativa situada. A confiança em conseguir agir e o resultado observado exigem registros distintos. O relato não demonstra um efeito da ação.",
+        "consent": "Autorizo guardar no laboratório cifrado minha expectativa sobre esta ação cotidiana e o contexto em que a registrei. Posso omitir, interromper ou excluir.",
+        "atlas_node": "hirs42-consequencia-esperada-se-houver-acao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_preparo_e_troca, edição 1.0.0. Indicador hirs42-consequencia-esperada-se-houver-acao, revisão 1. Fonte bandura-autoeficacia-1977. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação está considerando e em que situação? A ação ainda não aconteceu?",
+              "observable": "Ação situada e momento da previsão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se você realizar a ação, o que espera que aconteça em seguida? Em que sinais se apoia?",
+              "observable": "Consequência prevista e base declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ainda não consegue prever? Sua capacidade percebida de agir é uma questão separada.",
+              "observable": "Informação ausente ou incerta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_afeto_imediato_na_apreciacao",
+      "title": "Registrar o que sentiu ao apreciar uma obra",
+      "instruction": "Aprecie uma obra de acesso autorizado e com a qual se sinta confortável. No momento ou logo depois, descreva com suas palavras o que sentiu. Use um título breve ou rótulo pessoal e dispense cópias e dados de terceiros.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "apreciacao-estetica",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a experiência afetiva referida durante a apreciação em condições específicas.",
+        "completion": "Registrar ocasião, procedência e experiência afetiva ou ausência relatada. Indicar se foi registrado na ocasião ou recordado depois.",
+        "limitation": "O afeto declarado, o agrado pela obra e sua interpretação são observações distintas. Uma ocasião não representa de forma geral as respostas estéticas da pessoa.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato afetivo voluntário desta ocasião de apreciação, sem reproduzir a obra. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs34-afeto-obra-em-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs34-afeto-obra-em-ocasiao, revisão 1. Fonte leder-apreciacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que estava apreciando e em que situação? Você anotou na ocasião ou lembrou depois?",
+              "observable": "Obra referida, contexto e procedência temporal"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que sentiu durante a apreciação, se sentiu algo reconhecível? Escreva com suas palavras.",
+              "observable": "Afeto relatado ou ausência declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que não consegue lembrar com segurança? Se relatar agrado ou interpretação, mantenha esses pontos separados do que sentiu.",
+              "observable": "Lacunas e distinção entre afeto e avaliação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_abordagem_de_divergencia_adiada",
+      "title": "Descrever quando adiou abordar uma divergência",
+      "instruction": "Escolha uma divergência cotidiana de baixo risco que se sinta confortável em recordar. Descreva apenas sua própria participação e omita informações de terceiros. Se não havia uma oportunidade de falar, registre essa diferença.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "conflito-abordagens",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir adiamento declarado, ausência de oportunidade e impedimento em uma divergência situada.",
+        "completion": "Identificar a ocasião, a oportunidade relatada e se houve adiamento deliberado, impedimento ou informação ausente. Registrar eventual retomada separadamente.",
+        "limitation": "O relato retrospectivo é situado e pode omitir oportunidades. Um adiamento não sustenta inferência sobre um estilo estável de conflito nem sobre intenções alheias.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato anonimizado sobre minha decisão de abordar ou adiar uma divergência leve. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs35-abordagem-divergencia-adiada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_uma_mudanca_de_papel, edição 1.0.0. Indicador hirs35-abordagem-divergencia-adiada, revisão 1. Fonte rahim-conflito-1983. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ocasião surgiu a divergência? Você percebeu uma oportunidade concreta de abordar o assunto?",
+              "observable": "Ocasião e oportunidade percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O assunto foi adiado por escolha, ficou impedido ou você não sabe? Descreva sua participação sem identificar terceiros.",
+              "observable": "Adiamento, impedimento ou informação ausente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve retomada posterior? Se sim, quando, segundo seu relato? Se ficou incerto, informe a lacuna.",
+              "observable": "Retomada relatada e limite temporal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_detalhe_sensorial_espontaneo",
+      "title": "Registrar um detalhe sensorial de uma ocasião comum",
+      "instruction": "Em um ambiente familiar e neutro, registre um detalhe visual, tátil ou sonoro de baixa intensidade que já tenha percebido espontaneamente. Faça a atividade sem produzir estímulos. Você pode registrar que nada chamou atenção.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "atq-orientacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a percepção espontânea de um detalhe sutil em uma única ocasião.",
+        "completion": "Registrar contexto, modalidade, momento do relato e detalhe percebido, ausente ou incerto.",
+        "limitation": "O registro depende da situação e da lembrança. Ele não mede limiar sensorial ou acuidade e não avalia perigo.",
+        "consent": "Autorizo guardar no laboratório cifrado minha observação sensorial desta ocasião, sem provocar estímulos nem identificar terceiros. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs43-detalhe-sensorial-sutil-relatado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs43-detalhe-sensorial-sutil-relatado, revisão 1. Fonte rothbart-atq-temperamento. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ambiente e ocasião você percebeu algo? Está registrando no momento ou recordando depois?",
+              "observable": "Contexto e procedência do relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que detalhe de baixa intensidade percebeu, se percebeu algum? Indique a modalidade.",
+              "observable": "Detalhe relatado, modalidade ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou incerto quanto à origem ou ao momento do detalhe?",
+              "observable": "Incerteza relativa à percepção na ocasião"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "examinar_informacao_em_jogo_ficticio",
+      "title": "Examinar um indício incerto em um jogo fictício",
+      "instruction": "Em um jogo fictício, o mapa diz que há um ponto atrás de uma porta. Um bilhete sugere que a porta está vazia. Os bilhetes às vezes estão desatualizados, e o leitor ainda não abriu a porta. Considere a informação disponível sem supor um desfecho.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "diamonds",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o indício percebido de informação potencialmente enganosa em uma situação fictícia delimitada.",
+        "completion": "Apontar um indício ou sua ausência, uma explicação alternativa e a informação necessária para decidir. Registrar incerteza quando houver.",
+        "limitation": "O exercício descreve como a situação fictícia foi interpretada. A discrepância não demonstra intenção de enganar nem desonestidade de uma pessoa real.",
+        "consent": "Autorizo guardar no laboratório cifrado minha interpretação voluntária deste jogo fictício e as dúvidas que eu registrar. Posso omitir respostas, parar ou excluir.",
+        "atlas_node": "hirs43-informacao-potencialmente-enganosa-cenario",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de aprender_explicando_etapa, edição 1.0.0. Indicador hirs43-informacao-potencialmente-enganosa-cenario, revisão 1. Fonte rauthmann-diamonds-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que informação do mapa ou do bilhete parece possivelmente enganosa, se alguma? Qual indício você usou?",
+              "observable": "Indício citado ou ausência de indício"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que outra explicação é compatível com o mapa e o bilhete? O que ainda não está determinado?",
+              "observable": "Explicação alternativa e incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que precisaria observar para revisar sua interpretação? Pode responder que a informação é insuficiente.",
+              "observable": "Necessidade de evidência complementar"
+            }
+          ]
         }
       }
     }

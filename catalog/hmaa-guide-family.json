@@ -1722,6 +1722,201 @@
           "observable": "Novidade percebida, intensidade relatada e aprendizagem declarada"
         }
       ]
+    },
+    {
+      "id": "registrar_expectativa_de_consequencia",
+      "title": "Registrar o que espera que aconteça se agir",
+      "instruction": "Antes de uma ação cotidiana voluntária e de baixo risco, registre o que você espera que aconteça se a realizar. Por exemplo, organize alguns materiais e antecipe o que pode ficar mais fácil de encontrar.",
+      "purpose": "Registrar uma consequência esperada antes da ação, separada da capacidade percebida de executá-la.",
+      "completion": "Anotar a ação, a consequência prevista, o contexto e o que ainda não se sabe. Se acompanhar o desfecho, registrá-lo depois em observação própria.",
+      "limitation": "O roteiro guarda uma expectativa situada. A confiança em conseguir agir e o resultado observado exigem registros distintos. O relato não demonstra um efeito da ação.",
+      "consent": "Autorizo guardar no laboratório cifrado minha expectativa sobre esta ação cotidiana e o contexto em que a registrei. Posso omitir, interromper ou excluir.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "eficacia-situada",
+      "source": "bandura-autoeficacia-1977",
+      "template": {
+        "id": "registrar_preparo_e_troca",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "eficacia-distincao-resultado",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs42-consequencia-esperada-se-houver-acao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que ação está considerando e em que situação? A ação ainda não aconteceu?",
+          "observable": "Ação situada e momento da previsão"
+        },
+        {
+          "prompt": "Se você realizar a ação, o que espera que aconteça em seguida? Em que sinais se apoia?",
+          "observable": "Consequência prevista e base declarada"
+        },
+        {
+          "prompt": "O que ainda não consegue prever? Sua capacidade percebida de agir é uma questão separada.",
+          "observable": "Informação ausente ou incerta"
+        }
+      ]
+    },
+    {
+      "id": "descrever_afeto_imediato_na_apreciacao",
+      "title": "Registrar o que sentiu ao apreciar uma obra",
+      "instruction": "Aprecie uma obra de acesso autorizado e com a qual se sinta confortável. No momento ou logo depois, descreva com suas palavras o que sentiu. Use um título breve ou rótulo pessoal e dispense cópias e dados de terceiros.",
+      "purpose": "Descrever a experiência afetiva referida durante a apreciação em condições específicas.",
+      "completion": "Registrar ocasião, procedência e experiência afetiva ou ausência relatada. Indicar se foi registrado na ocasião ou recordado depois.",
+      "limitation": "O afeto declarado, o agrado pela obra e sua interpretação são observações distintas. Uma ocasião não representa de forma geral as respostas estéticas da pessoa.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato afetivo voluntário desta ocasião de apreciação, sem reproduzir a obra. Posso omitir detalhes, interromper ou excluir.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "apreciacao-estetica",
+      "source": "leder-apreciacao-2004",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "estetica-emocao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs34-afeto-obra-em-ocasiao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "O que estava apreciando e em que situação? Você anotou na ocasião ou lembrou depois?",
+          "observable": "Obra referida, contexto e procedência temporal"
+        },
+        {
+          "prompt": "O que sentiu durante a apreciação, se sentiu algo reconhecível? Escreva com suas palavras.",
+          "observable": "Afeto relatado ou ausência declarada"
+        },
+        {
+          "prompt": "O que não consegue lembrar com segurança? Se relatar agrado ou interpretação, mantenha esses pontos separados do que sentiu.",
+          "observable": "Lacunas e distinção entre afeto e avaliação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_abordagem_de_divergencia_adiada",
+      "title": "Descrever quando adiou abordar uma divergência",
+      "instruction": "Escolha uma divergência cotidiana de baixo risco que se sinta confortável em recordar. Descreva apenas sua própria participação e omita informações de terceiros. Se não havia uma oportunidade de falar, registre essa diferença.",
+      "purpose": "Distinguir adiamento declarado, ausência de oportunidade e impedimento em uma divergência situada.",
+      "completion": "Identificar a ocasião, a oportunidade relatada e se houve adiamento deliberado, impedimento ou informação ausente. Registrar eventual retomada separadamente.",
+      "limitation": "O relato retrospectivo é situado e pode omitir oportunidades. Um adiamento não sustenta inferência sobre um estilo estável de conflito nem sobre intenções alheias.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato anonimizado sobre minha decisão de abordar ou adiar uma divergência leve. Posso omitir, parar ou excluir.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "conflito-abordagens",
+      "source": "rahim-conflito-1983",
+      "template": {
+        "id": "descrever_uma_mudanca_de_papel",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "conflito-evitacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs35-abordagem-divergencia-adiada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que ocasião surgiu a divergência? Você percebeu uma oportunidade concreta de abordar o assunto?",
+          "observable": "Ocasião e oportunidade percebida"
+        },
+        {
+          "prompt": "O assunto foi adiado por escolha, ficou impedido ou você não sabe? Descreva sua participação sem identificar terceiros.",
+          "observable": "Adiamento, impedimento ou informação ausente"
+        },
+        {
+          "prompt": "Houve retomada posterior? Se sim, quando, segundo seu relato? Se ficou incerto, informe a lacuna.",
+          "observable": "Retomada relatada e limite temporal"
+        }
+      ]
+    },
+    {
+      "id": "registrar_detalhe_sensorial_espontaneo",
+      "title": "Registrar um detalhe sensorial de uma ocasião comum",
+      "instruction": "Em um ambiente familiar e neutro, registre um detalhe visual, tátil ou sonoro de baixa intensidade que já tenha percebido espontaneamente. Faça a atividade sem produzir estímulos. Você pode registrar que nada chamou atenção.",
+      "purpose": "Descrever a percepção espontânea de um detalhe sutil em uma única ocasião.",
+      "completion": "Registrar contexto, modalidade, momento do relato e detalhe percebido, ausente ou incerto.",
+      "limitation": "O registro depende da situação e da lembrança. Ele não mede limiar sensorial ou acuidade e não avalia perigo.",
+      "consent": "Autorizo guardar no laboratório cifrado minha observação sensorial desta ocasião, sem provocar estímulos nem identificar terceiros. Posso omitir, parar ou excluir.",
+      "method": "observacao",
+      "edition": "1.0.0",
+      "scope": "atq-orientacao",
+      "source": "rothbart-atq-temperamento",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "atq-perceptiva-neutra",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-detalhe-sensorial-sutil-relatado",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que ambiente e ocasião você percebeu algo? Está registrando no momento ou recordando depois?",
+          "observable": "Contexto e procedência do relato"
+        },
+        {
+          "prompt": "Que detalhe de baixa intensidade percebeu, se percebeu algum? Indique a modalidade.",
+          "observable": "Detalhe relatado, modalidade ou ausência"
+        },
+        {
+          "prompt": "O que ficou incerto quanto à origem ou ao momento do detalhe?",
+          "observable": "Incerteza relativa à percepção na ocasião"
+        }
+      ]
+    },
+    {
+      "id": "examinar_informacao_em_jogo_ficticio",
+      "title": "Examinar um indício incerto em um jogo fictício",
+      "instruction": "Em um jogo fictício, o mapa diz que há um ponto atrás de uma porta. Um bilhete sugere que a porta está vazia. Os bilhetes às vezes estão desatualizados, e o leitor ainda não abriu a porta. Considere a informação disponível sem supor um desfecho.",
+      "purpose": "Registrar o indício percebido de informação potencialmente enganosa em uma situação fictícia delimitada.",
+      "completion": "Apontar um indício ou sua ausência, uma explicação alternativa e a informação necessária para decidir. Registrar incerteza quando houver.",
+      "limitation": "O exercício descreve como a situação fictícia foi interpretada. A discrepância não demonstra intenção de enganar nem desonestidade de uma pessoa real.",
+      "consent": "Autorizo guardar no laboratório cifrado minha interpretação voluntária deste jogo fictício e as dúvidas que eu registrar. Posso omitir respostas, parar ou excluir.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "diamonds",
+      "source": "rauthmann-diamonds-2014",
+      "template": {
+        "id": "aprender_explicando_etapa",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "diamonds-engano",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-informacao-potencialmente-enganosa-cenario",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que informação do mapa ou do bilhete parece possivelmente enganosa, se alguma? Qual indício você usou?",
+          "observable": "Indício citado ou ausência de indício"
+        },
+        {
+          "prompt": "Que outra explicação é compatível com o mapa e o bilhete? O que ainda não está determinado?",
+          "observable": "Explicação alternativa e incerteza"
+        },
+        {
+          "prompt": "O que precisaria observar para revisar sua interpretação? Pode responder que a informação é insuficiente.",
+          "observable": "Necessidade de evidência complementar"
+        }
+      ]
     }
   ]
 }

@@ -411,3 +411,10 @@ Quatro alternativas combinam duas variantes de cada região. Uma região
 sozinha deixa duas opções compatíveis. O registro guarda a figura escolhida,
 omissões, confiança, interrupções e tempo
 de software. O vínculo CHC PI rev. 1 usa McGrew (2014).
+
+O HMAA 1.14.0 reúne cinco roteiros guiados em macrodomínios distintos.
+Eles descrevem uma consequência antecipada antes da ação, afeto em uma
+ocasião de apreciação, adiamento de uma divergência, percepção sensorial
+espontânea e interpretação de um indício em jogo fictício. Cada roteiro
+tem consentimento e vínculo próprios. O contexto, a procedência temporal,
+a ausência de informação e a recusa são registráveis sem atribuir escores.
