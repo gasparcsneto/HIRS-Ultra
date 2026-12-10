@@ -547,3 +547,14 @@ na autodefinição, observação científica proposta e benevolência atribuída
 a uma fonte fictícia. As janelas preservam a distinção entre relato,
 ação e desfecho. Os vínculos estão versionados com suas fontes e mantêm
 o estatuto de candidatos.
+
+O Atlas 0.49.0 incorpora iniciação e inibição/término ao recorte de ações
+motoras do RDoC e cataloga padrões motores inatos separadamente de hábitos
+aprendidos. A sobreposição com inibição cognitiva se refere à supressão
+motora, preservando o reconhecimento de término como parte distinta.
+A revisão vigente da latência liga o sinal documentado ao início detectado
+do movimento. O vínculo anterior com planejamento permanece no histórico.
+O planejamento continua com seu indicador próprio. A observação requer
+resolução, condição e método de detecção declarados. O registro indica
+abstenção se houver apenas tempo de interface ou perda de informação.
+[Definições do RDoC, NIMH](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)

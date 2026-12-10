@@ -1,6 +1,6 @@
 {
-  "version": "1.20.0",
-  "ontology_release": "0.48.0",
+  "version": "1.21.0",
+  "ontology_release": "0.49.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3301,6 +3301,12 @@
       "context": "Mensagem autoral que descreve como uma fonte fictícia comunica uma decisão e permite interpretações diferentes",
       "window": "Após ler a mensagem e antes de consultar uma avaliação externa",
       "limitation": "O julgamento do observador difere de intenção real, veracidade ou perícia. A mesma mensagem pode originar mais de um julgamento sem independência demonstrada."
+    },
+    "rdoc-acao-tempo-inicio": {
+      "method": "Registro sincronizado do sinal e do início do movimento, com critério e resolução documentados",
+      "context": "Condição motora segura e voluntária com instrução explícita e observação do movimento",
+      "window": "Do sinal ocorrido ao primeiro início de movimento que atende ao critério declarado",
+      "limitation": "A latência de interface não identifica o início físico. Atrasos do dispositivo, critério de detecção e preparação contextual limitam a interpretação. Sinal ausente, movimento ausente ou detecção indisponível exigem abstenção."
     }
   }
 }

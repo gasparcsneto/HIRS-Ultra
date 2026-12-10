@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.48.0",
+  "ontology_release": "0.49.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1901,8 +1901,10 @@
     "rdoc-acao-motora": {"revision": 1, "class": "agrupamento", "basis": "tipo_de_registro"},
     "rdoc-acao-motora-dinamica": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
     "rdoc-acao-motora-execucao": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
+    "rdoc-acao-motora-inibicao-termino": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "rdoc-acao-motora-iniciacao": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "rdoc-acao-motora-planejamento": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
-    "rdoc-acao-tempo-inicio": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
+    "rdoc-acao-tempo-inicio": {"revision": 2, "class": "indicador", "basis": "tipo_de_registro"},
     "rdoc-agencia": {"revision": 1, "class": "faceta", "basis": "tipo_de_registro"},
     "rdoc-ameaca-aguda": {"revision": 1, "class": "estado", "basis": "descritores_existentes"},
     "rdoc-ameaca-potencial": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
@@ -1921,6 +1923,7 @@
     "rdoc-marcacao-erros": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "rdoc-monitoramento-desempenho": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
     "rdoc-nao-recompensa": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},
+    "rdoc-padroes-motores-inatos": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"},
     "rdoc-percepcao-acoes": {"revision": 1, "class": "faceta", "basis": "tipo_de_registro"},
     "rdoc-percepcao-animacidade": {"revision": 1, "class": "faceta", "basis": "tipo_de_registro"},
     "rdoc-percepcao-auditiva": {"revision": 1, "class": "indeterminado", "basis": "revisao_pendente"},

@@ -1,0 +1,128 @@
+{
+  "base_release": "0.48.0",
+  "release": "0.49.0",
+  "nodes": [
+    {
+      "id": "rdoc-acao-motora-iniciacao",
+      "kind": "faceta",
+      "label": "Iniciação da ação motora (RDoC)",
+      "definition": "Processos relacionados ao início do plano de ação já selecionado, incluindo a temporização do começo do movimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-motora-inibicao-termino",
+      "kind": "faceta",
+      "label": "Inibição e término da ação motora (RDoC)",
+      "definition": "Processos relacionados a suprimir planos motores antes ou durante uma ação e a reconhecer quando ela foi concluída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-padroes-motores-inatos",
+      "kind": "construto",
+      "label": "Padrões motores inatos (RDoC)",
+      "definition": "Planos de ação não aprendidos que podem ser desencadeados por estímulos internos ou externos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-acao-tempo-inicio",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Latência até o início de um movimento",
+      "language": "pt-BR",
+      "definition": "Intervalo entre a ocorrência documentada do sinal de início e o início detectado do movimento na mesma condição observada.",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar a instrução, o marcador do sinal, o início do movimento e o critério de detecção em uma base temporal comum. Declarar unidade, resolução e incerteza do método. Distinguir ausência de movimento, perda do sinal e início não detectado. Quando houver somente latência de interface ou de resposta, registrar que o início físico ficou indeterminado."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-acao-motora-iniciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora-inibicao-termino",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-motora-inibicao-termino",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-padroes-motores-inatos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-acao-tempo-inicio",
+        "version": 2
+      },
+      "to": {
+        "id": "rdoc-acao-motora-iniciacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "sources": []
+}

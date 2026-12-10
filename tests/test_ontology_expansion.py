@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import acquire_ontology as acquire, atus_ontology as atus, classify_ontology as classes, review_ontology as review, tpae
+from scripts.audit_scientific_coverage import current_graph
 
 
 def preceding(release, batch):
@@ -518,6 +519,44 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         self.assertTrue(all(node["status"] == "candidato" for node in balanced["nodes"]))
         mapping.update(balanced_classes)
+        motor = review.load(catalog / "ontology-rdoc-motor-actions-batch.json")
+        motor_release = self.atlas_release(catalog, motor["release"])
+        motor_base = preceding(motor_release, motor)
+        motor_sheet = catalog / "sources/hio-rdoc-acoes-motoras.tsv"
+        initial = classes.batch(motor_base, motor_sheet, [], motor_release["release"])
+        self.assertEqual(motor["sources"], [])
+        self.assertEqual(motor["nodes"][:-1], initial["nodes"])
+        self.assertEqual(motor["relations"][:-1], initial["relations"])
+        self.assertEqual(review.expand_batch(motor_base, motor), motor_release)
+        review.assess(motor_base, motor_release)
+        classifications = classes.overrides(motor_sheet)
+        self.assertEqual(classifications, {
+            "rdoc-acao-motora-iniciacao": (1, "faceta"),
+            "rdoc-acao-motora-inibicao-termino": (1, "faceta"),
+            "rdoc-padroes-motores-inatos": (1, "indeterminado"),
+        })
+        indicator = "rdoc-acao-tempo-inicio"
+        initiation = "rdoc-acao-motora-iniciacao"
+        self.assertEqual([node["version"] for node in motor_release["nodes"] if node["id"] == indicator],
+                         [1, 2])
+        self.assertEqual([(edge["from"]["version"], edge["to"]["id"]) for edge in motor_release["relations"]
+                          if edge["predicate"] == "operacionaliza" and edge["from"]["id"] == indicator],
+                         [(1, "rdoc-acao-motora-planejamento"), (2, initiation)])
+        self.assertTrue(any(edge["from"]["id"] == "hirs31-plano-motor" and edge["predicate"] == "operacionaliza"
+                            and edge["to"]["id"] == "rdoc-acao-motora-planejamento"
+                            for edge in motor_release["relations"]))
+        overlap = [(edge["from"]["id"], edge["to"]["id"]) for edge in motor["relations"]
+                   if edge["predicate"] == "sobrepoe"]
+        self.assertEqual(overlap, [("rdoc-acao-motora-inibicao-termino", "rdoc-inibicao-resposta")])
+        self.assertEqual(motor["relations"][-1]["source_ids"], ["nimh-rdoc-definitions"])
+        active, _, linked_indicators = current_graph(motor_release)
+        self.assertEqual(active[indicator]["version"], 2)
+        self.assertEqual(linked_indicators[initiation], {indicator: {"nimh-rdoc-definitions"}})
+        self.assertNotIn(indicator, linked_indicators["rdoc-acao-motora-planejamento"])
+        self.assertIn("hirs31-plano-motor", linked_indicators["rdoc-acao-motora-planejamento"])
+        guide = guides["indicators"][indicator]
+        self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(classifications)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
