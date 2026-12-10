@@ -469,3 +469,9 @@ A revisão 1.11.0 do HMAA torna investigável o indicador de aprofundamento
 após a primeira exposição. A atividade da família guiada registra a sequência
 entre contato, oportunidade e ação relatada. A fonte e a revisão do vínculo
 VIA são explícitas, assim como o consentimento próprio e os limites do relato.
+
+A revisão 1.12.0 do HMAA acrescenta dois roteiros autorais. O primeiro
+registra decisões fictícias e o critério declarado em casos comparáveis.
+O segundo registra novidade emocional percebida com referência pessoal
+ou ausência de comparação. As relações com o Atlas mantêm fonte, revisão,
+procedência, limites e consentimento separado por atividade.

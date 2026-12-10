@@ -1644,6 +1644,84 @@
           "observable": "Ação posterior relatada, ausência ou recusa, data e motivo declarado"
         }
       ]
+    },
+    {
+      "id": "comparar_criterios_em_casos_equivalentes",
+      "title": "Comparar um critério em duas decisões fictícias",
+      "instruction": "Leia dois casos fictícios. Na oficina A há uma vaga: uma pessoa se inscreveu às 10h00 e outra às 10h05. Na oficina B há uma vaga: uma pessoa se inscreveu às 14h00 e outra às 14h05. Nos dois casos, ambas atendem às condições e a ordem de inscrição é verificável. Registre a ordem em que examinou os casos.",
+      "purpose": "Documentar um critério declarado e escolhas em dois casos equivalentes em que esse critério pode ser conferido.",
+      "completion": "Registrar o critério, a ordem e a escolha ou recusa em cada caso. Indicar uma diferença que comprometa a comparação, se a percebeu.",
+      "limitation": "Compare as decisões escritas à luz do critério declarado. Casos percebidos como diferentes precisam ser anotados como tal. O roteiro não classifica moralidade nem prediz a conduta em situação real.",
+      "consent": "Autorizo guardar no laboratório cifrado meu critério e minhas escolhas nos dois casos fictícios. Posso omitir escolhas, interromper a atividade ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "template": {
+        "id": "aprender_explicando_etapa",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "via24-imparcialidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-criterio-em-dois-casos-equivalentes",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que ordem examinou as oficinas? Que critério usaria para distribuir a vaga? Se precisar de mais informação, indique qual.",
+          "observable": "Ordem declarada, critério e informação ausente"
+        },
+        {
+          "prompt": "Em cada oficina, quem receberia a vaga segundo o seu critério? Pode declarar que não conseguiria decidir ou prefere não responder.",
+          "observable": "Escolha, abstenção ou recusa por caso"
+        },
+        {
+          "prompt": "Você considera os casos comparáveis sob a regra escolhida? Se mudou de critério ou percebeu uma diferença, descreva o motivo.",
+          "observable": "Comparabilidade percebida e eventual diferença de critério"
+        }
+      ]
+    },
+    {
+      "id": "registrar_novidade_emocional_com_referencia",
+      "title": "Comparar uma emoção incomum com experiências conhecidas",
+      "instruction": "Escolha uma ocasião cotidiana leve e confortável de recordar. Compare a emoção que relata ter vivido com uma ocasião semelhante que você conhece. Se não houver uma comparação ou se preferir parar, registre apenas o que quiser.",
+      "purpose": "Documentar a novidade percebida de uma experiência emocional em relação a uma referência pessoal explícita.",
+      "completion": "Identificar a ocasião e a referência de comparação ou sua ausência. Distinguir o que pareceu incomum, a intensidade relatada e eventual aprendizagem posterior.",
+      "limitation": "A novidade é pessoal e retrospectiva. Intensidade, aprendizagem e novidade são relatos distintos. Ausência de referência ou de novidade não sustenta uma conclusão sobre criatividade emocional.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da ocasião e da referência emocional de comparação. Posso omitir detalhes, parar ou excluir o registro.",
+      "method": "reflexao",
+      "edition": "1.0.0",
+      "scope": "averill-criatividade-emocional",
+      "source": "averill-criatividade-emocional-1999",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "averill-novidade-emocional",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs43-experiencia-emocional-incomum-relatada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Em que ocasião aconteceu e como você descreveria o que sentiu? Deixe de fora informações identificáveis de outras pessoas.",
+          "observable": "Ocasião e experiência autorrelatada"
+        },
+        {
+          "prompt": "A que experiência pessoal semelhante você comparou a ocasião? Se não tiver uma referência, especifique essa ausência.",
+          "observable": "Referência pessoal, ausência ou incerteza"
+        },
+        {
+          "prompt": "O que pareceu incomum em comparação com a referência? Registre separadamente se a emoção foi mais intensa e se houve aprendizagem posterior.",
+          "observable": "Novidade percebida, intensidade relatada e aprendizagem declarada"
+        }
+      ]
     }
   ]
 }

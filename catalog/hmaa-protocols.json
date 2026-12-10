@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -7133,6 +7133,96 @@
               "id": "qualificar",
               "prompt": "Você fez algo além do primeiro contato? Registre quando e o que fez, se foi por escolha, exigência ou ambas. Se não fez ou prefere omitir, você pode indicar isso.",
               "observable": "Ação posterior relatada, ausência ou recusa, data e motivo declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_criterios_em_casos_equivalentes",
+      "title": "Comparar um critério em duas decisões fictícias",
+      "instruction": "Leia dois casos fictícios. Na oficina A há uma vaga: uma pessoa se inscreveu às 10h00 e outra às 10h05. Na oficina B há uma vaga: uma pessoa se inscreveu às 14h00 e outra às 14h05. Nos dois casos, ambas atendem às condições e a ordem de inscrição é verificável. Registre a ordem em que examinou os casos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar um critério declarado e escolhas em dois casos equivalentes em que esse critério pode ser conferido.",
+        "completion": "Registrar o critério, a ordem e a escolha ou recusa em cada caso. Indicar uma diferença que comprometa a comparação, se a percebeu.",
+        "limitation": "Compare as decisões escritas à luz do critério declarado. Casos percebidos como diferentes precisam ser anotados como tal. O roteiro não classifica moralidade nem prediz a conduta em situação real.",
+        "consent": "Autorizo guardar no laboratório cifrado meu critério e minhas escolhas nos dois casos fictícios. Posso omitir escolhas, interromper a atividade ou excluir o registro.",
+        "atlas_node": "hirs43-criterio-em-dois-casos-equivalentes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de aprender_explicando_etapa, edição 1.0.0. Indicador hirs43-criterio-em-dois-casos-equivalentes, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ordem examinou as oficinas? Que critério usaria para distribuir a vaga? Se precisar de mais informação, indique qual.",
+              "observable": "Ordem declarada, critério e informação ausente"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em cada oficina, quem receberia a vaga segundo o seu critério? Pode declarar que não conseguiria decidir ou prefere não responder.",
+              "observable": "Escolha, abstenção ou recusa por caso"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você considera os casos comparáveis sob a regra escolhida? Se mudou de critério ou percebeu uma diferença, descreva o motivo.",
+              "observable": "Comparabilidade percebida e eventual diferença de critério"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_novidade_emocional_com_referencia",
+      "title": "Comparar uma emoção incomum com experiências conhecidas",
+      "instruction": "Escolha uma ocasião cotidiana leve e confortável de recordar. Compare a emoção que relata ter vivido com uma ocasião semelhante que você conhece. Se não houver uma comparação ou se preferir parar, registre apenas o que quiser.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "averill-criatividade-emocional",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar a novidade percebida de uma experiência emocional em relação a uma referência pessoal explícita.",
+        "completion": "Identificar a ocasião e a referência de comparação ou sua ausência. Distinguir o que pareceu incomum, a intensidade relatada e eventual aprendizagem posterior.",
+        "limitation": "A novidade é pessoal e retrospectiva. Intensidade, aprendizagem e novidade são relatos distintos. Ausência de referência ou de novidade não sustenta uma conclusão sobre criatividade emocional.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da ocasião e da referência emocional de comparação. Posso omitir detalhes, parar ou excluir o registro.",
+        "atlas_node": "hirs43-experiencia-emocional-incomum-relatada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs43-experiencia-emocional-incomum-relatada, revisão 1. Fonte averill-criatividade-emocional-1999. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ocasião aconteceu e como você descreveria o que sentiu? Deixe de fora informações identificáveis de outras pessoas.",
+              "observable": "Ocasião e experiência autorrelatada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A que experiência pessoal semelhante você comparou a ocasião? Se não tiver uma referência, especifique essa ausência.",
+              "observable": "Referência pessoal, ausência ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que pareceu incomum em comparação com a referência? Registre separadamente se a emoção foi mais intensa e se houve aprendizagem posterior.",
+              "observable": "Novidade percebida, intensidade relatada e aprendizagem declarada"
             }
           ]
         }

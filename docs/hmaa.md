@@ -390,3 +390,11 @@ de 2004. A atividade registra data ou ordem aproximada, oportunidade
 concreta, ação posterior, recusa e motivo declarado. Ela tem consentimento
 próprio e separa ação voluntária, exigida, mista e incerta. O relato descreve
 uma ocasião e não sustenta escores ou características estáveis.
+
+O HMAA 1.12.0 inclui no nível Advanced uma comparação de dois casos
+fictícios equivalentes com fonte VIA (2004). A ordem, o critério, as
+escolhas e a comparabilidade percebida ficam explícitos. No nível
+Standard, uma atividade com referência a Averill (1999) registra a
+novidade emocional declarada, a referência pessoal e sua eventual
+ausência. Intensidade e aprendizagem têm observações próprias. Os dois
+roteiros usam consentimento independente e dispensam pontuação psicológica.

@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 170)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 137)
+        self.assertEqual(len({row["id"] for row in protocols}), 172)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 139)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 56, 3: 54, 4: 25, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 57, 3: 55, 4: 25, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -199,6 +199,7 @@ class CatalogTest(unittest.TestCase):
             "hirs43-aprendizagem-declarada-apos-emocao", "hirs43-contribuicao-propria-em-atividade-coletiva",
             "hirs43-condicao-de-escolha-da-estrategia", "hirs43-esforco-concorrente-na-janela-de-estudo",
             "hirs43-acao-de-aprofundamento-apos-exposicao",
+            "hirs43-criterio-em-dois-casos-equivalentes", "hirs43-experiencia-emocional-incomum-relatada",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
