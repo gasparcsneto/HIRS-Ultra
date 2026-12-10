@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.47.0",
+  "ontology_release": "0.48.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1473,6 +1473,14 @@
     "hirs47-inveja-relatada-ante-vantagem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs47-orgulho-relatado-por-acao-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs47-vergonha-relatada-sobre-atributo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-autodefinicao-valorizada-para-agir": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-autodefinicao-valorizada-para-compreender-si": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-avaliacao-da-acao-em-situacao-delimitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-bem-estar-proximo-priorizado-entre-opcoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-benevolencia-atribuida-com-interesse-do-publico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-observacao-proposta-para-diferenciar-explicacoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-prazer-sensorial-citado-como-motivo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs48-resultado-assumido-antes-do-plano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

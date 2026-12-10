@@ -539,3 +539,11 @@ reciprocidade percebida, resposta a perspectivas divergentes, disposição
 solidária e integridade atribuída a uma fonte fictícia. Cada roteiro usa
 um indicador vigente, consentimento próprio e limites de interpretação.
 [Atividades autorizadas](hmaa.md)
+
+O Atlas 0.48.0 acrescenta oito indicadores para alvos vigentes sem vínculo
+direto anterior em seis macrodomínios. As fichas registram prazer e cuidado
+como motivos, meta assumida, avaliação de uma ação, eficácia e sentido
+na autodefinição, observação científica proposta e benevolência atribuída
+a uma fonte fictícia. As janelas preservam a distinção entre relato,
+ação e desfecho. Os vínculos estão versionados com suas fontes e mantêm
+o estatuto de candidatos.

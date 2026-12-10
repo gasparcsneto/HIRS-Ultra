@@ -485,6 +485,39 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({edge["predicate"] for edge in pekrun["relations"]},
                          {"parte_de", "sobrepoe", "operacionaliza"})
         mapping.update(pekrun_classes)
+        balanced = review.load(catalog / "ontology-balanced-values-cognition-batch.json")
+        balanced_release = self.atlas_release(catalog, balanced["release"])
+        balanced_base = preceding(balanced_release, balanced)
+        balanced_sheet = catalog / "sources/hio-indicadores-valores-cognicao.tsv"
+        self.assertEqual(balanced["sources"], [])
+        self.assertEqual(classes.batch(balanced_base, balanced_sheet, [], balanced_release["release"]), balanced)
+        self.assertEqual(review.expand_batch(balanced_base, balanced), balanced_release)
+        review.assess(balanced_base, balanced_release)
+        balanced_classes = classes.overrides(balanced_sheet)
+        self.assertEqual(set(balanced_classes.values()), {(1, "indicador")})
+        expected_targets = {
+            "schwartz21-hedonismo": "schwartz-refinado-2012",
+            "schwartz21-benevolencia-cuidado": "schwartz-refinado-2012",
+            "gollwitzer-meta-assumida": "gollwitzer-intencoes-implementacao-1999",
+            "tpb-atitude": "ajzen-planejado-1991",
+            "vignoles-eficacia-identitaria": "vignoles-motivos-identidade-2006",
+            "vignoles-sentido-identitario": "vignoles-motivos-identidade-2006",
+            "ocde-criatividade-cientifica": "ocde-pisa-criatividade",
+            "meti-benevolencia": "hendriks-meti-2015",
+        }
+        already_observed = {edge["to"]["id"] for edge in balanced_base["relations"]
+                            if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(set(expected_targets).isdisjoint(already_observed))
+        self.assertEqual(len(balanced["relations"]), len(expected_targets))
+        self.assertEqual({edge["to"]["id"]: edge["source_ids"][0] for edge in balanced["relations"]},
+                         expected_targets)
+        self.assertEqual({node["id"] for node in balanced["nodes"]}, set(balanced_classes))
+        for edge in balanced["relations"]:
+            self.assertEqual((edge["predicate"], edge["to"]["version"]), ("operacionaliza", 1))
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        self.assertTrue(all(node["status"] == "candidato" for node in balanced["nodes"]))
+        mapping.update(balanced_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

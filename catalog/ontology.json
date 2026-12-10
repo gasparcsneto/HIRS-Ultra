@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.47.0",
+  "release": "0.48.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -26636,6 +26636,110 @@
         "pekrun-controle-valor-2024"
       ],
       "operationalization": "Preservar a pergunta anterior, o que passou a fazer sentido e a emoção declarada. Distinguir esclarecimento percebido, veracidade da explicação e satisfação por concluir a tarefa. Se a pergunta anterior faltar, registrar a lacuna."
+    },
+    {
+      "id": "hirs48-prazer-sensorial-citado-como-motivo",
+      "kind": "indicador",
+      "label": "Gratificação sensorial citada como motivo de escolha",
+      "definition": "Registro de como a pessoa declara ter considerado prazer ou gratificação sensorial ao comparar alternativas concretas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Descrever alternativas, experiência antecipada e peso atribuído à gratificação na escolha. Registrar outros motivos quando citados e marcar ausência ou incerteza. Usar categorias gerais."
+    },
+    {
+      "id": "hirs48-bem-estar-proximo-priorizado-entre-opcoes",
+      "kind": "indicador",
+      "label": "Bem-estar de pessoa próxima priorizado entre opções",
+      "definition": "Critério de bem-estar de uma pessoa próxima que o participante declara ter valorizado em uma escolha específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Identificar alternativas sem dados de terceiros e registrar se considerou o bem-estar alheio, qual aspecto e o que competia com essa prioridade. Preservar ausência ou incerteza."
+    },
+    {
+      "id": "hirs48-resultado-assumido-antes-do-plano",
+      "kind": "indicador",
+      "label": "Resultado assumido antes de formular um plano",
+      "definition": "Resultado que a pessoa declara ter escolhido perseguir antes de escolher onde, quando ou como executaria uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Relatar resultado escolhido, indício que sinalizaria seu alcance e momento em que o assumiu. Se apenas considerou uma possibilidade ou recuperou o relato depois, registrar isso separadamente."
+    },
+    {
+      "id": "hirs48-avaliacao-da-acao-em-situacao-delimitada",
+      "kind": "indicador",
+      "label": "Avaliação da realização de uma ação delimitada",
+      "definition": "Avaliação favorável, desfavorável, mista ou indeterminada que uma pessoa atribui a executar uma ação definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Definir ação, situação e período. Anotar avaliação declarada e justificativa, contemplando motivos divergentes. Permitir resposta ausente e distinguir avaliação, aprovação percebida e intenção."
+    },
+    {
+      "id": "hirs48-autodefinicao-valorizada-para-agir",
+      "kind": "indicador",
+      "label": "Autodefinição valorizada por favorecer a capacidade de agir",
+      "definition": "Justificativa em que a pessoa diz valorizar uma autodefinição por associá-la à possibilidade de atuar numa circunstância identificável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Indicar uma autodefinição escolhida em termos genéricos, a situação e como o elemento ajudaria ou não a agir. Admitir ausência, outro motivo ou incerteza. Marcar quando o registro compartilha origem com outro motivo identitário."
+    },
+    {
+      "id": "hirs48-autodefinicao-valorizada-para-compreender-si",
+      "kind": "indicador",
+      "label": "Autodefinição valorizada por ajudar a compreender quem se é",
+      "definition": "Justificativa em que a pessoa diz valorizar uma autodefinição por ajudá-la a compreender quem é em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Anotar autodefinição voluntária e explicar em termos genéricos o que ela torna inteligível sobre si. Distinguir sentido, eficácia para agir e outros motivos. Marcar ausência ou múltiplas justificativas com a mesma origem."
+    },
+    {
+      "id": "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+      "kind": "indicador",
+      "label": "Observação proposta para distinguir duas explicações",
+      "definition": "Ideia de observação que a pessoa formula para investigar um cenário com duas explicações plausíveis e consequências potencialmente diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ],
+      "operationalization": "Em cenário autoral e aberto, registrar a observação proposta, o que poderia ocorrer sob cada explicação e o que deixaria a comparação indeterminada. Aceitar propostas alternativas, limites ou ausência de resposta."
+    },
+    {
+      "id": "hirs48-benevolencia-atribuida-com-interesse-do-publico",
+      "kind": "indicador",
+      "label": "Benevolência atribuída pela atenção aos interesses do público",
+      "definition": "Razão apresentada para atribuir ou não cuidado com o público a uma fonte fictícia, em função de um elemento da comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ],
+      "operationalization": "Descrever o elemento observado, quem poderia se beneficiar e o que sustenta ou enfraquece atribuir atenção àquele interesse. Admitir evidência insuficiente e conservar separadas benevolência, integridade e competência."
     }
   ],
   "relations": [
@@ -59276,6 +59380,118 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-prazer-sensorial-citado-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-hedonismo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-bem-estar-proximo-priorizado-entre-opcoes",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-benevolencia-cuidado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-resultado-assumido-antes-do-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-meta-assumida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-avaliacao-da-acao-em-situacao-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-atitude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-autodefinicao-valorizada-para-agir",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-eficacia-identitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-autodefinicao-valorizada-para-compreender-si",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-sentido-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "ocde-criatividade-cientifica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-pisa-criatividade"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs48-benevolencia-atribuida-com-interesse-do-publico",
+        "version": 1
+      },
+      "to": {
+        "id": "meti-benevolencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hendriks-meti-2015"
       ]
     }
   ],

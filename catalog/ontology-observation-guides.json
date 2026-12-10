@@ -1,6 +1,6 @@
 {
-  "version": "1.19.0",
-  "ontology_release": "0.47.0",
+  "version": "1.20.0",
+  "ontology_release": "0.48.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3253,6 +3253,54 @@
       "context": "Investigação cotidiana de uma dúvida escolhida pela pessoa",
       "window": "Após o esclarecimento percebido, relacionando-o à pergunta anterior caso registrada",
       "limitation": "Compreensão percebida e correção factual requerem registros próprios. A satisfação por um resultado externo pode coincidir e deve conservar seu objeto."
+    },
+    "hirs48-prazer-sensorial-citado-como-motivo": {
+      "method": "Autorrelato de escolha situada com alternativas explicitadas",
+      "context": "Escolha cotidiana de baixa exposição em que pelo menos duas alternativas são conhecidas",
+      "window": "Antes de agir ou em lembrança identificada da deliberação",
+      "limitation": "O prazer esperado como motivo difere do prazer sentido depois, da frequência do comportamento e de uma disposição estável."
+    },
+    "hirs48-bem-estar-proximo-priorizado-entre-opcoes": {
+      "method": "Autorrelato de critérios de decisão com opções e motivos separados",
+      "context": "Escolha cotidiana e voluntária sem identificar pessoa próxima ou descrever condição sensível",
+      "window": "Na comparação de opções ou em registro retrospectivo explicitamente identificado",
+      "limitation": "A prioridade relatada e a ajuda efetivamente prestada são registros distintos. Ela também difere da resposta percebida da outra pessoa."
+    },
+    "hirs48-resultado-assumido-antes-do-plano": {
+      "method": "Autorrelato de compromisso com um resultado e critério de alcance",
+      "context": "Projeto cotidiano escolhido pelo participante com uma decisão reconhecível sobre a meta",
+      "window": "Após assumir a meta e antes da formulação do plano, ou em recordação identificada desse intervalo",
+      "limitation": "O compromisso e o critério são declarados. O registro distingue desejo geral, plano, ação e resultado observado."
+    },
+    "hirs48-avaliacao-da-acao-em-situacao-delimitada": {
+      "method": "Autorrelato situado sobre avaliação de um comportamento identificado",
+      "context": "Comportamento voluntário e de baixo risco com condições reconhecíveis",
+      "window": "Antes da ação pretendida ou em lembrança identificada da avaliação anterior",
+      "limitation": "A avaliação da ação difere de capacidade percebida, pressão social e probabilidade de realizá-la. Um relato posterior pode incorporar o desfecho."
+    },
+    "hirs48-autodefinicao-valorizada-para-agir": {
+      "method": "Autorreflexão situada com autodefinição, circunstância e razão relatadas",
+      "context": "Situação cotidiana escolhida e autodefinição confortável de compartilhar",
+      "window": "Ao refletir sobre o elemento numa circunstância atual ou após uma ocasião identificada",
+      "limitation": "O motivo atribuído a um elemento identitário difere de capacidade demonstrada e de explicar quem se é. O uso comum da mesma situação preserva origem compartilhada."
+    },
+    "hirs48-autodefinicao-valorizada-para-compreender-si": {
+      "method": "Autorreflexão sobre a razão declarada para valorizar uma autodefinição",
+      "context": "Episódio ou transição cotidiana em que a autodefinição foi considerada de maneira voluntária",
+      "window": "Durante a reflexão ou depois de recordar a ocasião, registrando a diferença",
+      "limitation": "Sentido atribuído a uma autodefinição é distinto de coerência corroborada por outros registros ou capacidade funcional. Dois relatos da mesma ocasião podem depender um do outro."
+    },
+    "hirs48-observacao-proposta-para-diferenciar-explicacoes": {
+      "method": "Proposta aberta e original de investigação, sem gabarito nem execução obrigatória",
+      "context": "Cenário cotidiano fictício sem riscos, com duas explicações plausíveis explicitadas",
+      "window": "Após ler o cenário e antes de qualquer retorno sobre a proposta",
+      "limitation": "A proposta observa elaboração de uma ideia situada. A resposta não determina originalidade, desempenho científico, adequação da explicação ou escala PISA."
+    },
+    "hirs48-benevolencia-atribuida-com-interesse-do-publico": {
+      "method": "Julgamento situado após cenário fictício, com justificativa e alternativa",
+      "context": "Mensagem autoral que descreve como uma fonte fictícia comunica uma decisão e permite interpretações diferentes",
+      "window": "Após ler a mensagem e antes de consultar uma avaliação externa",
+      "limitation": "O julgamento do observador difere de intenção real, veracidade ou perícia. A mesma mensagem pode originar mais de um julgamento sem independência demonstrada."
     }
   }
 }
