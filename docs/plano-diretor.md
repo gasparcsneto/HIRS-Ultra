@@ -489,3 +489,12 @@ situadas de expectativa de consequência, afeto estético, adiamento de
 divergência, detalhe sensorial neutro e informação potencialmente
 enganosa em jogo fictício. As cinco ligações preservam fontes,
 revisões e consentimentos independentes.
+
+O Atlas 0.44.0 incorpora um subdomínio de emoções epistêmicas e
+três estados candidatos descritos por Pekrun (2024). Três indicadores
+situados permitem delimitar retrospectivamente a surpresa e registrar
+curiosidade prospectiva e confusão durante a elaboração de informação.
+O lote usa o importador de fichas existente, a mesma edição da fonte
+e as revisões vigentes dos nós. As atividades, os instrumentos e as
+inferências preservam suas regras de revisão e elegibilidade.
+[Confiabilidade multimétodo](confiabilidade-multimetodo.md)

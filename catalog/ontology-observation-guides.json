@@ -1,6 +1,6 @@
 {
-  "version": "1.15.0",
-  "ontology_release": "0.43.0",
+  "version": "1.16.0",
+  "ontology_release": "0.44.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3139,6 +3139,24 @@
       "context": "Decisão cotidiana sobre acordo simples, sem identificação de terceiros",
       "window": "No compromisso e na ocasião em que pode ser cumprido",
       "limitation": "Separar motivo de manter-se confiável, cumprimento e avaliação de terceiros. Não inferir confiabilidade estável."
+    },
+    "hirs44-surpresa-apos-expectativa-contrariada": {
+      "method": "Registro pareado de expectativa e relato posterior",
+      "context": "Ocasião voluntária de baixo risco em que uma expectativa antecede um evento verificável",
+      "window": "Expectativa antes do evento e surpresa relatada depois, com datas distintas",
+      "limitation": "Tratar recordação da expectativa como retrospectiva. Expectativa contrariada e surpresa relatada podem vir da mesma fonte e não demonstram causalidade."
+    },
+    "hirs44-desejo-de-saber-ante-lacuna": {
+      "method": "Autorrelato prospectivo da lacuna e do desejo de saber",
+      "context": "Situação de aprendizagem voluntária em que a pessoa identifica informação que gostaria de obter",
+      "window": "Após reconhecer a lacuna e antes de consultar uma resposta",
+      "limitation": "Distinguir lacuna percebida, desejo declarado e eventual busca posterior. A ausência de busca não contradiz por si só o relato."
+    },
+    "hirs44-confusao-ante-informacao-contraditoria": {
+      "method": "Registro situado de contradição percebida e dificuldade de compreender",
+      "context": "Leitura ou atividade de aprendizagem não privativa com informações distintas que a pessoa pode comparar",
+      "window": "Durante o contato ou logo após, antes de receber uma explicação",
+      "limitation": "Manter separadas a contradição percebida, a exatidão da informação, a dificuldade declarada e o eventual erro. Guardar ausência ou incerteza quando não houver comparação suficiente."
     }
   }
 }

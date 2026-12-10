@@ -367,6 +367,29 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertTrue(all(guides["indicators"][node["id"]][key].strip()
                                     for key in ("method", "context", "window", "limitation")))
         mapping.update(context_overrides)
+        epistemic = review.load(catalog / "ontology-epistemic-emotions-batch.json")
+        epistemic_release = self.atlas_release(catalog, epistemic["release"])
+        epistemic_base = preceding(epistemic_release, epistemic)
+        epistemic_sheet = catalog / "sources/hio-emocoes-epistemicas.tsv"
+        self.assertEqual(epistemic["sources"], [])
+        self.assertEqual(classes.batch(epistemic_base, epistemic_sheet, [], epistemic_release["release"]), epistemic)
+        self.assertEqual(review.expand_batch(epistemic_base, epistemic), epistemic_release)
+        review.assess(epistemic_base, epistemic_release)
+        epistemic_classes = classes.overrides(epistemic_sheet)
+        self.assertEqual(epistemic_classes["pekrun-emocoes-epistemicas"], (1, "agrupamento"))
+        expected_states = {"pekrun-epistemica-surpresa", "pekrun-epistemica-curiosidade", "pekrun-epistemica-confusao"}
+        self.assertEqual({id for id, classification in epistemic_classes.items() if classification == (1, "estado")},
+                         expected_states)
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            and node["status"] == "candidato" for node in epistemic["nodes"]))
+        self.assertEqual({edge["predicate"] for edge in epistemic["relations"]}, {"parte_de", "operacionaliza"})
+        operational = [edge for edge in epistemic["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["to"]["id"] for edge in operational}, expected_states)
+        self.assertEqual(len(operational), 3)
+        for edge in operational:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(epistemic_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

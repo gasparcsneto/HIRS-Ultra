@@ -965,3 +965,22 @@ foram verificados. Na recuperação, o teste aguardou o limite de
 login antes de usar a nova chave. Os testes físicos e a decisão
 sobre proteção administrativa da main dependem do proprietário.
 [Operação privada](alpha-operacao.md) · [Proteção da main](engenharia-ci.md)
+
+O Atlas 0.44.0 separa três estados epistêmicos descritos por Pekrun (2024,
+tabela 2 e pp. 19–20). A surpresa tem como objeto uma expectativa
+contrariada. A curiosidade se volta à informação desejada que ainda
+falta. A confusão acompanha informação percebida como contraditória e
+difícil de compreender. O recorte é distinto das emoções referidas
+à atividade ou ao desfecho de realização. A curiosidade situada tem
+janela própria. A inquisitividade no HEXACO descreve uma disposição
+e a atividade de aprofundamento associada ao VIA registra uma ação.
+
+Cada indicador tem contexto, janela, procedência e possibilidade de
+ausência. Uma anotação anterior de expectativa constitui registro
+temporal distinto de lembrá-la depois da surpresa. O desejo de
+saber pode ser registrado antes da resposta, enquanto a busca
+posterior constitui outra observação. Contradição percebida,
+exatidão e compreensão declarada permanecem em campos distintos.
+Quando os registros vêm da mesma pessoa ou ocasião, preserve a
+possível dependência. Eventual concordância nesses relatos pode
+refletir a fonte comum.
