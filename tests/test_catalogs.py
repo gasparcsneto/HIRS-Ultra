@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 178)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 144)
+        self.assertEqual(len({row["id"] for row in protocols}), 182)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 148)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 59, 3: 58, 4: 26, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 61, 3: 59, 4: 27, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -203,6 +203,8 @@ class CatalogTest(unittest.TestCase):
             "hirs42-consequencia-esperada-se-houver-acao", "hirs34-afeto-obra-em-ocasiao",
             "hirs35-abordagem-divergencia-adiada", "hirs43-detalhe-sensorial-sutil-relatado",
             "hirs43-informacao-potencialmente-enganosa-cenario",
+            "hirs28-evento-valencia", "hirs34-variacoes-regras-estaveis",
+            "hirs35-elementos-interpretacao-obra", "hirs34-reenquadramento-humor-relatado",
         })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))

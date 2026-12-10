@@ -505,3 +505,9 @@ situados. A sobreposição documentada reutiliza o monitoramento de
 Flavell. O planejamento anterior, a observação durante a tarefa e
 a avaliação posterior preservam janelas e procedências distintas.
 [Confiabilidade multimétodo](confiabilidade-multimetodo.md)
+
+O HMAA 1.15.0 torna investigáveis quatro indicadores em macrodomínios
+menos cobertos. Os roteiros registram valência de um aspecto da transição,
+exploração sob regras estáveis, elemento que sustenta uma interpretação
+estética e releitura humorada de episódio leve. O vínculo com o Atlas
+preserva a natureza de cada registro, sua fonte e sua janela.

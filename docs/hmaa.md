@@ -418,3 +418,10 @@ ocasião de apreciação, adiamento de uma divergência, percepção sensorial
 espontânea e interpretação de um indício em jogo fictício. Cada roteiro
 tem consentimento e vínculo próprios. O contexto, a procedência temporal,
 a ausência de informação e a recusa são registráveis sem atribuir escores.
+
+O HMAA 1.15.0 inclui quatro roteiros de transições de vida, imaginação,
+experiência estética e humor. Eles descrevem a valência de um aspecto
+com datas próprias, alternativas sob regras fixas, interpretação
+ancorada em um elemento percebido e releitura humorada relatada. Cada
+atividade tem um consentimento e uma ligação próprios com o Atlas.
+As transições conservam sua classificação como contexto.

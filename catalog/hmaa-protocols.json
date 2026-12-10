@@ -1,5 +1,5 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -7478,6 +7478,186 @@
               "id": "qualificar",
               "prompt": "O que precisaria observar para revisar sua interpretação? Pode responder que a informação é insuficiente.",
               "observable": "Necessidade de evidência complementar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_avaliacao_situada_de_transicao",
+      "title": "Registrar como avaliou um aspecto de uma transição",
+      "instruction": "Escolha uma mudança cotidiana de baixo risco e confortável de lembrar, como uma alteração de horário. Delimite um aspecto específico dessa mudança e registre como o avalia na ocasião do relato.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "luhmann-caracteristicas-eventos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a valência atribuída a um aspecto da transição em contexto e ocasião identificáveis.",
+        "completion": "Indicar quando ocorreu a mudança, quando foi escrita a avaliação, qual aspecto foi considerado e se a avaliação foi favorável, desfavorável, mista ou incerta.",
+        "limitation": "Uma avaliação situada do aspecto é distinta do impacto atribuído à transição e de uma mudança entre avaliações em datas diferentes. A descrição permanece vinculada à ocasião do relato.",
+        "consent": "Autorizo guardar no laboratório cifrado minha avaliação voluntária de um aspecto desta transição cotidiana, sem identificar terceiros. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs28-evento-valencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_uma_mudanca_de_papel, edição 1.0.0. Indicador hirs28-evento-valencia, revisão 1. Fonte luhmann-eventos-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que mudança escolheu e quando ela ocorreu, aproximadamente? Quando está fazendo este registro?",
+              "observable": "Mudança referida e datas do evento e do relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual aspecto específico escolheu avaliar? Por exemplo, o deslocamento ou o horário de uma atividade.",
+              "observable": "Aspecto contextual avaliado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como avalia esse aspecto na ocasião do registro? Descreva se há elementos favoráveis, desfavoráveis, mistos ou ainda incertos.",
+              "observable": "Valência atribuída ao aspecto e incerteza declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "explorar_alternativas_sob_regras_estaveis",
+      "title": "Explorar duas alternativas sob a mesma regra",
+      "instruction": "Imagine uma grade de três por três. Vá do canto superior esquerdo ao inferior direito com quatro movimentos horizontais ou verticais, sem repetir uma casa. Tente descrever duas trajetórias distintas sob essas mesmas regras. Você pode registrar as alternativas que encontrou, inclusive se encontrou apenas uma ou nenhuma.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "criatividade-espacos-boden",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar alternativas propostas enquanto as regras do espaço da tarefa permanecem estáveis.",
+        "completion": "Registrar as regras usadas, as trajetórias propostas e qualquer dúvida ou mudança no modo de interpretá-las.",
+        "limitation": "A atividade observa exploração declarada em uma tarefa autoral curta. Uma mudança de regra fica registrada separadamente. Quantidade de trajetórias e originalidade são aspectos distintos.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas alternativas e dúvidas voluntárias nesta tarefa autoral de regras fixas. Posso omitir, parar ou excluir o registro.",
+        "atlas_node": "hirs34-variacoes-regras-estaveis",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de aprender_explicando_etapa, edição 1.0.0. Indicador hirs34-variacoes-regras-estaveis, revisão 1. Fonte boden-espacos-1998. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que regra está seguindo quanto ao início, ao ponto final e aos movimentos permitidos?",
+              "observable": "Regras declaradas antes da exploração"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que trajetórias encontrou? Registre os movimentos em ordem e indique se ficou sem uma segunda alternativa.",
+              "observable": "Alternativas propostas ou ausência declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Manteve as mesmas regras? Indique se reinterpretou alguma condição ou se a verificação de uma trajetória ficou incerta.",
+              "observable": "Estabilidade das regras e lacunas de verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "vincular_interpretacao_a_elemento_de_obra",
+      "title": "Relacionar uma interpretação a um elemento percebido",
+      "instruction": "Escolha uma obra de acesso autorizado e confortável de observar. Em uma única ocasião, formule uma interpretação e aponte um elemento da obra que sustente sua leitura. Identifique a obra por um rótulo breve, sem reproduzi-la.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "apreciacao-estetica",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma interpretação declarada e o elemento percebido que a pessoa apresenta como apoio.",
+        "completion": "Registrar o contexto, a interpretação, o elemento citado e o que ficou incerto ou sem apoio observável.",
+        "limitation": "A interpretação da pessoa, seu agrado e seu afeto são observações distintas. O elemento citado sustenta uma leitura declarada e não estabelece a intenção de quem criou a obra.",
+        "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da obra e o elemento que cito, sem reproduzir a obra. Posso omitir detalhes, parar ou excluir.",
+        "atlas_node": "hirs35-elementos-interpretacao-obra",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs35-elementos-interpretacao-obra, revisão 1. Fonte leder-apreciacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual obra observou e em que condições? Indique a data aproximada e use um rótulo breve.",
+              "observable": "Obra referida e circunstâncias da observação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual interpretação formulou e que elemento percebido a sustenta? Por exemplo, uma disposição, uma mudança de ritmo ou um contraste.",
+              "observable": "Interpretação declarada e referência percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da leitura ainda ficou incerta ou sem apoio em um elemento percebido?",
+              "observable": "Lacunas e limites da interpretação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_nova_leitura_com_humor_proprio",
+      "title": "Registrar uma nova leitura de um episódio leve com humor",
+      "instruction": "Escolha um episódio leve em que recorda ter encontrado humor na própria leitura da situação. Descreva o que pensava antes e o que pensou depois, se houve uma diferença. Omita informações de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "formas-humor",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever uma sequência de interpretação e releitura humorada relatada pela própria pessoa.",
+        "completion": "Identificar o episódio, a primeira leitura lembrada, o elemento de humor e a leitura posterior ou sua ausência.",
+        "limitation": "A sequência recordada pode compartilhar memória e procedência. Outras explicações para a releitura devem permanecer abertas. O episódio não demonstra um efeito do humor ou um estilo estável.",
+        "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da leitura e da releitura humorada de um episódio leve, sem identificar terceiros. Posso omitir, parar ou excluir.",
+        "atlas_node": "hirs34-reenquadramento-humor-relatado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs34-reenquadramento-humor-relatado, revisão 1. Fonte martin-usos-humor-2003. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que episódio leve escolheu e quando ocorreu? Como lembra de ter entendido a situação na primeira ocasião?",
+              "observable": "Ocasião e interpretação anterior lembrada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que elemento identificou como humor na própria maneira de ver a situação?",
+              "observable": "Elemento de humor próprio atribuído"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que leitura veio depois, se houve? Indique se outras coisas também mudaram ou se não consegue ordenar os acontecimentos.",
+              "observable": "Interpretação posterior e incerteza sobre sequência"
             }
           ]
         }
