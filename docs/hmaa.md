@@ -494,3 +494,13 @@ manuais, fontes digitais e outros registros sem roteiro gravado,
 aparece a indicação de que as edições do protocolo estão indisponíveis.
 Comparações longitudinais continuam sujeitas à adequação do método, da
 janela, do contexto e das edições.
+
+O HMAA 1.21.0 acrescenta nove roteiros originais entre Essential e
+Advanced. Eles distinguem avaliação da ação, aprovação esperada e
+pressão percebida. Outras atividades registram meta assumida, passo
+planejado, execução em uma janela posterior, motivo para parar uma
+busca, escolha de verificação e papel da espera anunciada. As perguntas
+ficam visíveis na mesma tela. O participante declara se a informação
+foi registrada antes, durante, reconstruída depois ou imaginada, e
+identifica origem comum quando pertinente. Cenários fictícios,
+recordações e ações relatadas mantêm suas procedências. [Ajzen (1991)](https://doi.org/10.1016/0749-5978%2891%2990020-T) · [Gollwitzer (1999)](https://doi.org/10.1037/0003-066X.54.7.493) · [Little (1983)](https://doi.org/10.1177/0013916583153002) · [Simon (1955)](https://doi.org/10.2307/1884852) · [Kunda (1990)](https://doi.org/10.1037/0033-2909.108.3.480) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)

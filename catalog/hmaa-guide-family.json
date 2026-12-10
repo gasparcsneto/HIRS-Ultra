@@ -2814,6 +2814,357 @@
           "observable": "Procedência da razão e desfecho separado"
         }
       ]
+    },
+    {
+      "id": "formular_avaliacao_da_acao",
+      "title": "Avaliar uma ação numa situação delimitada",
+      "method": "reflexao",
+      "scope": "ajzen-tpb-proximais",
+      "source": "ajzen-planejado-1991",
+      "instruction": "Escolha uma ação cotidiana simples para considerar em um local e período definidos. Por exemplo, levar um livro a um ponto de troca no sábado. Não é preciso decidir se vai fazê-la.",
+      "purpose": "Descrever a avaliação declarada de executar uma ação em uma situação.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Avaliação, intenção e comportamento correspondem a informações diferentes. Este episódio não permite prever a execução.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a avaliação declarada de executar uma ação em uma situação, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "tpb-atitude",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs48-avaliacao-da-acao-em-situacao-delimitada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual ação você considera e em que situação? Indique o período usando termos gerais.",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Como você avalia realizar essa ação nessa situação? Pode entender a ação de modo favorável, desfavorável, misto ou indeterminado e explicar em suas palavras.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Separe sua avaliação da intenção de agir e de uma ação que tenha ocorrido. Se não tomou decisão, registre isso. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "registrar_aprovacao_esperada_em_cenario",
+      "title": "Descrever aprovação esperada antes de decidir",
+      "method": "reflexao",
+      "scope": "ajzen-tpb-crencas",
+      "source": "ajzen-planejado-1991",
+      "instruction": "Imagine que você viu um caderno perdido e está decidindo se o entrega ao balcão de achados. Outra pessoa participa como colega no cenário, mas você ainda não ouviu a opinião dela.",
+      "purpose": "Descrever a expectativa de aprovação ou desaprovação atribuída a um papel fictício.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Uma expectativa pode divergir da reação real da pessoa e da pressão social vivida. O exercício registra apenas a atribuição no cenário.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a expectativa de aprovação ou desaprovação atribuída a um papel fictício, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs35-aprovacao-esperada-acao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual ação está em consideração? Sobre qual papel genérico você pensou antes de decidir?",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Que reação você esperaria desse colega à ação, se alguma? Escreva o que sustenta a expectativa ou indique que faltam informações.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Distinga o que você espera de algo que a outra pessoa realmente expressou. Neste cenário, a opinião dela não foi fornecida. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_pressao_social_percebida",
+      "title": "Identificar a pressão percebida diante de uma ação",
+      "method": "reflexao",
+      "scope": "ajzen-tpb-proximais",
+      "source": "ajzen-planejado-1991",
+      "instruction": "Imagine uma reunião fictícia em que resta uma dúvida. Uma pessoa prefere encerrar no horário, outra sugere abrir mais alguns minutos e alguém não manifesta preferência. Você pode falar, permanecer em silêncio ou pedir outra ocasião.",
+      "purpose": "Descrever a direção e a intensidade em palavras próprias da pressão social percebida.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "O registro descreve pressão percebida. Ele não confirma aprovação, coerção real ou obrigação estável.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a direção e a intensidade em palavras próprias da pressão social percebida, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "tpb-norma",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs46-pressao-social-percebida-ante-acao-definida",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual ação você toma como referência neste cenário e quais sugestões foram dadas?",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Você sentiria pressão para agir, evitar a ação ou nenhuma pressão? Descreva a intensidade em suas palavras e se percebe pressões em direções diferentes.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Distinga a pressão que percebeu, a aprovação que imagina e o que foi dito no cenário. Registre incerteza quando não der para separar. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "descrever_meta_assumida_antes_do_plano",
+      "title": "Registrar um resultado assumido antes de planejar",
+      "method": "reflexao",
+      "scope": "gollwitzer-planejamento-contingente",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "instruction": "Pense em um resultado cotidiano que gostaria de alcançar. Escolha um objetivo simples, como terminar uma leitura breve. Deixe para depois a descrição de como faria.",
+      "purpose": "Descrever o resultado assumido como meta antes de formular um plano.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Uma meta declarada não demonstra que houve planejamento, execução ou sucesso.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre o resultado assumido como meta antes de formular um plano, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-meta-assumida",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs48-resultado-assumido-antes-do-plano",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual resultado está em consideração? Como você reconheceria que ele foi alcançado?",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Você assumiu esse resultado como meta, apenas cogitou ou ainda não sabe? Se assumiu, diga quando em termos gerais.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Indique se já existia um plano em paralelo. Se a meta só foi formulada ao lembrar um plano posterior, deixe a ordem indeterminada. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "registrar_proximo_passo_em_projeto",
+      "title": "Definir o próximo passo de um projeto em andamento",
+      "method": "reflexao",
+      "scope": "little-projetos",
+      "source": "little-projetos-1983",
+      "instruction": "Escolha um projeto cotidiano que já começou, como organizar uma coleção. Foque no próximo passo depois do ponto atual e evite detalhes identificáveis.",
+      "purpose": "Descrever um próximo passo previsto durante um projeto em andamento.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Indicar um passo expressa planejamento situado. A previsão não comprova execução nem cumprimento do projeto.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um próximo passo previsto durante um projeto em andamento, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "little21-planejamento",
+        "version": 1
+      },
+      "indicator": {
+        "id": "little21-proximo-passo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual projeto você escolheu e em que ponto se encontra? Descreva apenas o necessário para situar o próximo passo.",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Qual seria o próximo passo executável, em que janela e com qual condição ou dependência? Pode dizer que ainda não há um passo definido.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Diga se a previsão já estava anotada ou apareceu neste registro. Caso o passo já tenha ocorrido, deixe a realização para um registro separado. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "verificar_passo_previsto_apos_janela",
+      "title": "Comparar um passo previsto com o que ocorreu",
+      "method": "observacao",
+      "scope": "little-projetos",
+      "source": "little-projetos-1983",
+      "instruction": "Escolha um projeto cotidiano e um passo previsto entre a primeira ação e o encerramento. O prazo do passo precisa ter passado. Se houver uma anotação anterior voluntária, consulte-a apenas na sua instalação e descreva o necessário em termos gerais.",
+      "purpose": "Descrever a execução observada de um passo intermediário diante de uma previsão conhecida.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Previsão e execução são informações distintas e podem compartilhar origem. Sem anotação anterior, a comparação prospectiva fica indeterminada.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a execução observada de um passo intermediário diante de uma previsão conhecida, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "little21-acao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "little21-passo-executado",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual passo aparecia na nota anterior, quando foi previsto e qual era o intervalo? Se não houver nota, declare que a previsão não pode ser confirmada.",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Que parte do passo foi realizada na janela? Informe se foi completa, parcial, não observada ou se faltam dados.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Separe o que pode recuperar da previsão do que sabe sobre a execução. Se os dois vieram de uma recordação posterior, deixe a comparação anterior como indeterminada. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "investigar_criterio_de_parada_da_busca",
+      "title": "Registrar o critério de parada de uma busca",
+      "method": "observacao",
+      "scope": "simon-busca-limitada",
+      "source": "simon-limitada-1955",
+      "instruction": "Escolha uma busca cotidiana sem urgência, por exemplo procurar um horário conveniente numa programação disponível. Se a busca ainda não começou, registre o critério mínimo antes de examinar as opções.",
+      "purpose": "Descrever o motivo declarado de encerrar ou continuar uma busca de alternativas.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "Parar por suficiência e interromper por tempo ou outra barreira são informações distintas. O roteiro não mede qualidade geral da decisão.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre o motivo declarado de encerrar ou continuar uma busca de alternativas, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "simon-parada",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs25-busca-parada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que condição mínima seria suficiente para você e a partir de quando ela foi definida?",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Quais alternativas você examinou e em que ponto parou ou continuou? Pode contar apenas as alternativas, sem listar nomes.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Indique se encontrou uma opção suficiente, interrompeu por outra razão, continuou a busca ou não dispõe de informação. Se o critério foi reconstruído depois, registre isso. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "registrar_meta_de_acuracia_e_verificacao",
+      "title": "Declarar uma meta de acurácia e escolher como verificar",
+      "method": "reflexao",
+      "scope": "kunda-direcao-raciocinio-motivado",
+      "source": "kunda-raciocinio-motivado-1990",
+      "instruction": "Imagine dois avisos fictícios com números diferentes de caixas entregues em um depósito. Você pode consultar a lista original de chegada, pedir outra cópia de um dos avisos ou adiar a conclusão.",
+      "purpose": "Descrever a busca declarada de acurácia e a verificação escolhida em um caso neutro.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "A acurácia declarada e a escolha de uma verificação não confirmam acurácia obtida ou motivo psicológico mais geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a busca declarada de acurácia e a verificação escolhida em um caso neutro, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "kunda-meta-acuracia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs42-meta-de-acuracia-e-verificacao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que objetivo você adotaria diante da divergência? Indique se determinar o número correto é importante ou se prefere adiar.",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "Qual verificação escolheria, se alguma, e que informação esperaria obter? Distinga a opção escolhida de uma checagem que ainda não ocorreu.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Separe a meta que declarou, a verificação que escolheria e um resultado que o cenário não forneceu. Informe se definiu a meta antes de considerar as opções ou só depois. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
+    },
+    {
+      "id": "registrar_papel_da_espera_em_uma_escolha",
+      "title": "Comparar opções com esperas anunciadas",
+      "method": "reflexao",
+      "scope": "rdoc21-valoracao",
+      "source": "nimh-rdoc-matriz-definicoes",
+      "instruction": "Imagine que você pode retirar quatro folhas em branco agora ou seis amanhã em um balcão fictício. As duas opções são gratuitas. A escolha é hipotética e você não precisa esperar de fato.",
+      "purpose": "Descrever o papel declarado da espera anunciada em uma escolha hipotética.",
+      "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
+      "limitation": "A escolha permanece ligada às duas opções descritas. A atividade não estima desconto temporal ou preferência estável.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre o papel declarado da espera anunciada em uma escolha hipotética, com sua procedência. Posso omitir detalhes, interromper ou excluir.",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "rdoc21-atraso",
+        "version": 1
+      },
+      "indicator": {
+        "id": "rdoc21-atraso-declarado",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual opção escolheria, se alguma? Conserve a quantidade e a espera que cada alternativa anuncia.",
+          "observable": "Caso, estado ou janela declarada"
+        },
+        {
+          "prompt": "A espera entrou na escolha? Separe o papel do prazo do papel da quantidade e diga se precisaria de outra informação.",
+          "observable": "Resposta específica da atividade"
+        },
+        {
+          "prompt": "Distingua a espera anunciada de um tempo realmente medido. Neste cenário, nenhuma espera foi medida. Declare se a informação foi anotada antes, registrada durante a situação, reconstruída depois ou imaginada. Indique origem comum quando as respostas vêm da mesma situação. Pode escrever ‘sem informação’, ‘não se aplica’ ou ‘prefiro não responder’.",
+          "observable": "Procedência, distinções do relato e recusa possível"
+        }
+      ]
     }
   ]
 }

@@ -616,3 +616,10 @@ e desesperança diante de um desfecho percebido como inevitável. As
 definições descrevem objetos e janelas temporais na teoria de controle e
 valor. Permanecem no catálogo conceitual, sem coleta, indicadores
 operacionais, rastreio clínico ou instrumentos. [Pekrun (2024), tabela 2 e seção Existential Emotions](https://doi.org/10.1007/s10648-024-09909-7)
+
+O HMAA 1.21.0 conecta nove indicadores vigentes do Atlas a roteiros
+próprios de deliberação e ação. Atividades sobre expectativa de
+aprovação e pressão social preservam formulações separadas. Os
+registros de projeto distinguem a previsão de um passo de sua execução
+posterior, com janela e origem declaradas. A versão e o contexto da
+atividade são preservados no registro local. [HMAA](hmaa.md)

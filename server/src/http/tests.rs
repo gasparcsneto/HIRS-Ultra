@@ -2690,7 +2690,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 167);
+    assert_eq!(guided.len(), 176);
     let mut groups = tokio::task::JoinSet::new();
     for group in guided.chunks(guided.len().div_ceil(2)) {
         let group = group.to_vec();
@@ -2757,8 +2757,12 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
                 } else {
                     "observacao_descritiva"
                 };
+                let record = &dossier["atlas_evidence"]["observations"][0];
+                assert_eq!(record["activity_version"], activity.edition, "{}", activity.id);
+                assert_eq!(record["protocol_guide_version"], protocol.execution.version, "{}", activity.id);
+                assert_eq!(record["context"], "cotidiano", "{}", activity.id);
                 assert_eq!(
-                    dossier["atlas_evidence"]["observations"][0]["result_kind"], result_kind,
+                    record["result_kind"], result_kind,
                     "{}",
                     activity.id
                 );

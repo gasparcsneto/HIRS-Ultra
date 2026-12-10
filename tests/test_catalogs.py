@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 203)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 167)
+        self.assertEqual(len({row["id"] for row in protocols}), 212)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 176)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 25, 2: 70, 3: 66, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 28, 2: 74, 3: 68, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -216,6 +216,10 @@ class CatalogTest(unittest.TestCase):
             "hirs48-bem-estar-proximo-priorizado-entre-opcoes", "hirs42-evitar-incomodo-como-motivo",
             "hirs34-regra-formal-motivo-declarado", "hirs48-prazer-sensorial-citado-como-motivo",
             "hirs43-continuidade-de-pratica-herdada-como-motivo", "hirs34-preservacao-ambiental-motivo",
+            "hirs48-avaliacao-da-acao-em-situacao-delimitada", "hirs35-aprovacao-esperada-acao",
+            "hirs46-pressao-social-percebida-ante-acao-definida", "hirs48-resultado-assumido-antes-do-plano",
+            "little21-proximo-passo", "little21-passo-executado", "hirs25-busca-parada",
+            "hirs42-meta-de-acuracia-e-verificacao", "rdoc21-atraso-declarado",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -261,6 +265,29 @@ class CatalogTest(unittest.TestCase):
             for marker in ("anotação anterior", "resposta inicial", "pergunta focal", "origem comum",
                            "sem informação", "não se aplica", "prefiro não responder"):
                 self.assertIn(marker, provenance["prompt"])
+        decisions = {
+            "formular_avaliacao_da_acao": ("hirs48-avaliacao-da-acao-em-situacao-delimitada", 1, "reflexao"),
+            "registrar_aprovacao_esperada_em_cenario": ("hirs35-aprovacao-esperada-acao", 1, "reflexao"),
+            "distinguir_pressao_social_percebida": ("hirs46-pressao-social-percebida-ante-acao-definida", 2, "reflexao"),
+            "descrever_meta_assumida_antes_do_plano": ("hirs48-resultado-assumido-antes-do-plano", 2, "reflexao"),
+            "registrar_proximo_passo_em_projeto": ("little21-proximo-passo", 2, "reflexao"),
+            "verificar_passo_previsto_apos_janela": ("little21-passo-executado", 3, "observacao"),
+            "investigar_criterio_de_parada_da_busca": ("hirs25-busca-parada", 2, "observacao"),
+            "registrar_meta_de_acuracia_e_verificacao": ("hirs42-meta-de-acuracia-e-verificacao", 3, "reflexao"),
+            "registrar_papel_da_espera_em_uma_escolha": ("rdoc21-atraso-declarado", 1, "reflexao"),
+        }
+        decision_guides = {item["id"]: item for item in generated if item["id"] in decisions}
+        self.assertEqual({key: (item["protocol"]["atlas_node"], item["level"], item["method"])
+                          for key, item in decision_guides.items()}, decisions)
+        prompts = [item["protocol"]["execution"]["steps"] for item in decision_guides.values()]
+        self.assertEqual(len({steps[1]["prompt"] for steps in prompts}), len(decisions))
+        for steps in prompts:
+            for marker in ("anotada antes", "reconstruída depois", "imaginada",
+                           "origem comum", "sem informação", "prefiro não responder"):
+                self.assertIn(marker, steps[2]["prompt"])
+        compared = decision_guides["verificar_passo_previsto_apos_janela"]
+        self.assertIn("entre a primeira ação e o encerramento", compared["instruction"])
+        self.assertIn("podem compartilhar origem", compared["protocol"]["limitation"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:
