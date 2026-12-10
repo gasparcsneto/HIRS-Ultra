@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 194)
+        self.assertEqual(len({row["id"] for row in protocols}), 195)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 159)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 65, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 21, 2: 66, 3: 66, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -363,13 +363,55 @@ class CatalogTest(unittest.TestCase):
         self.assertTrue(all(marginal[condition, side, region, not expected] == count
                             for (condition, side, region, expected), count in marginal.items()))
 
+    def test_embedded_contours_pair_exact_and_near_targets(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["contorno_embutido"]
+        self.assertEqual(len(design["labels"]), 8)
+        positions, offsets, shapes = {}, {}, {}
+        boards = set()
+        for position, row in enumerate(design["trials"], start=1):
+            condition = row["condition"]
+            contour = tuple(tuple(edge) for edge in row["contour"])
+            board = frozenset(tuple(edge) for edge in row["segments"])
+            self.assertEqual(len(contour), 5)
+            self.assertEqual(len(set(contour)), 5)
+            self.assertEqual(len(board), len(row["segments"]))
+            density = 18 + 6 * (condition // 2 % 2)
+            self.assertEqual(len(board), density)
+            self.assertEqual(sum(y1 == y2 for _, y1, _, y2 in board), density // 2)
+            for x1, y1, x2, y2 in board.union(contour):
+                self.assertTrue(all(0 <= coordinate < 6 for coordinate in (x1, y1, x2, y2)))
+                self.assertIn((x2 - x1, y2 - y1), {(1, 0), (0, 1)})
+            self.assertEqual(shapes.setdefault(condition % 2, contour), contour)
+            matches = {}
+            for dx in range(6):
+                for dy in range(6):
+                    projected = {(x1 + dx, y1 + dy, x2 + dx, y2 + dy)
+                                 for x1, y1, x2, y2 in contour}
+                    if all(max(edge) < 6 for edge in projected):
+                        matches[dx, dy] = len(board & projected)
+            expected = condition >= 4
+            self.assertEqual(row["expected"], expected)
+            self.assertEqual(sum(n == 5 for n in matches.values()), int(expected))
+            self.assertEqual(sum(n == 4 for n in matches.values()), int(not expected))
+            offsets.setdefault(condition, []).append(max(matches, key=matches.get))
+            positions.setdefault(condition, []).append(position)
+            boards.add(board)
+        self.assertEqual(len(boards), 16)
+        self.assertEqual(len(set(shapes.values())), 2)
+        self.assertEqual(set(positions), set(range(8)))
+        self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+        for base in range(4):
+            self.assertEqual(sorted(offsets[base]), sorted(offsets[base + 4]))
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name == "integracao_regioes_visuais":
+            if name == "contorno_embutido":
+                self.assertEqual(len(trials), 16)
+            elif name == "integracao_regioes_visuais":
                 self.assertEqual(len(trials), 16)
                 self.assertEqual(Counter((row["condition"], row["object_key"]) for row in trials),
                                  {(condition, answer): 1 for condition in range(4) for answer in range(4)})

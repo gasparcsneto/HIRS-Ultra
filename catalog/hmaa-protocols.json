@@ -1,5 +1,5 @@
 {
-  "version": "1.18.0",
+  "version": "1.19.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -8185,6 +8185,36 @@
           "reason": "A sequência e as fontes fictícias são autorais e definidas na edição. A consulta apresenta um item já exposto.",
           "steps": [],
           "experiment": "atribuicao_fonte_externa"
+        }
+      }
+    },
+    {
+      "id": "contorno_embutido",
+      "title": "Encontrar um contorno em uma malha",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Compare o contorno de referência com os traços da malha. Ele pode estar em outro ponto, desde que conserve todos os traços, tamanho e orientação. Indique se aparece inteiro. Se não responder no tempo, a tentativa fica registrada como omissão.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "hirs53-identificacao-de-contorno-em-malha",
+        "purpose": "Descrever a identificação de dois contornos autorais em malhas com densidade controlada.",
+        "completion": "Salvar 16 tentativas com condição, escolha ou omissão, erros e marcas de software. A confiança após resposta é opcional.",
+        "limitation": "A série tem ordem fixa. Contraste, escala na tela, estratégia de busca e familiaridade com o desenho podem alterar o resultado. As marcas de software não medem a latência física da tela. As contagens descrevem apenas esta edição nesta execução.",
+        "consent": "Autorizo guardar nesta instalação cifrada escolhas, omissões, confiança opcional, contexto e marcas de software desta atividade visual. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Contornos e malhas autorais com cruzamento entre presença, densidade e contorno; o servidor enumera as translações exatas.",
+          "steps": [],
+          "experiment": "contorno_embutido"
         }
       }
     }

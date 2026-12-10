@@ -458,3 +458,16 @@ Respostas, erros, omissões e confiança opcional integram
 um registro cifrado vinculado à edição. As marcas temporais descrevem
 eventos do navegador. O roteiro guiado de recordação espontânea mantém
 seu próprio vínculo no Atlas. [Johnson, Hashtroudi e Lindsay (1993)](https://doi.org/10.1037/0033-2909.114.1.3)
+
+O HMAA 1.19.0 inclui uma atividade Advanced de busca de contorno. A
+referência fica visível à mesma escala e orientação da malha. A pessoa
+indica se os cinco segmentos aparecem juntos em alguma posição. As 16
+malhas autorais cruzam presença, densidade de 18 ou 24 segmentos e dois
+contornos. Cada condição ocorre em duas posições de média 8,5. O servidor
+enumera as translações e o teste do catálogo verifica a ausência de
+quase-alvo adicional em malhas positivas e um único quase-alvo de quatro
+segmentos em cada negativa. Respostas, erros, omissões, confiança opcional
+e marcas do navegador compõem o registro descritivo cifrado. A ordem é
+fixa e visão, estratégia, tamanho da tela e familiaridade podem afetar o
+desempenho. A atividade não estima capacidade visual geral nem latência
+física. [McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

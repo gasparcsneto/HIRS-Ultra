@@ -635,6 +635,18 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         mapping.update(sapa_classes)
+        contour = review.load(catalog / "ontology-embedded-contour-batch.json")
+        contour_release = self.atlas_release(catalog, contour["release"])
+        contour_base = preceding(contour_release, contour)
+        self.assertEqual(review.expand_batch(contour_base, contour), contour_release)
+        review.assess(contour_base, contour_release)
+        node, = contour["nodes"]
+        edge, = contour["relations"]
+        self.assertEqual(node["status"], "candidato")
+        self.assertEqual(edge["predicate"], "operacionaliza")
+        self.assertEqual(edge["to"], {"id": "chc21-gv-cf", "version": 1})
+        self.assertEqual(edge["source_ids"], ["mcgrew-chc-codebook-2014"])
+        self.assertTrue(guides["indicators"][node["id"]]["limitation"].strip())
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -583,3 +583,10 @@ percebida diante de uma mudança de rotina. As fichas distinguem imagem
 desejada, reação alheia percebida, ajuste tentado e resultado observado.
 Ambos os vínculos são candidatos situados, com janela e procedência
 versionadas. [Preprint do SAPA Personality Inventory](https://doi.org/10.31234/osf.io/sc4p9)
+
+O Atlas 0.53.0 vincula à flexibilidade de fechamento um indicador
+candidato de identificação de contorno em malha. O HMAA 1.19.0 oferece
+16 malhas originais com referência simultânea, procedência e
+consentimento próprios. A disposição balanceada serve à descrição
+experimental desta edição. A interpretação permanece condicionada à
+apresentação, ao material e à estratégia utilizada. [HMAA](hmaa.md)

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.52.0",
+  "ontology_release": "0.53.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1489,6 +1489,7 @@
     "hirs51-atribuicao-de-fonte-em-consulta-controlada": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hirs52-ajuste-percebido-a-mudanca-de-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs52-imagem-comum-preferida-em-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs53-identificacao-de-contorno-em-malha": {"revision": 1, "class": "indicador", "basis": "tipo_de_registro"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

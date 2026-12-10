@@ -39,10 +39,27 @@ struct BinaryStimulus {
     object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
+    contour: Option<[[u8; 4]; 5]>,
+    segments: Option<Vec<[u8; 4]>>,
 }
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ContornoEmbutido {
+            let contour = self.contour.as_ref()?;
+            let segments = self.segments.as_ref()?;
+            let max_x = contour.iter().flat_map(|&[x1, _, x2, _]| [x1, x2]).max()?;
+            let max_y = contour.iter().flat_map(|&[_, y1, _, y2]| [y1, y2]).max()?;
+            let offsets_x = 0..=5_u8.checked_sub(max_x)?;
+            let offsets_y = 0..=5_u8.checked_sub(max_y)?;
+            return Some(offsets_x.into_iter().any(|dx| {
+                offsets_y.clone().any(|dy| {
+                    contour.iter().all(|&[x1, y1, x2, y2]| {
+                        segments.contains(&[x1 + dx, y1 + dy, x2 + dx, y2 + dy])
+                    })
+                })
+            }));
+        }
         if kind != Kind::AtribuicaoFonteExterna {
             return Some(self.expected);
         }
@@ -120,6 +137,7 @@ pub enum Kind {
     ReconhecimentoArranjos,
     ParesFiguraPalavra,
     AtribuicaoFonteExterna,
+    ContornoEmbutido,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -258,6 +276,7 @@ pub enum Block {
     ReconhecimentoArranjos { trials: Vec<Detection> },
     ParesFiguraPalavra { trials: Vec<Detection> },
     AtribuicaoFonteExterna { trials: Vec<Detection> },
+    ContornoEmbutido { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -404,6 +423,7 @@ impl Block {
             Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
             Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
             Self::AtribuicaoFonteExterna { trials } => (trials, Kind::AtribuicaoFonteExterna),
+            Self::ContornoEmbutido { trials } => (trials, Kind::ContornoEmbutido),
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -706,6 +726,7 @@ impl Submission {
             | Block::ReconhecimentoArranjos { .. }
             | Block::ParesFiguraPalavra { .. }
             | Block::AtribuicaoFonteExterna { .. }
+            | Block::ContornoEmbutido { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }

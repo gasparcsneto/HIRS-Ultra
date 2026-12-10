@@ -1,6 +1,6 @@
 {
-  "version": "1.24.0",
-  "ontology_release": "0.52.0",
+  "version": "1.25.0",
+  "ontology_release": "0.53.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3355,6 +3355,12 @@
       "context": "Alteração cotidiana de baixo risco e de livre escolha, como mudança de horário de uma atividade",
       "window": "Durante a alteração ou logo depois, distinguindo avaliação contemporânea e reconstrução posterior",
       "limitation": "Facilidade percebida e resultado observado são informações distintas e podem compartilhar origem. Registre a procedência de cada informação. O relato situa a avaliação em uma ocasião e não estima flexibilidade executiva, comportamento profissional ou disposição estável."
+    },
+    "hirs53-identificacao-de-contorno-em-malha": {
+      "method": "Experimento original de identificação visual de contornos por translação",
+      "context": "Malhas autorais com 18 ou 24 traços e contorno de referência visível, à mesma escala e orientação",
+      "window": "Escolha ou omissão durante a apresentação conjunta de uma malha e do contorno",
+      "limitation": "Edição fixa e específica. Densidade, contraste, tamanho da tela e ordem podem influenciar o desempenho. As contagens são descritivas e a latência é apenas marca de software."
     }
   }
 }

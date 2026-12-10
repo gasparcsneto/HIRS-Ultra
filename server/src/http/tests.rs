@@ -1484,7 +1484,20 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 194);
+    let mut delivered: Vec<_> = snapshot["protocols"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    let mut registered: Vec<_> = crate::research::hmaa::ACTIVITIES
+        .iter()
+        .filter(|row| row.protocol.is_some())
+        .map(|row| row.id)
+        .collect();
+    delivered.sort_unstable();
+    registered.sort_unstable();
+    assert_eq!(delivered, registered);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2733,6 +2746,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("baddeley-sistemas", "pares_figura_palavra"),
         ("chc21-gc", "concordancia_gramatical"),
         ("johnson-monitoramento-fonte", "atribuicao_fonte_externa"),
+        ("chc21-gv", "contorno_embutido"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2767,7 +2781,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
                 let intentional_error = (recognition && [1, 3].contains(&index))
-                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa") && index == 1);
+                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido") && index == 1);
                 let response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
@@ -2786,6 +2800,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "interruptions":0,"block":{"kind":kind,"trials":trials}}});
         assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
         save["accepted"] = json!(true);
+        if kind == "contorno_embutido" {
+            let mut forged = save.clone();
+            forged["observation"]["block"]["trials"][0]["signal_present"] = json!(true);
+            assert_eq!(post(forged).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
             post(json!({"revision":3,"action":"pausar"})).await,
@@ -2901,6 +2920,14 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             );
             assert_eq!(conditions[0]["counts"]["omissions"], 1);
             assert_eq!(conditions[1]["counts"]["errors"], 1);
+            assert_eq!(summary["exact"], 14);
+        }
+        if kind == "contorno_embutido" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 8);
+            assert!(conditions.iter().all(|cell| cell["counts"]["trials"] == 2));
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[6]["counts"]["errors"], 1);
             assert_eq!(summary["exact"], 14);
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());

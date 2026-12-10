@@ -5,11 +5,12 @@ import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 
 type BinaryKind = keyof typeof binaryDesigns
+type Segment = number[]
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
-    object_key?: number; figures?: string[] }[]
+    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[] }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
@@ -114,6 +115,23 @@ function initial(kind: CognitiveKind, saved?: string): Observation {
 function ordered(value: Observation) {
   return JSON.stringify(value, (_, item: unknown) => item && typeof item === 'object' && !Array.isArray(item)
     ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => left.localeCompare(right))) : item)
+}
+
+function ContourBoard({ label, segments }: { label: string; segments: Segment[] }) {
+  const spacing = 16
+  const inset = 8
+  return <div>
+    <div>{label}</div>
+    <div role="img" aria-label={label} style={{
+      position: 'relative', inlineSize: 96, blockSize: 96, marginInline: 'auto', outline: '1px solid currentColor',
+    }}>
+      {segments.map(([x1, y1, x2, y2]) =>
+        <span key={`${x1}:${y1}:${x2}:${y2}`} aria-hidden="true" style={{
+          position: 'absolute', left: inset + spacing * x1 - 1, top: inset + spacing * y1 - 1,
+          width: 2 + spacing * (x2 - x1), height: 2 + spacing * (y2 - y1), background: 'currentColor',
+        }} />)}
+    </div>
+  </div>
 }
 
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
@@ -415,7 +433,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           <p>{design.prompt}</p>
-          {kind === 'busca_visual'
+          {fixed.contour && fixed.segments ? <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+            <ContourBoard label="Contorno de referência" segments={fixed.contour} />
+            <ContourBoard label="Malha de busca" segments={fixed.segments} />
+          </div> : kind === 'busca_visual'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>
