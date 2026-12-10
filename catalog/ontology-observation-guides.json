@@ -1,6 +1,6 @@
 {
-  "version": "1.17.0",
-  "ontology_release": "0.45.0",
+  "version": "1.18.0",
+  "ontology_release": "0.46.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3169,6 +3169,42 @@
       "context": "Tarefa voluntária de aprendizagem com um resultado próprio e um processo que a pessoa possa descrever",
       "window": "Depois da tarefa e antes de eventual revisão. Registrar separadamente uma correção posterior.",
       "limitation": "Distinguir a avaliação da pessoa, o produto observado, o monitoramento durante a tarefa e uma alteração posterior. Relatos da mesma ocasião podem depender da mesma fonte."
+    },
+    "hirs46-ajuste-solucao-ante-restricoes-interdependentes": {
+      "method": "Comparação descritiva entre plano original e revisão em problema autoral",
+      "context": "Planejamento fictício de baixo risco com duas condições que afetam conjuntamente uma escolha, seguido de nova informação",
+      "window": "Plano antes da informação adicional e eventual revisão após sua apresentação",
+      "limitation": "A revisão observada é específica do caso e difere da comparação estática de opções. A justificativa da pessoa e sua escolha podem compartilhar procedência."
+    },
+    "hirs46-interpretacao-e-acao-ante-sinal-grafico": {
+      "method": "Registro situado de interpretação de sinal gráfico autoral",
+      "context": "Cenário neutro e voluntário com sinal legível e possibilidade de registrar dificuldade de visualização",
+      "window": "Após ver o sinal e antes de ouvir uma explicação, separando interpretação e ação",
+      "limitation": "Refere-se à recepção de um sinal gráfico específico. Não caracteriza audição, linguagem global, diagnóstico ou desempenho funcional fora do contexto."
+    },
+    "hirs46-reciprocidade-relatada-em-ocasiao": {
+      "method": "Autorrelato situado de contribuição própria e resposta percebida",
+      "context": "Ocasião cotidiana de baixo risco em vínculo significativo, com anonimização das informações de terceiros",
+      "window": "Na ocasião ou em recordação posterior identificada no registro",
+      "limitation": "Contribuição e resposta percebida provêm do mesmo relato. A reciprocidade em um episódio não demonstra qualidade estável do vínculo."
+    },
+    "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao": {
+      "method": "Registro prospectivo da razão para considerar uma tarefa criativa",
+      "context": "Escolha de uma tarefa criativa voluntária, com ou sem motivo externo simultâneo",
+      "window": "Antes do início, separando o relato de eventual prazer durante a tarefa e de desempenho posterior",
+      "limitation": "A razão atribuída descreve uma ocasião. Motivos próprios e externos podem coexistir e não equivalem à qualidade do produto."
+    },
+    "hirs46-integridade-atribuida-a-fonte-apos-correcao": {
+      "method": "Leitura crítica de correção explícita em uma fonte fictícia",
+      "context": "Cenário neutro e autoral que apresenta uma afirmação, uma correção e a comunicação da mudança",
+      "window": "Após a correção explícita, enquanto se pode distinguir a afirmação inicial da versão corrigida",
+      "limitation": "O julgamento é atribuído pelo observador. Diferencie integridade percebida, competência e intenção sem classificar uma pessoa real."
+    },
+    "hirs46-pressao-social-percebida-ante-acao-definida": {
+      "method": "Autorrelato situado de pressão social percebida antes de decisão cotidiana",
+      "context": "Ação voluntária de baixo risco e referente social descrito sem nomes ou dados pessoais",
+      "window": "Antes da decisão ou em recordação identificada após a ocasião",
+      "limitation": "A percepção relatada difere da opinião factual de outras pessoas, da intenção da pessoa e do comportamento efetivamente observado."
     }
   }
 }

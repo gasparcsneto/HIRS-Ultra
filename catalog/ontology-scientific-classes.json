@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.45.0",
+  "ontology_release": "0.46.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1459,6 +1459,12 @@
     "hirs44-surpresa-apos-expectativa-contrariada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs45-avaliacao-de-produto-e-processo-apos-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-ajuste-solucao-ante-restricoes-interdependentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-integridade-atribuida-a-fonte-apos-correcao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-interpretacao-e-acao-ante-sinal-grafico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-pressao-social-percebida-ante-acao-definida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs46-reciprocidade-relatada-em-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

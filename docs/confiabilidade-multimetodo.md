@@ -1002,3 +1002,20 @@ do plano de recursos. O indicador posterior separa critério,
 produto observado, comentário sobre o processo e eventual correção.
 Registros antes e depois podem compartilhar procedência. Marque
 lacunas e recordações antes de comparar as observações.
+
+O Atlas 0.46.0 acrescenta seis indicadores candidatos para alvos com
+fontes e revisões vigentes. A revisão de soluções sob restrições
+interdependentes remete ao O*NET 30.3. A recepção de um sinal gráfico
+usa o recorte d315 da CIF. Os outros registros descrevem reciprocidade
+relatada em Ryff, interesse pela própria tarefa em Amabile, integridade
+atribuída à fonte no recorte conceitual do METI e pressão social
+percebida em Ajzen.
+
+O plano provisório, a informação adicional e a revisão têm momentos
+próprios. Na recepção gráfica, mantenha interpretação e escolha de
+ação distinguíveis. No relato de vínculo, separe contribuição própria
+e resposta percebida com origem comum. Nos demais recortes, preserve a
+diferença entre motivo e desempenho, integridade e competência, pressão
+percebida e intenção. As fichas registram ausência e incerteza. As fontes
+fundamentam as definições de partida. Os procedimentos propostos são
+candidatos e sua aplicação exigirá validação apropriada.

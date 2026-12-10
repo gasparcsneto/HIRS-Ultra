@@ -1,0 +1,171 @@
+{
+  "base_release": "0.45.0",
+  "release": "0.46.0",
+  "nodes": [
+    {
+      "id": "hirs46-ajuste-solucao-ante-restricoes-interdependentes",
+      "kind": "indicador",
+      "label": "Ajuste de solução ante restrições interdependentes",
+      "definition": "Revisão registrada de uma solução provisória após receber informação nova que altera a compatibilidade entre duas condições de um problema autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Registrar o plano provisório, a informação nova, as condições que interagem e o ajuste proposto. Preservar resposta sem revisão, ausência de plano ou incerteza, quando ocorrerem."
+    },
+    {
+      "id": "hirs46-interpretacao-e-acao-ante-sinal-grafico",
+      "kind": "indicador",
+      "label": "Interpretação e ação declaradas ante um sinal gráfico",
+      "definition": "Sentido atribuído a um sinal gráfico sem fala e ação selecionada em função dessa interpretação, em um caso delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Registrar o sinal autoral, o meio de apresentação, o sentido atribuído e a ação selecionada. Distinguir interpretação ausente, escolha ausente e impedimento de visualização."
+    },
+    {
+      "id": "hirs46-reciprocidade-relatada-em-ocasiao",
+      "kind": "indicador",
+      "label": "Reciprocidade relatada em ocasião delimitada",
+      "definition": "Relato próprio de contribuição para um vínculo significativo e de uma resposta percebida de cuidado na mesma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Descrever a ocasião sem identificar terceiros. Registrar contribuição própria, resposta percebida, eventual ausência e incerteza em campos distintos."
+    },
+    {
+      "id": "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao",
+      "kind": "indicador",
+      "label": "Interesse declarado pela própria tarefa antes da execução",
+      "definition": "Razão registrada antes de iniciar uma tarefa criativa voluntária e atribuída pela pessoa a uma qualidade ou desafio da própria tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Registrar o que na tarefa interessou a pessoa antes de iniciá-la. Distinguir interesse declarado, razão externa, ausência de interesse e eventual não execução."
+    },
+    {
+      "id": "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+      "kind": "indicador",
+      "label": "Integridade atribuída à fonte após correção explícita",
+      "definition": "Julgamento situado de coerência ou honestidade atribuída a uma fonte fictícia depois de observar como ela corrige uma informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ],
+      "operationalization": "Registrar a informação inicial, a correção exibida, o julgamento atribuído, a justificativa e eventual ausência de evidência suficiente."
+    },
+    {
+      "id": "hirs46-pressao-social-percebida-ante-acao-definida",
+      "kind": "indicador",
+      "label": "Pressão social percebida ante uma ação definida",
+      "definition": "Relato da pressão social que a pessoa percebe para praticar ou evitar uma ação especificada em contexto e prazo definidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ],
+      "operationalization": "Delimitar ação, contexto e período. Registrar pressão percebida ou ausência, referência social anonimizada e se a pessoa a infere ou ouviu uma manifestação."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs46-ajuste-solucao-ante-restricoes-interdependentes",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-2-i",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs46-interpretacao-e-acao-ante-sinal-grafico",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d315",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs46-reciprocidade-relatada-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-relacoes-positivas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-interesse-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+        "version": 1
+      },
+      "to": {
+        "id": "meti-integridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hendriks-meti-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs46-pressao-social-percebida-ante-acao-definida",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-norma",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ajzen-planejado-1991"
+      ]
+    }
+  ],
+  "sources": []
+}

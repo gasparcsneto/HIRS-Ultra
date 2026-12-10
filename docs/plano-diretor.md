@@ -511,3 +511,11 @@ menos cobertos. Os roteiros registram valência de um aspecto da transição,
 exploração sob regras estáveis, elemento que sustenta uma interpretação
 estética e releitura humorada de episódio leve. O vínculo com o Atlas
 preserva a natureza de cada registro, sua fonte e sua janela.
+
+O Atlas 0.46.0 liga seis indicadores candidatos a problemas complexos,
+recepção de mensagens sem fala, reciprocidade, interesse pela própria
+tarefa, integridade atribuída e norma subjetiva. As operações têm
+fontes, janelas e limites próprios. O lote acrescenta vínculos diretos
+sem mudar a classificação dos alvos, os instrumentos disponíveis ou
+a biblioteca de atividades.
+[Confiabilidade multimétodo](confiabilidade-multimetodo.md)

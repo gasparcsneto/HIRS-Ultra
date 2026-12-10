@@ -416,6 +416,39 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(len(observed), 2)
         self.assertTrue(all(guides["indicators"][edge["from"]["id"]]["window"].strip() for edge in observed))
         mapping.update(regulation_classes)
+        transverse = review.load(catalog / "ontology-balanced-direct-observables-batch.json")
+        transverse_release = self.atlas_release(catalog, transverse["release"])
+        transverse_base = preceding(transverse_release, transverse)
+        transverse_sheet = catalog / "sources/hio-indicadores-operacionais-transversais.tsv"
+        self.assertEqual(transverse["sources"], [])
+        self.assertEqual(classes.batch(transverse_base, transverse_sheet, [], transverse_release["release"]),
+                         transverse)
+        self.assertEqual(review.expand_batch(transverse_base, transverse), transverse_release)
+        review.assess(transverse_base, transverse_release)
+        transverse_classes = classes.overrides(transverse_sheet)
+        self.assertEqual(set(transverse_classes.values()), {(1, "indicador")})
+        expected_sources = {
+            "onet-2-b-2-i": "onet-content-30-3",
+            "cif-d315": "oms-cif-lista-2-1a",
+            "ryff-relacoes-positivas": "ryff-bem-estar-revisao-2014",
+            "amabile-interesse-tarefa": "amabile-criatividade-componentes-2012",
+            "meti-integridade": "hendriks-meti-2015",
+            "tpb-norma": "ajzen-planejado-1991",
+        }
+        previous_targets = {edge["to"]["id"] for edge in transverse_base["relations"]
+                            if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(set(expected_sources).isdisjoint(previous_targets))
+        self.assertEqual(len(transverse["relations"]), len(expected_sources))
+        self.assertEqual({edge["to"]["id"]: edge["source_ids"][0] for edge in transverse["relations"]},
+                         expected_sources)
+        for edge in transverse["relations"]:
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], 1)
+            self.assertTrue(all(guides["indicators"][edge["from"]["id"]][key].strip()
+                                for key in ("method", "context", "window", "limitation")))
+        self.assertTrue(all(node["kind"] == "indicador" and node["status"] == "candidato"
+                            for node in transverse["nodes"]))
+        mapping.update(transverse_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
