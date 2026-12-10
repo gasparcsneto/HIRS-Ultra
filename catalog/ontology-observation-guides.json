@@ -1,6 +1,6 @@
 {
-  "version": "1.26.0",
-  "ontology_release": "0.55.0",
+  "version": "1.27.0",
+  "ontology_release": "0.56.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3409,6 +3409,54 @@
       "context": "Pares autorais com geometria conhecida e condições neutra e contextual, referencial e dispositivo registrados",
       "window": "Durante a apresentação, antes de medir as figuras ou informar a geometria do par",
       "limitation": "A tela, a ordem e o referencial podem alterar a resposta. Separe indeterminação, omissão e desacordo com a geometria. Um contraste situado não comprova suscetibilidade estável. Declare origem comum para registros da mesma apresentação."
+    },
+    "hirs56-posicao-atribuida-a-equipe-ficticia": {
+      "method": "Relato situado da posição relativa atribuída a uma equipe fictícia",
+      "context": "Equipes temporárias inventadas, com tarefa e informação de desempenho equivalentes. Cruzar precedência por rodízio com acesso a um ou dois horários equivalentes e alternar rótulos e ordem.",
+      "window": "Após cada apresentação fictícia e antes de mostrar outro cenário ou comentar a resposta",
+      "limitation": "Precedência informada e posição percebida têm estatutos diferentes. Registre insuficiência e separe posição de competência atribuída. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-competicao-atribuida-entre-equipes-ficticias": {
+      "method": "Relato situado de competição atribuída entre equipes fictícias",
+      "context": "Equipes temporárias inventadas, com tarefa e informação de desempenho equivalentes. Cruzar precedência por rodízio com acesso a um ou dois horários equivalentes e alternar rótulos e ordem.",
+      "window": "Após cada apresentação fictícia e antes de mostrar outro cenário ou comentar a resposta",
+      "limitation": "A disputa descrita por um horário e a intenção inferida são informações distintas. Registre insuficiência. A avaliação não demonstra intenção real. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-calor-atribuido-a-equipe-ficticia": {
+      "method": "Impressão declarada de acolhimento de uma equipe fictícia",
+      "context": "Equipes temporárias inventadas, com tarefa e informação de desempenho equivalentes. Cruzar precedência por rodízio com acesso a um ou dois horários equivalentes e alternar rótulos e ordem.",
+      "window": "Após cada apresentação fictícia e antes de mostrar outro cenário ou comentar a resposta",
+      "limitation": "O acolhimento atribuído é um julgamento no cenário. Registre insuficiência e diferencie o trecho informado da interpretação. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-competencia-atribuida-a-equipe-ficticia": {
+      "method": "Avaliação declarada de capacidade de uma equipe fictícia",
+      "context": "Equipes temporárias inventadas, com tarefa e informação de desempenho equivalentes. Cruzar precedência por rodízio com acesso a um ou dois horários equivalentes e alternar rótulos e ordem.",
+      "window": "Após cada apresentação fictícia e antes de mostrar outro cenário ou comentar a resposta",
+      "limitation": "O relato situa a atribuição e não mede desempenho. Registre se a informação apresentada é insuficiente para formar uma impressão. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-capacidade-atribuida-a-personagem-em-acao": {
+      "method": "Justificativa da capacidade atribuída a uma personagem fictícia",
+      "context": "Situação autoral que descreve objetivo e uma tentativa, com recursos indicados e desfecho explícito quando aplicável",
+      "window": "Após ler a tentativa e antes de receber exemplos ou retorno",
+      "limitation": "Forma de agir, recursos e chance podem explicar o mesmo desfecho. Separe capacidade atribuída de ação ou resultado descrito e registre insuficiência. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-iniciativa-atribuida-na-busca-de-objetivo": {
+      "method": "Relato da iniciativa atribuída a uma personagem fictícia",
+      "context": "Situações autorais com recursos e resultado equivalentes e variação entre tomar a iniciativa e aguardar orientação",
+      "window": "Após a descrição da decisão, antes de comparar as duas versões",
+      "limitation": "Esperar orientação é uma ação descrita. Ter pouca iniciativa é uma interpretação possível. Registre ambas separadamente e admita evidência insuficiente. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-afabilidade-atribuida-em-interacao-ficticia": {
+      "method": "Justificativa da afabilidade atribuída em interação fictícia",
+      "context": "Uma troca breve entre personagens inventadas, em termos cotidianos e sem categorias reais",
+      "window": "Logo após a leitura da interação e antes de receber outros exemplos",
+      "limitation": "Atribuição, conduta descrita e regra esperada devem ser registradas separadamente. A interpretação pode permanecer indeterminada. Declare origem comum para registros da mesma situação."
+    },
+    "hirs56-semelhancas-e-diferencas-percebidas-em-grupo": {
+      "method": "Autorrelato voluntário de semelhança e diferença percebidas em uma atividade coletiva",
+      "context": "Atividade delimitada sem nomes, grupos reconhecíveis ou categorias sensíveis",
+      "window": "Logo após uma ocasião declarada ou em recordação identificada como posterior",
+      "limitation": "Semelhança percebida não demonstra homogeneidade objetiva. Registre contraexemplo, ausência de informação ou recusa, conforme o relato. Declare origem comum para registros da mesma situação."
     }
   }
 }

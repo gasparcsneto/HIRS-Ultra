@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.55.0",
+  "release": "0.56.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -27226,6 +27226,146 @@
       "source_ids": [
         "pekrun-controle-valor-2024"
       ]
+    },
+    {
+      "id": "fiske-antecedentes-relacionais-percebidos",
+      "kind": "subdominio",
+      "label": "Antecedentes relacionais percebidos no modelo de Fiske",
+      "definition": "Posição e competição percebidas em relações entre grupos, propostas como antecedentes de atribuições de competência e calor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-posicao-relativa-atribuida",
+      "kind": "faceta",
+      "label": "Posição relativa atribuída a um grupo",
+      "definition": "Posição que a pessoa atribui a um grupo em uma relação, como precedência ou reconhecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-competicao-intergrupal-percebida",
+      "kind": "faceta",
+      "label": "Competição percebida entre grupos",
+      "definition": "Expectativa de que a obtenção de um resultado por um grupo dificulte o resultado desejado pelo outro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "hirs56-posicao-atribuida-a-equipe-ficticia",
+      "kind": "indicador",
+      "label": "Posição atribuída a equipe fictícia",
+      "definition": "Indicação da posição relativa atribuída a uma equipe em cenário institucional fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Variar a precedência formal de uma equipe na pauta e cruzar com acesso a um recurso. Registrar posição percebida, evidência descrita e ausência. Separar precedência e competência atribuída."
+    },
+    {
+      "id": "hirs56-competicao-atribuida-entre-equipes-ficticias",
+      "kind": "indicador",
+      "label": "Competição atribuída entre equipes fictícias",
+      "definition": "Julgamento de quanto duas equipes disputam o mesmo resultado possível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Contrastar um horário único disputado com dois horários equivalentes, mantendo separada a precedência formal. Registrar competição percebida, evidência, incerteza e recusa. Distinguir impedimento descrito e intenção atribuída."
+    },
+    {
+      "id": "hirs56-calor-atribuido-a-equipe-ficticia",
+      "kind": "indicador",
+      "label": "Calor atribuído a equipe fictícia",
+      "definition": "Julgamento situado de disposição atribuída a equipe para acolher ou cooperar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Após ler uma situação com equipes inventadas e antes do retorno, guardar a impressão, fundamento e insuficiência. Registrar posição e competição como informações separadas, com a mesma origem quando pertinente."
+    },
+    {
+      "id": "hirs56-competencia-atribuida-a-equipe-ficticia",
+      "kind": "indicador",
+      "label": "Competência atribuída a equipe fictícia",
+      "definition": "Capacidade atribuída a uma equipe inventada para uma tarefa delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Depois de ler o cenário e antes de retorno, registrar capacidade atribuída e justificativa. Manter tarefa igual e identificar omissão de informações sobre desempenho ou experiência. Admitir dúvida e recusa."
+    },
+    {
+      "id": "hirs56-capacidade-atribuida-a-personagem-em-acao",
+      "kind": "indicador",
+      "label": "Capacidade atribuída a personagem para uma ação",
+      "definition": "Julgamento situado de capacidade atribuída a um personagem para perseguir um objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Em caso autoral, descrever objetivo e tentativa do personagem fictício. Registrar capacidade atribuída e trecho que sustenta a impressão. Admitir outras explicações, ausência e dúvida."
+    },
+    {
+      "id": "hirs56-iniciativa-atribuida-na-busca-de-objetivo",
+      "kind": "indicador",
+      "label": "Iniciativa atribuída na busca de objetivo",
+      "definition": "Disposição atribuída a um personagem fictício para avançar em direção a um objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Em cenário fictício, manter recursos e resultado equivalentes e variar se a pessoa toma iniciativa ou aguarda orientação. Registrar disposição atribuída, ação descrita, fundamento e incerteza."
+    },
+    {
+      "id": "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+      "kind": "indicador",
+      "label": "Afabilidade atribuída em interação fictícia",
+      "definition": "Impressão atribuída ao modo como personagem conduz interação específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Depois de uma troca ficcional breve, registrar o aspecto do modo de receber ou responder que sustenta a impressão. Separar conduta apresentada, interpretação, regra de conduta e dados ausentes."
+    },
+    {
+      "id": "hirs56-semelhancas-e-diferencas-percebidas-em-grupo",
+      "kind": "indicador",
+      "label": "Semelhanças e diferenças percebidas em grupo de pertença",
+      "definition": "Dimensão em que a pessoa percebe semelhanças ou diferenças entre integrantes do próprio grupo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Em atividade delimitada de grupo cotidiano voluntário, registrar dimensão de semelhança percebida e um contraexemplo se houver. Omitir nomes, grupos reconhecíveis e categorias sensíveis. Admitir ausência de grupo, informação ou recusa."
     }
   ],
   "relations": [
@@ -60538,6 +60678,160 @@
       "predicate": "parte_de",
       "source_ids": [
         "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-antecedentes-relacionais-percebidos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-posicao-relativa-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-antecedentes-relacionais-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-competicao-intergrupal-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-antecedentes-relacionais-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-posicao-atribuida-a-equipe-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-posicao-relativa-atribuida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-competicao-atribuida-entre-equipes-ficticias",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-competicao-intergrupal-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-calor-atribuido-a-equipe-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-calor-atribuido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-competencia-atribuida-a-equipe-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-competencia-atribuida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-capacidade-atribuida-a-personagem-em-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-iniciativa-atribuida-na-busca-de-objetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-comunhao-afabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs56-semelhancas-e-diferencas-percebidas-em-grupo",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-homogeneidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
       ]
     }
   ],

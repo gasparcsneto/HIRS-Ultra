@@ -629,3 +629,13 @@ configuração prevista após transformações. A comparação usa duas grades
 da mesma escala e propostas da ordem correta ou da ordem invertida.
 O desenho e as regras geométricas são versionados. As escolhas,
 omissões e condições descrevem a execução autorizada. [HMAA](hmaa.md)
+
+O Atlas 0.56.0 acrescenta um subdomínio de antecedentes relacionais,
+dois julgamentos candidatos e oito indicadores de cognição social. Os
+desenhos de Fiske cruzam precedência e disputa de horário entre equipes
+inventadas. Distinguem as informações da situação e os julgamentos de
+posição, competição, acolhimento e competência. Os recortes de Abele
+separam capacidade atribuída, iniciativa e afabilidade. O recorte de
+Leach registra semelhanças e diferenças percebidas sem identificar os
+grupos. As fichas registram janela, insuficiência e origem comum. São
+propostas de observação no catálogo, com aplicação pendente. [Fiske et al. (2002)](https://doi.org/10.1037/0022-3514.82.6.878) · [Abele et al. (2016)](https://doi.org/10.3389/fpsyg.2016.01810) · [Leach et al. (2008)](https://doi.org/10.1037/0022-3514.95.1.144)

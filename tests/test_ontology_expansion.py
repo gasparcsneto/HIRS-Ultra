@@ -717,6 +717,61 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(existential_classes,
                          {domain: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
         mapping.update(existential_classes)
+        attribution = review.load(catalog / "ontology-social-attributions-context-batch.json")
+        attribution_release = self.atlas_release(catalog, attribution["release"])
+        attribution_base = preceding(attribution_release, attribution)
+        attribution_sheet = catalog / "sources/hio-atribuicoes-sociais-contexto.tsv"
+        self.assertEqual(classes.batch(attribution_base, attribution_sheet, [],
+                                       attribution_release["release"]), attribution)
+        self.assertEqual(review.expand_batch(attribution_base, attribution), attribution_release)
+        review.assess(attribution_base, attribution_release)
+        group = "fiske-antecedentes-relacionais-percebidos"
+        beliefs = {"fiske-posicao-relativa-atribuida", "fiske-competicao-intergrupal-percebida"}
+        attribution_targets = {
+            "hirs56-posicao-atribuida-a-equipe-ficticia": "fiske-posicao-relativa-atribuida",
+            "hirs56-competicao-atribuida-entre-equipes-ficticias": "fiske-competicao-intergrupal-percebida",
+            "hirs56-calor-atribuido-a-equipe-ficticia": "fiske-calor-atribuido",
+            "hirs56-competencia-atribuida-a-equipe-ficticia": "fiske-competencia-atribuida",
+            "hirs56-capacidade-atribuida-a-personagem-em-acao": "abele-agencia-competencia",
+            "hirs56-iniciativa-atribuida-na-busca-de-objetivo": "abele-agencia-assertividade",
+            "hirs56-afabilidade-atribuida-em-interacao-ficticia": "abele-comunhao-afabilidade",
+            "hirs56-semelhancas-e-diferencas-percebidas-em-grupo": "grupo-homogeneidade",
+        }
+        self.assertEqual({node["id"]: node["kind"] for node in attribution["nodes"]},
+                         {group: "subdominio", **dict.fromkeys(beliefs, "faceta"),
+                          **dict.fromkeys(attribution_targets, "indicador")})
+        self.assertTrue(all(node["status"] == "candidato" for node in attribution["nodes"]))
+        self.assertEqual(attribution["sources"], [])
+        self.assertEqual(len(attribution["relations"]), 11)
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in attribution["relations"]
+                          if edge["predicate"] == "parte_de"},
+                         {group: "macro-26", **dict.fromkeys(beliefs, group)})
+        operations = [edge for edge in attribution["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in operations}, attribution_targets)
+        _, _, prior_links = current_graph(attribution_base)
+        _, _, current_links = current_graph(attribution_release)
+        contexts = set()
+        for edge in operations:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertFalse(prior_links.get(target))
+            self.assertEqual(set(current_links[target]), {indicator})
+            self.assertEqual(edge["to"]["version"], 1)
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+            if target.startswith("fiske-"):
+                self.assertEqual(edge["source_ids"], ["fiske-conteudo-estereotipos-2002"])
+                self.assertIn("um ou dois horários", guide["context"])
+                contexts.add(guide["context"])
+            else:
+                source = "abele-agencia-comunhao-facetas-2016" if target.startswith("abele-") else "leach-identificacao-2008"
+                self.assertEqual(edge["source_ids"], [source])
+        self.assertEqual(len(contexts), 1)
+        attribution_classes = classes.overrides(attribution_sheet)
+        self.assertEqual(attribution_classes,
+                         {group: (1, "agrupamento"), **dict.fromkeys(beliefs, (1, "crenca")),
+                          **dict.fromkeys(attribution_targets, (1, "indicador"))})
+        mapping.update(attribution_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
