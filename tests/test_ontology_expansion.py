@@ -449,6 +449,42 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(node["kind"] == "indicador" and node["status"] == "candidato"
                             for node in transverse["nodes"]))
         mapping.update(transverse_classes)
+        pekrun = review.load(catalog / "ontology-pekrun-social-appraisals-batch.json")
+        pekrun_release = self.atlas_release(catalog, pekrun["release"])
+        pekrun_base = preceding(pekrun_release, pekrun)
+        pekrun_sheet = catalog / "sources/hio-emocoes-sociais-epistemicas.tsv"
+        self.assertEqual(pekrun["sources"], [])
+        self.assertEqual(classes.batch(pekrun_base, pekrun_sheet, [], pekrun_release["release"]), pekrun)
+        self.assertEqual(review.expand_batch(pekrun_base, pekrun), pekrun_release)
+        review.assess(pekrun_base, pekrun_release)
+        pekrun_classes = classes.overrides(pekrun_sheet)
+        groups = {"pekrun-emocoes-sociais-sobre-si", "pekrun-emocoes-sociais-sobre-outras-pessoas"}
+        self.assertEqual({key for key, value in pekrun_classes.items() if value == (1, "agrupamento")}, groups)
+        states = {key for key, value in pekrun_classes.items() if value == (1, "estado")}
+        self.assertEqual(len(states), 8)
+        self.assertEqual({edge["to"]["id"] for edge in pekrun["relations"]
+                          if edge["predicate"] == "parte_de" and edge["from"]["id"] in groups},
+                         {"macro-27"})
+        self.assertEqual({edge["from"]["id"] for edge in pekrun["relations"]
+                          if edge["predicate"] == "parte_de" and edge["to"]["id"] == "pekrun-emocoes-epistemicas"},
+                         {"pekrun-epistemica-frustracao", "pekrun-epistemica-deleite"})
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            and node["status"] == "candidato" for node in pekrun["nodes"]))
+        overlaps = {(edge["from"]["id"], edge["to"]["id"]) for edge in pekrun["relations"]
+                    if edge["predicate"] == "sobrepoe"}
+        self.assertEqual(overlaps, {("pekrun-social-compaixao-situada", "bfi2-compaixao"),
+                                    ("pekrun-epistemica-frustracao", "pekrun-atividade-frustracao")})
+        operational = [edge for edge in pekrun["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual(len(operational), 8)
+        self.assertEqual({edge["to"]["id"] for edge in operational}, states)
+        self.assertEqual({edge["from"]["id"] for edge in operational},
+                         {key for key, value in pekrun_classes.items() if value == (1, "indicador")})
+        for edge in operational:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        self.assertEqual({edge["predicate"] for edge in pekrun["relations"]},
+                         {"parte_de", "sobrepoe", "operacionaliza"})
+        mapping.update(pekrun_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

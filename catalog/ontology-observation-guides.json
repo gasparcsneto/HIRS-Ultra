@@ -1,6 +1,6 @@
 {
-  "version": "1.18.0",
-  "ontology_release": "0.46.0",
+  "version": "1.19.0",
+  "ontology_release": "0.47.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3205,6 +3205,54 @@
       "context": "Ação voluntária de baixo risco e referente social descrito sem nomes ou dados pessoais",
       "window": "Antes da decisão ou em recordação identificada após a ocasião",
       "limitation": "A percepção relatada difere da opinião factual de outras pessoas, da intenção da pessoa e do comportamento efetivamente observado."
+    },
+    "hirs47-orgulho-relatado-por-acao-propria": {
+      "method": "Autorrelato descritivo de episódio social cotidiano",
+      "context": "Interação de baixa exposição sem identificar outras pessoas",
+      "window": "Depois da ação, diferenciando relato contemporâneo e lembrança",
+      "limitation": "O relato situa a emoção na ação, fora da avaliação de um desfecho de realização. A valorização é percebida e a reação de outras pessoas permanece desconhecida."
+    },
+    "hirs47-vergonha-relatada-sobre-atributo": {
+      "method": "Autorrelato voluntário e minimizado de episódio leve",
+      "context": "Situação social não íntima escolhida pela pessoa ou cenário autoral que se mantém hipotético",
+      "window": "Após a ocasião, distinguindo percepção durante o episódio e elaboração posterior",
+      "limitation": "Exposição e valor social são percebidos. O registro deve omitir detalhes íntimos, identificação de terceiros e atribuições de persistência ou gravidade clínica."
+    },
+    "hirs47-culpa-relatada-acao-e-controle": {
+      "method": "Autorrelato voluntário com campos separados para ação, avaliação e emoção",
+      "context": "Episódio leve escolhido pela pessoa, com possibilidade de pular sem justificar",
+      "window": "Depois da ação referida, preservando a diferença entre avaliação naquele momento e retrospectiva",
+      "limitation": "A responsabilidade atribuída pelo participante difere de responsabilidade factual ou jurídica. Atribuição de culpa e experiência afetiva podem divergir."
+    },
+    "hirs47-admiracao-relatada-por-acao-alheia": {
+      "method": "Autorrelato de reação a ação descrita em termos genéricos",
+      "context": "Cenário ficcional autoral ou ocasião de baixa exposição sem identificar quem agiu",
+      "window": "Depois de observar ou ler a descrição da ação, preservando o tipo de origem",
+      "limitation": "A experiência relatada diz respeito à ação. Atribuições de mérito, capacidade ou caráter da outra pessoa têm estatuto distinto."
+    },
+    "hirs47-compaixao-relatada-ante-dificuldade": {
+      "method": "Autorrelato situado com eventual observação de ajuda registrada à parte",
+      "context": "Cenário autoral de baixa intensidade ou episódio leve sem dados de terceiros",
+      "window": "Após conhecer a dificuldade, distinguindo o relato da emoção e eventual ação posterior",
+      "limitation": "O registro diferencia emoção situada, ajuda e disposição. Uma origem compartilhada entre campos não demonstra independência das evidências."
+    },
+    "hirs47-inveja-relatada-ante-vantagem": {
+      "method": "Autorrelato voluntário que separa comparação percebida, emoção e avaliação declarada",
+      "context": "Situação comum de baixa exposição ou cenário autoral com origem hipotética explícita",
+      "window": "Após a comparação, indicando se é lembrança de ocasião ou reação ao cenário",
+      "limitation": "O merecimento percebido integra a avaliação relatada. O procedimento não verifica desigualdade, fatos sobre a outra pessoa ou duração da experiência."
+    },
+    "hirs47-frustracao-relatada-ante-impasse": {
+      "method": "Autorrelato situado sobre um impasse em investigação ou aprendizado",
+      "context": "Busca de esclarecimento de tema escolhido pela pessoa, sem indução de desconforto",
+      "window": "Enquanto o impasse é percebido ou em lembrança identificada da etapa anterior à resolução",
+      "limitation": "A persistência do impasse é percebida. A sessão pode registrar frustração ligada à atividade e ao conhecimento, com procedência compartilhada e sem inferir sequência causal."
+    },
+    "hirs47-deleite-relatado-pela-explicacao": {
+      "method": "Autorrelato de resolução situado, com reconstrução da pergunta quando houver origem identificável",
+      "context": "Investigação cotidiana de uma dúvida escolhida pela pessoa",
+      "window": "Após o esclarecimento percebido, relacionando-o à pergunta anterior caso registrada",
+      "limitation": "Compreensão percebida e correção factual requerem registros próprios. A satisfação por um resultado externo pode coincidir e deve conservar seu objeto."
     }
   }
 }

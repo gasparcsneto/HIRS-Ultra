@@ -519,3 +519,10 @@ fontes, janelas e limites próprios. O lote acrescenta vínculos diretos
 sem mudar a classificação dos alvos, os instrumentos disponíveis ou
 a biblioteca de atividades.
 [Confiabilidade multimétodo](confiabilidade-multimetodo.md)
+
+O Atlas 0.47.0 incorpora dois subdomínios de emoções sociais, oito
+estados candidatos e oito indicadores diretamente vinculados. Os
+registros distinguem valoração de atributos ou ações, experiência afetiva
+relatada e comportamento observável. O recorte epistêmico registra
+separadamente impasse informacional e esclarecimento percebido.
+[Confiabilidade multimétodo](confiabilidade-multimetodo.md)

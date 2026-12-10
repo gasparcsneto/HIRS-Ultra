@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.46.0",
+  "release": "0.47.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -26412,6 +26412,230 @@
         "ajzen-planejado-1991"
       ],
       "operationalization": "Delimitar ação, contexto e período. Registrar pressão percebida ou ausência, referência social anonimizada e se a pessoa a infere ou ouviu uma manifestação."
+    },
+    {
+      "id": "pekrun-emocoes-sociais-sobre-si",
+      "kind": "subdominio",
+      "label": "Emoções sociais referidas à própria pessoa",
+      "definition": "Experiências afetivas cujo objeto são atributos ou ações próprios em um enquadramento social percebido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+      "kind": "subdominio",
+      "label": "Emoções sociais referidas a outras pessoas",
+      "definition": "Experiências afetivas cujo objeto é outra pessoa, seu atributo, sua ação ou sua situação percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-social-orgulho-acao-propria",
+      "kind": "faceta",
+      "label": "Orgulho por ação própria valorizada socialmente",
+      "definition": "Experiência afetiva referida a uma ação própria percebida como socialmente valorizada e atribuída à própria participação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-orgulho-relatado-por-acao-propria",
+      "kind": "indicador",
+      "label": "Orgulho relatado em relação a uma ação própria",
+      "definition": "Relato opcional que liga orgulho declarado a uma ação própria após um episódio de interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar ação própria, valor social atribuído e relação relatada com o orgulho. Distinguir o que a pessoa fez, o que esperava que outros valorizassem e o que sentiu. Admitir emoção ausente, incerta ou omitida."
+    },
+    {
+      "id": "pekrun-social-vergonha-atributo-proprio",
+      "kind": "faceta",
+      "label": "Vergonha social em relação a atributo próprio",
+      "definition": "Experiência afetiva referida a atributo próprio percebido como negativamente valorizado em uma ocasião social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-vergonha-relatada-sobre-atributo",
+      "kind": "indicador",
+      "label": "Vergonha relatada em relação a um atributo próprio",
+      "definition": "Relato opcional que refere vergonha a uma característica própria percebida como desvalorizada em uma ocasião social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Descrever apenas em termos genéricos o atributo, a situação percebida e a emoção declarada. Registrar quando não se consegue extrair um objeto ou distingui-lo de ação e desfecho. A recusa permanece disponível."
+    },
+    {
+      "id": "pekrun-social-culpa-acao-propria",
+      "kind": "faceta",
+      "label": "Culpa sobre ação própria percebida como indevida",
+      "definition": "Experiência afetiva referida a ação própria tida como negativamente valorizada e percebida como estando sob o próprio controle.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-culpa-relatada-acao-e-controle",
+      "kind": "indicador",
+      "label": "Culpa relatada com ação e controle percebido",
+      "definition": "Relato opcional que distingue a ação considerada indevida, o controle atribuído a si e a culpa declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Separar descrição breve de ação, controle percebido, avaliação e emoção declarada. Omitir nomes e fatos sensíveis. Quando houver apenas atribuição de responsabilidade, registrar a emoção como ausente ou indeterminada conforme a resposta."
+    },
+    {
+      "id": "pekrun-social-admiracao-acao-alheia",
+      "kind": "faceta",
+      "label": "Admiração por ação valorizada de outra pessoa",
+      "definition": "Experiência afetiva dirigida a uma ação de outra pessoa valorizada pelo observador e percebida como atribuível a quem a realizou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-admiracao-relatada-por-acao-alheia",
+      "kind": "indicador",
+      "label": "Admiração relatada diante de uma ação alheia",
+      "definition": "Relato opcional de admiração que vincula uma ação alheia ao valor e à autoria percebidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar a ação genérica, o que foi valorizado, como a autoria foi percebida e se houve admiração. Marcar incerteza de atribuição e deixar separadas intensidade não coletada e ausência de emoção."
+    },
+    {
+      "id": "pekrun-social-compaixao-situada",
+      "kind": "faceta",
+      "label": "Compaixão situada diante de dificuldade alheia",
+      "definition": "Experiência afetiva referida à dificuldade percebida de outra pessoa, com atenção ao modo como a situação é interpretada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-compaixao-relatada-ante-dificuldade",
+      "kind": "indicador",
+      "label": "Compaixão relatada diante de uma dificuldade alheia",
+      "definition": "Relato que situa a compaixão declarada em uma dificuldade alheia e permite distinguir eventual ajuda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Descrever dificuldade percebida, circunstâncias atribuídas e compaixão relatada em campos distintos. Indicar separadamente se alguma ação de ajuda foi observada ou se seu registro está ausente."
+    },
+    {
+      "id": "pekrun-social-inveja-vantagem-alheia",
+      "kind": "faceta",
+      "label": "Inveja referida a vantagem valorizada de outra pessoa",
+      "definition": "Experiência afetiva ligada a vantagem alheia desejada, com possibilidade de registrar juízos percebidos de controle ou merecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-inveja-relatada-ante-vantagem",
+      "kind": "indicador",
+      "label": "Inveja relatada diante de uma vantagem alheia valorizada",
+      "definition": "Relato opcional que situa a inveja declarada em comparação com vantagem desejada, distinguindo juízo de merecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Identificar vantagem de modo genérico, dizer se era desejada, se houve inveja e se houve algum juízo de merecimento. Preservar indecisão, recusa ou ausência sem completar o relato automaticamente."
+    },
+    {
+      "id": "pekrun-epistemica-frustracao",
+      "kind": "faceta",
+      "label": "Frustração diante de impasse informacional",
+      "definition": "Experiência afetiva ligada a dificuldade persistente para conciliar ou esclarecer informação percebida como importante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-frustracao-relatada-ante-impasse",
+      "kind": "indicador",
+      "label": "Frustração relatada diante de impasse informacional",
+      "definition": "Relato de frustração quando uma lacuna ou contradição relevante permanece sem solução percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar a pergunta ou discrepância, tentativa de esclarecimento e frustração declarada antes de resolver. Se a pessoa descreve somente confusão, conclusão errada ou frustração geral com a atividade, preserve a especificidade e a lacuna."
+    },
+    {
+      "id": "pekrun-epistemica-deleite",
+      "kind": "faceta",
+      "label": "Deleite pela resolução de uma incongruência percebida",
+      "definition": "Experiência afetiva positiva referida ao esclarecimento de uma lacuna ou incompatibilidade de conhecimento percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "hirs47-deleite-relatado-pela-explicacao",
+      "kind": "indicador",
+      "label": "Deleite relatado pela explicação de uma incongruência",
+      "definition": "Relato de deleite atribuído ao entendimento de uma explicação que esclarece uma incongruência percebida anteriormente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Preservar a pergunta anterior, o que passou a fazer sentido e a emoção declarada. Distinguir esclarecimento percebido, veracidade da explicação e satisfação por concluir a tarefa. Se a pergunta anterior faltar, registrar a lacuna."
     }
   ],
   "relations": [
@@ -58770,6 +58994,288 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-orgulho-acao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-orgulho-relatado-por-acao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-orgulho-acao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-vergonha-atributo-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-vergonha-relatada-sobre-atributo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-vergonha-atributo-proprio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-culpa-acao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-culpa-relatada-acao-e-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-culpa-acao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-admiracao-acao-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-admiracao-relatada-por-acao-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-admiracao-acao-alheia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-compaixao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-compaixao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-compaixao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "pekrun-controle-valor-2024",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-compaixao-relatada-ante-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-compaixao-situada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-social-inveja-vantagem-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-inveja-relatada-ante-vantagem",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-inveja-vantagem-alheia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-epistemica-frustracao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-epistemica-frustracao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atividade-frustracao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "pekrun-controle-valor-2024",
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-frustracao-relatada-ante-impasse",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-epistemica-frustracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-epistemica-deleite",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs47-deleite-relatado-pela-explicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-epistemica-deleite",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
       ]
     }
   ],

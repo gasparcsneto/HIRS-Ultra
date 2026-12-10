@@ -1019,3 +1019,21 @@ diferença entre motivo e desempenho, integridade e competência, pressão
 percebida e intenção. As fichas registram ausência e incerteza. As fontes
 fundamentam as definições de partida. Os procedimentos propostos são
 candidatos e sua aplicação exigirá validação apropriada.
+
+O Atlas 0.47.0 usa a tabela 2 e as páginas 20–22 de Pekrun (2024) para
+organizar emoções sociais referidas à própria pessoa e a outras pessoas.
+O orgulho tem como objeto uma ação própria. A vergonha tem como objeto um
+atributo próprio percebido como desvalorizado. O registro de culpa reúne
+ação, controle percebido e emoção em campos distintos. Admiração,
+compaixão e inveja são situadas na ação, dificuldade ou vantagem percebida
+de outra pessoa, respectivamente.
+
+No subdomínio epistêmico vigente, a frustração se refere ao impasse anterior
+à resolução, e o deleite ao esclarecimento percebido. A sobreposição
+candidata com frustração pela atividade preserva a distinção de objeto. A
+aproximação com a faceta de compaixão do BFI-2 preserva a diferença entre
+experiência situada e disposição. As fichas permitem omitir conteúdo e
+distinguem a origem do relato, a ausência e a recusa. Os cenários autorais,
+quando usados, conservam sua origem hipotética. Este lote cadastra
+operações candidatas e não oferece aplicação, pontuação ou validação
+psicométrica. [Pekrun (2024)](https://doi.org/10.1007/s10648-024-09909-7)
