@@ -947,6 +947,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1676,6 +1677,46 @@ class OntologyExpansionTest(unittest.TestCase):
                                    "pekrun-controle-valor-2024", "renninger-bachrach-hidi-interesse-2019"})
         self.assertEqual({target for target in set(links) | set(previous_links)
                           if links.get(target) != previous_links.get(target)}, targets)
+
+    def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-motivated-reasoning-operations-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, previous_parents, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
+        group = "kunda-operacoes-do-raciocinio-motivado"
+        self.assertEqual(parents[group], {"kunda-direcao-raciocinio-motivado"})
+        self.assertEqual(active[group]["kind"], "subdominio")
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        cases = {
+            "kunda-acesso-a-crencas-na-deliberacao": (
+                "hirs78-primeira-razao-recuperada-para-deliberar", "antes de alternativas",
+                "não demonstra ordem cognitiva completa"),
+            "kunda-construcao-de-justificativa": (
+                "hirs78-ligacao-entre-razao-e-conclusao-proposta", "antes de avaliar",
+                "lista de razões não estabelece ligação"),
+            "kunda-avaliacao-de-justificativa": (
+                "hirs78-criterio-aplicado-a-justificativa", "depois de apresentar",
+                "não mede qualidade geral do raciocínio"),
+        }
+        self.assertEqual(set(active) - set(previous), {group} | set(cases) |
+                         {indicator for indicator, _, _ in cases.values()})
+        self.assertEqual({key: value for key, value in links.items() if key not in cases}, previous_links)
+        for target, (indicator, window, limitation) in cases.items():
+            self.assertEqual(parents[target], {group})
+            self.assertEqual(active[target]["kind"], "faceta")
+            self.assertEqual(links[target], {indicator: {"kunda-raciocinio-motivado-1990"}})
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"]), ("indicador", "candidato"))
+            self.assertIn(window, guides[indicator]["window"].lower())
+            self.assertIn(limitation, guides[indicator]["limitation"])
+            self.assertIn("recusa", guides[indicator]["limitation"])
+            self.assertIn("dependência", guides[indicator]["limitation"])
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

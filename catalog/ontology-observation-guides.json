@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.77.0",
+  "ontology_release": "0.78.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3805,6 +3805,24 @@
       "context": "Episódio genérico voluntário ou vinheta autoral. Guardar desfecho conhecido, categoria da condição citada e se a pessoa a usa como explicação, sem procurar causas de terceiros.",
       "window": "Após conhecer o desfecho, antes de eventual discussão de explicações",
       "limitation": "Registrar condição e atribuição sem inferir causalidade. Permitir explicação mista, ausente ou indeterminada. Não deduzir culpa, controle real ou emoção. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs78-primeira-razao-recuperada-para-deliberar": {
+      "method": "Relato prospectivo em caso neutro autoral, antes de alternativas de justificativa.",
+      "context": "Delimitar a questão e guardar categoria da primeira razão voluntariamente declarada. Evitar conteúdo proprietário ou identificável.",
+      "window": "Após ler o caso, antes de alternativas ou devolutiva.",
+      "limitation": "Primeira razão relatada não demonstra ordem cognitiva completa, memória independente ou viés. Razão ausente, indeterminação e recusa são registros distintos. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    "hirs78-ligacao-entre-razao-e-conclusao-proposta": {
+      "method": "Resposta descritiva a um caso neutro autoral, permitindo indicar que o vínculo é indeterminado.",
+      "context": "Guardar identificadores autorais de razão e conclusão e a categoria do vínculo. Evitar frases de terceiros, tópicos sensíveis ou narrativa desnecessária.",
+      "window": "Depois de apresentar a razão e a conclusão candidatas, antes de avaliar a plausibilidade.",
+      "limitation": "Uma lista de razões não estabelece ligação. A ligação descrita não comprova verdade, validade do argumento ou motivação oculta. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    "hirs78-criterio-aplicado-a-justificativa": {
+      "method": "Resposta descritiva sobre uma justificativa autoral apresentada, com o critério indicado.",
+      "context": "No mesmo caso neutro, guardar categoria do critério e julgamento de pertinência ou suficiência, com indeterminação e recusa explícitas. Não guardar narrativa de terceiros.",
+      "window": "Depois de apresentar a justificativa e antes de qualquer devolutiva.",
+      "limitation": "Aplicar um critério descrito não mede qualidade geral do raciocínio. Campos da mesma tarefa podem compartilhar origem. Não inferir viés pela preferência final. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
     }
   }
 }

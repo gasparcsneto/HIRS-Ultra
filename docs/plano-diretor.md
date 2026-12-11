@@ -987,3 +987,17 @@ Na jornada sintética Deep, seguir uma relação estrutural reproduziu
 a perda do escopo em Chromium e WebKit. A verificação inclui a passagem
 pelo indicador após recarregar o dossiê e a comparação da configuração
 do participante antes e depois da consulta.
+
+O Atlas 0.78.0 distingue três operações no raciocínio motivado.
+A ficha registra a primeira razão declarada, a ligação proposta
+entre uma razão e uma conclusão e o critério aplicado a uma
+justificativa. Os registros têm janelas distintas. Listar razões
+deixa a ligação em aberto. Declarar desejo de precisão deixa em
+aberto qual critério foi aplicado. Registros do mesmo caso
+podem compartilhar a origem.
+
+O agrupamento leva a árvore local a 300 subdomínios candidatos.
+As facetas preservam a distinção entre operações e finalidades
+de raciocínio já catalogadas. Os indicadores descrevem respostas
+em casos autorais e deixam indeterminados o viés e a ordem dos
+processos internos. [Kunda, 1990, resumo](https://doi.org/10.1037/0033-2909.108.3.480)

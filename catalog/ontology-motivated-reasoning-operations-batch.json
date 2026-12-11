@@ -1,0 +1,194 @@
+{
+  "base_release": "0.77.0",
+  "release": "0.78.0",
+  "nodes": [
+    {
+      "id": "kunda-operacoes-do-raciocinio-motivado",
+      "kind": "subdominio",
+      "label": "Operações sobre crenças no raciocínio motivado",
+      "definition": "Recorte das operações de acesso, construção e avaliação de crenças discutidas por Kunda. As operações dizem respeito a como se raciocina e podem participar de finalidades distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "kunda-acesso-a-crencas-na-deliberacao",
+      "kind": "faceta",
+      "label": "Acesso a uma crença pertinente à decisão",
+      "definition": "Recuperar ou trazer à consideração uma crença ou razão já disponível para a pessoa ao examinar uma questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "kunda-construcao-de-justificativa",
+      "kind": "faceta",
+      "label": "Construção de uma justificativa a partir de crenças disponíveis",
+      "definition": "Formular uma ligação entre razões ou crenças disponíveis e uma conclusão possível, tornando explícita a relação que sustentaria a conclusão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "kunda-avaliacao-de-justificativa",
+      "kind": "faceta",
+      "label": "Avaliação da adequação de uma justificativa",
+      "definition": "Considerar se razões disponíveis são pertinentes ou suficientes para uma conclusão segundo um critério aplicado à questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "id": "hirs78-primeira-razao-recuperada-para-deliberar",
+      "kind": "indicador",
+      "label": "Primeira razão declarada antes de examinar alternativas",
+      "definition": "Relato facultativo da primeira razão pertinente que a pessoa traz à consideração após ler um caso, antes de receber uma lista de justificativas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ],
+      "operationalization": "Relato prospectivo em caso neutro autoral, antes de alternativas de justificativa. Delimitar a questão e guardar categoria da primeira razão voluntariamente declarada. Evitar conteúdo proprietário ou identificável. Após ler o caso, antes de alternativas ou devolutiva. Primeira razão relatada não demonstra ordem cognitiva completa, memória independente ou viés. Razão ausente, indeterminação e recusa são registros distintos. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    {
+      "id": "hirs78-ligacao-entre-razao-e-conclusao-proposta",
+      "kind": "indicador",
+      "label": "Ligação proposta entre uma razão e uma conclusão",
+      "definition": "Proposição voluntária de vínculo entre uma razão disponível e uma conclusão candidata, com a relação explicitada independentemente da conclusão preferida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ],
+      "operationalization": "Resposta descritiva a um caso neutro autoral, permitindo indicar que o vínculo é indeterminado. Guardar identificadores autorais de razão e conclusão e a categoria do vínculo. Evitar frases de terceiros, tópicos sensíveis ou narrativa desnecessária. Depois de apresentar a razão e a conclusão candidatas, antes de avaliar a plausibilidade. Uma lista de razões não estabelece ligação. A ligação descrita não comprova verdade, validade do argumento ou motivação oculta. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    {
+      "id": "hirs78-criterio-aplicado-a-justificativa",
+      "kind": "indicador",
+      "label": "Critério aplicado à adequação de uma justificativa",
+      "definition": "Avaliação situada de uma ligação já exposta entre razão e conclusão, aplicando um critério explícito ao caso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ],
+      "operationalization": "Resposta descritiva sobre uma justificativa autoral apresentada, com o critério indicado. No mesmo caso neutro, guardar categoria do critério e julgamento de pertinência ou suficiência, com indeterminação e recusa explícitas. Não guardar narrativa de terceiros. Depois de apresentar a justificativa e antes de qualquer devolutiva. Aplicar um critério descrito não mede qualidade geral do raciocínio. Campos da mesma tarefa podem compartilhar origem. Não inferir viés pela preferência final. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "kunda-operacoes-do-raciocinio-motivado",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-direcao-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-acesso-a-crencas-na-deliberacao",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-operacoes-do-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-construcao-de-justificativa",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-operacoes-do-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "kunda-avaliacao-de-justificativa",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-operacoes-do-raciocinio-motivado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-primeira-razao-recuperada-para-deliberar",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-acesso-a-crencas-na-deliberacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-ligacao-entre-razao-e-conclusao-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-construcao-de-justificativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-criterio-aplicado-a-justificativa",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-avaliacao-de-justificativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    }
+  ],
+  "sources": []
+}
