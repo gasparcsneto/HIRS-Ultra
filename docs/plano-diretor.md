@@ -976,3 +976,14 @@ tratamento da origem compartilhada. As atribuições a personagens
 permanecem interpretações. Exemplos como trocar de estratégia
 mantendo a mesma finalidade ajudam a distinguir as operações.
 [Lote, definições e fontes do Atlas](../catalog/ontology-appraisal-context-observables-batch.json)
+
+Ao abrir um dossiê pelo relatório modular, a navegação interna do Atlas
+mantém o retorno para a área investigada. Relações estruturais,
+indicadores e vínculos integrativos conservam a perspectiva do destino
+e o escopo já verificado. O retorno leva ao cabeçalho do relatório.
+A entrada direta e os escopos inválidos continuam sob consulta explícita.
+
+Na jornada sintética Deep, seguir uma relação estrutural reproduziu
+a perda do escopo em Chromium e WebKit. A verificação inclui a passagem
+pelo indicador após recarregar o dossiê e a comparação da configuração
+do participante antes e depois da consulta.

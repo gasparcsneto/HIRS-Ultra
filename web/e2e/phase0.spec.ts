@@ -1241,9 +1241,46 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(integrated.getByText('Caderno ou entrevista · 2 registros distintos', { exact: true })).toBeVisible()
       await expect(integrated.getByText('Independência das fontes ainda não estabelecida.', { exact: false })).toBeVisible()
       await expect(page.getByText('Segunda observação sintética de estudo.', { exact: true })).toHaveCount(0)
-      await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
+      const returnToReport = page.getByRole('link', { name: 'Voltar ao relatório da área' })
+      const perspective = page.getByLabel('Perspectiva científica')
+      const atlasPath = (node: string, view: string) => '/#atlas?' + new URLSearchParams({
+        caracteristica: node, perspectiva: view, relatorio: report.scope,
+      })
+      await perspective.selectOption('estrutural')
+      const operation = 'meta-ajuste-calibracao'
+      const structuralLink = page.getByRole('region', { name: 'Estrutural', exact: true })
+        .locator('a[href*="caracteristica=' + operation + '"]')
+      await structuralLink.click()
+      await expect(page).toHaveURL(atlasPath(operation, 'estrutural'))
+      await expect(returnToReport).toBeVisible()
+      await page.reload()
+      await expect(perspective).toHaveValue('estrutural')
+      await perspective.selectOption('processual')
+      const indicatorLink = page.getByRole('region', { name: 'Processual', exact: true })
+        .getByRole('link', { name: characteristic.label, exact: true })
+      await indicatorLink.click()
+      await expect(page).toHaveURL(atlasPath(journey.node, 'processual'))
+      await expect(perspective).toHaveValue('processual')
+      await returnToReport.click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
+      const returnPathCalls: string[] = []
+      const recordDossier = (req: import('@playwright/test').Request) => {
+        const path = new URL(req.url()).pathname
+        if (path === dossierPath) returnPathCalls.push(path)
+      }
+      page.on('request', recordDossier)
+      const directAtlas = '/#atlas?' + new URLSearchParams({ caracteristica: journey.node })
+      for (const path of [directAtlas, directAtlas + '&relatorio=escopo-inexistente', directAtlas + '&relatorio=' + journey.node]) {
+        await page.goto(path)
+        await expect(page.getByRole('button', { name: 'Consultar evidências locais' })).toBeEnabled()
+        await expect(returnToReport).toHaveCount(0)
+        await expect(page.getByRole('heading', { level: 3, name: characteristic.label, exact: true })).toHaveCount(0)
+      }
+      page.off('request', recordDossier)
+      expect(returnPathCalls).toEqual([])
+      await page.goto('/#avaliacoes-modulares?' + new URLSearchParams({ escopo: report.scope, ir: 'relatorio' }))
+      await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await page.getByRole('link', { name: 'Abrir histórico pessoal' }).click()
       await page.reload()
       await expect(page.getByRole('heading', { name: 'Histórico e acompanhamento', exact: true })).toBeVisible()

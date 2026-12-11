@@ -120,7 +120,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
   const selected = candidates.find((item) => item.id === node)
-  const returnScope = requestedReport && candidates.find(({ id, kind }) => id === requestedReport &&
+  const returnScope = candidates.find(({ id, kind }) => id === requestedReport &&
     (kind === 'macrodominio' || kind === 'subdominio'))
 
   useEffect(() => {
@@ -213,7 +213,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         <h3>{dossier.node.label}</h3>
         <p>Revisão {dossier.node.version} · {dossier.node.id}</p>
         <p>{dossier.uncertainty}</p>
-        <PerspectiveView dossier={dossier} perspective={perspective} reportScope={returnScope ? returnScope.id : undefined}
+        <PerspectiveView dossier={dossier} perspective={perspective} reportScope={returnScope?.id}
           label={(id) => latest.get(id)?.label ?? id} />
         <h4>Proveniência e instrumentos candidatos</h4>
         <ul>
@@ -234,7 +234,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           {dossier.node.definition && <p>{dossier.node.definition}</p>}
           {dossier.study.indicators.length === 0 && <p>O Atlas ainda não registra um indicador candidato diretamente vinculado.</p>}
           {dossier.study.indicators.map((item) => <section key={item.id}>
-            <h4>{item.id === dossier.node.id ? item.label : <a href={atlasHref(item.id)}>{item.label}</a>}</h4>
+            <h4>{item.id === dossier.node.id ? item.label : <a href={atlasHref(item.id, perspective, returnScope?.id)}>{item.label}</a>}</h4>
             <p>{item.operation}</p>
             {item.guide ? <dl>
               <dt>Método proposto</dt><dd>{item.guide.method}</dd>
@@ -245,7 +245,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           </section>)}
           {dossier.study.related.length > 0 && <ul>{dossier.study.related.map((relation) => <li key={relation.predicate + relation.direction + relation.node.id}>
             {relation.predicate.replaceAll('_', ' ')} · {relation.direction === 'entrada' ? 'recebida' : 'declarada'}
-            {' · '}{relation.node.kind === 'macrodominio' ? relation.node.label : <a href={atlasHref(relation.node.id)}>{relation.node.label}</a>}
+            {' · '}{relation.node.kind === 'macrodominio' ? relation.node.label : <a href={atlasHref(relation.node.id, perspective, returnScope?.id)}>{relation.node.label}</a>}
           </li>)}</ul>}
           {dossier.study.protocols.length > 0 && <>
             <h4>Protocolos originais disponíveis na biblioteca</h4>
@@ -308,7 +308,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       {dossier.node.definition && <p>{dossier.node.definition}</p>}
       <p>Tipo no catálogo {dossier.node.kind}. As relações indicam hierarquia, associação, sobreposição ou operacionalização candidata.</p>
       {study.related.length ? <ul>{study.related.map(({ node, predicate, direction }) =>
-        <li key={node.id + predicate + direction}><a href={atlasHref(node.id, perspective)}>{node.label}</a>
+        <li key={node.id + predicate + direction}><a href={atlasHref(node.id, perspective, reportScope)}>{node.label}</a>
           {' · '}{relationshipLabels[predicate] ?? predicate} · {direction === 'entrada' ? 'Recebida' : 'Declarada'}</li>)}</ul>
         : <p>Sem relações estruturais disponíveis nesta edição.</p>}
     </>}
@@ -317,7 +317,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
         <a href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: item.scope, protocolo: item.id }).toString()}>{item.title}</a>
         {' · '}{resultKinds[item.result_kind]} · {item.minutes} min · Nível de acesso {item.level}
       </li>)}</ul> : <p>Sem protocolos ligados diretamente a este registro.</p>}
-      {study.indicators.map((item) => <p key={item.id}><a href={atlasHref(item.id, perspective)}>{item.label}</a> · {item.operation}
+      {study.indicators.map((item) => <p key={item.id}><a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a> · {item.operation}
         {item.guide && <> · {item.guide.method}. {item.guide.limitation}</>}</p>)}
     </>}
     {perspective === 'comportamental' && <>
@@ -345,7 +345,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     {perspective === 'integrativa' && <>
       <p>{records.supporting} vínculos relacionados · {records.contrary} contrários · {records.inconclusive} inconclusivos.</p>
       {records.declared_agreement.length ? <ul>{records.declared_agreement.map((group) => <li key={group.node + group.revision}>
-        <a href={atlasHref(group.node, 'comportamental')}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
+        <a href={atlasHref(group.node, 'comportamental', reportScope)}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
       </li>)}</ul> : <p>Sem convergência declarada entre registros distintos para a mesma revisão do catálogo.</p>}
       {records.source_groups.length > 0 && <details>
