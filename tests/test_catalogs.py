@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 221)
+        self.assertEqual(len({row["id"] for row in protocols}), 222)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 184)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 29, 2: 79, 3: 71, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 29, 2: 79, 3: 72, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -552,13 +552,62 @@ class CatalogTest(unittest.TestCase):
         for (group, expected, signature), count in costs.items():
             self.assertEqual(costs[group, not expected, signature], count)
 
+    def test_route_tracing_derives_destinations_and_balances_spatial_cues(self):
+        fixture = read("catalog/hmaa-binary-stimuli.json")["rastreamento_espacial"]
+        trials = fixture["trials"]
+        cells, indices, layouts = Counter(), {}, set()
+        margins, overpasses = Counter(), Counter()
+        for index, trial in enumerate(trials, start=1):
+            trace = trial["trace"]
+            start, reversed_, swaps = trace["start_lane"], trace["reversed"], tuple(trace["swaps"])
+            high = trace["upper_over"]
+            self.assertEqual(len(swaps), 8)
+            self.assertEqual(len(high), 8)
+            self.assertTrue(all(type(flag) is bool for flag in high))
+            self.assertTrue(all(0 <= upper < 3 for upper in swaps))
+            self.assertIn(start, (1, 2))
+            group = (reversed_, start)
+            lanes, over, crosses = list(range(4)), 0, 0
+            for column, upper in enumerate(swaps):
+                segments = lanes[upper:upper + 2]
+                margins[group, trial["expected"], column, "troca", upper] += 1
+                if start in segments:
+                    crosses += 1
+                    over += int(segments[0 if high[column] else 1] == start)
+                    margins[group, trial["expected"], column, "trajeto", None] += 1
+                lanes[upper:upper + 2] = segments[::-1]
+            self.assertEqual(crosses, 4)
+            a, b = trace["end_lanes"]
+            self.assertTrue(a != b and a % 2 == b % 2)
+            destination = lanes.index(start)
+            self.assertIn(destination, (a, b))
+            self.assertEqual(trial["expected"], destination == a)
+            condition = (4 * int(destination == a)) + (2 * int(reversed_)) + (start - 1)
+            self.assertEqual(trial["condition"], condition)
+            cells[condition] += 1
+            indices.setdefault(condition, []).append(index)
+            overpasses[group, trial["expected"], over] += 1
+            mirror = tuple(2 - upper for upper in swaps)
+            layouts.add(min(swaps, swaps[::-1], mirror, mirror[::-1]))
+        self.assertEqual(cells, {cell: 2 for cell in range(8)})
+        self.assertEqual(len(layouts), 16)
+        self.assertTrue(all(sum(positions) == 17 for positions in indices.values()))
+        for group, expected, column, role, upper in margins:
+            self.assertEqual(margins[group, expected, column, role, upper],
+                             margins[group, not expected, column, role, upper])
+        for group, expected, count in overpasses:
+            self.assertEqual(overpasses[group, expected, count], overpasses[group, not expected, count])
+        for bit in (1, 2, 4):
+            levels = [trial["condition"] & bit for trial in trials]
+            self.assertTrue(all(len({a, b, c}) == 2 for a, b, c in zip(levels, levels[1:], levels[2:])))
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name in {"contorno_embutido", "transformacao_visual"}:
+            if name in {"contorno_embutido", "transformacao_visual", "rastreamento_espacial"}:
                 self.assertEqual(len(trials), 16)
             elif name == "integracao_regioes_visuais":
                 self.assertEqual(len(trials), 16)

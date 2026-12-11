@@ -1757,6 +1757,61 @@ test('mostra as operações na ordem e as duas grades na mesma escala a 320 px',
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('mostra cruzamentos sem junção e alterna a origem do trajeto a 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gv&protocolo=rastreamento_espacial&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Seguir um trajeto entre linhas/ }).click()
+  const task = page.getByRole('group', { name: 'Rastreamento de trajetos' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  const board = task.getByRole('img', { name: 'Malha de quatro trajetos com início e finais A e B' })
+  await expect(board).toBeVisible()
+  await expect(board.locator('text')).toHaveText(['Início', 'A', 'B'])
+  await expect(board.locator('circle')).toHaveAttribute('cx', '36')
+  await expect(board.locator('line')).toHaveCount(40)
+  await expect(board.locator('line[data-route-gap]')).toHaveCount(16)
+  const bounds = await board.boundingBox()
+  expect(bounds?.width).toBeGreaterThan(200)
+  expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(320)
+  const checkLabels = async () => {
+    const labels = await board.locator('text').evaluateAll((elements) => elements.map((label) => {
+      const text = label.getBoundingClientRect()
+      const chart = label.closest('svg')!.getBoundingClientRect()
+      return { name: label.textContent ?? '', height: text.height, margin: Math.min(text.left - chart.left, chart.right - text.right) }
+    }))
+    expect(labels).toHaveLength(3)
+    for (const label of labels) {
+      expect(label.height, label.name).toBeGreaterThan(9)
+      expect(label.margin, label.name).toBeGreaterThanOrEqual(0)
+    }
+  }
+  await checkLabels()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await task.getByRole('button', { name: 'Final B', exact: true }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await start.click()
+  await expect(board.locator('circle')).toHaveAttribute('cx', '244')
+  await checkLabels()
+  await task.getByRole('button', { name: 'Final A', exact: true }).click()
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

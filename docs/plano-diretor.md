@@ -646,3 +646,9 @@ descritivo próprio. Proveniência, contexto, consentimento e limitações
 acompanham o vínculo ao Atlas. Os relatos mantêm separadas a estratégia
 declarada, as condições para aplicá-la e as consequências percebidas.
 [HMAA](hmaa.md)
+
+O HMAA 1.24.0 liga o indicador de trajeto seguido ao primeiro
+experimento autoral de rastreamento em linhas. A tarefa usa cruzamentos
+sem junção, alterna o lado de entrada e apresenta dois destinos
+plausíveis. A chave geométrica e os registros descritivos pertencem
+à edição do experimento. [HMAA](hmaa.md)

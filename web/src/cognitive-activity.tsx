@@ -13,11 +13,15 @@ const gridOperations: Record<string, string> = {
 type GridTransform = {
   reference_grid: string[]; proposed_grid: string[]; operations: string[]
 }
+type RouteTrace = {
+  start_lane: number; reversed: boolean; swaps: number[]; upper_over: boolean[]; end_lanes: number[]
+}
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
-    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform }[]
+    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
+    trace?: RouteTrace }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
@@ -152,6 +156,35 @@ function TransformationBoard({ label, rows }: { label: string; rows: string[] })
       }} />)}
     </div>
   </div>
+}
+
+function RouteBoard({ trace }: { trace: RouteTrace }) {
+  const horizontal = (column: number) => trace.reversed ? 244 - 26 * column : 36 + 26 * column
+  const vertical = (lane: number) => 17 + 24 * lane
+  const exit = trace.reversed ? 18 : 262
+  return <svg role="img" aria-label="Malha de quatro trajetos com início e finais A e B" viewBox="0 0 280 105"
+    style={{ display: 'block', width: '100%', maxWidth: 440, height: 'auto', margin: '0 auto' }}>
+    <g stroke="currentColor" strokeWidth={2} fill="none">
+      {trace.swaps.map((upper, column) => <g key={column}>
+        {[0, 1, 2, 3].map((lane) => {
+          const crossing = lane === upper || lane === upper + 1
+          const next = lane === upper ? lane + 1 : lane === upper + 1 ? lane - 1 : lane
+          const under = crossing && (lane === upper) !== trace.upper_over[column]
+          const segments = under ? [[0, .38], [.62, 1]] : [[0, 1]]
+          const y = (part: number) => vertical(lane + part * (next - lane))
+          return segments.map(([start, end]) => <line key={lane + ':' + start}
+            data-route-gap={under || undefined} x1={horizontal(column + start)} y1={y(start)}
+            x2={horizontal(column + end)} y2={y(end)} />)
+        })}
+      </g>)}
+    </g>
+    <g fill="currentColor" textAnchor="middle" dominantBaseline="middle" fontSize={16}>
+      <circle cx={horizontal(0)} cy={vertical(trace.start_lane)} r={3} />
+      <text x={trace.reversed ? 278 : 2} y={vertical(trace.start_lane) - 10}
+        textAnchor={trace.reversed ? 'end' : 'start'}>Início</text>
+      {trace.end_lanes.map((lane, index) => <text key={lane} x={exit} y={vertical(lane)}>{index === 0 ? 'A' : 'B'}</text>)}
+    </g>
+  </svg>
 }
 
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
@@ -404,7 +437,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const isRunning = screen.view !== 'pronta'
   const complete = total === trialLimit(kind)
   const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
-  return <fieldset className="cognitive-task" disabled={disabled}>
+  return <fieldset className="cognitive-task" disabled={disabled}
+    style={kind === 'rastreamento_espacial' ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
     <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
       : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
@@ -462,7 +496,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               <TransformationBoard label="Grade inicial" rows={fixed.transform.reference_grid} />
               <TransformationBoard label="Grade proposta" rows={fixed.transform.proposed_grid} />
             </div>
-          </> : kind === 'busca_visual'
+          </> : fixed.trace ? <RouteBoard trace={fixed.trace} /> : kind === 'busca_visual'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>

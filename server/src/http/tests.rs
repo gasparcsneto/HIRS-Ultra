@@ -2974,6 +2974,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("johnson-monitoramento-fonte", "atribuicao_fonte_externa"),
         ("chc21-gv", "contorno_embutido"),
         ("chc21-gv", "transformacao_visual"),
+        ("chc21-gv", "rastreamento_espacial"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -3008,7 +3009,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
                 let intentional_error = (recognition && [1, 3].contains(&index))
-                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual") && index == 1);
+                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1);
                 let response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
@@ -3027,7 +3028,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "interruptions":0,"block":{"kind":kind,"trials":trials}}});
         assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
         save["accepted"] = json!(true);
-        if matches!(kind, "contorno_embutido" | "transformacao_visual") {
+        if matches!(
+            kind,
+            "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial"
+        ) {
             let mut forged = save.clone();
             forged["observation"]["block"]["trials"][0]["signal_present"] = json!(true);
             assert_eq!(post(forged).await, StatusCode::UNPROCESSABLE_ENTITY);
@@ -3149,7 +3153,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(conditions[1]["counts"]["errors"], 1);
             assert_eq!(summary["exact"], 14);
         }
-        if matches!(kind, "contorno_embutido" | "transformacao_visual") {
+        if matches!(
+            kind,
+            "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial"
+        ) {
             let conditions = summary["conditions"].as_array().unwrap();
             assert_eq!(conditions.len(), 8);
             assert!(conditions.iter().all(|cell| cell["counts"]["trials"] == 2));

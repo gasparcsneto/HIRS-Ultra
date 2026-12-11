@@ -538,3 +538,14 @@ declarada. O participante pode registrar ausência, informação
 indisponível ou recusa em uma resposta. Os registros podem compartilhar
 uma origem e descrevem episódios, recursos e percepções situados.
 [Dunlosky et al. (2013)](https://doi.org/10.1177/1529100612453266) · [Amabile (2012)](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf) · [Flake (2012)](https://commons.lib.jmu.edu/master201019/208/)
+
+O HMAA 1.24.0 acrescenta em Advanced o rastreamento de trajetos em
+16 malhas autorais de quatro linhas. Um pequeno intervalo no traço
+indica a passagem inferior. As opções A e B ficam na mesma malha que o
+marcador de início. O desenho cruza direção, faixa inicial e final
+correto. O servidor acompanha as trocas de faixa registradas para
+conferir a chave. A análise geométrica confere equilíbrio por posição,
+ordem, cruzamentos da linha consultada e passagens superiores. O relato
+descreve as escolhas naquela apresentação e utiliza tempos do aplicativo.
+Visão, estratégia e condições de apresentação podem influenciar a tarefa.
+[McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

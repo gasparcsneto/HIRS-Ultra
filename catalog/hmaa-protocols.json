@@ -1,5 +1,5 @@
 {
-  "version": "1.23.0",
+  "version": "1.24.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -9370,6 +9370,36 @@
               "observable": "Coexistência e incerteza"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "rastreamento_espacial",
+      "title": "Seguir um trajeto entre linhas",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Siga a linha que parte de Início até uma das saídas marcadas. Uma linha pode passar sob outra. Continue pela mesma linha após o cruzamento. A malha permanece visível. A atividade usa informação visual e você pode interromper a qualquer momento.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "hirs54-trajeto-seguido-em-campo-de-linhas",
+        "purpose": "Descrever a escolha do final de um trajeto em uma malha visual autoral com cruzamentos sem junção.",
+        "completion": "Guardar as 16 tentativas, incluindo direção, faixa de partida, escolhas, erros, omissões, confiança opcional, interrupções e marcas da interface.",
+        "limitation": "Visão, estratégia, familiaridade, legibilidade e condições do dispositivo podem influenciar a resposta. A série tem ordem fixa. Os tempos são marcas do aplicativo e a atividade registra escolhas, sem observar movimentos oculares.",
+        "consent": "Autorizo o registro cifrado das minhas escolhas de trajeto, omissões, confiança opcional, contexto, interrupções e marcas da interface neste laboratório. Posso pausar, interromper ou excluir estes registros.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Malhas autorais. O servidor segue as trocas de faixa catalogadas e confere a saída. A chave depende da geometria registrada.",
+          "steps": [],
+          "experiment": "rastreamento_espacial"
         }
       }
     }

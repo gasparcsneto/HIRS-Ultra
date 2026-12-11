@@ -42,6 +42,39 @@ struct BinaryStimulus {
     contour: Option<[[u8; 4]; 5]>,
     segments: Option<Vec<[u8; 4]>>,
     transform: Option<GridTransform>,
+    trace: Option<RouteTrace>,
+}
+
+#[derive(Deserialize)]
+struct RouteTrace {
+    start_lane: u8,
+    swaps: [u8; 8],
+    end_lanes: [u8; 2],
+}
+
+impl RouteTrace {
+    fn reaches_a(&self) -> Option<bool> {
+        let [a, b] = self.end_lanes;
+        if self.start_lane >= 4 || a >= 4 || b >= 4 || a == b {
+            return None;
+        }
+        let mut lane = self.start_lane;
+        for upper in self.swaps {
+            if upper >= 3 {
+                return None;
+            }
+            if lane == upper {
+                lane += 1;
+            } else if lane == upper + 1 {
+                lane -= 1;
+            }
+        }
+        match lane {
+            end if end == a => Some(true),
+            end if end == b => Some(false),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Deserialize)]
@@ -100,6 +133,9 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::RastreamentoEspacial {
+            return self.trace.as_ref()?.reaches_a();
+        }
         if kind == Kind::TransformacaoVisual {
             return self.transform.as_ref()?.matches();
         }
@@ -197,6 +233,7 @@ pub enum Kind {
     AtribuicaoFonteExterna,
     ContornoEmbutido,
     TransformacaoVisual,
+    RastreamentoEspacial,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -337,6 +374,7 @@ pub enum Block {
     AtribuicaoFonteExterna { trials: Vec<Detection> },
     ContornoEmbutido { trials: Vec<Detection> },
     TransformacaoVisual { trials: Vec<Detection> },
+    RastreamentoEspacial { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -485,6 +523,7 @@ impl Block {
             Self::AtribuicaoFonteExterna { trials } => (trials, Kind::AtribuicaoFonteExterna),
             Self::ContornoEmbutido { trials } => (trials, Kind::ContornoEmbutido),
             Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
+            Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -789,6 +828,7 @@ impl Submission {
             | Block::AtribuicaoFonteExterna { .. }
             | Block::ContornoEmbutido { .. }
             | Block::TransformacaoVisual { .. }
+            | Block::RastreamentoEspacial { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
