@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.61.0",
+  "ontology_release": "0.62.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3589,6 +3589,42 @@
       "context": "Situações fictícias equivalentes quanto à localização final de um cartão. Em uma, a personagem estava presente quando mudou; na outra, a cena não estabelece se viu ou recebeu informação posterior. Variar rótulo e ordem",
       "window": "Imediatamente após cada cena, antes de oferecer informação faltante ou comentários",
       "limitation": "Separar o estado do mundo, a informação acessível, a crença atribuída e a justificativa. Quando a cena não estabelece acesso, admitir mais de uma leitura e abstenção. Cenas de uma origem não são provas independentes. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs62-acesso-descrito-a-convivencia": {
+      "method": "Inspeção descritiva de uma condição anunciada em cenário autoral ou registro voluntário de condição disponível, com origem indicada",
+      "context": "Ambiente cotidiano genérico de convivência. Exemplo autoral: encontro com ingresso livre anunciado e horário acessível ou incompatível em condições declaradas",
+      "window": "Da oferta ao fechamento da janela da ocasião. Se a condição vier de recordação posterior, marcá-la como retrospectiva",
+      "limitation": "Condição anunciada difere de acesso confirmado. Não deduzir comparecimento, afiliação ou sensação de pertencer. Distinguir acesso não oferecido, desconhecido e omitido. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs62-conexao-com-lugar-citada-como-razao": {
+      "method": "Relato da razão em registro voluntário anterior à ocasião ou recordação marcada posterior, com motivo e origem separados",
+      "context": "Um lugar de convivência descrito de forma genérica. Não solicitar nome do espaço, filiação, relato íntimo ou dados de terceiros",
+      "window": "Na decisão de se aproximar ou retomar contato com o lugar. Marcar quando a razão surgiu antes da ocasião ou foi reconstruída depois",
+      "limitation": "Uma visita ou preferência por conveniência não estabelece desejo de conexão. Ausência de anotação anterior deixa o motivo prévio indeterminado. Distinguir outra razão, ausência, incerteza e recusa. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs62-ter-lugar-percebido-na-convivencia": {
+      "method": "Relato voluntário da avaliação situada, com indício percebido e posição da pessoa sobre o que ele permite concluir",
+      "context": "Uma ocasião comum em ambiente genérico. Filiação formal, satisfação com a atividade e percepção de encaixe são campos separados",
+      "window": "No contato ou ao terminar a ocasião identificada. Marcar recordação posterior e quando não for possível localizar uma avaliação",
+      "limitation": "Acesso ou permanência não confirmam encaixe. Um indício relatado não prova aceitação por terceiros. Admite encaixe, falta de encaixe, ambivalência, omissão e incerteza. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs62-atencao-cativada-por-elemento-estetico": {
+      "method": "Relato próprio do que sustentou ou capturou a atenção em uma apreciação voluntária, distinguindo relato inicial e esclarecimento posterior",
+      "context": "Objeto autoral ou autorizado, identificado apenas por tipo amplo e elemento genérico como movimento, repetição ou contraste. Sem copiar material e sem escolher estímulo para induzir a resposta",
+      "window": "Durante a apreciação ou ao encerrar o mesmo contato, antes de comentários ou exemplos. Marcar relato retardado como recordação",
+      "limitation": "Olhar prolongado, achar agradável, curiosidade ou exigência de permanecer não demonstram fascínio. Admite atenção brevemente capturada, envolvimento, ausência, incerteza e recusa. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico": {
+      "method": "Relato voluntário sobre a própria reação durante apreciação, com contraste entre sentir-se tocado, descrever uma cena e atribuir emoção ao que ela retrata",
+      "context": "Contato voluntário com material autoral ou autorizado de baixo risco. Usar tipo e aspecto genéricos da experiência, sem transcrever material ou história íntima",
+      "window": "Ao final do episódio antes de ouvir a leitura de outra pessoa, ou em recordação explicitamente marcada",
+      "limitation": "Tristeza isolada, agrado, lágrimas ou emoção atribuída ao retratado não estabelecem comoção. Se o relato só descreve o conteúdo, manter o estado da pessoa indeterminado. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs62-passagem-percebida-a-sentido-estetico": {
+      "method": "Relato descritivo de leitura inicial e esclarecimento posterior, preservando notas contemporâneas ou recordação marcada",
+      "context": "O mesmo objeto autoral ou autorizado durante contato voluntário. Registrar em termos gerais a relação percebida, sem pedir reprodução do objeto",
+      "window": "Da primeira leitura até o momento declarado de mudança no mesmo episódio. Sem primeira leitura recuperável, manter a transição em aberto",
+      "limitation": "Uma interpretação plausível, um sentimento agradável ou uma explicação recebida de outra pessoa não demonstram esclarecimento próprio. Distinguir coexistência, relato retrospectivo, ausência de transição e informação faltante. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
     }
   }
 }

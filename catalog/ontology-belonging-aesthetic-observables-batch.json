@@ -1,0 +1,171 @@
+{
+  "base_release": "0.61.0",
+  "release": "0.62.0",
+  "nodes": [
+    {
+      "id": "hirs62-acesso-descrito-a-convivencia",
+      "kind": "indicador",
+      "label": "Condição descrita de acesso a uma ocasião de convivência",
+      "definition": "Descrição de uma condição que ofereceu, restringiu ou deixou incerto o acesso a um ambiente de convivência em uma janela delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ],
+      "operationalization": "Inspeção descritiva de uma condição anunciada em cenário autoral ou registro voluntário de condição disponível, com origem indicada. Ambiente cotidiano genérico de convivência. Exemplo autoral: encontro com ingresso livre anunciado e horário acessível ou incompatível em condições declaradas. Da oferta ao fechamento da janela da ocasião. Se a condição vier de recordação posterior, marcá-la como retrospectiva. Guardar tipo genérico de ambiente, condição e origem, referência temporal não identificável e estado oferecido, restrito ou indeterminado. Condição anunciada difere de acesso confirmado. Não deduzir comparecimento, afiliação ou sensação de pertencer. Distinguir acesso não oferecido, desconhecido e omitido. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    {
+      "id": "hirs62-conexao-com-lugar-citada-como-razao",
+      "kind": "indicador",
+      "label": "Conexão com o lugar citada como motivo de aproximação",
+      "definition": "Razão declarada de querer estabelecer ou manter conexão com o lugar compartilhado em uma decisão situada de aproximação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ],
+      "operationalization": "Relato da razão em registro voluntário anterior à ocasião ou recordação marcada posterior, com motivo e origem separados. Um lugar de convivência descrito de forma genérica. Não solicitar nome do espaço, filiação, relato íntimo ou dados de terceiros. Na decisão de se aproximar ou retomar contato com o lugar. Marcar quando a razão surgiu antes da ocasião ou foi reconstruída depois. Guardar tipo de lugar, direção da escolha, motivo de conexão declarado ou concorrente, ocasião genérica e procedência temporal. Uma visita ou preferência por conveniência não estabelece desejo de conexão. Ausência de anotação anterior deixa o motivo prévio indeterminado. Distinguir outra razão, ausência, incerteza e recusa. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    {
+      "id": "hirs62-ter-lugar-percebido-na-convivencia",
+      "kind": "indicador",
+      "label": "Percepção situada de ter lugar num ambiente de convivência",
+      "definition": "Avaliação declarada de ter lugar ou de não se perceber integrado a um ambiente de convivência em uma ocasião delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ],
+      "operationalization": "Relato voluntário da avaliação situada, com indício percebido e posição da pessoa sobre o que ele permite concluir. Uma ocasião comum em ambiente genérico. Filiação formal, satisfação com a atividade e percepção de encaixe são campos separados. No contato ou ao terminar a ocasião identificada. Marcar recordação posterior e quando não for possível localizar uma avaliação. Guardar tipo genérico de ambiente, ocasião, declaração de encaixe e natureza genérica do indício, com ausência ou recusa. Acesso ou permanência não confirmam encaixe. Um indício relatado não prova aceitação por terceiros. Admite encaixe, falta de encaixe, ambivalência, omissão e incerteza. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    {
+      "id": "hirs62-atencao-cativada-por-elemento-estetico",
+      "kind": "indicador",
+      "label": "Atenção cativada por elemento de uma experiência estética",
+      "definition": "Relato de atenção envolvida por um padrão percebido durante apreciação voluntária de um objeto estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato próprio do que sustentou ou capturou a atenção em uma apreciação voluntária, distinguindo relato inicial e esclarecimento posterior. Objeto autoral ou autorizado, identificado apenas por tipo amplo e elemento genérico como movimento, repetição ou contraste. Sem copiar material e sem escolher estímulo para induzir a resposta. Durante a apreciação ou ao encerrar o mesmo contato, antes de comentários ou exemplos. Marcar relato retardado como recordação. Guardar tipo de objeto e de elemento, momento aproximado, relato categorizado e ocorrência ou indeterminação, sem a obra, rastreamento ou duração inferida. Olhar prolongado, achar agradável, curiosidade ou exigência de permanecer não demonstram fascínio. Admite atenção brevemente capturada, envolvimento, ausência, incerteza e recusa. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    {
+      "id": "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico",
+      "kind": "indicador",
+      "label": "Comoção relatada durante apreciação de objeto estético",
+      "definition": "Descrição de sentir-se tocado em um episódio estético, com possibilidade de afetos agradáveis, desagradáveis ou mistos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato voluntário sobre a própria reação durante apreciação, com contraste entre sentir-se tocado, descrever uma cena e atribuir emoção ao que ela retrata. Contato voluntário com material autoral ou autorizado de baixo risco. Usar tipo e aspecto genéricos da experiência, sem transcrever material ou história íntima. Ao final do episódio antes de ouvir a leitura de outra pessoa, ou em recordação explicitamente marcada. Guardar tipo de contato, reação própria descrita em categoria geral, afeto coexistente declarado e informação indisponível, sem material, terceiros ou sinais fisiológicos. Tristeza isolada, agrado, lágrimas ou emoção atribuída ao retratado não estabelecem comoção. Se o relato só descreve o conteúdo, manter o estado da pessoa indeterminado. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    {
+      "id": "hirs62-passagem-percebida-a-sentido-estetico",
+      "kind": "indicador",
+      "label": "Passagem relatada de falta de conexão a sentido percebido",
+      "definition": "Relato de que aspectos do mesmo objeto, antes percebidos como desconexos, passaram a fazer sentido durante sua apreciação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato descritivo de leitura inicial e esclarecimento posterior, preservando notas contemporâneas ou recordação marcada. O mesmo objeto autoral ou autorizado durante contato voluntário. Registrar em termos gerais a relação percebida, sem pedir reprodução do objeto. Da primeira leitura até o momento declarado de mudança no mesmo episódio. Sem primeira leitura recuperável, manter a transição em aberto. Guardar tipo de objeto, existência de primeira leitura, contraste genérico, momento e origem anterior ou informada depois, sem transcrição nem juízo de acerto. Uma interpretação plausível, um sentimento agradável ou uma explicação recebida de outra pessoa não demonstram esclarecimento próprio. Distinguir coexistência, relato retrospectivo, ausência de transição e informação faltante. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs62-acesso-descrito-a-convivencia",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-acesso-contexto-de-convivencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs62-conexao-com-lugar-citada-como-razao",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-motivo-de-conexao-com-lugar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs62-ter-lugar-percebido-na-convivencia",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-encaixe-percebido-em-ambiente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs62-atencao-cativada-por-elemento-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-fascinio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-comocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs62-passagem-percebida-a-sentido-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-esclarecimento-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "sources": []
+}

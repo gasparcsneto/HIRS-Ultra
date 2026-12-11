@@ -931,6 +931,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(cognitive_social_classes)
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1035,6 +1036,47 @@ class OntologyExpansionTest(unittest.TestCase):
         for existing in ("cif-d9-comunidade", "cif-d910", "vignoles-pertencimento-identitario"):
             self.assertEqual(active[existing], previous[existing])
         self.assertEqual(links, previous_links)
+
+    def test_belonging_and_aesthetic_indicators_add_distinct_source_grounded_targets(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-belonging-aesthetic-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+        belonging = "allen-quadro-pertencimento-2021"
+        aesthetic = "schindler-emocoes-esteticas-2017"
+        targets = {
+            "hirs62-acesso-descrito-a-convivencia": ("allen-acesso-contexto-de-convivencia", belonging, "macro-32"),
+            "hirs62-conexao-com-lugar-citada-como-razao": ("allen-motivo-de-conexao-com-lugar", belonging, "macro-32"),
+            "hirs62-ter-lugar-percebido-na-convivencia": ("allen-encaixe-percebido-em-ambiente", belonging, "macro-32"),
+            "hirs62-atencao-cativada-por-elemento-estetico": ("estetica-schindler-fascinio", aesthetic, "macro-35"),
+            "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico": ("estetica-schindler-comocao", aesthetic, "macro-35"),
+            "hirs62-passagem-percebida-a-sentido-estetico": ("estetica-schindler-esclarecimento-percebido", aesthetic, "macro-35"),
+        }
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), len(targets))
+        self.assertEqual(len(batch["relations"]), len(targets))
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(targets, (1, "indicador")))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, source, _) in targets.items()})
+        _, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for indicator, (target, source, macro) in targets.items():
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"], active[indicator]["source_ids"]),
+                             ("indicador", "candidato", [source]))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

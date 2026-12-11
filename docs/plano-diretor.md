@@ -732,3 +732,14 @@ e colaboradores descreve a interação entre esses aspectos e as
 competências para pertencer. A curadoria acrescenta conceitos
 ao Atlas. Indicadores e atividades seguem pendentes de desenho.
 [Allen et al. (2021)](https://doi.org/10.1080/00049530.2021.1883409)
+
+O Atlas 0.62.0 acrescenta seis fichas candidatas de observação em
+Pertencimento e Experiência estética. As três primeiras distinguem
+o acesso descrito a uma ocasião, a razão declarada de se aproximar
+de um lugar e a percepção situada de ter lugar nele. As três
+restantes distinguem atenção cativada, comoção e esclarecimento
+percebido durante a apreciação. As fichas tratam separadamente
+fonte, janela, informação faltante, ausência relatada e dependência
+entre registros originados no mesmo episódio. A curadoria preserva
+o escopo descritivo.
+[Allen et al. (2021)](https://doi.org/10.1080/00049530.2021.1883409) · [Schindler et al. (2017)](https://doi.org/10.1371/journal.pone.0178899)
