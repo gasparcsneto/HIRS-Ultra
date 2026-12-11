@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.88.0",
+  "ontology_release": "0.89.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4255,6 +4255,126 @@
       "context": "Caso neutro de aprendizagem escolhida voluntariamente e sem efeitos sobre acesso a atividades. Guardar categorias em vez de estados ou dados sensíveis.",
       "window": "Antes da ação de aprendizagem e da situação de realização futura.",
       "limitation": "Querer se sentir capaz, reinterpretar a tarefa ou trocar por outra mais fácil não é o mesmo plano. A declaração não comprova aprendizagem ou efeito emocional. A ficha é uma proposta descritiva. Vincular recurso escolhido, aprendizagem planejada e finalidade afetiva futura na ocasião antes da ação. Desejo de sentir-se competente, tarefa mais fácil ou reinterpretação sem aprendizagem não demonstram estratégia. Sem inferir efeito ou competência adquirida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-beleza-sentida-no-encontro-estetico": {
+      "method": "Guardar categoria da experiência sentida e tipo de objeto separadamente. Permitir que um julgamento sobre qualidades do objeto seja registrado como operação distinta.",
+      "context": "Objeto autoral em contato voluntário ou ocasião genérica, sem guardar imagem, texto protegido ou identificação de terceiros.",
+      "window": "Durante a apreciação ou logo após terminar, distinguindo avaliação feita à distância.",
+      "limitation": "Classificar objeto como belo por convenção não estabelece experiência de beleza. A categoria relatada não é escore de qualidade estética. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-desejo-de-compreender-aspecto-do-objeto": {
+      "method": "Guardar categoria do aspecto que a pessoa gostaria de compreender e se deseja investigá-lo, deixando investigação efetiva em campo separado.",
+      "context": "Contato voluntário com material autoral ou recordação genérica de apreciação, sem solicitar cópia de obra ou endereço de local.",
+      "window": "Após achar um aspecto relevante, antes de revelar significado ou oferecer explicação.",
+      "limitation": "Atenção atraída, desafio e esclarecimento percebido têm objetos distintos. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-vitalidade-declarada-na-apreciacao": {
+      "method": "Guardar categoria da vitalidade percebida e, se houver comparação com antes, categoria da mudança declarada.",
+      "context": "Contato voluntário com objeto original neutro, sem coletar biometria ou movimento.",
+      "window": "Durante a apreciação ou logo em seguida, com ordem e janela indicadas.",
+      "limitation": "Movimento observável, rapidez de resposta e agrado relatado não aferem ativação fisiológica. O registro é percepção autorrelatada. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-alegria-referida-ao-objeto-apreciado": {
+      "method": "Perguntar pelo afeto e pelo referente em campos separados, permitindo dizer que houve divertimento sem alegria ou alegria sem humor.",
+      "context": "Situação voluntária com material autoral, com tipo de objeto em categoria e sem dados pessoais.",
+      "window": "Durante a apreciação ou logo depois, antes de interpretação geral.",
+      "limitation": "Perceber graça ou ficar contente por resultado de tarefa têm outros referentes. A presença de riso não substitui o relato. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-divertimento-referido-a-aspecto-ludico": {
+      "method": "Guardar categoria do aspecto e categoria da experiência, permitindo que a pessoa reconheça humor sem se divertir.",
+      "context": "Contato voluntário com objeto original de baixo risco ou lembrança generalizada de apreciação. Guardar categorias e deixar conteúdo protegido de fora.",
+      "window": "Durante a apreciação ou logo depois, antes de comentários de outras pessoas.",
+      "limitation": "Sorriso ou agrado genérico não estabelecem divertimento referido ao objeto. A ficha não mede estilo de humor. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-tranquilizacao-referida-ao-objeto-apreciado": {
+      "method": "Guardar categoria da sensação e, se mencionada, categoria da condição anterior. Uma sensação sem contraste com antes fica registrada sem direção de mudança.",
+      "context": "Objeto original ou experiência genérica facultativa. Não registrar movimento, parâmetros de saúde ou identidade do objeto.",
+      "window": "Durante o contato ou perto do encerramento, com a presença ou ausência de janela anterior indicada.",
+      "limitation": "Imobilidade, cansaço e ausência de energização têm outros referentes. O relato não é medição física da tensão. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-desagrado-de-feiura-sentido-na-apreciacao": {
+      "method": "Guardar categoria do aspecto formal e do afeto separadamente, permitindo juízo formal sem afeto declarado ou desagrado por outro motivo.",
+      "context": "Material autoral, impessoal e neutro quanto a identidade. Nenhuma avaliação de pessoa, corpo ou grupo.",
+      "window": "Após examinar o objeto, antes de receber avaliações ou interpretações externas.",
+      "limitation": "Achar algo formalmente feio e sentir desagrado são dados distintos. O relato não constitui classificação de qualidade objetiva da obra. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-tedio-referido-a-baixo-envolvimento-estetico": {
+      "method": "Guardar categoria do afeto e referente declarado, distinguindo objeto, instrução, forma de acesso ou referente indeterminado.",
+      "context": "Objeto original ou episódio de apreciação neutro e voluntário, com opção de interrupção e registro de eventual problema de acesso.",
+      "window": "Durante a apreciação ou logo após interrompê-la, com etapa de observação declarada.",
+      "limitation": "Espera por carregamento, dificuldade de entender ou tédio pela instrução deixam em aberto o tédio referido à apreciação. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-raiva-referida-a-tarefa-em-andamento": {
+      "method": "Guardar categoria afetiva, referente e etapa, facultando marcar afeto ausente, referente indeterminado ou recusa.",
+      "context": "Caso autoral neutro e voluntário. Guardar categorias em vez de causas privadas ou detalhes do episódio.",
+      "window": "Durante a atividade e antes de revelar desfecho ou avaliação.",
+      "limitation": "Raiva sobre desfecho conhecido e frustração relacionada a impedimento têm outros objetos. Erro observado não indica afeto. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-tristeza-referida-a-desfecho-conhecido": {
+      "method": "Guardar categorias de resultado, afeto e referente separadamente, permitindo objeto distinto ou emoção indeterminada.",
+      "context": "Reflexão genérica sobre atividade voluntária neutra ou classificação de situação fictícia. Sem solicitar evento sensível.",
+      "window": "Após conhecer o referente e antes de discutir efeitos sobre atividades futuras.",
+      "limitation": "Tristeza geral, tristeza sobre saúde e decepção ancorada em expectativa anterior têm objetos ou condições distintos. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-insatisfacao-consigo-referida-a-situacao-social": {
+      "method": "Guardar afeto, situação geral e referente escolhido entre a própria pessoa, um ato, resultado ou indeterminação.",
+      "context": "Exemplo fictício ou registro facultativo genérico, sem pedir avaliação de atributos sensíveis ou detalhes de participantes.",
+      "window": "Após delimitar a ocasião e antes de interpretar o autoconceito.",
+      "limitation": "Discordar do que aconteceu ou ficar insatisfeito com nota não demonstra insatisfação consigo. Guardar somente categorias facultativas. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-afeicao-referida-a-personagem-inteira": {
+      "method": "Guardar categoria do afeto e objeto referido, permitindo escolher pessoa como um todo, ato, atributo, dificuldade ou indeterminação.",
+      "context": "Vinheta breve com personagem fictícia em situação neutra, sem elicitar relatos de vínculo real ou informações de terceiros.",
+      "window": "Logo após ler a vinheta, antes de discutir qualidades ou condutas com outras pessoas.",
+      "limitation": "Compaixão por dificuldade e admiração por atributo têm referentes distintos. O relato não estabelece vínculo ou reciprocidade. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-desagrado-referido-a-personagem-inteira": {
+      "method": "Perguntar pela categoria afetiva e por seu objeto, separando pessoa, ato, consequência ou ausência de desagrado.",
+      "context": "Vinheta autoral neutra com personagem fictícia, sem atribuir atributos sensíveis ou generalizar para pessoas e grupos reais.",
+      "window": "Após conhecer a situação, antes de comentar formas de julgamento.",
+      "limitation": "Reprovar um ato ou mencionar afeto ausente não estabelece antipatia. A categoria não demonstra comportamento hostil. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-sentido-da-mesma-expressao-em-dois-contextos-falados": {
+      "method": "Planejar enunciados autorais que conservem a expressão e alterem o contexto sem exigir escolher regra gramatical. Controlar audibilidade e familiaridade antes de comparar escolhas.",
+      "context": "Situação facultativa e original com possibilidade de informação insuficiente. Guardar categoria de contexto e versão do material, sem voz ou dados de quem participa.",
+      "window": "Após cada enunciado, antes de explicação, repetição corretiva ou comparação explícita entre usos.",
+      "limitation": "Conhecer uma definição isolada, reconhecer sons ou identificar a ideia geral não garante interpretar a expressão no contexto. O desenho depende de audibilidade verificável e não estima habilidade latente. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-disponibilidade-imediata-por-tamanho-do-conjunto": {
+      "method": "Expor conjuntos simultâneos de figuras próprias, com tempo suficiente e igual por condição, posições balanceadas e resposta de presença por elemento. Guardar quantos foram expostos e consultados em cada tamanho.",
+      "context": "Caso autoral neutro, com regras e exposições efetivamente comparáveis e sem pedir ordem serial, cálculos ou substituição de regra.",
+      "window": "Logo após retirar cada conjunto, com a mesma janela e antes de qualquer feedback.",
+      "limitation": "A pontuação de ordem serial e o julgamento de recombinação de pares têm demandas diferentes. Acerto, substituição, omissão e unidade não apresentada devem ficar separados. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-indicacao-de-dificuldade-que-a-pessoa-cre-notada": {
+      "method": "Guardar categoria do episódio, indicação percebida e certeza declarada separadamente, mantendo opção sem indicação ou sem informação.",
+      "context": "Ocasião cotidiana neutra e voluntária. Não guardar palavras, nomes, meios de contato, diagnóstico ou descrição de terceiros.",
+      "window": "Logo após delimitar episódio ou mensagem genérica, antes de interpretar suas causas.",
+      "limitation": "Percepção atribuída não demonstra que outra pessoa percebeu a dificuldade. O relato não mede capacidade, desempenho ou condição clínica. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-repercussao-cotidiana-ampla-atribuida-a-dificuldade": {
+      "method": "Separar dificuldade percebida, áreas da vida que a pessoa considera afetadas e janela em que relata a repercussão. Permitir impacto ausente ou indeterminado.",
+      "context": "Reflexão genérica e facultativa sem resultados clínicos, detalhes pessoais ou exigência de relatar condições de saúde.",
+      "window": "Na revisão de um período delimitado, antes de comparar com eventos isolados.",
+      "limitation": "Interferência ocorrida numa única atividade e desempenho aferido têm outros objetos. A atribuição não prova causa ou gravidade. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-recurso-de-comunicacao-disponivel-no-cenario": {
+      "method": "Classificar se havia produto de comunicação de tipo especificado, se estava acessível e se o uso foi descrito, em campos separados.",
+      "context": "Cenário fictício neutro, sem registrar contatos, conteúdo de comunicação ou dados de assistência pessoal.",
+      "window": "Após delimitar a ocasião e antes de interpretar a execução de uma atividade.",
+      "limitation": "A presença de aparelho não comprova uso, habilidade, adequação ou serviço de comunicação. Sem qualificador funcional. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-caracteristica-fisica-de-espaco-publico-em-cena": {
+      "method": "Indicar a categoria de característica física apresentada e a etapa de uso a que se refere, mantendo auxílio de terceiros e desempenho em campos distintos.",
+      "context": "Vinheta autoral neutra sobre espaço fictício. Guardar categoria da condição, sem fotografias ou endereços.",
+      "window": "Depois de conhecer o espaço descrito e antes de interpretar adesão ou efeito na participação.",
+      "limitation": "Serviço institucional, pertencimento e ajuda pessoal não constituem característica física do espaço. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs89-condicao-climatica-apresentada-no-cenario": {
+      "method": "Classificar o tipo de condição climática explicitada e a janela a que se refere, com estado independente para efeito relatado ou desconhecido.",
+      "context": "Cena fictícia de atividade cotidiana neutra, sem geolocalização ou necessidade de contato com tempo adverso.",
+      "window": "Na abertura da descrição do caso, antes de perguntar pela atividade realizada.",
+      "limitation": "Hora, iluminação e sensação de alerta não definem clima. Registrar contexto sem atribuir efeito causal. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

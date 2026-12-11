@@ -958,6 +958,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1738,6 +1739,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-04", "macro-09", "macro-14", "macro-28", "macro-33", "macro-46"},
             {"amabile-criatividade-componentes-2012", "gollwitzer-intencoes-implementacao-1999",
              "pekrun-controle-valor-2024", "rose-corruminacao-2002", "schraw-moshman-teorias-metacognitivas-1995"},
+        )
+
+    def test_aesthetic_and_cognitive_observations_add_direct_links_without_encoding_claims(self):
+        self.assert_new_direct_observations(
+            "ontology-aesthetic-cognitive-observables-batch.json",
+            "hio-observaveis-de-apreciacao-e-cognicao.tsv", 20,
+            {"macro-17", "macro-24", "macro-27", "macro-35", "macro-38", "macro-47", "macro-49"},
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-matriz-definicoes", "oms-cif-lista-2-1a",
+             "pekrun-controle-valor-2024", "promis-adult-core-domains", "schindler-emocoes-esteticas-2017"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

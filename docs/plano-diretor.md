@@ -1156,3 +1156,17 @@ Pekrun mantêm separados os referentes da atividade em curso,
 do desfecho conhecido e da própria pessoa. Esses estados são
 candidatos de catálogo. [Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)
 · [Pekrun, 2024, Tabela 2](https://doi.org/10.1007/s10648-024-09909-7)
+
+O Atlas 0.89.0 acrescenta vinte indicadores candidatos com
+primeiro vínculo direto, em sete macrodomínios. As fichas
+estéticas distinguem afeto, objeto e julgamento. Nas situações
+de realização e avaliação social, as janelas separam a atividade
+em curso do resultado conhecido e da avaliação referida a si.
+
+Os guias cognitivos separam a compreensão contextual de uma
+expressão falada, a disponibilidade imediata de elementos e
+repercussões percebidas no cotidiano. A codificação declarativa
+segue como candidata conceitual. Reconhecimento posterior deixa
+em aberto qual etapa produziu a diferença. As fichas de ambiente
+registram a condição disponível separadamente de uso e efeito.
+[Lote, definições e fontes](../catalog/ontology-aesthetic-cognitive-observables-batch.json)
