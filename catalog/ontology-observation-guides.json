@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.108.0",
+  "ontology_release": "0.109.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5221,6 +5221,90 @@
       "context": "Narrativa autoral neutra e ficcional, sem pergunta pelo estado de participante, sem transtorno ou identificação.",
       "window": "Após a consequência, na mesma narrativa, sem perguntar estado pessoal ao participante.",
       "limitation": "Separar consequência social, ato e atribuição sem imputar emoção ou causa. Orgulho pelo ato por si, atributo pessoal ou consequência de êxito sem contexto social não fundamenta o referente. Excluir se a narrativa não permitir separar ato, consequência e atribuição; não imputar emoção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-encantamento-declarado-por-aspecto-extraordinario": {
+      "method": "Relato categórico opcional no qual pessoa atribui sensação de encantamento a um aspecto específico de objeto original neutro percebido como extraordinário; manter o aspecto referido sem reproduzir itens.",
+      "context": "Contato voluntário com objeto original neutro, sem recolher narrativa ou crença pessoal. Guardar somente categoria de aspecto e autorreferência.",
+      "window": "Durante ou logo após um encontro estético voluntário, antes de categorias.",
+      "limitation": "Descrever atenção capturada ou beleza não basta para atribuir encantamento. Atenção capturada, beleza, interesse prolongado ou surpresa sem referência a encantamento, e interpretações metafísicas não requeridas. Excluir se não discriminar metáfora de fascínio. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-aspecto-sem-sentido-declarado-no-encontro-estetico": {
+      "method": "Relato opcional de um aspecto estético que ficou sem sentido no momento e da razão percebida dessa incompreensão, sem exigir interpretar corretamente nem provocar conflito.",
+      "context": "Encontro voluntário com material autoral neutro, sem exigir encontrar resposta nem guardar imagem pessoal.",
+      "window": "Durante ou logo após apreciar conteúdo neutro, sem pedir resolutividade.",
+      "limitation": "Dificuldade considerada resolvível é outro recorte. Desafio encarado como resolvível, tédio e contradição objetiva não estabelecem sensação de indecifrabilidade; compare hirs44-confusao-ante-informacao-contraditoria. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-acao-futura-vinculada-a-energia-estetica-declarada": {
+      "method": "Registrar voluntariamente uma ação futura concreta à qual a pessoa vincula a sensação de energização ante objeto estético neutro, mantendo ação pretendida distinta de execução.",
+      "context": "Encontro autoral neutro e facultativo, sem induzir ação ou registrar conteúdo pessoal.",
+      "window": "Logo após apreciar o objeto e antes de qualquer atividade mencionada.",
+      "limitation": "A disposição dirigida não informa execução e fica separada da vitalidade genérica. Energia global, vivacidade sem direção ou efetuar ação sem atribuir o ímpeto ao encontro não estabelecem o recorte. Nenhuma inferência fisiológica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-postulado-e-dado-classificados-separadamente": {
+      "method": "Em duas passagens autorais, separar afirmação sobre como se aprende da observação que essa afirmação pretende explicar, justificando a classificação de cada uma.",
+      "context": "Passagens fictícias neutras com papéis separados, sem avaliar maturidade ou nível teórico da pessoa.",
+      "window": "Material ainda disponível, antes de avaliar evidência ou alterar teoria.",
+      "limitation": "Classificação de natureza dos enunciados fica separada de sua adequação. Nomear estratégia útil, resumir ambos ou dizer se concorda não diferencia postulado e dado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-adequacao-de-observacao-antes-de-conhecer-postulado": {
+      "method": "Examinar de forma cega ao postulado a adequação de uma observação fictícia de cognição, distinguindo pertinência, método e lacuna; só depois fornecer o postulado para comparação descritiva.",
+      "context": "Material próprio e autoral, separado do exercício de distinguir tipos de enunciado.",
+      "window": "Juízo inicial antes de mostrar a hipótese, em material distinto da classificação postulado/dado.",
+      "limitation": "A ordem separa avaliação de evidência e comparação com hipótese. Chamar algo de dado, gostar da teoria ou selecionar alternativa favorável não demonstra avaliação de evidência separada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-proposicao-reapreciada-ante-contraprova-explicita": {
+      "method": "Cotejar duas versões autorais de uma explicação metacognitiva e dado contrário explicitado; identificar qual proposição foi reconsiderada e vínculo declarado ao dado.",
+      "context": "Artefato autoral com as três etapas e o referente metacognitivo explicitados, sem elicitar experiência real.",
+      "window": "Registro anterior, apresentação da contraprova e versão posterior em material próprio.",
+      "limitation": "A presença de contraprova e sua ligação declarada distinguem reelaboração em geral. Revisar estratégia em exercício isolado, dizer que ficou surpreso ou mudar formulação sem contraprova não demonstra reapreciação de teoria. Excluir se repetir anotação geral de reelaboração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-pressuposto-informal-tornado-proposicao-explicita": {
+      "method": "Identificar em artefato autoral a passagem de pressuposto vagamente enunciado a proposição com papel claro num quadro explicativo, preservando o vínculo entre as duas versões.",
+      "context": "Artefato autoral independente, com antes e depois de formalização e sem apresentar contraprova.",
+      "window": "Antes/depois de elaboração conceitual sem apresentar evidência contrária nova.",
+      "limitation": "A formalização tem referente e evidência próprios, sem atribuir estágio. Classificar uma teoria pronta, só nomear um procedimento ou reajustar tarefa não demonstra ato de formalização. Excluir se o mesmo artefato/critério já gerar reapreciação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-recepcao-de-mensagem-falada-indicada-na-vinheta": {
+      "method": "Extrair da vinheta episódio em que o destinatário recebe mensagem falada e demonstra entendimento no que faz ou parafraseia; verificar que o canal foi explicitamente falado no caso narrado.",
+      "context": "Vinheta autoral em texto e sem gravação, com emissor, destinatário e canal explícitos.",
+      "window": "Uma troca ficcional, após emissão da mensagem, sem gravação ou estímulo oral real.",
+      "limitation": "A interpretação fica na recepção descrita, sem classificar linguagem ou audição. Só emissão, audibilidade, ouvir som sem conteúdo e conversa sem dado de recepção não demonstram compreensão do destinatário. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-sinal-grafico-exibido-com-finalidade-comunicativa": {
+      "method": "Identificar produção/uso por personagem de sinal visual não verbal com sentido explícito na troca, como desenhar e exibir pictograma autoral já escolhido para comunicar mensagem.",
+      "context": "Cena autoral ficcional com emissão visual dirigida a destinatário, sem usar sinais de teste ou registrar gesto real.",
+      "window": "Durante troca fictícia, após demanda por mensagem e sem roteiro visual emprestado.",
+      "limitation": "Exibir o sinal com finalidade de mensagem distingue criar imagem para outro fim. Criar imagem sem enviá-la, mera preferência estética e gesto corporal já registrado não são o alvo proposto; excluir se repetir comunicação não facial vigente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-ato-de-cuidado-pontual-de-parte-do-corpo-descrito": {
+      "method": "Extrair ato efetivamente descrito de cuidar de parte do corpo, em cena fictícia neutra de arrumação pessoal, separando atividade geral de cuidado pontual sem explicitar informação íntima.",
+      "context": "Cena autoral sem solicitação de demonstração, endereços, medidas corporais, saúde ou observação íntima.",
+      "window": "Ocasião ficcional com ação delimitada, sem demonstração ou solicitação a participante.",
+      "limitation": "A ação pontual fica separada da lavagem geral e da disponibilidade de produto. Banho/lavagem geral, disponibilidade de objeto, orientação clínica ou alegação de capacidade não estabelecem ato específico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-ato-de-comer-em-etapa-descrita-da-ocasiao": {
+      "method": "Em vinheta ficcional neutra, identificar ocorrência de comer alimento numa ocasião, distinguindo preparar, servir, manusear utensílio e de fato comer.",
+      "context": "Vinheta ficcional sem solicitar comer, registrar dieta ou avaliar condição física.",
+      "window": "Da disponibilidade à ação descrita, sem registro nutricional, volume ou textura clínica.",
+      "limitation": "Preparar ou servir não confirma que houve ato de comer. Posse de alimento, ação de preparo ou ingestão de bebida sem alimento não estabelecem esse ato. Sem solicitação de comer. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-uso-explicito-de-direito-em-regra-ficcional": {
+      "method": "Identificar ato específico de recorrer a um direito presente nas regras de ambiente comunitário ficcional, mantendo separados o direito descrito, a oportunidade e o uso.",
+      "context": "Vinheta autoral de ambiente comunitário fictício, sem citar norma real ou orientar decisão jurídica.",
+      "window": "Após disponibilizar opção declarada nas regras do caso, sem citar lei real.",
+      "limitation": "Disponibilidade da regra e exercício descrito são etapas distintas. Receber orientação, possuir canal ou declarar que o direito existe não demonstra que a oportunidade foi usada. Sem instrução jurídica ou participação real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-contribuicao-descrita-em-deliberacao-civica-ficcional": {
+      "method": "Identificar participação efetiva da personagem em deliberação cívica ficcional cuja função é influenciar decisão coletiva; preservar ação descrita e etapa.",
+      "context": "Procedimento coletivo completamente autoral e inventado, sem voto, opinião ou identidade de pessoa real.",
+      "window": "Durante procedimento coletivo simulado em vinheta, sem opinião, voto ou dados reais.",
+      "limitation": "Integrar uma reunião sem contribuir ou usar direito individual tem outro referente. Vínculo comunitário, integrar uma reunião sem contribuir ou exercer direito individual não estabelece participação na deliberação. Não contar o mesmo ato como d940 sem base independente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs109-termos-positivos-nao-intercambiaveis-em-referentes-distintos": {
+      "method": "Proposta de anotar termos afetivos positivos não intercambiáveis e seus referentes em pelo menos duas ocasiões cotidianas neutras descritas separadamente e consentidas, sem itens ou intensidade/escala. Reter também se não houve distinção.",
+      "context": "Registro opcional e sem instrumento, intensidade ou conteúdo sensível. Organizar ocasiões em categorias genéricas consentidas.",
+      "window": "Mais de uma ocasião previamente delimitada, marcando referência temporal, sem induzir afeto nem repetir o diário original.",
+      "limitation": "A distinção de referentes não constitui uma medida calibrada de regulação ou traço. Marcar dois sinônimos no mesmo episódio, comparar positividade com negatividade ou relatar apenas intensidade não estabelece distinção dentro da valência. Sem inferir traço ou capacidade de regulação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

@@ -1,0 +1,387 @@
+{
+  "base_release": "0.108.0",
+  "release": "0.109.0",
+  "nodes": [
+    {
+      "id": "hirs109-encantamento-declarado-por-aspecto-extraordinario",
+      "kind": "indicador",
+      "label": "Encantamento declarado por aspecto tratado como extraordinário",
+      "definition": "Registro de encantamento referido a um aspecto do objeto percebido como extraordinário no encontro delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato categórico opcional no qual pessoa atribui sensação de encantamento a um aspecto específico de objeto original neutro percebido como extraordinário; manter o aspecto referido sem reproduzir itens. Contato voluntário com objeto original neutro, sem recolher narrativa ou crença pessoal. Guardar somente categoria de aspecto e autorreferência. Durante ou logo após um encontro estético voluntário, antes de categorias. Descrever atenção capturada ou beleza não basta para atribuir encantamento. Atenção capturada, beleza, interesse prolongado ou surpresa sem referência a encantamento, e interpretações metafísicas não requeridas. Excluir se não discriminar metáfora de fascínio. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-aspecto-sem-sentido-declarado-no-encontro-estetico",
+      "kind": "indicador",
+      "label": "Aspecto sem sentido declarado no encontro estético",
+      "definition": "Registro facultativo de um aspecto do objeto referido como incompreensível no momento, com razão percebida em categoria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato opcional de um aspecto estético que ficou sem sentido no momento e da razão percebida dessa incompreensão, sem exigir interpretar corretamente nem provocar conflito. Encontro voluntário com material autoral neutro, sem exigir encontrar resposta nem guardar imagem pessoal. Durante ou logo após apreciar conteúdo neutro, sem pedir resolutividade. Dificuldade considerada resolvível é outro recorte. Desafio encarado como resolvível, tédio e contradição objetiva não estabelecem sensação de indecifrabilidade; compare hirs44-confusao-ante-informacao-contraditoria. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+      "kind": "indicador",
+      "label": "Ação futura vinculada à energização declarada",
+      "definition": "Registro de ação ou finalidade concreta a que se atribui a sensação de energização no encontro estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Registrar voluntariamente uma ação futura concreta à qual a pessoa vincula a sensação de energização ante objeto estético neutro, mantendo ação pretendida distinta de execução. Encontro autoral neutro e facultativo, sem induzir ação ou registrar conteúdo pessoal. Logo após apreciar o objeto e antes de qualquer atividade mencionada. A disposição dirigida não informa execução e fica separada da vitalidade genérica. Energia global, vivacidade sem direção ou efetuar ação sem atribuir o ímpeto ao encontro não estabelecem o recorte. Nenhuma inferência fisiológica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-postulado-e-dado-classificados-separadamente",
+      "kind": "indicador",
+      "label": "Postulado e observação classificados separadamente",
+      "definition": "Classificação declarada de uma proposição sobre cognição e de uma observação que ela procura explicar em passagens autorais distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Em duas passagens autorais, separar afirmação sobre como se aprende da observação que essa afirmação pretende explicar, justificando a classificação de cada uma. Passagens fictícias neutras com papéis separados, sem avaliar maturidade ou nível teórico da pessoa. Material ainda disponível, antes de avaliar evidência ou alterar teoria. Classificação de natureza dos enunciados fica separada de sua adequação. Nomear estratégia útil, resumir ambos ou dizer se concorda não diferencia postulado e dado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-adequacao-de-observacao-antes-de-conhecer-postulado",
+      "kind": "indicador",
+      "label": "Adequação de uma observação antes de conhecer o postulado",
+      "definition": "Registro do juízo sobre pertinência, método ou limite de observação sem o postulado a que ela poderia se referir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Examinar de forma cega ao postulado a adequação de uma observação fictícia de cognição, distinguindo pertinência, método e lacuna; só depois fornecer o postulado para comparação descritiva. Material próprio e autoral, separado do exercício de distinguir tipos de enunciado. Juízo inicial antes de mostrar a hipótese, em material distinto da classificação postulado/dado. A ordem separa avaliação de evidência e comparação com hipótese. Chamar algo de dado, gostar da teoria ou selecionar alternativa favorável não demonstra avaliação de evidência separada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-proposicao-reapreciada-ante-contraprova-explicita",
+      "kind": "indicador",
+      "label": "Proposição reapreciada diante de dado contrário explícito",
+      "definition": "Registro do elemento teórico reapreciado numa sequência com formulação anterior, dado contrário e versão posterior ligadas no material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Cotejar duas versões autorais de uma explicação metacognitiva e dado contrário explicitado; identificar qual proposição foi reconsiderada e vínculo declarado ao dado. Artefato autoral com as três etapas e o referente metacognitivo explicitados, sem elicitar experiência real. Registro anterior, apresentação da contraprova e versão posterior em material próprio. A presença de contraprova e sua ligação declarada distinguem reelaboração em geral. Revisar estratégia em exercício isolado, dizer que ficou surpreso ou mudar formulação sem contraprova não demonstra reapreciação de teoria. Excluir se repetir anotação geral de reelaboração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-pressuposto-informal-tornado-proposicao-explicita",
+      "kind": "indicador",
+      "label": "Pressuposto que passou de informal a proposição explícita",
+      "definition": "Identificação de uma transformação descrita de pressuposto informal em proposição explícita com papel num quadro explicativo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Identificar em artefato autoral a passagem de pressuposto vagamente enunciado a proposição com papel claro num quadro explicativo, preservando o vínculo entre as duas versões. Artefato autoral independente, com antes e depois de formalização e sem apresentar contraprova. Antes/depois de elaboração conceitual sem apresentar evidência contrária nova. A formalização tem referente e evidência próprios, sem atribuir estágio. Classificar uma teoria pronta, só nomear um procedimento ou reajustar tarefa não demonstra ato de formalização. Excluir se o mesmo artefato/critério já gerar reapreciação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-recepcao-de-mensagem-falada-indicada-na-vinheta",
+      "kind": "indicador",
+      "label": "Recepção de mensagem falada indicada na cena",
+      "definition": "Registro de recepção de uma mensagem falada indicada pela paráfrase ou ação do destinatário no episódio fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Extrair da vinheta episódio em que o destinatário recebe mensagem falada e demonstra entendimento no que faz ou parafraseia; verificar que o canal foi explicitamente falado no caso narrado. Vinheta autoral em texto e sem gravação, com emissor, destinatário e canal explícitos. Uma troca ficcional, após emissão da mensagem, sem gravação ou estímulo oral real. A interpretação fica na recepção descrita, sem classificar linguagem ou audição. Só emissão, audibilidade, ouvir som sem conteúdo e conversa sem dado de recepção não demonstram compreensão do destinatário. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-sinal-grafico-exibido-com-finalidade-comunicativa",
+      "kind": "indicador",
+      "label": "Sinal gráfico exibido com finalidade comunicativa",
+      "definition": "Registro de exibição de desenho ou sinal gráfico escolhido em uma troca com significado especificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar produção/uso por personagem de sinal visual não verbal com sentido explícito na troca, como desenhar e exibir pictograma autoral já escolhido para comunicar mensagem. Cena autoral ficcional com emissão visual dirigida a destinatário, sem usar sinais de teste ou registrar gesto real. Durante troca fictícia, após demanda por mensagem e sem roteiro visual emprestado. Exibir o sinal com finalidade de mensagem distingue criar imagem para outro fim. Criar imagem sem enviá-la, mera preferência estética e gesto corporal já registrado não são o alvo proposto; excluir se repetir comunicação não facial vigente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-ato-de-cuidado-pontual-de-parte-do-corpo-descrito",
+      "kind": "indicador",
+      "label": "Ato ficcional de cuidado pontual de parte do corpo",
+      "definition": "Registro de ação ficcional delimitada de arrumação de parte do corpo, como cuidado capilar, em situação genérica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Extrair ato efetivamente descrito de cuidar de parte do corpo, em cena fictícia neutra de arrumação pessoal, separando atividade geral de cuidado pontual sem explicitar informação íntima. Cena autoral sem solicitação de demonstração, endereços, medidas corporais, saúde ou observação íntima. Ocasião ficcional com ação delimitada, sem demonstração ou solicitação a participante. A ação pontual fica separada da lavagem geral e da disponibilidade de produto. Banho/lavagem geral, disponibilidade de objeto, orientação clínica ou alegação de capacidade não estabelecem ato específico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-ato-de-comer-em-etapa-descrita-da-ocasiao",
+      "kind": "indicador",
+      "label": "Ato de comer em etapa descrita da ocasião",
+      "definition": "Registro da ocorrência de comer alimento em episódio descrito, com etapas anteriores de preparo e cuidado separadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta ficcional neutra, identificar ocorrência de comer alimento numa ocasião, distinguindo preparar, servir, manusear utensílio e de fato comer. Vinheta ficcional sem solicitar comer, registrar dieta ou avaliar condição física. Da disponibilidade à ação descrita, sem registro nutricional, volume ou textura clínica. Preparar ou servir não confirma que houve ato de comer. Posse de alimento, ação de preparo ou ingestão de bebida sem alimento não estabelecem esse ato. Sem solicitação de comer. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-uso-explicito-de-direito-em-regra-ficcional",
+      "kind": "indicador",
+      "label": "Uso descrito de direito em ambiente ficcional",
+      "definition": "Registro de ação que utiliza uma opção explicitamente descrita como direito nas regras do cenário inventado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar ato específico de recorrer a um direito presente nas regras de ambiente comunitário ficcional, mantendo separados o direito descrito, a oportunidade e o uso. Vinheta autoral de ambiente comunitário fictício, sem citar norma real ou orientar decisão jurídica. Após disponibilizar opção declarada nas regras do caso, sem citar lei real. Disponibilidade da regra e exercício descrito são etapas distintas. Receber orientação, possuir canal ou declarar que o direito existe não demonstra que a oportunidade foi usada. Sem instrução jurídica ou participação real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-contribuicao-descrita-em-deliberacao-civica-ficcional",
+      "kind": "indicador",
+      "label": "Contribuição descrita em deliberação cívica fictícia",
+      "definition": "Registro de participação ativa em etapa fictícia de deliberação que tem por finalidade uma decisão coletiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar participação efetiva da personagem em deliberação cívica ficcional cuja função é influenciar decisão coletiva; preservar ação descrita e etapa. Procedimento coletivo completamente autoral e inventado, sem voto, opinião ou identidade de pessoa real. Durante procedimento coletivo simulado em vinheta, sem opinião, voto ou dados reais. Integrar uma reunião sem contribuir ou usar direito individual tem outro referente. Vínculo comunitário, integrar uma reunião sem contribuir ou exercer direito individual não estabelece participação na deliberação. Não contar o mesmo ato como d940 sem base independente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs109-termos-positivos-nao-intercambiaveis-em-referentes-distintos",
+      "kind": "indicador",
+      "label": "Distinção declarada entre termos afetivos positivos",
+      "definition": "Registro de termos afetivos da mesma valência positiva que a pessoa refere com sentidos não intercambiáveis em duas ocasiões delimitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ],
+      "operationalization": "Proposta de anotar termos afetivos positivos não intercambiáveis e seus referentes em pelo menos duas ocasiões cotidianas neutras descritas separadamente e consentidas, sem itens ou intensidade/escala. Reter também se não houve distinção. Registro opcional e sem instrumento, intensidade ou conteúdo sensível. Organizar ocasiões em categorias genéricas consentidas. Mais de uma ocasião previamente delimitada, marcando referência temporal, sem induzir afeto nem repetir o diário original. A distinção de referentes não constitui uma medida calibrada de regulação ou traço. Marcar dois sinônimos no mesmo episódio, comparar positividade com negatividade ou relatar apenas intensidade não estabelece distinção dentro da valência. Sem inferir traço ou capacidade de regulação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs109-encantamento-declarado-por-aspecto-extraordinario",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-encantamento-pelo-objeto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-aspecto-sem-sentido-declarado-no-encontro-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-confusao-pela-indecifrabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-energia-dirigida-a-uma-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-postulado-e-dado-classificados-separadamente",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-distinguir-postulado-metacognitivo-e-dado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-adequacao-de-observacao-antes-de-conhecer-postulado",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-avaliar-evidencia-aparte-da-teoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-proposicao-reapreciada-ante-contraprova-explicita",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-revisar-forma-da-teoria-ante-contraprova",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-pressuposto-informal-tornado-proposicao-explicita",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-formalizacao-deliberada-de-pressuposto-informal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-recepcao-de-mensagem-falada-indicada-na-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d310",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-sinal-grafico-exibido-com-finalidade-comunicativa",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d335",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-ato-de-cuidado-pontual-de-parte-do-corpo-descrito",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d520",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-ato-de-comer-em-etapa-descrita-da-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d550",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-uso-explicito-de-direito-em-regra-ficcional",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d940",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-contribuicao-descrita-em-deliberacao-civica-ficcional",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d950",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs109-termos-positivos-nao-intercambiaveis-em-referentes-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-positiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    }
+  ],
+  "sources": []
+}

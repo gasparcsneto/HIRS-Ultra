@@ -1015,6 +1015,14 @@ edição local chega a 1.501 características candidatas com os
 vínculos diretos preservados.
 [Lote, definições e fontes](../catalog/ontology-aesthetic-referents-and-metacognitive-theory-batch.json)
 
+O Atlas 0.109.0 acrescenta 14 primeiras ligações. As fichas de teoria
+metacognitiva usam materiais distintos para separar postulado, dado,
+contraprova e formalização. Os guias funcionais registram condições e
+ações descritas em vinhetas. Os dois termos positivos devem conservar
+referentes declarados próprios, sem escala. A surpresa e o consumo já
+possuem guias com os campos observáveis pertinentes a este recorte.
+[Lote, definições e fontes](../catalog/ontology-interpretation-and-functional-referents-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

@@ -978,6 +978,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-autodescricao-acao-e-participacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-esteticos-e-teoria-metacognitiva.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interpretacao-e-funcionalidade.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1845,6 +1846,15 @@ class OntologyExpansionTest(unittest.TestCase):
              "macro-38", "macro-39", "macro-49"},
             {"mdmq-br-2017", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes", "ocde-pisa-criatividade",
              "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "via-classificacao-2004", "zaki-williams-regulacao-interpessoal-2013"},
+        )
+
+    def test_interpretation_and_function_observations_preserve_methods_and_windows(self):
+        self.assert_new_direct_observations(
+            "ontology-interpretation-and-functional-referents-observables-batch.json",
+            "hio-observaveis-de-interpretacao-e-funcionalidade.tsv", 14,
+            {"macro-03", "macro-14", "macro-25", "macro-31", "macro-35", "macro-38", "macro-43"},
+            {"barrett-diferenciacao-emocional-2001", "oms-cif-lista-2-1a", "schindler-emocoes-esteticas-2017",
+             "schraw-moshman-teorias-metacognitivas-1995"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
