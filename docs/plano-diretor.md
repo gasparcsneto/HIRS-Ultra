@@ -900,6 +900,16 @@ delimitadas e preservam a recusa. A ficha de conhecimento
 declarativo existente cobre o recorte já operacionalizado.
 [Lote, definições e fontes](../catalog/ontology-reference-learning-observables-batch.json)
 
+O Atlas 0.96.0 distingue combinações de atribuições intergrupais,
+centralidade, expressão e contentamento ligados a elementos da
+identidade, e funções de teorias metacognitivas. Quatro associações
+bibliográficas ficam na classe de relações e conservam o recorte dos
+estudos. A orientação do controle é um uso discutido por Schraw e
+Moshman. As duas características principais enunciadas pelos autores
+são integração e capacidade de explicação e previsão. A edição é
+conceitual e mantém os indicadores diretos existentes.
+[Lote, definições e fontes](../catalog/ontology-social-identity-metacognition-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

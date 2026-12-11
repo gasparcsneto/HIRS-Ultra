@@ -965,6 +965,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-sinal-social-e-contexto.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2043,6 +2044,38 @@ class OntologyExpansionTest(unittest.TestCase):
         for key, (role, modality) in roles_and_modalities.items():
             self.assertTrue(added[key]["definition"].startswith(role), key)
             self.assertIn(modality, added[key]["definition"], key)
+
+    def test_social_identity_and_metacognition_keep_literature_relations_distinct(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-social-identity-metacognition-batch.json",
+            "hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv",
+        )
+        groups = (
+            ("fiske-perfil-misto-", "fiske-dimensoes-percepcao-intergrupal", 2, "crenca"),
+            ("fiske-evidencia-", "fiske-antecedentes-relacionais-percebidos", 2, "relacao"),
+            ("schraw-funcao-", "schraw-moshman-formas-teoria", 4, "faceta"),
+        )
+        identity = {
+            "vignoles-centralidade-de-elemento-identitario": "faceta",
+            "vignoles-realizacao-de-elemento-identitario": "faceta",
+            "vignoles-satisfacao-com-elemento-identitario": "estado",
+            "vignoles-associacao-motivos-com-centralidade": "relacao",
+            "vignoles-trajetorias-para-definicao-identitaria": "relacao",
+        }
+        expected = {key: ("vignoles-motivos-identitarios", science_class)
+                    for key, science_class in identity.items()}
+        for prefix, parent, count, science_class in groups:
+            matching = {key for key in added if key.startswith(prefix)}
+            self.assertEqual(len(matching), count)
+            expected.update(dict.fromkeys(matching, (parent, science_class)))
+        self.assertEqual(set(added), expected.keys())
+        sources = {"fiske": "fiske-conteudo-estereotipos-2002", "vignoles": "vignoles-motivos-identidade-2006",
+                   "schraw": "schraw-moshman-teorias-metacognitivas-1995"}
+        for key, (parent, science_class) in expected.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(class_overrides[key], (1, science_class))
+            self.assertEqual(added[key]["source_ids"], [sources[key.split("-")[0]]])
+            self.assertEqual(added[key]["kind"], "nuance" if science_class == "relacao" else "faceta")
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(
