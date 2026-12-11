@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test as anonymous, type Page } from '@playwright/test'
+import { expect, test as anonymous, type Locator, type Page } from '@playwright/test'
 
 const test = anonymous.extend({
   request: async ({ page }, use) => { await use(page.request) },
@@ -640,6 +640,30 @@ test('registra a falta de mensagem oral em rascunho privado', async ({ page, req
   await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
 })
 
+async function openSavedMemoryWithControlledClock(page: Page) {
+  const resumed = await page.context().newPage()
+  const now = Date.now()
+  await resumed.clock.install({ time: now - 60_000 })
+  await resumed.clock.pauseAt(now)
+  await resumed.goto(page.url())
+  return resumed
+}
+
+async function checkControlledMemoryFrames(page: Page, frames: Locator[], firstAnswer: Locator) {
+  const frameMs = 650
+  await page.clock.runFor(450)
+  for (const [index, frame] of frames.entries()) {
+    await expect(frame).toBeVisible()
+    await expect(firstAnswer).toHaveCount(0)
+    if (index < frames.length - 1) await page.clock.runFor(frameMs)
+  }
+  await page.clock.runFor(frameMs - 1)
+  await expect(frames[frames.length - 1]).toBeVisible()
+  await expect(firstAnswer).toHaveCount(0)
+  await page.clock.runFor(1)
+  await expect(firstAnswer).toBeVisible()
+}
+
 test('retoma experimento de memória e abre suas evidências no Atlas', async ({ page, request, baseURL }) => {
   test.setTimeout(60_000)
   const headers = { Origin: baseURL! }
@@ -647,7 +671,7 @@ test('retoma experimento de memória e abre suas evidências no Atlas', async ({
   expect((await request.post('/api/personal/profile', {
     headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
   })).status()).toBe(204)
-  await page.addInitScript(() => {
+  await page.context().addInitScript(() => {
     Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
   })
   await page.goto('/')
@@ -656,9 +680,15 @@ test('retoma experimento de memória e abre suas evidências no Atlas', async ({
   await page.getByLabel('Foco do planejamento').selectOption('rdoc23-espacial')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Recuperar três posições/ }).click()
-  const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  let experiment = page.getByRole('group', { name: 'Tarefa visual original' })
+  let controlled: Page | undefined
   const trial = async () => {
     await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    if (controlled) {
+      await checkControlledMemoryFrames(controlled, [1, 2, 3].map((position) =>
+        experiment.locator('[aria-label="Posição apresentada ' + position + '"]')),
+      experiment.getByRole('button', { name: 'Posição 1', exact: true }))
+    }
     for (const i of [1, 2, 3]) await experiment.getByRole('button', { name: 'Posição ' + i, exact: true }).click()
   }
   await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
@@ -676,22 +706,31 @@ test('retoma experimento de memória e abre suas evidências no Atlas', async ({
   await expect(experiment.getByText('1 de 4 tentativas registradas.', { exact: false })).toBeVisible()
   await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
   await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  controlled = await openSavedMemoryWithControlledClock(page)
+  experiment = controlled.getByRole('group', { name: 'Tarefa visual original' })
+  await expect(experiment.getByText(/1 de 4 tentativas/)).toBeVisible()
   await experiment.getByRole('checkbox').check()
   for (let index = 0; index < 3; index++) await trial()
+  await controlled.clock.resume()
   await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
   await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
   await expect(experiment).toHaveCount(0)
-  await visit(page, 'Pesquisa pessoal')
-  await page.getByText(/Recuperar três posições visuais · /).click()
-  await expect(page.getByText(/12 posições em ordem/)).toBeVisible()
-  await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
-  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  await page.getByText('Grafo científico da característica', { exact: true }).click()
-  await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
-  await page.getByText('Cobertura científica por classe', { exact: true }).click()
-  await page.getByLabel('Macrodomínio da cobertura').selectOption('macro-17')
-  await verifyWidths(page, async () => {
-    await expect(page.getByText('Capacidades cognitivas', { exact: true })).toBeVisible()
+  const exported = await (await request.get('/api/export')).json()
+  const timings = exported.personal_research.entries[0].experiment.draft.block.trials
+    .map((row: { presentation_ms: number }) => row.presentation_ms)
+  expect(timings[0]).toBeGreaterThanOrEqual(1_850)
+  expect(timings.slice(1)).toEqual([1_950, 1_950, 1_950])
+  await visit(controlled, 'Pesquisa pessoal')
+  await controlled.getByText(/Recuperar três posições visuais · /).click()
+  await expect(controlled.getByText(/12 posições em ordem/)).toBeVisible()
+  await controlled.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
+  await controlled.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await controlled.getByText('Grafo científico da característica', { exact: true }).click()
+  await expect(controlled.getByText(/Com observação vinculada/)).toBeVisible()
+  await controlled.getByText('Cobertura científica por classe', { exact: true }).click()
+  await controlled.getByLabel('Macrodomínio da cobertura').selectOption('macro-17')
+  await verifyWidths(controlled, async () => {
+    await expect(controlled.getByText('Capacidades cognitivas', { exact: true })).toBeVisible()
   })
 })
 
@@ -816,7 +855,7 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   expect((await request.post('/api/personal/profile', {
     headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
   })).status()).toBe(204)
-  await page.addInitScript(() => {
+  await page.context().addInitScript(() => {
     Object.defineProperty(crypto, 'getRandomValues', { value: (array: Uint32Array) => array.fill(0) })
   })
   await page.goto('/#atlas?caracteristica=verbal-serie&perspectiva=processual')
@@ -828,12 +867,20 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   await page.getByLabel('Foco do planejamento').selectOption('baddeley-manutencao-verbal')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ }).click()
-  const experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
+  let experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
+  let controlled: Page | undefined
+  const words = ['ponte', 'nuvem', 'vela']
   await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
   await experiment.getByRole('checkbox').check()
   for (let i = 0; i < 4; i++) {
     await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
-    for (const word of ['ponte', 'nuvem', 'vela']) {
+    if (controlled) {
+      await checkControlledMemoryFrames(controlled, words.map((word) =>
+        experiment.locator('p.cognitive-cue').filter({ hasText: word })),
+      experiment.getByRole('button', { name: words[0], exact: true }))
+      await controlled.clock.runFor(120)
+    }
+    for (const word of words) {
       await experiment.getByRole('button', { name: word, exact: true }).click()
     }
     if (i === 0) {
@@ -843,9 +890,14 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
       await page.reload()
       await expect(experiment.getByText(/1 de 4 tentativas/)).toBeVisible()
       await page.getByRole('button', { name: 'Retomar investigação' }).click()
+      controlled = await openSavedMemoryWithControlledClock(page)
+      experiment = controlled.getByRole('group', { name: 'Tarefa original de palavras' })
+      await expect(experiment.getByText(/1 de 4 tentativas/)).toBeVisible()
       await experiment.getByRole('checkbox').check()
     }
   }
+  const resultsPage = controlled!
+  await resultsPage.clock.resume()
   await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
   await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
   await expect(experiment).toHaveCount(0)
@@ -853,21 +905,25 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   const entry = exported.personal_research.entries[0]
   expect(entry.experiment.summary.exact).toBe(12)
   expect(entry.experiment.draft.block.trials[0].option_order).toHaveLength(9)
-  await page.goto('/#atlas?caracteristica=verbal-serie')
-  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  const view = page.getByLabel('Perspectiva científica')
+  const timings = entry.experiment.draft.block.trials as { presentation_ms: number; recall_ms: number }[]
+  expect(timings[0].presentation_ms).toBeGreaterThanOrEqual(1_850)
+  expect(timings.slice(1).map((row) => [row.presentation_ms, row.recall_ms]))
+    .toEqual([[1_950, 120], [1_950, 120], [1_950, 120]])
+  await resultsPage.goto('/#atlas?caracteristica=verbal-serie')
+  await resultsPage.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const view = resultsPage.getByLabel('Perspectiva científica')
   for (const [id, title] of [
     ['estrutural', 'Estrutural'], ['processual', 'Processual'], ['comportamental', 'Comportamental'],
     ['contextual', 'Contextual'], ['temporal', 'Temporal'], ['integrativa', 'Integrativa'],
   ]) {
     await view.selectOption(id)
-    await expect(page.getByRole('region', { name: title, exact: true })).toBeVisible()
+    await expect(resultsPage.getByRole('region', { name: title, exact: true })).toBeVisible()
   }
   await view.selectOption('comportamental')
-  const section = page.getByRole('region', { name: 'Comportamental', exact: true })
+  const section = resultsPage.getByRole('region', { name: 'Comportamental', exact: true })
   const observation = section.getByRole('listitem').filter({ hasText: 'Caderno ou entrevista' })
   await expect(observation.getByText('Experimento original', { exact: true })).toBeVisible()
-  await verifyWidths(page, async () => { await expect(section).toBeVisible() })
+  await verifyWidths(resultsPage, async () => { await expect(section).toBeVisible() })
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   const dossier = await (await request.get('/api/personal/evidence/verbal-serie')).json()
   expect(dossier.atlas_evidence.observations).toEqual([])
