@@ -945,6 +945,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1591,6 +1592,46 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[item], {parent})
                 self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
                                   active[item]["source_ids"]), ("faceta", 1, "candidato", ["nimh-rdoc-definitions"]))
+
+    def test_interest_and_work_contexts_preserve_observations_and_distinguish_norms_from_beliefs(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-interest-work-contexts-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        interest = "renninger-condicoes-de-acompanhamento-e-desafio"
+        work = "amabile-condicoes-de-trabalho-para-ideias"
+        beliefs = {"renninger-desafio-percebido-na-exploracao", "renninger-apropriacao-percebida-de-parte-da-exploracao"}
+        conversation = "renninger-conversa-orientadora-na-exploracao"
+        contexts = {"amabile-norma-de-critica-severa-a-ideias", "amabile-norma-de-compartilhamento-de-ideias",
+                    "amabile-meios-de-elaboracao-de-propostas-no-trabalho"}
+        items = beliefs | contexts | {conversation}
+        self.assertEqual(classes.overrides(sheet), {
+            interest: (1, "agrupamento"), work: (1, "agrupamento"),
+            **dict.fromkeys(beliefs, (1, "crenca")), **dict.fromkeys(contexts | {conversation}, (1, "contexto")),
+        })
+        previous, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(previous), items | {interest, work})
+        self.assertEqual(parents[interest], {"renninger-interesse-situacional-inicial"})
+        self.assertEqual(parents[work], {"macro-46"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, children, source in (
+            (interest, beliefs | {conversation}, "renninger-bachrach-hidi-interesse-2019"),
+            (work, contexts, "amabile-criatividade-componentes-2012"),
+        ):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in children:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

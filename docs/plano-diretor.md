@@ -948,3 +948,17 @@ coexistir com a decisão de permanecer sem agir. Os registros
 descrevem interpretações situadas e o vínculo já existente de
 crença atribuída é preservado.
 [RDoC, Self-Knowledge e Understanding Mental States](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O Atlas 0.76.0 acrescenta dois agrupamentos e seis facetas em
+Interesses e Experiência de trabalho. A curadoria sobre exploração
+separa o desafio que a pessoa percebe, uma conversa que orienta a
+compreensão e a apropriação percebida de uma parte da investigação.
+Ter opções de escolha deixa em aberto se algum elemento passou a
+ser percebido como próprio. As distinções são apresentadas no
+contexto observacional estudado. [Renninger, Bachrach e Hidi, 2019, Tabela 5](https://doi.org/10.1016/j.lcsi.2018.11.007)
+
+No trabalho, o recorte distingue normas de crítica severa, normas
+de circulação de ideias e meios de desenvolver propostas. Compartilhar
+uma sugestão deixa em aberto se existe procedimento para elaborá-la.
+As fichas representam condições de contexto. Seu efeito em cada
+organização exige investigação. [Amabile, 2012, The Social Environment](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)

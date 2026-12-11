@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.75.0",
+  "release": "0.76.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -29155,6 +29155,102 @@
       "status": "candidato",
       "source_ids": [
         "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+      "kind": "subdominio",
+      "label": "Condições de desafio, acompanhamento e apropriação na exploração",
+      "definition": "Recorte de três condições estudadas por Renninger e colegas em episódios de exploração de conteúdo: desafio encontrado, conversa orientadora e apropriação percebida de parte da investigação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-desafio-percebido-na-exploracao",
+      "kind": "faceta",
+      "label": "Desafio percebido durante uma exploração de conteúdo",
+      "definition": "Avaliação de uma exigência encontrada ao explorar um conteúdo, quanto à dificuldade e à possibilidade percebida de enfrentá-la. A situação pode ocorrer sem mudança no interesse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-conversa-orientadora-na-exploracao",
+      "kind": "faceta",
+      "label": "Conversa orientadora sobre o conteúdo em exploração",
+      "definition": "Condição em que uma pessoa responsável pela orientação conversa sobre o conteúdo em exploração e oferece apoio para elaborar a compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-apropriacao-percebida-de-parte-da-exploracao",
+      "kind": "faceta",
+      "label": "Apropriação percebida de parte de uma exploração",
+      "definition": "Percepção de que uma pergunta, material ou parte do projeto de investigação ficou a seu cargo ou adquiriu caráter próprio durante a exploração de um conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "amabile-condicoes-de-trabalho-para-ideias",
+      "kind": "subdominio",
+      "label": "Condições do trabalho para circulação e elaboração de ideias",
+      "definition": "Recorte de condições sociais e organizacionais apresentadas por Amabile para o tratamento de ideias no trabalho, distinguindo normas coletivas de meios instituídos de desenvolvimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-norma-de-critica-severa-a-ideias",
+      "kind": "faceta",
+      "label": "Norma de crítica severa a ideias novas no trabalho",
+      "definition": "Padrão coletivo que trata propostas novas com crítica severa no momento em que circulam, independentemente de haver discordância particular entre duas pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-norma-de-compartilhamento-de-ideias",
+      "kind": "faceta",
+      "label": "Norma de compartilhamento de ideias no trabalho",
+      "definition": "Expectativa coletiva de que ideias em elaboração sejam trocadas entre pessoas ou unidades da organização, independente de se chegar a consenso ou implementação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-meios-de-elaboracao-de-propostas-no-trabalho",
+      "kind": "faceta",
+      "label": "Meios organizados para desenvolver propostas no trabalho",
+      "definition": "Disponibilidade de um procedimento organizado para desenvolver ideias depois de apresentadas, como ocasião autorizada para testar ou amadurecer uma proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
       ]
     }
   ],
@@ -64652,6 +64748,118 @@
       "predicate": "parte_de",
       "source_ids": [
         "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-desafio-percebido-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-conversa-orientadora-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-apropriacao-percebida-de-parte-da-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-condicoes-de-trabalho-para-ideias",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-46",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-norma-de-critica-severa-a-ideias",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-condicoes-de-trabalho-para-ideias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-norma-de-compartilhamento-de-ideias",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-condicoes-de-trabalho-para-ideias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-meios-de-elaboracao-de-propostas-no-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-condicoes-de-trabalho-para-ideias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
       ]
     }
   ],
