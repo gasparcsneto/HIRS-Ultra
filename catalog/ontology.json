@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.72.0",
+  "release": "0.73.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -28838,6 +28838,114 @@
       "kind": "faceta",
       "label": "Sequência cognitiva habitual evocada por pista",
       "definition": "Sequência mental aprendida e recorrente que pode iniciar em resposta a uma pista e prosseguir sem supervisão deliberada contínua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "pekrun-emocoes-de-desfechos-prospectivos",
+      "kind": "subdominio",
+      "label": "Recortes prospectivos dos desfechos de realização",
+      "definition": "Recorte das emoções cujo objeto é um resultado de realização ainda futuro para a pessoa. Separa a antecipação prazerosa e a tranquilidade associada à certeza subjetiva de êxito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-alegria-antecipada-de-exito",
+      "kind": "faceta",
+      "label": "Alegria ao antecipar um resultado favorável",
+      "definition": "Experiência prazerosa e ativante ligada à perspectiva de um resultado favorável de realização que a pessoa ainda considera futuro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-seguranca-serena-de-exito",
+      "kind": "faceta",
+      "label": "Tranquilidade diante de êxito esperado como certo",
+      "definition": "Estado afetivo prospectivo e relaxado em que a pessoa considera assegurado alcançar um resultado favorável de realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+      "kind": "subdominio",
+      "label": "Recortes retrospectivos dos desfechos de realização",
+      "definition": "Recorte das emoções cujo objeto é um resultado de realização percebido como já ocorrido. Este recorte distingue contentamento com o resultado e decepção diante de resultado aquém do esperado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-contentamento-apos-exito",
+      "kind": "faceta",
+      "label": "Contentamento após um resultado favorável de realização",
+      "definition": "Experiência retrospectiva agradável e tranquila ligada a um resultado favorável de realização percebido como já ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-decepcao-apos-desfecho",
+      "kind": "faceta",
+      "label": "Decepção após um resultado de realização aquém do esperado",
+      "definition": "Experiência retrospectiva desagradável e pouco ativante ligada a um resultado de realização percebido como inferior ao que se esperava.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "rdoc-processos-de-vinculo-seletivo",
+      "kind": "subdominio",
+      "label": "Formação e interrupção de vínculos seletivos",
+      "definition": "Recorte da descrição de afiliação e apego do RDoC que distingue a seletividade associada a um vínculo formado e possíveis respostas quando um vínculo dessa natureza é interrompido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-afiliacao-seletiva-por-vinculo",
+      "kind": "faceta",
+      "label": "Afiliação seletiva em vínculo formado",
+      "definition": "Direcionamento de aproximação afiliativa a uma pessoa específica em contexto de vínculo social já desenvolvido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-resposta-a-interrupcao-de-vinculo",
+      "kind": "faceta",
+      "label": "Resposta situada à interrupção de vínculo seletivo",
+      "definition": "Resposta que ocorre diante da interrupção ou perda de acesso a um vínculo social seletivo previamente formado. A descrição preserva o vínculo de referência sem pressupor uma reação uniforme.",
       "version": 1,
       "language": "pt-BR",
       "status": "candidato",
@@ -63971,6 +64079,132 @@
       },
       "to": {
         "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-de-desfechos-prospectivos",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-alegria-antecipada-de-exito",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-prospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-seguranca-serena-de-exito",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-prospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-contentamento-apos-exito",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-decepcao-apos-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-processos-de-vinculo-seletivo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-afiliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-afiliacao-seletiva-por-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-de-vinculo-seletivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-resposta-a-interrupcao-de-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-processos-de-vinculo-seletivo",
         "version": 1
       },
       "predicate": "parte_de",

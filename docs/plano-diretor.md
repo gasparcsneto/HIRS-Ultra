@@ -904,3 +904,18 @@ uma vez deixa em aberto se surgiu uma rotina estabelecida.
 Pistas podem coexistir. As relações acrescentadas são hierárquicas
 e descritivas, com preservação dos vínculos diretos anteriores.
 [RDoC, Habit](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O Atlas 0.73.0 acrescenta três subdomínios aninhados e seis facetas
+candidatas. Para emoções de realização, separa o resultado ainda
+antecipado do resultado percebido como já ocorrido. A alegria antecipada
+e a tranquilidade diante de um êxito esperado são estados distintos.
+Considerar provável um resultado, por si, deixa a reação afetiva
+indeterminada. Contentamento e decepção são recortes retrospectivos.
+[Pekrun, 2024, pp. 9–10](https://doi.org/10.1007/s10648-024-09909-7)
+
+Na afiliação, a aproximação a uma pessoa específica pode ocorrer no
+contexto de um vínculo já formado. A resposta à interrupção desse
+vínculo é outro alvo. Cooperação com outras pessoas pode ocorrer sem
+vínculo seletivo, e a interrupção pode suscitar respostas diferentes.
+A curadoria preserva os vínculos operacionais vigentes.
+[RDoC, Affiliation and Attachment](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)

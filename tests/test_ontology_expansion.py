@@ -942,6 +942,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1476,6 +1477,46 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[item], {parent})
                 self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_outcome_affect_and_selective_attachment_use_nested_conceptual_scopes(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-outcome-affect-attachment-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 9)
+        self.assertEqual(len(batch["relations"]), 9)
+        prospective = "pekrun-emocoes-de-desfechos-prospectivos"
+        retrospective = "pekrun-emocoes-de-desfechos-retrospectivos"
+        attachment = "rdoc-processos-de-vinculo-seletivo"
+        emotions = {
+            "pekrun-alegria-antecipada-de-exito": prospective, "pekrun-seguranca-serena-de-exito": prospective,
+            "pekrun-contentamento-apos-exito": retrospective, "pekrun-decepcao-apos-desfecho": retrospective,
+        }
+        bonds = {"rdoc-afiliacao-seletiva-por-vinculo", "rdoc-resposta-a-interrupcao-de-vinculo"}
+        groups = {prospective: "pekrun-emocoes-resultado", retrospective: "pekrun-emocoes-resultado",
+                  attachment: "rdoc20-afiliacao"}
+        self.assertEqual(classes.overrides(sheet), {
+            **dict.fromkeys(groups, (1, "agrupamento")),
+            **dict.fromkeys(emotions, (1, "estado")), **dict.fromkeys(bonds, (1, "faceta")),
+        })
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), set(groups) | set(emotions) | bonds)
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for group, parent in groups.items():
+            self.assertEqual(parents[group], {parent})
+            self.assertEqual(active[group]["kind"], "subdominio")
+        for item, parent in {**emotions, **dict.fromkeys(bonds, attachment)}.items():
+            self.assertEqual(parents[item], {parent})
+            source = "nimh-rdoc-definitions" if parent == attachment else "pekrun-controle-valor-2024"
+            self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
+                              active[item]["source_ids"]), ("faceta", 1, "candidato", [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
