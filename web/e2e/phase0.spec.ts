@@ -191,11 +191,66 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   })).status()).toBe(204)
   const response = await request.get('/api/foundation')
   expect(response.ok()).toBeTruthy()
-  const { ontology } = await response.json()
-  const revisions = ontology.nodes.filter((node: { id: string }) => node.id === 'chc21-ga-um')
+  const foundation: import('../src/api').Foundation = await response.json()
+  const revisions = foundation.ontology.nodes.filter((node) => node.id === 'chc21-ga-um')
   expect(revisions.map((node: { version: number }) => node.version)).toEqual([1, 2])
+  const withdrawn = { ...revisions[1], id: 'exemplo-sintetico-retirado', label: 'Revisão sintética retirada', status: 'descontinuado' }
+  const coverage = { revision: 1, active_revision: false, links: 1, contrary: 0, inconclusive: 0,
+    methods: ['caderno'], contexts: ['estudo'], first_observed: '2026-01-01', last_observed: '2026-01-01' }
+  let label = withdrawn.label
+  await page.route('**/api/foundation', (route) => route.fulfill({ json: {
+    ...foundation,
+    ontology: { ...foundation.ontology, nodes: [...foundation.ontology.nodes,
+      { ...withdrawn, label, version: label === withdrawn.label ? withdrawn.version : withdrawn.version + 1 }] },
+  } }))
+  await page.route('**/api/personal/evidence/coverage', (route) => route.fulfill({ json: [
+    { ...coverage, node_id: 'chc21-ga-um' },
+    { ...coverage, node_id: 'rdoc-agencia', active_revision: true },
+    { ...coverage, node_id: withdrawn.id, contrary: 1 },
+    { ...coverage, node_id: 'exemplo-sintetico-ausente' },
+  ] }))
   await page.goto('/')
   await visit(page, 'Human Identity Atlas')
+  const query = page.getByLabel('Buscar característica ou identificador')
+  const candidate = page.getByRole('combobox', { name: 'Característica', exact: true })
+  const options = candidate.locator('option')
+  const current = new Map<string, typeof revisions[number]>()
+  for (const row of foundation.ontology.nodes) {
+    if ((current.get(row.id)?.version ?? 0) < row.version) current.set(row.id, row)
+  }
+  const eligible = [...current.values()].filter((row) => row.status !== 'descontinuado')
+  await expect(options).toHaveText(['Selecione um resultado', ...eligible.slice(0, 30).map((row) => row.label)])
+  await query.fill('  RETENCAO BREVE DE PADROES SONOROS  ')
+  await expect(options).toHaveText(['Selecione um resultado', revisions[1].label])
+  await query.fill('CHC21-GA-UM')
+  await expect(options).toHaveText(['Selecione um resultado', revisions[1].label])
+  await query.fill('sem correspondência sintética')
+  await expect(options).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  const filter = page.getByLabel('Filtrar cobertura')
+  await filter.selectOption('discordancias')
+  await query.fill('REVISAO SINTETICA RETIRADA')
+  await expect(page.getByRole('button', { name: withdrawn.label, exact: true })).toBeDisabled()
+  await expect(options).toHaveCount(1)
+  await filter.selectOption('todas')
+  await query.fill('EXEMPLO-SINTETICO-AUSENTE')
+  await expect(page.getByRole('button', { name: 'exemplo-sintetico-ausente', exact: true })).toBeDisabled()
+  await filter.selectOption('lacunas')
+  await query.fill('chc21-ga-um')
+  await expect(options).toHaveText(['Selecione um resultado', revisions[1].label])
+  await query.fill('rdoc-agencia')
+  await expect(options).toHaveCount(1)
+  await query.fill('')
+  await expect(options).toHaveText(['Selecione um resultado', ...eligible
+    .filter((row) => row.kind !== 'macrodominio' && row.id !== 'rdoc-agencia').slice(0, 30).map((row) => row.label)])
+
+  label = 'Nomenclatura sintética atualizada'
+  await page.reload()
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await query.fill('NOMENCLATURA SINTETICA ATUALIZADA')
+  await expect(page.getByRole('button', { name: label, exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: withdrawn.label, exact: true })).toHaveCount(0)
   const catalog = page.locator('details').filter({ hasText: 'Subdomínios, construtos, facetas e nuances candidatos' })
   await catalog.locator('summary').click()
   await expect(catalog.getByRole('link', { name: 'Discriminação sonora geral (CHC)', exact: true })).toHaveCount(0)

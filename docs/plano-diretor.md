@@ -1055,3 +1055,15 @@ de regiões centrais e para afazeres instrumentais. A capacidade
 relatada e uma tarefa concluída têm significados distintos.
 As oito fichas são candidatas conceituais e preservam os vínculos
 de observação existentes. [HealthMeasures, definições de domínios adultos](https://healthmeasures.net/promis-basics/promis-domains/)
+
+A busca do dossiê do Atlas conserva em memória as chaves normalizadas
+da edição carregada. O filtro usa a mesma ordem do catálogo, as
+revisões vigentes e o limite de 30 resultados. O histórico continua
+buscando rótulos de registros retirados e usa o identificador quando
+o catálogo vigente é insuficiente. O índice deriva apenas do catálogo.
+
+Em ensaio isolado do algoritmo no Node, com 2.442 nós, as listas
+coincidiram em 592 comparações. A construção única levou cerca de
+10 ms. A mediana das buscas repetidas passou de 6,72 ms para 0,13 ms
+nesse ensaio. A latência de renderização da interface segue sem
+estimativa dessa medição.

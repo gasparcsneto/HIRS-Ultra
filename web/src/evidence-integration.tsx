@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactElement } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react'
 import { api, latestOntologyNodes, send, type Foundation } from './api'
 import { PersonalPlanner } from './personal-planner'
 
@@ -111,14 +111,19 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
-  const latest = latestOntologyNodes(nodes)
-  const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
+  const { latest, candidates, searchKeys } = useMemo(() => {
+    const latest = latestOntologyNodes(nodes)
+    const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
+    const searchKeys = new Map([...latest].map(([id, item]) => [id, fold(item.label + ' ' + id)]))
+    return { latest, candidates, searchKeys }
+  }, [nodes])
   const investigable = candidates.filter((item) => item.kind !== 'macrodominio')
   const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
-  const results = candidates.filter((item) => fold(item.label + ' ' + item.id).includes(fold(query.trim()))
+  const term = fold(query.trim())
+  const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
     && (filter !== 'lacunas' || (item.kind !== 'macrodominio' && !covered.has(item.id)))).slice(0, 30)
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
-    .filter((row) => filter !== 'lacunas' && fold((latest.get(row.node_id)?.label ?? '') + ' ' + row.node_id).includes(fold(query.trim())))
+    .filter((row) => filter !== 'lacunas' && (searchKeys.get(row.node_id) ?? fold(' ' + row.node_id)).includes(term))
   const selected = candidates.find((item) => item.id === node)
   const returnScope = candidates.find(({ id, kind }) => id === requestedReport &&
     (kind === 'macrodominio' || kind === 'subdominio'))
