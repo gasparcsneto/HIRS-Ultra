@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.64.0",
+  "ontology_release": "0.65.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -2144,6 +2144,10 @@
     "schraw-moshman-conhecimento-declarativo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "schraw-moshman-conhecimento-procedimental": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "schraw-moshman-formas-teoria": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-origem-aprendizagem-cultural": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-origem-construcao-entre-pares": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-origem-elaboracao-individual": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "schraw-moshman-origens-de-teorias": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "schraw-moshman-regulacao-avaliacao": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "schraw-moshman-regulacao-cognicao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "schraw-moshman-regulacao-planejamento": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},

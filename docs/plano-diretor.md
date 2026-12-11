@@ -790,3 +790,18 @@ com janela, retenção mínima, informação ausente e origem compartilhada.
 Há dez novos vínculos diretos e a oferta anterior de atividades é
 preservada. Comparações dependem da disponibilidade do contraste em
 cada desenho. [Lote reproduzível e fontes](../catalog/ontology-balanced-operational-acquisition-batch.json)
+
+O Atlas 0.65.0 cataloga três influências propostas na formação de teorias
+metacognitivas em um novo subdomínio. Ensino e convivência podem transmitir
+explicações sobre a cognição. A reflexão sobre a própria experiência e a
+discussão entre pares também podem contribuir para elaborá-las. Essas
+influências podem coexistir. A origem proposta de uma explicação é uma
+questão distinta do seu tipo, do conhecimento sobre estratégias de
+aprendizagem e da regulação em uma tarefa.
+
+Ensinar a sublinhar sem discutir como isso ajudaria a compreender deixa
+em aberto a transmissão de uma explicação sobre a cognição. Avaliar uma
+entrega sem formular uma explicação deixa a elaboração individual
+indeterminada. Dividir tarefas sem discutir como se aprende deixa em
+aberto a elaboração entre pares. O lote acrescenta relações hierárquicas
+candidatas. [Schraw e Moshman, seção Sources of Metacognitive Theories, pp. 362–365](https://doi.org/10.1007/BF02212307)

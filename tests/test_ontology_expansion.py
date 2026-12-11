@@ -934,6 +934,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1161,6 +1162,37 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(sources, {"dunlosky-aprendizagem-2013", "mcgrew-chc-codebook-2014",
                                    "nimh-rdoc-definitions", "roediger-karpicke-2006",
                                    "schindler-emocoes-esteticas-2017", "zaki-williams-regulacao-interpessoal-2013"})
+
+    def test_metacognitive_theory_origins_preserve_existing_types_and_direct_links(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-metacognitive-theory-origins-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-origens-teorias-metacognitivas.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        source = "schraw-moshman-teorias-metacognitivas-1995"
+        group = "schraw-moshman-origens-de-teorias"
+        facets = {"schraw-moshman-origem-aprendizagem-cultural", "schraw-moshman-origem-elaboracao-individual",
+                  "schraw-moshman-origem-construcao-entre-pares"}
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), facets | {group})
+        self.assertEqual(len(batch["relations"]), 4)
+        self.assertTrue(all(edge["predicate"] == "parte_de" and edge["source_ids"] == [source]
+                            for edge in batch["relations"]))
+        self.assertEqual(parents[group], {"macro-14"})
+        self.assertEqual(classes.overrides(sheet), {**dict.fromkeys(facets, (1, "faceta")), group: (1, "agrupamento")})
+        for item in facets:
+            self.assertEqual(parents[item], {group})
+            self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["source_ids"]),
+                             ("faceta", 1, [source]))
+            self.assertEqual(active[item]["status"], "candidato")
+        self.assertEqual(active[group]["kind"], "subdominio")
+        self.assertIn("podem interagir", active[group]["definition"])
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

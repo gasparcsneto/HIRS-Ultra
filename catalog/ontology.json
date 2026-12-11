@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.64.0",
+  "release": "0.65.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -28152,6 +28152,54 @@
         "zaki-williams-regulacao-interpessoal-2013"
       ],
       "operationalization": "Relato da condição de resposta prevista e da resposta descrita, com origem e expectativa separadas. Episódio fictício ou voluntário genérico de escuta ou devolutiva. Evitar nomes, falas, relação íntima e detalhes sensíveis. Distinguir interação oferecida e resposta do tipo esperado. Do momento de formular a expectativa até registrar resposta ou lacuna, antes de inferir efeito. Reter categoria de resposta esperada e categoria informada, situação genérica, janela, mudança percebida se houver e insuficiência. A condição declarada é hipótese da pessoa. Resposta ausente, diferente e suficiente são registros distintos. Não inferir dependência causal nem associar dois campos do mesmo relato como confirmação independente. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "schraw-moshman-origens-de-teorias",
+      "kind": "subdominio",
+      "label": "Influências propostas na construção de teorias metacognitivas",
+      "definition": "Recorte das três influências que Schraw e Moshman distinguem ao discutir como se formam explicações sobre a cognição. As influências podem interagir na mesma trajetória.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-origem-aprendizagem-cultural",
+      "kind": "faceta",
+      "label": "Aprendizagem cultural de explicações sobre a cognição",
+      "definition": "Possível contribuição do ensino ou da convivência para incorporar explicações socialmente compartilhadas sobre como se aprende e se pensa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-origem-elaboracao-individual",
+      "kind": "faceta",
+      "label": "Elaboração individual de explicações sobre a cognição",
+      "definition": "Construção ou reorganização de explicações sobre a cognição por reflexão sobre a própria experiência como aprendiz.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-origem-construcao-entre-pares",
+      "kind": "faceta",
+      "label": "Construção entre pares de explicações sobre a cognição",
+      "definition": "Possível elaboração compartilhada de explicações sobre a cognição durante discussões entre pessoas em papéis de aprendizagem comparáveis no assunto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
     }
   ],
   "relations": [
@@ -62486,6 +62534,62 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-origens-de-teorias",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-origem-aprendizagem-cultural",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origens-de-teorias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-origem-elaboracao-individual",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origens-de-teorias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-origem-construcao-entre-pares",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origens-de-teorias",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
       ]
     }
   ],
