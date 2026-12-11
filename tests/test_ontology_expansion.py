@@ -977,6 +977,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-autodescricao-acao-e-participacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-referentes-esteticos-e-teoria-metacognitiva.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2272,6 +2273,33 @@ class OntologyExpansionTest(unittest.TestCase):
         for key in added:
             source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "pekrun-controle-valor-2024"
             self.assertEqual(added[key]["source_ids"], [source])
+
+    def test_aesthetic_and_metacognitive_referents_do_not_replace_existing_nodes(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-aesthetic-referents-and-metacognitive-theory-batch.json",
+            "hio-referentes-esteticos-e-teoria-metacognitiva.tsv",
+        )
+        aesthetic = {
+            "estetica-schindler-encantamento-pelo-objeto": "prototipicas",
+            "estetica-schindler-surpresa-em-encontro-estetico": "epistemicas",
+            "estetica-schindler-confusao-pela-indecifrabilidade": "desagradaveis",
+            "estetica-schindler-tristeza-distinta-de-comocao": "desagradaveis",
+            "estetica-schindler-vitalidade-percebida-disponivel": "agradaveis",
+            "estetica-schindler-energia-dirigida-a-uma-acao": "agradaveis",
+        }
+        processes = {
+            "schraw-distinguir-postulado-metacognitivo-e-dado", "schraw-avaliar-evidencia-aparte-da-teoria",
+            "schraw-revisar-forma-da-teoria-ante-contraprova", "schraw-formalizacao-deliberada-de-pressuposto-informal",
+        }
+        self.assertEqual(set(added), aesthetic.keys() | processes)
+        self.assertEqual(class_overrides, {**dict.fromkeys(aesthetic, (1, "estado")),
+                                          **dict.fromkeys(processes, (1, "faceta"))})
+        for key, parent in aesthetic.items():
+            self.assertEqual(parents[key], {"estetica-schindler-respostas-" + parent})
+            self.assertEqual(added[key]["source_ids"], ["schindler-emocoes-esteticas-2017"])
+        for key in processes:
+            self.assertEqual(parents[key], {"schraw-moshman-formas-teoria"})
+            self.assertEqual(added[key]["source_ids"], ["schraw-moshman-teorias-metacognitivas-1995"])
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(

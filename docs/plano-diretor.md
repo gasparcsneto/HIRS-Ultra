@@ -1006,6 +1006,15 @@ a uma consequência social. As propostas de autoria da informação e
 de avaliação de justificativa já têm referentes nos guias vigentes.
 [Lote, definições e fontes](../catalog/ontology-self-action-and-participation-observables-batch.json)
 
+O Atlas 0.108.0 distingue seis referentes estéticos e quatro
+operações sobre teorias metacognitivas. A vitalidade descreve energia
+percebida como disponível. A energização dirigida exige referência
+a uma atividade ou finalidade. O recorte mantém os registros
+abrangentes anteriores e não estabelece separação fatorial. A
+edição local chega a 1.501 características candidatas com os
+vínculos diretos preservados.
+[Lote, definições e fontes](../catalog/ontology-aesthetic-referents-and-metacognitive-theory-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença
