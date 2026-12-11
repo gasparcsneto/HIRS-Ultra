@@ -2010,6 +2010,17 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[key], {parent})
                 self.assertEqual(added[key]["source_ids"], [source])
                 self.assertEqual(added[key]["status"], "candidato")
+        roles_and_modalities = {
+            "rdoc-recepcao-de-gesto-social-nao-facial": ("Perceber", "gesto"),
+            "rdoc-producao-de-gesto-social-nao-facial": ("Usar", "gesto"),
+            "rdoc-recepcao-de-prosodia-afetiva": ("Perceber", "entonação"),
+            "rdoc-producao-de-prosodia-afetiva": ("Usar", "entonacional"),
+            "rdoc-recepcao-de-vocalizacao-social-nao-lexical": ("Perceber", "vocalização"),
+            "rdoc-producao-de-vocalizacao-social-nao-lexical": ("Usar", "vocalização"),
+        }
+        for key, (role, modality) in roles_and_modalities.items():
+            self.assertTrue(added[key]["definition"].startswith(role), key)
+            self.assertIn(modality, added[key]["definition"], key)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
