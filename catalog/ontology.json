@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.82.0",
+  "release": "0.83.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -30032,6 +30032,214 @@
       "source_ids": [
         "promis-adult-core-domains"
       ]
+    },
+    {
+      "id": "hirs83-categoria-de-periodo-na-ocasiao",
+      "kind": "indicador",
+      "label": "Categoria de período que situa uma ocasião",
+      "definition": "Resposta descritiva sobre o período em que se situa uma ocasião diante de uma referência temporal pertinente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ],
+      "operationalization": "Apresentar uma ocasião neutra delimitada e registrar categoria do período, com alternativa de indeterminação. Cena autoral com referência temporal explícita, ou descrição voluntária de um momento sem data, horário exato ou agenda pessoal. Durante a situação apresentada, antes de fornecer rótulo de período ou devolutiva. Relógio automático e sequência abstrata dizem respeito a registros diferentes. Guardar somente a categoria temporal. Resposta funcional descritiva, sem qualificador CIF ou interpretação clínica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-categoria-de-ambiente-na-ocasiao",
+      "kind": "indicador",
+      "label": "Categoria de ambiente que situa uma ocasião",
+      "definition": "Resposta sobre a categoria de lugar em que a pessoa se situa em uma ocasião delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ],
+      "operationalization": "Apresentar cena autoral com indícios de ambiente e registrar categoria escolhida, reservando uma opção para indeterminação. Cena fictícia neutra. Manter os indícios no próprio cenário e usar categorias gerais de lugar, sem dados geográficos ou pessoais. Depois de expor a ocasião e antes de revelar a categoria de ambiente. Localizar uma figura em um quadrante não estabelece referência ao lugar da ocasião. Guardar só a categoria da resposta. Sem geolocalização, endereço, local de trabalho ou dado identificável. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-papel-de-si-e-dos-presentes-em-cena",
+      "kind": "indicador",
+      "label": "Papéis das pessoas que situam uma ocasião",
+      "definition": "Identificação descritiva dos papéis de si e dos demais participantes na situação autoral apresentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ],
+      "operationalization": "Pergunta curta sobre a relação funcional na cena. Guardar categorias de papel e alternativa de informação insuficiente. Cena fictícia neutra com papéis distinguíveis pelo contexto, sem nomes, imagens identificáveis ou dados biográficos. Logo após a cena, antes de explicação ou devolutiva. Reconhecer presença ou supor intenção não estabelece a relação pessoal no cenário. Reter papel genérico ou categoria, sem nomes ou fatos de terceiros. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-orgulho-declarado-por-atributo-em-situacao-social",
+      "kind": "indicador",
+      "label": "Orgulho por atributo próprio em enquadramento social",
+      "definition": "Relato facultativo de orgulho que a pessoa refere a um atributo próprio em um contexto social indicado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Oferecer registro separado de categoria do afeto, referente e tipo de contexto. Permitir omitir o atributo específico. Caso voluntário de baixo risco ou exercício original de classificação do referente, com categorias comuns e sem exigir comparação com outras pessoas. Durante a reflexão sobre uma ocasião delimitada, antes de decompor explicações sobre o caso. Concluir tarefa ou mencionar boa nota não identifica orgulho por atributo. Guardar somente categorias facultativas. Episódio neutro ou fictício; evitar atributos sensíveis ou comparação arbitrária. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-vergonha-declarada-referida-a-acao-propria",
+      "kind": "indicador",
+      "label": "Vergonha declarada em relação à própria ação",
+      "definition": "Relato facultativo que distingue citar vergonha de situá-la especificamente em relação a uma ação atribuída a si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar categoria de afeto e tipo de referente, preservando a possibilidade de a pessoa confirmar o referente sem descrever a ação. Caso neutro de classificação do referente ou reflexão genérica facultativa, com opção de recusa antes de qualquer relato. Após delimitar a ocasião, quando a pessoa puder situar a experiência em relação à ação. Vergonha de atributo e culpa por consequência têm objetos diferentes. Guardar apenas afeto e tipo de referente. Pode abster-se sem descrever a ação. Nenhum exemplo humilhante ou pessoal exigido. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-gratidao-beneficio-e-acao-atribuida",
+      "kind": "indicador",
+      "label": "Gratidão, benefício e ação a que foi atribuído",
+      "definition": "Registro de gratidão em situação na qual a pessoa distingue o que percebeu como benefício e a ação alheia à qual o atribui.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Oferecer três campos categóricos, permitindo dados insuficientes para benefício, atribuição ou afeto separadamente. Vinheta ou ocasião facultativa neutra. Conservar apenas categorias, sem nomes, textos de terceiros ou detalhes identificáveis. Depois de saber da consequência, antes de aprofundar interpretações sobre motivações alheias. Reconhecer ajuda não estabelece gratidão. A atribuição registrada não demonstra causa. Usar vinheta ou episódio neutro, sem nomes, fala ou detalhes de terceiros. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-afeto-declarado-por-atributo-de-personagem",
+      "kind": "indicador",
+      "label": "Admiração declarada por atributo de personagem",
+      "definition": "Relato do afeto de admiração e do tipo de atributo que a própria pessoa percebe em uma personagem original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Pedir categoria afetiva e objeto percebido separadamente. Conservar a opção desconhecida ou referente a um ato. Personagem inteiramente fictícia em situação de baixo risco, descrita por texto autoral com espaço para interpretação. Após entender o cenário, antes de comparar leituras de outras pessoas. Atribuir competência sem afeto ou admirar um ato pode ter outro referente. Guardar categorias, não traços de terceiros. Separar afeto do observador e atributo atribuído. Sem avaliar pessoas reais. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-tedio-declarado-e-impasse-de-compreensao",
+      "kind": "indicador",
+      "label": "Tédio declarado após impasse de compreensão",
+      "definition": "Relato que relaciona tédio e perda percebida de envolvimento a uma questão de conhecimento cujo impasse permanecia aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar presença categórica de impasse, ordem relatada, mudança de relevância e afeto separadamente. Problema intelectual neutro e facultativo. Aceitar que a pessoa indique ausência de impasse mesmo se disser estar entediada. Na pausa após tentativa de entender, antes de novas pistas ou discussão. Repetição de rotina pode entediar sem impasse de compreensão. A ordem declarada deixa a explicação causal em aberto. Um único relato compartilha origem; sem afirmar que o impasse causou a mudança. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-tranquilidade-declarada-durante-a-atividade",
+      "kind": "indicador",
+      "label": "Relaxamento declarado durante uma atividade",
+      "definition": "Relato de sensação de relaxamento que a pessoa situa enquanto faz uma atividade orientada por objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar categoria de afeto e etapa da atividade durante uma pausa breve, mantendo o resultado da tarefa ainda em aberto. Tarefa autoral neutra e facultativa. Guardar apenas etapa, condição e categoria, sem dados fisiológicos. No curso da atividade e antes de conhecer seu desfecho. Alívio na etapa do resultado e relaxamento associado à apreciação de uma obra dizem respeito a outros momentos ou referentes. Separar afeto e leitura fisiológica; o registro não mede ativação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-alivio-declarado-apos-resolucao-favoravel",
+      "kind": "indicador",
+      "label": "Alívio declarado após conhecer desfecho favorável",
+      "definition": "Relato de alívio após uma resolução favorável, comparável à expectativa adversa que a pessoa havia registrado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Separar expectativa anterior, resultado e categoria de afeto. Permitir ausência de expectativa prévia e ausência de alívio. Atividade original e facultativa, com consequência neutra e sem induzir ameaça, penalidade ou resultado fabricado. Na primeira oportunidade depois de conhecer o desfecho e antes de feedback adicional. Contentamento sem expectativa adversa prévia não atende ao recorte. A sequência não identifica a causa do afeto. Guardar expectativa anterior e janela. Não inferir que a mudança produziu o afeto. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-aproximacao-referida-a-vinculo-conhecido",
+      "kind": "indicador",
+      "label": "Aproximação que a pessoa refere a vínculo conhecido",
+      "definition": "Relato facultativo do papel de um vínculo já formado na escolha de se aproximar de uma pessoa em ocasião delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar categorias de ação e de motivo, distinguindo preferência geral por companhia e vínculo prévio específico. Reflexão voluntária sobre episódio neutro ou cena fictícia equivalente. Guardar o tipo de vínculo como categoria ampla. Após delimitar uma oportunidade de aproximação e antes de formular interpretação mais ampla. Estar em grupo não informa seletividade. O relato não tipifica padrão de apego nem identifica terceiros. Sem nome, vínculo sensível ou inferência de padrão de apego. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-resposta-referida-a-interrupcao-de-vinculo",
+      "kind": "indicador",
+      "label": "Resposta declarada à interrupção de um vínculo",
+      "definition": "Registro de que houve interrupção de uma relação previamente estabelecida e de qual resposta é descrita no referente escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Separar vínculo anterior, interrupção e categoria da resposta; permitir que a pessoa classifique uma cena fictícia sem falar de si. Cena original de baixo risco de interrupção leve de contato habitual. Excluir perdas reais, histórias sensíveis e identificação. Na reflexão sobre momento logo após a interrupção apresentada. Cancelamento pontual sem vínculo distingue mudança de oportunidade. A resposta especificada não autoriza inferência de vínculo ou de traço próprio ao analisar personagem. Cena ficcional de baixo risco ou relato genérico facultativo. Não solicitar perda real ou detalhar relações. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-meta-que-orienta-acao-em-andamento",
+      "kind": "indicador",
+      "label": "Meta que orienta uma ação em andamento",
+      "definition": "Resposta que identifica o resultado pretendido como referência durante a execução de uma ação em um caso original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Inserir uma pausa antes do resultado e pedir qual desfecho orientava a execução naquele ponto. Guardar categoria de meta e de ação planejada separadamente. Situação autoral neutra; manter as mesmas possibilidades de objetivo e evitar que a pergunta sugira troca de meta. Durante a ação e antes de esclarecer o resultado, com o momento da pausa indicado. Escolha inicial ou descrição do próximo passo não substituem a representação em curso. Sem observação comparável, ficam indeterminadas manutenção e mudança. Não inferir manutenção ou atualização sem comparação entre ocasiões. Contrastar os vínculos de metas do lote 79. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-estado-de-inicio-ante-sinal-de-interrupcao",
+      "kind": "indicador",
+      "label": "Estado de início da resposta diante de um sinal",
+      "definition": "Registro da ocorrência de resposta preparada mas ainda sem início ou de ação de interface já em curso quando aparece um sinal autoral de parada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Caso simbólico de software com fases indicadas e marca do sinal registrada. Distinguir preparo declarado, início detectado e interrupção declarada ou registrada pela interface. Ambiente visual autoral e voluntário. Nenhum estímulo físico, procedimento sobre reflexos ou estimativa de tempo corporal. Da apresentação do sinal ao encerramento da oportunidade, com eventual interrupção global da sessão separada. Omissão isolada e sinal indisponível não indicam inibição intencional. Tempos de software incluem latência de entrada e tela. Sem estímulo físico ou medição de reflexos reais. Caso de software autoral, com janela, concentração e latência de interface distintas. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-movimento-central-percebido-em-ocasiao",
+      "kind": "indicador",
+      "label": "Capacidade percebida em movimento de região central",
+      "definition": "Relato descritivo de capacidade percebida para um movimento de região central do corpo em uma ocasião de referência já ocorrida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria de movimento, da capacidade percebida e do apoio disponível, com opção de evento ausente. Ocasião cotidiana voluntária já ocorrida. Evitar procedimento corporal, descrição de saúde, intensidade de dor e dados do local. Recordação breve em uma janela declarada, antes de apreciar causas ou limitações gerais. Dificuldade de caminhar não informa movimento de tronco ou pescoço por si. O relato não verifica desempenho, causa ou condição clínica. Ficha candidata, não pedir condição médica, intensidade de dor ou movimento físico na interface. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs83-capacidade-percebida-para-afazer-instrumental",
+      "kind": "indicador",
+      "label": "Capacidade física percebida para afazer instrumental",
+      "definition": "Relato sobre a capacidade percebida para executar um afazer cotidiano especificado, preservando apoio e execução como campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria do afazer, capacidade percebida no contexto, apoio disponível e realização registrada em campos separados. Ocasião cotidiana voluntária, com apoio descrito em categoria genérica e sem informações clínicas ou dados que identifiquem o local. Na revisão de uma ocasião delimitada, antes de generalizar para outros afazeres. Delegar por conveniência não demonstra incapacidade física. A ficha não replica escalas ou procedimentos PROMIS. Sem dados de saúde ou captura de desempenho. Não reproduzir itens PROMIS. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   ],
   "relations": [
@@ -66506,6 +66714,230 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-categoria-de-periodo-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-orientacao-referencia-temporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-categoria-de-ambiente-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-orientacao-referencia-de-lugar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-papel-de-si-e-dos-presentes-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-orientacao-referencia-de-pessoas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-orgulho-declarado-por-atributo-em-situacao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-orgulho-por-atributo-proprio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-vergonha-declarada-referida-a-acao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vergonha-por-acao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-gratidao-beneficio-e-acao-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-gratidao-por-beneficio-atribuido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-afeto-declarado-por-atributo-de-personagem",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-admiracao-por-atributo-alheio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-tedio-declarado-e-impasse-de-compreensao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-tedio-epistemico-apos-impasse",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-tranquilidade-declarada-durante-a-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-relaxamento-durante-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-alivio-declarado-apos-resolucao-favoravel",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-alivio-apos-desfecho-adverso-evitado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-aproximacao-referida-a-vinculo-conhecido",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-afiliacao-seletiva-por-vinculo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-resposta-referida-a-interrupcao-de-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-resposta-a-interrupcao-de-vinculo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-meta-que-orienta-acao-em-andamento",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-representacao-da-meta-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-estado-de-inicio-ante-sinal-de-interrupcao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-inibicao-termino",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-movimento-central-percebido-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-capacidade-percebida-de-movimento-axial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs83-capacidade-percebida-para-afazer-instrumental",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-capacidade-fisica-em-tarefas-instrumentais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "promis-adult-core-domains"
       ]

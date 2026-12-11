@@ -952,6 +952,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referentes-e-condicoes.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1705,6 +1706,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-06", "macro-12", "macro-15", "macro-16", "macro-17",
              "macro-19", "macro-23", "macro-26", "macro-39"},
             {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "pekrun-controle-valor-2024"},
+        )
+
+    def test_situated_observations_distinguish_referents_and_conditions(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-observation-coverage-batch.json",
+            "hio-observaveis-de-referentes-e-condicoes.tsv", 16,
+            {"macro-03", "macro-16", "macro-19", "macro-27", "macro-28", "macro-37", "macro-42", "macro-47"},
+            {"nimh-rdoc-definitions", "oms-cif-checklist-2003",
+             "pekrun-controle-valor-2024", "promis-adult-core-domains"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

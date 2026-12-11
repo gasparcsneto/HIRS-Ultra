@@ -1067,3 +1067,18 @@ coincidiram em 592 comparações. A construção única levou cerca de
 10 ms. A mediana das buscas repetidas passou de 6,72 ms para 0,13 ms
 nesse ensaio. A latência de renderização da interface segue sem
 estimativa dessa medição.
+
+O Atlas 0.83.0 vincula dezesseis primeiros indicadores candidatos
+a características distribuídas por oito macrodomínios. As fichas
+de orientação distinguem o período, o ambiente e os papéis das
+pessoas na ocasião. A função física percebida tem campos separados
+para o movimento ou afazer, apoio e execução. Esses registros
+preservam as categorias de ausência e indeterminação.
+
+As fichas de afeto mantêm o atributo, a ação, o benefício, o
+impasse e a etapa do resultado como referentes próprios. Os
+guias de vínculo social, referência de meta em curso e sinal de
+parada delimitam a ocasião e a resposta disponível. As operações
+são candidatas, com alternativas de recusa e origem compartilhada
+explícitas. O lote mantém a biblioteca de atividades existente.
+[Definições, vínculos e fontes](../catalog/ontology-situated-observation-coverage-batch.json)
