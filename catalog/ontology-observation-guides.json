@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.109.0",
+  "ontology_release": "0.110.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5305,6 +5305,84 @@
       "context": "Registro opcional e sem instrumento, intensidade ou conteúdo sensível. Organizar ocasiões em categorias genéricas consentidas.",
       "window": "Mais de uma ocasião previamente delimitada, marcando referência temporal, sem induzir afeto nem repetir o diário original.",
       "limitation": "A distinção de referentes não constitui uma medida calibrada de regulação ou traço. Marcar dois sinônimos no mesmo episódio, comparar positividade com negatividade ou relatar apenas intensidade não estabelece distinção dentro da valência. Sem inferir traço ou capacidade de regulação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-alteracao-de-fluxo-e-saida-prevista": {
+      "method": "Em diagrama autoral de um fluxo neutro, declarar qual etapa muda, por qual ligação altera a saída e sob qual condição o contraste deixa de valer. Fornecer duas condições de operação fixas para comparar previsões.",
+      "context": "Diagrama fictício neutro com duas condições comparáveis e sem resultados de pessoas ou setor profissional real.",
+      "window": "Antes de revelar resultado ou medida de desempenho do fluxo.",
+      "limitation": "Referente prospectivo e descritivo da análise do fluxo. Nomear falha, medir o resultado já ocorrido ou descrever organograma não estabelece análise da alteração. Nenhuma predição em pessoas. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-medida-de-fluxo-cotejada-com-meta-anterior": {
+      "method": "Diante de desempenho fictício já descrito, selecionar medida coerente com meta explicitada, confrontar valores e justificar ação corretiva se houver discrepância.",
+      "context": "Fluxo fictício com resultado, meta e condição explícitos, sem avaliação ocupacional.",
+      "window": "Após o resultado do fluxo, com meta anterior e critério identificáveis.",
+      "limitation": "Separar observar discrepância de justificar eventual ajuste. Prever um fluxo futuro, declarar impressão geral ou listar medidas sem ligá-las à meta não estabelece avaliação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-instrucao-fornecida-com-checagem-de-entendimento": {
+      "method": "Examinar uma instrução produzida para ensinar operação neutra a alguém; identificar sequência executável e verificação proposta do entendimento do destinatário.",
+      "context": "Material e operação inventados, neutros e sem habilidade profissional aferida.",
+      "window": "Entre situação de ensino e operação posterior, propósito instrucional explícito.",
+      "limitation": "A unidade é uma instrução utilizável na situação, não um resultado de ensino. Conversar sobre conteúdo, mostrar produto acabado ou orientar a si mesmo não estabelece instrução utilizável para outrem. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-pergunta-apos-turno-que-esclarece-ambiguidade": {
+      "method": "Em diálogo neutro autoral, registrar pergunta de esclarecimento que retoma ponto realmente ambíguo da fala e ocorre depois de deixar a fala terminar.",
+      "context": "Vinheta em texto com canal falado ficcional e turnos delimitados, sem gravação.",
+      "window": "Do turno falado à pergunta de seguimento; apenas registro sintetizado da vinheta.",
+      "limitation": "A pergunta deve se referir ao ponto ambíguo, separada da paráfrase. Ouvir e parafrasear sem buscar esclarecimento, ou produzir pergunta sem ligação ao ponto, não demonstra essa operação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-texto-adaptado-a-dois-publicos-com-mesmo-fato": {
+      "method": "Comparar duas mensagens autorais que preservam fato central, mas ajustam instrução, síntese ou terminologia a dois destinatários com requisitos diferentes já declarados.",
+      "context": "Duas mensagens autorais neutras, com públicos genéricos e requisitos conhecidos.",
+      "window": "Produto escrito de uma tarefa neutra, antes de qualquer avaliação externa de desempenho.",
+      "limitation": "Separar adaptação a requisito de simples paráfrase ou troca de aparência. Paráfrases para o mesmo destinatário, troca cosmética ou gênero criativo sem restrição de público não estabelecem adaptação comunicativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-retomada-descrita-da-atividade-apos-obstaculo": {
+      "method": "Codificar registro autoral de retomada efetiva do esforço sobre a mesma atividade após um obstáculo explícito, preservando a ordem e ação já iniciada.",
+      "context": "Vinheta autoral neutra, sem adversidade induzida ou julgamento de pessoa.",
+      "window": "Da tentativa anterior ao obstáculo até a retomada/continuidade possível.",
+      "limitation": "A ação de retomar tem referente diferente de declarar intenção de continuar. Intenção de continuar, mera repetição sem obstáculo, ou mudar meios sem retomar a atividade não demonstram a unidade. Sem conclusão de traço. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-retificacao-de-informacao-propria-com-responsabilidade": {
+      "method": "Identificar na cena original ato de corrigir informação própria e assumir expressamente responsabilidade por erro concreto, sem usar fato ou pessoa real.",
+      "context": "Cena autoral ficcional sem fato de pessoa real, sem julgamento moral ou classificação individual.",
+      "window": "Entre enunciado impreciso e a retificação voluntária no mesmo episódio.",
+      "limitation": "O conjunto de retificação e atribuição explícita distingue correção de terceiros. Escolher franqueza num dilema, corrigir informação de outra pessoa ou pedir desculpa sem assumir o ato não estabelece este referente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-possibilidade-favoravel-e-passo-concreto-descrito": {
+      "method": "Em situação neutra autoral, distinguir resultado favorável ainda possível, expectativa explicitada e passo concretamente tomado para torná-lo possível.",
+      "context": "Cenário autoral neutro, sem solicitar relato de otimismo, medir traço ou induzir afeto.",
+      "window": "Da antecipação do resultado ao passo registrado, antes de conhecer desfecho.",
+      "limitation": "Guardar expectativa e ação como partes de uma mesma ocasião de investigação. Afeto, otimismo genérico e plano sem passo executado não estabelecem a configuração. Sem avaliar esperança da pessoa que lê. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-acao-diante-de-dificuldade-social-neutra-na-vinheta": {
+      "method": "Identificar na vinheta escolha executada diante de dificuldade social leve explicitada e de uma razão valorizada pela própria personagem, sem sugerir confronto ou risco.",
+      "context": "Vinheta inventada sem ações arriscadas, confronto real ou prescrição.",
+      "window": "Primeira ação descrita diante da dificuldade, antes de sucesso ou fracasso.",
+      "limitation": "O referente é a primeira ação descrita na condição, sem inferência de traço. Persistir sem ato inicial descrito, agir sem obstáculo ou impor risco não demonstra o recorte. Sem indução ou premiação de enfrentamento. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-participacao-em-pratica-comunitaria-espiritual-ficcional": {
+      "method": "Identificar participação efetiva em prática comunitária explicitamente referida como religiosa ou espiritual no material fictício, com papel/ação declarados.",
+      "context": "Cena inteiramente fictícia com prática genérica e sem coletar tradição, crença, registro de terceiros ou induzir participação.",
+      "window": "Uma ocasião fictícia, sem nome da tradição ou crença do participante.",
+      "limitation": "Afiliação e possibilidade de acesso ficam separadas da ação descrita. Afiliação, direito de acesso ou concordância com doutrina não estabelecem o ato de participar. Nenhum dado religioso real, inferência de crença ou condução de prática. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-ato-cotidiano-para-proteger-cuidado-proprio-ficcional": {
+      "method": "Identificar episódio ficcional de ação cotidiana protetiva comum com finalidade de cuidado próprio explicitada pela personagem, sem procedimento, recomendação ou informação de saúde pessoal.",
+      "context": "Vinheta autoral com condição e ato em categorias comuns, sem saúde individual, recomendar procedimento ou aferir capacidade.",
+      "window": "Da condição descrita ao ato cotidiano ocorrido, sem intervenção.",
+      "limitation": "A finalidade é explicitada pela personagem. A ficha não infere saúde. Cuidado pontual com parte do corpo, hábito sem finalidade protetiva referida ou acesso ao serviço não estabelece este recorte. Adiar se a definição exigir inferir estado clínico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-tristeza-referida-na-fala-ficcional-sobre-objeto-estetico": {
+      "method": "Em relato inteiramente inventado com obra igualmente autoral, identificar tristeza explicitamente referida ao encontro e distinguir a descrição de sentir-se tocado ou de outras emoções sem pedir avaliação de uma pessoa real.",
+      "context": "Descrição autoral de uma obra inventada sem apresentar estímulo aversivo ou solicitar relato afetivo real.",
+      "window": "Após a cena narrada, no mesmo contato, com possibilidade de coexistência e informação insuficiente.",
+      "limitation": "A evidência é a fala inventada e não uma interpretação da resposta do participante. Choro, conteúdo narrativo triste ou comoção não provam tristeza do observador. Nenhum estímulo para provocar emoção nem rótulo de quem lê. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs110-criterio-regulatorio-ligado-a-postulado-declarado": {
+      "method": "Em duas etapas de material autoral, exigir ligação explícita do critério de escolha de estratégia a uma proposição do quadro explicativo já registrado antes de escolher, com uma alternativa incompatível.",
+      "context": "Material autoral com postulado, critério e alternativa separados. Sem executar a estratégia ou avaliar compreensão da pessoa.",
+      "window": "Da explicitação da teoria à escolha regulatória, antes de executar a estratégia e sem revelar resultado.",
+      "limitation": "A vinculação antecede o resultado e não comprova eficácia. Enumerar estratégia, formalizar teoria sem escolha, ou executar sem aplicar proposição não estabelece a vinculação. Não medir teoria pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

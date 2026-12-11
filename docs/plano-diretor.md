@@ -1023,6 +1023,15 @@ referentes declarados próprios, sem escala. A surpresa e o consumo já
 possuem guias com os campos observáveis pertinentes a este recorte.
 [Lote, definições e fontes](../catalog/ontology-interpretation-and-functional-referents-observables-batch.json)
 
+O Atlas 0.110.0 liga 13 primeiros indicadores a atos ou materiais
+descritos em contextos autorais. A análise de fluxo é prospectiva e
+a avaliação confronta medida já disponível com meta explícita. Os
+exemplos de força e afeto registram ação ou fala de personagem.
+O contraste auditivo aguarda controles independentes. O retorno
+longitudinal a conteúdo exige desenho próprio para conservar a
+distinção entre disposição relatada e ação observada.
+[Lote, definições e fontes](../catalog/ontology-action-and-documentary-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença
