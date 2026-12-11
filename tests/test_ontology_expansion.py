@@ -932,6 +932,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1077,6 +1078,46 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides[indicator]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
             self.assertIn("origem comum", guide["limitation"])
+
+    def test_method_diverse_observables_bind_distinct_targets_without_combining_methods(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-method-diverse-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-metodos-distintos.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        targets = {
+            "hirs63-companhia-escolhida-com-tarefa-equivalente": ("hexaco-faceta-sociabilidade", "hexaco-official-facets", "macro-01"),
+            "hirs63-segmento-inicial-de-fala-discriminado": ("chc21-ga-pc", "mcgrew-chc-codebook-2014", "macro-16"),
+            "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra": ("rdoc-producao-sinais-nao-faciais", "nimh-rdoc-definitions", "macro-25"),
+            "hirs63-anseio-pelo-passado-evocado-na-apreciacao": ("estetica-schindler-nostalgia", "schindler-emocoes-esteticas-2017", "macro-35"),
+        }
+        self.assertEqual(len(batch["nodes"]), len(targets))
+        self.assertEqual(len(batch["relations"]), len(targets))
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(targets, (1, "indicador")))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, source, _) in targets.items()})
+        _, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for indicator, (target, source, macro) in targets.items():
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"], active[indicator]["source_ids"]),
+                             ("indicador", "candidato", [source]))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("compartilhar origem", guide["limitation"])
+        phoneme = "hirs63-segmento-inicial-de-fala-discriminado"
+        self.assertIn("se os segmentos iniciais coincidem", active[phoneme]["definition"])
+        self.assertIn("iguais ou diferentes", guides[phoneme]["method"])
+        self.assertIn("sem contraste fonológico demonstrado", guides[phoneme]["limitation"])
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

@@ -751,3 +751,14 @@ acrescenta um experimento candidato, com o mesmo elemento operacionalizado.
 A execução sintética local verifica o contrato. Generalização, interpretação
 psicométrica e precisão temporal física continuam sem avaliação empírica.
 [Einstein e McDaniel, 1990](https://doi.org/10.1037/0278-7393.16.4.717)
+
+O Atlas 0.63.0 acrescenta quatro indicadores candidatos com métodos distintos
+em personalidade, cognição auditiva, comunicação interpessoal e experiência
+estética. As fichas registram escolha declarada de companhia, discriminação
+descritiva de segmentos iniciais, produção gestual e relato de nostalgia.
+Cada ficha especifica contexto, janela, observação mínima, ausência e
+dependência de origem. Os quatro alvos ganham um indicador direto.
+A oferta de atividades permanece a mesma. A escolha situada, a diferença
+acústica percebida, o gesto emitido e a reação relatada têm interpretações
+próprias e precisam de investigação adicional.
+[HEXACO](https://hexaco.org/scaledescriptions) · [CHC](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)

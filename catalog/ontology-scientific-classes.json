@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.62.0",
+  "ontology_release": "0.63.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1549,6 +1549,10 @@
     "hirs62-passagem-percebida-a-sentido-estetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs62-ter-lugar-percebido-na-convivencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs63-anseio-pelo-passado-evocado-na-apreciacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs63-companhia-escolhida-com-tarefa-equivalente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs63-segmento-inicial-de-fala-discriminado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.62.0",
+  "ontology_release": "0.63.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3625,6 +3625,30 @@
       "context": "O mesmo objeto autoral ou autorizado durante contato voluntário. Registrar em termos gerais a relação percebida, sem pedir reprodução do objeto",
       "window": "Da primeira leitura até o momento declarado de mudança no mesmo episódio. Sem primeira leitura recuperável, manter a transição em aberto",
       "limitation": "Uma interpretação plausível, um sentimento agradável ou uma explicação recebida de outra pessoa não demonstram esclarecimento próprio. Distinguir coexistência, relato retrospectivo, ausência de transição e informação faltante. Declare origem comum para fichas baseadas no mesmo episódio, nota ou artefato. Sem inferir independência entre observações."
+    },
+    "hirs63-companhia-escolhida-com-tarefa-equivalente": {
+      "method": "Escolha aberta em cenário autoral com companhia, realização individual, ausência de preferência e indeterminação",
+      "context": "Comparar duas maneiras de organizar uma tarefa fictícia curta. Igualar objetivo, duração, custo e ajuda disponível, variar a ordem de apresentação e permitir uma justificativa em categoria geral",
+      "window": "Após ler as duas maneiras e antes de revelar comentário, expectativa de outra pessoa ou resultado",
+      "limitation": "Escolha declarada não vira participação observada ou traço. Apoio esperado, privacidade, necessidade de concentração e conveniência podem explicar a opção. Permitir recusa ou ausência de preferência. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    "hirs63-segmento-inicial-de-fala-discriminado": {
+      "method": "Classificação de segmentos iniciais como iguais ou diferentes em pares orais autorais, com audibilidade, ordem e decisão registradas",
+      "context": "Dois segmentos iniciais contrastados em pseudopalavras criadas para o desenho. Mesma língua de referência, locução equivalente e sem pista de grafia. Repetir um par idêntico como controle e alternar a ordem dos contrastes. Não gravar voz de participante ou terceiro",
+      "window": "Na apresentação do par e em uma janela breve declarada, antes de comentários. Se houver repetição solicitada, identificá-la separadamente",
+      "limitation": "Quando a distinção não se mantém na variedade de fala ou o som estiver inaudível, considerar a condição indeterminada. Distinguir condição de audição, familiaridade, timbre, omissão e recusa. Diferença acústica percebida pode ocorrer sem contraste fonológico demonstrado. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra": {
+      "method": "Registro descritivo local de produção gestual numa cena autoral, com intenção e ocorrência documentadas separadamente",
+      "context": "Tarefa fictícia de baixa exposição. A pessoa pode indicar “sua vez” com gesto simples de mão ou deixar sem sinal. Qualquer observação usa registro categórico da própria ação, sem câmera, áudio, nomes ou reação real de outra pessoa",
+      "window": "Do enunciado da intenção ao fim de uma oportunidade declarada de sinalização. Marcar observação contemporânea, relato posterior ou ausência de informação",
+      "limitation": "Intenção, movimento incidental e gesto com finalidade comunicativa não equivalem. Não inferir recebimento, entendimento, expressão facial, proficiência geral ou identidade cultural. Admite recusa e ausência observada. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    "hirs63-anseio-pelo-passado-evocado-na-apreciacao": {
+      "method": "Relato voluntário da própria experiência de apreciação, distinguindo lembrar de sentir anseio pelo passado",
+      "context": "Contato espontâneo com objeto autoral ou autorizado e de baixa exposição. Descrever o aspecto estético e o período apenas em categoria genérica. Não solicitar evento autobiográfico, identidade de outra pessoa ou exemplar protegido",
+      "window": "Durante ou logo após o mesmo contato, antes de conversar sobre a experiência. Marcar recordação posterior ou momento desconhecido",
+      "limitation": "Lembrança, hábito familiar, tristeza e comoção podem coexistir sem anseio pelo passado. Ausência de relato não determina ausência do estado. Permitir ausência, incerteza ou recusa sem justificar. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
     }
   }
 }
