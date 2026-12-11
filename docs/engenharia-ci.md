@@ -112,3 +112,66 @@ jobs em formato próprio para automação. Os logs brutos ficam no
 executor. O supervisor continua exigindo os três jobs para os dois
 eventos e a revisão do SHA atual do PR.
 [Operação e limites do HAES](haes.md)
+
+## Prova dirigida do catálogo embutido no teste Rust
+
+Em uma sequência de testes locais, o Cargo reutilizou um artefato
+que continha o Atlas 0.85.0 após a mudança do catálogo do checkout.
+O caso ocorreu ao compartilhar o diretório de artefatos com um
+snapshot. Os testes de grafo executados dessa forma ficam no histórico.
+As edições 0.86.0, 0.87.0 e 0.88.0 tiveram novas provas em checkout
+descartável, com reconstrução do pacote e comparação dos três arquivos
+embutidos. O teste dirigido passou em cada revisão.
+
+Use a verificação manual quando o diagnóstico depender da edição exata
+do Atlas. O executável deve vir do Cargo em um checkout confiável, com
+diretório de artefatos próprio. O verificador lê os três blobs do SHA
+informado e procura seus bytes completos no arquivo. A prova atesta
+esses conteúdos e registra seus hashes. A origem do executável e o
+resultado do teste exigem as verificações separadas abaixo.
+
+```sh
+set -eu
+workspace=$(git rev-parse --show-toplevel)
+cd -P "$workspace"
+workspace=$PWD
+test -z "$(git status --porcelain)"
+sha=$(git rev-parse HEAD)
+target="$workspace/target"
+test ! -L "$target"
+umask 077
+proof=$(mktemp -d)
+CARGO_TARGET_DIR="$target" cargo test --locked -p hirs-server \
+  --bin hirs-server --no-run --message-format=json > "$proof/cargo.jsonl"
+artifact=$(jq -ser '
+  [.[] | select(.reason=="compiler-artifact" and .target.name=="hirs-server"
+    and .profile.test==true and .executable!=null) | .executable]
+  | if length==1 then .[0] else error("artefato de teste ausente ou ambíguo") end
+' "$proof/cargo.jsonl")
+python3 - "$artifact" "$target" <<'PY'
+from pathlib import Path
+import sys
+artifact, target = map(Path, sys.argv[1:])
+if not artifact.resolve().is_relative_to(target.resolve()):
+    raise SystemExit("Artefato fora do diretório de compilação.")
+PY
+test "$(git rev-parse HEAD)" = "$sha"
+python3 scripts/verify_local_rust_atlas.py --sha "$sha" --binary "$artifact" \
+  > "$proof/antes.json"
+(cd server && "$artifact" \
+  http::tests::atlas_graph_api_resolves_as_of_cut_and_refuses_invalid_windows \
+  --exact) > "$proof/teste.log" 2>&1
+grep -q '^test result: ok\. 1 passed; 0 failed' "$proof/teste.log"
+python3 scripts/verify_local_rust_atlas.py --sha "$sha" --binary "$artifact" \
+  > "$proof/depois.json"
+cmp "$proof/antes.json" "$proof/depois.json"
+test "$(git rev-parse HEAD)" = "$sha"
+test -z "$(git status --porcelain)"
+```
+
+Se houver divergência, descarte o resultado do teste dirigido. Com o
+checkout exclusivo, reconstrua somente o pacote usando
+`CARGO_TARGET_DIR="$target" cargo clean -p hirs-server` e repita a prova.
+Guarde o JSON, o log e o SHA no registro local. Essa verificação cobre
+o catálogo, a classificação e os guias de observação daquele
+executável. O preflight e os eventos de CI mantêm suas verificações.
