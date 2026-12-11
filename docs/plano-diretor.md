@@ -1111,3 +1111,21 @@ depois do resultado. A recusa, a informação insuficiente e a
 ausência de estímulo ou de observação têm tratamentos próprios.
 Registros obtidos no mesmo cenário podem compartilhar origem.
 [Lote, definições e fontes do Atlas](../catalog/ontology-perception-appraisal-observables-batch.json)
+
+O Atlas 0.86.0 acrescenta dez características em três macrodomínios.
+No plano contingente, perceber a ocasião, dedicar-lhe atenção sob
+concorrência e recordar a ocasião escolhida são recortes distintos.
+A ação disparada pelo encontro de uma pista mantém o conceito
+existente de memória prospectiva.
+[Gollwitzer, 1999, pp. 494–495](https://doi.org/10.1037/0003-066X.54.7.493)
+
+Na corruminação, retomada, especulação conjunta e foco afetivo
+podem coexistir na mesma conversa. A fonte primária estudou
+participantes jovens. A ficha mantém em aberto a generalização
+para adultos. [Rose, 2002, resumo](https://doi.org/10.1111/1467-8624.00509)
+
+Em aprendizagem, a previsão de compreensão e a ordem planejada
+de estratégias são prospectivas. A apreciação do resultado e a
+do processo de regulação são retrospectivas. O lote conserva as
+observações e atividades nas versões anteriores.
+[Schraw e Moshman, 1995, pp. 354–355](https://doi.org/10.1007/BF02212307)

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.85.0",
+  "release": "0.86.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -30592,6 +30592,150 @@
         "pekrun-controle-valor-2024"
       ],
       "operationalization": "Separar ocorrência apresentada, a quem a consequência é atribuída e a categoria afetiva relatada ou selecionada. Permitir múltiplas atribuições e ausência de afeto. Cenário autoral fictício de baixo risco. A pessoa pode classificar o referente sem relatar evento real ou identificar outro indivíduo. Após conhecer a consequência e antes de explicar causas ou intenções. Desagrado com a pessoa inteira e irritação sem atribuição têm referentes diferentes. A atribuição fica registrada como interpretação situada. Sem pessoas reais, dados sensíveis ou tarefa que provoque adversidade pessoal. Atribuição não estabelece fato ou causalidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "gollwitzer-mecanismos-candidatos-sinal-acao",
+      "kind": "subdominio",
+      "label": "Processos propostos para uma ocasião vinculada à ação",
+      "definition": "Agrupamento de processos postulados em planos contingentes que dizem respeito a encontrar, atender ou recuperar a ocasião previamente vinculada a uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "rose-componentes-conversacionais-da-corruminacao",
+      "kind": "subdominio",
+      "label": "Componentes conversacionais da corruminação",
+      "definition": "Agrupamento curatorial de aspectos de uma conversa compartilhada sobre dificuldades, definido por retomada, especulação e foco afetivo recorrente. Os aspectos podem coexistir na mesma conversa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "id": "gollwitzer-perceber-ocasiao-definida",
+      "kind": "faceta",
+      "label": "Percepção de ocasião prevista no plano",
+      "definition": "Reconhecimento da ocorrência de uma ocasião que a pessoa havia escolhido como condição para começar uma ação. Diz respeito ao encontro com a ocasião, após a formulação do plano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-atender-ocasiao-sob-concorrencia",
+      "kind": "faceta",
+      "label": "Atenção à ocasião planejada sob demanda concorrente",
+      "definition": "Direcionamento da atenção à ocasião vinculada ao plano enquanto há demanda concorrente, separando o encontro com a ocasião e o foco a ela dedicado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-recordar-ocasiao-combinada",
+      "kind": "faceta",
+      "label": "Recordação de ocasião escolhida no plano",
+      "definition": "Recuperação da informação sobre a ocasião previamente selecionada como condição para agir. O objeto recordado é a ocasião escolhida, em vez da ação selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "rose-retomar-dificuldade-ja-discutida",
+      "kind": "faceta",
+      "label": "Retomada de dificuldade discutida em conversa",
+      "definition": "Voltar a uma dificuldade que os interlocutores já discutiram na conversa compartilhada, podendo retomar aspectos tratados em momento anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "id": "rose-especular-sobre-dificuldade-na-conversa",
+      "kind": "faceta",
+      "label": "Especulação conjunta sobre uma dificuldade",
+      "definition": "Examinar hipóteses incertas na conversa entre interlocutores a respeito de uma dificuldade, de seus significados ou de possíveis desdobramentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "id": "rose-concentrar-conversa-no-afeto-desagradavel",
+      "kind": "faceta",
+      "label": "Foco conversacional recorrente em afeto desagradável",
+      "definition": "Tendência de uma conversa sobre dificuldade a manter ou retomar como assunto experiências afetivas desagradáveis mencionadas pelos interlocutores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "id": "schraw-prever-compreensao-antes-da-leitura",
+      "kind": "faceta",
+      "label": "Previsão da própria compreensão antes de ler",
+      "definition": "Estimativa que a pessoa faz antes de ler a respeito de quanto ou do que espera compreender em um texto específico que ainda vai examinar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-sequenciar-estrategias-antes-da-tarefa",
+      "kind": "faceta",
+      "label": "Ordem planejada de estratégias de aprendizagem",
+      "definition": "Definição antecipada da ordem em que a pessoa pretende usar estratégias cognitivas distintas numa atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-apreciar-produto-aprendido",
+      "kind": "faceta",
+      "label": "Avaliação retrospectiva do que se aprendeu",
+      "definition": "Apreciação que a pessoa faz após a atividade sobre o resultado de sua aprendizagem, como a compreensão que alcançou ou as conclusões que consegue formular.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-apreciar-processo-de-regulacao-usado",
+      "kind": "faceta",
+      "label": "Avaliação retrospectiva da regulação usada",
+      "definition": "Apreciação que a pessoa faz após a atividade sobre o processo de regulação que empregou para aprender, com atenção às decisões ou estratégias que usou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
     }
   ],
   "relations": [
@@ -67684,6 +67828,174 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-mecanismos-candidatos-sinal-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-componentes-conversacionais-da-corruminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-corruminacao-relatada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-perceber-ocasiao-definida",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-mecanismos-candidatos-sinal-acao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-atender-ocasiao-sob-concorrencia",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-mecanismos-candidatos-sinal-acao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-recordar-ocasiao-combinada",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-mecanismos-candidatos-sinal-acao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-retomar-dificuldade-ja-discutida",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-componentes-conversacionais-da-corruminacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-especular-sobre-dificuldade-na-conversa",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-componentes-conversacionais-da-corruminacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "rose-concentrar-conversa-no-afeto-desagradavel",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-componentes-conversacionais-da-corruminacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-prever-compreensao-antes-da-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-sequenciar-estrategias-antes-da-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-apreciar-produto-aprendido",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-apreciar-processo-de-regulacao-usado",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
       ]
     }
   ],

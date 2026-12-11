@@ -955,6 +955,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referentes-e-condicoes.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-e-processos-da-criatividade.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-percepcao-e-avaliacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1860,6 +1861,38 @@ class OntologyExpansionTest(unittest.TestCase):
         for key in set(added) - {competence}:
             self.assertEqual(added[key]["source_ids"], ["amabile-criatividade-componentes-2012"])
         self.assertTrue(all(node["status"] == "candidato" for node in added.values()))
+
+    def test_situated_regulation_preserves_distinct_conversational_and_cognitive_objects(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-situated-regulation-processes-batch.json", "hio-processos-de-regulacao-situada.tsv",
+        )
+        group_signal = "gollwitzer-mecanismos-candidatos-sinal-acao"
+        group_dialogue = "rose-componentes-conversacionais-da-corruminacao"
+        self.assertEqual(parents[group_signal], {"gollwitzer-planejamento-contingente"})
+        self.assertEqual(parents[group_dialogue], {"rose-corruminacao-relatada"})
+        expected = {
+            group_signal: ("faceta", {
+                "gollwitzer-perceber-ocasiao-definida", "gollwitzer-atender-ocasiao-sob-concorrencia",
+                "gollwitzer-recordar-ocasiao-combinada",
+            }),
+            group_dialogue: ("comportamento", {
+                "rose-retomar-dificuldade-ja-discutida", "rose-especular-sobre-dificuldade-na-conversa",
+                "rose-concentrar-conversa-no-afeto-desagradavel",
+            }),
+            "schraw-moshman-regulacao-planejamento": ("faceta", {
+                "schraw-prever-compreensao-antes-da-leitura", "schraw-sequenciar-estrategias-antes-da-tarefa",
+            }),
+            "schraw-moshman-regulacao-avaliacao": ("faceta", {
+                "schraw-apreciar-produto-aprendido", "schraw-apreciar-processo-de-regulacao-usado",
+            }),
+        }
+        self.assertEqual(set(added), {group_signal, group_dialogue} | set().union(*(ids for _, ids in expected.values())))
+        for parent, (science_class, children) in expected.items():
+            for key in children:
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(class_overrides[key], (1, science_class))
+                self.assertEqual(added[key]["status"], "candidato")
+        self.assertNotIn("gollwitzer-iniciar-resposta-ao-encontrar-sinal", added)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
