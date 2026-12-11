@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.84.0",
+  "release": "0.85.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -30384,6 +30384,214 @@
       "source_ids": [
         "pekrun-controle-valor-2024"
       ]
+    },
+    {
+      "id": "hirs85-respostas-elegiveis-em-bloco-autoavancado",
+      "kind": "indicador",
+      "label": "Respostas elegíveis em bloco autoavançado",
+      "definition": "Quantidade de respostas apresentadas, corretas e omitidas numa janela comum de um bloco autoavançado com regra simples.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Após verificar compreensão separadamente, apresentar unidades autorais de classificação sob regra constante. Avançar cada unidade depois de resposta ou salto indicado. Contexto de exercício original, sem cálculo, comparação pareada ou alvo visual raro. Guardar versão, regra, intervalo e condição do dispositivo. Do início do bloco ao término da janela comum ou interrupção, distinguindo unidade exposta de unidade ainda indisponível. Tempos de interface, familiaridade e prática limitam comparações. Unidade não apresentada não conta como omissão. Regra autoral simples e estável, controle de compreensão, tempo de interface e efeito de prática. Não estimar velocidade latente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-marcas-de-mudanca-na-leitura-de-figura-estavel",
+      "kind": "indicador",
+      "label": "Mudanças declaradas na leitura de figura estável",
+      "definition": "Marcas voluntárias de transições entre interpretações de um mesmo desenho autoral que permanece visualmente estável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Apresentar desenho ambíguo original previamente verificado quanto a estabilidade. Permitir nomear leituras ou marcar uma mudança percebida por iniciativa própria. Condição de dispositivo e versão do material declaradas; nenhuma instrução para alternar respostas. Incluir alternativa de leitura indefinida. Durante janela comum com estímulo imóvel, separando período efetivamente observado de intervalo interrompido. Marcas de interface são relatos, não confirmação fisiológica. Mudança no material ou de regra tem outro referente. Somente método candidato. Conservar imóvel, mesmo dispositivo e janela, marcar ausência de alternância, indeterminação e interrupção. Sem fenômeno inferido por cliques. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-diferenca-acustica-com-fala-constante",
+      "kind": "indicador",
+      "label": "Diferença acústica percebida em fala de conteúdo constante",
+      "definition": "Resposta de igualdade ou diferença a pares que conservam os segmentos da fala e variam uma pista acústica por vez.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Pares autorais com mesma locução ou locução equivalente e contraste prévio definido de altura ou timbre. Conferir audibilidade em apresentação separada antes de interpretar respostas. Só realizar em desenho autorizado, com som compreensível para a pessoa, volume confortável, consentimento e documentação do dispositivo. Nenhuma gravação da voz da pessoa. Após as duas apresentações, dentro da janela do par, antes de qualquer retorno sobre a escolha. Discriminar fonemas e reconhecer palavras sob ruído exigem outros contrastes. Se o som não estiver audível, registrar insuficiência. A tarefa não avalia audição ou função auditiva geral. Planejar estímulos originais e demonstração prévia de audibilidade, intensidade e conteúdo comparáveis. Sem usar voz do participante ou implementar áudio neste lote. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-padrao-tonal-com-uma-alteracao",
+      "kind": "indicador",
+      "label": "Diferença percebida em padrão tonal com contraste único",
+      "definition": "Julgamento de igualdade ou diferença entre padrões tonais autorais que podem variar em um único aspecto explícito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Cotejo pareado com pulso e nível nominal iguais; manipular apenas a ordem relativa de duas alturas. Separar verificação de audibilidade da condição comparativa. Somente em desenho autorizado, com estímulos autorais de som confortável e dosagem igual entre pares. Oferecer interrupção. Guardar condição e dispositivo em categoria genérica. Após o segundo padrão, antes de revelar se houve alteração. Reconhecer pulso, memorizar sequência extensa e apreciar música são operações diferentes. Compatibilidade do dispositivo e atenção à sequência limitam a interpretação. Exigir comprovação futura de audibilidade e controle perceptivo. Não atribuir formação musical, capacidade latente ou falta de audição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-reacao-declarada-a-retorno-previsto-ausente",
+      "kind": "indicador",
+      "label": "Reação declarada diante de retorno previsto e ausente",
+      "definition": "Relato de categoria de reação quando retorno simbólico esperado após uma ação original aparece como ausente na situação descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar caso explicitamente ficcional com possibilidade de retorno presente ou ausente. Separar expectativa registrada e reação atribuída pela própria pessoa à situação descrita. Caso neutro e facultativo com ações e desfechos descritos; sem suprimir benefício prometido, pressão externa ou valor material. Primeira oportunidade após conhecer a condição de retorno, antes de outro cenário. A diferença numérica entre previsão e retorno tem outro propósito. Se a expectativa inicial não estiver registrada, a condição prevista permanece indeterminada. Somente cenário voluntário neutro, sinal e expectativa registrados, comparação com retorno efetivamente entregue. Nenhuma perda real, pressão ou indução de sofrimento. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-detalhe-de-episodio-recuperado-sob-pergunta",
+      "kind": "indicador",
+      "label": "Detalhe de episódio recuperado sob pergunta contextual",
+      "definition": "Produção de detalhe situado de episódio autoral previamente apresentado, diante de indicação que situa a pergunta sem expor o conteúdo solicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Apresentar episódio curto original. Depois de intervalo explícito, pedir detalhe de uma das cenas por referência ao local ou circunstância descritos sem oferecer alternativas. Incluir mais de uma cena com detalhes diferentes, sem pares memorizados isolados e sem narrativas autobiográficas. Guardar categoria de resposta esperada, incompatível, não recordada ou recusada. Antes de reapresentar o episódio ou dar devolutiva; guardar versão do material e intervalo apresentado. Reconhecer resposta exposta e completar par aprendido têm outros referentes. A tarefa deixa acesso generalizado à memória e consolidação indeterminados. Cenário sintético com material autoral. Oferecer diferença entre pista categórica e resposta exposta. Não inferir consolidação ou recuperar fatos pessoais. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-sequencia-mental-relatada-em-ocasioes",
+      "kind": "indicador",
+      "label": "Sequência mental relatada em ocasiões comparáveis",
+      "definition": "Relato categórico de passos mentais semelhantes em mais de uma oportunidade de uma rotina delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar qual pista foi observada, passos e ordem descritos, e se a pessoa afirma precisar deliberar naquele momento. Separar comparação entre ocasiões. Relato voluntário de rotina cotidiana neutra. Guardar categorias de passos em vez de conteúdos privados e omitir identificação do local ou de pessoas. Logo após cada ocasião de referência, ou ao comparar lembranças com horizonte explicitado. Uma pista isolada ou hábito motor não demonstra repetição de sequência mental. A regularidade relatada não demonstra automatismo. Categorias autorrelatadas, sem inferir automatismo ou memórias privadas. Manter comparação de ocasiões, sequência incompleta e método compartilhado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-contraste-tatil-relatado-de-superficies",
+      "kind": "indicador",
+      "label": "Contraste tátil relatado no contato com superfícies",
+      "definition": "Relato de diferença de textura percebida pelo toque entre superfícies comuns em episódio espontâneo, já ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar categorias de textura e se a pessoa atribui a diferença ao toque, mantendo aparência, preferência e ausência de contato em campos distintos. Recordação breve e facultativa de situação cotidiana inócua, sem pedir novo contato, fornecer estímulo externo ou solicitar dados de saúde. Após delimitar uma ocasião em que houve contato espontâneo com as superfícies. Aparência e gosto não estabelecem percepção pelo toque. O relato não testa integridade sensorial nem sensibilidade clínica. Categorias genéricas e facultativas. Sem procedimento físico, estímulo doloroso ou relato de sensibilidade clínica. Não testar integridade sensorial. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-valor-referido-ao-proprio-fazer",
+      "kind": "indicador",
+      "label": "Valor atribuído ao próprio fazer",
+      "definition": "Registro de se a pessoa valoriza uma atividade pela experiência de realizá-la, mesmo com retorno posterior constante no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Solicitar categoria de razão e categoria de valor atribuído ao fazer em dois cenários autorais com a mesma consequência descrita. Caso neutro de atividade breve, sem pagamento, comparação social ou exigência de contato externo. Permitir razão mista ou indeterminada. Após considerar o que seria fazer a atividade e antes de escolher executá-la. Atrair-se por uma consequência posterior tem outro objeto. A razão declarada não estabelece uma disposição geral. Não inferir motivação intrínseca como traço. Preservar alternativas e registro facultativo da razão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-valor-do-fazer-devido-a-consequencia",
+      "kind": "indicador",
+      "label": "Valor do fazer associado a uma consequência",
+      "definition": "Registro separado de consequência esperada da atividade e de quanto essa consequência contribui qualitativamente para a pessoa valorizar o fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Pedir categoria de consequência, expectativa qualitativa de ocorrência e valência da razão de valor como campos distintos. Cenário autoral facultativo com finalidade neutra, atividade delimitada e opção de motivo exclusivamente ligado à própria experiência. Depois de considerar a atividade e sua consequência possível, antes da decisão ou do desfecho. Prever consequência sem lhe atribuir valor não atende ao recorte. O campo não demonstra resultado futuro ou relação causal. Distinguir valor de atividade, valor de resultado e efeito posterior, com evento de observação e recusa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-desfecho-explicado-por-intencao-retrospectiva",
+      "kind": "indicador",
+      "label": "Intenção própria citada ao explicar desfecho conhecido",
+      "definition": "Relato retrospectivo de que a pessoa atribui o ocorrido à intenção que afirma ter tido anteriormente na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar a categoria do evento conhecido, da intenção lembrada e da atribuição declarada. Permitir participação de outras razões. Caso cotidiano neutro e facultativo, com categorias sem detalhes pessoais. A intenção lembrada pode ser indeterminada. Após conhecer o desfecho, antes de interpretar o relato como confirmação de causa. Planejar ação futura ou declarar autoria de movimento tem outro objeto. A intenção lembrada pode divergir do que foi declarado antes. Usar evento neutro, guardar categorias e permitir explicação mista, ausente ou indeterminada. Sem inferência causal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-alegria-declarada-por-exito-ainda-futuro",
+      "kind": "indicador",
+      "label": "Alegria declarada por êxito ainda futuro",
+      "definition": "Relato de alegria que tem como referente a possibilidade de um resultado favorável de realização que ainda não foi conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar separadamente se há desfecho antecipado, qual categoria de afeto é declarada e se o desfecho foi conhecido. Atividade neutra e voluntária com critério definido, sem induzir estado afetivo e com possibilidade de marcar ausência de alegria. Antes de receber o resultado ou qualquer feedback que o revele. Previsão de êxito e alegria pelo resultado conhecido não designam a mesma experiência. A expectativa pode permanecer incerta. Atividade voluntária e neutra, sem manipulação para induzir afeto. Campo de resultado desconhecido não é escore ou omissão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-contentamento-apos-criterio-atingido",
+      "kind": "indicador",
+      "label": "Contentamento declarado após desfecho de êxito conhecido",
+      "definition": "Relato de contentamento após conhecer que a ação da própria pessoa atingiu critério anteriormente explicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar critério, resultado apresentado, categoria de estado declarada e intervalo até a resposta, sem derivar afeto do resultado. Tarefa autoral neutra e facultativa com critério conhecido, sem ranking ou devolutiva de capacidade geral. Depois de revelar o resultado favorável, distinguindo o momento anterior de expectativa. Êxito pode coexistir com indiferença, orgulho ou outras emoções. A reação a ver um estímulo de interesse, sem desfecho de uma tarefa, pertence a outro recorte. Não usar tempo de software como medida de atividade fisiológica. Separar desfecho e afeto reportados na mesma ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-decepcao-declarada-apos-desfecho-conhecido",
+      "kind": "indicador",
+      "label": "Decepção declarada ao conhecer desfecho abaixo da expectativa",
+      "definition": "Relato de decepção depois de comparar desfecho conhecido com a expectativa registrada antes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar separadamente expectativa, ocorrência e categoria de experiência declarada; permitir registrar ausência de decepção ou ausência de expectativa anterior. Tarefa autoral facultativa de consequência neutra, sem criar falha artificial, punir ou pedir experiências sensíveis. Após conhecer o desfecho e antes de avaliar retroativamente a própria capacidade. Frustração durante a tarefa, desânimo futuro e resultado abaixo da expectativa não bastam para reconhecer decepção. O registro não estabelece diagnóstico. Sem induzir insucesso, vergonha ou penalidade. Distinguir evento conhecido, expectativa e afeto. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-satisfacao-consigo-referida-a-situacao-social",
+      "kind": "indicador",
+      "label": "Satisfação consigo em situação de referência social",
+      "definition": "Relato de satisfação em que o referente é a própria pessoa em uma situação social, com a categoria do objeto mantida separada do resultado da ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar categoria de afeto e se o referente foi o próprio indivíduo, uma ação particular, um atributo ou o resultado. Deixar objeto indeterminado onde faltar indicação. Reflexão genérica facultativa ou exemplo fictício, sem pedir condições sensíveis ou identificação de terceiros. Depois de delimitar a situação de referência e antes de propor interpretação geral. Estar satisfeito com uma nota ou com participar de um grupo não estabelece satisfação consigo. Guardar apenas categorias facultativas. Cenário ficcional neutro ou relato genérico voluntário sem atributos identificáveis, sem pressão para autorrevelação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs85-raiva-e-consequencia-atribuida-em-vinheta",
+      "kind": "indicador",
+      "label": "Raiva em relação a consequência atribuída em vinheta",
+      "definition": "Relato de categoria de afeto diante de cenário fictício com consequência adversa e ação alheia à qual essa consequência é atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Separar ocorrência apresentada, a quem a consequência é atribuída e a categoria afetiva relatada ou selecionada. Permitir múltiplas atribuições e ausência de afeto. Cenário autoral fictício de baixo risco. A pessoa pode classificar o referente sem relatar evento real ou identificar outro indivíduo. Após conhecer a consequência e antes de explicar causas ou intenções. Desagrado com a pessoa inteira e irritação sem atribuição têm referentes diferentes. A atribuição fica registrada como interpretação situada. Sem pessoas reais, dados sensíveis ou tarefa que provoque adversidade pessoal. Atribuição não estabelece fato ou causalidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   ],
   "relations": [
@@ -67250,6 +67458,230 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-respostas-elegiveis-em-bloco-autoavancado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gs-r9",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-marcas-de-mudanca-na-leitura-de-figura-estavel",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-pn",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-diferenca-acustica-com-fala-constante",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-us",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-padrao-tonal-com-uma-alteracao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-u1-u9",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-reacao-declarada-a-retorno-previsto-ausente",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-detalhe-de-episodio-recuperado-sob-pergunta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recuperacao-declarativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-sequencia-mental-relatada-em-ocasioes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-sequencia-cognitiva-habitual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-contraste-tatil-relatado-de-superficies",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-somatossensorial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-valor-referido-ao-proprio-fazer",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-intrinseco-da-atividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-valor-do-fazer-devido-a-consequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-instrumental-da-atividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-desfecho-explicado-por-intencao-retrospectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atribuicao-retrospectiva-a-propria-intencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-alegria-declarada-por-exito-ainda-futuro",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-alegria-antecipada-de-exito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-contentamento-apos-criterio-atingido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-contentamento-apos-exito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-decepcao-declarada-apos-desfecho-conhecido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-decepcao-apos-desfecho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-satisfacao-consigo-referida-a-situacao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-satisfacao-consigo-em-criterio-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs85-raiva-e-consequencia-atribuida-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-raiva-por-consequencia-atribuida-a-outro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "pekrun-controle-valor-2024"
       ]

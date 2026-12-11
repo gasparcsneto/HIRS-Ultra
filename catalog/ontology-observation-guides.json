@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.84.0",
+  "ontology_release": "0.85.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4069,6 +4069,102 @@
       "context": "Ocasião cotidiana voluntária, com apoio descrito em categoria genérica e sem informações clínicas ou dados que identifiquem o local.",
       "window": "Na revisão de uma ocasião delimitada, antes de generalizar para outros afazeres.",
       "limitation": "Delegar por conveniência não demonstra incapacidade física. A ficha não replica escalas ou procedimentos PROMIS. Sem dados de saúde ou captura de desempenho. Não reproduzir itens PROMIS. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-respostas-elegiveis-em-bloco-autoavancado": {
+      "method": "Após verificar compreensão separadamente, apresentar unidades autorais de classificação sob regra constante. Avançar cada unidade depois de resposta ou salto indicado.",
+      "context": "Contexto de exercício original, sem cálculo, comparação pareada ou alvo visual raro. Guardar versão, regra, intervalo e condição do dispositivo.",
+      "window": "Do início do bloco ao término da janela comum ou interrupção, distinguindo unidade exposta de unidade ainda indisponível.",
+      "limitation": "Tempos de interface, familiaridade e prática limitam comparações. Unidade não apresentada não conta como omissão. Regra autoral simples e estável, controle de compreensão, tempo de interface e efeito de prática. Não estimar velocidade latente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-marcas-de-mudanca-na-leitura-de-figura-estavel": {
+      "method": "Apresentar desenho ambíguo original previamente verificado quanto a estabilidade. Permitir nomear leituras ou marcar uma mudança percebida por iniciativa própria.",
+      "context": "Condição de dispositivo e versão do material declaradas; nenhuma instrução para alternar respostas. Incluir alternativa de leitura indefinida.",
+      "window": "Durante janela comum com estímulo imóvel, separando período efetivamente observado de intervalo interrompido.",
+      "limitation": "Marcas de interface são relatos, não confirmação fisiológica. Mudança no material ou de regra tem outro referente. Somente método candidato. Conservar imóvel, mesmo dispositivo e janela, marcar ausência de alternância, indeterminação e interrupção. Sem fenômeno inferido por cliques. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-diferenca-acustica-com-fala-constante": {
+      "method": "Pares autorais com mesma locução ou locução equivalente e contraste prévio definido de altura ou timbre. Conferir audibilidade em apresentação separada antes de interpretar respostas.",
+      "context": "Só realizar em desenho autorizado, com som compreensível para a pessoa, volume confortável, consentimento e documentação do dispositivo. Nenhuma gravação da voz da pessoa.",
+      "window": "Após as duas apresentações, dentro da janela do par, antes de qualquer retorno sobre a escolha.",
+      "limitation": "Discriminar fonemas e reconhecer palavras sob ruído exigem outros contrastes. Se o som não estiver audível, registrar insuficiência. A tarefa não avalia audição ou função auditiva geral. Planejar estímulos originais e demonstração prévia de audibilidade, intensidade e conteúdo comparáveis. Sem usar voz do participante ou implementar áudio neste lote. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-padrao-tonal-com-uma-alteracao": {
+      "method": "Cotejo pareado com pulso e nível nominal iguais; manipular apenas a ordem relativa de duas alturas. Separar verificação de audibilidade da condição comparativa.",
+      "context": "Somente em desenho autorizado, com estímulos autorais de som confortável e dosagem igual entre pares. Oferecer interrupção. Guardar condição e dispositivo em categoria genérica.",
+      "window": "Após o segundo padrão, antes de revelar se houve alteração.",
+      "limitation": "Reconhecer pulso, memorizar sequência extensa e apreciar música são operações diferentes. Compatibilidade do dispositivo e atenção à sequência limitam a interpretação. Exigir comprovação futura de audibilidade e controle perceptivo. Não atribuir formação musical, capacidade latente ou falta de audição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-reacao-declarada-a-retorno-previsto-ausente": {
+      "method": "Usar caso explicitamente ficcional com possibilidade de retorno presente ou ausente. Separar expectativa registrada e reação atribuída pela própria pessoa à situação descrita.",
+      "context": "Caso neutro e facultativo com ações e desfechos descritos; sem suprimir benefício prometido, pressão externa ou valor material.",
+      "window": "Primeira oportunidade após conhecer a condição de retorno, antes de outro cenário.",
+      "limitation": "A diferença numérica entre previsão e retorno tem outro propósito. Se a expectativa inicial não estiver registrada, a condição prevista permanece indeterminada. Somente cenário voluntário neutro, sinal e expectativa registrados, comparação com retorno efetivamente entregue. Nenhuma perda real, pressão ou indução de sofrimento. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-detalhe-de-episodio-recuperado-sob-pergunta": {
+      "method": "Apresentar episódio curto original. Depois de intervalo explícito, pedir detalhe de uma das cenas por referência ao local ou circunstância descritos sem oferecer alternativas.",
+      "context": "Incluir mais de uma cena com detalhes diferentes, sem pares memorizados isolados e sem narrativas autobiográficas. Guardar categoria de resposta esperada, incompatível, não recordada ou recusada.",
+      "window": "Antes de reapresentar o episódio ou dar devolutiva; guardar versão do material e intervalo apresentado.",
+      "limitation": "Reconhecer resposta exposta e completar par aprendido têm outros referentes. A tarefa deixa acesso generalizado à memória e consolidação indeterminados. Cenário sintético com material autoral. Oferecer diferença entre pista categórica e resposta exposta. Não inferir consolidação ou recuperar fatos pessoais. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-sequencia-mental-relatada-em-ocasioes": {
+      "method": "Guardar qual pista foi observada, passos e ordem descritos, e se a pessoa afirma precisar deliberar naquele momento. Separar comparação entre ocasiões.",
+      "context": "Relato voluntário de rotina cotidiana neutra. Guardar categorias de passos em vez de conteúdos privados e omitir identificação do local ou de pessoas.",
+      "window": "Logo após cada ocasião de referência, ou ao comparar lembranças com horizonte explicitado.",
+      "limitation": "Uma pista isolada ou hábito motor não demonstra repetição de sequência mental. A regularidade relatada não demonstra automatismo. Categorias autorrelatadas, sem inferir automatismo ou memórias privadas. Manter comparação de ocasiões, sequência incompleta e método compartilhado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-contraste-tatil-relatado-de-superficies": {
+      "method": "Registrar categorias de textura e se a pessoa atribui a diferença ao toque, mantendo aparência, preferência e ausência de contato em campos distintos.",
+      "context": "Recordação breve e facultativa de situação cotidiana inócua, sem pedir novo contato, fornecer estímulo externo ou solicitar dados de saúde.",
+      "window": "Após delimitar uma ocasião em que houve contato espontâneo com as superfícies.",
+      "limitation": "Aparência e gosto não estabelecem percepção pelo toque. O relato não testa integridade sensorial nem sensibilidade clínica. Categorias genéricas e facultativas. Sem procedimento físico, estímulo doloroso ou relato de sensibilidade clínica. Não testar integridade sensorial. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-valor-referido-ao-proprio-fazer": {
+      "method": "Solicitar categoria de razão e categoria de valor atribuído ao fazer em dois cenários autorais com a mesma consequência descrita.",
+      "context": "Caso neutro de atividade breve, sem pagamento, comparação social ou exigência de contato externo. Permitir razão mista ou indeterminada.",
+      "window": "Após considerar o que seria fazer a atividade e antes de escolher executá-la.",
+      "limitation": "Atrair-se por uma consequência posterior tem outro objeto. A razão declarada não estabelece uma disposição geral. Não inferir motivação intrínseca como traço. Preservar alternativas e registro facultativo da razão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-valor-do-fazer-devido-a-consequencia": {
+      "method": "Pedir categoria de consequência, expectativa qualitativa de ocorrência e valência da razão de valor como campos distintos.",
+      "context": "Cenário autoral facultativo com finalidade neutra, atividade delimitada e opção de motivo exclusivamente ligado à própria experiência.",
+      "window": "Depois de considerar a atividade e sua consequência possível, antes da decisão ou do desfecho.",
+      "limitation": "Prever consequência sem lhe atribuir valor não atende ao recorte. O campo não demonstra resultado futuro ou relação causal. Distinguir valor de atividade, valor de resultado e efeito posterior, com evento de observação e recusa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-desfecho-explicado-por-intencao-retrospectiva": {
+      "method": "Guardar a categoria do evento conhecido, da intenção lembrada e da atribuição declarada. Permitir participação de outras razões.",
+      "context": "Caso cotidiano neutro e facultativo, com categorias sem detalhes pessoais. A intenção lembrada pode ser indeterminada.",
+      "window": "Após conhecer o desfecho, antes de interpretar o relato como confirmação de causa.",
+      "limitation": "Planejar ação futura ou declarar autoria de movimento tem outro objeto. A intenção lembrada pode divergir do que foi declarado antes. Usar evento neutro, guardar categorias e permitir explicação mista, ausente ou indeterminada. Sem inferência causal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-alegria-declarada-por-exito-ainda-futuro": {
+      "method": "Registrar separadamente se há desfecho antecipado, qual categoria de afeto é declarada e se o desfecho foi conhecido.",
+      "context": "Atividade neutra e voluntária com critério definido, sem induzir estado afetivo e com possibilidade de marcar ausência de alegria.",
+      "window": "Antes de receber o resultado ou qualquer feedback que o revele.",
+      "limitation": "Previsão de êxito e alegria pelo resultado conhecido não designam a mesma experiência. A expectativa pode permanecer incerta. Atividade voluntária e neutra, sem manipulação para induzir afeto. Campo de resultado desconhecido não é escore ou omissão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-contentamento-apos-criterio-atingido": {
+      "method": "Guardar critério, resultado apresentado, categoria de estado declarada e intervalo até a resposta, sem derivar afeto do resultado.",
+      "context": "Tarefa autoral neutra e facultativa com critério conhecido, sem ranking ou devolutiva de capacidade geral.",
+      "window": "Depois de revelar o resultado favorável, distinguindo o momento anterior de expectativa.",
+      "limitation": "Êxito pode coexistir com indiferença, orgulho ou outras emoções. A reação a ver um estímulo de interesse, sem desfecho de uma tarefa, pertence a outro recorte. Não usar tempo de software como medida de atividade fisiológica. Separar desfecho e afeto reportados na mesma ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-decepcao-declarada-apos-desfecho-conhecido": {
+      "method": "Registrar separadamente expectativa, ocorrência e categoria de experiência declarada; permitir registrar ausência de decepção ou ausência de expectativa anterior.",
+      "context": "Tarefa autoral facultativa de consequência neutra, sem criar falha artificial, punir ou pedir experiências sensíveis.",
+      "window": "Após conhecer o desfecho e antes de avaliar retroativamente a própria capacidade.",
+      "limitation": "Frustração durante a tarefa, desânimo futuro e resultado abaixo da expectativa não bastam para reconhecer decepção. O registro não estabelece diagnóstico. Sem induzir insucesso, vergonha ou penalidade. Distinguir evento conhecido, expectativa e afeto. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-satisfacao-consigo-referida-a-situacao-social": {
+      "method": "Registrar categoria de afeto e se o referente foi o próprio indivíduo, uma ação particular, um atributo ou o resultado. Deixar objeto indeterminado onde faltar indicação.",
+      "context": "Reflexão genérica facultativa ou exemplo fictício, sem pedir condições sensíveis ou identificação de terceiros.",
+      "window": "Depois de delimitar a situação de referência e antes de propor interpretação geral.",
+      "limitation": "Estar satisfeito com uma nota ou com participar de um grupo não estabelece satisfação consigo. Guardar apenas categorias facultativas. Cenário ficcional neutro ou relato genérico voluntário sem atributos identificáveis, sem pressão para autorrevelação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs85-raiva-e-consequencia-atribuida-em-vinheta": {
+      "method": "Separar ocorrência apresentada, a quem a consequência é atribuída e a categoria afetiva relatada ou selecionada. Permitir múltiplas atribuições e ausência de afeto.",
+      "context": "Cenário autoral fictício de baixo risco. A pessoa pode classificar o referente sem relatar evento real ou identificar outro indivíduo.",
+      "window": "Após conhecer a consequência e antes de explicar causas ou intenções.",
+      "limitation": "Desagrado com a pessoa inteira e irritação sem atribuição têm referentes diferentes. A atribuição fica registrada como interpretação situada. Sem pessoas reais, dados sensíveis ou tarefa que provoque adversidade pessoal. Atribuição não estabelece fato ou causalidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

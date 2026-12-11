@@ -1097,3 +1097,17 @@ futuras de realização. A contribuição emocional desse
 desenvolvimento permanece uma hipótese da teoria. O grafo de
 observações e a biblioteca de atividades preservam as revisões
 existentes. [Pekrun, 2024, p. 18](https://doi.org/10.1007/s10648-024-09909-7)
+
+O Atlas 0.85.0 vincula dezesseis indicadores candidatos em nove
+macrodomínios. Distinguem respostas em bloco autoavançado,
+mudanças percebidas em figura estável, detalhe de episódio
+recuperado sob pergunta e sequência mental relatada em rotinas.
+As propostas auditivas dependem de audibilidade e de contraste
+controlado. Os métodos ainda estão em fichas de curadoria.
+
+Em avaliação e afeto, há campos próprios para expectativa,
+consequência, valor do fazer e experiência declarada antes ou
+depois do resultado. A recusa, a informação insuficiente e a
+ausência de estímulo ou de observação têm tratamentos próprios.
+Registros obtidos no mesmo cenário podem compartilhar origem.
+[Lote, definições e fontes do Atlas](../catalog/ontology-perception-appraisal-observables-batch.json)
