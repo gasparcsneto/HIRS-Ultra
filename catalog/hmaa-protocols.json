@@ -1,5 +1,5 @@
 {
-  "version": "1.26.0",
+  "version": "1.27.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -9970,6 +9970,231 @@
           "reason": "Os casos são autorais. O servidor confere a igualdade pela multiplicação cruzada e mantém o procedimento declarado em campo próprio.",
           "steps": [],
           "experiment": "proporcoes_cartoes"
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_surgimento_de_interesse_por_conteudo",
+      "title": "Situar quando surgiu interesse por um conteúdo",
+      "instruction": "Use um contato cotidiano e de baixo risco com um conteúdo que você podia aceitar ou deixar de lado. Não procure uma novidade para preencher o roteiro. Pode recorrer a uma anotação própria ou lembrar da situação e distinguir as duas origens. Use descrições gerais, sem identificar terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "renninger-interesse-situacional-inicial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Localizar a mudança relatada na relação com o conteúdo durante aquele contato e distinguir o que chamou a atenção.",
+        "completion": "Guardar conteúdo em termos gerais, relação prévia, janela, atenção percebida, interesse surgido ou ausência, e origem da informação.",
+        "limitation": "Algo chamativo pode despertar atenção sem mudar o interesse. Um relato posterior não confirma o que a pessoa vivia no instante nem o início de uma sequência individual.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre meu interesse ou ausência de interesse em um contato com determinado conteúdo. Posso omitir detalhes, interromper ou excluir o registro.",
+        "atlas_node": "hirs58-interesse-situacional-disparado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs58-interesse-situacional-disparado, revisão 1. Fonte renninger-bachrach-hidi-interesse-2019. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o conteúdo, o que você já conhecia dele e quando começou o contato? Indique se a anotação é da ocasião ou retrospectiva.",
+              "observable": "Objeto, referência prévia, janela e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que chamou sua atenção, se algo chamou? Você reconheceu interesse pelo conteúdo nessa ocasião ou a atenção passou sem que surgisse esse interesse?",
+              "observable": "Atenção, mudança de interesse ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você já se interessava pelo tema antes, ou não consegue situar a mudança? Se outro registro vem da mesma ocasião, indique origem comum sem transcrever o registro. Se couber, informe “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Interesse prévio, incerteza e origem comum"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "situar_continuidade_de_interesse_no_mesmo_contato",
+      "title": "Comparar o interesse em dois momentos do mesmo contato",
+      "instruction": "Use duas notas próprias feitas durante um único contato ou recorde dois momentos do mesmo episódio, indicando a origem. Mantenha o mesmo conteúdo. As perguntas aparecem juntas. Se o fim da janela não havia sido definido, declare que a marca foi reconstruída depois.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "renninger-interesse-situacional-inicial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever interesse no mesmo conteúdo em dois momentos delimitados e separar a possibilidade de continuar, a ação e o interesse.",
+        "completion": "Guardar janela inicial e posterior, conteúdo comum, origem de cada relato, oportunidade de continuar, eventual obrigação e omissão.",
+        "limitation": "Completar uma tarefa, fazer mais atividades ou voltar ao assunto depois admite outras razões. Sem informação sobre o segundo momento não é possível descrever continuidade.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha comparação de interesse em dois momentos do mesmo contato com um conteúdo. Posso omitir detalhes, interromper ou excluir o registro.",
+        "atlas_node": "hirs58-interesse-situacional-mantido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs58-interesse-situacional-mantido, revisão 1. Fonte renninger-bachrach-hidi-interesse-2019. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que conteúdo se manteve, quais são os dois momentos e como foram registrados? Declare se o fim estava definido ou se foi reconstruído.",
+              "observable": "Mesmo conteúdo, dois momentos e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que você registrou ou lembra do interesse pelo conteúdo em cada momento? Se só há um relato ou eram ocasiões distintas, deixe a comparação em aberto.",
+              "observable": "Interesse em cada momento e insuficiência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você teve oportunidade de continuar? O que fez, parou ou precisava fazer? Se usou o mesmo episódio em outra ficha, indique a origem comum. Se couber, informe “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Oportunidade, exigência, ação e dependência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_opcao_oferecida_e_escolha_na_exploracao",
+      "title": "Distinguir opção oferecida de escolha feita na exploração",
+      "instruction": "Use uma ocasião simples de exploração de conteúdo em que havia, faltava ou era incerta a possibilidade de escolher uma pergunta ou forma de explorar. Informe só aspectos da tarefa e suas decisões, sem dados de outras pessoas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "renninger-interesse-situacional-inicial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir opções anunciadas, possibilidade efetiva percebida e escolha realizada ou não.",
+        "completion": "Guardar aspecto da exploração, opções, restrições disponíveis, decisão e indicação separada de interesse se relatado.",
+        "limitation": "Uma opção anunciada pode ser impossível ou ignorada. A margem num episódio e o uso dela não estimam a necessidade de autonomia.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre as possibilidades de escolher e o que fiz numa exploração de conteúdo. Posso omitir detalhes, interromper ou excluir o registro.",
+        "atlas_node": "hirs58-escolha-de-procedimento-na-exploracao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de alternativas_em_estudo, edição 1.0.0. Indicador hirs58-escolha-de-procedimento-na-exploracao, revisão 1. Fonte renninger-bachrach-hidi-interesse-2019. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que aspecto do contato podia ser decidido? Quais opções foram oferecidas, se alguma?",
+              "observable": "Ocasião, aspecto e opções anunciadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que você de fato podia escolher e o que escolheu? Diga se havia um limite de tempo, material ou outra restrição neutra.",
+              "observable": "Oportunidade efetiva, ação escolhida e restrição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você mencionou interesse pelo conteúdo? Registre-o em separado da decisão e indique se os registros vêm da mesma ocasião. Se couber, informe “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Interesse separado, insuficiência e origem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_disponibilidade_e_manuseio_durante_exploracao",
+      "title": "Descrever disponibilidade e manuseio de um material numa exploração",
+      "instruction": "Use uma situação cotidiana que já ocorreu com material comum de baixo risco. Descreva só em termos gerais. O roteiro não pede experimentar materiais nem repetir atividades do estudo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "renninger-interesse-situacional-inicial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir ver o material, ter acesso para manusear e executar por conta própria uma ação relativa ao conteúdo.",
+        "completion": "Guardar conteúdo, material genérico, possibilidade de manuseio, ação relatada e momento, com interesse descrito separadamente.",
+        "limitation": "Disponibilidade, ação e interesse são dimensões do relato. A ação registrada não informa habilidade manual ou aprendizagem.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha observação da disponibilidade e do manuseio de material numa exploração. Posso omitir detalhes, interromper ou excluir o registro.",
+        "atlas_node": "hirs58-manipulacao-de-material-na-exploracao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs58-manipulacao-de-material-na-exploracao, revisão 1. Fonte renninger-bachrach-hidi-interesse-2019. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o conteúdo e que material ficou disponível ou só foi mostrado? Indique em qual parte da atividade.",
+              "observable": "Conteúdo, material genérico e janela"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você podia manuseá-lo? Se de fato o fez, diga que ação própria realizou para explorar o conteúdo. Separe ver, poder usar e usar.",
+              "observable": "Exposição visual, possibilidade e uso realizado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você relatou interesse nessa ocasião? Separe do acesso e do uso, e indique origem comum caso venha do mesmo episódio. Se couber, informe “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Interesse separado, ausência e procedência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_ligacao_de_conteudo_com_experiencia_anterior",
+      "title": "Situar uma ligação percebida entre conteúdo e experiência anterior",
+      "instruction": "Use um conteúdo cotidiano que encontrou. Relate apenas em termos gerais se percebeu alguma ligação com experiência anterior. Evite histórias íntimas, nomes ou citações. Pode registrar que não reconheceu relação ou preferir omitir.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "renninger-interesse-situacional-inicial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir vínculo oferecido numa explicação, referência a experiência própria reconhecida pela pessoa e importância atribuída.",
+        "completion": "Guardar objeto de conteúdo, ligação sugerida ou não, tipo genérico de experiência anterior, janela e ausência ou indeterminação.",
+        "limitation": "Reconhecer uma ligação não determina utilidade, valor nem interesse. Uma relação lembrada após a pergunta pode diferir da que a pessoa percebeu na ocasião.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre uma eventual ligação entre um conteúdo e uma experiência anterior minha. Posso omitir detalhes, interromper ou excluir o registro.",
+        "atlas_node": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs58-ligacao-do-conteudo-a-experiencia-propria, revisão 1. Fonte renninger-bachrach-hidi-interesse-2019. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que conteúdo encontrou e quando surgiu ou foi registrada uma eventual ligação? Indique se houve anotação na ocasião ou recordação posterior.",
+              "observable": "Conteúdo, janela e origem declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Alguém ou o próprio conteúdo sugeriu uma relação? Em termos genéricos, você reconheceu uma ligação com algo que viveu antes, ou não?",
+              "observable": "Ligação sugerida, percebida ou ausente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você atribuiu importância ou interesse a isso? Separe o vínculo reconhecido dessas avaliações. Se a fonte foi a mesma ocasião de outra ficha, indique origem comum. Se couber, informe “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Importância, interesse e dependência"
+            }
+          ]
         }
       }
     }

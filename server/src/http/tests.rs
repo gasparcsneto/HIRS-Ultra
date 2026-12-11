@@ -2868,7 +2868,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 196);
+    assert_eq!(guided.len(), 201);
     let mut groups = tokio::task::JoinSet::new();
     for group in guided.chunks(guided.len().div_ceil(2)) {
         let group = group.to_vec();

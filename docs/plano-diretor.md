@@ -687,3 +687,10 @@ casos quantitativos resolvidos. Os 16 casos usam uma referência e
 duas propostas com proporções conferidas por multiplicação cruzada.
 A resposta, as marcas da interface e o procedimento declarado
 compõem observações separadas. [HMAA](hmaa.md)
+
+O HMAA 1.27.0 conecta cinco observáveis de interesse situacional
+a roteiros originais de Essential a Advanced. O desenho mantém
+separados interesse pelo conteúdo, condições e ações declaradas.
+A continuidade refere-se a dois momentos do mesmo contato.
+Os relatos preservam a procedência da anotação e a possível
+dependência entre fichas da mesma ocasião. [HMAA](hmaa.md)

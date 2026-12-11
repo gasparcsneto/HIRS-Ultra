@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 235)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 196)
+        self.assertEqual(len({row["id"] for row in protocols}), 240)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 32, 2: 82, 3: 79, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 80, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -233,6 +233,9 @@ class CatalogTest(unittest.TestCase):
             "hirs36-ajuste-condicao-cotidiana-executado", "hirs52-imagem-comum-preferida-em-ocasiao",
             "hirs54-associacoes-distintas-para-conceito", "hirs48-observacao-proposta-para-diferenciar-explicacoes",
             "hirs42-conferencias-e-revisoes-de-producao", "hirs34-novidade-motivo-escolha",
+            "hirs58-interesse-situacional-disparado", "hirs58-interesse-situacional-mantido",
+            "hirs58-escolha-de-procedimento-na-exploracao", "hirs58-manipulacao-de-material-na-exploracao",
+            "hirs58-ligacao-do-conteudo-a-experiencia-propria",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -352,6 +355,26 @@ class CatalogTest(unittest.TestCase):
         self.assertIn("leu todas antes", comparison["protocol"]["execution"]["steps"][2]["prompt"])
         self.assertIn("com seu relógio", by_id["produzir_associacoes_ao_conceito_cesto"]["instruction"])
         self.assertIn("Não execute", by_id["propor_observacao_para_papel_em_movimento"]["instruction"])
+        interest_guides = {
+            "situar_surgimento_de_interesse_por_conteudo": (1, "reflexao"),
+            "situar_continuidade_de_interesse_no_mesmo_contato": (3, "reflexao"),
+            "distinguir_opcao_oferecida_e_escolha_na_exploracao": (2, "observacao"),
+            "descrever_disponibilidade_e_manuseio_durante_exploracao": (2, "observacao"),
+            "situar_ligacao_de_conteudo_com_experiencia_anterior": (2, "reflexao"),
+        }
+        for id_, (level, method) in interest_guides.items():
+            with self.subTest(guide=id_):
+                guide = by_id[id_]
+                execution = guide["protocol"]["execution"]
+                self.assertEqual((guide["scope"], guide["level"], guide["method"]),
+                                 ("renninger-interesse-situacional-inicial", level, method))
+                self.assertIn("Fonte renninger-bachrach-hidi-interesse-2019.", execution["reason"])
+                last_prompt = execution["steps"][2]["prompt"]
+                for marker in ("sem informação", "não se aplica", "prefiro não responder"):
+                    self.assertIn(marker, last_prompt)
+        continuity = by_id["situar_continuidade_de_interesse_no_mesmo_contato"]
+        self.assertIn("dois momentos do mesmo episódio", continuity["instruction"])
+        self.assertIn("reconstruída depois", continuity["instruction"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

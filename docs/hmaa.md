@@ -574,3 +574,13 @@ após a escolha preserva a resposta e registra a interrupção.
 O tempo cobre a escolha na interface. Leitura, escolarização,
 estratégia e a própria pergunta sobre procedimento podem influir.
 [McGrew (2014)](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.27.0 acrescenta cinco roteiros sobre interesse situacional.
+Dois situam o surgimento do interesse pelo conteúdo e sua
+continuidade dentro do mesmo contato. Três registram opção
+disponível e escolha feita, oportunidade de manuseio e ação, e
+ligação percebida com uma experiência anterior. A pessoa indica a
+origem e a janela do relato. A disponibilidade e o uso podem
+coexistir com falta de interesse. Cada roteiro aceita recusa ou
+ausência e preserva seu consentimento e sua edição.
+[Renninger, Bachrach e Hidi (2019)](https://doi.org/10.1016/j.lcsi.2018.11.007)
