@@ -948,6 +948,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1635,18 +1636,18 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
-    def test_appraisal_and_context_guides_add_individual_direct_links(self):
+    def assert_new_direct_observations(self, batch_file, sheet_file, size, scopes, sources):
         catalog = review.ROOT / "catalog"
-        batch = review.load(catalog / "ontology-appraisal-context-observables-batch.json")
+        batch = review.load(catalog / batch_file)
         release = self.atlas_release(catalog, batch["release"])
         base = preceding(release, batch)
-        sheet = catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"
+        sheet = catalog / "sources" / sheet_file
         self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
         self.assertEqual(review.expand_batch(base, batch), release)
         self.assertEqual(batch["sources"], [])
         added = {node["id"] for node in batch["nodes"]}
-        self.assertEqual(len(added), 8)
-        self.assertEqual(len(batch["relations"]), 8)
+        self.assertEqual(len(added), size)
+        self.assertEqual(len(batch["relations"]), size)
         self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
         old, _, previous_links = current_graph(base)
         active, parents, links = current_graph(release)
@@ -1654,12 +1655,12 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(set(active) - set(old), added)
         macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
         guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
-        targets, scopes, sources = set(), set(), set()
+        targets, observed_scopes, cited_sources = set(), set(), set()
         for edge in batch["relations"]:
             indicator, target = edge["from"]["id"], edge["to"]["id"]
             targets.add(target)
-            scopes.update(containing_macros(indicator, macros, parents))
-            sources.update(edge["source_ids"])
+            observed_scopes.update(containing_macros(indicator, macros, parents))
+            cited_sources.update(edge["source_ids"])
             self.assertIn(indicator, added)
             self.assertEqual(edge["predicate"], "operacionaliza")
             self.assertEqual(edge["to"]["version"], old[target]["version"])
@@ -1670,13 +1671,29 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides[indicator]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
             self.assertIn("recusa", guide["limitation"])
-            self.assertIn("compartilham origem", guide["limitation"])
-        self.assertEqual(len(targets), 8)
-        self.assertEqual(scopes, {"macro-07", "macro-12", "macro-19", "macro-23", "macro-26", "macro-46", "macro-47"})
-        self.assertEqual(sources, {"amabile-criatividade-componentes-2012", "nimh-rdoc-definitions",
-                                   "pekrun-controle-valor-2024", "renninger-bachrach-hidi-interesse-2019"})
+            self.assertRegex(guide["limitation"], r"compartilha(?:m|r) origem")
+        self.assertEqual(len(targets), size)
+        self.assertEqual(observed_scopes, scopes)
+        self.assertEqual(cited_sources, sources)
         self.assertEqual({target for target in set(links) | set(previous_links)
                           if links.get(target) != previous_links.get(target)}, targets)
+
+    def test_appraisal_and_context_guides_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-appraisal-context-observables-batch.json", "hio-observaveis-de-juizo-e-contexto.tsv", 8,
+            {"macro-07", "macro-12", "macro-19", "macro-23", "macro-26", "macro-46", "macro-47"},
+            {"amabile-criatividade-componentes-2012", "nimh-rdoc-definitions",
+             "pekrun-controle-valor-2024", "renninger-bachrach-hidi-interesse-2019"},
+        )
+
+    def test_learning_work_and_adoption_observations_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-learning-work-adoption-observables-batch.json",
+            "hio-observaveis-aprendizagem-trabalho-e-adocao.tsv", 10,
+            {"macro-06", "macro-07", "macro-21", "macro-46", "macro-48"},
+            {"amabile-criatividade-componentes-2012", "pekrun-controle-valor-2024",
+             "renninger-bachrach-hidi-interesse-2019", "sdt-acta-descricao-institucional"},
+        )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
         catalog = review.ROOT / "catalog"

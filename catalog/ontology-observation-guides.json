@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.78.0",
+  "ontology_release": "0.79.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3823,6 +3823,66 @@
       "context": "No mesmo caso neutro, guardar categoria do critério e julgamento de pertinência ou suficiência, com indeterminação e recusa explícitas. Não guardar narrativa de terceiros.",
       "window": "Depois de apresentar a justificativa e antes de qualquer devolutiva.",
       "limitation": "Aplicar um critério descrito não mede qualidade geral do raciocínio. Campos da mesma tarefa podem compartilhar origem. Não inferir viés pela preferência final. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    "hirs78-recorte-do-problema-aberto": {
+      "method": "Descrição autoral da questão que se escolheria resolver.",
+      "context": "Cenário inicialmente amplo. Reter categoria dos aspectos selecionados e requisito em aberto.",
+      "window": "Após ler o caso e antes de listar propostas.",
+      "limitation": "Não inferir criatividade ou desempenho. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-preparacao-para-problema-delimitado": {
+      "method": "Descrição do passo preparatório realizado para suprir uma lacuna.",
+      "context": "Episódio genérico ou sintético. Reter categoria da lacuna e do passo, separando recurso disponível e preparação prevista.",
+      "window": "Entre formular o problema e tentar resolvê-lo.",
+      "limitation": "Ter um recurso e preparar-se para esta situação são distintos. Sem inferir eficácia. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-checagem-concreta-de-solucao-escolhida": {
+      "method": "Registro de critério, verificação tentada e resultado observado ou ausente.",
+      "context": "Problema autoral com verificação pequena. Reter categorias de solução, critério e resultado separadamente.",
+      "window": "Durante a checagem e antes de manter ou revisar a solução.",
+      "limitation": "Falha, êxito e resultado indisponível são distintos. Uma checagem não prova validade geral. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-resposta-comunicada-em-simulacao": {
+      "method": "Produção de breve apresentação a destinatário fictício.",
+      "context": "Caso neutro. Reter se a solução foi explicitada e quais categorias de conteúdo aparecem, sem envio real.",
+      "window": "Depois de escolher a resposta e antes de reação simulada.",
+      "limitation": "Não demonstra compreensão, aceitação ou comunicação externa. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-norma-de-critica-situada-a-propostas": {
+      "method": "Identificação de regra ou padrão descrito de crítica severa de propostas.",
+      "context": "Equipe fictícia, regra ou exemplos comparáveis. Reter só categoria e suficiência de evidência.",
+      "window": "Após ler o cenário, antes de avaliar a equipe.",
+      "limitation": "Episódio isolado e crítica técnica específica não demonstram norma, traço ou clima real. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-norma-de-circulacao-de-ideia-em-equipe-ficticia": {
+      "method": "Identificação de expectativa coletiva descrita ou indeterminada.",
+      "context": "Equipe fictícia. Reter expectativa sem confundir com canal disponível ou ato de compartilhar.",
+      "window": "Após conhecer a regra, antes de verificar adesão.",
+      "limitation": "Expectativa não demonstra circulação observada, concordância ou eficácia. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-motivo-situado-para-adotar-ferramenta": {
+      "method": "Relato voluntário de razão, incluindo razão ausente ou indeterminada.",
+      "context": "Ferramenta fictícia neutra. Reter categoria autoral, sem itens ACTA, conta, serviço real ou telemetria.",
+      "window": "Antes de tentar usar a ferramenta.",
+      "limitation": "Não demonstra adesão, competência ou uso futuro. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-competencia-percebida-em-acao-digital-prevista": {
+      "method": "Relato de capacidade percebida para uma função prevista.",
+      "context": "Interface fictícia e neutra sem conta ou credencial. Reter categoria da ação e da capacidade percebida.",
+      "window": "Antes do uso ou com marca explícita de previsão recordada.",
+      "limitation": "Capacidade percebida difere de habilidade demonstrada, motivo e resultado. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-desafio-percebido-no-cotejo-de-exploracao": {
+      "method": "Descrição do aspecto considerado difícil e da possibilidade percebida de enfrentá-lo.",
+      "context": "Trecho neutro autoral. Reter aspecto e avaliação própria, separando avaliação do instrutor.",
+      "window": "Durante ou logo depois do trecho, antes de interpretar interesse.",
+      "limitation": "Demora e esforço não provam desafio percebido, interesse ou capacidade. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs78-valor-do-resultado-sem-consequencia-ulterior": {
+      "method": "Avaliação facultativa da razão de valor ligada a um resultado definido.",
+      "context": "Cenário autoral com efeitos ulteriores invariantes ou fora de consideração. Reter objeto e razão, com classificação de incerteza.",
+      "window": "Ao considerar o resultado, antes do relato de efeitos ulteriores.",
+      "limitation": "A razão não confirma ausência real de consequências ou motivação intrínseca. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
     }
   }
 }

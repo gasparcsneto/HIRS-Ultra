@@ -1001,3 +1001,19 @@ As facetas preservam a distinção entre operações e finalidades
 de raciocínio já catalogadas. Os indicadores descrevem respostas
 em casos autorais e deixam indeterminados o viés e a ordem dos
 processos internos. [Kunda, 1990, resumo](https://doi.org/10.1037/0033-2909.108.3.480)
+
+O Atlas 0.79.0 acrescenta dez guias para características que
+aguardavam um indicador diretamente ligado. Quatro fichas
+distinguem formular o problema, preparar-se para resolvê-lo,
+checar uma solução e comunicá-la. Outras duas descrevem regras
+de crítica e de circulação de ideias em equipes fictícias.
+[Amabile, 2012](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)
+
+As demais fichas distinguem motivo de adoção digital, competência
+percebida para uma ação específica, dificuldade percebida durante
+uma exploração e valor atribuído a um desfecho por si. Cada guia
+delimita uma janela, registra indisponibilidade e prevê recusa.
+As observações do mesmo caso podem compartilhar origem.
+[ACTA, descrição institucional](https://selfdeterminationtheory.org/questionnaires/)
+· [Renninger, Bachrach e Hidi, 2019](https://doi.org/10.1016/j.lcsi.2018.11.007)
+· [Pekrun, 2024](https://doi.org/10.1007/s10648-024-09909-7)

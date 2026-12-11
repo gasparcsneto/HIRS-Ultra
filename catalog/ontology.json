@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.78.0",
+  "release": "0.79.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -29443,6 +29443,136 @@
         "kunda-raciocinio-motivado-1990"
       ],
       "operationalization": "Resposta descritiva sobre uma justificativa autoral apresentada, com o critério indicado. No mesmo caso neutro, guardar categoria do critério e julgamento de pertinência ou suficiência, com indeterminação e recusa explícitas. Não guardar narrativa de terceiros. Depois de apresentar a justificativa e antes de qualquer devolutiva. Aplicar um critério descrito não mede qualidade geral do raciocínio. Campos da mesma tarefa podem compartilhar origem. Não inferir viés pela preferência final. Registrar ausência, recusa e indeterminação separadamente. Considerar dependência se as operações vierem do mesmo caso, sessão ou relato."
+    },
+    {
+      "id": "hirs78-recorte-do-problema-aberto",
+      "kind": "indicador",
+      "label": "Recorte formulado para um problema aberto",
+      "definition": "Descrição autoral da questão que se escolheria resolver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Cenário inicialmente amplo. Reter categoria dos aspectos selecionados e requisito em aberto. Após ler o caso e antes de listar propostas. Não inferir criatividade ou desempenho. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-preparacao-para-problema-delimitado",
+      "kind": "indicador",
+      "label": "Preparação realizada para um problema delimitado",
+      "definition": "Descrição do passo preparatório realizado para suprir uma lacuna.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Episódio genérico ou sintético. Reter categoria da lacuna e do passo, separando recurso disponível e preparação prevista. Entre formular o problema e tentar resolvê-lo. Ter um recurso e preparar-se para esta situação são distintos. Sem inferir eficácia. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-checagem-concreta-de-solucao-escolhida",
+      "kind": "indicador",
+      "label": "Checagem concreta de uma solução escolhida",
+      "definition": "Registro de critério, verificação tentada e resultado observado ou ausente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Problema autoral com verificação pequena. Reter categorias de solução, critério e resultado separadamente. Durante a checagem e antes de manter ou revisar a solução. Falha, êxito e resultado indisponível são distintos. Uma checagem não prova validade geral. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-resposta-comunicada-em-simulacao",
+      "kind": "indicador",
+      "label": "Solução apresentada em simulação voluntária",
+      "definition": "Produção de breve apresentação a destinatário fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Caso neutro. Reter se a solução foi explicitada e quais categorias de conteúdo aparecem, sem envio real. Depois de escolher a resposta e antes de reação simulada. Não demonstra compreensão, aceitação ou comunicação externa. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-norma-de-critica-situada-a-propostas",
+      "kind": "indicador",
+      "label": "Norma de crítica severa em situação fictícia",
+      "definition": "Identificação de regra ou padrão descrito de crítica severa de propostas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Equipe fictícia, regra ou exemplos comparáveis. Reter só categoria e suficiência de evidência. Após ler o cenário, antes de avaliar a equipe. Episódio isolado e crítica técnica específica não demonstram norma, traço ou clima real. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-norma-de-circulacao-de-ideia-em-equipe-ficticia",
+      "kind": "indicador",
+      "label": "Expectativa de circulação de ideias em equipe fictícia",
+      "definition": "Identificação de expectativa coletiva descrita ou indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Equipe fictícia. Reter expectativa sem confundir com canal disponível ou ato de compartilhar. Após conhecer a regra, antes de verificar adesão. Expectativa não demonstra circulação observada, concordância ou eficácia. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-motivo-situado-para-adotar-ferramenta",
+      "kind": "indicador",
+      "label": "Motivo para adotar uma ferramenta digital específica",
+      "definition": "Relato voluntário de razão, incluindo razão ausente ou indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ],
+      "operationalization": "Ferramenta fictícia neutra. Reter categoria autoral, sem itens ACTA, conta, serviço real ou telemetria. Antes de tentar usar a ferramenta. Não demonstra adesão, competência ou uso futuro. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-competencia-percebida-em-acao-digital-prevista",
+      "kind": "indicador",
+      "label": "Competência percebida para uma ação digital especificada",
+      "definition": "Relato de capacidade percebida para uma função prevista.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ],
+      "operationalization": "Interface fictícia e neutra sem conta ou credencial. Reter categoria da ação e da capacidade percebida. Antes do uso ou com marca explícita de previsão recordada. Capacidade percebida difere de habilidade demonstrada, motivo e resultado. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-desafio-percebido-no-cotejo-de-exploracao",
+      "kind": "indicador",
+      "label": "Exigência percebida em uma exploração delimitada",
+      "definition": "Descrição do aspecto considerado difícil e da possibilidade percebida de enfrentá-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Trecho neutro autoral. Reter aspecto e avaliação própria, separando avaliação do instrutor. Durante ou logo depois do trecho, antes de interpretar interesse. Demora e esforço não provam desafio percebido, interesse ou capacidade. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs78-valor-do-resultado-sem-consequencia-ulterior",
+      "kind": "indicador",
+      "label": "Valor declarado de resultado considerado por si",
+      "definition": "Avaliação facultativa da razão de valor ligada a um resultado definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Cenário autoral com efeitos ulteriores invariantes ou fora de consideração. Reter objeto e razão, com classificação de incerteza. Ao considerar o resultado, antes do relato de efeitos ulteriores. A razão não confirma ausência real de consequências ou motivação intrínseca. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
     }
   ],
   "relations": [
@@ -65261,6 +65391,146 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-recorte-do-problema-aberto",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-explicitacao-do-problema-criativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-preparacao-para-problema-delimitado",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-preparacao-para-solucao-criativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-checagem-concreta-de-solucao-escolhida",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-teste-de-viabilidade-da-solucao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-resposta-comunicada-em-simulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-comunicacao-da-solucao-proposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-norma-de-critica-situada-a-propostas",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-norma-de-critica-severa-a-ideias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-norma-de-circulacao-de-ideia-em-equipe-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-norma-de-compartilhamento-de-ideias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-motivo-situado-para-adotar-ferramenta",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-motivo-de-adocao-tecnologia-especifica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-competencia-percebida-em-acao-digital-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-competencia-percebida-uso-tecnologia-especifica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-desafio-percebido-no-cotejo-de-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-desafio-percebido-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs78-valor-do-resultado-sem-consequencia-ulterior",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-intrinseco-do-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
       ]
     }
   ],
