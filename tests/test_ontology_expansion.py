@@ -975,6 +975,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2238,6 +2239,28 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(added[key]["source_ids"], [source])
         self.assertIn("somente na amostra francesa", added["abele-associacao-competencia-e-conscienciosidade"]["definition"])
         self.assertIn("australiana permaneceu inconclusivo", added["abele-contraste-afabilidade-moralidade-e-extroversao"]["definition"])
+
+    def test_social_and_self_appraisal_concepts_preserve_objects_and_propositions(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-social-referents-and-self-appraisal-batch.json", "hio-referentes-sociais-e-apreciacoes-de-si.tsv",
+        )
+        self_states = {key for key in added if parents[key] == {"pekrun-emocoes-sociais-sobre-si"}}
+        other_states = {key for key in added if parents[key] == {"pekrun-emocoes-sociais-sobre-outras-pessoas"}}
+        epistemic = {key for key in added if parents[key] == {"pekrun-emocoes-epistemicas"}}
+        self.assertEqual((len(self_states), len(other_states), len(epistemic)), (3, 2, 3))
+        agency = "rdoc-agencia-atribuida-ao-proprio-pensamento"
+        judgments = {"rdoc-julgamento-de-capacidade-propria", "rdoc-julgamento-de-caracteristica-propria"}
+        self.assertEqual(set(added), self_states | other_states | epistemic | {agency} | judgments)
+        self.assertEqual(parents[agency], {"rdoc-agencia"})
+        self.assertTrue(all(parents[key] == {"rdoc-autoconhecimento-estados"} for key in judgments))
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys(self_states | other_states, (1, "estado")),
+            **dict.fromkeys(epistemic, (1, "relacao")),
+            agency: (1, "faceta"), **dict.fromkeys(judgments, (1, "crenca")),
+        })
+        for key in added:
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "pekrun-controle-valor-2024"
+            self.assertEqual(added[key]["source_ids"], [source])
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(

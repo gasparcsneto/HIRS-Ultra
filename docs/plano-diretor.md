@@ -990,6 +990,14 @@ guia até o cotejo do capítulo integral. As hipóteses e relações
 bibliográficas seguem sem aplicação individual.
 [Lote, definições e fontes](../catalog/ontology-learning-social-and-context-observables-batch.json)
 
+O Atlas 0.106.0 distingue estados referidos à ação, ao atributo e à
+consequência social. As três relações epistêmicas conservam as
+condições postuladas na teoria de controle e valor. A autoria de
+pensamento e os juízos de capacidade e característica própria ficam
+no recorte conceitual RDoC. A edição preserva os vínculos diretos e
+mantém o controle percebido separado da causalidade demonstrada.
+[Lote, definições e fontes](../catalog/ontology-social-referents-and-self-appraisal-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença
