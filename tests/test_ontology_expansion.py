@@ -856,9 +856,33 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][indicator]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
             self.assertIn("origem comum", guide["limitation"])
-        active_indicators = {entry["protocol"]["atlas_node"]
-                             for entry in review.load(catalog / "hmaa-protocols.json")["activities"]}
-        self.assertTrue(active_indicators.isdisjoint(interest_targets))
+        interest_activities = [
+            entry for entry in review.load(catalog / "hmaa-protocols.json")["activities"]
+            if entry["protocol"]["atlas_node"] in interest_targets
+        ]
+        expected_interest_activities = {
+            "situar_surgimento_de_interesse_por_conteudo": "hirs58-interesse-situacional-disparado",
+            "situar_continuidade_de_interesse_no_mesmo_contato": "hirs58-interesse-situacional-mantido",
+            "distinguir_opcao_oferecida_e_escolha_na_exploracao": "hirs58-escolha-de-procedimento-na-exploracao",
+            "descrever_disponibilidade_e_manuseio_durante_exploracao": "hirs58-manipulacao-de-material-na-exploracao",
+            "situar_ligacao_de_conteudo_com_experiencia_anterior": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+        }
+        self.assertEqual(len(interest_activities), len(expected_interest_activities))
+        self.assertEqual({entry["id"]: entry["protocol"]["atlas_node"] for entry in interest_activities},
+                         expected_interest_activities)
+        self.assertEqual(set(interest_targets) - set(expected_interest_activities.values()), {
+            "hirs58-novidade-no-contato-com-conteudo",
+            "hirs58-trabalho-conjunto-no-conteudo",
+        })
+        consents = set()
+        for entry in interest_activities:
+            protocol = entry["protocol"]
+            self.assertEqual((entry["scope"], entry["edition"], entry["eligibility"]),
+                             (interest_group, "1.0.0", "protocolo_descritivo_original"))
+            self.assertIn(f"Fonte {interest_source}.", protocol["execution"]["reason"])
+            self.assertTrue(protocol["consent"].strip())
+            consents.add(protocol["consent"])
+        self.assertEqual(len(consents), len(interest_activities))
         interest_classes = classes.overrides(interests_sheet)
         self.assertEqual(interest_classes, {interest_group: (1, "agrupamento"),
                                            **dict.fromkeys(interest_states, (1, "estado")),
