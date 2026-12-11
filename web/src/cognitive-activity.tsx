@@ -42,12 +42,23 @@ const informationReasons = {
 type InformationBasis = keyof typeof informationReasons
 type InformationDetail = { kind: 'abstention' } | { kind: 'reason'; basis: InformationBasis }
 type InformationCounts = { insufficient_information: number; voluntary_abstentions: number; timed_omissions: number; justifications: number }
+const cardPaths = {
+  losango: 'M12 3 21 12 12 21 3 12Z', quadrado: 'M4 4H20V20H4Z',
+  circulo: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z', semicirculo: 'M3 16a9 9 0 0 1 18 0Z',
+  cruz: 'M12 3V21M3 12H21', triangulo: 'M12 3 21 20H3Z',
+}
+const cardSymbolNames = { losango: 'Losango', quadrado: 'Quadrado', circulo: 'Círculo', semicirculo: 'Semicírculo', cruz: 'Cruz', triangulo: 'Triângulo' }
+type ProspectiveCase = { symbol: keyof typeof cardPaths; stroke: 'continua' | 'tracejada' }
+type ProspectiveAction = { at_ms: number; input: Input }
+type ProspectiveWindow = { end: 'completa' | 'pulada' | 'interrompida'; ended_ms: number; action: ProspectiveAction | null }
+type ProspectiveCounts = { complete_marked: number; complete_unmarked: number; partial_marked: number
+  skipped: number; interrupted: number; full_classification_omissions: number }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
-    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase }[]
+    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -69,7 +80,7 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
-  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail }
+  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
@@ -82,7 +93,7 @@ export type ExperimentReport = {
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
-    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts }[]
+    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     detection?: DetectionCounts }
@@ -233,6 +244,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const design = binaryDesign(kind)
   const regionFrames = kind === 'integracao_regioes_visuais'
   const informationTrial = kind === 'acesso_informacao_personagem'
+  const deferredTask = kind === 'classificacao_com_acao_adiada'
   const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
@@ -243,6 +255,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const [method, setMethod] = useState<ProportionMethod>('')
   const [leftProduct, setLeftProduct] = useState('')
   const [rightProduct, setRightProduct] = useState('')
+  const [acknowledged, setAcknowledged] = useState(false)
+  const [choiceInWindow, setChoiceInWindow] = useState(false)
+  const [markedInWindow, setMarkedInWindow] = useState(false)
   const [basis, setBasis] = useState<InformationBasis | ''>('')
   const work = useRef<HTMLDivElement>(null)
   const timer = useRef<number | null>(null)
@@ -251,7 +266,17 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const running = useRef(false)
   const lockedChoice = useRef<Detection | null>(null)
 
+  const openWindow = useRef<{ classification: Detection; action: ProspectiveAction | null } | null>(null)
+
+  function observeWindow(end: ProspectiveWindow['end']): Detection | null {
+    const current = openWindow.current
+    if (!current) return null
+    const endedMs = Math.max(current.classification.onset_ms, Math.round(performance.now() - timing.current.start))
+    return { ...current.classification, prospective_window: { end, ended_ms: endedMs, action: current.action } }
+  }
+
   function stop() {
+    openWindow.current = null
     running.current = false
     cycle.current += 1
     if (timer.current !== null) window.clearTimeout(timer.current)
@@ -260,6 +285,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
+    const deferred = observeWindow('interrompida')
     const locked = lockedChoice.current
     lockedChoice.current = null
     stop()
@@ -272,8 +298,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ...current, interruptions: Math.min(200, current.interruptions + 1),
       duration_ms: elapsed,
       interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
-      block: locked && current.block.kind === 'proporcoes_cartoes'
-        ? { kind: current.block.kind, trials: [...current.block.trials, locked] } : current.block,
+      block: deferred && current.block.kind === 'classificacao_com_acao_adiada'
+        ? { kind: current.block.kind, trials: [...current.block.trials, deferred] }
+        : locked && current.block.kind === 'proporcoes_cartoes'
+          ? { kind: current.block.kind, trials: [...current.block.trials, locked] } : current.block,
       }
     })
   }
@@ -317,6 +345,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function start() {
     if (running.current || disabled || document.hidden) return
+    setChoiceInWindow(false)
+    setMarkedInWindow(false)
     const token = ++cycle.current
     running.current = true
     timing.current = { start: performance.now(), signal: 0, frame: 0, preview: null }
@@ -367,14 +397,23 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           timing.current.frame = Math.max(1, Math.round(current - previous))
           timing.current.signal = current
           if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interrupt()
+          if (deferredTask) openWindow.current = { classification: detectionTrial(signalPresent, null, null), action: null }
           if (fixed) setScreen({ view: 'deteccao', signalPresent, ready: true })
-          schedule(answerMillis, () => {
-            if (block.kind === 'escolha_visual') {
+          const expire = () => {
+            if (deferredTask) {
+              const observed = observeWindow('completa')
+              if (!observed?.prospective_window) return interrupt()
+              const exposure = observed.prospective_window.ended_ms - observed.onset_ms
+              if (exposure < answerMillis) return schedule(answerMillis - exposure + 1, expire)
+              if (exposure > answerMillis + 800) return interrupt()
+              keep(observed)
+            } else if (block.kind === 'escolha_visual') {
               keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null })
             } else {
               keep(detectionTrial(signalPresent, null, null))
             }
-          })
+          }
+          schedule(answerMillis, expire)
         }))
       })
       const preview = fixed?.preview
@@ -444,6 +483,14 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   function chooseDetection(response: boolean, input: Input, objectChoice?: number) {
     if (screen.view !== 'deteccao' || !timing.current.signal || !running.current || lockedChoice.current) return
     const draft = detectionTrial(screen.signalPresent, response, input, objectChoice)
+    if (deferredTask) {
+      const current = openWindow.current
+      if (current && current.classification.response === null && draft.response !== null) {
+        current.classification = draft
+        setChoiceInWindow(true)
+      }
+      return
+    }
     if (draft.response === null) {
       keep(draft)
       return
@@ -472,6 +519,20 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     }
     keep({ ...trial, confidence, ...(procedure ? { proportion_procedure: procedure } : {}),
       ...(informationTrial && basis ? { information_detail: { kind: 'reason', basis } } : {}) })
+  }
+
+  function markDeferredCard(input: Input) {
+    const current = openWindow.current
+    if (!current || current.action) return
+    const atMs = Math.max(current.classification.onset_ms + 1, Math.round(performance.now() - timing.current.start))
+    if (atMs - current.classification.onset_ms > answerMillis) return
+    current.action = { at_ms: atMs, input }
+    setMarkedInWindow(true)
+  }
+
+  function skipDeferredCard() {
+    const observed = observeWindow('pulada')
+    if (observed?.prospective_window && observed.prospective_window.ended_ms - observed.onset_ms < answerMillis) keep(observed)
   }
 
   function abstainFromInformationCase() {
@@ -513,6 +574,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
   const information = fixed?.information_case
+  const card = fixed?.prospective_case
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
   const isRunning = screen.view !== 'pronta'
   const complete = total === trialLimit(kind)
@@ -534,10 +596,17 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     </select></label>
     <label className="checkbox"><input type="checkbox" checked={accepted} disabled={isRunning}
       onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+    {deferredTask && total === 0 && !isRunning && <>
+      <p>Classifique a moldura do cartão como contínua ou tracejada. Em cada cartão, você pode responder até a tela avançar.
+        Mais tarde, se aparecer um losango no centro do cartão, use “Marcar cartão” uma vez naquele cartão e continue
+        classificando a moldura. O botão “Marcar cartão” fica disponível em todos os cartões. Você pode pular um cartão ou interromper.</p>
+      <label className="checkbox"><input type="checkbox" checked={acknowledged}
+        onChange={(event) => setAcknowledged(event.target.checked)} />Li a regra desta atividade.</label>
+    </>}
     <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
       onKeyDown={(event) => {
         if (event.repeat) return
-        if (!regionFrames && !informationTrial && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+        if (!regionFrames && !informationTrial && !deferredTask && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
           event.preventDefault()
           chooseDetection(event.key.toLowerCase() === 's', 'teclado')
         }
@@ -568,7 +637,14 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           <p>{design.prompt}</p>
-          {information ? <div>
+          {card ? screen.ready && <div role="img"
+            aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}
+            style={{ border: '3px ' + (card.stroke === 'continua' ? 'solid' : 'dashed'),
+              inlineSize: '6rem', blockSize: '5rem', margin: '1rem auto', display: 'grid', placeItems: 'center' }}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36">
+              <path d={cardPaths[card.symbol]} fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </div> : information ? <div>
             <p>{information.visitor} procura {information.material} e leu o aviso inicial.</p>
             <p>Aviso inicial · {information.previous_place}</p>
             <p>Aviso atualizado · {information.updated_place}. Este é o local atual.</p>
@@ -598,7 +674,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </> : <p className="cognitive-cue" aria-label={screen.signalPresent ? 'Círculo e triângulo entre os traços' : 'Dois círculos entre os traços'}>
           {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
         </p>}
-        {information ? <div className="actions">
+        {card ? <div className="actions">
+          <button type="button" className="button secondary" disabled={!screen.ready || choiceInWindow}
+            onClick={(event) => chooseDetection(true, inputFor(event))}>{design?.yes}</button>
+          <button type="button" className="button secondary" disabled={!screen.ready || choiceInWindow}
+            onClick={(event) => chooseDetection(false, inputFor(event))}>{design?.no}</button>
+          <button type="button" className="button secondary" disabled={!screen.ready || markedInWindow}
+            onClick={(event) => markDeferredCard(inputFor(event))}>Marcar cartão</button>
+          <button type="button" className="button secondary" disabled={!screen.ready} onClick={skipDeferredCard}>Pular cartão</button>
+        </div> : information ? <div className="actions">
           {information.options.map((option, index) => <button key={option} type="button" className="button secondary"
             disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>
             {option === 'local_anterior' ? information.previous_place : option === 'local_atual'
@@ -682,7 +766,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       </>}
     </div>
     <div className="actions">
-      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning} onClick={start}>Iniciar tentativa</button>}
+      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning || (deferredTask && total === 0 && !acknowledged)} onClick={start}>Iniciar tentativa</button>}
       {isRunning && <button type="button" className="button secondary" onClick={() => interrupt()}>Interromper tentativa</button>}
       <button type="button" className="button secondary" disabled={!accepted || !context || isRunning}
         onClick={() => { if (context) save(context, observation) }}>Salvar tentativa(s)</button>

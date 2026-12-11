@@ -601,3 +601,29 @@ têm campos próprios e são opcionais. O rascunho mantém a escolha
 quando a justificativa for interrompida. A leitura, a compreensão
 e as condições de exibição influenciam essas observações. A coleta
 segue o consentimento, a exportação e a exclusão do HMAA.
+
+## Classificação de cartões com intenção adiada
+
+O HMAA 1.29.0 oferece uma tarefa original Advanced que complementa o roteiro
+`Distinguir lembrar e executar`. A série usa doze cartões com moldura
+contínua ou tracejada. Há quatro ocasiões com a pista combinada, quatro com
+um distrator de forma próxima e quatro com outros símbolos. Em cada condição,
+cada moldura aparece duas vezes, com posição média 6,5 na série.
+
+A classificação e a marca são registradas separadamente, com a posição e o
+relógio de software. No contrato interno reaproveitado, `signal_present` é a
+chave da classificação da moldura contínua. A condição de pista é derivada do
+símbolo naquela posição no catálogo. A primeira resposta de cada tipo
+permanece registrada até o fim da janela. Pular ou interromper preserva os
+eventos observados e deixa explícito que a oportunidade foi parcial. O Atlas
+liga a execução ao indicador `hirs30-evento-execucao` com a edição e o contexto.
+
+As condições têm a mesma posição média na série. As frequências de transição
+entre condições variam. Pular ou interromper os primeiros cartões altera o
+intervalo efetivo antes da primeira pista. A disponibilidade do botão, as
+reapresentações, a ordem fixa, a atenção à pista e diferenças entre
+dispositivos limitam a interpretação. Uma janela
+sem marca não permite identificar se a pessoa percebeu a pista ou lembrou
+da intenção. As marcas do navegador não medem a apresentação física.
+A fonte fundamenta a noção de intenção adiada. Os cartões, a cronologia
+e a regra de marcação são autorais. [Einstein e McDaniel, 1990](https://doi.org/10.1037/0278-7393.16.4.717)

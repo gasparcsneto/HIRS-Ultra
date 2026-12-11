@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 241)
+        self.assertEqual(len({row["id"] for row in protocols}), 242)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 81, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 82, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -707,9 +707,28 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
+            if name == "classificacao_com_acao_adiada":
+                self.assertEqual(fixture["limit_ms"], 5000)
+                self.assertEqual(len(trials), 12)
+                cells = {}
+                for position, row in enumerate(trials, start=1):
+                    case = row["prospective_case"]
+                    expected_condition = {"losango": 0, "quadrado": 1}.get(case["symbol"], 2)
+                    self.assertEqual(row["condition"], expected_condition)
+                    self.assertIn(case["stroke"], {"continua", "tracejada"})
+                    self.assertEqual(row["expected"], case["stroke"] == "continua")
+                    self.assertIsNone(row.get("object_key"))
+                    cells.setdefault((expected_condition, case["stroke"]), []).append(position)
+                self.assertEqual(len(cells), 6)
+                self.assertTrue(all(len(group) == 2 and sum(group) == 13 for group in cells.values()))
+                self.assertTrue(all(item["condition"] != 0 for item in trials[:2]))
+                activity = next(item for item in activities if item["id"] == name)
+                self.assertEqual(activity["scope"], "einstein-prospectiva-evento")
+                self.assertEqual(activity["protocol"]["atlas_node"], fixture["indicator"])
+                continue
             if name == "acesso_informacao_personagem":
                 self.assertEqual(len(trials), 18)
                 self.assertEqual(Counter(row["condition"] for row in trials), {0: 6, 1: 6, 2: 6})

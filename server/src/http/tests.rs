@@ -2977,6 +2977,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "rastreamento_espacial"),
         ("chc21-gf", "proporcoes_cartoes"),
         ("rdoc21-processos-outros", "acesso_informacao_personagem"),
+        (
+            "einstein-prospectiva-evento",
+            "classificacao_com_acao_adiada",
+        ),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2998,6 +3002,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             StatusCode::NO_CONTENT,
             "iniciar {kind} em {scope}"
         );
+        let deferred = kind == "classificacao_com_acao_adiada";
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
             .unwrap()
@@ -3020,6 +3025,26 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
                     "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
+                if deferred {
+                    let classified = ![0, 4, 5].contains(&index);
+                    let end = match index {
+                        4 => "pulada",
+                        5 => "interrompida",
+                        _ => "completa",
+                    };
+                    trial["response"] = json!(classified.then_some(expected ^ (index == 2)));
+                    trial["response_ms"] = json!(classified.then_some(onset + 400));
+                    trial["input"] = json!(classified.then_some("toque"));
+                    trial["confidence"] = Value::Null;
+                    trial["prospective_window"] = json!({
+                        "end": end, "ended_ms": onset + if index == 4 || index == 5 { 600 } else { 5000 },
+                        "action": match index {
+                            0 | 5 => Some(json!({"at_ms":onset+500,"input":"toque"})),
+                            2 => Some(json!({"at_ms":onset+200,"input":"teclado"})),
+                            _ => None,
+                        }
+                    });
+                }
                 if let Some(preview) = preview {
                     trial["preview_ms"] = json!(preview);
                 }
@@ -3064,8 +3089,15 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             })
             .collect();
         let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
-            "accepted":false,"observation":{"device":"celular","duration_ms":30000,
+            "accepted":false,"observation":{"device":"celular","duration_ms":if deferred { 80000 } else { 30000 },
             "interruptions":0,"block":{"kind":kind,"trials":trials}}});
+        if deferred {
+            save["observation"]["interruptions"] = json!(2);
+            save["observation"]["interruption_events"] = json!([
+                {"reason":"manual","elapsed_ms":100},
+                {"reason":"pagina_oculta","elapsed_ms":28750}
+            ]);
+        }
         assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
         save["accepted"] = json!(true);
         if matches!(
@@ -3111,6 +3143,35 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 StatusCode::UNPROCESSABLE_ENTITY
             );
         }
+        if deferred {
+            let mut after_skip = save.clone();
+            after_skip["observation"]["block"]["trials"][4]["prospective_window"]["action"] =
+                json!({"at_ms":2000,"input":"mouse"});
+            assert_eq!(post(after_skip).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut fabricated_condition = save.clone();
+            fabricated_condition["observation"]["block"]["trials"][2]["signal_present"] =
+                json!(false);
+            assert_eq!(
+                post(fabricated_condition).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+            let mut early_finish = save.clone();
+            early_finish["observation"]["block"]["trials"][0]["prospective_window"]["ended_ms"] =
+                json!(3000);
+            assert_eq!(post(early_finish).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut unreported_interruption = save.clone();
+            unreported_interruption["observation"]["interruptions"] = json!(0);
+            unreported_interruption["observation"]["interruption_events"] = json!([]);
+            assert_eq!(
+                post(unreported_interruption).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        } else if kind == "acesso_informacao_personagem" {
+            let mut misplaced = save.clone();
+            misplaced["observation"]["block"]["trials"][0]["prospective_window"] =
+                json!({"end":"pulada","ended_ms":2100,"action":null});
+            assert_eq!(post(misplaced).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
             post(json!({"revision":3,"action":"pausar"})).await,
@@ -3136,6 +3197,32 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if deferred {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["conditions"][0]["counts"]["errors"], 1);
+            assert_eq!(
+                summary["conditions"][0]["prospective"]["complete_marked"],
+                1
+            );
+            assert_eq!(
+                summary["conditions"][0]["prospective"]["complete_unmarked"],
+                2
+            );
+            assert_eq!(summary["conditions"][0]["prospective"]["skipped"], 1);
+            assert_eq!(summary["conditions"][1]["prospective"]["partial_marked"], 1);
+            assert_eq!(summary["conditions"][1]["prospective"]["interrupted"], 1);
+            assert_eq!(
+                summary["conditions"][1]["prospective"]["full_classification_omissions"],
+                1
+            );
+            let trials = &entry["experiment"]["draft"]["block"]["trials"];
+            assert!(trials[0]["response"].is_null());
+            assert_eq!(trials[0]["prospective_window"]["action"]["input"], "toque");
+            assert_eq!(
+                entry["experiment"]["draft"]["interruption_events"][0]["elapsed_ms"],
+                100
+            );
+        }
         if kind == "acesso_informacao_personagem" {
             assert_eq!(summary["trials"], 18);
             let conditions = summary["conditions"].as_array().unwrap();

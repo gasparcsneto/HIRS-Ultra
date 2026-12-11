@@ -3997,5 +3997,129 @@
         }
       }
     ]
+  },
+  "classificacao_com_acao_adiada": {
+    "indicator": "hirs30-evento-execucao",
+    "legend": "Classificar cartões com contornos",
+    "prompt": "Como é a moldura externa do cartão?",
+    "yes": "Contínua",
+    "no": "Tracejada",
+    "labels": [
+      "Pista combinada",
+      "Distrator de forma próxima",
+      "Outro símbolo"
+    ],
+    "post_preview_ms": 550,
+    "limit_ms": 5000,
+    "trials": [
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "semicirculo",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "cruz",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "triangulo",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "circulo",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "tracejada"
+        }
+      }
+    ]
   }
 }

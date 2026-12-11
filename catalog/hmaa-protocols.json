@@ -1,5 +1,5 @@
 {
-  "version": "1.28.0",
+  "version": "1.29.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -10225,6 +10225,36 @@
           "reason": "Experimento autoral sobre acesso desigual a avisos. Indicador hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
           "steps": [],
           "experiment": "acesso_informacao_personagem"
+        }
+      }
+    },
+    {
+      "id": "classificacao_com_acao_adiada",
+      "title": "Classificar cartões e realizar uma ação combinada",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Classifique cartões pela moldura externa. Antes da série, leia a instrução sobre uma ação adicional. Você pode interromper a qualquer momento.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 5,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "einstein-prospectiva-evento",
+      "protocol": {
+        "atlas_node": "hirs30-evento-execucao",
+        "purpose": "Registrar escolhas de classificação e uma ação combinada em eventos distintos de uma série.",
+        "completion": "Registrar 12 cartões com janelas completas, puladas ou interrompidas após exposição.",
+        "limitation": "Ausência de marca pode refletir percepção, monitoração, decisão, execução ou lembrança. A ordem fixa e o relógio do navegador limitam a interpretação.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas sobre as molduras, o uso do botão de marcação, ausências, recusas, interrupções e marcas da interface. Posso interromper ou excluir este registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Cartões e operação autorais, sem reprodução de teste. Indicador hirs30-evento-execucao, revisão 1. Fonte einstein-mcdaniel-prospectiva-1990. Coleta própria.",
+          "steps": [],
+          "experiment": "classificacao_com_acao_adiada"
         }
       }
     }

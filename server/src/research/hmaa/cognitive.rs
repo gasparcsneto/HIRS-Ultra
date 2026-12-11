@@ -45,6 +45,45 @@ struct BinaryStimulus {
     trace: Option<RouteTrace>,
     proportion: Option<ProportionCase>,
     information_case: Option<InformationCase>,
+    prospective_case: Option<ProspectiveCase>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum CardSymbol {
+    Losango,
+    Quadrado,
+    Circulo,
+    Semicirculo,
+    Cruz,
+    Triangulo,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum CardStroke {
+    Continua,
+    Tracejada,
+}
+
+#[derive(Deserialize)]
+struct ProspectiveCase {
+    symbol: CardSymbol,
+    stroke: CardStroke,
+}
+
+impl ProspectiveCase {
+    fn condition(&self) -> usize {
+        match self.symbol {
+            CardSymbol::Losango => 0,
+            CardSymbol::Quadrado => 1,
+            _ => 2,
+        }
+    }
+
+    fn expected(&self) -> bool {
+        matches!(self.stroke, CardStroke::Continua)
+    }
 }
 
 #[derive(Clone, Copy, Deserialize, PartialEq)]
@@ -229,6 +268,11 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ClassificacaoComAcaoAdiada {
+            let case = self.prospective_case.as_ref()?;
+            return (self.condition == case.condition() && self.expected == case.expected())
+                .then_some(case.expected());
+        }
         if kind == Kind::AcessoInformacaoPersonagem {
             let derived = self.information_case.as_ref()?.key(self.condition)?;
             return (self.object_key == Some(derived) && self.expected).then_some(true);
@@ -339,6 +383,7 @@ pub enum Kind {
     RastreamentoEspacial,
     ProporcoesCartoes,
     AcessoInformacaoPersonagem,
+    ClassificacaoComAcaoAdiada,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -461,6 +506,31 @@ pub struct Detection {
     proportion_procedure: Option<ProportionProcedure>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     information_detail: Option<InformationDetail>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    prospective_window: Option<ProspectiveWindow>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum WindowEnd {
+    Completa,
+    Pulada,
+    Interrompida,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ProspectiveAction {
+    at_ms: u32,
+    input: Input,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ProspectiveWindow {
+    end: WindowEnd,
+    ended_ms: u32,
+    action: Option<ProspectiveAction>,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -525,6 +595,7 @@ pub enum Block {
     RastreamentoEspacial { trials: Vec<Detection> },
     ProporcoesCartoes { trials: Vec<Detection> },
     AcessoInformacaoPersonagem { trials: Vec<Detection> },
+    ClassificacaoComAcaoAdiada { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -676,6 +747,34 @@ struct ConditionResult {
     recognition: Option<DetectionCounts>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     information: Option<InformationCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    prospective: Option<ProspectiveCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ProspectiveCounts {
+    complete_marked: usize,
+    complete_unmarked: usize,
+    partial_marked: usize,
+    skipped: usize,
+    interrupted: usize,
+    full_classification_omissions: usize,
+}
+
+impl ProspectiveCounts {
+    fn record(&mut self, trial: &Detection, window: &ProspectiveWindow) {
+        match window.end {
+            WindowEnd::Completa => {
+                self.complete_marked += usize::from(window.action.is_some());
+                self.complete_unmarked += usize::from(window.action.is_none());
+                self.full_classification_omissions += usize::from(trial.response.is_none());
+            }
+            WindowEnd::Pulada => self.skipped += 1,
+            WindowEnd::Interrompida => self.interrupted += 1,
+        }
+        self.partial_marked +=
+            usize::from(!matches!(window.end, WindowEnd::Completa) && window.action.is_some());
+    }
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -722,6 +821,9 @@ impl Block {
             Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
             Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
             Self::ProporcoesCartoes { trials } => (trials, Kind::ProporcoesCartoes),
+            Self::ClassificacaoComAcaoAdiada { trials } => {
+                (trials, Kind::ClassificacaoComAcaoAdiada)
+            }
             Self::AcessoInformacaoPersonagem { trials } => {
                 (trials, Kind::AcessoInformacaoPersonagem)
             }
@@ -751,6 +853,10 @@ impl Summary {
             return;
         }
         match trial.response {
+            None if trial
+                .prospective_window
+                .as_ref()
+                .is_some_and(|window| !matches!(window.end, WindowEnd::Completa)) => {}
             None => {
                 counts.omissions += 1;
                 self.omissions += 1;
@@ -782,6 +888,33 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 }
 
 impl Detection {
+    fn prospective_valid(&self, kind: Kind, duration_ms: u32, limit: u32) -> bool {
+        if kind != Kind::ClassificacaoComAcaoAdiada {
+            return self.prospective_window.is_none();
+        }
+        let Some(window) = &self.prospective_window else {
+            return false;
+        };
+        let Some(exposure) = window.ended_ms.checked_sub(self.onset_ms) else {
+            return false;
+        };
+        self.confidence.is_none()
+            && window.ended_ms <= duration_ms
+            && match window.end {
+                WindowEnd::Completa => (limit..=limit + 800).contains(&exposure),
+                WindowEnd::Pulada => exposure < limit,
+                WindowEnd::Interrompida => true,
+            }
+            && self
+                .response_ms
+                .is_none_or(|response| response <= window.ended_ms)
+            && window.action.as_ref().is_none_or(|action| {
+                action.at_ms > self.onset_ms
+                    && action.at_ms <= window.ended_ms
+                    && action.at_ms - self.onset_ms <= limit
+            })
+    }
+
     fn information_valid(&self, case: Option<&InformationCase>, kind: Kind) -> bool {
         if kind != Kind::AcessoInformacaoPersonagem {
             return self.information_detail.is_none();
@@ -860,12 +993,27 @@ impl Submission {
             observed <= target && (!complete || observed == target)
         };
         if let Some((trials, design, expected_kind)) = self.block.binary() {
+            let windows = || {
+                trials
+                    .iter()
+                    .filter_map(|trial| trial.prospective_window.as_ref())
+            };
             return kind == expected_kind
+                && (kind != Kind::ClassificacaoComAcaoAdiada
+                    || (windows()
+                        .map(|window| u64::from(window.ended_ms))
+                        .sum::<u64>()
+                        <= u64::from(self.duration_ms)
+                        && windows()
+                            .filter(|window| matches!(window.end, WindowEnd::Interrompida))
+                            .count()
+                            <= usize::from(self.interruptions)))
                 && length(trials.len(), design.trials.len())
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
                     Some(trial.signal_present) == stimulus.expected_response(kind)
                         && trial.object_matches(stimulus.object_key)
                         && trial.information_valid(stimulus.information_case.as_ref(), kind)
+                        && trial.prospective_valid(kind, self.duration_ms, design.limit_ms)
                         && trial.preview_matches(design, stimulus)
                         && trial.valid(
                             self.duration_ms,
@@ -932,6 +1080,7 @@ impl Submission {
                         trial.preview_ms.is_none()
                             && trial.object_matches(None)
                             && trial.information_valid(None, kind)
+                            && trial.prospective_window.is_none()
                             && trial.valid(self.duration_ms, REACTION_LIMIT_MS, false)
                     })
             }
@@ -948,6 +1097,7 @@ impl Submission {
                             trial.signal_present == expected
                                 && trial.object_matches(None)
                                 && trial.information_valid(None, kind)
+                                && trial.prospective_window.is_none()
                                 && trial.preview_ms.is_none()
                                 && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, false)
                         })
@@ -1062,6 +1212,7 @@ impl Submission {
             | Block::RastreamentoEspacial { .. }
             | Block::ProporcoesCartoes { .. }
             | Block::AcessoInformacaoPersonagem { .. }
+            | Block::ClassificacaoComAcaoAdiada { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
@@ -1083,6 +1234,8 @@ impl Submission {
                         .then(DetectionCounts::default),
                         information: (kind == Kind::AcessoInformacaoPersonagem)
                             .then(InformationCounts::default),
+                        prospective: (kind == Kind::ClassificacaoComAcaoAdiada)
+                            .then(ProspectiveCounts::default),
                     })
                     .collect();
                 summary.trials = trials.len();
@@ -1091,6 +1244,11 @@ impl Submission {
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
                     let condition = &mut conditions[stimulus.condition];
                     summary.record_binary(&mut condition.counts, trial);
+                    if let (Some(counts), Some(window)) =
+                        (&mut condition.prospective, &trial.prospective_window)
+                    {
+                        counts.record(trial, window);
+                    }
                     if let (Some(counts), Some(case)) =
                         (&mut condition.information, &stimulus.information_case)
                     {

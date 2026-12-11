@@ -180,7 +180,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const structure = summary.structure
   const design = binaryDesign(draft.block.kind)
   const conditions = summary.conditions ?? structure?.map((counts, i) => ({
-    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined, information: undefined,
+    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined, information: undefined, prospective: undefined,
   }))
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
@@ -196,9 +196,13 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
         <dt>{verbalInterference.labels[condition]}</dt>
         <dd>{count.exact} de {count.positions} palavras em ordem · {count.misplaced} fora de posição · {count.intrusions} intrusões · {count.omissions} omissões</dd>
       </div>
-    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition, information }) => <div key={label}>
+    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition, information, prospective }) => <div key={label}>
       <dt>{label}</dt>
-      {information ? <dd>{condition.correct} respostas compatíveis com as premissas · {condition.errors} outras respostas
+      {prospective ? <dd>{condition.correct} classificações esperadas · {condition.errors} divergências
+        {' · '}{prospective.full_classification_omissions} omissões da classificação em janelas completas
+        {' · '}{prospective.complete_marked} janelas completas com marca · {prospective.complete_unmarked} sem marca
+        {' · '}{prospective.skipped} puladas · {prospective.interrupted} interrompidas · {prospective.partial_marked} marcas em janelas parciais</dd>
+        : information ? <dd>{condition.correct} respostas compatíveis com as premissas · {condition.errors} outras respostas
         {' · '}{information.insufficient_information} seleções de informação insuficiente
         {' · '}{information.voluntary_abstentions} recusas · {information.timed_omissions} omissões por tempo
         {' · '}{information.justifications} justificativas · {condition.confidence_responses} registros de confiança</dd>
@@ -220,6 +224,19 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => {
         const information = design?.trials[index].information_case
+        const window = 'prospective_window' in trial ? trial.prospective_window : undefined
+        if (design && window && 'signal_present' in trial) {
+          const end = { completa: 'Janela completa', pulada: 'Cartão pulado', interrompida: 'Exposição interrompida' }[window.end]
+          const choice = trial.response === null ? 'Sem classificação registrada' : trial.response ? design.yes : design.no
+          const action = window.action
+          return <li key={index}>{design.labels[design.trials[index].condition]} · {choice} · {end}
+            {' · '}{action ? 'Marca em ' + ms.format(action.at_ms - trial.onset_ms) + ' ms · ' + inputs[action.input]
+              : window.end === 'completa' ? 'Sem marca' : 'Sem marca na parte observada'}
+            {' · '}Janela de software {ms.format(window.ended_ms - trial.onset_ms)} ms
+            {trial.response_ms !== null && ' · Classificação em ' + ms.format(trial.response_ms - trial.onset_ms) + ' ms'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
         const chosen = information && 'object_choice' in trial && trial.object_choice !== undefined
           ? information.options[trial.object_choice] : undefined
         return <li key={index}>

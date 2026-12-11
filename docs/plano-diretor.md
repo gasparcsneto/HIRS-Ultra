@@ -743,3 +743,11 @@ fonte, janela, informação faltante, ausência relatada e dependência
 entre registros originados no mesmo episódio. A curadoria preserva
 o escopo descritivo.
 [Allen et al. (2021)](https://doi.org/10.1080/00049530.2021.1883409) · [Schindler et al. (2017)](https://doi.org/10.1371/journal.pone.0178899)
+
+O HMAA 1.29.0 complementa a observação guiada de intenção adiada com uma
+tarefa autoral de doze cartões. Ela distingue classificação e marca, preserva
+janelas parciais e usa o indicador de ação após pista já existente. A oferta
+acrescenta um experimento candidato, com o mesmo elemento operacionalizado.
+A execução sintética local verifica o contrato. Generalização, interpretação
+psicométrica e precisão temporal física continuam sem avaliação empírica.
+[Einstein e McDaniel, 1990](https://doi.org/10.1037/0278-7393.16.4.717)
