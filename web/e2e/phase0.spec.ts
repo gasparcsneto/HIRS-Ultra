@@ -109,8 +109,28 @@ test('registra, persiste, exporta e exclui uma execução sintética', async ({ 
 
 test('compara baselines do DCHIM em uma série sintética', async ({ page }) => {
   test.setTimeout(65_000)
+  let requested = false
+  let release!: () => void
+  const held = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/assets/dchim-*.js', async (route) => {
+    requested = true
+    await held
+    await route.continue()
+  })
   await page.goto('/')
-  await visit(page, 'Comparação de modelos')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  expect(requested).toBe(false)
+  try {
+    await openPage(page, 'Comparação de modelos')
+    await expect(page.getByRole('status').filter({ hasText: 'Carregando a comparação de modelos' })).toBeVisible()
+    await expect.poll(() => requested).toBe(true)
+  } finally {
+    release()
+  }
+  await expect(page.getByRole('heading', { name: 'Comparação de modelos', level: 1 })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
   await expect(page.getByRole('heading', { name: 'Série sintética' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Média gaussiana' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Contexto gaussiano' })).toBeVisible()
@@ -306,6 +326,24 @@ test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
   await whoqol.click()
   await expect(dossier.getByText('10.1590/S0034-89102000000200012', { exact: false })).toBeVisible()
   await expect(dossier.getByText('Equivalência digital', { exact: true })).toBeVisible()
+})
+
+test('isola falha da comparação de modelos na URL direta e recupera a navegação científica', async ({ page }) => {
+  let blockChunk = true
+  await page.route('**/assets/dchim-*.js', (route) => blockChunk ? route.abort() : route.continue())
+  await page.goto('/#modelos')
+  const error = page.getByRole('alert').filter({ hasText: 'Não foi possível carregar a comparação de modelos.' })
+  await expect(error).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Comparação de modelos' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Sair', exact: true })).toBeVisible()
+  blockChunk = false
+  await page.getByRole('button', { name: 'Recarregar página', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Comparação de modelos', level: 1 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Série sintética' })).toBeVisible()
+  await openPage(page, 'Visão geral')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  await expect(page.locator('#principal')).toBeFocused()
+  await expect(error).toHaveCount(0)
 })
 
 test('expõe sensibilidade e intervalos completos do ensaio multivariado', async ({ page }) => {

@@ -13,13 +13,34 @@ import { api, latestOntologyNodes, send, type Foundation, type Session, type Que
 import { CurationReview } from './curation'
 import { PersonalResearch } from './personal'
 import { DigitalSources } from './digital'
-import { DchimComparison } from './dchim'
 import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
 import { OwnerAccess } from './access'
 import './style.css'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+function ModelsRoute() {
+  const [loaded, setLoaded] = useState<{ comparison: typeof import('./dchim')['DchimComparison'] } | 'failed'>()
+
+  useEffect(() => {
+    let mounted = true
+    void import('./dchim').then(
+      ({ DchimComparison }) => { if (mounted) setLoaded({ comparison: DchimComparison }) },
+      () => { if (mounted) setLoaded('failed') },
+    )
+    return () => { mounted = false }
+  }, [])
+
+  if (!loaded) return <p role="status">Carregando a comparação de modelos…</p>
+  if (loaded === 'failed') return <>
+    <p role="alert">Não foi possível carregar a comparação de modelos.</p>
+    <button type="button" className="button secondary" onClick={() => location.reload()}>Recarregar página</button>
+  </>
+
+  const Comparison = loaded.comparison
+  return <Comparison />
+}
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -115,7 +136,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
                 <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
               </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
-              {page === 'modelos' && <DchimComparison />}
+              {page === 'modelos' && <ModelsRoute />}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}
