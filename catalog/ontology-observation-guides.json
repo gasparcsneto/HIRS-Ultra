@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.100.0",
+  "ontology_release": "0.101.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4867,6 +4867,96 @@
       "context": "Interação autoral com mudanças explicitadas, sem atos de pessoas reais ou exame de capacidade.",
       "window": "Entre a mudança apresentada e a resposta na mesma cena.",
       "limitation": "Emitir fala ou iniciar conversa não demonstra ajuste de regra ou papel. Falar, iniciar conversa d350, afirmar posição própria e dificuldade social não estabelecem regular a interação complexa. Sem inferir competência, traço ou intenção de outro. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-requisito-explicito-de-tarefa-autoral": {
+      "method": "Leitura de instrução autoral antes de iniciar: identificar requisito explícito de conclusão e recurso ou operação requerida.",
+      "context": "Uma tarefa fictícia com instrução e critério determinados, sem realização ou aferição de capacidade.",
+      "window": "Antes da tarefa fictícia, uma instrução delimitada.",
+      "limitation": "Distinguir requisitos do texto e avaliação da pessoa. Rótulo difícil sem requisito, familiaridade ou desempenho já obtido; não inferir habilidade ou intensidade percebida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-importancia-expressa-em-mensagem-de-realizacao": {
+      "method": "Identificar comunicação explícita de que uma realização importa em texto ficcional autoral.",
+      "context": "Cena autoral de instrução, com fonte genérica da mensagem e tarefa em campos separados.",
+      "window": "Antes ou durante a tarefa da vinheta; marcar ocasião e alvo da mensagem.",
+      "limitation": "A mensagem é a unidade, sem ratificar sua avaliação. Incentivo genérico, expressão afetiva sem enunciado e avaliação própria do destinatário não satisfazem o critério. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-entusiasmo-descrito-no-ato-de-ensinar": {
+      "method": "Marcar comportamento de entusiasmo explicitamente narrado/mostrado no material autoral e vinculado ao momento de instrução.",
+      "context": "Vinheta autoral com descrição da conduta durante a instrução, sem áudio ou observação real.",
+      "window": "Durante a instrução fictícia.",
+      "limitation": "Guardar a manifestação descrita e a situação, sem classificar o estado interno. Termo avaliativo ou exclamação isolada sem contexto não demonstra a manifestação, nem se atribui estado interno a docente/aluno. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-patamar-comunicado-antes-da-tarefa": {
+      "method": "Recuperar a expectativa externa e o patamar específico de êxito explicitado na vinheta.",
+      "context": "Vinheta autoral com expectativas e resultados futuros delimitados, sem pressão imposta à pessoa.",
+      "window": "Comunicação anterior ao desfecho da tarefa fictícia.",
+      "limitation": "Separar mensagem externa e previsão de êxito do participante. Acreditar ser capaz, perceber pressão genérica ou desejar aprovação não estabelece patamar comunicado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-regra-de-exito-por-comparacao-entre-desempenhos": {
+      "method": "Extrair de uma regra autoral o critério de comparação ou exclusividade entre desempenhos.",
+      "context": "Regra de cenário autoral e neutro, com papéis fictícios, sem comparar participantes reais.",
+      "window": "Regra divulgada antes da tarefa fictícia.",
+      "limitation": "O arranjo situacional pode coexistir com elementos cooperativos. Meta pessoal de vencer ou desempenhos exibidos lado a lado não configuram critério de êxito competitivo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-criterio-comum-de-exito-por-contribuicoes": {
+      "method": "Extrair de outra regra autoral a condição de êxito que depende de contribuições compartilhadas.",
+      "context": "Regra autoral com contribuições e resultado ficcionais, sem avaliar cooperação individual.",
+      "window": "Regra divulgada antes da tarefa fictícia.",
+      "limitation": "Separar regra de êxito e execução de contribuições. Copresença, esforço simultâneo e mera possibilidade de conversar não constituem critério comum. Os dois tipos de regra podem coexistir. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-mensagem-factual-sobre-desempenho-ocorrido": {
+      "method": "Identificar mensagem factual pós-tarefa que se refere ao desempenho concreto já alcançado no episódio fictício.",
+      "context": "Episódio fictício com tarefa, desfecho e mensagem em etapas próprias, sem resultado pessoal.",
+      "window": "Após o término da tarefa fictícia, mesmo episódio.",
+      "limitation": "Reconhecimento e informação podem coexistir na mesma mensagem. Reconhecimento sem informação de desempenho, autoavaliação e incentivo geral ficam fora. Uma mensagem pode conter informação e elogio. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-regra-de-consequencia-externa-por-resultado": {
+      "method": "Extrair de regra autoral uma consequência externa explicitamente condicionada ao resultado.",
+      "context": "Vinheta com consequência simbólica neutra, sem aplicação, perda ou valor material.",
+      "window": "Antes que se saiba o resultado, mesma tarefa fictícia.",
+      "limitation": "Anotar condição expressa sem presumir importância ou recebimento. Consequência apenas desejada ou mencionada sem vínculo ao resultado não conta. Separar regra, avaliação e recebimento. Usar exemplo neutro não monetário. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-composicao-ficticia-de-grupo-com-criterio-comum": {
+      "method": "Classificar característica explicitada em agregados fictícios, com grupo de referência e critério de desempenho comum pré-definido.",
+      "context": "Material autoral e inteiramente inventado, com agregados e sem lista de indivíduos.",
+      "window": "Ao apresentar grupo e desempenho de referência no material autoral.",
+      "limitation": "A descrição do grupo sozinha não informa como alguém se comparou. Sem grupo ou critério comum: indeterminado. Proibidas tabelas individuais reais, inferência de comparação pessoal ou efeito psicológico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-limites-de-disponibilidade-de-oportunidade": {
+      "method": "Extrair dois limites de disponibilidade da ação na cronologia autoral; registrar duração e critério local de brevidade definido no cenário.",
+      "context": "Cronologia inventada sem urgência real, tempo de reação ou observação pessoal.",
+      "window": "Do primeiro instante disponível ao término da oportunidade, não o tempo de reação.",
+      "limitation": "O critério de janela breve é restrito ao cenário. Se faltar um limite, duração indeterminada. Pressa percebida ou detectar o sinal não equivale a janela curta. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-oportunidade-confirmada-apresentada-por-pistas": {
+      "method": "Em vinheta autoral com oportunidade confirmada, contrastar opção apresentada como explícita com opção só recuperável de pistas; justificar pela forma de apresentação.",
+      "context": "Duas vinhetas equivalentes com oportunidade confirmada, variando a apresentação, sem cronômetro.",
+      "window": "Material completo da mesma ocasião fictícia, sem cronômetro.",
+      "limitation": "Classificar a apresentação, sem medir percepção, capacidade ou atenção. Sem confirmação da oportunidade, pista ambígua ou mera falta de atenção: indeterminação. Usar como atributo da apresentação, não de capacidade da pessoa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-retirada-relatada-de-concorrente-antes-do-inicio": {
+      "method": "Com consentimento para relato, registrar um ajuste já efetuado, a influência concorrente identificada e o marco de início posterior.",
+      "context": "Relato episódico facultativo de situação neutra, sem reunir detalhes identificáveis ou induzir mudanças.",
+      "window": "Uma preparação situada; posição relativa ao início declarada, nunca auditada por terceiros.",
+      "limitation": "A sequência é declarada e permanece distinta de uma intenção. Plano sem execução, remoção após início e mudança sem concorrente caracterizado não estabelecem remoção prévia. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-meio-proposto-para-preservar-duas-metas": {
+      "method": "Identificar duas metas inicialmente concorrentes e justificar como um mesmo meio proposto preserva ambas em uma vinheta.",
+      "context": "Vinheta autoral neutra com duas metas e seu conflito descritos, sem avaliar sucesso real.",
+      "window": "Plano/mudança especificada antes de conhecer desfecho.",
+      "limitation": "O pareamento declara a finalidade do meio e não sua eficácia. Alternar meios, escolher apenas uma das metas ou citar meio único sem atender ambas não satisfaz a unidade. Não medir eficácia. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-ensaio-relatado-do-par-ocasiao-resposta": {
+      "method": "Relato voluntário e opcional de ter repassado antecipadamente o par ocasião–resposta, com indicação de anterioridade suficiente.",
+      "context": "Relato voluntário de episódio neutro, mantendo o vínculo em categoria e sem recuperar conteúdo pessoal.",
+      "window": "Um episódio de preparação anterior ao encontro com a situação.",
+      "limitation": "A ocorrência declarada é distinta do fortalecimento do vínculo. Enunciar um plano, ensaiar só a ação ou recordar após encontrar a situação não são ensaio antecipado do par. Sem inferir associação fortalecida ou automatismo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs101-via-alternativa-descrita-apos-falha": {
+      "method": "Extrair, de sequência fictícia autoral, a meta inicial, a falha documentada de uma via e a adoção de outra via para a mesma meta.",
+      "context": "Vinheta autoral sem pedir relato de fracasso real, com três marcos explicitados no material.",
+      "window": "Cotejo antes e depois da falha, sem elicitar fracasso vivido.",
+      "limitation": "Separar mudança do meio de mudança de objetivo. Mudança só de opinião, revisão após informação genérica, via reeditada e mudança de objetivo ficam fora. Extrair só quando os três marcos estiverem presentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

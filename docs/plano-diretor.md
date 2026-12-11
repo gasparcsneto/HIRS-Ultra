@@ -945,6 +945,15 @@ pareamento de ocasião e resposta. As fichas conservam as hipóteses
 da literatura e o grafo direto da edição anterior.
 [Lote, definições e fontes](../catalog/ontology-learning-appraisal-goal-conditions-batch.json)
 
+O Atlas 0.101.0 acrescenta 15 primeiros vínculos diretos e alcança
+903 elementos com indicador ligado na revisão local. As vinhetas
+distinguem critérios, mensagens, janelas e oportunidades. Os relatos
+de preparação preservam a ordem declarada e a recusa. A curadoria
+mantém a ficha de escolha de procedimento existente e deixa sem novo
+guia o roteiro perceptivo habitual, cuja habitualidade exigiria
+observação além de uma única ocasião.
+[Lote, definições e fontes](../catalog/ontology-achievement-goal-context-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

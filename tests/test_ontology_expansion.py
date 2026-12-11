@@ -970,6 +970,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1803,6 +1804,12 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-aspiration-situated-observables-batch.json", "hio-observaveis-aspiracoes-e-situacoes.tsv", 20,
             {"macro-06", "macro-09", "macro-16", "macro-25", "macro-27", "macro-38"},
             {"nimh-rdoc-definitions", "oms-cif-lista-2-1a", "sdt-diretorio-aspiracoes-e-condutas-treinador"},
+        )
+
+    def test_achievement_context_observations_preserve_roles_and_temporal_order(self):
+        self.assert_new_direct_observations(
+            "ontology-achievement-goal-context-observables-batch.json", "hio-observaveis-de-realizacao-e-busca-de-metas.tsv", 15,
+            {"macro-06", "macro-09"}, {"gollwitzer-intencoes-implementacao-1999", "pekrun-controle-valor-2024"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
