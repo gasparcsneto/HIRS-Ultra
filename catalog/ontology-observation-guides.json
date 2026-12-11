@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.87.0",
+  "ontology_release": "0.88.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",

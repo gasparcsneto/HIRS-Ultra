@@ -957,6 +957,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-percepcao-e-avaliacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1903,6 +1904,32 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(class_overrides[key], (1, science_class))
                 self.assertEqual(added[key]["status"], "candidato")
         self.assertNotIn("gollwitzer-iniciar-resposta-ao-encontrar-sinal", added)
+
+    def test_activation_and_experience_preserve_conceptual_classes_and_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-activation-experience-objects-batch.json", "hio-ativacao-e-objetos-da-experiencia.tsv",
+        )
+        group = "rdoc-evocacao-e-modulacao-da-ativacao"
+        activation = {key for key in added if key.startswith("rdoc-ativacao-")}
+        rhythms = {"rdoc-sincronizacao-circadiana-por-sinais-recorrentes", "rdoc-organizacao-circadiana-antecipatoria"}
+        aesthetic = {key for key in added if key.startswith("estetica-schindler-")}
+        referents = {
+            "pekrun-raiva-dirigida-a-atividade-em-curso": "pekrun-emocoes-atividade",
+            "pekrun-tristeza-apos-desfecho-de-realizacao": "pekrun-emocoes-de-desfechos-retrospectivos",
+            "pekrun-insatisfacao-consigo-em-criterio-social": "pekrun-emocoes-sociais-sobre-si",
+        }
+        self.assertEqual(parents[group], {"rdoc-ativacao"})
+        self.assertEqual(len(activation), 5)
+        self.assertEqual(len(aesthetic), 4)
+        self.assertEqual(set(added), {group} | activation | rhythms | aesthetic | set(referents))
+        self.assertEqual(class_overrides, {
+            group: (1, "agrupamento"), **dict.fromkeys(activation | rhythms, (1, "faceta")),
+            **dict.fromkeys(aesthetic | set(referents), (1, "estado")),
+        })
+        self.assertTrue(all(parents[key] == {group} for key in activation))
+        self.assertTrue(all(parents[key] == {"rdoc-ritmos-circadianos"} for key in rhythms))
+        self.assertTrue(all(parents[key] == {parent} for key, parent in referents.items()))
+        self.assertTrue(all(item["status"] == "candidato" for item in added.values()))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

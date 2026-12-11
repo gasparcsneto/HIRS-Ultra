@@ -1142,3 +1142,17 @@ com oportunidade de recusa ou indicação de informação
 insuficiente. O desenvolvimento de competência permanece
 como finalidade de uma atividade futura quando foi apenas
 planejado. [Lote, definições e fontes](../catalog/ontology-context-regulation-observables-batch.json)
+
+O Atlas 0.88.0 acrescenta quatorze recortes conceituais. Na
+ativação descrita pelo RDoC, a evocação e a modulação da
+sensibilidade têm referentes próprios. Os ritmos circadianos
+distinguem sincronização com sinais recorrentes e organização
+temporal antes de demandas ambientais. A edição conserva o
+grafo de observações. [RDoC, definições oficiais](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+No encontro estético, foram incluídos beleza sentida, interesse
+pelo objeto, sensação de energização e alegria. Os estados de
+Pekrun mantêm separados os referentes da atividade em curso,
+do desfecho conhecido e da própria pessoa. Esses estados são
+candidatos de catálogo. [Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)
+· [Pekrun, 2024, Tabela 2](https://doi.org/10.1007/s10648-024-09909-7)

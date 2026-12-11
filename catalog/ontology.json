@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.87.0",
+  "release": "0.88.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -30931,6 +30931,186 @@
         "pekrun-controle-valor-2024"
       ],
       "operationalization": "Registrar categoria de competência, ação de aprendizagem planejada e finalidade emocional futura em campos distintos, permitindo ausência ou combinação de razões. Caso neutro de aprendizagem escolhida voluntariamente e sem efeitos sobre acesso a atividades. Guardar categorias em vez de estados ou dados sensíveis. Antes da ação de aprendizagem e da situação de realização futura. Querer se sentir capaz, reinterpretar a tarefa ou trocar por outra mais fácil não é o mesmo plano. A declaração não comprova aprendizagem ou efeito emocional. A ficha é uma proposta descritiva. Vincular recurso escolhido, aprendizagem planejada e finalidade afetiva futura na ocasião antes da ação. Desejo de sentir-se competente, tarefa mais fácil ou reinterpretação sem aprendizagem não demonstram estratégia. Sem inferir efeito ou competência adquirida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+      "kind": "subdominio",
+      "label": "Condições evocadoras e moduladoras da ativação",
+      "definition": "Recorte curatorial que distingue eventos e estados que podem evocar uma variação de sensibilidade das condições que modulam a sensibilidade associada à ativação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao-evocada-por-evento-externo",
+      "kind": "faceta",
+      "label": "Ativação evocada por evento externo",
+      "definition": "Variação de sensibilidade evocada por um acontecimento no ambiente, segundo o recorte teórico de ativação. A ocorrência do acontecimento e a alteração de sensibilidade são eventos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao-evocada-por-estado-interno",
+      "kind": "faceta",
+      "label": "Ativação evocada por estado interno",
+      "definition": "Variação de sensibilidade que pode ser evocada por uma condição emocional ou cognitiva interna. A categoria do estado e a alteração de sensibilidade são referentes distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao-modulada-por-propriedades-fisicas",
+      "kind": "faceta",
+      "label": "Modulação da ativação por propriedades físicas do estímulo",
+      "definition": "Variação na relação entre estímulo e sensibilidade em função das características físicas do estímulo, como aspecto distinto da sua ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao-modulada-por-significado-motivacional",
+      "kind": "faceta",
+      "label": "Modulação da ativação por significado motivacional",
+      "definition": "Variação na sensibilidade associada à relevância motivacional do estímulo para o organismo, distinguida de alterações meramente físicas no estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ativacao-modulada-por-estado-homeostatico",
+      "kind": "faceta",
+      "label": "Modulação da ativação por estado homeostático",
+      "definition": "Variação na sensibilidade associada ao estado de regulação interna do organismo, conforme a descrição de ativação. O recorte trata da modulação de sensibilidade em vez do processo de regulação do sono.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-sincronizacao-circadiana-por-sinais-recorrentes",
+      "kind": "faceta",
+      "label": "Sincronização circadiana com sinais recorrentes",
+      "definition": "Processo pelo qual sinais ambientais recorrentes podem alinhar temporalmente oscilações endógenas. Alinhamento com a referência ambiental e duração do período endógeno são propriedades distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-organizacao-circadiana-antecipatoria",
+      "kind": "faceta",
+      "label": "Organização circadiana que antecede demandas recorrentes",
+      "definition": "Função proposta dos ritmos circadianos de organizar processos antes de demandas recorrentes do ambiente. É um recorte temporal da organização endógena, com o planejamento deliberado como outro objeto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "estetica-schindler-beleza-sentida",
+      "kind": "faceta",
+      "label": "Beleza sentida na apreciação",
+      "definition": "Experiência afetiva de beleza que a pessoa refere ao encontro com um objeto, situação ou ambiente apreciado. O referente é a experiência descrita e suas circunstâncias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-interesse-pelo-objeto",
+      "kind": "faceta",
+      "label": "Interesse em compreender o objeto apreciado",
+      "definition": "Experiência de interesse por conhecer ou compreender aspectos do objeto durante a apreciação estética. O interesse pode ocorrer antes de a pessoa perceber esclarecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-energizacao-sentida",
+      "kind": "faceta",
+      "label": "Energização sentida na apreciação",
+      "definition": "Sensação de ganhar energia ou vitalidade que a pessoa refere ao contato com um objeto apreciado. O referente é uma sensação relatada durante o encontro estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-alegria-na-apreciacao",
+      "kind": "faceta",
+      "label": "Alegria sentida na apreciação",
+      "definition": "Experiência de alegria que a pessoa refere ao contato com um objeto apreciado. O referente é o encontro estético, sem exigir que o objeto seja considerado engraçado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "pekrun-raiva-dirigida-a-atividade-em-curso",
+      "kind": "faceta",
+      "label": "Raiva dirigida à atividade de realização em curso",
+      "definition": "Experiência de raiva cujo objeto relatado é a própria atividade de realização enquanto ela ocorre. A categoria difere de raiva sobre um desfecho já conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-tristeza-apos-desfecho-de-realizacao",
+      "kind": "faceta",
+      "label": "Tristeza referida a desfecho de realização",
+      "definition": "Experiência de tristeza que a pessoa refere a um desfecho de realização adverso já conhecido. O recorte situa o desfecho como referente e o estado em uma janela retrospectiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-insatisfacao-consigo-em-criterio-social",
+      "kind": "faceta",
+      "label": "Insatisfação consigo em enquadramento social",
+      "definition": "Experiência de insatisfação dirigida à própria pessoa em uma avaliação de referência social. O objeto é o próprio indivíduo nessa situação, em vez de uma nota ou resultado por si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
     }
   ],
   "relations": [
@@ -68399,6 +68579,216 @@
         "version": 1
       },
       "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao-evocada-por-evento-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao-evocada-por-estado-interno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao-modulada-por-propriedades-fisicas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao-modulada-por-significado-motivacional",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ativacao-modulada-por-estado-homeostatico",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-evocacao-e-modulacao-da-ativacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-sincronizacao-circadiana-por-sinais-recorrentes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ritmos-circadianos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-organizacao-circadiana-antecipatoria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ritmos-circadianos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-beleza-sentida",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-interesse-pelo-objeto",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-energizacao-sentida",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-agradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-alegria-na-apreciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-agradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-raiva-dirigida-a-atividade-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-tristeza-apos-desfecho-de-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-insatisfacao-consigo-em-criterio-social",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
       "source_ids": [
         "pekrun-controle-valor-2024"
       ]
