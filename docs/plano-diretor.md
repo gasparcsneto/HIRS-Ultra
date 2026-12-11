@@ -890,6 +890,19 @@ requer outro desenho. A referência e a curadoria preservam o grafo
 direto e os materiais da tarefa existente.
 [Wagers, Lau e Phillips, 2009](https://doi.org/10.1016/j.jml.2009.04.002)
 
+O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
+macrodomínios. A recepção gestual mantém a forma do gesto em
+contextos distintos. Prosódia e vocalizações preservam a diferença
+entre detecção, significado atribuído, intenção e emissão. Os
+guias sonoros exigem condições de audibilidade ou de observação.
+
+As demais fichas distinguem função física percebida, critérios
+de escolha, posições comunitárias, convenções e preferências
+situadas. A avaliação de probabilidade usa apenas desfechos
+simbólicos descritos. O catálogo conserva os resultados de
+concordância em inglês e suas hipóteses com o estado conceitual
+anterior. [Lote, definições e fontes](../catalog/ontology-social-signal-context-observables-batch.json)
+
 O Atlas 0.72.0 acrescenta dois agrupamentos e seis facetas em Julgamento
 sob incerteza e Hábitos e rotinas. As expectativas de resultado
 atribuídas a condições da situação e as atribuições retrospectivas
