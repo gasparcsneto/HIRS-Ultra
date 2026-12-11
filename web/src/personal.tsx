@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
+import { lengthOptions, binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -180,7 +180,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const structure = summary.structure
   const design = binaryDesign(draft.block.kind)
   const conditions = summary.conditions ?? structure?.map((counts, i) => ({
-    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined, information: undefined, prospective: undefined,
+    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined, information: undefined, prospective: undefined, length_dispositions: undefined,
   }))
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
@@ -196,12 +196,15 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
         <dt>{verbalInterference.labels[condition]}</dt>
         <dd>{count.exact} de {count.positions} palavras em ordem · {count.misplaced} fora de posição · {count.intrusions} intrusões · {count.omissions} omissões</dd>
       </div>
-    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition, information, prospective }) => <div key={label}>
+    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition, information, prospective, length_dispositions }) => <div key={label}>
       <dt>{label}</dt>
       {prospective ? <dd>{condition.correct} classificações esperadas · {condition.errors} divergências
         {' · '}{prospective.full_classification_omissions} omissões da classificação em janelas completas
         {' · '}{prospective.complete_marked} janelas completas com marca · {prospective.complete_unmarked} sem marca
         {' · '}{prospective.skipped} puladas · {prospective.interrupted} interrompidas · {prospective.partial_marked} marcas em janelas parciais</dd>
+        : length_dispositions ? <dd>{condition.correct} de {condition.correct + condition.errors} escolhas compatíveis com a geometria
+          {' · '}{length_dispositions.indeterminate} indeterminações · {length_dispositions.refused} recusas
+          {' · '}{condition.omissions} omissões por tempo</dd>
         : information ? <dd>{condition.correct} respostas compatíveis com as premissas · {condition.errors} outras respostas
         {' · '}{information.insufficient_information} seleções de informação insuficiente
         {' · '}{information.voluntary_abstentions} recusas · {information.timed_omissions} omissões por tempo
@@ -223,6 +226,17 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     <details>
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => {
+        const length = design?.trials[index].length_case
+        if (design && length && 'signal_present' in trial) {
+          const option = trial.object_choice === undefined ? undefined : length.options[trial.object_choice]
+          const decision = option ? lengthOptions[option] : trial.length_disposition === 'indeterminacao' ? 'Não conseguiu determinar'
+            : trial.length_disposition === 'recusa' ? 'Recusa voluntária' : 'Omissão por tempo'
+          return <li key={index}>{design.labels[design.trials[index].condition]} · {decision}
+            {' · '}Apresentação de software {ms.format(trial.onset_ms)} ms
+            {trial.response_ms !== null && ' · Resposta em ' + ms.format(trial.response_ms - trial.onset_ms) + ' ms'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
         const information = design?.trials[index].information_case
         const window = 'prospective_window' in trial ? trial.prospective_window : undefined
         if (design && window && 'signal_present' in trial) {

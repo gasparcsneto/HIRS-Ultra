@@ -22,6 +22,11 @@ type ProportionMethod = '' | 'somente_marcados' | 'somente_totais' | 'produtos' 
 type ProportionProcedure =
   | { method: 'somente_marcados' | 'somente_totais' | 'indeterminado' }
   | { method: 'produtos'; pair?: [number, number] }
+export const lengthOptions = { a_menor: 'A é mais curto', iguais: 'Têm o mesmo comprimento', a_maior: 'A é mais longo' }
+type LengthDisposition = 'indeterminacao' | 'recusa'
+type LengthCase = {
+  lengths: number[]; peripheral_spacing: number[] | null; options: (keyof typeof lengthOptions)[]
+}
 type InformationOption = 'local_anterior' | 'local_atual' | 'informacao_insuficiente'
 type NoticeAccess = 'consulta_atualizada_confirmada' | 'somente_consulta_anterior_confirmada' | 'consulta_da_atualizacao_indeterminada'
 type InformationCase = {
@@ -58,7 +63,7 @@ type BinaryDesign = {
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
-    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase }[]
+    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase; length_case?: LengthCase }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -80,7 +85,7 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
-  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow }
+  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow; length_disposition?: LengthDisposition }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
@@ -93,7 +98,7 @@ export type ExperimentReport = {
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
-    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts }[]
+    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts; length_dispositions?: { indeterminate: number; refused: number } }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     detection?: DetectionCounts }
@@ -226,6 +231,26 @@ function RouteBoard({ trace }: { trace: RouteTrace }) {
   </svg>
 }
 
+function LengthBoard({ problem }: { problem: LengthCase }) {
+  return <svg role="img" aria-label="Segmentos horizontais A e B" viewBox="0 0 272 92"
+    width="272" style={{ maxWidth: '100%', height: 'auto', display: 'block', marginInline: 'auto' }}>
+    {([64, 208] as const).map((middle, index) => {
+      const halfLength = problem.lengths[index] / 2
+      const spacing = problem.peripheral_spacing?.[index]
+      const label = index === 0 ? 'A' : 'B'
+      return <g key={label}>
+        <text x={middle} y="12" textAnchor="middle" fill="currentColor">{label}</text>
+        <line x1={middle - halfLength} x2={middle + halfLength} y1="46" y2="46"
+          stroke="currentColor" strokeWidth="3" strokeLinecap="butt" />
+        {spacing && [22, 70].map((y) => <g key={y}>
+          <rect x={middle - spacing / 2 - 2.5} y={y - 2.5} width="5" height="5" rx="1" fill="currentColor" />
+          <rect x={middle + spacing / 2 - 2.5} y={y - 2.5} width="5" height="5" rx="1" fill="currentColor" />
+        </g>)}
+      </g>
+    })}
+  </svg>
+}
+
 function CardTable({ problem }: { problem: ProportionCase }) {
   const labels = ['Referência', 'Proposta A', 'Proposta B']
   return <table style={{ width: '100%', tableLayout: 'fixed', overflowWrap: 'anywhere' }}>
@@ -243,6 +268,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 }) {
   const design = binaryDesign(kind)
   const regionFrames = kind === 'integracao_regioes_visuais'
+  const lengthTrial = kind === 'comparacao_segmentos_em_contexto'
   const informationTrial = kind === 'acesso_informacao_personagem'
   const deferredTask = kind === 'classificacao_com_acao_adiada'
   const silentWait = kind === 'aviso_temporal' || regionFrames
@@ -491,7 +517,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       }
       return
     }
-    if (draft.response === null) {
+    if (draft.response === null || lengthTrial) {
       keep(draft)
       return
     }
@@ -535,6 +561,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     if (observed?.prospective_window && observed.prospective_window.ended_ms - observed.onset_ms < answerMillis) keep(observed)
   }
 
+  function recordLengthDisposition(disposition: LengthDisposition) {
+    if (screen.view !== 'deteccao' || !screen.ready || !running.current) return
+    const trial = detectionTrial(screen.signalPresent, null, null)
+    if (performance.now() - timing.current.signal <= answerMillis) trial.length_disposition = disposition
+    keep(trial)
+  }
+
   function abstainFromInformationCase() {
     if (screen.view !== 'deteccao' || !screen.ready || !running.current) return
     const trial = detectionTrial(screen.signalPresent, null, null)
@@ -573,6 +606,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
+  const length = fixed?.length_case
   const information = fixed?.information_case
   const card = fixed?.prospective_case
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
@@ -606,7 +640,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
       onKeyDown={(event) => {
         if (event.repeat) return
-        if (!regionFrames && !informationTrial && !deferredTask && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+        if (!regionFrames && !informationTrial && !deferredTask && !lengthTrial && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
           event.preventDefault()
           chooseDetection(event.key.toLowerCase() === 's', 'teclado')
         }
@@ -644,7 +678,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36">
               <path d={cardPaths[card.symbol]} fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
-          </div> : information ? <div>
+          </div> : length ? <LengthBoard problem={length} /> : information ? <div>
             <p>{information.visitor} procura {information.material} e leu o aviso inicial.</p>
             <p>Aviso inicial · {information.previous_place}</p>
             <p>Aviso atualizado · {information.updated_place}. Este é o local atual.</p>
@@ -682,6 +716,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           <button type="button" className="button secondary" disabled={!screen.ready || markedInWindow}
             onClick={(event) => markDeferredCard(inputFor(event))}>Marcar cartão</button>
           <button type="button" className="button secondary" disabled={!screen.ready} onClick={skipDeferredCard}>Pular cartão</button>
+        </div> : length ? <div className="actions">
+          {length.options.map((option, index) => <button key={option} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>
+            {lengthOptions[option]}
+          </button>)}
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={() => recordLengthDisposition('indeterminacao')}>Não consigo determinar</button>
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={() => recordLengthDisposition('recusa')}>Prefiro não responder</button>
         </div> : information ? <div className="actions">
           {information.options.map((option, index) => <button key={option} type="button" className="button secondary"
             disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>

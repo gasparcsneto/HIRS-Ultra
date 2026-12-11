@@ -46,6 +46,51 @@ struct BinaryStimulus {
     proportion: Option<ProportionCase>,
     information_case: Option<InformationCase>,
     prospective_case: Option<ProspectiveCase>,
+    length_case: Option<LengthCase>,
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum LengthComparison {
+    AMenor,
+    Iguais,
+    AMaior,
+}
+
+#[derive(Deserialize)]
+struct LengthCase {
+    lengths: [u16; 2],
+    peripheral_spacing: Option<[u16; 2]>,
+    options: [LengthComparison; 3],
+}
+
+impl LengthCase {
+    fn key(&self, condition: usize) -> Option<u8> {
+        let [a, b] = self.lengths;
+        let geometry = match a.cmp(&b) {
+            std::cmp::Ordering::Less => LengthComparison::AMenor,
+            std::cmp::Ordering::Equal => LengthComparison::Iguais,
+            std::cmp::Ordering::Greater => LengthComparison::AMaior,
+        };
+        let context_valid = match self.peripheral_spacing {
+            None => condition == 0,
+            Some([82, 112] | [112, 82]) => condition == 1,
+            Some(_) => false,
+        };
+        let [first, second, third] = self.options;
+        if !context_valid
+            || ![a, b].into_iter().all(|length| (40..=72).contains(&length))
+            || first == second
+            || first == third
+            || second == third
+        {
+            return None;
+        }
+        self.options
+            .iter()
+            .position(|&option| option == geometry)
+            .and_then(|index| u8::try_from(index).ok())
+    }
 }
 
 #[derive(Deserialize)]
@@ -268,6 +313,10 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ComparacaoSegmentosEmContexto {
+            let derived = self.length_case.as_ref()?.key(self.condition)?;
+            return (self.object_key == Some(derived) && self.expected).then_some(true);
+        }
         if kind == Kind::ClassificacaoComAcaoAdiada {
             let case = self.prospective_case.as_ref()?;
             return (self.condition == case.condition() && self.expected == case.expected())
@@ -384,6 +433,7 @@ pub enum Kind {
     ProporcoesCartoes,
     AcessoInformacaoPersonagem,
     ClassificacaoComAcaoAdiada,
+    ComparacaoSegmentosEmContexto,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -508,6 +558,15 @@ pub struct Detection {
     information_detail: Option<InformationDetail>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     prospective_window: Option<ProspectiveWindow>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    length_disposition: Option<LengthDisposition>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum LengthDisposition {
+    Indeterminacao,
+    Recusa,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -596,6 +655,7 @@ pub enum Block {
     ProporcoesCartoes { trials: Vec<Detection> },
     AcessoInformacaoPersonagem { trials: Vec<Detection> },
     ClassificacaoComAcaoAdiada { trials: Vec<Detection> },
+    ComparacaoSegmentosEmContexto { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -749,6 +809,14 @@ struct ConditionResult {
     information: Option<InformationCounts>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     prospective: Option<ProspectiveCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    length_dispositions: Option<LengthDispositions>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct LengthDispositions {
+    indeterminate: usize,
+    refused: usize,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -821,6 +889,9 @@ impl Block {
             Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
             Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
             Self::ProporcoesCartoes { trials } => (trials, Kind::ProporcoesCartoes),
+            Self::ComparacaoSegmentosEmContexto { trials } => {
+                (trials, Kind::ComparacaoSegmentosEmContexto)
+            }
             Self::ClassificacaoComAcaoAdiada { trials } => {
                 (trials, Kind::ClassificacaoComAcaoAdiada)
             }
@@ -849,7 +920,8 @@ impl Summary {
         if matches!(
             trial.information_detail,
             Some(InformationDetail::Abstention)
-        ) {
+        ) || trial.length_disposition.is_some()
+        {
             return;
         }
         match trial.response {
@@ -952,12 +1024,17 @@ impl Detection {
         }
     }
 
-    fn valid(&self, duration_ms: u32, limit_ms: u32, allow_procedure: bool) -> bool {
+    fn valid(&self, duration_ms: u32, limit_ms: u32, kind: Kind) -> bool {
         (450..=10_000).contains(&self.onset_ms)
             && self.onset_ms <= duration_ms
             && (1..=2_000).contains(&self.frame_ms)
             && self.proportion_procedure.is_none_or(|procedure| {
-                allow_procedure && self.response.is_some() && procedure.valid()
+                kind == Kind::ProporcoesCartoes && self.response.is_some() && procedure.valid()
+            })
+            && (kind != Kind::ComparacaoSegmentosEmContexto
+                || self.object_choice.is_none_or(|choice| choice < 3))
+            && self.length_disposition.is_none_or(|_| {
+                kind == Kind::ComparacaoSegmentosEmContexto && self.response.is_none()
             })
             && match (self.response, self.response_ms, self.input, self.confidence) {
                 (None, None, None, None) => true,
@@ -1015,11 +1092,7 @@ impl Submission {
                         && trial.information_valid(stimulus.information_case.as_ref(), kind)
                         && trial.prospective_valid(kind, self.duration_ms, design.limit_ms)
                         && trial.preview_matches(design, stimulus)
-                        && trial.valid(
-                            self.duration_ms,
-                            design.limit_ms,
-                            kind == Kind::ProporcoesCartoes,
-                        )
+                        && trial.valid(self.duration_ms, design.limit_ms, kind)
                 });
         }
         match &self.block {
@@ -1081,7 +1154,7 @@ impl Submission {
                             && trial.object_matches(None)
                             && trial.information_valid(None, kind)
                             && trial.prospective_window.is_none()
-                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS, false)
+                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS, kind)
                     })
             }
             Block::EstruturaVisual { trials } if kind == Kind::EstruturaVisual => {
@@ -1099,7 +1172,7 @@ impl Submission {
                                 && trial.information_valid(None, kind)
                                 && trial.prospective_window.is_none()
                                 && trial.preview_ms.is_none()
-                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, false)
+                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, kind)
                         })
             }
             _ => false,
@@ -1213,6 +1286,7 @@ impl Submission {
             | Block::ProporcoesCartoes { .. }
             | Block::AcessoInformacaoPersonagem { .. }
             | Block::ClassificacaoComAcaoAdiada { .. }
+            | Block::ComparacaoSegmentosEmContexto { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
@@ -1236,6 +1310,8 @@ impl Submission {
                             .then(InformationCounts::default),
                         prospective: (kind == Kind::ClassificacaoComAcaoAdiada)
                             .then(ProspectiveCounts::default),
+                        length_dispositions: (kind == Kind::ComparacaoSegmentosEmContexto)
+                            .then(LengthDispositions::default),
                     })
                     .collect();
                 summary.trials = trials.len();
@@ -1244,6 +1320,13 @@ impl Submission {
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
                     let condition = &mut conditions[stimulus.condition];
                     summary.record_binary(&mut condition.counts, trial);
+                    if let Some(counts) = &mut condition.length_dispositions {
+                        match trial.length_disposition {
+                            Some(LengthDisposition::Indeterminacao) => counts.indeterminate += 1,
+                            Some(LengthDisposition::Recusa) => counts.refused += 1,
+                            None => {}
+                        }
+                    }
                     if let (Some(counts), Some(window)) =
                         (&mut condition.prospective, &trial.prospective_window)
                     {

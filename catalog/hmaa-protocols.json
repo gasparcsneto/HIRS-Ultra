@@ -1,5 +1,5 @@
 {
-  "version": "1.29.0",
+  "version": "1.30.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -10255,6 +10255,36 @@
           "reason": "Cartões e operação autorais, sem reprodução de teste. Indicador hirs30-evento-execucao, revisão 1. Fonte einstein-mcdaniel-prospectiva-1990. Coleta própria.",
           "steps": [],
           "experiment": "classificacao_com_acao_adiada"
+        }
+      }
+    },
+    {
+      "id": "comparacao_segmentos_em_contexto",
+      "title": "Comparar comprimentos com e sem contexto visual",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe a extensão dos segmentos A e B em cada quadro. Escolha a relação percebida, indique quando não consegue determinar ou pule a resposta. Mantenha a tela na mesma escala durante a série.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 6,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gv",
+      "protocol": {
+        "atlas_node": "hirs54-julgamento-de-igualdade-com-contexto-visual",
+        "purpose": "Registrar julgamentos de comprimento com e sem marcas periféricas em comparações geométricas autorais.",
+        "completion": "Registrar 12 quadros, incluindo escolhas geométricas, indeterminação, recusa ou omissão.",
+        "limitation": "Dispositivo, ordem, reapresentação dos pares e visão afetam a observação. O efeito do contexto requer investigação. O relógio mede eventos de software.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas decisões voluntárias sobre os segmentos, suas condições de apresentação, omissões e marcas de software. Posso interromper ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Quadros autorais sem reprodução de teste. Indicador hirs54-julgamento-de-igualdade-com-contexto-visual, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [],
+          "experiment": "comparacao_segmentos_em_contexto"
         }
       }
     }

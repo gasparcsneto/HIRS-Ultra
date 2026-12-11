@@ -627,3 +627,20 @@ sem marca não permite identificar se a pessoa percebeu a pista ou lembrou
 da intenção. As marcas do navegador não medem a apresentação física.
 A fonte fundamenta a noção de intenção adiada. Os cartões, a cronologia
 e a regra de marcação são autorais. [Einstein e McDaniel, 1990](https://doi.org/10.1037/0278-7393.16.4.717)
+
+## Comparação de segmentos com marcas periféricas
+
+O HMAA 1.30.0 inclui seis pares de segmentos, apresentados em quadros
+neutros e com marcas periféricas. Ambos os segmentos de cada quadro usam
+a mesma escala de desenho, contraste, alinhamento e largura de traço.
+O servidor calcula a chave pelos comprimentos inteiros do catálogo.
+O relatório separa respostas substantivas, indeterminações, recusas e
+omissões por tempo, com contagens por condição e vínculo ao Atlas.
+
+As geometrias se repetem entre as condições. A posição média dos tipos
+de relação e a ordem das opções foram equilibradas no desenho. Ordem
+fixa, hábito, visão e dispositivo podem influenciar o julgamento.
+Nenhum efeito de enquadramento foi estabelecido empiricamente. O
+relógio registra eventos de software. A fonte fundamenta o tema do
+julgamento visual. Os quadros são originais do HIRS.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

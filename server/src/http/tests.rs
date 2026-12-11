@@ -2981,6 +2981,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "einstein-prospectiva-evento",
             "classificacao_com_acao_adiada",
         ),
+        ("chc21-gv", "comparacao_segmentos_em_contexto"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -3003,6 +3004,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "iniciar {kind} em {scope}"
         );
         let deferred = kind == "classificacao_com_acao_adiada";
+        let length_comparison = kind == "comparacao_segmentos_em_contexto";
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
             .unwrap()
@@ -3011,7 +3013,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             .map(|(index, stimulus)| {
                 let expected = stimulus["expected"].as_bool().unwrap();
                 let information = kind == "acesso_informacao_personagem";
-                let answered = index > 0 && !(information && index == 1);
+                let answered = index > 0 && !(information && index == 1)
+                    && !(length_comparison && index < 3);
                 let recognition = kind == "reconhecimento_arranjos";
                 let preview = fixtures[kind]["preview_step_ms"].as_u64().map(|step| {
                     step * stimulus["preview"].as_array().unwrap().len() as u64
@@ -3050,6 +3053,19 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 }
                 if answered && !stimulus["object_key"].is_null() {
                     trial["object_choice"] = stimulus["object_key"].clone();
+                }
+                if length_comparison {
+                    trial["confidence"] = Value::Null;
+                    match index {
+                        1 => trial["length_disposition"] = json!("indeterminacao"),
+                        2 => trial["length_disposition"] = json!("recusa"),
+                        3 => {
+                            let key = stimulus["object_key"].as_u64().unwrap();
+                            trial["object_choice"] = json!((key + 1) % 3);
+                            trial["response"] = json!(false);
+                        }
+                        _ => {}
+                    }
                 }
                 if information && index == 1 {
                     trial["information_detail"] = json!({"kind":"abstention"});
@@ -3143,6 +3159,24 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 StatusCode::UNPROCESSABLE_ENTITY
             );
         }
+        if length_comparison {
+            let mut absent_and_answered = save.clone();
+            absent_and_answered["observation"]["block"]["trials"][3]["length_disposition"] =
+                json!("recusa");
+            assert_eq!(
+                post(absent_and_answered).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+            let mut wrong_key = save.clone();
+            wrong_key["observation"]["block"]["trials"][3]["response"] = json!(true);
+            assert_eq!(post(wrong_key).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut outside_options = save.clone();
+            outside_options["observation"]["block"]["trials"][3]["object_choice"] = json!(3);
+            assert_eq!(
+                post(outside_options).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        }
         if deferred {
             let mut after_skip = save.clone();
             after_skip["observation"]["block"]["trials"][4]["prospective_window"]["action"] =
@@ -3171,6 +3205,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             misplaced["observation"]["block"]["trials"][0]["prospective_window"] =
                 json!({"end":"pulada","ended_ms":2100,"action":null});
             assert_eq!(post(misplaced).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut misplaced_length = save.clone();
+            misplaced_length["observation"]["block"]["trials"][0]["length_disposition"] =
+                json!("indeterminacao");
+            assert_eq!(
+                post(misplaced_length).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
         }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
@@ -3197,6 +3238,23 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if length_comparison {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["exact"], 8);
+            let conditions = summary["conditions"].as_array().unwrap();
+            let count = |key: &str| {
+                conditions
+                    .iter()
+                    .map(|row| row["length_dispositions"][key].as_u64().unwrap())
+                    .sum::<u64>()
+            };
+            assert_eq!(count("indeterminate"), 1);
+            assert_eq!(count("refused"), 1);
+            let trials = &entry["experiment"]["draft"]["block"]["trials"];
+            assert!(trials[0]["length_disposition"].is_null());
+            assert!(trials[1]["response_ms"].is_null());
+            assert_eq!(trials[2]["length_disposition"], "recusa");
+        }
         if deferred {
             assert_eq!(summary["trials"], 12);
             assert_eq!(summary["conditions"][0]["counts"]["errors"], 1);

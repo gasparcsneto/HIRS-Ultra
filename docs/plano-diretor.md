@@ -762,3 +762,12 @@ A oferta de atividades permanece a mesma. A escolha situada, a diferença
 acústica percebida, o gesto emitido e a reação relatada têm interpretações
 próprias e precisam de investigação adicional.
 [HEXACO](https://hexaco.org/scaledescriptions) · [CHC](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)
+
+O HMAA 1.30.0 acrescenta um experimento autoral para julgamento de
+comprimento em uma área visual antes contemplada por ficha.
+A escala de apresentação é compartilhada dentro do quadro. O
+registro distingue o julgamento geométrico de indeterminação, recusa e
+omissão. Os seis pares se repetem nas duas condições, com dependência
+de origem. O efeito das marcas periféricas permanece uma pergunta de
+investigação.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

@@ -4121,5 +4121,265 @@
         }
       }
     ]
+  },
+  "comparacao_segmentos_em_contexto": {
+    "labels": [
+      "Sem elementos periféricos",
+      "Com elementos periféricos"
+    ],
+    "indicator": "hirs54-julgamento-de-igualdade-com-contexto-visual",
+    "legend": "Comparar segmentos em quadros visuais",
+    "prompt": "Compare o comprimento dos dois segmentos horizontais, sem medir ou alterar a apresentação.",
+    "yes": "Julgamento compatível com a geometria",
+    "no": "Outro julgamento",
+    "limit_ms": 12000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L3",
+          "lengths": [
+            56,
+            64
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "iguais",
+            "a_menor",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L2",
+          "lengths": [
+            54,
+            54
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_menor",
+            "iguais",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L5",
+          "lengths": [
+            64,
+            56
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_menor",
+            "iguais",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L3",
+          "lengths": [
+            56,
+            64
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_menor",
+            "a_maior",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L2",
+          "lengths": [
+            54,
+            54
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "iguais",
+            "a_maior",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L5",
+          "lengths": [
+            64,
+            56
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_maior",
+            "a_menor",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L4",
+          "lengths": [
+            62,
+            48
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "iguais",
+            "a_menor",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L6",
+          "lengths": [
+            68,
+            68
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_menor",
+            "a_maior",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L1",
+          "lengths": [
+            48,
+            62
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "iguais",
+            "a_maior",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L4",
+          "lengths": [
+            62,
+            48
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_maior",
+            "iguais",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L6",
+          "lengths": [
+            68,
+            68
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "a_maior",
+            "iguais",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L1",
+          "lengths": [
+            48,
+            62
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_maior",
+            "a_menor",
+            "iguais"
+          ]
+        }
+      }
+    ]
   }
 }

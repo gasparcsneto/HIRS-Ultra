@@ -2071,6 +2071,58 @@ test('registra classificação e ação adiada em eventos separados a 320 px', a
   await expect(acknowledge).toHaveCount(0)
 })
 
+test('mantém uma escala para segmentos com ou sem marcas periféricas a 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=chc21-gv&protocolo=comparacao_segmentos_em_contexto&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar comprimentos com e sem contexto visual/ }).click()
+  const task = page.getByRole('group', { name: 'Comparar segmentos em quadros visuais' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const board = task.getByRole('img', { name: 'Segmentos horizontais A e B' })
+  const geometry = () => board.locator('line').evaluateAll((lines) => lines.map((element) => {
+    const line = element as SVGLineElement
+    const matrix = line.getScreenCTM()!
+    return { length: line.x2.baseVal.value - line.x1.baseVal.value, scale: matrix.a }
+  }))
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(board).toBeVisible()
+  await expect(board.locator('rect')).toHaveCount(0)
+  const neutral = await geometry()
+  expect(neutral.map((line) => line.length)).toEqual([56, 64])
+  expect(neutral[0].scale).toBeCloseTo(neutral[1].scale, 5)
+  await task.getByRole('button', { name: 'A é mais curto', exact: true }).click()
+  await start.click()
+  await expect(board.locator('rect')).toHaveCount(8)
+  const contextual = await geometry()
+  expect(contextual.map((line) => line.length)).toEqual([54, 54])
+  expect(contextual[0].scale).toBeCloseTo(contextual[1].scale, 5)
+  expect(contextual[0].scale).toBeCloseTo(neutral[0].scale, 2)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await task.getByRole('button', { name: 'Não consigo determinar', exact: true }).click()
+  await start.click()
+  await task.getByRole('button', { name: 'Prefiro não responder', exact: true }).click()
+  const save = page.waitForRequest((request) => request.method() === 'POST' && request.postData()?.includes('salvar_experimento') === true)
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const trials = (await save).postDataJSON().observation.block.trials
+  expect(trials[0].object_choice).toBe(1)
+  expect(trials[1].length_disposition).toBe('indeterminacao')
+  expect(trials[2].length_disposition).toBe('recusa')
+  expect(trials[1].response_ms).toBeNull()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/3 de 12 tentativas/)).toBeVisible()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)
