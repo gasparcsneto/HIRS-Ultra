@@ -1,6 +1,6 @@
 {
-  "version": "1.27.0",
-  "ontology_release": "0.56.0",
+  "version": "1.28.0",
+  "ontology_release": "0.57.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3457,6 +3457,66 @@
       "context": "Atividade delimitada sem nomes, grupos reconhecíveis ou categorias sensíveis",
       "window": "Logo após uma ocasião declarada ou em recordação identificada como posterior",
       "limitation": "Semelhança percebida não demonstra homogeneidade objetiva. Registre contraexemplo, ausência de informação ou recusa, conforme o relato. Declare origem comum para registros da mesma situação."
+    },
+    "hirs57-franqueza-ante-vantagem-interpessoal": {
+      "method": "escolha declarada em cenário original",
+      "context": "Avaliação de uma pessoa inventada que poderia favorecer quem responde",
+      "window": "Uma apresentação, com resposta imaginada e justificativa da mesma ocasião",
+      "limitation": "Franqueza, discrição, dúvida e busca de vantagem podem coexistir. A escolha imaginada e a explicação têm origem comum."
+    },
+    "hirs57-ganho-proprio-ante-registro-incorreto": {
+      "method": "escolha declarada em cenário original",
+      "context": "Distribuição fictícia com regra explícita e erro favorável a uma personagem",
+      "window": "Uma decisão imaginada após ler a regra e o registro",
+      "limitation": "Incerteza, recusa e escolha de apontar a diferença são registros distintos. Escolha e justificativa podem ter origem comum."
+    },
+    "hirs57-sinal-material-de-prestigio-na-escolha": {
+      "method": "escolha declarada em cenário original",
+      "context": "Dois objetos fictícios com função, qualidade e custo iguais. Apenas um recebe indicação de exclusividade",
+      "window": "Uma escolha, com possibilidade de ausência de preferência",
+      "limitation": "O motivo declarado pode refletir novidade, estética ou prestígio. A escolha e sua justificativa têm origem comum."
+    },
+    "hirs57-merito-proprio-ante-reconhecimento-compartilhado": {
+      "method": "autorrelato situado em cenário original",
+      "context": "Reconhecimento compartilhado entre personagens com contribuições equivalentes",
+      "window": "Uma ocasião simulada, com mérito percebido e informação indisponível",
+      "limitation": "Preferir compartilhar crédito pode refletir convenção ou conveniência. Escolha, motivo e comentário podem ter origem comum."
+    },
+    "hirs57-ordenacao-propria-mantida-em-conjunto": {
+      "method": "descrição de artefato autorizado",
+      "context": "Material próprio e genérico organizado por critério informado pela pessoa",
+      "window": "Comparação entre duas disposições registradas no mesmo episódio ou uma única descrição",
+      "limitation": "Disposição observada, preferência e facilidade de localizar são informações distintas. Registros do mesmo conjunto podem ter origem comum."
+    },
+    "hirs57-esforco-voluntario-ate-criterio-delimitado": {
+      "method": "autorrelato de episódio",
+      "context": "Tarefa voluntária com critério de conclusão especificado ou reconstruído",
+      "window": "Da explicitação do critério até o ajuste ou o encerramento relatado",
+      "limitation": "Esforço percebido, exigência e resultado não informam a mesma operação. Relatos da decisão e da execução podem ter origem comum."
+    },
+    "hirs57-alternativa-incomum-considerada-em-situacao-neutra": {
+      "method": "escolha declarada em cenário original",
+      "context": "Dois procedimentos seguros e adequados, apresentados como habitual e incomum",
+      "window": "Uma comparação de alternativas antes de qualquer execução",
+      "limitation": "Considerar uma possibilidade difere de preferir novidade ou executá-la. Respostas sobre o mesmo par têm origem comum."
+    },
+    "hirs57-resposta-propria-apos-atrito-breve": {
+      "method": "autorrelato de episódio",
+      "context": "Contrariedade leve e voluntária, descrita sem terceiros identificáveis",
+      "window": "Entre o atrito, a espera e a reação relatada no mesmo episódio",
+      "limitation": "Demora ou silêncio podem ter vários motivos. Sensação e ação descritas no mesmo relato têm origem comum."
+    },
+    "hirs57-preservacao-de-imagem-ante-correcao-visivel": {
+      "method": "justificativa em cenário original",
+      "context": "Correção de erro benigno com opções igualmente eficazes e distinta visibilidade social",
+      "window": "Uma decisão imaginada com motivo anterior a qualquer resultado",
+      "limitation": "Visibilidade, privacidade e constrangimento têm implicações distintas. A escolha e o motivo declarado podem ter origem comum."
+    },
+    "hirs57-reconhecimento-de-competencia-como-motivo-da-meta": {
+      "method": "autorrelato situado ou cenário original",
+      "context": "Projeto de baixo risco com resultado e padrão de reconhecimento explicitados",
+      "window": "Da formulação ou lembrança do objetivo até o registro do motivo declarado",
+      "limitation": "Atender a um padrão não estabelece que ele motivou a escolha. Relato do objetivo e sua justificativa podem ter origem comum."
     }
   }
 }

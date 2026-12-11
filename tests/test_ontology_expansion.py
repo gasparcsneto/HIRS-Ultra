@@ -772,6 +772,47 @@ class OntologyExpansionTest(unittest.TestCase):
                          {group: (1, "agrupamento"), **dict.fromkeys(beliefs, (1, "crenca")),
                           **dict.fromkeys(attribution_targets, (1, "indicador"))})
         mapping.update(attribution_classes)
+        values = review.load(catalog / "ontology-personality-values-situated-batch.json")
+        values_release = self.atlas_release(catalog, values["release"])
+        values_base = preceding(values_release, values)
+        values_sheet = catalog / "sources/hio-personalidade-e-valores-situados.tsv"
+        self.assertEqual(classes.batch(values_base, values_sheet, [], values_release["release"]), values)
+        self.assertEqual(review.expand_batch(values_base, values), values_release)
+        review.assess(values_base, values_release)
+        value_targets = {
+            "hirs57-franqueza-ante-vantagem-interpessoal": "hexaco-faceta-sinceridade",
+            "hirs57-ganho-proprio-ante-registro-incorreto": "hexaco-faceta-justica",
+            "hirs57-sinal-material-de-prestigio-na-escolha": "hexaco-faceta-desinteresse-luxo",
+            "hirs57-merito-proprio-ante-reconhecimento-compartilhado": "hexaco-modestia",
+            "hirs57-ordenacao-propria-mantida-em-conjunto": "hexaco-faceta-organizacao",
+            "hirs57-esforco-voluntario-ate-criterio-delimitado": "hexaco-faceta-diligencia",
+            "hirs57-alternativa-incomum-considerada-em-situacao-neutra": "hexaco-faceta-nao-convencionalidade",
+            "hirs57-resposta-propria-apos-atrito-breve": "hexaco-faceta-paciencia",
+            "hirs57-preservacao-de-imagem-ante-correcao-visivel": "schwartz21-imagem",
+            "hirs57-reconhecimento-de-competencia-como-motivo-da-meta": "schwartz21-realizacao",
+        }
+        self.assertEqual(values["sources"], [])
+        self.assertEqual({node["id"]: (node["kind"], node["status"]) for node in values["nodes"]},
+                         dict.fromkeys(value_targets, ("indicador", "candidato")))
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in values["relations"]}, value_targets)
+        self.assertEqual(len(values["relations"]), len(value_targets))
+        _, _, previous_links = current_graph(values_base)
+        _, _, new_links = current_graph(values_release)
+        for edge in values["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertEqual((edge["predicate"], edge["to"]["version"]), ("operacionaliza", 1))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(set(new_links[target]), {indicator})
+            source = {"hexaco-modestia": "hexaco-descricoes",
+                      "schwartz21-imagem": "schwartz-refinado-2012",
+                      "schwartz21-realizacao": "schwartz-refinado-2012"}.get(target, "hexaco-official-facets")
+            self.assertEqual(edge["source_ids"], [source])
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        value_classes = classes.overrides(values_sheet)
+        self.assertEqual(value_classes, dict.fromkeys(value_targets, (1, "indicador")))
+        mapping.update(value_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

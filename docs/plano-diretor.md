@@ -652,3 +652,14 @@ experimento autoral de rastreamento em linhas. A tarefa usa cruzamentos
 sem junção, alterna o lado de entrada e apresenta dois destinos
 plausíveis. A chave geométrica e os registros descritivos pertencem
 à edição do experimento. [HMAA](hmaa.md)
+
+O Atlas 0.57.0 acrescenta dez indicadores candidatos para facetas
+vigentes de personalidade e valores. Os cenários distinguem franqueza,
+resposta a uma vantagem indevida, interesse pelo prestígio, mérito
+próprio e consideração de alternativas incomuns. Os registros situados
+descrevem a disposição de um conjunto, o esforço até um critério e a
+reação após contrariedade. Dois
+indicadores tratam de imagem e reconhecimento como possíveis motivos
+declarados. As fichas descrevem janela, contexto, insuficiência e origem
+comum. A inclusão descreve possibilidades de observação sem ativar
+protocolos ou instrumentos. [Lee e Ashton](https://hexaco.org/scaledescriptions) · [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
