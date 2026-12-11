@@ -1,0 +1,224 @@
+{
+  "base_release": "0.69.0",
+  "release": "0.70.0",
+  "nodes": [
+    {
+      "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+      "kind": "subdominio",
+      "label": "Operações na resolução criativa de um problema",
+      "definition": "Recorte curatorial de operações do processo criativo descrito por Amabile. Reúne explicitação do problema, preparação, teste da solução e comunicação da resposta. As operações podem reaparecer ou ocorrer em ordens diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-explicitacao-do-problema-criativo",
+      "kind": "faceta",
+      "label": "Explicitação ou reformulação de um problema aberto",
+      "definition": "Articular que problema se busca resolver ou rever sua formulação quando ela deixa de representar a questão relevante. A operação especifica o problema; ainda pode não haver solução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-preparacao-para-solucao-criativa",
+      "kind": "faceta",
+      "label": "Preparação dirigida a um problema aberto",
+      "definition": "Buscar informação ou desenvolver um recurso necessário para enfrentar um problema específico antes ou durante sua resolução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-teste-de-viabilidade-da-solucao",
+      "kind": "faceta",
+      "label": "Teste de viabilidade de uma solução escolhida",
+      "definition": "Submeter uma resposta selecionada a uma verificação concreta de exequibilidade ou aderência às condições do problema. O teste pode falhar e motivar revisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "amabile-comunicacao-da-solucao-proposta",
+      "kind": "faceta",
+      "label": "Comunicação de uma solução a outras pessoas",
+      "definition": "Explicitar a resposta escolhida de modo que outras pessoas possam conhecer a solução articulada para o problema. Não requer que a aceitem ou que a solução esteja implementada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "id": "sdt-adocao-de-tecnologia-recorte-conceitual",
+      "kind": "subdominio",
+      "label": "Razões e competência percebida na adoção de tecnologia",
+      "definition": "Recorte dos dois objetos descritos pelo Center for Self-Determination Theory para o ingresso no uso de uma tecnologia específica: as razões para adotá-la e a expectativa percebida de conseguir usá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "id": "sdt-motivo-de-adocao-tecnologia-especifica",
+      "kind": "faceta",
+      "label": "Razão declarada para adotar uma tecnologia específica",
+      "definition": "Motivo atribuído a começar a usar uma tecnologia identificada, independentemente de conseguir utilizá-la, concluir o cadastro ou manter o uso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "id": "sdt-competencia-percebida-uso-tecnologia-especifica",
+      "kind": "faceta",
+      "label": "Competência percebida no início do uso de uma tecnologia",
+      "definition": "Avaliação própria sobre conseguir utilizar uma tecnologia específica no contexto em que se considera ou se inicia sua adoção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-explicitacao-do-problema-criativo",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-preparacao-para-solucao-criativa",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-teste-de-viabilidade-da-solucao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "amabile-comunicacao-da-solucao-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-funcoes-no-processo-de-solucao-criativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-adocao-de-tecnologia-recorte-conceitual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-motivo-de-adocao-tecnologia-especifica",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-adocao-de-tecnologia-recorte-conceitual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-competencia-percebida-uso-tecnologia-especifica",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-adocao-de-tecnologia-recorte-conceitual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-acta-descricao-institucional"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "sdt-acta-descricao-institucional",
+      "citation": "Center for Self-Determination Theory. Diretório Questionnaires, ficha descritiva de Autonomy and Competence in Technology Adoption Questionnaire (ACTA). Descrição conceitual institucional, sem material de medida.",
+      "locator": "https://selfdeterminationtheory.org/questionnaires/",
+      "accessed_on": "2026-12-11"
+    }
+  ]
+}

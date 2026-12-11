@@ -858,3 +858,17 @@ As fichas usam observações facultativas, janelas e critérios de
 ausência ou recusa. A origem comum fica registrada quando os campos
 vêm do mesmo relato ou ocasião. Os oito vínculos ampliam a cobertura
 operacional candidata. [Lote, definições e fontes do Atlas](../catalog/ontology-local-operational-diversity-batch.json)
+
+O Atlas 0.70.0 acrescenta dois agrupamentos e seis facetas em Resolução de
+problemas e Comportamento digital. Explicitar a questão, obter recursos,
+testar uma resposta e comunicá-la são operações distintas da resolução
+criativa. Podem reaparecer em ordens diferentes. Gerar opções para um
+enunciado deixa em aberto se a pessoa reformulou o problema.
+[Amabile, 2012, pp. 5–6](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)
+
+Na adoção de uma tecnologia específica, a razão para começar a usar
+e a competência percebida são conceitos distintos. Começar por uma
+exigência do trabalho deixa em aberto se a pessoa acredita que conseguirá
+usar a tecnologia. A fonte institucional descreve o objeto de estudo.
+O lote acrescenta uma referência conceitual, preservando os bloqueios
+do catálogo instrumental. [Center for Self-Determination Theory, ficha ACTA](https://selfdeterminationtheory.org/questionnaires/)

@@ -939,6 +939,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1356,6 +1357,45 @@ class OntologyExpansionTest(unittest.TestCase):
                                    "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995"})
         self.assertEqual({target for target in set(links) | set(old_links) if links.get(target) != old_links.get(target)},
                          targets)
+
+    def test_creative_operations_and_digital_adoption_preserve_distinct_sources_and_types(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-problem-technology-taxonomy-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"
+        sources = review.load(catalog / "sources/hio-resolucao-criativa-e-adocao-digital-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], sources)
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        creativity = "amabile-funcoes-no-processo-de-solucao-criativa"
+        adoption = "sdt-adocao-de-tecnologia-recorte-conceitual"
+        operations = {"amabile-explicitacao-do-problema-criativo", "amabile-preparacao-para-solucao-criativa",
+                      "amabile-teste-de-viabilidade-da-solucao", "amabile-comunicacao-da-solucao-proposta"}
+        motive = "sdt-motivo-de-adocao-tecnologia-especifica"
+        competence = "sdt-competencia-percebida-uso-tecnologia-especifica"
+        self.assertEqual(classes.overrides(sheet), {creativity: (1, "agrupamento"), adoption: (1, "agrupamento"),
+                                                     **dict.fromkeys(operations, (1, "comportamento")),
+                                                     motive: (1, "faceta"), competence: (1, "crenca")})
+        before, _, prior_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, prior_links)
+        self.assertEqual(set(active) - set(before), operations | {creativity, adoption, motive, competence})
+        self.assertEqual(parents[creativity], {"macro-21"})
+        self.assertEqual(parents[adoption], {"macro-48"})
+        self.assertEqual({row["id"] for row in sources}, {"sdt-acta-descricao-institucional"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (creativity, operations, "amabile-criatividade-componentes-2012"),
+            (adoption, {motive, competence}, "sdt-acta-descricao-institucional"),
+        ):
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
