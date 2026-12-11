@@ -964,6 +964,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-linguagem-e-sinais-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-sinal-social-e-contexto.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1771,6 +1772,16 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-01", "macro-06", "macro-25", "macro-26", "macro-31", "macro-42", "macro-45"},
             {"condon-sapa-spi-preprint-v1", "hexaco-official-facets", "nimh-rdoc-definitions",
              "oms-cif-lista-2-1a", "promis-adult-core-domains", "ryff-bem-estar-revisao-2014"},
+        )
+
+    def test_reference_and_learning_observations_link_first_distinct_referents(self):
+        self.assert_new_direct_observations(
+            "ontology-reference-learning-observables-batch.json",
+            "hio-observaveis-de-referencia-e-aprendizagem.tsv", 10,
+            {"macro-01", "macro-06", "macro-10", "macro-14", "macro-41", "macro-49"},
+            {"hexaco-descricoes", "hexaco-official-facets", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
+             "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995",
+             "vignoles-motivos-identidade-2006"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

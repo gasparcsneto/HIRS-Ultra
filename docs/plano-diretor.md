@@ -890,6 +890,16 @@ requer outro desenho. A referência e a curadoria preservam o grafo
 direto e os materiais da tarefa existente.
 [Wagers, Lau e Phillips, 2009](https://doi.org/10.1016/j.jml.2009.04.002)
 
+O Atlas 0.95.0 acrescenta dez primeiras ligações diretas. As
+fichas de aprendizagem separam sinal, ação e contexto, com
+retorno simbólico sempre presente e sem valor material. A
+interpretação depende também do valor reconhecido pela pessoa.
+A profundidade percebida do sono permanece um relato subjetivo.
+As fichas de apreciação, ajuda e privilégio registram situações
+delimitadas e preservam a recusa. A ficha de conhecimento
+declarativo existente cobre o recorte já operacionalizado.
+[Lote, definições e fontes](../catalog/ontology-reference-learning-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.94.0",
+  "ontology_release": "0.95.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4573,6 +4573,66 @@
       "context": "Caso original de grupo inteiramente fictício, sem grupos ou práticas identitárias reais. Conservar apenas categoria da convenção.",
       "window": "Antes da tentativa de acesso, após indicar a convenção aplicável naquela ocasião.",
       "limitation": "Opinião privada, posição coletiva genérica e ato isolado não formam convenção. Fichas de e460 e e465 do mesmo caso podem compartilhar origem. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-previsao-por-sinal-apos-exposicoes-simbolicas": {
+      "method": "Registrar inicialmente a previsão ou desconhecimento, apresentar blocos de exposições onde ambos os sinais sempre recebem retorno simbólico e comparar a previsão posterior.",
+      "context": "Situação autoral neutra e voluntária, com a mesma quantidade de retorno em todas as condições e sem valor material. Guardar categoria de reconhecimento do valor, se informado.",
+      "window": "Antes da primeira exposição e após o bloco comparável, antes de explicar qualquer relação.",
+      "limitation": "Reconhecer o sinal ou registrar expectativa uma única vez não estabelece mudança associada. Se o retorno não for valorizado pela pessoa, interpretar apenas como previsão categórica. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-previsao-por-acao-apos-exposicoes-simbolicas": {
+      "method": "Manter aparência e contexto, contrabalancear ação e tipo de retorno, e separar escolha de previsão registrada. Apresentar retorno simbólico em todas as ocorrências.",
+      "context": "Caso ficcional, com opções equivalentes em esforço e sem sanção ou benefício material, facultando deixar preferência ou valor relativo indeterminados.",
+      "window": "Na previsão inicial e depois do conjunto de exposições, antes de explicar o mapeamento.",
+      "limitation": "Preferência motora, sequência memorizada e instrução explícita sobre a correspondência têm outros objetos. O registro não mede aprendizagem latente ou motivação. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-previsao-em-contextos-com-sinal-e-acao-constantes": {
+      "method": "Planejar dois blocos autorais com conjuntos distintos de condições de fundo e a mesma ação e pista local. Alternar a ordem dos contextos, mantendo retorno simbólico em todos os casos.",
+      "context": "Caso facultativo de baixo risco em que a configuração contextual se distingue do sinal discreto e permanece estável em cada bloco.",
+      "window": "Antes de apresentar o retorno em cada contexto e ao final de exposições comparáveis, registrando ordem.",
+      "limitation": "O efeito de mudar apenas cor, regra ou posição temporal não caracteriza diferença de contexto. Sem identificação separável, a observação permanece indeterminada. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-motivo-identitario-de-avaliacao-positiva-de-si": {
+      "method": "Guardar categoria de elemento identitário e motivo declarado, permitindo resposta sem esse motivo ou com mais de um motivo.",
+      "context": "Reflexão voluntária sobre descrição genérica, sem solicitar atributo sensível, avaliação de terceiros ou um escore global.",
+      "window": "Na escolha de como se descrever, antes de receber comentário ou validação externa.",
+      "limitation": "Autoavaliação positiva e desejo de aprovação não demonstram a razão identitária. O registro não mede autoestima. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-origem-cultural-atribuida-a-explicacao-de-aprendizagem": {
+      "method": "Guardar categorias de explicação e origem declarada, incluindo origens múltiplas, não lembradas ou reelaboração sem fonte externa identificada.",
+      "context": "Recordação genérica facultativa de aprendizagem, sem nomes de instituições ou pessoas, citações, material original de terceiros ou identificação.",
+      "window": "Após identificar uma explicação própria, antes de reconstituir sua proveniência por outros meios.",
+      "limitation": "Frequentar aula ou discutir entre pares não demonstra que a explicação teve origem nessa experiência. A atribuição não verifica causalidade. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-profundidade-do-sono-declarada-ao-despertar": {
+      "method": "Guardar apenas a categoria de profundidade que a pessoa descreve e a janela aproximada, mantendo satisfação, duração ou reparação como campos diferentes.",
+      "context": "Registro facultativo de noite ou período já ocorrido, sem dispositivo, história clínica, data exata ou instrução para mudar hábitos de sono.",
+      "window": "Ao despertar ou na recordação posterior de uma janela reconhecível, indicando qual foi a ocasião da resposta.",
+      "limitation": "Repouso reparador, fadiga e tempo dormido têm outros referentes. O relato não identifica fases ou condição de sono. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir": {
+      "method": "Guardar categoria da propriedade julgada e a escolha de prosseguir, destacando possibilidade de admiração sem continuar e de continuar por outro motivo.",
+      "context": "Contato facultativo com material original neutro, sem avaliação de obra protegida, norma de qualidade ou dados pessoais.",
+      "window": "Após conhecer a propriedade e antes de comentário ou teste de desempenho.",
+      "limitation": "Sentir beleza e descrever uma propriedade apreciada são operações distintas. A continuidade não mede uma disposição estável. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional": {
+      "method": "Apresentar caso autoral com necessidade prática explícita, opção de auxiliar, alternativa de seguir sem auxiliar e categoria de razão. Guardar escolha e razão separadamente.",
+      "context": "Cena cooperativa fictícia e neutra, sem simulação de dor ou custo material, sanção, benefício ou obrigação de ajudar.",
+      "window": "Após apresentar a necessidade e antes de mostrar eventual desfecho do auxílio.",
+      "limitation": "Simpatia, favor obrigatório e resultado presumido não estabelecem oferta voluntária. Uma escolha situada não representa altruísmo como traço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-excecao-declarada-para-o-proprio-papel": {
+      "method": "Explicitar em caso original os papéis e critérios equivalentes. Pedir escolha e razão categórica sem exigir justificativa.",
+      "context": "Cena neutra e fictícia, sem recursos reais, diferenças de necessidade ou recompensas. Permitir regra uniforme ou referência indeterminada.",
+      "window": "Depois de conhecer os critérios, antes da execução ou comentário.",
+      "limitation": "Preferir uma opção ou reconhecer necessidade legítima que altera o critério não estabelece pretensão. A resposta não mede traço nem diagnóstico. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs95-acesso-a-servico-geral-de-apoio-social": {
+      "method": "Classificar serviço descrito, requisito de acesso e disponibilidade, distinguindo apoio institucional, benefício financeiro e ajuda informal.",
+      "context": "Vinheta autoral impessoal de comunidade fictícia, sem identificar serviço de pessoa real, registro administrativo ou informação clínica.",
+      "window": "Antes de indicar se o serviço foi procurado ou surtiu algum efeito.",
+      "limitation": "A oferta de ajuda por amizade e o acesso a assistência clínica têm outros referentes. Não produzir qualificador funcional ou inferir efeito do serviço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }
