@@ -780,3 +780,13 @@ independente e documentação da temporização de software.
 Os efeitos da regra, a generalização e a validade permanecem
 objetos de investigação.
 [McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O Atlas 0.64.0 acrescenta dez fichas candidatas em oito macrodomínios.
+Os alvos incluem reação estética, regulação interpessoal, solução de
+aritmética simples, reconhecimento de palavras sob ruído, atribuição de
+animacidade, ajuste motor, realce na leitura e tentativa de recuperação.
+Cada ficha distingue a operação observável do resultado interpretado,
+com janela, retenção mínima, informação ausente e origem compartilhada.
+Há dez novos vínculos diretos e a oferta anterior de atividades é
+preservada. Comparações dependem da disponibilidade do contraste em
+cada desenho. [Lote reproduzível e fontes](../catalog/ontology-balanced-operational-acquisition-batch.json)

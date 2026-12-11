@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.63.0",
+  "ontology_release": "0.64.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3649,6 +3649,66 @@
       "context": "Contato espontâneo com objeto autoral ou autorizado e de baixa exposição. Descrever o aspecto estético e o período apenas em categoria genérica. Não solicitar evento autobiográfico, identidade de outra pessoa ou exemplar protegido",
       "window": "Durante ou logo após o mesmo contato, antes de conversar sobre a experiência. Marcar recordação posterior ou momento desconhecido",
       "limitation": "Lembrança, hábito familiar, tristeza e comoção podem coexistir sem anseio pelo passado. Ausência de relato não determina ausência do estado. Permitir ausência, incerteza ou recusa sem justificar. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    "hirs64-assombro-referido-a-grandeza-estetica": {
+      "method": "Relato voluntário de reação própria com referência genérica à grandeza percebida, sem roteiro indutivo",
+      "context": "Objeto autoral ou autorizado escolhido de forma voluntária, descrito somente por tipo e propriedade geral. Sem colecionar material, dados sensíveis ou histórias de terceiros",
+      "window": "Durante o contato ou logo ao fim, antes de comentários que nomeiem a reação. Marcar recordação posterior",
+      "limitation": "Surpresa breve, susto, aprovação e exposição a grande escala não bastam. Preservar afetos coexistentes, ausência, dúvida ou recusa. O relato não estabelece estado estável. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-demanda-interpretativa-sentida-na-apreciacao": {
+      "method": "Anotação situada de demanda percebida, antes de esclarecimento ou explicação externa, com produção efetiva em campo distinto",
+      "context": "Mesmo objeto autoral ou autorizado durante contato espontâneo. Identificar apenas um aspecto genérico cuja interpretação pareceu exigir trabalho",
+      "window": "Enquanto o sentido está em aberto na ocasião. Identificar se a descrição foi reconstruída depois do esclarecimento",
+      "limitation": "Demanda percebida difere de dificuldade comprovada, interpretação bem elaborada ou confusão. O relato pode coexistir com prazer e sem resolução. Faltas de informação não viram demanda baixa. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-solucao-e-tempo-em-operacoes-aritmeticas-simples": {
+      "method": "Solução local de adições e subtrações autorais de baixa complexidade, com chave inteira e contagens por operação",
+      "context": "Comparar sequências pequenas com extensão de números, tamanho, tela e modo de resposta controlados. Sem consulta prevista. Registrar modo ou auxílio disponível",
+      "window": "Da apresentação de cada cálculo simples até resposta, recusa ou fim da janela declarada",
+      "limitation": "Distinguir atraso de software, solução incorreta, não resposta, uso de consulta e apoio. Escolarização, visão, estratégia e input influenciam o registro. Sem velocidade cognitiva inferida. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-palavra-reconhecida-com-sinal-degradado": {
+      "method": "Identificação de palavra inteira em apresentação limpa ou com ruído moderado e autorizado, com resposta e condição separadas",
+      "context": "Estímulos autorais familiares, mesmos parâmetros de locução e intensidade confortável. Alternar listas comparáveis, evitando reutilizar a mesma palavra imediatamente em versão limpa e degradada. Sem armazenar voz de participante",
+      "window": "Durante o contato com o estímulo, antes de comentário, repetição ou pista de escrita",
+      "limitation": "Referência limpa é controle de audibilidade e familiaridade, não referência normativa. Ruído, língua, som do dispositivo e expectativa interferem. Quando a palavra limpa for inaudível ou desconhecida, não interpretar o contraste. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-agente-atribuido-ante-movimento-contingente": {
+      "method": "Escolha descritiva e justificativa categórica sobre comportamento que parece responder a outra forma em animação autoral",
+      "context": "Trajetos de formas neutras com a mesma distância e duração, com reação contingente ou coincidência independente ao aproximar-se de outra forma; alternar rótulos e lados",
+      "window": "Após cada animação e antes de mostrar condição, retorno, exemplo extra ou enunciado de crença",
+      "limitation": "Contingência programada não faz a forma animada ser um agente. Distinguir a condição criada, a coincidência percebida, atribuição e informação insuficiente. Não inferir compreensão de outras pessoas. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-ajuste-em-tracado-com-retorno-visual": {
+      "method": "Comparação descritiva de trajetos autorais sob retorno visual estável e sob alteração anunciada de mapeamento",
+      "context": "Deslocar marca digital livremente em direção a referências neutras com cursor ou toque. Guardar o modo e a diferença de mapeamento. Sem monitorar fora da janela ou pedir movimento físico arriscado",
+      "window": "Da condição inicial ao primeiro conjunto de ajustes após a mudança, com pontos de interrupção identificados",
+      "limitation": "Mudança de trajetória não revela sozinha aprendizagem, intenção ou agência. Dispositivo, velocidade, visão e estratégia podem alterar o registro. Requer exposição a ambas as condições para comparação. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-passagem-selecionada-para-realce-durante-leitura": {
+      "method": "Inspeção descritiva de localização marcada ou relato contemporâneo de realce, separando a finalidade declarada",
+      "context": "Texto autoral ou autorizado em que seja possível referenciar ordem e posição sem copiar frases. Distinguir marca de origem própria, pré-existente ou feita por outra pessoa",
+      "window": "Durante a leitura ou até o final da mesma sessão, antes de consulta posterior de retenção",
+      "limitation": "Uma marca não comprova importância, compreensão, retenção ou eficácia. Relato de leitura sem evidência da marca mantém o realce ausente ou indeterminado. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-tentativa-de-recuperacao-sem-reapresentacao-no-estudo": {
+      "method": "Registro descritivo de tentativa voluntária de recuperar unidades previamente estabelecidas de material autoral",
+      "context": "Conteúdo de estudo autorizado e sem terceiros. Quando pertinente validar de modo sintético unidades esperadas e regra de aceitação sem copiar material protegido",
+      "window": "Em etapa declarada de estudo, entre tirar o material de consulta e responder ou interromper. Marcar eventual consulta antes de concluir",
+      "limitation": "Tentativa, conteúdo produzido, omissão e acesso à fonte são dimensões distintas. Uma tentativa imediata não demonstra retenção posterior ou benefício causal. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-alvo-emocional-alheio-declarado-antes-da-acao": {
+      "method": "Registro situado de intenção em cena autoral de interação, antes de selecionar uma ação inofensiva",
+      "context": "Personagens inventadas e situação cotidiana de baixo risco. A resposta descreve a finalidade e categoria da própria ação escolhida, sem realizar interação ou coletar fala alheia",
+      "window": "Entre ler a situação e escolher a ação, antes de qualquer retorno sobre a outra pessoa",
+      "limitation": "Objetivo relatado difere de ação, percepção do afeto de terceiros e mudança efetiva. Podem coexistir motivos próprios ou instrumentais. Não interpretar a reação de outra pessoa como efeito da ação. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs64-resposta-especifica-citada-como-condicao-regulatoria": {
+      "method": "Relato da condição de resposta prevista e da resposta descrita, com origem e expectativa separadas",
+      "context": "Episódio fictício ou voluntário genérico de escuta ou devolutiva. Evitar nomes, falas, relação íntima e detalhes sensíveis. Distinguir interação oferecida e resposta do tipo esperado",
+      "window": "Do momento de formular a expectativa até registrar resposta ou lacuna, antes de inferir efeito",
+      "limitation": "A condição declarada é hipótese da pessoa. Resposta ausente, diferente e suficiente são registros distintos. Não inferir dependência causal nem associar dois campos do mesmo relato como confirmação independente. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
     }
   }
 }

@@ -933,6 +933,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1118,6 +1119,48 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertIn("se os segmentos iniciais coincidem", active[phoneme]["definition"])
         self.assertIn("iguais ou diferentes", guides[phoneme]["method"])
         self.assertIn("sem contraste fonológico demonstrado", guides[phoneme]["limitation"])
+
+    def test_balanced_acquisition_adds_reviewed_direct_observables_in_eight_macros(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-balanced-operational-acquisition-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 10)
+        self.assertEqual(len(batch["relations"]), 10)
+        added = {node["id"] for node in batch["nodes"]}
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
+        old, _, old_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual(set(active) - set(old), added)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        targets, scopes, sources = set(), set(), set()
+        for edge in batch["relations"]:
+            identifier = edge["from"]["id"]
+            target = edge["to"]["id"]
+            targets.add(target)
+            scopes.update(containing_macros(identifier, macros, parents))
+            sources.update(edge["source_ids"])
+            self.assertIn(identifier, added)
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], old[target]["version"])
+            self.assertEqual(active[identifier]["status"], "candidato")
+            self.assertEqual(active[identifier]["source_ids"], edge["source_ids"])
+            self.assertFalse(old_links.get(target))
+            self.assertEqual(links[target], {identifier: set(edge["source_ids"])})
+            guide = guides[identifier]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("compartilhar origem", guide["limitation"])
+        self.assertEqual(len(targets), 10)
+        self.assertEqual(scopes, {"macro-04", "macro-15", "macro-16", "macro-18",
+                                  "macro-26", "macro-35", "macro-37", "macro-47"})
+        self.assertEqual(sources, {"dunlosky-aprendizagem-2013", "mcgrew-chc-codebook-2014",
+                                   "nimh-rdoc-definitions", "roediger-karpicke-2006",
+                                   "schindler-emocoes-esteticas-2017", "zaki-williams-regulacao-interpessoal-2013"})
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
