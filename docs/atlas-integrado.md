@@ -44,6 +44,28 @@ vigentes do HMAA para consentimento, protocolo, revisão, contexto e intervalo.
 
 A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
 
+## Margem da jornada Deep em WebKit
+
+Na revisão `4b097d9`, quatro execuções locais sintéticas repetiram a
+jornada Deep no WebKit em ordem sem trace, com trace, com trace, sem
+trace. O limite permaneceu em 30 s, com um trabalhador, sem novas
+tentativas automáticas. Três execuções atingiram o limite e a quarta
+terminou em uma asserção da matriz responsiva aos 29,8 s. Nenhuma
+concluiu a jornada neste ensaio. Os registros disponíveis da quarta
+rodada identificam a etapa, sem identificar falha de largura.
+
+Cada trace registrou 14 leituras do snapshot HMAA pelo navegador, com
+medianas de 1.012 e 1.011 ms. O tempo mediano de espera pela resposta
+foi de 1.008 e 1.009 ms. A mesma leitura da fixture durou de 1,76 a
+2,00 s nas quatro rodadas. As leituras podem se sobrepor. Esses tempos
+localizam a investigação no snapshot HMAA e ainda não isolam sua
+operação interna mais custosa.
+
+Uma revisão posterior deve comparar o cálculo das características de
+cada escopo com um índice inverso do catálogo, conservando ordem,
+revisões, permissões e relatórios. A evidência atual é de emulação
+local. Margem estável na jornada e na CI permanece pendente.
+
 ## Cobertura e curadoria
 
 A classificação transversal conserva traços, estados, capacidades, atividades, contextos, parâmetros e indicadores em classes próprias. O lote curado acrescenta 23 subdomínios, 55 construtos e 23 indicadores. Os agrupamentos incluem controle executivo, monitoramento de aprendizagem, raciocínio condicional, busca de decisão, valência narrativa, confiança epistêmica e criatividade. As relações de sobreposição são candidatas. As fontes, definições, critérios operacionais e revisões acompanham os registros.
