@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.79.0",
+  "ontology_release": "0.80.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3883,6 +3883,96 @@
       "context": "Cenário autoral com efeitos ulteriores invariantes ou fora de consideração. Reter objeto e razão, com classificação de incerteza.",
       "window": "Ao considerar o resultado, antes do relato de efeitos ulteriores.",
       "limitation": "A razão não confirma ausência real de consequências ou motivação intrínseca. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    "hirs80-alvo-presente-com-distrator-e-sem": {
+      "method": "Comparação descritiva de acertos, erros e omissões por condição em figuras autorais com a mesma regra. O elemento concorrente não indica nenhuma das respostas.",
+      "context": "Cruzar alvo presente ou ausente e item neutro ou saliente mantendo constante o tamanho do conjunto. Distribuir alvos e posições entre condições.",
+      "window": "Durante cada exposição, guardar a condição e a resposta antes da devolutiva.",
+      "limitation": "Variar quantidade de símbolos ou congruência com a regra representa outro contraste. Uma taxa agregada pode refletir compreensão da instrução ou dificuldade do material. O par deixa indeterminada a capacidade latente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-julgamento-de-rotacao-simples": {
+      "method": "Cotejo de resposta e intervalo do navegador em apresentações comparáveis, sob uma regra de rotação.",
+      "context": "Equilibrar equivalência e lado da resposta; guardar rotação e versão do estímulo. Incluir exemplos sem rotação.",
+      "window": "Da apresentação de software à ação indicada, com janela e interrupção registradas.",
+      "limitation": "Um acerto pode corresponder a comparação sem transformação mental. O intervalo contém latência de interface e deixa indeterminado o tempo cognitivo. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-comparacao-pareada-de-padroes-simples": {
+      "method": "Cotejo descritivo de acertos, erros, omissões e intervalos em pares autorais com uma discrepância visual definida.",
+      "context": "Balancear pares iguais e diferentes, dificuldade visual aproximada e posição das opções em equipamento conhecido pelo participante.",
+      "window": "No intervalo por par, antes de revelar a diferença; marcar eventual interrupção.",
+      "limitation": "Guardar respostas e tempo por tipo de par, sem computar total de acertos numa janela única. O recorte compartilha o tema de comparação visual com outras medidas e não constitui confirmação independente. A duração inclui tela, entrada e software e não estima velocidade latente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-alternativas-viaveis-em-janela-definida": {
+      "method": "Registrar todas as propostas, unir reformulações equivalentes pelo critério prévio e guardar o número que passa a restrição.",
+      "context": "Caso neutro de logística fictícia, com recursos conhecidos e situação sem consequências materiais.",
+      "window": "Da apresentação do caso ao limite declarado, antes de apresentar exemplos de solução.",
+      "limitation": "Variedade sob restrição não demonstra originalidade, qualidade de implementação ou capacidade latente. Conservar alternativas duvidosas em categoria própria. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-objetivo-selecionado-entre-finalidades": {
+      "method": "Guardar as duas finalidades oferecidas e a selecionada, permitindo insuficiência ou recusa, antes de pedir uma ação.",
+      "context": "Caso autoral em que o mesmo recurso não atende aos dois objetivos no horizonte descrito.",
+      "window": "Depois de apresentar a concorrência e antes da descrição de estratégia.",
+      "limitation": "Uma ação compatível com ambas as finalidades não permite inferir qual foi escolhida. A escolha do cenário não mede prioridades estáveis. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-mesmo-objetivo-depois-de-mudar-meio": {
+      "method": "Guardar objetivo em ambas as ocasiões, a mudança de meio e a ação escolhida em seguida.",
+      "context": "Cenário autoral neutro com recursos alterados, finalidade factível e uma escolha distinta de abdicar.",
+      "window": "Registrar a primeira escolha antes da mudança. Perguntar pela finalidade após a mudança e antes da avaliação.",
+      "limitation": "Repetir uma ação sem indicar o objetivo não demonstra manutenção. A resposta deixa capacidade de controle e estabilidade em aberto. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-expectativa-de-experiencia-antes-de-retorno": {
+      "method": "Guardar categoria da reação de antecipação, categoria do retorno e presença da indicação que o anuncia.",
+      "context": "Apresentação visual autoral simples, facultativa, escolhida como de interesse pelo participante. Retorno sem valor material.",
+      "window": "Após a indicação e antes da primeira apresentação do retorno.",
+      "limitation": "Prever que o retorno ocorrerá apenas estima a ocorrência. Esse registro situa uma experiência relatada e deixa indeterminados o mecanismo e a reação ao recebê-lo. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-reacao-ao-primeiro-retorno-de-interesse": {
+      "method": "Conservar categoria da reação e se é a primeira apresentação do material neste procedimento.",
+      "context": "Mesma oportunidade de recusar ou interromper; retorno simbólico sem valor material ou consequências.",
+      "window": "Imediatamente após a primeira apresentação nesta sessão, antes de repetição.",
+      "limitation": "O engajamento esperado não substitui a resposta à apresentação. A reação registrada não demonstra reforço de comportamento ou mudança permanente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-interesse-apos-apresentacoes-iguais": {
+      "method": "Guardar ordem, número real de exposições e categoria de interesse em cada observação. Usar material e duração iguais nas apresentações.",
+      "context": "Atividade autoral facultativa, com retorno visual igual e sem valor material; distinguir interrupção e repetições efetivamente vistas.",
+      "window": "Ao fim da primeira exposição e após a repetição prevista, sem forçar nova exposição.",
+      "limitation": "Menor interesse pode refletir habituação, fadiga ou outro fator. A mudança declarada não identifica saciedade biológica nem a sua causa. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-categoria-afetiva-propria-na-ocasiao": {
+      "method": "Solicitar categoria escolhida pela pessoa e registrar uma indicação temporal e contextual genérica.",
+      "context": "Encerramento de atividade neutra facultativa. Sem pedir explicação pessoal, relato clínico ou identificação de terceiros.",
+      "window": "No instante de observação ou logo depois, sem transformar a lembrança de outra ocasião no estado atual.",
+      "limitation": "O comportamento ocorrido deixa o afeto indeterminado. A categoria é interpretação declarada da pessoa e não mede intensidade, traço ou diagnóstico. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-recorrencia-propria-com-referencia-temporal": {
+      "method": "Guardar categoria, total de ocasiões lembradas e duração aproximada, facultando registrar observação isolada.",
+      "context": "Episódios voluntários neutros, comparáveis por contexto geral, sem guardar detalhes pessoais.",
+      "window": "Depois de, pelo menos, duas oportunidades delimitadas, indicando se houve oportunidade de comparação.",
+      "limitation": "Uma ocasião isolada não estabelece recorrência. Memória seletiva e mudanças de contexto limitam qualquer inferência de estabilidade. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-acao-planejada-inferida-de-personagem": {
+      "method": "Usar vinhetas autorais que separam o que a personagem deseja, acredita e planeja; registrar a alternativa e a pista usada.",
+      "context": "Personagens fictícias e cenário cotidiano neutro; não solicitar nomes, imagem ou dados de outra pessoa.",
+      "window": "Após a vinheta e antes de revelar qualquer ação futura da personagem.",
+      "limitation": "Um desejo não implica decisão de agir. A resposta registra interpretação situada e não estabelece conhecimento da intenção real de terceiros. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-emocao-atribuida-a-personagem-em-cena": {
+      "method": "Propor cenários autorais com evento e perspectiva da personagem explícitos, registrando categoria e pista interpretada.",
+      "context": "Usar apenas personagem fictícia descrita por texto, sem rostos, vozes ou referências pessoais.",
+      "window": "Após ler a situação e antes de discutir interpretações possíveis.",
+      "limitation": "Uma ação observada pode corresponder a várias emoções. A escolha é uma atribuição e não uma avaliação da pessoa fictícia ou de outros indivíduos. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-pista-interna-relatada-antes-da-rotina": {
+      "method": "Guardar categoria genérica da condição e ordem declarada de ocorrência, registrando presença ambiental em campo separado.",
+      "context": "Rotina neutra previamente delimitada, sem descrições clínicas ou hábitos sensíveis.",
+      "window": "Logo após a oportunidade definida, distinguindo condição percebida antes, durante ou depois.",
+      "limitation": "Um sentimento posterior não caracteriza pista anterior. O relato não demonstra automatismo, precedência física comprovada ou causalidade. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs80-desfecho-antecipado-conforme-condicao": {
+      "method": "Registrar condição apresentada, categoria do desfecho esperado e incerteza. Manter a ação da personagem igual entre casos.",
+      "context": "Casos autorais sem consequências pessoais; explicitar as condições e conservar a opção de informação insuficiente.",
+      "window": "Depois de apresentar a condição e antes de mostrar o desfecho ou pedir uma explicação retrospectiva.",
+      "limitation": "Atribuir causa após o resultado e julgar capacidade de agir são outros recortes. A expectativa não confirma a relação causal ou um padrão de crença. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

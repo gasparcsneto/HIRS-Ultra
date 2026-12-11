@@ -949,6 +949,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1693,6 +1694,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-06", "macro-07", "macro-21", "macro-46", "macro-48"},
             {"amabile-criatividade-componentes-2012", "pekrun-controle-valor-2024",
              "renninger-bachrach-hidi-interesse-2019", "sdt-acta-descricao-institucional"},
+        )
+
+    def test_comparison_and_feedback_observations_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-comparison-feedback-observables-batch.json",
+            "hio-observaveis-de-comparacao-e-retorno.tsv", 15,
+            {"macro-06", "macro-12", "macro-15", "macro-16", "macro-17",
+             "macro-19", "macro-23", "macro-26", "macro-39"},
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "pekrun-controle-valor-2024"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

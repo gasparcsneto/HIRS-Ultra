@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.79.0",
+  "release": "0.80.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -29573,6 +29573,201 @@
         "pekrun-controle-valor-2024"
       ],
       "operationalization": "Cenário autoral com efeitos ulteriores invariantes ou fora de consideração. Reter objeto e razão, com classificação de incerteza. Ao considerar o resultado, antes do relato de efeitos ulteriores. A razão não confirma ausência real de consequências ou motivação intrínseca. Separar ausência, recusa e indeterminação. Campos da mesma ocasião ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-alvo-presente-com-distrator-e-sem",
+      "kind": "indicador",
+      "label": "Decisões sobre alvo com e sem estímulo concorrente",
+      "definition": "Pares de decisões sobre a presença de um alvo quando um elemento neutro é substituído por outro perceptualmente saliente e irrelevante para a resposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Comparação descritiva de acertos, erros e omissões por condição em figuras autorais com a mesma regra. O elemento concorrente não indica nenhuma das respostas. Cruzar alvo presente ou ausente e item neutro ou saliente mantendo constante o tamanho do conjunto. Distribuir alvos e posições entre condições. Durante cada exposição, guardar a condição e a resposta antes da devolutiva. Variar quantidade de símbolos ou congruência com a regra representa outro contraste. Uma taxa agregada pode refletir compreensão da instrução ou dificuldade do material. O par deixa indeterminada a capacidade latente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-julgamento-de-rotacao-simples",
+      "kind": "indicador",
+      "label": "Julgamentos de equivalência após rotação simples",
+      "definition": "Resposta de equivalência entre figuras autorais em orientação igual ou rodada, incluindo alternativas espelhadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Cotejo de resposta e intervalo do navegador em apresentações comparáveis, sob uma regra de rotação. Equilibrar equivalência e lado da resposta; guardar rotação e versão do estímulo. Incluir exemplos sem rotação. Da apresentação de software à ação indicada, com janela e interrupção registradas. Um acerto pode corresponder a comparação sem transformação mental. O intervalo contém latência de interface e deixa indeterminado o tempo cognitivo. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-comparacao-pareada-de-padroes-simples",
+      "kind": "indicador",
+      "label": "Respostas a pares simples iguais ou diferentes",
+      "definition": "Decisões e intervalos de software em pares simultâneos de padrões sem rotação e sem busca de alvo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Cotejo descritivo de acertos, erros, omissões e intervalos em pares autorais com uma discrepância visual definida. Balancear pares iguais e diferentes, dificuldade visual aproximada e posição das opções em equipamento conhecido pelo participante. No intervalo por par, antes de revelar a diferença; marcar eventual interrupção. Guardar respostas e tempo por tipo de par, sem computar total de acertos numa janela única. O recorte compartilha o tema de comparação visual com outras medidas e não constitui confirmação independente. A duração inclui tela, entrada e software e não estima velocidade latente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-alternativas-viaveis-em-janela-definida",
+      "kind": "indicador",
+      "label": "Alternativas distintas sob uma restrição prática explícita",
+      "definition": "Contagem de estratégias que satisfazem uma restrição autoral verificável dentro de uma janela declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar todas as propostas, unir reformulações equivalentes pelo critério prévio e guardar o número que passa a restrição. Caso neutro de logística fictícia, com recursos conhecidos e situação sem consequências materiais. Da apresentação do caso ao limite declarado, antes de apresentar exemplos de solução. Variedade sob restrição não demonstra originalidade, qualidade de implementação ou capacidade latente. Conservar alternativas duvidosas em categoria própria. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-objetivo-selecionado-entre-finalidades",
+      "kind": "indicador",
+      "label": "Objetivo escolhido entre duas finalidades disponíveis",
+      "definition": "Escolha explícita do objetivo que orientará um passo posterior entre duas finalidades mutuamente concorrentes no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar as duas finalidades oferecidas e a selecionada, permitindo insuficiência ou recusa, antes de pedir uma ação. Caso autoral em que o mesmo recurso não atende aos dois objetivos no horizonte descrito. Depois de apresentar a concorrência e antes da descrição de estratégia. Uma ação compatível com ambas as finalidades não permite inferir qual foi escolhida. A escolha do cenário não mede prioridades estáveis. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-mesmo-objetivo-depois-de-mudar-meio",
+      "kind": "indicador",
+      "label": "Objetivo retomado após alteração só dos meios",
+      "definition": "Comparação do objetivo registrado antes e depois de uma alteração que exige outro meio e permite manter a mesma finalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar objetivo em ambas as ocasiões, a mudança de meio e a ação escolhida em seguida. Cenário autoral neutro com recursos alterados, finalidade factível e uma escolha distinta de abdicar. Registrar a primeira escolha antes da mudança. Perguntar pela finalidade após a mudança e antes da avaliação. Repetir uma ação sem indicar o objetivo não demonstra manutenção. A resposta deixa capacidade de controle e estabilidade em aberto. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-expectativa-de-experiencia-antes-de-retorno",
+      "kind": "indicador",
+      "label": "Expectativa de experiência antes de um retorno aguardado",
+      "definition": "Relato voluntário de como é esperar um retorno de interesse declarado, após uma indicação e antes de recebê-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar categoria da reação de antecipação, categoria do retorno e presença da indicação que o anuncia. Apresentação visual autoral simples, facultativa, escolhida como de interesse pelo participante. Retorno sem valor material. Após a indicação e antes da primeira apresentação do retorno. Prever que o retorno ocorrerá apenas estima a ocorrência. Esse registro situa uma experiência relatada e deixa indeterminados o mecanismo e a reação ao recebê-lo. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-reacao-ao-primeiro-retorno-de-interesse",
+      "kind": "indicador",
+      "label": "Reação declarada à primeira apresentação de um retorno",
+      "definition": "Relato breve sobre reação imediata a uma primeira apresentação de material visual autoral que a pessoa indicou esperar com interesse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Conservar categoria da reação e se é a primeira apresentação do material neste procedimento. Mesma oportunidade de recusar ou interromper; retorno simbólico sem valor material ou consequências. Imediatamente após a primeira apresentação nesta sessão, antes de repetição. O engajamento esperado não substitui a resposta à apresentação. A reação registrada não demonstra reforço de comportamento ou mudança permanente. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-interesse-apos-apresentacoes-iguais",
+      "kind": "indicador",
+      "label": "Interesse declarado após apresentações iguais",
+      "definition": "Comparação de interesse declarado após apresentações iguais do mesmo retorno visual de interesse previamente indicado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar ordem, número real de exposições e categoria de interesse em cada observação. Usar material e duração iguais nas apresentações. Atividade autoral facultativa, com retorno visual igual e sem valor material; distinguir interrupção e repetições efetivamente vistas. Ao fim da primeira exposição e após a repetição prevista, sem forçar nova exposição. Menor interesse pode refletir habituação, fadiga ou outro fator. A mudança declarada não identifica saciedade biológica nem a sua causa. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-categoria-afetiva-propria-na-ocasiao",
+      "kind": "indicador",
+      "label": "Categoria afetiva atribuída ao que se sente em uma ocasião",
+      "definition": "Identificação voluntária de categoria do estado afetivo atual, com opção de não identificar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Solicitar categoria escolhida pela pessoa e registrar uma indicação temporal e contextual genérica. Encerramento de atividade neutra facultativa. Sem pedir explicação pessoal, relato clínico ou identificação de terceiros. No instante de observação ou logo depois, sem transformar a lembrança de outra ocasião no estado atual. O comportamento ocorrido deixa o afeto indeterminado. A categoria é interpretação declarada da pessoa e não mede intensidade, traço ou diagnóstico. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-recorrencia-propria-com-referencia-temporal",
+      "kind": "indicador",
+      "label": "Tendência própria declarada com horizonte de comparação",
+      "definition": "Relato de comportamento ou forma de experiência que a pessoa reconhece em mais de uma ocasião, com horizonte declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar categoria, total de ocasiões lembradas e duração aproximada, facultando registrar observação isolada. Episódios voluntários neutros, comparáveis por contexto geral, sem guardar detalhes pessoais. Depois de, pelo menos, duas oportunidades delimitadas, indicando se houve oportunidade de comparação. Uma ocasião isolada não estabelece recorrência. Memória seletiva e mudanças de contexto limitam qualquer inferência de estabilidade. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-acao-planejada-inferida-de-personagem",
+      "kind": "indicador",
+      "label": "Ação que se considera planejada por personagem",
+      "definition": "Escolha interpretativa de qual ação uma personagem fictícia pretende realizar, incluindo informação insuficiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar vinhetas autorais que separam o que a personagem deseja, acredita e planeja; registrar a alternativa e a pista usada. Personagens fictícias e cenário cotidiano neutro; não solicitar nomes, imagem ou dados de outra pessoa. Após a vinheta e antes de revelar qualquer ação futura da personagem. Um desejo não implica decisão de agir. A resposta registra interpretação situada e não estabelece conhecimento da intenção real de terceiros. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-emocao-atribuida-a-personagem-em-cena",
+      "kind": "indicador",
+      "label": "Emoção atribuída a personagem diante de uma situação",
+      "definition": "Escolha interpretativa de uma emoção que poderia ser experimentada pela personagem da vinheta, com alternativa indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Propor cenários autorais com evento e perspectiva da personagem explícitos, registrando categoria e pista interpretada. Usar apenas personagem fictícia descrita por texto, sem rostos, vozes ou referências pessoais. Após ler a situação e antes de discutir interpretações possíveis. Uma ação observada pode corresponder a várias emoções. A escolha é uma atribuição e não uma avaliação da pessoa fictícia ou de outros indivíduos. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-pista-interna-relatada-antes-da-rotina",
+      "kind": "indicador",
+      "label": "Condição interna relatada antes de uma rotina",
+      "definition": "Registro voluntário de condição interna percebida antes do início de uma rotina e de pista ambiental concorrente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Guardar categoria genérica da condição e ordem declarada de ocorrência, registrando presença ambiental em campo separado. Rotina neutra previamente delimitada, sem descrições clínicas ou hábitos sensíveis. Logo após a oportunidade definida, distinguindo condição percebida antes, durante ou depois. Um sentimento posterior não caracteriza pista anterior. O relato não demonstra automatismo, precedência física comprovada ou causalidade. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs80-desfecho-antecipado-conforme-condicao",
+      "kind": "indicador",
+      "label": "Desfecho antecipado para condição externa declarada",
+      "definition": "Desfecho que a pessoa espera de uma condição externa descrita em um cenário neutro, antes de conhecer o ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar condição apresentada, categoria do desfecho esperado e incerteza. Manter a ação da personagem igual entre casos. Casos autorais sem consequências pessoais; explicitar as condições e conservar a opção de informação insuficiente. Depois de apresentar a condição e antes de mostrar o desfecho ou pedir uma explicação retrospectiva. Atribuir causa após o resultado e julgar capacidade de agir são outros recortes. A expectativa não confirma a relação causal ou um padrão de crença. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
     }
   ],
   "relations": [
@@ -65526,6 +65721,216 @@
       },
       "to": {
         "id": "pekrun-valor-intrinseco-do-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-alvo-presente-com-distrator-e-sem",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-ac",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-julgamento-de-rotacao-simples",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-sr",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-comparacao-pareada-de-padroes-simples",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gs-p",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-alternativas-viaveis-em-janela-definida",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-sp",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-objetivo-selecionado-entre-finalidades",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-selecao-de-meta-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-mesmo-objetivo-depois-de-mudar-meio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-manutencao-da-meta-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-expectativa-de-experiencia-antes-de-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-antecipacao-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-reacao-ao-primeiro-retorno-de-interesse",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-respostas-iniciais-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-interesse-apos-apresentacoes-iguais",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-saciedade-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-categoria-afetiva-propria-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-julgamento-de-estado-afetivo-proprio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-recorrencia-propria-com-referencia-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-julgamento-de-tendencia-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-acao-planejada-inferida-de-personagem",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atribuicao-de-intencao-a-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-emocao-atribuida-a-personagem-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atribuicao-de-emocao-a-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-pista-interna-relatada-antes-da-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pista-interna-de-rotina-habitual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs80-desfecho-antecipado-conforme-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-expectativa-de-resultado-por-condicao",
         "version": 1
       },
       "predicate": "operacionaliza",

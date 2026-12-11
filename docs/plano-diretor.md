@@ -1017,3 +1017,21 @@ As observações do mesmo caso podem compartilhar origem.
 [ACTA, descrição institucional](https://selfdeterminationtheory.org/questionnaires/)
 · [Renninger, Bachrach e Hidi, 2019](https://doi.org/10.1016/j.lcsi.2018.11.007)
 · [Pekrun, 2024](https://doi.org/10.1007/s10648-024-09909-7)
+
+O Atlas 0.80.0 acrescenta quinze primeiros vínculos em nove
+macrodomínios. Quatro guias propõem comparações autorais de
+atenção sob estímulo concorrente, rotação, igualdade entre
+padrões e alternativas sob restrição prática. Registre o
+intervalo da interface com condição e resposta para delimitar
+o que o tempo observado representa. [McGrew, CHC Theory 101](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+Os guias de retorno separam a espera, a primeira apresentação
+e a observação após uma repetição. Outros guias situam o juízo
+da própria experiência, a atribuição a personagens, a escolha
+e a manutenção da meta e a condição interna percebida antes de
+uma rotina. A expectativa sobre o que ocorrerá em uma condição
+externa é registrada antes de mostrar o desfecho. Cada ficha
+explicita janela, recusa e limites de interpretação. O mesmo
+caso pode ser origem compartilhada de vários registros.
+[RDoC, definições oficiais](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+· [Pekrun, 2024](https://doi.org/10.1007/s10648-024-09909-7)
