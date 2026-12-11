@@ -962,3 +962,17 @@ de circulação de ideias e meios de desenvolver propostas. Compartilhar
 uma sugestão deixa em aberto se existe procedimento para elaborá-la.
 As fichas representam condições de contexto. Seu efeito em cada
 organização exige investigação. [Amabile, 2012, The Social Environment](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)
+
+O Atlas 0.77.0 acrescenta oito indicadores candidatos para alvos
+sem vínculo direto, em sete macrodomínios. As fichas distinguem a
+possibilidade de elaborar propostas, a orientação oferecida e a
+apropriação percebida. Também delimitam a mudança de meta, o juízo
+da compreensão atual, o desejo atribuído a personagem fictícia,
+a tranquilidade diante de êxito esperado e a condição citada ao
+explicar um desfecho.
+
+Os registros têm método, contexto, janela, opções de recusa e
+tratamento da origem compartilhada. As atribuições a personagens
+permanecem interpretações. Exemplos como trocar de estratégia
+mantendo a mesma finalidade ajudam a distinguir as operações.
+[Lote, definições e fontes do Atlas](../catalog/ontology-appraisal-context-observables-batch.json)

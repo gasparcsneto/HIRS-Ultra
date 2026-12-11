@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.76.0",
+  "ontology_release": "0.77.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3757,6 +3757,54 @@
       "context": "Discussão neutra com pessoas em papéis de aprendizagem comparáveis. Registrar só se houve elaboração conjunta relatada e a categoria de explicação; nenhuma fala de terceiros.",
       "window": "Após a conversa, enquanto a pessoa consegue situar a contribuição",
       "limitation": "Sem alegar concordância, transmissão de especialista, confirmação independente ou inferência sobre os pares. Cooperação sem explicação compartilhada permanece distinta. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs77-meio-formal-para-elaborar-proposta": {
+      "method": "Descrição contextual de disponibilidade sem avaliação de efeito",
+      "context": "Cenário autoral de equipe ou episódio genérico voluntário, sem nomes ou produto proprietário. Guardar só se houve mecanismo concreto, qual categoria e se estava acessível.",
+      "window": "Durante a ocasião ou logo depois, guardando distinção do que foi oferecido e usado",
+      "limitation": "Não inferir clima, criatividade, qualidade ou sucesso. Não identificar empregador, arquivos ou participantes. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-orientacao-oferecida-sobre-conteudo": {
+      "method": "Descrição voluntária da forma de orientação, com prática e oportunidade separadas",
+      "context": "Uma exploração de conteúdo delimitada. Distinguir auxílio voltado à compreensão de logística, conversa social ou ajuda com materiais. Guardar categorias, sem fala de terceiros.",
+      "window": "Durante a exploração ou no encerramento, antes de interpretar interesse posterior",
+      "limitation": "Conversa ou colaboração não indica apoio à compreensão automaticamente. Sem supor mudança de interesse ou generalização do estudo original. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-parte-da-exploracao-identificada-como-propria": {
+      "method": "Relato separado de parte atribuída de fora e parte reconhecida como própria",
+      "context": "Exploração simples com alguma divisão de responsabilidades. Registrar só a categoria da parte e se a pessoa a considera própria, sem presumir propriedade jurídica.",
+      "window": "Após a ocasião de exploração, enquanto a pessoa situa a parte correspondente",
+      "limitation": "Uma opção ou tarefa atribuída não demonstra apropriação percebida. Não inferir autoria compartilhada, qualidade do resultado ou interesse durável. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-troca-da-meta-notada-em-tarefa": {
+      "method": "Resposta em dois momentos de um problema voluntário, com condição de mudança explicitada",
+      "context": "Cenário neutro com uma mudança de exigência ou nova informação. Guardar identificação mínima do objetivo inicial, posterior e tipo de mudança.",
+      "window": "Imediatamente antes e depois da mudança, com contexto e ordem declarados",
+      "limitation": "A troca de estratégia com a mesma finalidade não confirma mudança da meta. Não inferir função executiva estável, manutenção ou acurácia fora do caso. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-compreensao-atual-de-ponto-delimitado": {
+      "method": "Autodescrição pontual antes de feedback ou explicação externa",
+      "context": "Material neutro curto com um ponto definido. Registrar entendimento declarado, incerteza ou abstenção e o referente mínimo, sem manter resposta discursiva identificável.",
+      "window": "Logo após o contato com o ponto e antes de resposta correta ou devolutiva",
+      "limitation": "Não equivale a compreensão verificada, traço metacognitivo ou previsão da própria capacidade futura. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-resultado-que-personagem-quer": {
+      "method": "Resposta a um cenário fictício de desejos e evidências explícitas",
+      "context": "Personagem fictícia em situação neutra. Variar desejo mantendo crença ou intenção explícita; incluir informação insuficiente quando a vinheta não permite discriminar.",
+      "window": "Após ler/ver a vinheta, antes de qualquer retorno",
+      "limitation": "A resposta é atribuição a personagem. Não inferir a mente de pessoas reais, eficácia, estilo ou crença a partir do mesmo campo. Informação insuficiente, omissão e recusa são distintas. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-tranquilidade-ante-exito-tido-como-certo": {
+      "method": "Relato opcional separando certeza subjetiva e experiência afetiva",
+      "context": "Tarefa neutra de estudo ou situação autoral com desfecho em aberto. Guardar categorias descritivas sem escore. Se a experiência não for tranquila, conservar a certeza como campo separado.",
+      "window": "Antes de conhecer o resultado, sem preencher lacunas retrospectivamente",
+      "limitation": "Certeza não é tranquilidade; ambas pertencem à mesma origem. Não inferir validade, prognóstico, ativação fisiológica ou grau de confiança calibrada. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    "hirs77-condicao-citada-em-explicacao-de-desfecho": {
+      "method": "Relato da explicação retrospectiva com fonte atribuída e condição distinguíveis",
+      "context": "Episódio genérico voluntário ou vinheta autoral. Guardar desfecho conhecido, categoria da condição citada e se a pessoa a usa como explicação, sem procurar causas de terceiros.",
+      "window": "Após conhecer o desfecho, antes de eventual discussão de explicações",
+      "limitation": "Registrar condição e atribuição sem inferir causalidade. Permitir explicação mista, ausente ou indeterminada. Não deduzir culpa, controle real ou emoção. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
     }
   }
 }

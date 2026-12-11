@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.76.0",
+  "ontology_release": "0.77.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1593,6 +1593,14 @@
     "hirs69-relato-de-expressao-facial-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs69-resposta-preplanejada-a-interferencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs69-restricao-de-atividade-associada-a-cansaco": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-compreensao-atual-de-ponto-delimitado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-condicao-citada-em-explicacao-de-desfecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-meio-formal-para-elaborar-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-orientacao-oferecida-sobre-conteudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-parte-da-exploracao-identificada-como-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-resultado-que-personagem-quer": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-tranquilidade-ante-exito-tido-como-certo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs77-troca-da-meta-notada-em-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

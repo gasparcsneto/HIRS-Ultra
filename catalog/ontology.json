@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.76.0",
+  "release": "0.77.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -29252,6 +29252,110 @@
       "source_ids": [
         "amabile-criatividade-componentes-2012"
       ]
+    },
+    {
+      "id": "hirs77-meio-formal-para-elaborar-proposta",
+      "kind": "indicador",
+      "label": "Meio de elaboração de proposta disponível na ocasião",
+      "definition": "Registro de que havia ou não um procedimento organizado para amadurecer uma proposta em situação de trabalho delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Descrição contextual de disponibilidade sem avaliação de efeito. Cenário autoral de equipe ou episódio genérico voluntário, sem nomes ou produto proprietário. Guardar só se houve mecanismo concreto, qual categoria e se estava acessível. Durante a ocasião ou logo depois, guardando distinção do que foi oferecido e usado. Não inferir clima, criatividade, qualidade ou sucesso. Não identificar empregador, arquivos ou participantes. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-orientacao-oferecida-sobre-conteudo",
+      "kind": "indicador",
+      "label": "Acompanhamento conversado sobre o conteúdo durante exploração",
+      "definition": "Registro genérico de conversa orientadora oferecida ou realizada durante a exploração de um conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Descrição voluntária da forma de orientação, com prática e oportunidade separadas. Uma exploração de conteúdo delimitada. Distinguir auxílio voltado à compreensão de logística, conversa social ou ajuda com materiais. Guardar categorias, sem fala de terceiros. Durante a exploração ou no encerramento, antes de interpretar interesse posterior. Conversa ou colaboração não indica apoio à compreensão automaticamente. Sem supor mudança de interesse ou generalização do estudo original. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-parte-da-exploracao-identificada-como-propria",
+      "kind": "indicador",
+      "label": "Parte da exploração que a pessoa identifica como própria",
+      "definition": "Registro voluntário de qual parte definida da investigação a pessoa reconheceu como de sua responsabilidade, iniciativa ou apropriação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Relato separado de parte atribuída de fora e parte reconhecida como própria. Exploração simples com alguma divisão de responsabilidades. Registrar só a categoria da parte e se a pessoa a considera própria, sem presumir propriedade jurídica. Após a ocasião de exploração, enquanto a pessoa situa a parte correspondente. Uma opção ou tarefa atribuída não demonstra apropriação percebida. Não inferir autoria compartilhada, qualidade do resultado ou interesse durável. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-troca-da-meta-notada-em-tarefa",
+      "kind": "indicador",
+      "label": "Meta anterior e meta substituta sob mudança na tarefa",
+      "definition": "Registro comparável da finalidade inicial e da finalidade adotada após mudança explícita de exigência em cenário autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Resposta em dois momentos de um problema voluntário, com condição de mudança explicitada. Cenário neutro com uma mudança de exigência ou nova informação. Guardar identificação mínima do objetivo inicial, posterior e tipo de mudança. Imediatamente antes e depois da mudança, com contexto e ordem declarados. A troca de estratégia com a mesma finalidade não confirma mudança da meta. Não inferir função executiva estável, manutenção ou acurácia fora do caso. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-compreensao-atual-de-ponto-delimitado",
+      "kind": "indicador",
+      "label": "Compreensão que a pessoa julga ter de um ponto atual",
+      "definition": "Juízo facultativo, situado, do entendimento de um ponto específico durante uma atividade autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Autodescrição pontual antes de feedback ou explicação externa. Material neutro curto com um ponto definido. Registrar entendimento declarado, incerteza ou abstenção e o referente mínimo, sem manter resposta discursiva identificável. Logo após o contato com o ponto e antes de resposta correta ou devolutiva. Não equivale a compreensão verificada, traço metacognitivo ou previsão da própria capacidade futura. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-resultado-que-personagem-quer",
+      "kind": "indicador",
+      "label": "Resultado desejado atribuído a personagem autoral",
+      "definition": "Escolha descritiva do resultado que uma personagem quer, distinguida do que ela acredita que ocorrerá e do ato que pretende realizar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Resposta a um cenário fictício de desejos e evidências explícitas. Personagem fictícia em situação neutra. Variar desejo mantendo crença ou intenção explícita; incluir informação insuficiente quando a vinheta não permite discriminar. Após ler/ver a vinheta, antes de qualquer retorno. A resposta é atribuição a personagem. Não inferir a mente de pessoas reais, eficácia, estilo ou crença a partir do mesmo campo. Informação insuficiente, omissão e recusa são distintas. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-tranquilidade-ante-exito-tido-como-certo",
+      "kind": "indicador",
+      "label": "Tranquilidade declarada ante êxito tido como certo",
+      "definition": "Dois campos descritivos de uma ocasião: consideração de que o desfecho favorável ainda futuro é certo e tranquilidade afetiva em relação a ele.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Relato opcional separando certeza subjetiva e experiência afetiva. Tarefa neutra de estudo ou situação autoral com desfecho em aberto. Guardar categorias descritivas sem escore. Se a experiência não for tranquila, conservar a certeza como campo separado. Antes de conhecer o resultado, sem preencher lacunas retrospectivamente. Certeza não é tranquilidade; ambas pertencem à mesma origem. Não inferir validade, prognóstico, ativação fisiológica ou grau de confiança calibrada. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
+    },
+    {
+      "id": "hirs77-condicao-citada-em-explicacao-de-desfecho",
+      "kind": "indicador",
+      "label": "Condição situacional citada ao explicar desfecho conhecido",
+      "definition": "Registro de condição que a pessoa atribui a um resultado de realização que considera já ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Relato da explicação retrospectiva com fonte atribuída e condição distinguíveis. Episódio genérico voluntário ou vinheta autoral. Guardar desfecho conhecido, categoria da condição citada e se a pessoa a usa como explicação, sem procurar causas de terceiros. Após conhecer o desfecho, antes de eventual discussão de explicações. Registrar condição e atribuição sem inferir causalidade. Permitir explicação mista, ausente ou indeterminada. Não deduzir culpa, controle real ou emoção. Separar ausência, recusa ou indeterminação. Os campos da mesma ocasião, relato ou tarefa compartilham origem."
     }
   ],
   "relations": [
@@ -64860,6 +64964,118 @@
       "predicate": "parte_de",
       "source_ids": [
         "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-meio-formal-para-elaborar-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-meios-de-elaboracao-de-propostas-no-trabalho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-orientacao-oferecida-sobre-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-conversa-orientadora-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-parte-da-exploracao-identificada-como-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-apropriacao-percebida-de-parte-da-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-troca-da-meta-notada-em-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atualizacao-da-meta-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-compreensao-atual-de-ponto-delimitado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-julgamento-de-estado-cognitivo-proprio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-resultado-que-personagem-quer",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-tranquilidade-ante-exito-tido-como-certo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-seguranca-serena-de-exito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs77-condicao-citada-em-explicacao-de-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atribuicao-retrospectiva-a-condicao-situacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
       ]
     }
   ],
