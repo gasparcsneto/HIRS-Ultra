@@ -959,6 +959,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-interesse-e-funcionamento-percebido.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1940,6 +1941,35 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(parents[key] == {"rdoc-ritmos-circadianos"} for key in rhythms))
         self.assertTrue(all(parents[key] == {parent} for key, parent in referents.items()))
         self.assertTrue(all(item["status"] == "candidato" for item in added.values()))
+
+    def test_interest_and_perceived_function_distinguish_context_and_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-interest-perceived-function-batch.json", "hio-interesse-e-funcionamento-percebido.tsv",
+        )
+        return_interest = "renninger-disposicao-de-retomar-conteudo"
+        self.assertEqual(parents[return_interest], {"macro-07"})
+        self.assertEqual(class_overrides[return_interest], (1, "preferencia"))
+        expected = {
+            "renninger-condicoes-de-acompanhamento-e-desafio": {
+                "renninger-afeto-intenso-durante-contato-com-conteudo": "estado",
+                "renninger-reconhecimento-de-si-em-papel-na-exploracao": "crenca",
+                "renninger-tecnologia-usada-na-exploracao-do-conteudo": "contexto",
+                "renninger-conhecimento-previo-disponivel-na-exploracao": "faceta",
+            },
+            "promis-experiencia-sono": {"promis-restauracao-percebida-apos-sono": "estado"},
+            "promis-cognicao-percebida-funcoes": {
+                "promis-nitidez-percebida-do-pensamento": "condicao_funcional",
+                "promis-mudanca-percebida-na-propria-funcao-cognitiva": "condicao_funcional",
+            },
+        }
+        self.assertEqual(set(added), {return_interest} | set().union(*expected.values()))
+        for parent, children in expected.items():
+            for key, scientific_class in children.items():
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(class_overrides[key], (1, scientific_class))
+        for key, node in added.items():
+            source = "promis-adult-core-domains" if key.startswith("promis-") else "renninger-bachrach-hidi-interesse-2019"
+            self.assertEqual((node["kind"], node["status"], node["source_ids"]), ("faceta", "candidato", [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

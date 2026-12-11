@@ -1,0 +1,217 @@
+{
+  "base_release": "0.89.0",
+  "release": "0.90.0",
+  "nodes": [
+    {
+      "id": "renninger-afeto-intenso-durante-contato-com-conteudo",
+      "kind": "faceta",
+      "label": "Intensidade afetiva no contato com conteúdo",
+      "definition": "Intensidade da experiência afetiva que a pessoa percebe enquanto encontra um conteúdo, com o interesse pelo conteúdo como referente distinto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-reconhecimento-de-si-em-papel-na-exploracao",
+      "kind": "faceta",
+      "label": "Reconhecimento de si em um papel durante a exploração",
+      "definition": "Reconhecer, em uma atividade de exploração, um papel que a pessoa percebe ser capaz de assumir ou ao qual associa a própria atuação no conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-tecnologia-usada-na-exploracao-do-conteudo",
+      "kind": "faceta",
+      "label": "Uso de recurso tecnológico na exploração do conteúdo",
+      "definition": "Condição em que uma função de recurso tecnológico é usada para examinar, simular ou investigar um aspecto do conteúdo em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-conhecimento-previo-disponivel-na-exploracao",
+      "kind": "faceta",
+      "label": "Conhecimento pertinente disponível antes da exploração",
+      "definition": "Conhecimento que a pessoa já traz ao encontro com o conteúdo e que pode empregar para compreender ou investigar o assunto em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-disposicao-de-retomar-conteudo",
+      "kind": "faceta",
+      "label": "Disposição para retomar um conteúdo em outra ocasião",
+      "definition": "Disposição dirigida a voltar voluntariamente ao mesmo conteúdo em uma ocasião futura, distinguida da continuidade no encontro presente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "promis-restauracao-percebida-apos-sono",
+      "kind": "faceta",
+      "label": "Restauração percebida após o sono",
+      "definition": "Sensação de restauração que a pessoa associa ao sono após despertar, como aspecto da experiência percebida com janela própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-nitidez-percebida-do-pensamento",
+      "kind": "faceta",
+      "label": "Nitidez percebida do pensamento",
+      "definition": "Clareza que a pessoa percebe no próprio pensamento ao realizar uma atividade delimitada. O recorte descreve a percepção, com a manutenção da atenção como objeto distinto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-mudanca-percebida-na-propria-funcao-cognitiva",
+      "kind": "faceta",
+      "label": "Mudança percebida na própria função cognitiva",
+      "definition": "Mudança que a pessoa percebe no próprio funcionamento cognitivo ao comparar ocasiões ou períodos de referência declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "renninger-afeto-intenso-durante-contato-com-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-reconhecimento-de-si-em-papel-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-tecnologia-usada-na-exploracao-do-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-conhecimento-previo-disponivel-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-condicoes-de-acompanhamento-e-desafio",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-disposicao-de-retomar-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-07",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-restauracao-percebida-apos-sono",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-nitidez-percebida-do-pensamento",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-mudanca-percebida-na-propria-funcao-cognitiva",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-cognicao-percebida-funcoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    }
+  ],
+  "sources": []
+}

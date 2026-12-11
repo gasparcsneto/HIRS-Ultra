@@ -1170,3 +1170,16 @@ segue como candidata conceitual. Reconhecimento posterior deixa
 em aberto qual etapa produziu a diferença. As fichas de ambiente
 registram a condição disponível separadamente de uso e efeito.
 [Lote, definições e fontes](../catalog/ontology-aesthetic-cognitive-observables-batch.json)
+
+O Atlas 0.90.0 acrescenta oito fichas conceituais. A exploração
+de conteúdo distingue afeto, papel reconhecido, uso de recurso
+tecnológico e conhecimento disponível. A disposição a retomar
+um conteúdo fica no macrodomínio de Interesses, junto às fases
+iniciais já catalogadas. As condições foram estudadas em contexto
+juvenil específico. [Renninger, Bachrach e Hidi, 2019](https://doi.org/10.1016/j.lcsi.2018.11.007)
+
+Os recortes de funcionamento percebido distinguem a restauração
+associada ao sono, a nitidez do pensamento e a mudança percebida
+entre ocasiões. São descrições candidatas de percepções próprias.
+Os vínculos de observação e a aplicação instrumental mantêm seu
+estado anterior. [HealthMeasures, domínios adultos](https://healthmeasures.net/promis-basics/promis-domains/)
