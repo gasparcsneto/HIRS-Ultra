@@ -22,14 +22,34 @@ type ProportionMethod = '' | 'somente_marcados' | 'somente_totais' | 'produtos' 
 type ProportionProcedure =
   | { method: 'somente_marcados' | 'somente_totais' | 'indeterminado' }
   | { method: 'produtos'; pair?: [number, number] }
+type InformationOption = 'local_anterior' | 'local_atual' | 'informacao_insuficiente'
+type NoticeAccess = 'consulta_atualizada_confirmada' | 'somente_consulta_anterior_confirmada' | 'consulta_da_atualizacao_indeterminada'
+type InformationCase = {
+  visitor: string; material: string; previous_place: string; updated_place: string
+  access: NoticeAccess; options: InformationOption[]
+}
+const informationAccessText: Record<NoticeAccess, string> = {
+  consulta_atualizada_confirmada: 'Também leu o aviso atualizado.',
+  somente_consulta_anterior_confirmada: 'Saiu antes da atualização e não recebeu notícia da mudança.',
+  consulta_da_atualizacao_indeterminada: 'O cenário não informa se chegou a ler a atualização ou recebeu notícia da mudança.',
+}
+const informationReasons = {
+  aviso_anterior: 'Considerei o aviso inicial',
+  aviso_atualizado: 'Considerei o aviso atualizado',
+  acesso_indeterminado: 'O acesso à atualização ficou sem confirmação',
+  outro: 'Outro motivo ou indeterminado',
+}
+type InformationBasis = keyof typeof informationReasons
+type InformationDetail = { kind: 'abstention' } | { kind: 'reason'; basis: InformationBasis }
+type InformationCounts = { insufficient_information: number; voluntary_abstentions: number; timed_omissions: number; justifications: number }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
-    trace?: RouteTrace; proportion?: ProportionCase }[]
+    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase }[]
 }
-const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
+const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
 const serialRecallKind = 'evocacao_interferencia_verbal'
 export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | BinaryKind
@@ -49,7 +69,7 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
-  proportion_procedure?: ProportionProcedure }
+  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
@@ -62,7 +82,7 @@ export type ExperimentReport = {
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
-    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts }[]
+    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     detection?: DetectionCounts }
@@ -212,6 +232,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 }) {
   const design = binaryDesign(kind)
   const regionFrames = kind === 'integracao_regioes_visuais'
+  const informationTrial = kind === 'acesso_informacao_personagem'
   const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
@@ -222,12 +243,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const [method, setMethod] = useState<ProportionMethod>('')
   const [leftProduct, setLeftProduct] = useState('')
   const [rightProduct, setRightProduct] = useState('')
+  const [basis, setBasis] = useState<InformationBasis | ''>('')
   const work = useRef<HTMLDivElement>(null)
   const timer = useRef<number | null>(null)
   const cycle = useRef(0)
   const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null })
   const running = useRef(false)
-  const lockedProportion = useRef<Detection | null>(null)
+  const lockedChoice = useRef<Detection | null>(null)
 
   function stop() {
     running.current = false
@@ -238,8 +260,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
-    const locked = lockedProportion.current
-    lockedProportion.current = null
+    const locked = lockedChoice.current
+    lockedChoice.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('Tentativa interrompida. Você pode começar a próxima.')
@@ -273,7 +295,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
-    lockedProportion.current = null
+    lockedChoice.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('')
@@ -420,7 +442,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   }
 
   function chooseDetection(response: boolean, input: Input, objectChoice?: number) {
-    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current || lockedProportion.current) return
+    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current || lockedChoice.current) return
     const draft = detectionTrial(screen.signalPresent, response, input, objectChoice)
     if (draft.response === null) {
       keep(draft)
@@ -428,11 +450,12 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     }
     if (timer.current !== null) window.clearTimeout(timer.current)
     timer.current = null
-    if (kind === 'proporcoes_cartoes') {
-      lockedProportion.current = draft
+    if (kind === 'proporcoes_cartoes' || informationTrial) {
+      lockedChoice.current = draft
       setMethod('')
       setLeftProduct('')
       setRightProduct('')
+      setBasis('')
     }
     setScreen({ view: 'confianca', trial: draft })
   }
@@ -447,7 +470,17 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         procedure = { method }
       }
     }
-    keep({ ...trial, confidence, ...(procedure ? { proportion_procedure: procedure } : {}) })
+    keep({ ...trial, confidence, ...(procedure ? { proportion_procedure: procedure } : {}),
+      ...(informationTrial && basis ? { information_detail: { kind: 'reason', basis } } : {}) })
+  }
+
+  function abstainFromInformationCase() {
+    if (screen.view !== 'deteccao' || !screen.ready || !running.current) return
+    const trial = detectionTrial(screen.signalPresent, null, null)
+    if (performance.now() - timing.current.signal <= answerMillis) {
+      trial.information_detail = { kind: 'abstention' }
+    }
+    keep(trial)
   }
 
   function chooseCell(cell: number, input: Input) {
@@ -479,6 +512,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
+  const information = fixed?.information_case
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
   const isRunning = screen.view !== 'pronta'
   const complete = total === trialLimit(kind)
@@ -503,7 +537,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
       onKeyDown={(event) => {
         if (event.repeat) return
-        if (!regionFrames && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+        if (!regionFrames && !informationTrial && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
           event.preventDefault()
           chooseDetection(event.key.toLowerCase() === 's', 'teclado')
         }
@@ -534,7 +568,12 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           <p>{design.prompt}</p>
-          {fixed.contour && fixed.segments ? <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+          {information ? <div>
+            <p>{information.visitor} procura {information.material} e leu o aviso inicial.</p>
+            <p>Aviso inicial · {information.previous_place}</p>
+            <p>Aviso atualizado · {information.updated_place}. Este é o local atual.</p>
+            <p>{informationAccessText[information.access]}</p>
+          </div> : fixed.contour && fixed.segments ? <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
             <ContourBoard label="Contorno de referência" segments={fixed.contour} />
             <ContourBoard label="Malha de busca" segments={fixed.segments} />
           </div> : fixed.transform ? <>
@@ -559,7 +598,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </> : <p className="cognitive-cue" aria-label={screen.signalPresent ? 'Círculo e triângulo entre os traços' : 'Dois círculos entre os traços'}>
           {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
         </p>}
-        {regionFrames && fixed?.figures ? <div className="actions">
+        {information ? <div className="actions">
+          {information.options.map((option, index) => <button key={option} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>
+            {option === 'local_anterior' ? information.previous_place : option === 'local_atual'
+              ? information.updated_place : 'O cenário não permite determinar'}
+          </button>)}
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={abstainFromInformationCase}>Prefiro não responder</button>
+        </div> : regionFrames && fixed?.figures ? <div className="actions">
           {fixed.figures.map((figure, index) => <button key={figure} type="button" className="button secondary"
             disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed.object_key, inputFor(event), index)}>
             <span aria-hidden="true" style={{ display: 'block', whiteSpace: 'pre', fontFamily: 'monospace', lineHeight: 1.15 }}>{figure}</span>
@@ -571,6 +618,11 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </div>}
       </>}
       {screen.view === 'confianca' && <>
+        {informationTrial && <label>Justificativa opcional<select value={basis}
+          onChange={(event) => setBasis(event.target.value as InformationBasis | '')}>
+          <option value="">Sem justificativa</option>
+          {Object.entries(informationReasons).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>}
         {kind === 'proporcoes_cartoes' && <details>
           <summary>Registrar procedimento (opcional)</summary>
           <p>A escolha desta tentativa já está confirmada.</p>

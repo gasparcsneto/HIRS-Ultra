@@ -1,5 +1,5 @@
 {
-  "version": "1.27.0",
+  "version": "1.28.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -10195,6 +10195,36 @@
               "observable": "Importância, interesse e dependência"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "acesso_informacao_personagem",
+      "title": "Considerar a informação disponível para uma personagem",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Leia os avisos de cada situação fictícia e indique qual local a personagem esperaria encontrar. Use a opção de informação insuficiente quando o acesso ao aviso atualizado estiver indeterminado. Escolha livremente se quer justificar a resposta ou se prefere não responder.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "rdoc21-processos-outros",
+      "protocol": {
+        "atlas_node": "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+        "purpose": "Descrever a expectativa atribuída à personagem sob condições distintas de acesso à informação.",
+        "completion": "Registrar os 18 casos com escolhas, informação insuficiente, recusas ou omissões. A justificativa e a confiança são opcionais.",
+        "limitation": "Compreensão textual, ordem dos casos e estratégia declarada afetam o registro. As escolhas registram apenas respostas às premissas da atividade. A latência do navegador é uma marca de software.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas voluntárias em situações fictícias, a condição de acesso, as marcas de software e eventual justificativa categórica. Posso interromper ou excluir a atividade.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Experimento autoral sobre acesso desigual a avisos. Indicador hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
+          "steps": [],
+          "experiment": "acesso_informacao_personagem"
         }
       }
     }

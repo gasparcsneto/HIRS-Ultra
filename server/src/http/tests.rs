@@ -2976,6 +2976,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "transformacao_visual"),
         ("chc21-gv", "rastreamento_espacial"),
         ("chc21-gf", "proporcoes_cartoes"),
+        ("rdoc21-processos-outros", "acesso_informacao_personagem"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -3004,7 +3005,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             .enumerate()
             .map(|(index, stimulus)| {
                 let expected = stimulus["expected"].as_bool().unwrap();
-                let answered = index > 0;
+                let information = kind == "acesso_informacao_personagem";
+                let answered = index > 0 && !(information && index == 1);
                 let recognition = kind == "reconhecimento_arranjos";
                 let preview = fixtures[kind]["preview_step_ms"].as_u64().map(|step| {
                     step * stimulus["preview"].as_array().unwrap().len() as u64
@@ -3014,7 +3016,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let intentional_error = (recognition && [1, 3].contains(&index))
                     || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1)
                     || (kind == "proporcoes_cartoes" && [1, 5].contains(&index));
-                let response = expected ^ intentional_error;
+                let mut response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
                     "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
@@ -3023,6 +3025,20 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 }
                 if answered && !stimulus["object_key"].is_null() {
                     trial["object_choice"] = stimulus["object_key"].clone();
+                }
+                if information && index == 1 {
+                    trial["information_detail"] = json!({"kind":"abstention"});
+                }
+                if information && index == 2 {
+                    trial["information_detail"] = json!({"kind":"reason","basis":"outro"});
+                }
+                if information && index == 3 {
+                    let key = stimulus["object_key"].as_u64().unwrap();
+                    let options = stimulus["information_case"]["options"].as_array().unwrap();
+                    let undecided = options.iter().position(|option| option == "informacao_insuficiente").unwrap() as u64;
+                    trial["object_choice"] = json!(undecided);
+                    response = undecided == key;
+                    trial["response"] = json!(response);
                 }
                 if kind == "proporcoes_cartoes" {
                     let work = match index {
@@ -3080,6 +3096,21 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 json!({"method":"indeterminado"});
             assert_eq!(post(misplaced_work).await, StatusCode::UNPROCESSABLE_ENTITY);
         }
+        if kind == "acesso_informacao_personagem" {
+            let mut bad_index = save.clone();
+            bad_index["observation"]["block"]["trials"][2]["object_choice"] = json!(3);
+            assert_eq!(post(bad_index).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut forged_key = save.clone();
+            forged_key["observation"]["block"]["trials"][2]["response"] = json!(false);
+            assert_eq!(post(forged_key).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut unrecorded_choice = save.clone();
+            unrecorded_choice["observation"]["block"]["trials"][0]["information_detail"] =
+                json!({"kind":"reason","basis":"aviso_atualizado"});
+            assert_eq!(
+                post(unrecorded_choice).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
             post(json!({"revision":3,"action":"pausar"})).await,
@@ -3105,6 +3136,29 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if kind == "acesso_informacao_personagem" {
+            assert_eq!(summary["trials"], 18);
+            let conditions = summary["conditions"].as_array().unwrap();
+            let sum = |field: &str| {
+                conditions
+                    .iter()
+                    .map(|row| row["information"][field].as_u64().unwrap())
+                    .sum::<u64>()
+            };
+            assert_eq!(sum("voluntary_abstentions"), 1);
+            assert_eq!(sum("timed_omissions"), 1);
+            assert_eq!(sum("justifications"), 1);
+            assert!(sum("insufficient_information") >= 5);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert!(trials[0]["information_detail"].is_null());
+            assert_eq!(
+                trials[1]["information_detail"],
+                json!({"kind":"abstention"})
+            );
+            assert!(!entry.to_string().contains("guia da mostra de cartazes"));
+        }
         if kind == "confianca_logica" {
             let confidence = &summary["confidence_accuracy"];
             assert_eq!(confidence["missing_among_answers"], 1);

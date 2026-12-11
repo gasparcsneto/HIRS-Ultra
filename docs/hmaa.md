@@ -584,3 +584,20 @@ origem e a janela do relato. A disponibilidade e o uso podem
 coexistir com falta de interesse. Cada roteiro aceita recusa ou
 ausência e preserva seu consentimento e sua edição.
 [Renninger, Bachrach e Hidi (2019)](https://doi.org/10.1016/j.lcsi.2018.11.007)
+
+O HMAA 1.28.0 inclui 18 casos autorais de informação disponível
+para uma personagem. Cada conjunto preserva o mesmo aviso inicial
+e o mesmo local atualizado nas três condições. O caso informa
+se a personagem leu a atualização, recebeu apenas a informação
+anterior ou teve acesso indeterminado. A ordem das três opções
+varia em cada condição. A chave no servidor expressa apenas
+compatibilidade com as premissas da cena.
+
+As contagens por condição registram respostas compatíveis,
+outras escolhas, informação insuficiente, recusa voluntária e
+omissão após o tempo. Informação insuficiente pode também ser
+uma resposta compatível. Confiança e justificativa categórica
+têm campos próprios e são opcionais. O rascunho mantém a escolha
+quando a justificativa for interrompida. A leitura, a compreensão
+e as condições de exibição influenciam essas observações. A coleta
+segue o consentimento, a exportação e a exclusão do HMAA.

@@ -3640,5 +3640,362 @@
       }
     ],
     "indicator": "chs-raciocinio-casos"
+  },
+  "acesso_informacao_personagem": {
+    "labels": [
+      "Leitura atualizada confirmada",
+      "Só leitura anterior confirmada",
+      "Leitura da atualização indeterminada"
+    ],
+    "indicator": "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+    "legend": "Informação disponível para uma personagem",
+    "prompt": "Com base no que esta pessoa teve condições de ler, onde ela esperaria encontrar o material?",
+    "yes": "Opção que corresponde ao cenário",
+    "no": "Outra opção",
+    "limit_ms": 35000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      }
+    ]
   }
 }

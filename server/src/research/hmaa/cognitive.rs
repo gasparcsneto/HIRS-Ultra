@@ -44,6 +44,57 @@ struct BinaryStimulus {
     transform: Option<GridTransform>,
     trace: Option<RouteTrace>,
     proportion: Option<ProportionCase>,
+    information_case: Option<InformationCase>,
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum InformationOption {
+    LocalAnterior,
+    LocalAtual,
+    InformacaoInsuficiente,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum NoticeAccess {
+    ConsultaAtualizadaConfirmada,
+    SomenteConsultaAnteriorConfirmada,
+    ConsultaDaAtualizacaoIndeterminada,
+}
+
+#[derive(Deserialize)]
+struct InformationCase {
+    previous_place: String,
+    updated_place: String,
+    access: NoticeAccess,
+    options: [InformationOption; 3],
+}
+
+impl InformationCase {
+    fn key(&self, condition: usize) -> Option<u8> {
+        use InformationOption::*;
+        let (expected_condition, answer) = match self.access {
+            NoticeAccess::ConsultaAtualizadaConfirmada => (0, LocalAtual),
+            NoticeAccess::SomenteConsultaAnteriorConfirmada => (1, LocalAnterior),
+            NoticeAccess::ConsultaDaAtualizacaoIndeterminada => (2, InformacaoInsuficiente),
+        };
+        let [a, b, c] = self.options;
+        if condition != expected_condition
+            || self.previous_place.trim().is_empty()
+            || self.updated_place.trim().is_empty()
+            || self.previous_place.trim() == self.updated_place.trim()
+            || a == b
+            || a == c
+            || b == c
+        {
+            return None;
+        }
+        self.options
+            .iter()
+            .position(|option| *option == answer)
+            .map(|index| index as u8)
+    }
 }
 
 const PROPORTION_MAX_CARDS: u16 = 84;
@@ -178,6 +229,10 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::AcessoInformacaoPersonagem {
+            let derived = self.information_case.as_ref()?.key(self.condition)?;
+            return (self.object_key == Some(derived) && self.expected).then_some(true);
+        }
         if kind == Kind::ProporcoesCartoes {
             return self.proportion.as_ref()?.reaches_a();
         }
@@ -283,6 +338,7 @@ pub enum Kind {
     TransformacaoVisual,
     RastreamentoEspacial,
     ProporcoesCartoes,
+    AcessoInformacaoPersonagem,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -403,6 +459,24 @@ pub struct Detection {
     preview_ms: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedure>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    information_detail: Option<InformationDetail>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+enum InformationDetail {
+    Abstention,
+    Reason { basis: InformationBasis },
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum InformationBasis {
+    AvisoAnterior,
+    AvisoAtualizado,
+    AcessoIndeterminado,
+    Outro,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -450,6 +524,7 @@ pub enum Block {
     TransformacaoVisual { trials: Vec<Detection> },
     RastreamentoEspacial { trials: Vec<Detection> },
     ProporcoesCartoes { trials: Vec<Detection> },
+    AcessoInformacaoPersonagem { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -599,6 +674,16 @@ struct ConditionResult {
     counts: VisualCounts,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     recognition: Option<DetectionCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    information: Option<InformationCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct InformationCounts {
+    insufficient_information: usize,
+    voluntary_abstentions: usize,
+    timed_omissions: usize,
+    justifications: usize,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -637,6 +722,9 @@ impl Block {
             Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
             Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
             Self::ProporcoesCartoes { trials } => (trials, Kind::ProporcoesCartoes),
+            Self::AcessoInformacaoPersonagem { trials } => {
+                (trials, Kind::AcessoInformacaoPersonagem)
+            }
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -656,6 +744,12 @@ impl Summary {
         counts.trials += 1;
         self.long_frames += usize::from(trial.frame_ms > 50);
         counts.confidence_responses += usize::from(trial.confidence.is_some());
+        if matches!(
+            trial.information_detail,
+            Some(InformationDetail::Abstention)
+        ) {
+            return;
+        }
         match trial.response {
             None => {
                 counts.omissions += 1;
@@ -688,6 +782,19 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 }
 
 impl Detection {
+    fn information_valid(&self, case: Option<&InformationCase>, kind: Kind) -> bool {
+        if kind != Kind::AcessoInformacaoPersonagem {
+            return self.information_detail.is_none();
+        }
+        case.is_some()
+            && self.object_choice.is_none_or(|choice| choice < 3)
+            && match self.information_detail {
+                Some(InformationDetail::Abstention) => self.response.is_none(),
+                Some(InformationDetail::Reason { .. }) => self.response.is_some(),
+                None => true,
+            }
+    }
+
     fn object_matches(&self, key: Option<u8>) -> bool {
         match (key, self.object_choice, self.response) {
             (None, None, _) | (Some(_), None, None) => true,
@@ -758,6 +865,7 @@ impl Submission {
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
                     Some(trial.signal_present) == stimulus.expected_response(kind)
                         && trial.object_matches(stimulus.object_key)
+                        && trial.information_valid(stimulus.information_case.as_ref(), kind)
                         && trial.preview_matches(design, stimulus)
                         && trial.valid(
                             self.duration_ms,
@@ -823,6 +931,7 @@ impl Submission {
                     && trials.iter().all(|trial| {
                         trial.preview_ms.is_none()
                             && trial.object_matches(None)
+                            && trial.information_valid(None, kind)
                             && trial.valid(self.duration_ms, REACTION_LIMIT_MS, false)
                     })
             }
@@ -838,6 +947,7 @@ impl Submission {
                             };
                             trial.signal_present == expected
                                 && trial.object_matches(None)
+                                && trial.information_valid(None, kind)
                                 && trial.preview_ms.is_none()
                                 && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, false)
                         })
@@ -951,6 +1061,7 @@ impl Submission {
             | Block::TransformacaoVisual { .. }
             | Block::RastreamentoEspacial { .. }
             | Block::ProporcoesCartoes { .. }
+            | Block::AcessoInformacaoPersonagem { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
@@ -970,6 +1081,8 @@ impl Submission {
                             Kind::ReconhecimentoArranjos | Kind::ParesFiguraPalavra
                         )
                         .then(DetectionCounts::default),
+                        information: (kind == Kind::AcessoInformacaoPersonagem)
+                            .then(InformationCounts::default),
                     })
                     .collect();
                 summary.trials = trials.len();
@@ -978,6 +1091,27 @@ impl Submission {
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
                     let condition = &mut conditions[stimulus.condition];
                     summary.record_binary(&mut condition.counts, trial);
+                    if let (Some(counts), Some(case)) =
+                        (&mut condition.information, &stimulus.information_case)
+                    {
+                        counts.insufficient_information += usize::from(
+                            trial
+                                .object_choice
+                                .and_then(|index| case.options.get(usize::from(index)))
+                                == Some(&InformationOption::InformacaoInsuficiente),
+                        );
+                        counts.voluntary_abstentions += usize::from(matches!(
+                            trial.information_detail,
+                            Some(InformationDetail::Abstention)
+                        ));
+                        counts.timed_omissions += usize::from(
+                            trial.response.is_none() && trial.information_detail.is_none(),
+                        );
+                        counts.justifications += usize::from(matches!(
+                            trial.information_detail,
+                            Some(InformationDetail::Reason { .. })
+                        ));
+                    }
                     if let (Some(procedure), Some(case)) = (&mut procedure, &stimulus.proportion) {
                         procedure.record(trial, case);
                     }

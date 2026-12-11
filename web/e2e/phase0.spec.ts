@@ -1922,6 +1922,42 @@ test('confirma a escolha proporcional antes do procedimento opcional a 320 px', 
   await expect(task.getByText(/2 de 16 tentativas registradas.*1 interrupção/)).toBeVisible()
 })
 
+test('distingue informação insuficiente e recusa em um cenário a 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc21-processos-outros&protocolo=acesso_informacao_personagem&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Considerar a informação disponível para uma personagem/ }).click()
+  const task = page.getByRole('group', { name: 'Informação disponível para uma personagem' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(task.getByText(/Aviso inicial/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Quiosque do pátio', exact: true })).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Balcão da janela', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  const insufficient = task.getByRole('button', { name: 'O cenário não permite determinar', exact: true })
+  await insufficient.click()
+  await expect(insufficient).toHaveCount(0)
+  await task.getByLabel('Justificativa opcional').selectOption('acesso_indeterminado')
+  await task.getByRole('button', { name: 'Média', exact: true }).click()
+  await start.click()
+  await task.getByRole('button', { name: 'Prefiro não responder', exact: true }).click()
+  await expect(task.getByText(/2 de 18 tentativas/)).toBeVisible()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 18 tentativas/)).toBeVisible()
+})
+
 test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

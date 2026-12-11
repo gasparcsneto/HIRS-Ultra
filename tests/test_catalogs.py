@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 240)
+        self.assertEqual(len({row["id"] for row in protocols}), 241)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 80, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 81, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -707,9 +707,43 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
+            if name == "acesso_informacao_personagem":
+                self.assertEqual(len(trials), 18)
+                self.assertEqual(Counter(row["condition"] for row in trials), {0: 6, 1: 6, 2: 6})
+                answers = ["local_atual", "local_anterior", "informacao_insuficiente"]
+                access = ["consulta_atualizada_confirmada", "somente_consulta_anterior_confirmada",
+                          "consulta_da_atualizacao_indeterminada"]
+                families = {}
+                condition_positions, key_positions = {}, {}
+                arrangements = Counter()
+                for position, row in enumerate(trials, start=1):
+                    case = row["information_case"]
+                    condition = row["condition"]
+                    self.assertEqual(case["access"], access[condition])
+                    self.assertEqual(set(case["options"]), set(answers))
+                    self.assertEqual(case["options"][row["object_key"]], answers[condition])
+                    self.assertNotEqual(case["previous_place"], case["updated_place"])
+                    self.assertTrue(row["expected"])
+                    facts = (case["visitor"], case["material"], case["previous_place"], case["updated_place"])
+                    family = families.setdefault(case["family"], (facts, []))
+                    self.assertEqual(family[0], facts)
+                    family[1].append(condition)
+                    condition_positions.setdefault(condition, []).append(position)
+                    key_positions.setdefault(row["object_key"], []).append(position)
+                    arrangements[condition, tuple(case["options"])] += 1
+                self.assertEqual(len(families), 6)
+                self.assertTrue(all(sorted(group) == [0, 1, 2] for _, group in families.values()))
+                self.assertEqual(len(arrangements), 18)
+                self.assertTrue(all(count == 1 for count in arrangements.values()))
+                self.assertEqual(set(key_positions), {0, 1, 2})
+                self.assertTrue(all(len(group) == 6 and sum(group) == 57
+                                    for group in [*condition_positions.values(), *key_positions.values()]))
+                protocol = next(item["protocol"] for item in activities if item["id"] == name)
+                self.assertEqual(protocol["atlas_node"], fixture["indicator"])
+                continue
             if name in {"contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes"}:
                 self.assertEqual(len(trials), 16)
             elif name == "integracao_regioes_visuais":

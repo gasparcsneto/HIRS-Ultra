@@ -714,3 +714,10 @@ situadas. A estrutura fatorial e as subescalas investigadas no estudo
 têm escopo próprio. As definições autorais preservam a distinção
 entre estado afetivo, julgamento da obra e disposição estável.
 [Schindler et al. (2017)](https://doi.org/10.1371/journal.pone.0178899)
+
+O HMAA 1.28.0 liga o observável de atribuição de crença a um
+experimento de acesso desigual a avisos. Seis materiais autorais
+aparecem em três condições de acesso. A ordem das alternativas varia
+e a chave deriva das premissas da cena no servidor. O relatório
+distingue escolha de informação insuficiente, recusa e omissão por
+tempo. A justificativa categórica permanece opcional. [HMAA](hmaa.md)
