@@ -249,7 +249,9 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   await query.fill('chc21-ga-um')
   await expect(options).toHaveText(['Selecione um resultado', revisions[1].label])
   await query.fill('rdoc-agencia')
-  await expect(options).toHaveCount(1)
+  await expect(options.filter({ hasText: 'Selecione um resultado' })).toHaveCount(1)
+  await expect(candidate.locator('option[value="rdoc-agencia"]')).toHaveCount(0)
+  await expect(candidate.locator('option[value="rdoc-agencia-atribuida-ao-proprio-pensamento"]')).toHaveCount(1)
   await query.fill('')
   await expect(options).toHaveText(['Selecione um resultado', ...investigable
     .filter((row) => row.id !== 'rdoc-agencia').slice(0, 30).map((row) => row.label)])
