@@ -940,6 +940,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1396,6 +1397,45 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[item], {parent})
                 self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_declarative_operations_and_agreement_hypothesis_stay_separate(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-memory-agreement-processes-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"
+        sources = review.load(catalog / "sources/hio-memoria-declarativa-e-concordancia-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], sources)
+        self.assertEqual(len(batch["nodes"]), 7)
+        self.assertEqual(len(batch["relations"]), 7)
+        memory = "rdoc-operacoes-da-memoria-declarativa"
+        language = "wagers-atracao-na-compreensao-de-concordancia"
+        operations = {"rdoc-codificacao-declarativa", "rdoc-consolidacao-declarativa", "rdoc-recuperacao-declarativa"}
+        effect = "wagers-efeito-de-atracao-ante-violacao"
+        hypothesis = "wagers-hipotese-de-interferencia-na-recuperacao"
+        self.assertEqual(classes.overrides(sheet), {memory: (1, "agrupamento"), language: (1, "agrupamento"),
+                                                     **dict.fromkeys(operations | {effect, hypothesis}, (1, "faceta"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), operations | {memory, language, effect, hypothesis})
+        self.assertEqual(parents[memory], {"macro-17"})
+        self.assertEqual(parents[language], {"macro-24"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (memory, operations, "nimh-rdoc-definitions"),
+            (language, {effect, hypothesis}, "wagers-lau-phillips-atracao-concordancia-2009"),
+        ):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+        self.assertIn("experimentos de compreensão em inglês", active[effect]["definition"])
+        self.assertTrue(active[hypothesis]["definition"].startswith("Hipótese"))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

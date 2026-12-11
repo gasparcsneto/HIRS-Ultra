@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.70.0",
+  "release": "0.71.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -28663,6 +28663,90 @@
       "status": "candidato",
       "source_ids": [
         "sdt-acta-descricao-institucional"
+      ]
+    },
+    {
+      "id": "rdoc-operacoes-da-memoria-declarativa",
+      "kind": "subdominio",
+      "label": "Operações sobre representações na memória declarativa",
+      "definition": "Recorte curatorial que distingue formar, estabilizar e recuperar representações de fatos e eventos na descrição de memória declarativa do RDoC. O recorte organiza operações, independentemente de a representação ser episódica ou semântica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-codificacao-declarativa",
+      "kind": "faceta",
+      "label": "Codificação de fatos e eventos",
+      "definition": "Formação de uma representação de um fato ou evento a partir da informação adquirida, incluindo a possibilidade de representar relações entre elementos e seu contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-consolidacao-declarativa",
+      "kind": "faceta",
+      "label": "Consolidação de uma representação declarativa",
+      "definition": "Processos pelos quais uma representação de fato ou evento já formada se estabiliza após a aquisição. Desempenho em uma única recuperação posterior não identifica esses processos por si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-recuperacao-declarativa",
+      "kind": "faceta",
+      "label": "Recuperação de uma representação declarativa",
+      "definition": "Acesso a uma representação formada anteriormente de um fato, episódio ou relação entre elementos, com possibilidade de recuperar apenas parte da informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "wagers-atracao-na-compreensao-de-concordancia",
+      "kind": "subdominio",
+      "label": "Atração na compreensão da concordância",
+      "definition": "Recorte da investigação de Wagers e colegas sobre como um nome que não é o sujeito gramatical pode influenciar o processamento da concordância entre o sujeito e o verbo durante a compreensão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "id": "wagers-efeito-de-atracao-ante-violacao",
+      "kind": "faceta",
+      "label": "Atenuação da perturbação diante de uma violação de concordância",
+      "definition": "Fenômeno descrito nos experimentos de compreensão em inglês em que uma incompatibilidade entre sujeito e verbo interrompe menos o processamento quando outro nome é compatível com o número do verbo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "id": "wagers-hipotese-de-interferencia-na-recuperacao",
+      "kind": "faceta",
+      "label": "Interferência de outro nome na recuperação do sujeito por pistas",
+      "definition": "Hipótese de que pistas usadas no verbo para reativar o sujeito também podem corresponder parcialmente a outro nome da frase, fazendo-o competir pela recuperação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
       ]
     }
   ],
@@ -63587,6 +63671,104 @@
       "source_ids": [
         "sdt-acta-descricao-institucional"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-operacoes-da-memoria-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-codificacao-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-da-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-consolidacao-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-da-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-recuperacao-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-da-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "wagers-atracao-na-compreensao-de-concordancia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "wagers-efeito-de-atracao-ante-violacao",
+        "version": 1
+      },
+      "to": {
+        "id": "wagers-atracao-na-compreensao-de-concordancia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "wagers-hipotese-de-interferencia-na-recuperacao",
+        "version": 1
+      },
+      "to": {
+        "id": "wagers-atracao-na-compreensao-de-concordancia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
     }
   ],
   "sources": [
@@ -64488,6 +64670,12 @@
       "id": "sdt-acta-descricao-institucional",
       "citation": "Center for Self-Determination Theory. Diretório Questionnaires, ficha descritiva de Autonomy and Competence in Technology Adoption Questionnaire (ACTA). Descrição conceitual institucional, sem material de medida.",
       "locator": "https://selfdeterminationtheory.org/questionnaires/",
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "wagers-lau-phillips-atracao-concordancia-2009",
+      "citation": "Wagers MW, Lau EF e Phillips C (2009). Agreement attraction in comprehension: Representations and processes. Journal of Memory and Language, 61, 206–237. Resumo, introdução e discussão do artigo primário, em cópia do autor.",
+      "locator": "https://doi.org/10.1016/j.jml.2009.04.002",
       "accessed_on": "2026-12-11"
     }
   ]

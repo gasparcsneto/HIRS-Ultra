@@ -872,3 +872,20 @@ exigência do trabalho deixa em aberto se a pessoa acredita que conseguirá
 usar a tecnologia. A fonte institucional descreve o objeto de estudo.
 O lote acrescenta uma referência conceitual, preservando os bloqueios
 do catálogo instrumental. [Center for Self-Determination Theory, ficha ACTA](https://selfdeterminationtheory.org/questionnaires/)
+
+O Atlas 0.71.0 acrescenta dois agrupamentos e cinco facetas candidatas
+em Memória e Linguagem. Na memória declarativa, distingue formar uma
+representação, sua consolidação e a recuperação. A distinção diz
+respeito às operações e pode se aplicar a diferentes conteúdos.
+Uma tentativa de lembrar permite descrever o que foi recuperado e
+deixa em aberto quais processos estabilizaram a representação.
+[RDoC, Declarative Memory](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+Na compreensão da concordância, o relato experimental em inglês
+descreve atenuação da perturbação quando outro nome é compatível
+com o número de um verbo que viola a concordância com o sujeito.
+A competição na recuperação por pistas é a hipótese explicativa.
+Investigar o contraste em português ou em uma tarefa de julgamento
+requer outro desenho. A referência e a curadoria preservam o grafo
+direto e os materiais da tarefa existente.
+[Wagers, Lau e Phillips, 2009](https://doi.org/10.1016/j.jml.2009.04.002)
