@@ -704,3 +704,13 @@ própria e atribuição de crença a outra pessoa sob acesso limitado
 e critérios de ausência ou ambiguidade. Permanecem propostas de
 observação, sem atividades habilitadas ou escores psicométricos.
 [CHC Theory 101](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC, Agency and Ownership](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/agency-and-ownership) · [RDoC, Understanding Mental States](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/understanding-mental-states)
+
+O Atlas 0.60.0 acrescenta dois agrupamentos conceituais e seis
+estados candidatos em Experiência estética. O primeiro reúne
+fascínio, comoção, assombro e nostalgia durante a apreciação.
+O segundo distingue o desafio de interpretar e o esclarecimento
+percebido. Os agrupamentos organizam a curadoria de respostas
+situadas. A estrutura fatorial e as subescalas investigadas no estudo
+têm escopo próprio. As definições autorais preservam a distinção
+entre estado afetivo, julgamento da obra e disposição estável.
+[Schindler et al. (2017)](https://doi.org/10.1371/journal.pone.0178899)

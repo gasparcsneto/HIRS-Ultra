@@ -929,6 +929,7 @@ class OntologyExpansionTest(unittest.TestCase):
         cognitive_social_classes = classes.overrides(cognitive_social_sheet)
         self.assertEqual(cognitive_social_classes, dict.fromkeys(cognitive_social_targets, (1, "indicador")))
         mapping.update(cognitive_social_classes)
+        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -953,6 +954,48 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
             classes.manifest(latest, mapping)
+
+    def test_aesthetic_response_groups_preserve_conceptual_scope_and_provenance(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-aesthetic-response-conceptual-groups-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-respostas-esteticas-schindler.tsv"
+        sources = review.load(catalog / "sources/hio-respostas-esteticas-schindler-fontes.json")
+        source = "schindler-emocoes-esteticas-2017"
+        self.assertEqual([(row["id"], row["locator"]) for row in sources],
+                         [(source, "https://doi.org/10.1371/journal.pone.0178899")])
+        self.assertIn("Creative Commons Attribution", sources[0]["citation"])
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+
+        prototypical = "estetica-schindler-respostas-prototipicas"
+        epistemic = "estetica-schindler-respostas-epistemicas"
+        groups = {prototypical, epistemic}
+        parent_by_state = {
+            "estetica-schindler-fascinio": prototypical,
+            "estetica-schindler-comocao": prototypical,
+            "estetica-schindler-assombro": prototypical,
+            "estetica-schindler-nostalgia": prototypical,
+            "estetica-schindler-desafio-interpretativo": epistemic,
+            "estetica-schindler-esclarecimento-percebido": epistemic,
+        }
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual({row["id"]: row["kind"] for row in batch["nodes"]},
+                         {**dict.fromkeys(groups, "subdominio"), **dict.fromkeys(parent_by_state, "faceta")})
+        self.assertTrue(all(row["source_ids"] == [source] and row["version"] == 1
+                            and row["status"] == "candidato" for row in batch["nodes"]))
+        expected_parents = {**dict.fromkeys(groups, "macro-35"), **parent_by_state}
+        self.assertEqual(len(batch["relations"]), len(expected_parents))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {node: ("parte_de", {"id": parent, "version": 1}, [source])
+                          for node, parent in expected_parents.items()})
+        self.assertEqual(classes.overrides(sheet),
+                         {**dict.fromkeys(groups, (1, "agrupamento")), **dict.fromkeys(parent_by_state, (1, "estado"))})
+        _, _, linked_indicators = current_graph(release)
+        self.assertTrue(all(not linked_indicators.get(node) for node in expected_parents))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

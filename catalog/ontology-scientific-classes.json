@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.59.0",
+  "ontology_release": "0.60.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -988,6 +988,14 @@
     "estetica-emocao": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "estetica-interpretacao": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "estetica-julgamento": {"revision": 1, "class": "preferencia", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-assombro": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-comocao": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-desafio-interpretativo": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-esclarecimento-percebido": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-fascinio": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-nostalgia": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-respostas-epistemicas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "estetica-schindler-respostas-prototipicas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "fan-alerta": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "fan-conflito": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "fan-orientacao": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
