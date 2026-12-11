@@ -981,6 +981,15 @@ inconclusivos por amostra. As relações bibliográficas ficam na
 classificação conceitual e o grafo operacional permanece igual.
 [Lote, definições e fontes](../catalog/ontology-achievement-feedback-and-agentic-literature-batch.json)
 
+O Atlas 0.105.0 acrescenta 11 primeiras ligações diretas. As
+fichas distinguem domínio atual declarado, foco sob incerteza,
+composição expressiva, finalidade funcional e condições de
+participação. A tarefa de conflito simbólico vigente já registra
+o contraste proposto em Fan. Quatro códigos CIF permanecem sem
+guia até o cotejo do capítulo integral. As hipóteses e relações
+bibliográficas seguem sem aplicação individual.
+[Lote, definições e fontes](../catalog/ontology-learning-social-and-context-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

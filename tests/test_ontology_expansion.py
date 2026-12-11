@@ -974,6 +974,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1823,6 +1824,14 @@ class OntologyExpansionTest(unittest.TestCase):
             {"baddeley-buffer-2000", "diamond-executivas-2013", "epley-keysar-perspectiva-2004",
              "gratz-roemer-regulacao-afetiva-2004", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
              "schwartz-refinado-2012", "simon-limitada-1955", "zaki-williams-regulacao-interpessoal-2013"},
+        )
+
+    def test_learning_and_social_context_observations_preserve_declared_referents(self):
+        self.assert_new_direct_observations(
+            "ontology-learning-social-and-context-observables-batch.json", "hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv", 11,
+            {"macro-06", "macro-31", "macro-33", "macro-37", "macro-38", "macro-44", "macro-47"},
+            {"carver-brief-cope-1997", "kaufman-dominios-criatividade-2012", "nimh-rdoc-definitions",
+             "oms-cif-capitulo-d8", "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "rauthmann-diamonds-2014"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
