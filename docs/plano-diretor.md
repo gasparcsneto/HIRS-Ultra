@@ -771,3 +771,12 @@ omissão. Os seis pares se repetem nas duas condições, com dependência
 de origem. O efeito das marcas periféricas permanece uma pergunta de
 investigação.
 [McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.31.0 operacionaliza um indicador de transformação da ordem
+por meio da mesma grade espacial dos experimentos anteriores. Uma
+regra aparece após a sequência. Janelas completas e registros parciais
+têm tratamento explícito, com vínculo ao Atlas, consentimento
+independente e documentação da temporização de software.
+Os efeitos da regra, a generalização e a validade permanecem
+objetos de investigação.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

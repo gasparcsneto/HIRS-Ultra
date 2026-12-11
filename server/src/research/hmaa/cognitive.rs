@@ -409,11 +409,50 @@ static RECALL_DESIGN: LazyLock<RecallDesign> = LazyLock::new(|| {
     .expect("estímulos originais de evocação serial")
 });
 
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum SpatialOrder {
+    Direta,
+    Inversa,
+}
+
+#[derive(Deserialize)]
+struct SpatialOrderStimulus {
+    condition: SpatialOrder,
+    positions: [u8; 3],
+}
+
+impl SpatialOrderStimulus {
+    fn expected(&self) -> [u8; 3] {
+        let mut expected = self.positions;
+        if self.condition == SpatialOrder::Inversa {
+            expected.reverse();
+        }
+        expected
+    }
+}
+
+#[derive(Deserialize)]
+struct SpatialOrderDesign {
+    step_ms: u32,
+    rule_delay_ms: u32,
+    answer_limit_ms: u32,
+    trials: Vec<SpatialOrderStimulus>,
+}
+
+static SPATIAL_ORDER: LazyLock<SpatialOrderDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-spatial-reordering.json"
+    ))
+    .expect("sequência original de reordenação espacial")
+});
+
 #[derive(Clone, Copy, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
+    ReordenacaoEspacial,
     MemoriaVerbal,
     EvocacaoInterferenciaVerbal,
     DeteccaoVisual,
@@ -478,6 +517,76 @@ pub struct Memory {
     choice: [u8; 3],
     presentation_ms: u32,
     input: Input,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum SpatialOrderEnd {
+    Completa,
+    Tempo,
+    Recusa,
+    Interrompida,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SpatialOrderTrial {
+    shown_cells: u8,
+    presentation_ms: u32,
+    rule_delay_ms: Option<u32>,
+    recall_ms: Option<u32>,
+    choice: Vec<u8>,
+    input: Option<Input>,
+    end: SpatialOrderEnd,
+}
+
+impl SpatialOrderTrial {
+    fn valid(&self) -> bool {
+        let design = &*SPATIAL_ORDER;
+        if !(1..=3).contains(&self.shown_cells)
+            || self.choice.len() > 3
+            || self
+                .choice
+                .iter()
+                .enumerate()
+                .any(|(index, cell)| *cell >= 9 || self.choice[..index].contains(cell))
+            || self.input.is_some() == self.choice.is_empty()
+        {
+            return false;
+        }
+        let last_frame = design.step_ms * u32::from(self.shown_cells - 1);
+        if self.presentation_ms < last_frame.saturating_sub(100) {
+            return false;
+        }
+        match (self.rule_delay_ms, self.recall_ms) {
+            (None, None) => {
+                self.choice.is_empty() && matches!(self.end, SpatialOrderEnd::Interrompida)
+            }
+            (Some(delay), Some(recall)) => {
+                let display = design.step_ms * 3;
+                let nominal_gap = design.rule_delay_ms;
+                let limit = design.answer_limit_ms;
+                self.shown_cells == 3
+                    && (display.saturating_sub(100)..=display + 800).contains(&self.presentation_ms)
+                    && (nominal_gap.saturating_sub(100)..=nominal_gap + 800).contains(&delay)
+                    && match self.end {
+                        SpatialOrderEnd::Completa => self.choice.len() == 3 && recall <= limit,
+                        SpatialOrderEnd::Tempo => {
+                            self.choice.len() < 3 && (limit..=limit + 800).contains(&recall)
+                        }
+                        SpatialOrderEnd::Recusa => self.choice.len() < 3 && recall < limit,
+                        SpatialOrderEnd::Interrompida => self.choice.len() < 3,
+                    }
+            }
+            _ => false,
+        }
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        u64::from(self.presentation_ms)
+            + u64::from(self.rule_delay_ms.unwrap_or(0))
+            + u64::from(self.recall_ms.unwrap_or(0))
+    }
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -636,6 +745,7 @@ impl ProportionProcedure {
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
     MemoriaEspacial { trials: Vec<Memory> },
+    ReordenacaoEspacial { trials: Vec<SpatialOrderTrial> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
     EvocacaoInterferenciaVerbal { trials: Vec<SerialRecall> },
     DeteccaoVisual { trials: Vec<Detection> },
@@ -703,6 +813,8 @@ struct Summary {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     serial_recall: Option<[SerialRecallCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    spatial_order: Option<[SpatialOrderCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedureCounts>,
 }
 
@@ -752,15 +864,47 @@ struct SerialRecallCounts {
 
 impl SerialRecallCounts {
     fn add(&mut self, trial: &SerialRecall) {
-        for (position, response) in trial.choice.iter().enumerate() {
+        self.record(&trial.target, &trial.choice);
+    }
+
+    fn record(&mut self, target: &[u8; 3], choice: &[Option<u8>; 3]) {
+        for (position, response) in choice.iter().enumerate() {
             self.positions += 1;
             match response {
                 None => self.omissions += 1,
-                Some(code) if *code == trial.target[position] => self.exact += 1,
-                Some(code) if trial.target.contains(code) => self.misplaced += 1,
+                Some(code) if *code == target[position] => self.exact += 1,
+                Some(code) if target.contains(code) => self.misplaced += 1,
                 Some(_) => self.intrusions += 1,
             }
         }
+    }
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct SpatialOrderCounts {
+    completed: usize,
+    timed_out: usize,
+    refused: usize,
+    interrupted: usize,
+    positions: SerialRecallCounts,
+}
+
+impl SpatialOrderCounts {
+    fn record(&mut self, trial: &SpatialOrderTrial, stimulus: &SpatialOrderStimulus) {
+        match trial.end {
+            SpatialOrderEnd::Completa => self.completed += 1,
+            SpatialOrderEnd::Tempo => self.timed_out += 1,
+            SpatialOrderEnd::Recusa => {
+                self.refused += 1;
+                return;
+            }
+            SpatialOrderEnd::Interrompida => {
+                self.interrupted += 1;
+                return;
+            }
+        }
+        let choice = std::array::from_fn(|index| trial.choice.get(index).copied());
+        self.positions.record(&stimulus.expected(), &choice);
     }
 }
 
@@ -1110,6 +1254,20 @@ impl Submission {
                             }
                     })
             }
+            Block::ReordenacaoEspacial { trials } if kind == Kind::ReordenacaoEspacial => {
+                length(trials.len(), SPATIAL_ORDER.trials.len())
+                    && trials.iter().all(SpatialOrderTrial::valid)
+                    && trials
+                        .iter()
+                        .map(SpatialOrderTrial::elapsed_ms)
+                        .sum::<u64>()
+                        <= u64::from(self.duration_ms)
+                    && trials
+                        .iter()
+                        .filter(|row| matches!(row.end, SpatialOrderEnd::Interrompida))
+                        .count()
+                        <= usize::from(self.interruptions)
+            }
             Block::MemoriaEspacial { trials } if kind == Kind::MemoriaEspacial => {
                 length(trials.len(), MEMORY_TRIALS)
                     && trials.iter().all(|trial| {
@@ -1187,7 +1345,7 @@ impl Submission {
             structure: None,
             conditions: None,
             confidence_accuracy: None,
-            serial_recall: None,
+            serial_recall: None, spatial_order: None,
             proportion_procedure: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
@@ -1218,6 +1376,19 @@ impl Submission {
                             / 2.0,
                     );
                 }
+            }
+            Block::ReordenacaoEspacial { trials } => {
+                let mut counts = [SpatialOrderCounts::default(), SpatialOrderCounts::default()];
+                for (trial, stimulus) in trials.iter().zip(&SPATIAL_ORDER.trials) {
+                    counts[usize::from(stimulus.condition == SpatialOrder::Inversa)]
+                        .record(trial, stimulus);
+                }
+                summary.trials = trials.len();
+                summary.exact = counts.iter().map(|row| row.positions.exact).sum();
+                summary.omissions = counts.iter().map(|row| row.positions.omissions).sum();
+                summary.misplaced = counts.iter().map(|row| row.positions.misplaced).sum();
+                summary.spatial_order = Some(counts);
+                summary.interpretation = "Contagens descritivas das oportunidades completas por regra. Pausas, lembrança, ordem, leitura da regra e dispositivo afetam a resposta. Janelas recusadas ou interrompidas mantêm apenas as escolhas efetivamente registradas.".into();
             }
             Block::MemoriaEspacial { trials } => {
                 summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));

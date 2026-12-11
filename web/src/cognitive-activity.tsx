@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
+import spatialOrder from '../../catalog/hmaa-spatial-reordering.json'
 import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
@@ -68,7 +69,12 @@ type BinaryDesign = {
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
 const serialRecallKind = 'evocacao_interferencia_verbal'
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | BinaryKind
+const spatialOrderKind = 'reordenacao_espacial'
+export const spatialOrderDesign = spatialOrder as {
+  indicator: string; step_ms: number; startup_ms: number; rule_delay_ms: number; answer_limit_ms: number
+  labels: Record<'direta' | 'inversa', string>; trials: { condition: 'direta' | 'inversa'; positions: number[] }[]
+}
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof spatialOrderKind | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
@@ -86,11 +92,20 @@ type SerialRecallCounts = { positions: number; exact: number; misplaced: number;
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
   proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow; length_disposition?: LengthDisposition }
+type SpatialOrderTrial = {
+  shown_cells: number; presentation_ms: number; rule_delay_ms: number | null; recall_ms: number | null
+  choice: number[]; input: Input | null; end: 'completa' | 'tempo' | 'recusa' | 'interrompida'
+}
+type SpatialOrderProgress = Pick<SpatialOrderTrial, 'shown_cells' | 'choice' | 'input' | 'rule_delay_ms'> & {
+  started: number; presentationMs: number | null; recallStarted: number | null
+}
+type SpatialOrderCounts = { completed: number; timed_out: number; refused: number; interrupted: number; positions: SerialRecallCounts }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
 type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+  | { kind: typeof spatialOrderKind; trials: SpatialOrderTrial[] }
   | { kind: 'memoria_verbal'; trials: VerbalMemory[] } | { kind: typeof serialRecallKind; trials: SerialRecall[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
 export type ExperimentReport = {
@@ -101,6 +116,7 @@ export type ExperimentReport = {
     conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts; length_dispositions?: { indeterminate: number; refused: number } }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
+    spatial_order?: [SpatialOrderCounts, SpatialOrderCounts]
     detection?: DetectionCounts }
 }
 
@@ -108,7 +124,7 @@ const devices: Record<Device, string> = { computador: 'Computador', celular: 'Ce
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
 const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
-  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length }
+  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length, [spatialOrderKind]: spatialOrderDesign.trials.length }
 const displayMillis = 650
 const durationCap = 3_600_000
 
@@ -150,6 +166,7 @@ function inputFor(event: MouseEvent): Input {
 
 type Screen =
   | { view: 'pronta' | 'aguarde' }
+  | { view: 'intervalo_espacial' }
   | { view: 'antecedente'; shown: string }
   | { view: 'escolha'; target: number }
   | { view: 'deteccao'; signalPresent: boolean; ready?: boolean }
@@ -292,6 +309,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const running = useRef(false)
   const lockedChoice = useRef<Detection | null>(null)
 
+  const spatialProgress = useRef<SpatialOrderProgress | null>(null)
   const openWindow = useRef<{ classification: Detection; action: ProspectiveAction | null } | null>(null)
 
   function observeWindow(end: ProspectiveWindow['end']): Detection | null {
@@ -301,7 +319,18 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     return { ...current.classification, prospective_window: { end, ended_ms: endedMs, action: current.action } }
   }
 
+  function spatialRecord(end: SpatialOrderTrial['end'], now = performance.now()): SpatialOrderTrial | null {
+    const progress = spatialProgress.current
+    if (!progress?.shown_cells) return null
+    const recallMs = progress.recallStarted === null ? null : Math.round(now - progress.recallStarted)
+    return {
+      shown_cells: progress.shown_cells, presentation_ms: progress.presentationMs ?? Math.round(now - progress.started),
+      rule_delay_ms: progress.rule_delay_ms, recall_ms: recallMs, choice: progress.choice, input: progress.input, end,
+    }
+  }
+
   function stop() {
+    spatialProgress.current = null
     openWindow.current = null
     running.current = false
     cycle.current += 1
@@ -311,6 +340,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
+    const spatial = spatialRecord('interrompida')
     const deferred = observeWindow('interrompida')
     const locked = lockedChoice.current
     lockedChoice.current = null
@@ -324,7 +354,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ...current, interruptions: Math.min(200, current.interruptions + 1),
       duration_ms: elapsed,
       interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
-      block: deferred && current.block.kind === 'classificacao_com_acao_adiada'
+      block: spatial && current.block.kind === spatialOrderKind
+        ? { kind: spatialOrderKind, trials: [...current.block.trials, spatial] }
+        : deferred && current.block.kind === 'classificacao_com_acao_adiada'
         ? { kind: current.block.kind, trials: [...current.block.trials, deferred] }
         : locked && current.block.kind === 'proporcoes_cartoes'
           ? { kind: current.block.kind, trials: [...current.block.trials, locked] } : current.block,
@@ -346,7 +378,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall) {
+  function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
     lockedChoice.current = null
@@ -356,13 +388,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     setObservation((current) => ({
       ...current,
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
-      block: 'pair' in trial && current.block.kind === serialRecallKind
+      block: 'shown_cells' in trial && current.block.kind === spatialOrderKind
+        ? { kind: spatialOrderKind, trials: [...current.block.trials, trial] }
+        : 'pair' in trial && current.block.kind === serialRecallKind
         ? { kind: serialRecallKind, trials: [...current.block.trials, trial] }
         : 'latency_ms' in trial && current.block.kind === 'escolha_visual'
         ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
         : 'option_order' in trial && current.block.kind === 'memoria_verbal'
           ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
-        : 'presentation_ms' in trial && !('pair' in trial) && current.block.kind === 'memoria_espacial'
+          : 'presentation_ms' in trial && 'target' in trial && !('pair' in trial) && current.block.kind === 'memoria_espacial'
           ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
           : 'signal_present' in trial && hasDetectionTrials(current.block)
             ? { kind: current.block.kind, trials: [...current.block.trials, trial] } : current.block,
@@ -463,20 +497,52 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         })
       } else presentQuestion()
     } else {
-      const positions = shufflePositions()
+      const spatial = kind === spatialOrderKind
+      const positions = spatial ? spatialOrderDesign.trials[observation.block.trials.length].positions : shufflePositions()
       const target: Cells = [positions[0], positions[1], positions[2]]
+      const step = spatial ? spatialOrderDesign.step_ms : displayMillis
       const order = kind === 'memoria_verbal' ? shufflePositions() : Array.from({ length: 9 }, (_, index) => index)
-      schedule(450, () => {
+      schedule(spatial ? spatialOrderDesign.startup_ms : 450, () => {
         const began = performance.now()
+        const progress: SpatialOrderProgress | null = spatial ? {
+          started: began, shown_cells: 0, presentationMs: null, recallStarted: null,
+          rule_delay_ms: null, choice: [], input: null,
+        } : null
+        spatialProgress.current = progress
         const show = (index: number) => {
           if (index === target.length) {
             const display = Math.round(performance.now() - began)
             if (display > 15_000) return interrupt()
-            setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
+            if (progress) {
+              progress.presentationMs = display
+              if (display < step * 3 - 100 || display > step * 3 + 800) return interrupt()
+              setScreen({ view: 'intervalo_espacial' })
+              const gapStart = performance.now()
+              schedule(spatialOrderDesign.rule_delay_ms, () => {
+                const recallStart = performance.now()
+                const delay = Math.round(recallStart - gapStart)
+                if (delay < spatialOrderDesign.rule_delay_ms - 100 || delay > spatialOrderDesign.rule_delay_ms + 800) return interrupt()
+                progress.rule_delay_ms = delay
+                progress.recallStarted = recallStart
+                setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart })
+                const expire = () => {
+                  const row = spatialRecord('tempo')
+                  if (!row || row.recall_ms === null) return interrupt()
+                  const remaining = spatialOrderDesign.answer_limit_ms - row.recall_ms
+                  if (remaining > 0) return schedule(remaining + 1, expire)
+                  if (remaining < -800) return interrupt()
+                  keep(row)
+                }
+                schedule(spatialOrderDesign.answer_limit_ms, expire)
+              })
+            } else {
+              setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
+            }
             return
           }
+          if (progress) progress.shown_cells = index + 1
           setScreen({ view: 'exibicao', cell: target[index] })
-          schedule(displayMillis, () => show(index + 1))
+          schedule(step, () => show(index + 1))
         }
         show(0)
       })
@@ -581,6 +647,18 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     if (screen.view !== 'recuperacao' || !running.current || screen.choices.includes(cell)) return
     const choices = [...screen.choices, cell]
     const modality = screen.input && screen.input !== input ? 'outro' : input
+    const progress = spatialProgress.current
+    if (progress) {
+      const now = performance.now()
+      if (now - screen.recallStart >= spatialOrderDesign.answer_limit_ms) return
+      progress.choice = choices
+      progress.input = modality
+      if (choices.length === 3) {
+        const row = spatialRecord('completa', now)
+        if (row) keep(row)
+        return
+      }
+    }
     if (choices.length < 3) {
       setScreen({ ...screen, choices, input: modality })
       return
@@ -589,6 +667,11 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     keep(kind === 'memoria_verbal' ? {
       ...memory, recall_ms: Math.max(0, Math.round(performance.now() - screen.recallStart)), option_order: screen.order,
     } : memory)
+  }
+
+  function declineSpatialOrder() {
+    const row = spatialRecord('recusa')
+    if (row && row.recall_ms !== null && row.recall_ms < spatialOrderDesign.answer_limit_ms) keep(row)
   }
 
   function recordRecall(input: Input) {
@@ -617,6 +700,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     style={kind === 'rastreamento_espacial' || kind === 'proporcoes_cartoes'
       ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
     <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
+      : kind === spatialOrderKind ? 'Reordenação de posições'
       : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
     <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
@@ -797,15 +881,21 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </label>)}
         <button type="button" className="button secondary" onClick={(event) => recordRecall(inputFor(event))}>Registrar evocação</button>
       </>}
-      {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
-        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>
+      {(kind === 'memoria_espacial' || kind === spatialOrderKind)
+        && (screen.view === 'exibicao' || screen.view === 'recuperacao' || screen.view === 'intervalo_espacial') && <>
+        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : screen.view === 'intervalo_espacial' ? 'Aguarde a regra.'
+          : kind === spatialOrderKind ? spatialOrderDesign.labels[spatialOrderDesign.trials[total].condition] + '.'
+            : 'Selecione as posições na mesma ordem.'}</p>
         <div className="cognitive-grid">
-          {Array.from({ length: 9 }, (_, i) => screen.view === 'exibicao' ?
+          {Array.from({ length: 9 }, (_, i) => screen.view === 'intervalo_espacial' ? <span key={i}>·</span> : screen.view === 'exibicao' ?
             <span key={i} aria-label={screen.cell === i ? `Posição apresentada ${i + 1}` : undefined}
               className={screen.cell === i ? 'lit' : ''}>{screen.cell === i ? '●' : '·'}</span> :
             <button key={i} type="button" disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}
               aria-label={`Posição ${i + 1}`}>{i + 1}</button>)}
         </div>
+        {kind === spatialOrderKind && screen.view === 'recuperacao' && <div className="actions">
+          <button type="button" className="button secondary" onClick={declineSpatialOrder}>Prefiro não responder</button>
+        </div>}
       </>}
     </div>
     <div className="actions">

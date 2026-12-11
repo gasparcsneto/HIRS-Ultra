@@ -644,3 +644,24 @@ Nenhum efeito de enquadramento foi estabelecido empiricamente. O
 relógio registra eventos de software. A fonte fundamenta o tema do
 julgamento visual. Os quadros são originais do HIRS.
 [McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+## Reordenação de posições
+
+O HMAA 1.31.0 utiliza a grade espacial existente e apresenta três
+posições por tentativa. Após a exibição e um intervalo em branco,
+a regra solicita a ordem direta ou inversa. As doze sequências
+autorais equilibram o uso das células por regra. A chave é
+derivada da sequência e da regra catalogadas.
+
+O relatório separa posições exatas, elementos vistos fora da posição,
+seleções fora do conjunto e omissões nas oportunidades completas.
+Uma recusa ou interrupção preserva a seleção parcial sem imputar
+erros às posições sem oportunidade. A regra pode ficar sem exposição.
+A seleção e a janela observadas ficam no rascunho cifrado.
+
+Ordem fixa, prática, familiaridade com a grade, leitura da regra,
+estratégias de lembrança e o dispositivo podem influenciar os registros.
+As contagens descrevem esta tarefa. O relógio do navegador registra
+eventos de software. A fonte fundamenta a distinção entre reproduzir
+uma sequência e aplicar uma regra a ela.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

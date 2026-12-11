@@ -3433,6 +3433,145 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
 }
 
 #[tokio::test]
+async fn spatial_reordering_preserves_rule_prefix_and_missing_opportunities() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "chc21-gwm";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(4);
+    settings["minutes"] = json!(60);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let kind = "reordenacao_espacial";
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+        StatusCode::NO_CONTENT
+    );
+    let design: Value = serde_json::from_str(include_str!(
+        "../../../catalog/hmaa-spatial-reordering.json"
+    ))
+    .unwrap();
+    let trials: Vec<_> = design["trials"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let mut expected = row["positions"].as_array().unwrap().clone();
+            if row["condition"] == "inversa" && index != 2 {
+                expected.reverse();
+            }
+            let mut trial = json!({"shown_cells":3,"presentation_ms":1950,"rule_delay_ms":500,
+            "recall_ms":900,"choice":expected,"input":"teclado","end":"completa"});
+            match index {
+                3 => {
+                    trial["choice"] = json!([6]);
+                    trial["end"] = json!("recusa");
+                }
+                4 => {
+                    trial = json!({"shown_cells":2,"presentation_ms":850,"rule_delay_ms":null,
+                    "recall_ms":null,"choice":[],"input":null,"end":"interrompida"});
+                }
+                5 => {
+                    trial["choice"] = json!([]);
+                    trial["input"] = Value::Null;
+                    trial["recall_ms"] = json!(10000);
+                    trial["end"] = json!("tempo");
+                }
+                6 => {
+                    trial["choice"] = json!([4]);
+                    trial["recall_ms"] = json!(10000);
+                    trial["end"] = json!("tempo");
+                }
+                7 => {
+                    trial["choice"] = json!([8]);
+                    trial["end"] = json!("interrompida");
+                }
+                _ => {}
+            }
+            trial
+        })
+        .collect();
+    let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
+        "accepted":false,"observation":{"device":"celular","duration_ms":70000,"interruptions":3,
+            "interruption_events":[{"reason":"manual","elapsed_ms":100},
+                {"reason":"pagina_oculta","elapsed_ms":15400},
+                {"reason":"manual","elapsed_ms":44500}],
+            "block":{"kind":kind,"trials":trials}}});
+    assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
+    save["accepted"] = json!(true);
+    let mut duplicate = save.clone();
+    duplicate["observation"]["block"]["trials"][0]["choice"] = json!([0, 0, 4]);
+    assert_eq!(post(duplicate).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut premature = save.clone();
+    premature["observation"]["block"]["trials"][4]["choice"] = json!([3]);
+    premature["observation"]["block"]["trials"][4]["input"] = json!("toque");
+    assert_eq!(post(premature).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut rule_overwritten = save.clone();
+    rule_overwritten["observation"]["block"]["trials"][1]["condition"] = json!("direta");
+    assert_eq!(
+        post(rule_overwritten).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let mut no_interruptions = save.clone();
+    no_interruptions["observation"]["interruptions"] = json!(0);
+    no_interruptions["observation"]["interruption_events"] = json!([]);
+    assert_eq!(
+        post(no_interruptions).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(post(save).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":3,"action":"pausar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":4,"action":"retomar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":5,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let route = "/api/personal/evidence/chs-manipulacao-ordem";
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entry = &export["personal_research"]["entries"][0];
+    let summary = &entry["experiment"]["summary"];
+    assert_eq!(summary["trials"], 12);
+    let direct = &summary["spatial_order"][0];
+    let inverse = &summary["spatial_order"][1];
+    assert_eq!(direct["refused"], 1);
+    assert_eq!(direct["interrupted"], 2);
+    assert_eq!(inverse["positions"]["misplaced"], 2);
+    assert_eq!(inverse["positions"]["intrusions"], 1);
+    assert_eq!(inverse["positions"]["omissions"], 5);
+    assert_eq!(inverse["timed_out"], 2);
+    let trials = &entry["experiment"]["draft"]["block"]["trials"];
+    assert_eq!(trials[3]["choice"], json!([6]));
+    assert!(trials[4]["recall_ms"].is_null());
+    assert_eq!(trials[7]["choice"], json!([8]));
+    let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &entry_route, Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
+}
+
+#[tokio::test]
 async fn declared_agreement_groups_distinct_records_without_inferring_independence() {
     let root = private_test_root();
     let router = app(

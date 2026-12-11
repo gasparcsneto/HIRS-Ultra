@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { lengthOptions, binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
+import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -185,12 +185,20 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
   const recognizedFormat = draft.block.kind === 'pares_figura_palavra' ? 'pares' : 'padrões'
-  const node = design?.indicator ?? (serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
+  const node = design?.indicator ?? (summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
-    {summary.serial_recall ? <dl>{(['visual', 'verbal'] as const).map((condition, index) => {
+    {summary.spatial_order ? <dl>{(['direta', 'inversa'] as const).map((condition, index) => {
+      const row = summary.spatial_order?.[index]
+      return row && <div key={condition}>
+        <dt>{spatialOrderDesign.labels[condition]}</dt>
+        <dd>{row.completed} completas · {row.timed_out} encerradas por tempo · {row.refused} recusas · {row.interrupted} interrupções</dd>
+        <dd>{row.positions.exact} de {row.positions.positions} posições esperadas em oportunidades completas
+          {' · '}{row.positions.misplaced} fora de ordem · {row.positions.intrusions} fora do conjunto · {row.positions.omissions} omitidas</dd>
+      </div>
+    })}</dl> : summary.serial_recall ? <dl>{(['visual', 'verbal'] as const).map((condition, index) => {
       const count = summary.serial_recall?.[index]
       return count && <div key={condition}>
         <dt>{verbalInterference.labels[condition]}</dt>
@@ -226,6 +234,17 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     <details>
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => {
+        if ('shown_cells' in trial) {
+          const rule = spatialOrderDesign.trials[index].condition
+          const end = { completa: 'Completa', tempo: 'Encerrada por tempo', recusa: 'Recusa voluntária', interrompida: 'Interrompida' }[trial.end]
+          return <li key={index}>{trial.rule_delay_ms === null ? 'Regra ainda não apresentada' : spatialOrderDesign.labels[rule]}
+            {' · '}{end} · {trial.shown_cells} posições exibidas · Exposição de software {ms.format(trial.presentation_ms)} ms
+            {trial.rule_delay_ms !== null && ' · Intervalo ' + ms.format(trial.rule_delay_ms) + ' ms'}
+            {trial.recall_ms !== null && ' · Janela observada ' + ms.format(trial.recall_ms) + ' ms'}
+            {' · '}{trial.choice.length ? 'Seleção ' + trial.choice.map((cell) => cell + 1).join(', ') : 'Sem seleção registrada'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
         const length = design?.trials[index].length_case
         if (design && length && 'signal_present' in trial) {
           const option = trial.object_choice === undefined ? undefined : length.options[trial.object_choice]

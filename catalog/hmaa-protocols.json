@@ -1,5 +1,5 @@
 {
-  "version": "1.30.0",
+  "version": "1.31.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -10285,6 +10285,36 @@
           "reason": "Quadros autorais sem reprodução de teste. Indicador hirs54-julgamento-de-igualdade-com-contexto-visual, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
           "steps": [],
           "experiment": "comparacao_segmentos_em_contexto"
+        }
+      }
+    },
+    {
+      "id": "reordenacao_espacial",
+      "title": "Reordenar posições após uma instrução",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Observe três posições na grade. Depois da apresentação, siga a regra da tentativa para marcar as posições na ordem vista ou da última para a primeira. Você pode pular ou interromper.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 7,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gwm",
+      "protocol": {
+        "atlas_node": "chs-manipulacao-ordem",
+        "purpose": "Registrar posições escolhidas quando uma regra posterior solicita reprodução direta ou inversa.",
+        "completion": "Registrar 12 tentativas completas, encerradas pelo tempo, recusadas ou interrompidas após apresentação.",
+        "limitation": "Ordem fixa, tempo, dispositivo, familiaridade e estratégias de lembrança influenciam as escolhas. O desenho descreve a atividade.",
+        "consent": "Autorizo guardar no laboratório cifrado as posições que selecionei, regra, duração de software, janelas incompletas e interrupções. Posso excluir este registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Sequências de grade autorais sem reprodução de teste. Indicador chs-manipulacao-ordem, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [],
+          "experiment": "reordenacao_espacial"
         }
       }
     }

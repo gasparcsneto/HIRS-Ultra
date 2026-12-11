@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 243)
+        self.assertEqual(len({row["id"] for row in protocols}), 244)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 83, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 84, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -165,7 +165,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal"} | read("catalog/hmaa-binary-stimuli.json").keys())
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -703,6 +703,34 @@ class CatalogTest(unittest.TestCase):
         self.assertTrue(all(count == 1 for count in cells.values()))
         self.assertTrue(all(count == 2 for count in rates.values()))
         self.assertTrue(all(len(group) == 2 and sum(group) == 17 for group in positions.values()))
+
+    def test_spatial_reordering_balances_geometry_and_delays_the_rule(self):
+        fixture = read("catalog/hmaa-spatial-reordering.json")
+        self.assertEqual((fixture["grid_size"], fixture["step_ms"], fixture["rule_delay_ms"]), (3, 650, 500))
+        self.assertEqual(len(fixture["trials"]), 12)
+        rows, geometries, ordinals = {}, set(), Counter()
+        for index, trial in enumerate(fixture["trials"], start=1):
+            target = trial["positions"]
+            self.assertEqual(len(set(target)), 3)
+            self.assertTrue(all(0 <= cell < 9 for cell in target))
+            a, b, c = [(cell % 3, cell // 3) for cell in target]
+            self.assertNotEqual((b[0] - a[0]) * (c[1] - a[1]), (b[1] - a[1]) * (c[0] - a[0]))
+            geometries.add(tuple(sorted(target)))
+            rows.setdefault(trial["condition"], []).append((index, trial["pair"], target))
+            ordinals.update((trial["condition"], cell, order) for order, cell in enumerate(target))
+        self.assertEqual(len(geometries), 12)
+        self.assertEqual(set(rows), {"direta", "inversa"})
+        self.assertTrue(all(count == 1 for count in ordinals.values()))
+        for trials in rows.values():
+            self.assertEqual({pair for _, pair, _ in trials}, set(range(1, 7)))
+            self.assertEqual(sum(index for index, _, _ in trials), 39)
+            self.assertEqual(Counter(cell for _, _, target in trials for cell in target), dict.fromkeys(range(9), 2))
+        direct = {pair: target for _, pair, target in rows["direta"]}
+        for _, pair, target in rows["inversa"]:
+            self.assertEqual(target[::-1], [(cell % 3) * 3 + 2 - cell // 3 for cell in direct[pair]])
+        activities = read("catalog/hmaa-protocols.json")["activities"]
+        activity = next(item for item in activities if item["id"] == "reordenacao_espacial")
+        self.assertEqual((activity["scope"], activity["protocol"]["atlas_node"]), ("chc21-gwm", fixture["indicator"]))
 
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
