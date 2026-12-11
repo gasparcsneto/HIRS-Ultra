@@ -813,6 +813,58 @@ class OntologyExpansionTest(unittest.TestCase):
         value_classes = classes.overrides(values_sheet)
         self.assertEqual(value_classes, dict.fromkeys(value_targets, (1, "indicador")))
         mapping.update(value_classes)
+        interests = review.load(catalog / "ontology-early-situational-interest-batch.json")
+        interests_release = self.atlas_release(catalog, interests["release"])
+        interests_base = preceding(interests_release, interests)
+        interests_sheet = catalog / "sources/hio-interesse-situacional-inicial.tsv"
+        interests_sources = review.load(catalog / "sources/hio-interesse-situacional-fontes.json")
+        self.assertEqual(classes.batch(interests_base, interests_sheet, interests_sources,
+                                       interests_release["release"]), interests)
+        self.assertEqual(review.expand_batch(interests_base, interests), interests_release)
+        review.assess(interests_base, interests_release)
+        interest_group = "renninger-interesse-situacional-inicial"
+        interest_states = {"renninger-interesse-situacional-disparado", "renninger-interesse-situacional-mantido"}
+        interest_contexts = {
+            "renninger-novidade-no-contato-com-conteudo", "renninger-escolha-de-procedimento-na-exploracao",
+            "renninger-trabalho-conjunto-no-conteudo", "renninger-manipulacao-de-material-na-exploracao",
+            "renninger-ligacao-do-conteudo-a-experiencia-propria",
+        }
+        interest_targets = {f"hirs58-{id_.removeprefix('renninger-')}": id_
+                            for id_ in interest_states | interest_contexts}
+        interest_source = "renninger-bachrach-hidi-interesse-2019"
+        self.assertEqual([(record["id"], record["locator"]) for record in interests["sources"]],
+                         [(interest_source, "https://doi.org/10.1016/j.lcsi.2018.11.007")])
+        self.assertEqual({node["id"]: node["kind"] for node in interests["nodes"]},
+                         {interest_group: "subdominio",
+                          **dict.fromkeys(interest_states | interest_contexts, "faceta"),
+                          **dict.fromkeys(interest_targets, "indicador")})
+        self.assertTrue(all(node["status"] == "candidato" and node["source_ids"] == [interest_source]
+                            for node in interests["nodes"]))
+        self.assertEqual(len(interests["relations"]), 15)
+        relations = {edge["from"]["id"]: (edge["predicate"], edge["to"]["id"])
+                     for edge in interests["relations"]}
+        self.assertEqual(relations, {interest_group: ("parte_de", "macro-07"),
+                                    **dict.fromkeys(interest_states | interest_contexts, ("parte_de", interest_group)),
+                                    **{id_: ("operacionaliza", target) for id_, target in interest_targets.items()}})
+        self.assertTrue(all(edge["source_ids"] == [interest_source] and edge["to"]["version"] == 1
+                            for edge in interests["relations"]))
+        _, _, prior_interest_links = current_graph(interests_base)
+        _, _, current_interest_links = current_graph(interests_release)
+        for indicator, target in interest_targets.items():
+            self.assertFalse(prior_interest_links.get(target))
+            self.assertEqual(set(current_interest_links[target]), {indicator})
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        active_indicators = {entry["protocol"]["atlas_node"]
+                             for entry in review.load(catalog / "hmaa-protocols.json")["activities"]}
+        self.assertTrue(active_indicators.isdisjoint(interest_targets))
+        interest_classes = classes.overrides(interests_sheet)
+        self.assertEqual(interest_classes, {interest_group: (1, "agrupamento"),
+                                           **dict.fromkeys(interest_states, (1, "estado")),
+                                           **dict.fromkeys(interest_contexts, (1, "contexto")),
+                                           **dict.fromkeys(interest_targets, (1, "indicador"))})
+        mapping.update(interest_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

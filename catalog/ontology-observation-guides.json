@@ -1,6 +1,6 @@
 {
-  "version": "1.28.0",
-  "ontology_release": "0.57.0",
+  "version": "1.29.0",
+  "ontology_release": "0.58.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3517,6 +3517,48 @@
       "context": "Projeto de baixo risco com resultado e padrão de reconhecimento explicitados",
       "window": "Da formulação ou lembrança do objetivo até o registro do motivo declarado",
       "limitation": "Atender a um padrão não estabelece que ele motivou a escolha. Relato do objetivo e sua justificativa podem ter origem comum."
+    },
+    "hirs58-interesse-situacional-disparado": {
+      "method": "Autorrelato situado com objeto do interesse e momento declarados",
+      "context": "Contato voluntário com conteúdo escolhido em situação cotidiana de baixa exposição",
+      "window": "Ao fim do contato ou em recordação marcada, antes de usar qualquer declaração posterior para inferir o estado anterior",
+      "limitation": "Atenção momentânea, surpresa ou exposição ao material podem ocorrer na ausência de interesse relatado. A ficha não identifica uma fase individual nem prova que o contato iniciou o interesse. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-interesse-situacional-mantido": {
+      "method": "Registro descritivo em dois momentos declarados ou recordação explicitamente retrospectiva",
+      "context": "Mesmo conteúdo ao longo de uma atividade voluntária ou prevista, com oportunidade ou impedimento registrados",
+      "window": "Do contato inicial ao fim de uma janela previamente definida no mesmo episódio",
+      "limitation": "Continuar a tarefa, cumprir uma exigência ou voltar ao tema depois admite outras razões. Sem declaração sobre o segundo momento, o interesse permanece indeterminado. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-novidade-no-contato-com-conteudo": {
+      "method": "Descrição da exposição e da familiaridade percebida",
+      "context": "Contato com exemplo cotidiano autoral e sem material protegido",
+      "window": "Logo após a exposição e antes de introduzir novo exemplo, ou em recordação declarada",
+      "limitation": "O mesmo exemplo pode ser familiar para uma pessoa e novo para outra. A novidade do objeto e a preferência por novidades são informações distintas. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-escolha-de-procedimento-na-exploracao": {
+      "method": "Anotação da possibilidade e da decisão voluntária declarada",
+      "context": "Exploração de conteúdo em tarefa simples, com ou sem uma opção disponível",
+      "window": "Da apresentação da tarefa à decisão na mesma ocasião",
+      "limitation": "Uma opção anunciada pode ser impraticável ou ignorada. A margem de decisão no episódio não estima satisfação da necessidade de autonomia. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-trabalho-conjunto-no-conteudo": {
+      "method": "Anotação voluntária da estrutura da atividade e seu uso",
+      "context": "Tarefa neutra descrita de modo genérico, sem nomes, falas ou dados de terceiros",
+      "window": "Na organização da atividade e numa janela declarada de execução",
+      "limitation": "Cooperação descrita não confirma simpatia, sociabilidade, qualidade da participação ou interesse pelo conteúdo. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-manipulacao-de-material-na-exploracao": {
+      "method": "Registro descritivo da condição e da ação própria",
+      "context": "Exploração cotidiana voluntária, com material de baixo risco e sem reprodução de procedimentos de pesquisa",
+      "window": "Entre a oferta do material e o encerramento de uma janela declarada na mesma atividade",
+      "limitation": "Disponibilidade, manuseio, habilidade e interesse são informações distintas. O registro não comprova aprendizagem. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs58-ligacao-do-conteudo-a-experiencia-propria": {
+      "method": "Relato voluntário de referência autobiográfica genérica, sem exigência de exemplo",
+      "context": "Contato com conteúdo em que se pode reconhecer uma ligação sem registrar relato íntimo ou dados de terceiros",
+      "window": "Na ocasião ou em recordação explicitamente marcada, com a ligação separada de respostas após orientação",
+      "limitation": "Uma ligação percebida pode coexistir com desinteresse. Utilidade, familiaridade e valor geral não substituem a referência a uma experiência anterior. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
     }
   }
 }

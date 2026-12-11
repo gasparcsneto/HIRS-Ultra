@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.57.0",
+  "release": "0.58.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -27496,6 +27496,193 @@
         "schwartz-refinado-2012"
       ],
       "operationalization": "Em projeto cotidiano de baixo risco ou cenário autoral, distinguir resultado pretendido, padrão de reconhecimento já informado e se esse padrão foi uma razão para escolhê-lo. Registrar motivação concorrente, ausência ou incerteza. Guardar a origem conjunta dos campos."
+    },
+    {
+      "id": "renninger-interesse-situacional-inicial",
+      "kind": "subdominio",
+      "label": "Fases iniciais do interesse situacional",
+      "definition": "Agrupamento HIO de estados situados de interesse por um conteúdo e de condições estudadas em relação ao surgimento e à continuidade desse interesse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "renninger-interesse-situacional-disparado",
+      "kind": "faceta",
+      "label": "Interesse situacional disparado",
+      "definition": "Surgimento de interesse por um conteúdo em um contato delimitado, quando algo passa a orientar a atenção e o envolvimento para esse conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-interesse-situacional-disparado",
+      "kind": "indicador",
+      "label": "Surgimento relatado de interesse por um conteúdo",
+      "definition": "Delimitar o conteúdo, a relação anterior com o tema, o que chamou a atenção e se a pessoa reconheceu que se interessou pelo próprio conteúdo no contato. Separar atenção breve sem interesse declarado, relato posterior e informação ausente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Delimitar o conteúdo, a relação anterior com o tema, o que chamou a atenção e se a pessoa reconheceu que se interessou pelo próprio conteúdo no contato. Separar atenção breve sem interesse declarado, relato posterior e informação ausente."
+    },
+    {
+      "id": "renninger-interesse-situacional-mantido",
+      "kind": "faceta",
+      "label": "Interesse situacional mantido",
+      "definition": "Continuidade situada do interesse pelo mesmo conteúdo além do instante em que algo despertou a atenção, enquanto há possibilidade de envolvimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-interesse-situacional-mantido",
+      "kind": "indicador",
+      "label": "Continuidade relatada do interesse pelo mesmo conteúdo",
+      "definition": "Fixar o mesmo conteúdo e uma janela inicial e outra posterior dentro do episódio. Registrar interesse declarado em ambas, oportunidade de continuar, continuidade, adesão por exigência, interrupção e ausência de informação. Retorno em outra ocasião é evidência distinta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Fixar o mesmo conteúdo e uma janela inicial e outra posterior dentro do episódio. Registrar interesse declarado em ambas, oportunidade de continuar, continuidade, adesão por exigência, interrupção e ausência de informação. Retorno em outra ocasião é evidência distinta."
+    },
+    {
+      "id": "renninger-novidade-no-contato-com-conteudo",
+      "kind": "faceta",
+      "label": "Novidade percebida no contato com um conteúdo",
+      "definition": "Aspecto de um conteúdo ou material percebido como pouco familiar em relação a contatos prévios da pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-novidade-no-contato-com-conteudo",
+      "kind": "indicador",
+      "label": "Contraste de familiaridade percebido no contato",
+      "definition": "Identificar o que foi apresentado e qual aspecto a pessoa percebeu como novo diante de sua referência. Separar novidade percebida, atenção, interesse declarado e falta de referência prévia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Identificar o que foi apresentado e qual aspecto a pessoa percebeu como novo diante de sua referência. Separar novidade percebida, atenção, interesse declarado e falta de referência prévia."
+    },
+    {
+      "id": "renninger-escolha-de-procedimento-na-exploracao",
+      "kind": "faceta",
+      "label": "Margem de escolha em uma exploração de conteúdo",
+      "definition": "Condição de uma atividade em que a pessoa encontra margem para decidir algum aspecto do contato com o conteúdo, como pergunta ou modo de exploração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-escolha-de-procedimento-na-exploracao",
+      "kind": "indicador",
+      "label": "Opção disponível e escolha utilizada na exploração",
+      "definition": "Registrar o aspecto da atividade e as opções efetivamente oferecidas, se a pessoa reconheceu que podia escolher, se escolheu e que restrição incidia. Registrar interesse separadamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Registrar o aspecto da atividade e as opções efetivamente oferecidas, se a pessoa reconheceu que podia escolher, se escolheu e que restrição incidia. Registrar interesse separadamente."
+    },
+    {
+      "id": "renninger-trabalho-conjunto-no-conteudo",
+      "kind": "faceta",
+      "label": "Organização conjunta de uma exploração de conteúdo",
+      "definition": "Possibilidade de investigar um conteúdo com uma contribuição complementar de outra pessoa na mesma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-trabalho-conjunto-no-conteudo",
+      "kind": "indicador",
+      "label": "Oportunidade de cooperação sobre o conteúdo e eventual uso",
+      "definition": "Registrar a estrutura individual ou em conjunto, a possibilidade de contribuições complementares e se houve trabalho conjunto. Diferenciar estar no mesmo local, colaborar e interessar-se pelo conteúdo. Omitir pessoa, fala e grupo reconhecível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Registrar a estrutura individual ou em conjunto, a possibilidade de contribuições complementares e se houve trabalho conjunto. Diferenciar estar no mesmo local, colaborar e interessar-se pelo conteúdo. Omitir pessoa, fala e grupo reconhecível."
+    },
+    {
+      "id": "renninger-manipulacao-de-material-na-exploracao",
+      "kind": "faceta",
+      "label": "Manipulação de material disponível para explorar um conteúdo",
+      "definition": "Condição em que um objeto ou material pode ser manipulado pela própria pessoa para investigar um aspecto do conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-manipulacao-de-material-na-exploracao",
+      "kind": "indicador",
+      "label": "Disponibilidade de manuseio e ação efetivamente feita com material",
+      "definition": "Registrar o material em termos genéricos, a relação prevista com o conteúdo e a distinção entre observar uma demonstração, poder manusear e fazê-lo. Registre separadamente o interesse relatado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Registrar o material em termos genéricos, a relação prevista com o conteúdo e a distinção entre observar uma demonstração, poder manusear e fazê-lo. Registre separadamente o interesse relatado."
+    },
+    {
+      "id": "renninger-ligacao-do-conteudo-a-experiencia-propria",
+      "kind": "faceta",
+      "label": "Ligação percebida do conteúdo com experiência própria",
+      "definition": "Vínculo que a pessoa reconhece entre um aspecto de um conteúdo e alguma experiência própria anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "id": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+      "kind": "indicador",
+      "label": "Referência a experiência própria ao descrever um conteúdo",
+      "definition": "Guardar em termos não identificáveis o aspecto do conteúdo e o tipo de experiência prévia, se a pessoa reconheceu uma ligação e quando. Separar ligação oferecida na explicação, ligação reconhecida e importância atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Guardar em termos não identificáveis o aspecto do conteúdo e o tipo de experiência prévia, se a pessoa reconheceu uma ligação e quando. Separar ligação oferecida na explicação, ligação reconhecida e importância atribuída."
     }
   ],
   "relations": [
@@ -61103,6 +61290,216 @@
       "source_ids": [
         "schwartz-refinado-2012"
       ]
+    },
+    {
+      "from": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-07",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-interesse-situacional-disparado",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-interesse-situacional-disparado",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-disparado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-interesse-situacional-mantido",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-interesse-situacional-mantido",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-mantido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-novidade-no-contato-com-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-novidade-no-contato-com-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-novidade-no-contato-com-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-escolha-de-procedimento-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-escolha-de-procedimento-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-escolha-de-procedimento-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-trabalho-conjunto-no-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-trabalho-conjunto-no-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-trabalho-conjunto-no-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-manipulacao-de-material-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-manipulacao-de-material-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-manipulacao-de-material-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "renninger-ligacao-do-conteudo-a-experiencia-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-interesse-situacional-inicial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-ligacao-do-conteudo-a-experiencia-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
     }
   ],
   "sources": [
@@ -61981,6 +62378,12 @@
       "citation": "Schraw G e Moshman D (1995). Metacognitive theories. Educational Psychology Review, 7, 351–371. Knowledge of Cognition, pp. 352–354, e Types of Metacognitive Theories, pp. 358–361, em cópia aberta na University of Nebraska–Lincoln.",
       "locator": "https://doi.org/10.1007/BF02212307",
       "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "renninger-bachrach-hidi-interesse-2019",
+      "citation": "Renninger KA, Bachrach JE e Hidi SE (2019). Triggering and maintaining interest in early phases of interest development. Learning, Culture and Social Interaction 23, 100260. Seção inicial sobre fases, §3.4 e tabelas 1 e 3–5. Manuscrito consultado no repositório Swarthmore.",
+      "locator": "https://doi.org/10.1016/j.lcsi.2018.11.007",
+      "accessed_on": "2026-12-11"
     }
   ]
 }

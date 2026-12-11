@@ -669,3 +669,15 @@ macrodomínios. Os registros mantêm separadas impressão, observação,
 interpretação e escolha imaginada. O vínculo usa a revisão do
 indicador e a edição do roteiro. Tempo e condições declarados
 acompanham os relatos. [HMAA](hmaa.md)
+
+O Atlas 0.58.0 acrescenta um subdomínio sobre fases iniciais do
+interesse situacional. O início e a continuidade do interesse pelo
+mesmo conteúdo são estados candidatos. Novidade percebida, margem de
+escolha, trabalho conjunto, manuseio de material e ligação à
+experiência própria são condições contextuais. Os sete indicadores
+separam condições oferecidas, ações e interesse relatado. A curadoria
+preserva a possibilidade de origem comum e o escopo observacional do
+estudo em oficina de ciências com oito adolescentes. A cópia
+institucional declara CC BY-NC-ND 4.0. As fichas são descrições
+autorais que permanecem como propostas de investigação.
+[Renninger, Bachrach e Hidi (2019)](https://doi.org/10.1016/j.lcsi.2018.11.007) · [Cópia institucional consultada](https://works.swarthmore.edu/fac-education/162)
