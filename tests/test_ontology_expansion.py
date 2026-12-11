@@ -930,6 +930,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(cognitive_social_classes, dict.fromkeys(cognitive_social_targets, (1, "indicador")))
         mapping.update(cognitive_social_classes)
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -996,6 +997,44 @@ class OntologyExpansionTest(unittest.TestCase):
                          {**dict.fromkeys(groups, (1, "agrupamento")), **dict.fromkeys(parent_by_state, (1, "estado"))})
         _, _, linked_indicators = current_graph(release)
         self.assertTrue(all(not linked_indicators.get(node) for node in expected_parents))
+
+    def test_belonging_context_distinguishes_participation_opportunity_motive_and_perception(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-belonging-context-allen-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-pertencimento-contextual-allen.tsv"
+        sources = review.load(catalog / "sources/hio-pertencimento-contextual-allen-fontes.json")
+        source = "allen-quadro-pertencimento-2021"
+        self.assertEqual([(row["id"], row["locator"]) for row in sources],
+                         [(source, "https://doi.org/10.1080/00049530.2021.1883409")])
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+        subgroup = "allen-pertencimento-contextos"
+        concepts = {
+            "allen-acesso-contexto-de-convivencia": "contexto",
+            "allen-motivo-de-conexao-com-lugar": "preferencia",
+            "allen-encaixe-percebido-em-ambiente": "crenca",
+        }
+        self.assertEqual(len(batch["nodes"]), 4)
+        self.assertEqual({node["id"]: node["kind"] for node in batch["nodes"]},
+                         {subgroup: "subdominio", **dict.fromkeys(concepts, "faceta")})
+        self.assertTrue(all(node["status"] == "candidato" and node["source_ids"] == [source]
+                            and node["version"] == 1 for node in batch["nodes"]))
+        self.assertEqual(classes.overrides(sheet),
+                         {subgroup: (1, "agrupamento"),
+                          **{identifier: (1, value) for identifier, value in concepts.items()}})
+        self.assertEqual(len(batch["relations"]), 4)
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {identifier: ("parte_de", {"id": parent, "version": 1}, [source])
+                          for identifier, parent in {subgroup: "macro-32", **dict.fromkeys(concepts, subgroup)}.items()})
+        previous, _, previous_links = current_graph(base)
+        active, _, links = current_graph(release)
+        for existing in ("cif-d9-comunidade", "cif-d910", "vignoles-pertencimento-identitario"):
+            self.assertEqual(active[existing], previous[existing])
+        self.assertEqual(links, previous_links)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

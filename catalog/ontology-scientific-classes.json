@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.60.0",
+  "ontology_release": "0.61.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -86,6 +86,10 @@
     "admc-risco": {"revision": 1, "class": "faceta", "basis": "tipo_de_registro"},
     "ajzen-tpb-crencas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "ajzen-tpb-proximais": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "allen-acesso-contexto-de-convivencia": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "allen-encaixe-percebido-em-ambiente": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "allen-motivo-de-conexao-com-lugar": {"revision": 1, "class": "preferencia", "basis": "ficha_de_curadoria"},
+    "allen-pertencimento-contextos": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "amabile-ambiente-social": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
     "amabile-componentes": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "amabile-interesse-tarefa": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},

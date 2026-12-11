@@ -721,3 +721,14 @@ aparecem em três condições de acesso. A ordem das alternativas varia
 e a chave deriva das premissas da cena no servidor. O relatório
 distingue escolha de informação insuficiente, recusa e omissão por
 tempo. A justificativa categórica permanece opcional. [HMAA](hmaa.md)
+
+O Atlas 0.61.0 registra em Pertencimento um agrupamento conceitual
+e três características candidatas. O acesso a um ambiente de
+convivência descreve uma oportunidade. O motivo declarado para
+criar conexão com um lugar e a percepção de ter lugar naquele
+ambiente descrevem experiências situadas. Os registros da CIF
+continuam a descrever participação. O quadro conceitual de Allen
+e colaboradores descreve a interação entre esses aspectos e as
+competências para pertencer. A curadoria acrescenta conceitos
+ao Atlas. Indicadores e atividades seguem pendentes de desenho.
+[Allen et al. (2021)](https://doi.org/10.1080/00049530.2021.1883409)

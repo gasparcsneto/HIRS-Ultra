@@ -1,0 +1,120 @@
+{
+  "base_release": "0.60.0",
+  "release": "0.61.0",
+  "nodes": [
+    {
+      "id": "allen-pertencimento-contextos",
+      "kind": "subdominio",
+      "label": "Pertencimento em contexto de convivência",
+      "definition": "Agrupamento HIO que situa oportunidade, motivação e percepção de conexão com ambientes de convivência. Na proposta de Allen e colaboradores, pertencimento é uma experiência dinâmica na qual também podem interagir competências.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "id": "allen-acesso-contexto-de-convivencia",
+      "kind": "faceta",
+      "label": "Acesso situado a um contexto de convivência",
+      "definition": "Possibilidade concreta, em uma ocasião ou intervalo, de frequentar ou integrar uma configuração de convivência. Horários, regras de acesso, disponibilidade e barreiras podem facilitar ou restringir a oportunidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "id": "allen-motivo-de-conexao-com-lugar",
+      "kind": "faceta",
+      "label": "Motivo declarado de conexão com um lugar de convivência",
+      "definition": "Desejo ou razão declarada para aproximar-se de um lugar ou ambiente compartilhado com o qual a pessoa quer construir conexão, em um contexto e momento delimitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "id": "allen-encaixe-percebido-em-ambiente",
+      "kind": "faceta",
+      "label": "Encaixe percebido em um ambiente de convivência",
+      "definition": "Avaliação situada da própria possibilidade de ter lugar em um ambiente de convivência, a partir do sentido que a pessoa atribui às suas experiências naquele contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "allen-pertencimento-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-32",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "allen-acesso-contexto-de-convivencia",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-pertencimento-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "allen-motivo-de-conexao-com-lugar",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-pertencimento-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "allen-encaixe-percebido-em-ambiente",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-pertencimento-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "allen-quadro-pertencimento-2021",
+      "citation": "Allen KA et al. (2021). Belonging: A Review of Conceptual Issues, an Integrative Framework, and Directions for Future Research. Australian Journal of Psychology 73, 87–102. Seção An Integrative Framework for Belonging e subseções Opportunities, Motivations, Perceptions. PMC8095671.",
+      "locator": "https://doi.org/10.1080/00049530.2021.1883409",
+      "accessed_on": "2026-12-11"
+    }
+  ]
+}
