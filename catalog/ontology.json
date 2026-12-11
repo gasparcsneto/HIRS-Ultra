@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.71.0",
+  "release": "0.72.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -28747,6 +28747,102 @@
       "status": "candidato",
       "source_ids": [
         "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "id": "pekrun-expectativas-e-atribuicoes-causais",
+      "kind": "subdominio",
+      "label": "Avaliações situadas de relações causais na teoria de controle e valor",
+      "definition": "Recorte de representações subjetivas pelas quais a pessoa espera que uma condição produza um resultado ou atribui retrospectivamente um acontecimento a uma influência. O agrupamento distingue direção temporal e fonte atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-expectativa-de-resultado-por-condicao",
+      "kind": "faceta",
+      "label": "Expectativa prospectiva de resultado por condição situacional",
+      "definition": "Crença de que forças ou condições da situação poderão produzir determinado resultado, distinta da expectativa sobre conseguir realizar uma ação ou sobre o que a própria ação produzirá.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-atribuicao-retrospectiva-a-propria-intencao",
+      "kind": "faceta",
+      "label": "Atribuição retrospectiva à própria intenção",
+      "definition": "Explicação em que a pessoa relaciona uma ação ou resultado ocorrido a uma intenção própria que considera ter orientado o que aconteceu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-atribuicao-retrospectiva-a-condicao-situacional",
+      "kind": "faceta",
+      "label": "Atribuição retrospectiva a uma condição situacional",
+      "definition": "Explicação em que a pessoa atribui uma ação ou resultado ocorrido a uma condição da situação. Essa atribuição pode coexistir com influência interna percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+      "kind": "subdominio",
+      "label": "Pistas e rotinas cognitivas habituais",
+      "definition": "Recorte da manifestação de hábitos na definição do RDoC que distingue a origem da pista e sequências cognitivas habituais. Pode haver mais de uma condição de disparo na mesma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-pista-ambiental-de-rotina-habitual",
+      "kind": "faceta",
+      "label": "Pista ambiental associada ao início de uma rotina habitual",
+      "definition": "Condição no ambiente externo que pode evocar uma rotina aprendida sem que a pessoa precise decidir novamente como iniciá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-pista-interna-de-rotina-habitual",
+      "kind": "faceta",
+      "label": "Pista interna associada ao início de uma rotina habitual",
+      "definition": "Evento ou condição interna que pode evocar uma rotina aprendida sem depender exclusivamente de uma mudança externa naquele momento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-sequencia-cognitiva-habitual",
+      "kind": "faceta",
+      "label": "Sequência cognitiva habitual evocada por pista",
+      "definition": "Sequência mental aprendida e recorrente que pode iniciar em resposta a uma pista e prosseguir sem supervisão deliberada contínua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
       ]
     }
   ],
@@ -63768,6 +63864,118 @@
       "predicate": "parte_de",
       "source_ids": [
         "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-expectativas-e-atribuicoes-causais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-expectativa-de-resultado-por-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-expectativas-e-atribuicoes-causais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-atribuicao-retrospectiva-a-propria-intencao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-expectativas-e-atribuicoes-causais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-atribuicao-retrospectiva-a-condicao-situacional",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-expectativas-e-atribuicoes-causais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-39",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-pista-ambiental-de-rotina-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-pista-interna-de-rotina-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-sequencia-cognitiva-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
       ]
     }
   ],

@@ -941,6 +941,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1436,6 +1437,45 @@ class OntologyExpansionTest(unittest.TestCase):
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
         self.assertIn("experimentos de compreensão em inglês", active[effect]["definition"])
         self.assertTrue(active[hypothesis]["definition"].startswith("Hipótese"))
+
+    def test_causal_appraisals_and_habit_cues_remain_conceptual(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-causal-appraisal-habit-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        appraisal = "pekrun-expectativas-e-atribuicoes-causais"
+        habits = "rdoc-pistas-e-rotinas-cognitivas-habituais"
+        beliefs = {"pekrun-expectativa-de-resultado-por-condicao", "pekrun-atribuicao-retrospectiva-a-propria-intencao",
+                   "pekrun-atribuicao-retrospectiva-a-condicao-situacional"}
+        cues = {"rdoc-pista-ambiental-de-rotina-habitual", "rdoc-pista-interna-de-rotina-habitual"}
+        sequence = "rdoc-sequencia-cognitiva-habitual"
+        self.assertEqual(classes.overrides(sheet), {
+            appraisal: (1, "agrupamento"), habits: (1, "agrupamento"),
+            **dict.fromkeys(beliefs, (1, "crenca")), **dict.fromkeys(cues, (1, "contexto")), sequence: (1, "faceta"),
+        })
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {appraisal, habits, sequence} | beliefs | cues)
+        self.assertEqual(parents[appraisal], {"macro-23"})
+        self.assertEqual(parents[habits], {"macro-39"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (appraisal, beliefs, "pekrun-controle-valor-2024"),
+            (habits, cues | {sequence}, "nimh-rdoc-definitions"),
+        ):
+            self.assertEqual((active[parent]["kind"], active[parent]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

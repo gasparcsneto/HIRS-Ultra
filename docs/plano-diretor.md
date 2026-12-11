@@ -889,3 +889,18 @@ Investigar o contraste em português ou em uma tarefa de julgamento
 requer outro desenho. A referência e a curadoria preservam o grafo
 direto e os materiais da tarefa existente.
 [Wagers, Lau e Phillips, 2009](https://doi.org/10.1016/j.jml.2009.04.002)
+
+O Atlas 0.72.0 acrescenta dois agrupamentos e seis facetas em Julgamento
+sob incerteza e Hábitos e rotinas. As expectativas de resultado
+atribuídas a condições da situação e as atribuições retrospectivas
+à própria intenção ou a uma condição são crenças situadas.
+Achar que um lugar silencioso permite estudar deixa em aberto se a
+pessoa espera que o lugar, por si, produza aprendizado.
+[Pekrun, 2024, pp. 4 e 8](https://doi.org/10.1007/s10648-024-09909-7)
+
+No recorte sobre hábitos, distingue-se a pista ambiental, a pista
+interna e a sequência cognitiva aprendida. Observar uma notificação
+uma vez deixa em aberto se surgiu uma rotina estabelecida.
+Pistas podem coexistir. As relações acrescentadas são hierárquicas
+e descritivas, com preservação dos vínculos diretos anteriores.
+[RDoC, Habit](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
