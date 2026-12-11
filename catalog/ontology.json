@@ -30389,7 +30389,7 @@
       "id": "hirs85-respostas-elegiveis-em-bloco-autoavancado",
       "kind": "indicador",
       "label": "Respostas elegíveis em bloco autoavançado",
-      "definition": "Quantidade de respostas apresentadas, corretas e omitidas numa janela comum de um bloco autoavançado com regra simples.",
+      "definition": "Contagens de unidades apresentadas, respostas corretas e omissões nas unidades apresentadas durante a janela comum de um bloco autoavançado com regra simples.",
       "version": 1,
       "language": "pt-BR",
       "status": "candidato",
