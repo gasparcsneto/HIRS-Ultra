@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.90.0",
+  "ontology_release": "0.91.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4375,6 +4375,108 @@
       "context": "Cena fictícia de atividade cotidiana neutra, sem geolocalização ou necessidade de contato com tempo adverso.",
       "window": "Na abertura da descrição do caso, antes de perguntar pela atividade realizada.",
       "limitation": "Hora, iluminação e sensação de alerta não definem clima. Registrar contexto sem atribuir efeito causal. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-intensidade-afetiva-declarada-no-contato": {
+      "method": "Guardar categoria da intensidade percebida e categoria de afeto em campos diferentes. Se registrar interesse, manter em campo separado.",
+      "context": "Atividade original neutra e facultativa, sem projetar estímulo para induzir emoção forte. Guardar apenas categorias.",
+      "window": "Logo após o encontro com o conteúdo, antes de discutir escolha por continuar.",
+      "limitation": "Interesse, intensidade e valência podem variar separadamente. O relato não mede fisiologia ou efeito causal sobre interesse. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-reconhecimento-de-si-em-papel-ao-explorar": {
+      "method": "Indicar categoria do papel e ação exploratória a que a pessoa o refere. Permitir relatar que só desempenhou papel atribuído.",
+      "context": "Cenário autoral neutro com papéis fictícios e escolha voluntária de resposta. Sem recolher identidade, afiliação ou nome de terceira pessoa.",
+      "window": "Após a exploração delimitada, antes de interpretar pertencimento ou preferências de largo prazo.",
+      "limitation": "Usar adereço, aceitar instrução ou se apropriar de parte da tarefa não demonstra que a pessoa se reconheceu no papel. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-funcao-tecnologica-usada-para-explorar": {
+      "method": "Guardar função tecnológica, aspecto do conteúdo e se foi utilizada para observar informação, simular ou comparar. Manter disponibilidade em campo diferente.",
+      "context": "Caso neutro e autoral de estudo. Nenhum registro de navegação, conta, arquivo privado ou histórico de outros aplicativos.",
+      "window": "Durante a exploração ou após concluir uma etapa em que a função foi utilizada.",
+      "limitation": "Ter equipamento, manipular material físico ou declarar intenção de adotar tecnologia não informam uso de função pertinente. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-conhecimento-pertinente-declarado-antes-da-exploracao": {
+      "method": "Perguntar de forma facultativa qual categoria de conhecimento traz ou se considera desconhecido, antes de oferecer informação sobre aquele aspecto.",
+      "context": "Atividade de aprendizagem original sobre tema neutro. Guardar categoria de conceito sem medir conhecimento geral ou solicitar trajetória pessoal.",
+      "window": "Antes de apresentar a etapa que possibilita descobrir o aspecto.",
+      "limitation": "Relacionar o conteúdo a memória biográfica ou descobrir informação durante a atividade não estabelece conhecimento anterior. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-disposicao-declarada-a-voltar-em-outra-ocasiao": {
+      "method": "Guardar categoria de disposição e de motivo declarado. Distinguir preferência voluntária, retorno previsto por obrigação e oportunidade inexistente.",
+      "context": "Contato neutro e facultativo com conteúdo autoral. O relato deixa horário, agenda e eventual retorno real em aberto.",
+      "window": "Ao encerrar a ocasião corrente, com outra oportunidade de contato descrita genericamente.",
+      "limitation": "Permanecer na sessão corrente e voltar por regra obrigatória têm outros objetos. Predisposição declarada não demonstra comportamento futuro ou fase estabilizada. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-clareza-de-pensamento-relatada-em-atividade": {
+      "method": "Guardar categoria de clareza e etapa. Se uma dificuldade de atenção também for relatada, guardar em campo distinto.",
+      "context": "Atividade cotidiana neutra e facultativa. Nenhuma coleta de saúde, desempenho, estado clínico ou voz.",
+      "window": "Ao encerrar etapa definida, com a ocasião ainda identificável de forma genérica.",
+      "limitation": "Tempo de resposta e manutenção de atenção não representam sozinhos clareza percebida. A ficha não avalia função neurocognitiva objetiva. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-mudanca-cognitiva-declarada-entre-referencias": {
+      "method": "Guardar categoria da função, referências comparadas e direção declarada, permitindo indeterminação quando uma referência faltar.",
+      "context": "Comparação voluntária de contextos genéricos e sem dados clínicos. Guardar apenas categorias e horizonte aproximado.",
+      "window": "Depois de delimitar ambas as referências, antes de propor causa ou consequência.",
+      "limitation": "Dificuldade em uma única situação não demonstra mudança. O relato não confirma desempenho, abrangência ou causa. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-produto-para-afazer-cotidiano-disponivel": {
+      "method": "Classificar produto apresentado, afazer referido e disponibilidade de uso separadamente. Usar opções de apoio ausente ou situação indeterminada.",
+      "context": "Vinheta fictícia impessoal sobre cozinhar, organizar ou realizar outro afazer simples, sem categoria médica ou uso real de dispositivo.",
+      "window": "Após descrever o ambiente e antes de conhecer a execução da tarefa.",
+      "limitation": "Um canal de comunicação ou veículo atende a outro recorte quando sua função central é comunicação ou mobilidade. Disponibilidade não mede desempenho. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-produto-de-mobilidade-disponivel-na-ocasiao": {
+      "method": "Separar produto disponível, condição de acesso e uso descrito. Registrar indisponibilidade ou informação insuficiente quando cabível.",
+      "context": "Caso neutro ficcional, guardando categoria do produto, sem dados de saúde, rota, endereço ou comprovação de necessidade.",
+      "window": "Na descrição da oportunidade de deslocar-se, antes do resultado da viagem.",
+      "limitation": "Existência de linha pública ou regra de acesso é condição de serviço, distinta do produto. A presença do produto não prova uso. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-ajuda-de-amizade-disponivel-na-ocasiao": {
+      "method": "Guardar categoria de ajuda disponível, papel do amigo e se houve uso, em campos diferentes. Permitir disponibilidade apenas suposta.",
+      "context": "Vinheta fictícia neutra ou episódio genérico facultativo sem nomes, dados de contatos ou detalhes de circunstâncias pessoais.",
+      "window": "Quando a oportunidade de ajuda é apresentada, antes de interpretar os efeitos ou o vínculo.",
+      "limitation": "Perceber aprovação ou afeição não demonstra ajuda disponível. O uso da ajuda não prova qualidade ou estabilidade da relação. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-posicao-de-amizade-expressa-na-ocasiao": {
+      "method": "Categorizar posição comunicada e objeto referido, distinguindo posição favorável, desfavorável, ambivalente ou insuficientemente descrita.",
+      "context": "Vinheta fictícia com papel social genérico e declaração original. Sem guardar fala real, contatos ou inferir o que outra pessoa pensa.",
+      "window": "Depois de apresentar a posição no caso e antes de interpretar sua influência.",
+      "limitation": "Prestar ajuda não determina posição favorável; a expressão situada não confirma crença duradoura nem efeito na conduta. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-condicao-de-acesso-a-servico-de-comunicacao": {
+      "method": "Categorizar serviço, requisito apresentado e informação de disponibilidade, distinguindo serviço de aparelho disponível.",
+      "context": "Vinheta de comunicação fictícia. Sem guardar nome de operadora, endereço, conteúdo da comunicação ou identidade.",
+      "window": "Após conhecer as regras do serviço e antes de observar seu uso.",
+      "limitation": "Dispor de um aparelho não confirma acesso a serviço ou habilidade. O cenário não produz qualificador funcional. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-condicao-de-acesso-a-servico-de-transporte": {
+      "method": "Guardar categoria de serviço, condição de acesso e disponibilidade no período, separando equipamento pessoal e efeito atribuído.",
+      "context": "Cenário autoral de transporte em local fictício, sem rotas reais, endereço, dados clínicos ou necessidade de deslocamento pelo participante.",
+      "window": "Antes da viagem proposta, quando as condições do serviço são conhecidas.",
+      "limitation": "Ter um produto de mobilidade ou descrever uma rampa não comprova serviço disponível. Sem inferir participação ou capacidade de deslocamento. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-condicao-de-acesso-a-formacao-em-cena": {
+      "method": "Categorizar oferta, requisito de acesso e janela, distinguindo acessibilidade descrita de matrícula, apoio pedagógico ou aprendizado.",
+      "context": "Caso ficcional de formação voluntária, sem nome de instituição, identidade de participante ou histórico educacional.",
+      "window": "Depois de conhecer a condição de acesso e antes de decidir sobre participação.",
+      "limitation": "Motivo pessoal, desempenho e material disponível por si não estabelecem condição de acesso à formação. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-apoio-institucional-a-procurar-trabalho": {
+      "method": "Guardar tipo de apoio, condição anunciada e disponibilidade, mantendo uso, contratação e efeito em campos distintos.",
+      "context": "Cenário fictício que envolve serviço de emprego, sem currículos, nomes de empresas, informações laborais sensíveis ou dados de candidatos reais.",
+      "window": "Antes da decisão de recorrer ao serviço ou de conhecer resultado de seleção.",
+      "limitation": "Receber reconhecimento na equipe e obter contratação não descrevem acesso ao serviço. O registro não mede aptidão ou empregabilidade. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-revisao-da-posicao-depois-de-interesse-divergente": {
+      "method": "Apresentar situação autoral com posição inicial escolhida e depois um interesse pertinente diferente. Conservar posição anterior, nova e motivo categorizado.",
+      "context": "Caso neutro e ficcional, mantendo opção de conservar posição respeitosamente e sem exigir concessão da personagem, concordância ou conflito real.",
+      "window": "De forma pareada, antes e depois de apresentar o interesse divergente e antes de qualquer acordo.",
+      "limitation": "Ceder sob exigência, apenas explicitar opinião e trocar concessões recíprocas têm outras condições. A revisão situada não mede traço do HEXACO. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs91-verificacao-de-consequencia-antes-de-compromisso": {
+      "method": "Oferecer decisão autoral neutra com duas opções e informação opcional a consultar. Guardar indicação de consequência, consulta efetiva e momento anterior ou posterior à escolha.",
+      "context": "Cenário sem consequências materiais ou risco real, com alternativa de não escolher. Guardar apenas categorias de opção e de verificação.",
+      "window": "Antes da decisão final depois de apresentar as opções, distinguindo consulta posterior quando ocorrer.",
+      "limitation": "Aguardar sem procurar informação e listar consequências sem verificar alguma delas não exemplificam a operação. O registro não estima prudência como traço. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

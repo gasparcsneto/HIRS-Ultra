@@ -960,6 +960,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-interesse-e-funcionamento-percebido.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interesse-funcao-e-contexto.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1749,6 +1750,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-17", "macro-24", "macro-27", "macro-35", "macro-38", "macro-47", "macro-49"},
             {"mcgrew-chc-codebook-2014", "nimh-rdoc-matriz-definicoes", "oms-cif-lista-2-1a",
              "pekrun-controle-valor-2024", "promis-adult-core-domains", "schindler-emocoes-esteticas-2017"},
+        )
+
+    def test_interest_function_and_context_observations_preserve_distinct_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-interest-function-context-observables-batch.json",
+            "hio-observaveis-de-interesse-funcao-e-contexto.tsv", 17,
+            {"macro-01", "macro-07", "macro-14", "macro-28", "macro-31", "macro-49"},
+            {"hexaco-official-facets", "oms-cif-lista-2-1a",
+             "promis-adult-core-domains", "renninger-bachrach-hidi-interesse-2019"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

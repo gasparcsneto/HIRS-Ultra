@@ -1183,3 +1183,17 @@ associada ao sono, a nitidez do pensamento e a mudança percebida
 entre ocasiões. São descrições candidatas de percepções próprias.
 Os vínculos de observação e a aplicação instrumental mantêm seu
 estado anterior. [HealthMeasures, domínios adultos](https://healthmeasures.net/promis-basics/promis-domains/)
+
+O Atlas 0.91.0 registra dezessete primeiros vínculos em seis
+macrodomínios. A exploração de conteúdo distingue intensidade
+afetiva, papel reconhecido, uso de função tecnológica, conhecimento
+anterior e disposição a retomar. As fichas de funcionamento
+percebido mantêm objeto e janela próprios. A observação vigente
+sobre restauração associada ao sono cobre esse recorte.
+
+Na CIF, as fichas separam produtos, disponibilidade de ajuda,
+posições expressas e acesso a serviços. Em situações de decisão,
+a revisão voluntária de uma posição e a verificação efetiva de uma
+consequência antes de escolher são operações candidatas. Os guias
+preservam recusa, informação insuficiente e origem compartilhada.
+[Lote, definições e fontes](../catalog/ontology-interest-function-context-observables-batch.json)
