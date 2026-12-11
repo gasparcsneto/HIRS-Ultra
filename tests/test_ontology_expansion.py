@@ -937,6 +937,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1272,6 +1273,44 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(active[state]["kind"], "faceta")
             self.assertEqual((active[state]["status"], active[state]["version"], active[state]["source_ids"]),
                              ("candidato", 1, source))
+
+    def test_value_objects_and_plan_functions_preserve_conceptual_boundaries(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-activity-value-plan-function-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        value = "pekrun-objetos-e-razoes-do-valor"
+        plan = "gollwitzer-finalidades-do-plano-em-execucao"
+        value_facets = {f"pekrun-valor-{reason}-{object_name}"
+                        for reason in ("intrinseco", "instrumental")
+                        for object_name in ("da-atividade", "do-resultado")}
+        functions = {"gollwitzer-plano-para-iniciar-na-ocasiao", "gollwitzer-plano-para-proteger-acao-em-curso"}
+        self.assertEqual(classes.overrides(sheet), {value: (1, "agrupamento"), plan: (1, "agrupamento"),
+                                                     **dict.fromkeys(value_facets, (1, "preferencia")),
+                                                     **dict.fromkeys(functions, (1, "faceta"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), {value, plan} | value_facets | functions)
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        self.assertEqual(parents[value], {"macro-06"})
+        self.assertEqual(parents[plan], {"macro-09"})
+        for group, items, source in (
+            (value, value_facets, "pekrun-controle-valor-2024"),
+            (plan, functions, "gollwitzer-intencoes-implementacao-1999"),
+        ):
+            self.assertEqual((active[group]["kind"], active[group]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {group})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

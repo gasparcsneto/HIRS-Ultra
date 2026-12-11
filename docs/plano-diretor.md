@@ -830,3 +830,18 @@ Entediar-se numa fila pode coexistir com envolvimento na apreciação.
 Cada distinção situa o estado em seu objeto e contexto. A estrutura
 de medida desses agrupamentos ainda requer investigação.
 [Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)
+
+O Atlas 0.68.0 oferece dois agrupamentos e seis facetas candidatas em
+Motivação e Metas e planejamento. Na avaliação de valor, distingue
+a atividade do resultado e as razões intrínsecas das instrumentais.
+Valorizar uma consequência pode sustentar uma tarefa desagradável.
+Apreciar o próprio resultado pode coexistir com indiferença às suas
+consequências. Cada uma das quatro avaliações pode ser favorável
+ou desfavorável. [Pekrun, 2024, pp. 4–5](https://doi.org/10.1007/s10648-024-09909-7)
+
+Nos planos contingentes, uma ocasião pode sinalizar o primeiro passo.
+Uma interferência antecipada pode sinalizar o que fazer para tentar
+preservar uma ação em andamento. Prever o obstáculo deixa em aberto
+a resposta escolhida. A função do plano e sua execução são registros
+distintos. O lote acrescenta uma classificação candidata das funções.
+[Gollwitzer, 1999, pp. 494–495](https://doi.org/10.1037/0003-066X.54.7.493)
