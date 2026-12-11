@@ -903,6 +903,19 @@ simbólicos descritos. O catálogo conserva os resultados de
 concordância em inglês e suas hipóteses com o estado conceitual
 anterior. [Lote, definições e fontes](../catalog/ontology-social-signal-context-observables-batch.json)
 
+O Atlas 0.94.0 acrescenta dezessete fichas conceituais do RDoC.
+As referências de ameaça distinguem o sinal, a avaliação da
+possibilidade e a duração da exposição ou resposta. As fichas
+de perda descrevem o objeto da privação. Retirada do retorno e
+impedimento de obtê-lo conservam condições distintas.
+
+Em aprendizagem por recompensa, as associações com estímulo,
+ação e contexto têm fichas próprias. A edição preserva os
+vínculos diretos e a biblioteca de atividades. As fichas são
+referências de catálogo, com condição, crença e faceta
+conceitual preservadas na classificação.
+[RDoC, sistemas de valência negativa e positiva](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
 O Atlas 0.72.0 acrescenta dois agrupamentos e seis facetas em Julgamento
 sob incerteza e Hábitos e rotinas. As expectativas de resultado
 atribuídas a condições da situação e as atribuições retrospectivas

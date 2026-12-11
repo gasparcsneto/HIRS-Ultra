@@ -963,6 +963,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interesse-funcao-e-contexto.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-linguagem-e-sinais-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-sinal-social-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2031,6 +2032,35 @@ class OntologyExpansionTest(unittest.TestCase):
         for key, (role, modality) in roles_and_modalities.items():
             self.assertTrue(added[key]["definition"].startswith(role), key)
             self.assertIn(modality, added[key]["definition"], key)
+
+    def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-threat-loss-learning-concepts-batch.json", "hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv",
+        )
+        partitions = (
+            ("rdoc-ameaca-aguda", ("rdoc-ameaca-imediata-", "rdoc-representacao-interna-de-perigo-"), 3),
+            ("rdoc-ameaca-potencial", ("rdoc-ameaca-potencial-",), 4),
+            ("rdoc-ameaca-sustentada", ("rdoc-ameaca-sustentada-",), 3),
+            ("rdoc-perda", ("rdoc-perda-de-referencia-",), 2),
+            ("rdoc-nao-recompensa", ("rdoc-nao-recompensa-por-",), 2),
+            ("rdoc-aprendizagem-recompensa", ("rdoc-aprendizagem-recompensa-referencia-",), 3),
+        )
+        classified = set()
+        for parent, prefixes, size in partitions:
+            children = {key for key in added if key.startswith(prefixes)}
+            self.assertEqual(len(children), size)
+            self.assertTrue(classified.isdisjoint(children))
+            self.assertTrue(all(parents[key] == {parent} for key in children))
+            classified.update(children)
+        self.assertEqual(classified, set(added))
+        beliefs = {key for key, value in class_overrides.items() if value == (1, "crenca")}
+        self.assertEqual(beliefs, {"rdoc-ameaca-potencial-probabilidade-tida-como-baixa",
+                                   "rdoc-ameaca-potencial-probabilidade-indeterminada"})
+        self.assertEqual(sum(value == (1, "contexto") for value in class_overrides.values()), 10)
+        self.assertEqual(sum(value == (1, "faceta") for value in class_overrides.values()), 5)
+        for node in added.values():
+            self.assertEqual((node["kind"], node["status"], node["source_ids"]),
+                             ("faceta", "candidato", ["nimh-rdoc-definitions"]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
