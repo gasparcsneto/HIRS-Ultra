@@ -1129,3 +1129,16 @@ de estratégias são prospectivas. A apreciação do resultado e a
 do processo de regulação são retrospectivas. O lote conserva as
 observações e atividades nas versões anteriores.
 [Schraw e Moshman, 1995, pp. 354–355](https://doi.org/10.1007/BF02212307)
+
+O Atlas 0.87.0 acrescenta quinze primeiros vínculos diretos em
+seis macrodomínios. As fichas distinguem condições do trabalho,
+processos de síntese, pistas de um plano, hipóteses em conversa
+e decisões prospectivas de aprendizagem. A seleção de meios
+e o foco afetivo já contam com operações catalogadas.
+O caso pode sustentar mais de um registro com origem comum.
+
+Cada novo guia registra método, contexto, janela e limites,
+com oportunidade de recusa ou indicação de informação
+insuficiente. O desenvolvimento de competência permanece
+como finalidade de uma atividade futura quando foi apenas
+planejado. [Lote, definições e fontes](../catalog/ontology-context-regulation-observables-batch.json)

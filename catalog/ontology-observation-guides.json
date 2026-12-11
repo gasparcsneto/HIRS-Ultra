@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.86.0",
+  "ontology_release": "0.87.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4165,6 +4165,96 @@
       "context": "Cenário autoral fictício de baixo risco. A pessoa pode classificar o referente sem relatar evento real ou identificar outro indivíduo.",
       "window": "Após conhecer a consequência e antes de explicar causas ou intenções.",
       "limitation": "Desagrado com a pessoa inteira e irritação sem atribuição têm referentes diferentes. A atribuição fica registrada como interpretação situada. Sem pessoas reais, dados sensíveis ou tarefa que provoque adversidade pessoal. Atribuição não estabelece fato ou causalidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-prazo-e-janela-para-explorar-ideias": {
+      "method": "Pedir categoria de prazo, de tempo reservado para exploração e de restrição descrita em caso com propostas ainda abertas.",
+      "context": "Equipe fictícia em situação de baixo risco. Guardar apenas categorias de condições, sem nomes, cronogramas ou tarefas de empregadores reais.",
+      "window": "Antes de decidir qual alternativa desenvolver, após conhecer a expectativa de prazo e a janela disponível.",
+      "limitation": "A duração total do trabalho e a sensação pessoal de pressa não respondem sozinhas à questão de que oportunidade ficou disponível. A ficha é uma proposta descritiva. Separar prazo expresso de oportunidade descrita de exploração, antes da escolha da solução em caso fictício. Prazo longo, isoladamente, e sensação de pressa sem vínculo com o processo não classificam restrição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-criterio-comunicado-de-manter-pratica": {
+      "method": "Classificar se o critério comunicado se refere a manter a prática, a outra exigência ou a informação indeterminada. Guardar alcance e papel do emissor.",
+      "context": "Situação fictícia com comparação de propostas e referência explícita ao procedimento atual; conservar a opção de preferir alteração.",
+      "window": "Depois de conhecer os critérios de decisão e antes de conhecer a proposta vencedora.",
+      "limitation": "Escolha individual ou crítica específica não demonstra prioridade institucional. A classificação não estima efeito do critério. A ficha é uma proposta descritiva. Registrar quem comunica apenas por papel sintético e que decisão o critério orienta. Adoção individual de prática antiga ou crítica a proposta específica não estabelecem preferência organizacional. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-repertorios-pertinentes-descritos-na-equipe": {
+      "method": "Recolher em vinheta original as categorias explicitadas e sua pertinência ao problema, distinguindo presença, ausência e relevância indeterminada.",
+      "context": "Equipe fictícia e perfis descritos por papel funcional. Guardar categorias de repertório, sem nomes, origem demográfica ou perfis pessoais.",
+      "window": "Após apresentar problema e recursos da equipe e antes de observar cooperação ou resultados.",
+      "limitation": "Tamanho da equipe, colaboração e número de sugestões não informam variedade de repertórios pertinentes. A ficha é uma proposta descritiva. Categorias de saber ou técnica predescritas na vinheta, sem nomes, perfis ou inferência sobre identidade. Número de membros, diversidade demográfica ou volume de tarefas não substituem o mapa de repertórios. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-encorajamento-de-supervisao-durante-elaboracao": {
+      "method": "Separar categoria do papel, propósito da mensagem e etapa em que ocorreu. Distinguir incentivo, ferramenta oferecida e devolutiva após a entrega.",
+      "context": "Equipe fictícia neutra, sem reproduzir conversa real ou identificar organização. Guardar somente categorias.",
+      "window": "Na etapa em que proposta é discutida e ainda pode ser desenvolvida.",
+      "limitation": "Elogio a contribuição entregue e uma regra de compartilhar ideias têm outros objetos. Nenhuma consequência sobre qualidade é derivada. A ficha é uma proposta descritiva. Distinguir agente e fase em caso neutro. Elogio após entrega, norma de circulação entre pares ou disponibilização de ferramenta não constituem o sinal prospectivo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-prioridade-formal-de-apresentar-propostas": {
+      "method": "Classificar a mensagem segundo finalidade e alcance comunicados, com opção de não haver prioridade expressa.",
+      "context": "Cenário fictício com canais descritos genericamente. Guardar categoria de comunicação e destinatário coletivo, sem conteúdo empresarial.",
+      "window": "Depois de receber as prioridades declaradas e antes de iniciar a elaboração da proposta.",
+      "limitation": "Disponibilidade de recurso, incentivo episódico e objetivo particular não estabelecem prioridade formal. A ficha é uma proposta descritiva. Verificar mensagem institucional explicitada para o caso e seu alcance antes do trabalho. Distinguir curso ou recurso disponível, encorajamento episódico e objetivo pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-reconhecimento-explicito-de-contribuicao-apresentada": {
+      "method": "Classificar se o gesto de reconhecimento se refere a uma contribuição já realizada, a convite para atuar ou a objeto indeterminado.",
+      "context": "Equipe fictícia e contribuição original sem dados de trabalho real. Conservar somente categoria da contribuição e do gesto.",
+      "window": "Após apresentação da contribuição e antes de qualquer interpretação de seus efeitos.",
+      "limitation": "Incentivar a propor e prometer recompensa não demonstram reconhecimento posterior. A ficha não deduz qualidade, valor ou motivação. A ficha é uma proposta descritiva. Caso autoral discrimina reconhecer contribuição identificável e convidar a criá-la. Não inferir qualidade, recompensa prometida, intenção de ser reconhecido ou efeito motivacional. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-reagrupamento-de-informacoes-em-sintese": {
+      "method": "Apresentar conjunto autoral de informações e guardar identificadores de agrupamentos antes e depois, registrando que elemento mudou de função ou categoria.",
+      "context": "Tarefa descritiva breve com material neutro e regras explícitas para indicar quais elementos compõem um agrupamento.",
+      "window": "Síntese inicial, depois oportunidade de reagrupar e registro antes de devolver comentários.",
+      "limitation": "Enumerar propostas ou revisar redação sem mudar organização não exemplifica síntese por categorias flexíveis. A ficha é uma proposta descritiva. Em sequência autoral curta, guardar catégories e o elemento cuja relação mudou. Revisar texto, enumerar alternativas ou justapor propostas sem alterar a organização não atendem. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-exploracao-quando-criterio-segue-aberto": {
+      "method": "Conservar critério explicitado como indeterminado, oportunidade real de encerrar e se a pessoa escolhe explorar mais uma possibilidade.",
+      "context": "Caso autoral neutro e voluntário, com recusa disponível; sem pressão de tempo, consequências materiais ou risco simulado como realidade.",
+      "window": "Depois da primeira oportunidade de encerrar, enquanto o critério continua aberto.",
+      "limitation": "Demora de software, não compreender a regra ou escolher sob risco conhecido não estabelecem a mesma operação. Não se estima uma disposição estável. A ficha é uma proposta descritiva. Comparar alternativas registradas com primeira opção de conclusão permitida e lacuna do critério explícita. Demora por interface, ignorar uma regra conhecida ou aceitar risco com probabilidades conhecidas não classificam o recorte. Sem traço. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-ocorrencia-planejada-marcada-como-percebida": {
+      "method": "Guardar a ocasião escolhida, se ela foi apresentada e a marca de percepção de forma separada. Não pedir que execute a ação pretendida como forma de marcar.",
+      "context": "Cena autoral neutra com eventos simples, distinguindo caso sem ocasião, visão interrompida e ocasião percebida.",
+      "window": "Desde a exposição até o fim da janela antes da devolutiva.",
+      "limitation": "Definir a ocasião no plano não comprova encontro. Ausência de marca também pode indicar interrupção ou ausência de observação. A ficha é uma proposta descritiva. Vincular anotação prospectiva, oportunidade acontecida e perceção declarada após a janela; deixar encontro ou percepção em branco quando desconhecidos. Evitar hirs38-sinal-prospectivo-do-plano, que captura só definição, e hirs30-evento-execucao, que busca ato. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-atencao-declarada-a-ocasiao-e-outra-demanda": {
+      "method": "Comparar ocasiões nas quais a mesma pista é encontrada com e sem uma segunda demanda explícita. Guardar o foco declarado e a marca de encontro em campos separados.",
+      "context": "Cena autoral segura e sem pressão. A demanda concorrente deve ser compreensível e facultativa; o estímulo planejado permanece equivalente nas condições.",
+      "window": "Durante a ocorrência ou na pausa imediata antes de orientar respostas seguintes.",
+      "limitation": "Perceber o sinal não estabelece foco sob concorrência. Comparabilidade de dispositivos e demandas precisa de teste posterior. A ficha é uma proposta descritiva. Exigir tarefa concorrente explícita e distinguir encontro, foco declarado e escolha. Se usar comparação entre casos, mesmas pistas, duração e opções, com e sem demanda adicional. Ação correta isolada, latência ou pista sem concorrência não demonstram o foco. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-ocasiao-previa-recordada-sem-reexposicao": {
+      "method": "Pedir que indique a situação escolhida após intervalo declarado, antes de mostrar sua formulação ou oferecer alternativas. Registrar se recorda, não recorda ou indica outra.",
+      "context": "Plano autoral neutro e facultativo. Guardar categoria da ocasião inicial e da resposta, sem local real, informação pessoal ou tarefa sensível.",
+      "window": "Após período pertinente e antes de apresentar a ocasião ou solicitar a ação associada.",
+      "limitation": "Recordar a própria ação escolhida e executá-la após a pista são outros objetos. O relato não mede retenção geral. A ficha é uma proposta descritiva. Comparar recuperação livre antes da revelação com a anotação anterior, sem pedir ato ou dar resposta. Evitar substituir pela lembrança de qual ação foi escolhida ou pelo relato de que a ocasião ocorreu. Se a anotação anterior faltar, concordância fica indeterminada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-hipotese-incerta-discutida-em-conversa": {
+      "method": "Guardar se a hipótese foi proposta, se houve contribuição de mais de um participante e se alguma conclusão foi tida como confirmada. Preservar categoria de informação insuficiente.",
+      "context": "Vinheta original ou ocasião neutra relatada de modo genérico, sem descrever dificuldade, fala de terceiros ou nomes.",
+      "window": "Depois de delimitar o episódio, antes de interpretar sua finalidade ou seus efeitos.",
+      "limitation": "Hipótese individual e diagnóstico causal já afirmado não exemplificam especulação conjunta. Guardar apenas categorias compartilháveis localmente. A ficha é uma proposta descritiva. Relato da contribuição própria em situação facultativa de pouco risco, apenas categoria e marca de incerteza. Episódio não relatado, conversa individual e causa conhecida não contam. Excluir se já reproduzir hirs41-corruminacao-participacao-episodio. Sem citações, nomes ou interpretação dos interlocutores. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-compreensao-esperada-de-trecho-inedito": {
+      "method": "Apresentar título ou descrição breve de material autoral e pedir categoria de aspecto e de compreensão esperada, com possibilidade de indeterminação.",
+      "context": "Leitura voluntária neutra e inédita neste ensaio. Preservar os elementos que a pessoa viu antes de estimar a compreensão.",
+      "window": "Após conhecer tema ou finalidade e antes de ler, receber explicação ou ver questões.",
+      "limitation": "Autoconfiança genérica e juízo sobre trecho já lido têm outros momentos. A previsão não mede compreensão efetiva. A ficha é uma proposta descritiva. Registro prospectivo explícito e referência do texto, com oportunidade de dizer indeterminado. Juízo de aprendizagem retrospectivo ou capacidade geral não satisfazem o recorte. Eventual resposta de compreensão em campo separado e sem converter em precisão, efeito ou escore. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-ordem-de-estrategias-de-estudo-planejada": {
+      "method": "Guardar categorias de duas estratégias e ordem declarada, permitindo declarar escolha sem ordem ou apenas uma estratégia.",
+      "context": "Caso autoral de aprendizagem neutra em que mais de uma estratégia é possível; guardar categorias, sem necessidade de conteúdo já estudado.",
+      "window": "Depois de conhecer a tarefa e antes de executá-la.",
+      "limitation": "Distribuir horários ou organizar a ordem dos materiais não identifica ordem entre estratégias cognitivas. A sequência planejada não garante execução. A ficha é uma proposta descritiva. Nomes das estratégias em categorias, primeiro e subsequente antes de iniciar, e possibilidade de plano sem ordem. Difere de distribuir tempo ou recursos, listar métodos ou executar ordem de materiais controlada. Excluir ordem inferida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs87-aprendizagem-planejada-para-experiencia-futura": {
+      "method": "Registrar categoria de competência, ação de aprendizagem planejada e finalidade emocional futura em campos distintos, permitindo ausência ou combinação de razões.",
+      "context": "Caso neutro de aprendizagem escolhida voluntariamente e sem efeitos sobre acesso a atividades. Guardar categorias em vez de estados ou dados sensíveis.",
+      "window": "Antes da ação de aprendizagem e da situação de realização futura.",
+      "limitation": "Querer se sentir capaz, reinterpretar a tarefa ou trocar por outra mais fácil não é o mesmo plano. A declaração não comprova aprendizagem ou efeito emocional. A ficha é uma proposta descritiva. Vincular recurso escolhido, aprendizagem planejada e finalidade afetiva futura na ocasião antes da ação. Desejo de sentir-se competente, tarefa mais fácil ou reinterpretação sem aprendizagem não demonstram estratégia. Sem inferir efeito ou competência adquirida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

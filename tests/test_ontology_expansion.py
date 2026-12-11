@@ -956,6 +956,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-e-processos-da-criatividade.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-percepcao-e-avaliacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1727,6 +1728,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-03", "macro-06", "macro-15", "macro-16", "macro-17",
              "macro-23", "macro-27", "macro-39", "macro-47"},
             {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "pekrun-controle-valor-2024"},
+        )
+
+    def test_context_and_regulation_observations_preserve_distinct_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-context-regulation-observables-batch.json",
+            "hio-observaveis-contexto-e-regulacao.tsv", 15,
+            {"macro-04", "macro-09", "macro-14", "macro-28", "macro-33", "macro-46"},
+            {"amabile-criatividade-componentes-2012", "gollwitzer-intencoes-implementacao-1999",
+             "pekrun-controle-valor-2024", "rose-corruminacao-2002", "schraw-moshman-teorias-metacognitivas-1995"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
