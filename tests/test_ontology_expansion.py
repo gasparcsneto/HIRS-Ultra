@@ -973,6 +973,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2203,6 +2204,31 @@ class OntologyExpansionTest(unittest.TestCase):
             source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "lang-carstensen-horizonte-metas-2002"
             self.assertEqual(added[key]["source_ids"], [source])
         self.assertIn("percebiam o futuro como limitado", added[relation]["definition"])
+
+    def test_achievement_and_agentic_literature_preserve_source_specific_relations(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-achievement-feedback-and-agentic-literature-batch.json",
+            "hio-avaliacao-realizacao-e-relacoes-agencia.tsv",
+        )
+        group = "pekrun-vias-de-efeito-e-retorno"
+        self.assertEqual(parents[group], {"pekrun-avaliacoes-realizacao"})
+        appraisal = "pekrun-apreciacao-de-competencia-atual-na-atividade"
+        focus = "pekrun-refoco-entre-exito-e-insucesso-ainda-incertos"
+        self.assertEqual(parents[appraisal], {"pekrun-avaliacoes-realizacao"})
+        self.assertEqual(parents[focus], {"pekrun-emocoes-resultado"})
+        propositions = {key for key in added if parents[key] == {group}}
+        associations = {key for key in added if key.startswith("abele-")}
+        self.assertEqual((len(propositions), len(associations)), (9, 4))
+        self.assertEqual(set(added), {group, appraisal, focus} | propositions | associations)
+        self.assertEqual(class_overrides, {
+            group: (1, "agrupamento"), appraisal: (1, "crenca"), focus: (1, "faceta"),
+            **dict.fromkeys(propositions | associations, (1, "relacao")),
+        })
+        for key in added:
+            source = "abele-agencia-comunhao-facetas-2016" if key in associations else "pekrun-controle-valor-2024"
+            self.assertEqual(added[key]["source_ids"], [source])
+        self.assertIn("somente na amostra francesa", added["abele-associacao-competencia-e-conscienciosidade"]["definition"])
+        self.assertIn("australiana permaneceu inconclusivo", added["abele-contraste-afabilidade-moralidade-e-extroversao"]["definition"])
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(

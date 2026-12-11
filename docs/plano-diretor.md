@@ -972,6 +972,15 @@ cobrem os dois recortes Dunlosky avaliados nesta rodada. A recusa,
 a ausência e a dependência por origem comum continuam explícitas.
 [Lote, definições e fontes](../catalog/ontology-situated-process-and-context-observables-batch.json)
 
+O Atlas 0.104.0 separa apreciações de realização, proposições da
+teoria de controle e valor e associações amostrais entre facetas
+de agência e comunhão e seus correlatos. As fichas de Pekrun
+conservam o referente, o contraste e a revisão da hipótese de
+raiva. As fichas de Abele mantêm as diferenças e os resultados
+inconclusivos por amostra. As relações bibliográficas ficam na
+classificação conceitual e o grafo operacional permanece igual.
+[Lote, definições e fontes](../catalog/ontology-achievement-feedback-and-agentic-literature-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

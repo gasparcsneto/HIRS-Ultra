@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.103.0",
+  "release": "0.104.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -34005,6 +34005,198 @@
         "schwartz-refinado-2012"
       ],
       "operationalization": "Registrar em categoria sem texto livre se compreender ou aceitar diferenças foi motivo explícito da escolha fictícia, sem identidade real. Vinheta neutra sem identidade real ou categoria sensível. Guardar categoria do motivo sem narrativa livre. Após escolha, antes de categorias de valores e sem afirmação de prioridade geral. Motivo declarado difere de conduta observada e de prioridade geral. Concordância, temor da punição, conduta aceita ou expectativa de harmonia não estabelecem o motivo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "pekrun-vias-de-efeito-e-retorno",
+      "kind": "subdominio",
+      "label": "Vias de efeito e realimentação na teoria de controle e valor",
+      "definition": "Agrupamento curatorial das proposições sobre avaliações, emoções e resultados de realização e sobre como podem se relacionar ao longo do tempo. A ficha organiza referentes descritos na teoria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-apreciacao-de-competencia-atual-na-atividade",
+      "kind": "faceta",
+      "label": "Apreciação de competência atual na atividade",
+      "definition": "Apreciação dos recursos que a pessoa considera já possuir para executar uma atividade de realização delimitada. O referente é a percepção atual, separada da probabilidade de conseguir um desfecho futuro e da capacidade observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-refoco-entre-exito-e-insucesso-ainda-incertos",
+      "kind": "faceta",
+      "label": "Mudança de foco entre êxito e insucesso possíveis",
+      "definition": "Mudança de foco atencional entre possibilidades de sucesso e fracasso enquanto o resultado permanece incerto. A ficha identifica a mudança de objeto da atenção, sem pressupor mudança nas probabilidades ou ocorrência de uma emoção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-controle-baixo-e-raiva-na-atividade",
+      "kind": "nuance",
+      "label": "Proposição de controle baixo e raiva durante a atividade",
+      "definition": "Na revisão de Pekrun, a menor percepção de controle em atividade valorizada é relacionada à raiva durante a própria atividade. A direção positiva proposta em 2006 foi abandonada. A ficha conserva a mudança de hipótese e seu referente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-tedio-por-desajuste-de-demanda-e-baixo-valor",
+      "kind": "nuance",
+      "label": "Proposição de tédio sob baixo valor e desajuste de demanda",
+      "definition": "Na teoria revista, quando o valor atribuído à atividade é baixo, o tédio pode acompanhar tanto controle percebido alto diante de pouca demanda quanto controle percebido insuficiente diante de demanda excessiva. A proposição distingue demanda, valor e controle.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-ansiedade-e-pensamento-concorrente-a-tarefa",
+      "kind": "nuance",
+      "label": "Proposição de ansiedade e pensamento concorrente à tarefa",
+      "definition": "Via discutida na teoria em que preocupações ligadas a possível fracasso podem competir com a atividade em situações de ansiedade de realização. A concorrência é uma via proposta, sem atribuição de mecanismo a um participante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-ansiedade-e-esforco-para-evitar-insucesso",
+      "kind": "nuance",
+      "label": "Proposição de ansiedade e esforço para evitar insucesso",
+      "definition": "Via proposta em que a ansiedade de realização pode acompanhar motivação extrínseca a investir esforço para evitar fracasso. O esforço e o objetivo de evitar resultado desfavorável são referentes distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-ansiedade-e-modo-de-pensamento-mais-rigido",
+      "kind": "nuance",
+      "label": "Proposição de ansiedade e modo de pensamento mais rígido",
+      "definition": "Via discutida em que ansiedade durante a realização pode favorecer um modo de pensar mais rígido e analítico. A consequência global pode depender das características da tarefa. A proposição não identifica estilo nem desempenho individual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-alinhamento-do-objeto-da-emocao-a-tarefa",
+      "kind": "nuance",
+      "label": "Proposição de alinhamento do objeto da emoção à tarefa",
+      "definition": "Hipótese de que a ligação entre emoção positiva ativadora e desempenho varia conforme a emoção tenha a própria tarefa ou outro objeto como foco. Valor e objeto são referentes distintos na proposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-via-de-memorias-de-valencia-congruente",
+      "kind": "nuance",
+      "label": "Proposição de realimentação por memórias de valência congruente",
+      "definition": "Hipótese de que emoções podem facilitar a evocação de memórias de valência semelhante, que serviriam de referência a avaliações posteriores de controle ou valor. O encadeamento permanece proposicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-modelo-reciproco-da-emocao-e-do-resultado",
+      "kind": "nuance",
+      "label": "Modelo recíproco entre emoção e resultado de realização",
+      "definition": "Proposição de que emoções de realização e resultados podem se influenciar reciprocamente ao longo de ocorrências. A ficha conserva as duas direções postuladas sem declarar efeito individual identificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-proposicao-reciprocidade-de-prazer-no-clima-de-ensino",
+      "kind": "nuance",
+      "label": "Proposição de reciprocidade do prazer no clima de ensino",
+      "definition": "Possibilidade de realimentação entre prazer de quem ensina e prazer de quem aprende por meio do clima e das respostas no contexto. A unidade é a relação temporal proposta, em contraste com a mera manifestação de entusiasmo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "abele-associacao-assertividade-e-apresentacao-agentica",
+      "kind": "nuance",
+      "label": "Associação reportada de assertividade e apresentação agêntica",
+      "definition": "Na síntese das análises de Abele e colegas, assertividade foi a faceta agêntica mais fortemente relacionada ao gerenciamento agêntico de impressão. O resultado se refere às medidas utilizadas nas amostras do estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-associacao-competencia-e-conscienciosidade",
+      "kind": "nuance",
+      "label": "Contraste amostral entre competência, assertividade e conscienciosidade",
+      "definition": "Abele e colegas reportaram relação mais forte da competência do que da assertividade com conscienciosidade somente na amostra francesa entre as três comparadas. A ficha conserva a diferença amostral e não implica igualdade nas demais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-contraste-afabilidade-moralidade-e-extroversao",
+      "kind": "nuance",
+      "label": "Contraste amostral de afabilidade e moralidade com extroversão",
+      "definition": "Abele e colegas reportaram associação mais forte de afabilidade do que de moralidade com extroversão nas amostras alemã e francesa. O contraste na australiana permaneceu inconclusivo no estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "id": "abele-contraste-afabilidade-moralidade-e-autoestima",
+      "kind": "nuance",
+      "label": "Contraste amostral de afabilidade e moralidade com autoestima",
+      "definition": "Nas regressões por seleção de variáveis de Abele e colegas, a inclusão de moralidade e afabilidade como preditores de autoestima variou entre grupos amostrais. Esse resultado é específico ao desenho e não implica equivalência cultural ou efeito nulo onde a faceta não foi selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
     }
   ],
   "relations": [
@@ -74905,6 +75097,230 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-apreciacao-de-competencia-atual-na-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-refoco-entre-exito-e-insucesso-ainda-incertos",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-controle-baixo-e-raiva-na-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-tedio-por-desajuste-de-demanda-e-baixo-valor",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-ansiedade-e-pensamento-concorrente-a-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-ansiedade-e-esforco-para-evitar-insucesso",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-ansiedade-e-modo-de-pensamento-mais-rigido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-alinhamento-do-objeto-da-emocao-a-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-via-de-memorias-de-valencia-congruente",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-modelo-reciproco-da-emocao-e-do-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-proposicao-reciprocidade-de-prazer-no-clima-de-ensino",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vias-de-efeito-e-retorno",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-associacao-assertividade-e-apresentacao-agentica",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-associacao-competencia-e-conscienciosidade",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-contraste-afabilidade-moralidade-e-extroversao",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "abele-contraste-afabilidade-moralidade-e-autoestima",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-facetas-agencia-comunhao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
       ]
     }
   ],
