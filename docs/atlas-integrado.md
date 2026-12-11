@@ -61,10 +61,21 @@ foi de 1.008 e 1.009 ms. A mesma leitura da fixture durou de 1,76 a
 localizam a investigação no snapshot HMAA e ainda não isolam sua
 operação interna mais custosa.
 
-Uma revisão posterior deve comparar o cálculo das características de
-cada escopo com um índice inverso do catálogo, conservando ordem,
-revisões, permissões e relatórios. A evidência atual é de emulação
-local. Margem estável na jornada e na CI permanece pendente.
+O HMAA passou a indexar as características por escopo a partir do
+catálogo público em memória. A comparação com a varredura anterior
+confere pertencimento e ordem em todos os escopos. Em oito rodadas
+alternadas com dois perfis sintéticos e bancos cifrados equivalentes,
+os snapshots completos dos 361 escopos coincidiram para cada perfil
+e recorte. A ausência de sessão continuou produzindo HTTP 401 e a
+revogação do consentimento, HTTP 403. A mediana de 24 leituras
+aquecidas por variante caiu de 1.017,08 para 49,19 ms no executor local.
+Os resultados dependem do catálogo e do ambiente desse ensaio.
+
+No pareamento seguinte da jornada Deep em WebKit, a base atingiu o
+prazo em uma rodada e completou a outra em 29,6 s. A revisão concluiu
+as duas rodadas em 8,0 e 8,2 s sob o mesmo limite local de 30 s.
+Esse ganho foi observado em emulação sintética. A CI desta revisão
+segue pendente.
 
 ## Cobertura e curadoria
 
