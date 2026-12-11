@@ -639,3 +639,10 @@ separam capacidade atribuída, iniciativa e afabilidade. O recorte de
 Leach registra semelhanças e diferenças percebidas sem identificar os
 grupos. As fichas registram janela, insuficiência e origem comum. São
 propostas de observação no catálogo, com aplicação pendente. [Fiske et al. (2002)](https://doi.org/10.1037/0022-3514.82.6.878) · [Abele et al. (2016)](https://doi.org/10.3389/fpsyg.2016.01810) · [Leach et al. (2008)](https://doi.org/10.1037/0022-3514.95.1.144)
+
+O HMAA 1.23.0 liga oito indicadores existentes a roteiros de estudo,
+processo criativo e custo percebido. Cada roteiro produz um registro
+descritivo próprio. Proveniência, contexto, consentimento e limitações
+acompanham o vínculo ao Atlas. Os relatos mantêm separadas a estratégia
+declarada, as condições para aplicá-la e as consequências percebidas.
+[HMAA](hmaa.md)

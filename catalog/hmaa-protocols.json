@@ -1,5 +1,5 @@
 {
-  "version": "1.22.0",
+  "version": "1.23.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -9010,6 +9010,366 @@
           "reason": "As grades são autorais. O servidor aplica giro e espelho na ordem indicada. Nas propostas incorretas, o resultado corresponde à ordem invertida.",
           "steps": [],
           "experiment": "transformacao_visual"
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_pergunta_explicativa_de_um_fato",
+      "title": "Formular uma pergunta explicativa sobre um fato estudado",
+      "instruction": "Escolha uma afirmação simples em material próprio ou autorizado. Descreva-a em termos gerais, sem transcrever conteúdo restrito ou incluir dados de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "dunlosky-explicacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar pergunta causal ou explicativa sobre a afirmação e tentativa própria de resposta antes da consulta.",
+        "completion": "Distinguir a afirmação, a pergunta, a tentativa e a lacuna de justificativa.",
+        "limitation": "A tentativa descreve uma explicação produzida naquela ocasião. Seu registro não confirma a veracidade da explicação, retenção ou eficácia da técnica.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre uma pergunta explicativa e uma tentativa própria de resposta, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs34-pergunta-explicativa-e-resposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de situar_uma_duvida_de_leitura, edição 1.0.0. Indicador hirs34-pergunta-explicativa-e-resposta, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que afirmação escolheu e que pergunta sobre por que ou como ela poderia ocorrer você formularia?",
+              "observable": "Afirmação geral e pergunta explicativa"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que explicação você tentou antes de consultar outra fonte? Indique se a consulta já havia ocorrido.",
+              "observable": "Tentativa própria e relação temporal com consulta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da justificativa continuou em aberto? Distinga pergunta explicativa de pedido para lembrar uma informação. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Lacuna e tipo de pergunta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_releitura_intencional_de_trecho",
+      "title": "Descrever uma releitura deliberada do mesmo trecho",
+      "instruction": "Escolha um trecho de material próprio ou autorizado, identificado só por unidade e posição geral. Use a mesma unidade, por exemplo parágrafos, nas duas passagens.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "dunlosky-apoio-leitura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar duas passagens pelo mesmo trecho, com tempo, proporção relida e motivo de retorno.",
+        "completion": "Distinguir segunda leitura do trecho, retomada após interrupção e falta de informação.",
+        "limitation": "O registro situa passagens pela mesma unidade e não confirma atenção, compreensão ou ganho de aprendizagem.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre passagens voluntárias pelo mesmo trecho e o motivo informado do retorno, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs34-segunda-leitura-trecho",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de situar_uma_duvida_de_leitura, edição 1.0.0. Indicador hirs34-segunda-leitura-trecho, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual unidade de leitura usou, em que janela realizou a primeira passagem e que parte ela incluiu?",
+              "observable": "Unidade e primeira passagem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve uma segunda passagem pelo mesmo trecho? Indique quando e a proporção aproximada na mesma unidade, ou a informação ausente.",
+              "observable": "Segunda passagem e proporção relida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O retorno foi deliberado, retomada após uma interrupção, ambos ou indeterminado? Não reproduza o material. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Condição do retorno"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_resumo_com_passagens_de_referencia",
+      "title": "Conferir um resumo com suas passagens de referência",
+      "instruction": "Use um resumo próprio e material autoral ou autorizado. Identifique passagens em termos gerais. Evite anexar textos, citar conteúdo restrito ou registrar dados identificáveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "dunlosky-apoio-leitura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar como um resumo próprio condensa ideias de passagens identificadas.",
+        "completion": "Distinguir unidades selecionadas do próprio resumo, referência e informação ausente.",
+        "limitation": "A correspondência é descrita pela pessoa sob as condições dadas. A atividade não estima retenção, habilidade geral de resumo ou originalidade.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre como um resumo próprio se relaciona a passagens de referência, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs25-resumo-referencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs25-resumo-referencia, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual material e porção do resumo você escolheu? Indique se produziu o resumo e quando consultou a referência.",
+              "observable": "Material, unidade e ordem de consulta"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ideia seu resumo manteve e a qual passagem geral ela corresponde? Descreva com palavras próprias.",
+              "observable": "Unidade sintetizada e passagem de referência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que conteúdo condensou, deixou de fora ou não conseguiu conferir? Diferencie sua avaliação de uma correspondência diretamente observada. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Condensação, omissão e limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_interesse_antes_de_criar",
+      "title": "Relatar o interesse pela própria tarefa antes de iniciá-la",
+      "instruction": "Escolha uma pequena tarefa criativa cotidiana e voluntária, como elaborar um esboço próprio. Pode registrar uma ocasião já lembrada, indicando a diferença.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "amabile-componentes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o aspecto da tarefa que despertou interesse antes de sua execução.",
+        "completion": "Distinguir interesse pela atividade, motivo externo e eventual execução ou ausência.",
+        "limitation": "Interesse declarado pela própria tarefa pode coexistir com outros motivos e não estabelece desempenho, criatividade ou execução.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre o interesse declarado pela própria tarefa antes de sua execução, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs46-interesse-declarado-pela-tarefa-antes-da-execucao, revisão 1. Fonte amabile-criatividade-componentes-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa considera ou considerou? A anotação foi feita antes de começar, registrada durante ou reconstruída depois?",
+              "observable": "Tarefa e procedência temporal"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que aspecto da atividade em si interessava a você, se algum? Indique interesses concorrentes, razão externa ou ausência de interesse.",
+              "observable": "Interesse pela tarefa e motivos coexistentes"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A tarefa chegou a ocorrer ou ficou em aberto? Distinga o interesse relatado de uma consequência observada. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Execução, não execução e desfecho"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "identificar_recurso_de_dominio_realmente_usado",
+      "title": "Identificar um recurso usado em produção própria",
+      "instruction": "Use produção própria de baixo risco que possa descrever sem anexos. Evite material confidencial, objetos identificáveis e conteúdo de terceiros.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "amabile-componentes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar recurso de domínio efetivamente utilizado e a etapa ou propriedade em que foi utilizado.",
+        "completion": "Separar recurso disponível, recurso efetivamente usado e evidência descrita do uso.",
+        "limitation": "Mencionar familiaridade ou um recurso disponível não demonstra uso, perícia ou contribuição causal ao resultado.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um recurso usado em produção própria e a etapa em que foi usado, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs36-recurso-dominio-usado-em-producao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs36-recurso-dominio-usado-em-producao, revisão 1. Fonte amabile-criatividade-componentes-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que produção própria escolheu e em que etapa trabalhou? Cite o recurso específico em termos gerais.",
+              "observable": "Produção, etapa e recurso"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O recurso foi apenas previsto ou você chegou a usá-lo? Descreva a parte da sua produção em que o uso pode ser situado.",
+              "observable": "Uso efetivo e localização no processo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou indeterminado sobre o uso ou o efeito? Evite atribuir ao recurso uma melhora que você não pôde observar. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Incerteza e efeito não estabelecido"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_oportunidade_contextual_para_explorar",
+      "title": "Relatar uma oportunidade de explorar alternativa em tarefa criativa",
+      "instruction": "Escolha uma tarefa criativa simples e indique a condição geral de trabalho, como margem para propor outra alternativa ou devolutiva disponível. Evite identificar pessoas ou reproduzir mensagens.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "amabile-componentes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma condição social que ofereceu ou limitou exploração de alternativas.",
+        "completion": "Distinguir oferta ou indisponibilidade, uso efetivo e efeito percebido.",
+        "limitation": "A disponibilidade, seu uso e o resultado são informações distintas que podem compartilhar origem. O relato não atribui efeito causal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre uma condição de exploração disponível ou ausente em tarefa criativa, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs36-condicao-exploracao-em-contexto-criativo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs36-condicao-exploracao-em-contexto-criativo, revisão 1. Fonte amabile-criatividade-componentes-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tarefa e janela surgiu ou faltou margem para explorar outra possibilidade? Descreva só o necessário.",
+              "observable": "Tarefa, janela e condição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição estava disponível e você a chegou a usar? Separe oferta, uso e informação insuficiente.",
+              "observable": "Disponibilidade e uso"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve algum efeito que você percebeu? Descreva-o como percepção, preserve alternativa plausível e omita dados de terceiros. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Desfecho percebido e limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_esforco_da_propria_atividade_de_estudo",
+      "title": "Relatar o esforço percebido da própria atividade de estudo",
+      "instruction": "Escolha tarefa de estudo voluntária e curta. Foque no esforço que a própria atividade pareceu exigir, separando trabalho paralelo ou exigências externas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "flake-custo-atividade-educacional",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar esforço ou tempo atribuído à própria atividade antes e depois de sua execução.",
+        "completion": "Distinguir percepção anterior, avaliação posterior, duração disponível e demandas externas.",
+        "limitation": "Esforço percebido, duração e exigências externas podem coexistir. A descrição não estima capacidade ou custo por comparação normativa.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre o esforço percebido da própria atividade de estudo escolhida, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs43-esforco-atribuido-ao-estudo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs43-esforco-atribuido-ao-estudo, revisão 1. Fonte flake-custo-dissertacao-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual atividade escolheu e quanto esforço imaginou que ela própria exigiria? Diga se anotou o que esperava antes.",
+              "observable": "Atividade e esforço esperado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se realizou a atividade, que esforço atribui a ela e que duração conseguiu registrar? Separe uma eventual demanda externa.",
+              "observable": "Esforço posterior, duração e demanda externa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Onde a comparação ficou incerta ou faltou registro? Distinga medição de duração, estimativa e lembrança. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Procedência e ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_experiencia_avaliada_como_custo_de_estudo",
+      "title": "Relatar uma experiência que pesou como custo no estudo",
+      "instruction": "Escolha atividade leve de estudo e descreva em termos gerais, se quiser, um aspecto da experiência que você considerou um custo. Evite condições de saúde ou informações sensíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "flake-custo-atividade-educacional",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir experiência psicológica ou emocional que a pessoa considera um custo de esforço, duração e valor da tarefa.",
+        "completion": "Registrar ocasião, experiência avaliada, coexistência com interesse e informação indisponível.",
+        "limitation": "Uma experiência desagradável, um esforço alto e um custo percebido não são a mesma informação. O relato não indica condição clínica ou relação causal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um aspecto da experiência que você avalia como custo de uma atividade de estudo, com sua procedência. Posso omitir informação, interromper ou excluir.",
+        "atlas_node": "hirs43-experiencia-avaliada-como-custo-de-estudo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs43-experiencia-avaliada-como-custo-de-estudo, revisão 1. Fonte flake-custo-dissertacao-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em qual atividade e janela percebeu a experiência que deseja registrar? Pode registrar que não houve ou não sabe.",
+              "observable": "Atividade, janela e eventual experiência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que, se algo, pesou como custo para você? Diferencie isso de levar tempo ou exigir esforço e da existência de outra atividade concorrente.",
+              "observable": "Experiência avaliada como custo e outros fatores"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O custo coexistiu com interesse, prazer ou importância? A informação pode ser indeterminada ou omitida. Declare o momento da anotação e origem comum quando pertinente. Pode escrever “sem informação”, “não se aplica” ou “prefiro não responder”.",
+              "observable": "Coexistência e incerteza"
+            }
+          ]
         }
       }
     }

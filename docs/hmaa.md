@@ -525,3 +525,16 @@ uma âncora compatível, uma execução atual pode iniciar nova linha de base.
 Com uma âncora vigente, a pessoa pode colher um novo registro após o
 intervalo, quando houver condição de comparar datas e contexto. Esse
 critério se limita à compatibilidade operacional de uma série descritiva.
+
+O HMAA 1.23.0 acrescenta oito roteiros descritivos em Essential, Standard
+e Advanced. Três situam uma pergunta explicativa, a releitura de um
+trecho e a conferência de um resumo com sua referência. Três distinguem
+interesse pela tarefa criativa, uso de um recurso do domínio e
+disponibilidade de uma oportunidade de exploração. Os dois roteiros de
+estudo restantes separam esforço percebido e experiência avaliada como
+custo. Cada roteiro guarda sua atividade, edição, consentimento e
+indicador. As perguntas aparecem juntas e a ordem da anotação é
+declarada. O participante pode registrar ausência, informação
+indisponível ou recusa em uma resposta. Os registros podem compartilhar
+uma origem e descrevem episódios, recursos e percepções situados.
+[Dunlosky et al. (2013)](https://doi.org/10.1177/1529100612453266) · [Amabile (2012)](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf) · [Flake (2012)](https://commons.lib.jmu.edu/master201019/208/)
