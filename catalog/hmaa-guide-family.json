@@ -3477,6 +3477,474 @@
           "observable": "Coexistência e incerteza"
         }
       ]
+    },
+    {
+      "id": "comparar_disputa_de_horario_ficticia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar uma disputa por horário entre equipes fictícias",
+      "scope": "fiske-antecedentes-relacionais-percebidos",
+      "characteristic": {
+        "id": "fiske-competicao-intergrupal-percebida",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs56-competicao-atribuida-entre-equipes-ficticias",
+        "version": 1
+      },
+      "source": "fiske-conteudo-estereotipos-2002",
+      "method": "reflexao",
+      "instruction": "Imagine duas equipes temporárias, A e B, com a mesma tarefa e igual desempenho conhecido. Cada uma precisa de um horário. Compare quatro situações: existe um horário ou existem dois horários equivalentes, e em cada caso a regra de rodízio dá prioridade de escolha à equipe A ou à B. Comece pela situação que escolher e anote a ordem. Use apenas as equipes inventadas.",
+      "purpose": "Identificar competição percebida nas quatro situações, separada da regra de prioridade e das intenções atribuídas.",
+      "completion": "Registrar por situação a disputa descrita, a interpretação, a ordem e eventual insuficiência, em um só registro.",
+      "limitation": "A prioridade de escolha e a disponibilidade de horários são fatos do enunciado. Intenção, competição percebida e generalização sobre grupos dependem de interpretação. A série de cenários tem origem comum.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha interpretação de uma disputa entre equipes fictícias, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ordem usou? Registre para cada situação quantos horários existem e quem tem prioridade.",
+          "observable": "Ordem declarada e duas condições"
+        },
+        {
+          "prompt": "Imediatamente após ler cada situação, houve disputa percebida? Descreva o indício e se ele se refere ao horário ou a uma eventual intenção que você atribuiu.",
+          "observable": "Disputa percebida, indício e eventual atribuição"
+        },
+        {
+          "prompt": "Em quais situações a conclusão fica em aberto? Declare se leu todas antes de responder. Registros do mesmo cenário têm origem comum. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Insuficiência, modo de leitura e dependência"
+        }
+      ]
+    },
+    {
+      "id": "justificar_afabilidade_em_troca_ficticia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "title": "Justificar uma impressão de afabilidade em uma troca fictícia",
+      "scope": "abele-facetas-agencia-comunhao",
+      "characteristic": {
+        "id": "abele-comunhao-afabilidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+        "version": 1
+      },
+      "source": "abele-agencia-comunhao-facetas-2016",
+      "method": "reflexao",
+      "instruction": "Leia uma única troca inventada. Durante um trabalho em dupla, uma pessoa abre espaço para a outra completar uma ideia e depois desvia a conversa para um tópico próprio. Descreva como a interação lhe pareceu antes de examinar outro exemplo.",
+      "purpose": "Distinguir a impressão de acolhimento produzida por uma troca dos atos descritos e da regra de convivência que a pessoa esperaria.",
+      "completion": "Registrar ato do cenário, impressão, justificativa ou ambiguidade e eventual critério de convivência separado.",
+      "limitation": "A impressão descreve a leitura de uma interação curta. A cortesia percebida pode depender da ordem e do que se entende por acolhimento.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha impressão de afabilidade em uma troca fictícia, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais foram os atos mencionados na troca? Retome só o que aparece na cena.",
+          "observable": "Atos descritos"
+        },
+        {
+          "prompt": "Que impressão de acolhimento ou distanciamento você teve logo após a leitura, se alguma? Que parte a sustenta?",
+          "observable": "Atribuição e base textual"
+        },
+        {
+          "prompt": "As duas ações apontam no mesmo sentido? Há uma regra esperada que você usou ao interpretar? Separe-a da impressão. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Ambiguidade e expectativa normativa"
+        }
+      ]
+    },
+    {
+      "id": "registrar_semelhancas_e_contraste_em_grupo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_grupo_centralidade",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever uma semelhança e uma diferença percebidas em uma atividade coletiva",
+      "scope": "identificacao-grupal",
+      "characteristic": {
+        "id": "grupo-homogeneidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs56-semelhancas-e-diferencas-percebidas-em-grupo",
+        "version": 1
+      },
+      "source": "leach-identificacao-2008",
+      "method": "reflexao",
+      "instruction": "Escolha uma ocasião delimitada de uma atividade coletiva cotidiana. Use descrições genéricas, sem nomes, falas, grupos reconhecíveis ou categorias sensíveis. Indique se sua anotação é imediata ou retrospectiva.",
+      "purpose": "Registrar semelhança percebida entre participantes na ocasião e o contraste que limita a impressão.",
+      "completion": "Registrar ação coletiva genérica, dimensão de comparação, semelhança, exceção percebida ou informação insuficiente.",
+      "limitation": "O relato descreve a percepção da pessoa em uma ocasião. A presença ou ausência de um exemplo depende do que observou e recorda.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas percepções de semelhança e diferença numa atividade coletiva, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade genérica ocorreu e a anotação é imediata ou posterior?",
+          "observable": "Ocasião e janela"
+        },
+        {
+          "prompt": "Em que aspecto diretamente ligado à atividade você percebeu participantes fazendo algo semelhante, se percebeu?",
+          "observable": "Dimensão e semelhança percebida"
+        },
+        {
+          "prompt": "Houve alguma diferença ou caso que limite a sua impressão? Distinga ausência percebida, falta de observação e omissão. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Contraste e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_satisfacao_pertencer_e_atividade",
+      "edition": "1.0.0",
+      "template": {
+        "id": "descrever_agrado_e_ativacao",
+        "edition": "1.0.0"
+      },
+      "title": "Distinguir satisfação por pertencer de satisfação com a atividade",
+      "scope": "identificacao-grupal",
+      "characteristic": {
+        "id": "grupo-satisfacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs34-pertenca-satisfacao-ocasiao",
+        "version": 1
+      },
+      "source": "leach-identificacao-2008",
+      "method": "reflexao",
+      "instruction": "Escolha uma ocasião leve que envolveu fazer parte de um grupo. Descreva sem nomes, falas ou detalhes que permitam reconhecer pessoas e grupos.",
+      "purpose": "Distinguir avaliação de fazer parte do grupo da avaliação do que se fez na ocasião.",
+      "completion": "Guardar a ocasião, o objeto da avaliação, a razão própria, coexistência ou indeterminação.",
+      "limitation": "A satisfação de pertencer é uma interpretação situada do próprio motivo. Atividade, acolhimento e vínculo podem ter origem no mesmo episódio.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha satisfação ou insatisfação com a experiência de pertencer numa ocasião, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de ocasião foi, e em que momento registrou o que percebeu?",
+          "observable": "Ocasião e janela"
+        },
+        {
+          "prompt": "O que agradou ou desagradou por fazer parte daquele grupo, se algo? O que dizia respeito à atividade em si?",
+          "observable": "Pertença e atividade descritas separadamente"
+        },
+        {
+          "prompt": "Você consegue distinguir as razões? Indique quando coexistem ou quando o objeto da avaliação ficou em aberto. Declare origem comum se reutilizar a ocasião. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Razão declarada, coexistência ou indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "examinar_correspondencia_autodescricoes",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "title": "Examinar duas autodescrições em contextos comparáveis",
+      "scope": "campbell-clareza-autoconceito",
+      "characteristic": {
+        "id": "campbell-autoconceito-consistencia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs41-consistencia-crenca-contexto",
+        "version": 1
+      },
+      "source": "campbell-clareza-autoconceito-1996",
+      "method": "reflexao",
+      "instruction": "Escolha um aspecto cotidiano e de baixa exposição. Escreva duas formulações próprias sobre o mesmo aspecto em situações comparáveis de uma ocasião delimitada. Evite detalhes sensíveis.",
+      "purpose": "Verificar se a pessoa descreve as duas formulações como compatíveis, dependentes do contexto ou ambíguas.",
+      "completion": "Registrar o aspecto, as condições de cada formulação e a razão para tratá-las como compatíveis, diferentes ou indeterminadas.",
+      "limitation": "A comparação depende dos sentidos das formulações e dos contextos declarados. O registro produz uma descrição local de compatibilidade.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre duas autodescrições de baixo risco e minha avaliação de compatibilidade, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual aspecto cotidiano manteve em comum? Quais foram as duas situações comparáveis?",
+          "observable": "Aspecto e condições comparadas"
+        },
+        {
+          "prompt": "Quais foram as duas formulações próprias? Indique se usou palavras diferentes com o mesmo sentido.",
+          "observable": "Duas formulações e sentido"
+        },
+        {
+          "prompt": "Você as considera compatíveis? Distinga uma diferença esperada pela situação de uma formulação indeterminada. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Compatibilidade, contexto ou insuficiência"
+        }
+      ]
+    },
+    {
+      "id": "relatar_reexame_compromisso_existente",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever o reexame de um compromisso já assumido",
+      "scope": "luyckx-formacao-identitaria-2006",
+      "characteristic": {
+        "id": "luyckx-exploracao-profundidade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs41-exame-compromisso-assumido",
+        "version": 1
+      },
+      "source": "luyckx-exploracao-compromisso-2006",
+      "method": "reflexao",
+      "instruction": "Escolha um compromisso pessoal cotidiano já assumido e uma ocasião em que você voltou a examiná-lo. Use termos gerais, sem nomes, falas de terceiros ou detalhes sobre situações sensíveis.",
+      "purpose": "Distinguir o que foi reexaminado após assumir um compromisso das opções que surgiram antes de decidir.",
+      "completion": "Registrar compromisso em termos gerais, ocasião de reexame, critério ou informação considerada e desfecho conhecido ou em aberto.",
+      "limitation": "Um reexame relatado depende de ocasião e recordação. Mudança de decisão, ruminação e maturidade exigem informação adicional.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre meu reexame de um compromisso pessoal já assumido, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de compromisso já existia? Identifique o momento de revisão em relação à escolha.",
+          "observable": "Compromisso prévio e ordem declarada"
+        },
+        {
+          "prompt": "O que voltou a examinar nessa ocasião e com base em que tipo de informação?",
+          "observable": "Aspecto do reexame e procedência"
+        },
+        {
+          "prompt": "O que ficou em aberto? Separe revisão, mudança efetiva e eventual falta de informação sobre o que ocorreu depois. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Revisão, mudança ou insuficiência"
+        }
+      ]
+    },
+    {
+      "id": "registrar_ajuste_cotidiano_realizado",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um ajuste feito em uma condição cotidiana",
+      "scope": "ryff-bem-estar-eudaimonico",
+      "characteristic": {
+        "id": "ryff-gestao-circunstancias",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs36-ajuste-condicao-cotidiana-executado",
+        "version": 1
+      },
+      "source": "ryff-bem-estar-revisao-2014",
+      "method": "observacao",
+      "instruction": "Escolha uma pequena mudança em um recurso ou numa rotina própria e indique se foi feita, apenas planejada ou sequer tentada. Se não houver exemplo aplicável, registre essa condição. Use somente informação de baixa exposição.",
+      "purpose": "Distinguir condição inicial, ajuste efetivamente realizado e efeito percebido em uma janela delimitada.",
+      "completion": "Guardar condição, plano, ação ou sua ausência, janela, consequência percebida e informações desconhecidas.",
+      "limitation": "O registro descreve o relato de um ajuste específico. O resultado percebido pode ter outros fatores e não mede controle geral do ambiente.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um ajuste que planejei ou fiz em uma condição cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a condição inicial e em qual intervalo pôde observar o que ocorreu?",
+          "observable": "Condição e janela"
+        },
+        {
+          "prompt": "O que planejou mudar e o que de fato fez, se algo? Descreva a mudança na condição em vez de só um passo futuro.",
+          "observable": "Plano, ajuste realizado ou ausência"
+        },
+        {
+          "prompt": "Qual foi o resultado percebido nesse intervalo? Separe o que observou da explicação que imagina para ele. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Resultado percebido, atribuição e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "relatar_imagem_cotidiana_desejada",
+      "edition": "1.0.0",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever a imagem que preferia transmitir numa interação",
+      "scope": "sapa-fatores-estreitos",
+      "characteristic": {
+        "id": "sapa-preferencia-por-imagem-comum",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs52-imagem-comum-preferida-em-ocasiao",
+        "version": 1
+      },
+      "source": "condon-sapa-spi-preprint-v1",
+      "method": "reflexao",
+      "instruction": "Escolha uma interação cotidiana de baixa exposição. Registre o que desejava comunicar sobre si antes ou em recordação marcada como posterior. Use apenas sua perspectiva e nenhum dado de terceiros.",
+      "purpose": "Situar uma preferência de apresentação própria, com exemplo e justificativa declarada.",
+      "completion": "Separar imagem desejada, motivo, momento e eventual ausência de preferência, sem incluir reação alheia.",
+      "limitation": "A resposta descreve a imagem desejada naquele contexto. A pessoa pode querer uma apresentação diferente em outras ocasiões.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a imagem que desejei transmitir em uma interação cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "De que tipo de interação se tratou? A preferência foi anotada antes ou recuperada depois?",
+          "observable": "Interação e momento da declaração"
+        },
+        {
+          "prompt": "Como preferia ser percebido: como uma pessoa comum, de outro modo, ou sem uma preferência definida? Diga em suas palavras.",
+          "observable": "Imagem desejada ou ausência de preferência"
+        },
+        {
+          "prompt": "Que razão você atribui a essa preferência, se consegue indicar uma? Preserve a distinção entre imagem e motivo. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Justificativa declarada e ressalva"
+        }
+      ]
+    },
+    {
+      "id": "produzir_associacoes_ao_conceito_cesto",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "title": "Produzir associações a partir da palavra cesto",
+      "scope": "chc21-glr-recuperar",
+      "characteristic": {
+        "id": "chc21-glr-recuperar-fa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs54-associacoes-distintas-para-conceito",
+        "version": 1
+      },
+      "source": "mcgrew-chc-codebook-2014",
+      "method": "observacao",
+      "instruction": "Use a mesma palavra, cesto, sem consultar materiais. Se puder, marque um minuto com seu relógio e escreva as associações que vierem à mente durante esse intervalo. Justifique depois. Registre a duração declarada e se a lista foi editada após o intervalo. A atividade é escrita e silenciosa.",
+      "purpose": "Documentar associações intencionais sob uma mesma indicação e distinguir repetição, paráfrase e vínculo incerto com a indicação.",
+      "completion": "Preservar o que foi escrito na janela, as relações declaradas, a duração, interrupção, ausência e eventual edição posterior.",
+      "limitation": "A janela e as condições são autodeclaradas. Familiaridade, escrita e estratégia podem influenciar a produção. A lista não estima originalidade nem permite comparar pessoas.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas associações escritas a uma palavra e as relações que percebi, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Você pôde usar o intervalo proposto? Declare a duração, eventual consulta e se o texto foi revisto fora da janela.",
+          "observable": "Duração autoanotada, condição e origem"
+        },
+        {
+          "prompt": "O que escreveu no intervalo? Retome a lista em ordem e, em separado, diga como cada resposta se liga à palavra.",
+          "observable": "Lista na janela e justificativas posteriores"
+        },
+        {
+          "prompt": "Que expressões repetem uma associação ou deixam a ligação em aberto? Indique se nenhuma veio ou se houve interrupção. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Repetição, conexão incerta, inatividade ou interrupção"
+        }
+      ]
+    },
+    {
+      "id": "propor_observacao_para_papel_em_movimento",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_proposta_criterio",
+        "edition": "1.0.0"
+      },
+      "title": "Propor uma observação para investigar o movimento de um papel",
+      "scope": "ocde-criatividade-contextos",
+      "characteristic": {
+        "id": "ocde-criatividade-cientifica",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+        "version": 1
+      },
+      "source": "ocde-pisa-criatividade",
+      "method": "reflexao",
+      "instruction": "Imagine que um papel solto se moveu sobre uma mesa. Na cena, havia uma janela aberta e um ventilador ligado. No cenário fictício, proponha uma observação que ajude a distinguir corrente de ar pela janela de ar produzido pelo ventilador. Não execute a ideia.",
+      "purpose": "Observar como a pessoa elabora uma observação plausível que possa distinguir duas explicações situadas.",
+      "completion": "Registrar proposta autoral, resultados previstos sob cada explicação, possibilidade de combinação e casos que não as distinguem.",
+      "limitation": "A proposta mostra elaboração situada. A atividade não tem gabarito e não demonstra originalidade, validade causal ou desempenho PISA.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha proposta de observação para duas explicações fictícias, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é a questão no cenário, em suas palavras?",
+          "observable": "Questão situada"
+        },
+        {
+          "prompt": "Que observação você faria e o que esperaria sob cada explicação separadamente?",
+          "observable": "Observação proposta e expectativas por explicação"
+        },
+        {
+          "prompt": "Qual resultado seria compatível com as duas explicações ou insuficiente para distingui-las? Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Resultado ambíguo e limite"
+        }
+      ]
+    },
+    {
+      "id": "documentar_conferencia_producao_propria",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_propostas_divergentes",
+        "edition": "1.0.0"
+      },
+      "title": "Documentar o que conferiu numa produção própria",
+      "scope": "hexaco-taxonomia",
+      "characteristic": {
+        "id": "hexaco-faceta-minucia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs42-conferencias-e-revisoes-de-producao",
+        "version": 1
+      },
+      "source": "hexaco-official-facets",
+      "method": "observacao",
+      "instruction": "Escreva um aviso fictício para a sua bancada com uma linha de ação e uma linha que indique em que momento fazê-la. Guarde a primeira versão em termos genéricos antes de conferir essas duas restrições. Exclua material alheio e informações pessoais.",
+      "purpose": "Registrar as verificações que a pessoa fez e distinguir discrepância identificada de mudança efetiva.",
+      "completion": "Guardar versões genéricas, ações de conferir, diferenças encontradas ou ausência e correções realizadas ou não.",
+      "limitation": "O relato se restringe a uma produção e às duas restrições declaradas. A conferência depende da ocasião, da escrita e das instruções.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas conferências durante uma pequena produção de texto próprio, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi sua primeira versão? Se ela não foi preservada, declare isso.",
+          "observable": "Primeira versão ou ausência"
+        },
+        {
+          "prompt": "Quais restrições você conferiu efetivamente? Em qual encontrou diferença, se encontrou?",
+          "observable": "Ações de conferência e diferenças"
+        },
+        {
+          "prompt": "O que mudou, se algo, e o que ficou sem conferência? Distinga conferir sem encontrar diferença de não conferir. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Mudança, conferência sem diferença ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "situar_novidade_citada_como_motivo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "title": "Situar o papel da novidade numa escolha cotidiana",
+      "scope": "schwartz21-refinado",
+      "characteristic": {
+        "id": "schwartz21-estimulacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs34-novidade-motivo-escolha",
+        "version": 1
+      },
+      "source": "schwartz-refinado-2012",
+      "method": "reflexao",
+      "instruction": "Use uma escolha leve entre uma opção familiar e outra menos conhecida. Se já anotou a razão por conta própria antes de abrir o roteiro, consulte o registro. Caso contrário, indique recordação posterior e deixe uma eventual menção livre inicial em aberto.",
+      "purpose": "Distinguir novidade ou desafio como razão declarada de simplesmente ter escolhido a opção menos conhecida.",
+      "completion": "Guardar escolha em termos gerais, alternativa, motivo, origem temporal e distinção entre razão prévia e resposta provocada pela ficha.",
+      "limitation": "O fato de escolher algo novo não revela uma motivação. Uma razão informada após abrir o roteiro pode depender da pergunta e não estima um valor pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um motivo ligado ou não à novidade numa escolha cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais opções havia e qual foi escolhida? Registre se já havia anotação livre antes de ver o roteiro.",
+          "observable": "Opções, escolha e origem do relato"
+        },
+        {
+          "prompt": "Que motivo aparece no registro prévio, em termos gerais? Se a razão foi lembrada agora, marque como retrospectiva e descreva o papel que atribui à novidade ou a outra condição.",
+          "observable": "Motivo, novidade e origem"
+        },
+        {
+          "prompt": "Havia outro motivo ou permanece incerto? Indique o que depende das perguntas exibidas. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+          "observable": "Coexistência de razões, dependência ou lacuna"
+        }
+      ]
     }
   ]
 }

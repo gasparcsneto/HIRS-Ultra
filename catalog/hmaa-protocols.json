@@ -1,5 +1,5 @@
 {
-  "version": "1.24.0",
+  "version": "1.25.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -9400,6 +9400,546 @@
           "reason": "Malhas autorais. O servidor segue as trocas de faixa catalogadas e confere a saída. A chave depende da geometria registrada.",
           "steps": [],
           "experiment": "rastreamento_espacial"
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_disputa_de_horario_ficticia",
+      "title": "Comparar uma disputa por horário entre equipes fictícias",
+      "instruction": "Imagine duas equipes temporárias, A e B, com a mesma tarefa e igual desempenho conhecido. Cada uma precisa de um horário. Compare quatro situações: existe um horário ou existem dois horários equivalentes, e em cada caso a regra de rodízio dá prioridade de escolha à equipe A ou à B. Comece pela situação que escolher e anote a ordem. Use apenas as equipes inventadas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "fiske-antecedentes-relacionais-percebidos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar competição percebida nas quatro situações, separada da regra de prioridade e das intenções atribuídas.",
+        "completion": "Registrar por situação a disputa descrita, a interpretação, a ordem e eventual insuficiência, em um só registro.",
+        "limitation": "A prioridade de escolha e a disponibilidade de horários são fatos do enunciado. Intenção, competição percebida e generalização sobre grupos dependem de interpretação. A série de cenários tem origem comum.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha interpretação de uma disputa entre equipes fictícias, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs56-competicao-atribuida-entre-equipes-ficticias",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs56-competicao-atribuida-entre-equipes-ficticias, revisão 1. Fonte fiske-conteudo-estereotipos-2002. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ordem usou? Registre para cada situação quantos horários existem e quem tem prioridade.",
+              "observable": "Ordem declarada e duas condições"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Imediatamente após ler cada situação, houve disputa percebida? Descreva o indício e se ele se refere ao horário ou a uma eventual intenção que você atribuiu.",
+              "observable": "Disputa percebida, indício e eventual atribuição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em quais situações a conclusão fica em aberto? Declare se leu todas antes de responder. Registros do mesmo cenário têm origem comum. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Insuficiência, modo de leitura e dependência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "justificar_afabilidade_em_troca_ficticia",
+      "title": "Justificar uma impressão de afabilidade em uma troca fictícia",
+      "instruction": "Leia uma única troca inventada. Durante um trabalho em dupla, uma pessoa abre espaço para a outra completar uma ideia e depois desvia a conversa para um tópico próprio. Descreva como a interação lhe pareceu antes de examinar outro exemplo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "abele-facetas-agencia-comunhao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a impressão de acolhimento produzida por uma troca dos atos descritos e da regra de convivência que a pessoa esperaria.",
+        "completion": "Registrar ato do cenário, impressão, justificativa ou ambiguidade e eventual critério de convivência separado.",
+        "limitation": "A impressão descreve a leitura de uma interação curta. A cortesia percebida pode depender da ordem e do que se entende por acolhimento.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha impressão de afabilidade em uma troca fictícia, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs56-afabilidade-atribuida-em-interacao-ficticia, revisão 1. Fonte abele-agencia-comunhao-facetas-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais foram os atos mencionados na troca? Retome só o que aparece na cena.",
+              "observable": "Atos descritos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que impressão de acolhimento ou distanciamento você teve logo após a leitura, se alguma? Que parte a sustenta?",
+              "observable": "Atribuição e base textual"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "As duas ações apontam no mesmo sentido? Há uma regra esperada que você usou ao interpretar? Separe-a da impressão. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Ambiguidade e expectativa normativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_semelhancas_e_contraste_em_grupo",
+      "title": "Descrever uma semelhança e uma diferença percebidas em uma atividade coletiva",
+      "instruction": "Escolha uma ocasião delimitada de uma atividade coletiva cotidiana. Use descrições genéricas, sem nomes, falas, grupos reconhecíveis ou categorias sensíveis. Indique se sua anotação é imediata ou retrospectiva.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "identificacao-grupal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar semelhança percebida entre participantes na ocasião e o contraste que limita a impressão.",
+        "completion": "Registrar ação coletiva genérica, dimensão de comparação, semelhança, exceção percebida ou informação insuficiente.",
+        "limitation": "O relato descreve a percepção da pessoa em uma ocasião. A presença ou ausência de um exemplo depende do que observou e recorda.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas percepções de semelhança e diferença numa atividade coletiva, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs56-semelhancas-e-diferencas-percebidas-em-grupo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_grupo_centralidade, edição 1.0.0. Indicador hirs56-semelhancas-e-diferencas-percebidas-em-grupo, revisão 1. Fonte leach-identificacao-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade genérica ocorreu e a anotação é imediata ou posterior?",
+              "observable": "Ocasião e janela"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em que aspecto diretamente ligado à atividade você percebeu participantes fazendo algo semelhante, se percebeu?",
+              "observable": "Dimensão e semelhança percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve alguma diferença ou caso que limite a sua impressão? Distinga ausência percebida, falta de observação e omissão. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Contraste e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_satisfacao_pertencer_e_atividade",
+      "title": "Distinguir satisfação por pertencer de satisfação com a atividade",
+      "instruction": "Escolha uma ocasião leve que envolveu fazer parte de um grupo. Descreva sem nomes, falas ou detalhes que permitam reconhecer pessoas e grupos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "identificacao-grupal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir avaliação de fazer parte do grupo da avaliação do que se fez na ocasião.",
+        "completion": "Guardar a ocasião, o objeto da avaliação, a razão própria, coexistência ou indeterminação.",
+        "limitation": "A satisfação de pertencer é uma interpretação situada do próprio motivo. Atividade, acolhimento e vínculo podem ter origem no mesmo episódio.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha satisfação ou insatisfação com a experiência de pertencer numa ocasião, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs34-pertenca-satisfacao-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_agrado_e_ativacao, edição 1.0.0. Indicador hirs34-pertenca-satisfacao-ocasiao, revisão 1. Fonte leach-identificacao-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de ocasião foi, e em que momento registrou o que percebeu?",
+              "observable": "Ocasião e janela"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que agradou ou desagradou por fazer parte daquele grupo, se algo? O que dizia respeito à atividade em si?",
+              "observable": "Pertença e atividade descritas separadamente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você consegue distinguir as razões? Indique quando coexistem ou quando o objeto da avaliação ficou em aberto. Declare origem comum se reutilizar a ocasião. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Razão declarada, coexistência ou indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "examinar_correspondencia_autodescricoes",
+      "title": "Examinar duas autodescrições em contextos comparáveis",
+      "instruction": "Escolha um aspecto cotidiano e de baixa exposição. Escreva duas formulações próprias sobre o mesmo aspecto em situações comparáveis de uma ocasião delimitada. Evite detalhes sensíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "campbell-clareza-autoconceito",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Verificar se a pessoa descreve as duas formulações como compatíveis, dependentes do contexto ou ambíguas.",
+        "completion": "Registrar o aspecto, as condições de cada formulação e a razão para tratá-las como compatíveis, diferentes ou indeterminadas.",
+        "limitation": "A comparação depende dos sentidos das formulações e dos contextos declarados. O registro produz uma descrição local de compatibilidade.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre duas autodescrições de baixo risco e minha avaliação de compatibilidade, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs41-consistencia-crenca-contexto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs41-consistencia-crenca-contexto, revisão 1. Fonte campbell-clareza-autoconceito-1996. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual aspecto cotidiano manteve em comum? Quais foram as duas situações comparáveis?",
+              "observable": "Aspecto e condições comparadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais foram as duas formulações próprias? Indique se usou palavras diferentes com o mesmo sentido.",
+              "observable": "Duas formulações e sentido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você as considera compatíveis? Distinga uma diferença esperada pela situação de uma formulação indeterminada. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Compatibilidade, contexto ou insuficiência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "relatar_reexame_compromisso_existente",
+      "title": "Descrever o reexame de um compromisso já assumido",
+      "instruction": "Escolha um compromisso pessoal cotidiano já assumido e uma ocasião em que você voltou a examiná-lo. Use termos gerais, sem nomes, falas de terceiros ou detalhes sobre situações sensíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "luyckx-formacao-identitaria-2006",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o que foi reexaminado após assumir um compromisso das opções que surgiram antes de decidir.",
+        "completion": "Registrar compromisso em termos gerais, ocasião de reexame, critério ou informação considerada e desfecho conhecido ou em aberto.",
+        "limitation": "Um reexame relatado depende de ocasião e recordação. Mudança de decisão, ruminação e maturidade exigem informação adicional.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre meu reexame de um compromisso pessoal já assumido, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs41-exame-compromisso-assumido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs41-exame-compromisso-assumido, revisão 1. Fonte luyckx-exploracao-compromisso-2006. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de compromisso já existia? Identifique o momento de revisão em relação à escolha.",
+              "observable": "Compromisso prévio e ordem declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que voltou a examinar nessa ocasião e com base em que tipo de informação?",
+              "observable": "Aspecto do reexame e procedência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou em aberto? Separe revisão, mudança efetiva e eventual falta de informação sobre o que ocorreu depois. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Revisão, mudança ou insuficiência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_ajuste_cotidiano_realizado",
+      "title": "Registrar um ajuste feito em uma condição cotidiana",
+      "instruction": "Escolha uma pequena mudança em um recurso ou numa rotina própria e indique se foi feita, apenas planejada ou sequer tentada. Se não houver exemplo aplicável, registre essa condição. Use somente informação de baixa exposição.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "ryff-bem-estar-eudaimonico",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir condição inicial, ajuste efetivamente realizado e efeito percebido em uma janela delimitada.",
+        "completion": "Guardar condição, plano, ação ou sua ausência, janela, consequência percebida e informações desconhecidas.",
+        "limitation": "O registro descreve o relato de um ajuste específico. O resultado percebido pode ter outros fatores e não mede controle geral do ambiente.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um ajuste que planejei ou fiz em uma condição cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs36-ajuste-condicao-cotidiana-executado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs36-ajuste-condicao-cotidiana-executado, revisão 1. Fonte ryff-bem-estar-revisao-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a condição inicial e em qual intervalo pôde observar o que ocorreu?",
+              "observable": "Condição e janela"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que planejou mudar e o que de fato fez, se algo? Descreva a mudança na condição em vez de só um passo futuro.",
+              "observable": "Plano, ajuste realizado ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual foi o resultado percebido nesse intervalo? Separe o que observou da explicação que imagina para ele. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Resultado percebido, atribuição e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_imagem_cotidiana_desejada",
+      "title": "Descrever a imagem que preferia transmitir numa interação",
+      "instruction": "Escolha uma interação cotidiana de baixa exposição. Registre o que desejava comunicar sobre si antes ou em recordação marcada como posterior. Use apenas sua perspectiva e nenhum dado de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma preferência de apresentação própria, com exemplo e justificativa declarada.",
+        "completion": "Separar imagem desejada, motivo, momento e eventual ausência de preferência, sem incluir reação alheia.",
+        "limitation": "A resposta descreve a imagem desejada naquele contexto. A pessoa pode querer uma apresentação diferente em outras ocasiões.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre a imagem que desejei transmitir em uma interação cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs52-imagem-comum-preferida-em-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs52-imagem-comum-preferida-em-ocasiao, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "De que tipo de interação se tratou? A preferência foi anotada antes ou recuperada depois?",
+              "observable": "Interação e momento da declaração"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como preferia ser percebido: como uma pessoa comum, de outro modo, ou sem uma preferência definida? Diga em suas palavras.",
+              "observable": "Imagem desejada ou ausência de preferência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que razão você atribui a essa preferência, se consegue indicar uma? Preserve a distinção entre imagem e motivo. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Justificativa declarada e ressalva"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "produzir_associacoes_ao_conceito_cesto",
+      "title": "Produzir associações a partir da palavra cesto",
+      "instruction": "Use a mesma palavra, cesto, sem consultar materiais. Se puder, marque um minuto com seu relógio e escreva as associações que vierem à mente durante esse intervalo. Justifique depois. Registre a duração declarada e se a lista foi editada após o intervalo. A atividade é escrita e silenciosa.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-glr-recuperar",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar associações intencionais sob uma mesma indicação e distinguir repetição, paráfrase e vínculo incerto com a indicação.",
+        "completion": "Preservar o que foi escrito na janela, as relações declaradas, a duração, interrupção, ausência e eventual edição posterior.",
+        "limitation": "A janela e as condições são autodeclaradas. Familiaridade, escrita e estratégia podem influenciar a produção. A lista não estima originalidade nem permite comparar pessoas.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas associações escritas a uma palavra e as relações que percebi, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs54-associacoes-distintas-para-conceito",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs54-associacoes-distintas-para-conceito, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Você pôde usar o intervalo proposto? Declare a duração, eventual consulta e se o texto foi revisto fora da janela.",
+              "observable": "Duração autoanotada, condição e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que escreveu no intervalo? Retome a lista em ordem e, em separado, diga como cada resposta se liga à palavra.",
+              "observable": "Lista na janela e justificativas posteriores"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que expressões repetem uma associação ou deixam a ligação em aberto? Indique se nenhuma veio ou se houve interrupção. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Repetição, conexão incerta, inatividade ou interrupção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "propor_observacao_para_papel_em_movimento",
+      "title": "Propor uma observação para investigar o movimento de um papel",
+      "instruction": "Imagine que um papel solto se moveu sobre uma mesa. Na cena, havia uma janela aberta e um ventilador ligado. No cenário fictício, proponha uma observação que ajude a distinguir corrente de ar pela janela de ar produzido pelo ventilador. Não execute a ideia.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ocde-criatividade-contextos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar como a pessoa elabora uma observação plausível que possa distinguir duas explicações situadas.",
+        "completion": "Registrar proposta autoral, resultados previstos sob cada explicação, possibilidade de combinação e casos que não as distinguem.",
+        "limitation": "A proposta mostra elaboração situada. A atividade não tem gabarito e não demonstra originalidade, validade causal ou desempenho PISA.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minha proposta de observação para duas explicações fictícias, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_proposta_criterio, edição 1.0.0. Indicador hirs48-observacao-proposta-para-diferenciar-explicacoes, revisão 1. Fonte ocde-pisa-criatividade. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é a questão no cenário, em suas palavras?",
+              "observable": "Questão situada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que observação você faria e o que esperaria sob cada explicação separadamente?",
+              "observable": "Observação proposta e expectativas por explicação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual resultado seria compatível com as duas explicações ou insuficiente para distingui-las? Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Resultado ambíguo e limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "documentar_conferencia_producao_propria",
+      "title": "Documentar o que conferiu numa produção própria",
+      "instruction": "Escreva um aviso fictício para a sua bancada com uma linha de ação e uma linha que indique em que momento fazê-la. Guarde a primeira versão em termos genéricos antes de conferir essas duas restrições. Exclua material alheio e informações pessoais.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar as verificações que a pessoa fez e distinguir discrepância identificada de mudança efetiva.",
+        "completion": "Guardar versões genéricas, ações de conferir, diferenças encontradas ou ausência e correções realizadas ou não.",
+        "limitation": "O relato se restringe a uma produção e às duas restrições declaradas. A conferência depende da ocasião, da escrita e das instruções.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre minhas conferências durante uma pequena produção de texto próprio, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs42-conferencias-e-revisoes-de-producao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_propostas_divergentes, edição 1.0.0. Indicador hirs42-conferencias-e-revisoes-de-producao, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi sua primeira versão? Se ela não foi preservada, declare isso.",
+              "observable": "Primeira versão ou ausência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais restrições você conferiu efetivamente? Em qual encontrou diferença, se encontrou?",
+              "observable": "Ações de conferência e diferenças"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que mudou, se algo, e o que ficou sem conferência? Distinga conferir sem encontrar diferença de não conferir. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Mudança, conferência sem diferença ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_novidade_citada_como_motivo",
+      "title": "Situar o papel da novidade numa escolha cotidiana",
+      "instruction": "Use uma escolha leve entre uma opção familiar e outra menos conhecida. Se já anotou a razão por conta própria antes de abrir o roteiro, consulte o registro. Caso contrário, indique recordação posterior e deixe uma eventual menção livre inicial em aberto.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "schwartz21-refinado",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir novidade ou desafio como razão declarada de simplesmente ter escolhido a opção menos conhecida.",
+        "completion": "Guardar escolha em termos gerais, alternativa, motivo, origem temporal e distinção entre razão prévia e resposta provocada pela ficha.",
+        "limitation": "O fato de escolher algo novo não revela uma motivação. Uma razão informada após abrir o roteiro pode depender da pergunta e não estima um valor pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre um motivo ligado ou não à novidade numa escolha cotidiana, com o contexto e a procedência. Posso omitir detalhes, interromper ou excluir.",
+        "atlas_node": "hirs34-novidade-motivo-escolha",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs34-novidade-motivo-escolha, revisão 1. Fonte schwartz-refinado-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais opções havia e qual foi escolhida? Registre se já havia anotação livre antes de ver o roteiro.",
+              "observable": "Opções, escolha e origem do relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que motivo aparece no registro prévio, em termos gerais? Se a razão foi lembrada agora, marque como retrospectiva e descreva o papel que atribui à novidade ou a outra condição.",
+              "observable": "Motivo, novidade e origem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Havia outro motivo ou permanece incerto? Indique o que depende das perguntas exibidas. Informe “sem informação”, “não se aplica” ou “prefiro não responder” quando couber.",
+              "observable": "Coexistência de razões, dependência ou lacuna"
+            }
+          ]
         }
       }
     }

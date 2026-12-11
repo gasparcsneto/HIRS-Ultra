@@ -549,3 +549,15 @@ ordem, cruzamentos da linha consultada e passagens superiores. O relato
 descreve as escolhas naquela apresentação e utiliza tempos do aplicativo.
 Visão, estratégia e condições de apresentação podem influenciar a tarefa.
 [McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.25.0 acrescenta 12 roteiros descritivos de Essential a Advanced.
+Eles situam julgamentos sobre equipes fictícias, afabilidade, semelhanças
+percebidas, satisfação de pertencer, autodescrições e reexame de um
+compromisso. Outros registram ajuste de rotina, imagem desejada,
+associações escritas, uma observação que poderia distinguir duas
+explicações, conferência de um aviso próprio e novidade como motivo
+declarado. As perguntas do roteiro aparecem juntas. Ordem, duração
+quando aplicável e origem são declaradas. No roteiro de associações,
+o relógio é da pessoa. A observação proposta para o papel em movimento
+fica no cenário imaginado. Cada atividade usa consentimento e edição
+próprios e preserva ausência ou recusa declarada.

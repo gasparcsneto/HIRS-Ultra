@@ -663,3 +663,9 @@ indicadores tratam de imagem e reconhecimento como possíveis motivos
 declarados. As fichas descrevem janela, contexto, insuficiência e origem
 comum. A inclusão descreve possibilidades de observação sem ativar
 protocolos ou instrumentos. [Lee e Ashton](https://hexaco.org/scaledescriptions) · [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
+
+O HMAA 1.25.0 liga 12 indicadores vigentes a roteiros em dez
+macrodomínios. Os registros mantêm separadas impressão, observação,
+interpretação e escolha imaginada. O vínculo usa a revisão do
+indicador e a edição do roteiro. Tempo e condições declarados
+acompanham os relatos. [HMAA](hmaa.md)

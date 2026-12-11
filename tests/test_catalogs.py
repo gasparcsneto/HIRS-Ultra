@@ -143,11 +143,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 222)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 184)
+        self.assertEqual(len({row["id"] for row in protocols}), 234)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 196)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 29, 2: 79, 3: 72, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 32, 2: 82, 3: 78, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -224,6 +224,13 @@ class CatalogTest(unittest.TestCase):
             "hirs25-resumo-referencia", "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao",
             "hirs36-recurso-dominio-usado-em-producao", "hirs36-condicao-exploracao-em-contexto-criativo",
             "hirs43-esforco-atribuido-ao-estudo", "hirs43-experiencia-avaliada-como-custo-de-estudo",
+            "hirs56-competicao-atribuida-entre-equipes-ficticias",
+            "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+            "hirs56-semelhancas-e-diferencas-percebidas-em-grupo", "hirs34-pertenca-satisfacao-ocasiao",
+            "hirs41-consistencia-crenca-contexto", "hirs41-exame-compromisso-assumido",
+            "hirs36-ajuste-condicao-cotidiana-executado", "hirs52-imagem-comum-preferida-em-ocasiao",
+            "hirs54-associacoes-distintas-para-conceito", "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+            "hirs42-conferencias-e-revisoes-de-producao", "hirs34-novidade-motivo-escolha",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -313,6 +320,36 @@ class CatalogTest(unittest.TestCase):
                 qualification = execution["steps"][2]["prompt"]
                 for marker in ("origem comum", "sem informação", "não se aplica", "prefiro não responder"):
                     self.assertIn(marker, qualification)
+        context_guides = {
+            "comparar_disputa_de_horario_ficticia": (3, "reflexao"),
+            "justificar_afabilidade_em_troca_ficticia": (2, "reflexao"),
+            "registrar_semelhancas_e_contraste_em_grupo": (3, "reflexao"),
+            "distinguir_satisfacao_pertencer_e_atividade": (1, "reflexao"),
+            "examinar_correspondencia_autodescricoes": (3, "reflexao"),
+            "relatar_reexame_compromisso_existente": (3, "reflexao"),
+            "registrar_ajuste_cotidiano_realizado": (2, "observacao"),
+            "relatar_imagem_cotidiana_desejada": (1, "reflexao"),
+            "produzir_associacoes_ao_conceito_cesto": (2, "observacao"),
+            "propor_observacao_para_papel_em_movimento": (3, "reflexao"),
+            "documentar_conferencia_producao_propria": (3, "observacao"),
+            "situar_novidade_citada_como_motivo": (1, "reflexao"),
+        }
+        focal_questions = set()
+        for id_, (level, method) in context_guides.items():
+            with self.subTest(guide=id_):
+                guide = by_id[id_]
+                self.assertEqual((guide["level"], guide["method"]), (level, method))
+                steps = guide["protocol"]["execution"]["steps"]
+                focal_questions.add(steps[1]["prompt"])
+                for marker in ("sem informação", "não se aplica", "prefiro não responder"):
+                    self.assertIn(marker, steps[2]["prompt"])
+        self.assertEqual(len(focal_questions), len(context_guides))
+        comparison = by_id["comparar_disputa_de_horario_ficticia"]
+        for condition in ("um horário", "dois horários equivalentes", "equipe A ou à B", "anote a ordem"):
+            self.assertIn(condition, comparison["instruction"])
+        self.assertIn("leu todas antes", comparison["protocol"]["execution"]["steps"][2]["prompt"])
+        self.assertIn("com seu relógio", by_id["produzir_associacoes_ao_conceito_cesto"]["instruction"])
+        self.assertIn("Não execute", by_id["propor_observacao_para_papel_em_movimento"]["instruction"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:
