@@ -1,0 +1,225 @@
+{
+  "base_release": "0.68.0",
+  "release": "0.69.0",
+  "nodes": [
+    {
+      "id": "hirs69-relato-de-expressao-facial-propria",
+      "kind": "indicador",
+      "label": "Expressão facial própria relatada em ocasião delimitada",
+      "definition": "Relato opcional de haver feito um movimento facial próprio para tentar comunicar um estado afetivo em situação simples.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Relato da tentativa de produção facial, em categoria simples. Situação autoral neutra ou episódio genérico voluntário. Registrar só ocorrência, ausência ou incerteza. Separar intenção prévia, tentativa relatada e recepção desconhecida. Na ocasião ou logo depois, indicando se foi retrospectivo. Relato indireto da produção. Sem fotos, voz, biometria, mensagem literal, terceiros ou inferência de capacidade, reconhecimento ou sucesso. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-finalidade-de-humor-sobre-si",
+      "kind": "indicador",
+      "label": "Finalidade declarada de humor às próprias custas",
+      "definition": "Relato opcional de usar humor sobre si para divertir outras pessoas ou buscar aceitação em um episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Reconstrução voluntária ou resposta a episódio fictício com finalidade declarada. Registrar categoria de referência a si e finalidade escolhida. Permitir finalidade indeterminada, mista, outra ou não informada. Logo após o episódio ou cenário, marcado como relato retrospectivo quando pertinente. Guardar só categorias. Sem teor da piada, nomes, exemplos sensíveis, conclusão sobre autoestima ou sobre a reação de terceiros. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-cansaco-percebido-em-intervalo",
+      "kind": "indicador",
+      "label": "Cansaço percebido em intervalo delimitado",
+      "definition": "Descrição opcional de presença, ausência percebida ou incerteza sobre cansaço em um intervalo cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Autorrelato pontual de condição percebida e intervalo. Escolher um trecho curto de atividade ou repouso e registrar categoria verbal simples, sem informação de saúde. Ao final do intervalo escolhido, guardando seu recorte. Não estimar interferência, diagnóstico, cronicidade ou nível clínico. Ausência percebida e falta de resposta são distintas. Sem copiar escala PROMIS. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-restricao-de-atividade-associada-a-cansaco",
+      "kind": "indicador",
+      "label": "Restrição cotidiana que a pessoa associa ao cansaço",
+      "definition": "Relato de parte de atividade habitual alterada ou limitada, com associação a cansaço feita pela própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Descrição da ação habitual, da alteração e da atribuição. Escolher ação neutra de um papel cotidiano. Registrar alteração conhecida e separar atribuição ao cansaço, outras explicações ou causa não informada. Após a oportunidade delimitada de realizar a ação. Sem inferir causa, diagnóstico ou severidade clínica. Cansaço presente sem alteração e ausência de oportunidade são condições distintas. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-resposta-preplanejada-a-interferencia",
+      "kind": "indicador",
+      "label": "Resposta preplanejada para uma interferência em ação em curso",
+      "definition": "Par condicional registrado para uma interferência antecipada e uma resposta de proteção a uma ação já iniciada ou planejada para depois de seu início.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Registro prospectivo do par interferência–resposta e da fase da ação. Selecionar ação cotidiana neutra, indicar a interferência esperada durante a realização e escolher uma resposta concreta. Guardar origem comum. Antes da interferência e qualquer execução da resposta escolhida. Premissa de proteção e fase são declaradas. Sem inferir ocorrência da interferência, ação tomada, continuidade ou eficácia. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-consequencia-posterior-como-valor-do-resultado",
+      "kind": "indicador",
+      "label": "Consequência posterior citada como razão do valor de um resultado",
+      "definition": "Razão declarada para valorizar ou desvalorizar um resultado em função de um desfecho posterior separado do próprio resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registro declarativo de resultado, consequência ulterior e avaliação. Caso neutro com dois desfechos em cadeia. Separar valor do primeiro resultado, o que se espera depois e se essa consequência pesa na avaliação. Enquanto considera o resultado, antes de usar a ocorrência posterior como evidência. Uma previsão desacompanhada de avaliação não basta. Não inferir causalidade, intensidade afetiva, categoria pessoal ou efeito confirmado. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-explicacao-sobre-aprender-reelaborada-individualmente",
+      "kind": "indicador",
+      "label": "Reelaboração individual relatada de uma explicação sobre aprender",
+      "definition": "Relato de uma explicação inicial e de uma mudança referida à própria reflexão sobre um episódio de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Reconstrução de uma revisão explicativa de origem declarada. Episódio neutro de estudo. Registrar explicação antes e depois, em categorias ou paráfrase própria mínima. Distinguir experiência, origem e avaliação da tarefa. Logo após reflexão relatada, indicando se a formulação anterior é lembrada ou possui registro datado. A primeira formulação ausente impede concluir mudança. Um relato retrospectivo compartilha origem entre campos e não demonstra formação causal de teoria. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    {
+      "id": "hirs69-explicacao-sobre-aprender-trabalhada-entre-pares",
+      "kind": "indicador",
+      "label": "Explicação sobre aprender trabalhada com pares",
+      "definition": "Relato voluntário de contribuição de uma discussão entre pares para formular ou revisar explicação sobre como se aprende.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Registro retrospectivo da participação própria na elaboração. Discussão neutra com pessoas em papéis de aprendizagem comparáveis. Registrar só se houve elaboração conjunta relatada e a categoria de explicação; nenhuma fala de terceiros. Após a conversa, enquanto a pessoa consegue situar a contribuição. Sem alegar concordância, transmissão de especialista, confirmação independente ou inferência sobre os pares. Cooperação sem explicação compartilhada permanece distinta. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs69-relato-de-expressao-facial-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-producao-expressao-facial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-finalidade-de-humor-sobre-si",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-autodepreciativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-cansaco-percebido-em-intervalo",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-fadiga-cansaco-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-restricao-de-atividade-associada-a-cansaco",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-fadiga-interferencia-no-cotidiano",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-resposta-preplanejada-a-interferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-plano-para-proteger-acao-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-consequencia-posterior-como-valor-do-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-instrumental-do-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-explicacao-sobre-aprender-reelaborada-individualmente",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origem-elaboracao-individual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs69-explicacao-sobre-aprender-trabalhada-entre-pares",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origem-construcao-entre-pares",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "sources": []
+}

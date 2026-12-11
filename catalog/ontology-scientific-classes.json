@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.68.0",
+  "ontology_release": "0.69.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1572,6 +1572,14 @@
     "hirs64-resposta-especifica-citada-como-condicao-regulatoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs64-solucao-e-tempo-em-operacoes-aritmeticas-simples": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs64-tentativa-de-recuperacao-sem-reapresentacao-no-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-cansaco-percebido-em-intervalo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-consequencia-posterior-como-valor-do-resultado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-explicacao-sobre-aprender-reelaborada-individualmente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-explicacao-sobre-aprender-trabalhada-entre-pares": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-finalidade-de-humor-sobre-si": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-relato-de-expressao-facial-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-resposta-preplanejada-a-interferencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs69-restricao-de-atividade-associada-a-cansaco": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hj-ancoragem": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-disponibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hj-representatividade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},

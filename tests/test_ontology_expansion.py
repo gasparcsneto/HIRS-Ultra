@@ -938,6 +938,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1311,6 +1312,50 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[item], {group})
                 self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_contextual_observations_add_only_eight_direct_links(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-local-operational-diversity-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        added = {node["id"] for node in batch["nodes"]}
+        self.assertEqual(len(added), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
+        old, _, old_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual(set(active) - set(old), added)
+        self.assertEqual({key: active[key] for key in old}, old)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        targets, scopes, sources = set(), set(), set()
+        for edge in batch["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            targets.add(target)
+            scopes.update(containing_macros(indicator, macros, parents))
+            sources.update(edge["source_ids"])
+            self.assertIn(indicator, added)
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], old[target]["version"])
+            self.assertEqual(active[indicator]["status"], "candidato")
+            self.assertEqual(active[indicator]["source_ids"], edge["source_ids"])
+            self.assertFalse(old_links.get(target))
+            self.assertEqual(links[target], {indicator: set(edge["source_ids"])})
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+            self.assertIn("recusa", guide["limitation"])
+        self.assertEqual(len(targets), 8)
+        self.assertEqual(scopes, {"macro-05", "macro-06", "macro-09", "macro-14", "macro-25", "macro-45"})
+        self.assertEqual(sources, {"gollwitzer-intencoes-implementacao-1999", "martin-usos-humor-2003",
+                                   "nimh-rdoc-definitions", "pekrun-controle-valor-2024",
+                                   "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995"})
+        self.assertEqual({target for target in set(links) | set(old_links) if links.get(target) != old_links.get(target)},
+                         targets)
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

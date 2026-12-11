@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.68.0",
+  "ontology_release": "0.69.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3709,6 +3709,54 @@
       "context": "Episódio fictício ou voluntário genérico de escuta ou devolutiva. Evitar nomes, falas, relação íntima e detalhes sensíveis. Distinguir interação oferecida e resposta do tipo esperado",
       "window": "Do momento de formular a expectativa até registrar resposta ou lacuna, antes de inferir efeito",
       "limitation": "A condição declarada é hipótese da pessoa. Resposta ausente, diferente e suficiente são registros distintos. Não inferir dependência causal nem associar dois campos do mesmo relato como confirmação independente. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    "hirs69-relato-de-expressao-facial-propria": {
+      "method": "Relato da tentativa de produção facial, em categoria simples",
+      "context": "Situação autoral neutra ou episódio genérico voluntário. Registrar só ocorrência, ausência ou incerteza. Separar intenção prévia, tentativa relatada e recepção desconhecida.",
+      "window": "Na ocasião ou logo depois, indicando se foi retrospectivo",
+      "limitation": "Relato indireto da produção. Sem fotos, voz, biometria, mensagem literal, terceiros ou inferência de capacidade, reconhecimento ou sucesso. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-finalidade-de-humor-sobre-si": {
+      "method": "Reconstrução voluntária ou resposta a episódio fictício com finalidade declarada",
+      "context": "Registrar categoria de referência a si e finalidade escolhida. Permitir finalidade indeterminada, mista, outra ou não informada.",
+      "window": "Logo após o episódio ou cenário, marcado como relato retrospectivo quando pertinente",
+      "limitation": "Guardar só categorias. Sem teor da piada, nomes, exemplos sensíveis, conclusão sobre autoestima ou sobre a reação de terceiros. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-cansaco-percebido-em-intervalo": {
+      "method": "Autorrelato pontual de condição percebida e intervalo",
+      "context": "Escolher um trecho curto de atividade ou repouso e registrar categoria verbal simples, sem informação de saúde.",
+      "window": "Ao final do intervalo escolhido, guardando seu recorte",
+      "limitation": "Não estimar interferência, diagnóstico, cronicidade ou nível clínico. Ausência percebida e falta de resposta são distintas. Sem copiar escala PROMIS. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-restricao-de-atividade-associada-a-cansaco": {
+      "method": "Descrição da ação habitual, da alteração e da atribuição",
+      "context": "Escolher ação neutra de um papel cotidiano. Registrar alteração conhecida e separar atribuição ao cansaço, outras explicações ou causa não informada.",
+      "window": "Após a oportunidade delimitada de realizar a ação",
+      "limitation": "Sem inferir causa, diagnóstico ou severidade clínica. Cansaço presente sem alteração e ausência de oportunidade são condições distintas. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-resposta-preplanejada-a-interferencia": {
+      "method": "Registro prospectivo do par interferência–resposta e da fase da ação",
+      "context": "Selecionar ação cotidiana neutra, indicar a interferência esperada durante a realização e escolher uma resposta concreta. Guardar origem comum.",
+      "window": "Antes da interferência e qualquer execução da resposta escolhida",
+      "limitation": "Premissa de proteção e fase são declaradas. Sem inferir ocorrência da interferência, ação tomada, continuidade ou eficácia. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-consequencia-posterior-como-valor-do-resultado": {
+      "method": "Registro declarativo de resultado, consequência ulterior e avaliação",
+      "context": "Caso neutro com dois desfechos em cadeia. Separar valor do primeiro resultado, o que se espera depois e se essa consequência pesa na avaliação.",
+      "window": "Enquanto considera o resultado, antes de usar a ocorrência posterior como evidência",
+      "limitation": "Uma previsão desacompanhada de avaliação não basta. Não inferir causalidade, intensidade afetiva, categoria pessoal ou efeito confirmado. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-explicacao-sobre-aprender-reelaborada-individualmente": {
+      "method": "Reconstrução de uma revisão explicativa de origem declarada",
+      "context": "Episódio neutro de estudo. Registrar explicação antes e depois, em categorias ou paráfrase própria mínima. Distinguir experiência, origem e avaliação da tarefa.",
+      "window": "Logo após reflexão relatada, indicando se a formulação anterior é lembrada ou possui registro datado",
+      "limitation": "A primeira formulação ausente impede concluir mudança. Um relato retrospectivo compartilha origem entre campos e não demonstra formação causal de teoria. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
+    },
+    "hirs69-explicacao-sobre-aprender-trabalhada-entre-pares": {
+      "method": "Registro retrospectivo da participação própria na elaboração",
+      "context": "Discussão neutra com pessoas em papéis de aprendizagem comparáveis. Registrar só se houve elaboração conjunta relatada e a categoria de explicação; nenhuma fala de terceiros.",
+      "window": "Após a conversa, enquanto a pessoa consegue situar a contribuição",
+      "limitation": "Sem alegar concordância, transmissão de especialista, confirmação independente ou inferência sobre os pares. Cooperação sem explicação compartilhada permanece distinta. Se os campos vierem da mesma ocasião, relato ou tarefa, registrar origem comum. Preservar falta de observação, recusa e indeterminação."
     }
   }
 }

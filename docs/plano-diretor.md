@@ -845,3 +845,16 @@ preservar uma ação em andamento. Prever o obstáculo deixa em aberto
 a resposta escolhida. A função do plano e sua execução são registros
 distintos. O lote acrescenta uma classificação candidata das funções.
 [Gollwitzer, 1999, pp. 494–495](https://doi.org/10.1037/0003-066X.54.7.493)
+
+O Atlas 0.69.0 dá vínculos diretos de observação a oito alvos em seis
+macrodomínios. As fichas separam o relato de expressão facial da
+recepção, a finalidade do humor sobre si de uma piada genérica, e
+o cansaço da restrição que a pessoa atribui a ele. Também descrevem
+a resposta prevista a uma interferência, a consequência posterior
+que dá valor a um resultado e a elaboração de explicações sobre
+aprender em reflexão individual ou com pares.
+
+As fichas usam observações facultativas, janelas e critérios de
+ausência ou recusa. A origem comum fica registrada quando os campos
+vêm do mesmo relato ou ocasião. Os oito vínculos ampliam a cobertura
+operacional candidata. [Lote, definições e fontes do Atlas](../catalog/ontology-local-operational-diversity-batch.json)
