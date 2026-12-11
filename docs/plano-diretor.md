@@ -919,3 +919,17 @@ vínculo é outro alvo. Cooperação com outras pessoas pode ocorrer sem
 vínculo seletivo, e a interrupção pode suscitar respostas diferentes.
 A curadoria preserva os vínculos operacionais vigentes.
 [RDoC, Affiliation and Attachment](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O Atlas 0.74.0 acrescenta dois agrupamentos e sete facetas candidatas.
+No controle cognitivo, distingue escolher a meta, atualizá-la,
+representá-la e mantê-la durante a ação. Dizer qual
+meta já estava em vigor deixa em aberto se houve seleção naquele
+momento. As quatro operações são distinções conceituais de um
+subconstruto do RDoC. [NIMH, Cognitive Control](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+Na orientação funcional, o recorte do código b114 distingue as
+referências de tempo, lugar e pessoa. A atenção orientada a um
+estímulo ou a lembrança de um fato, isoladamente, deixa em aberto
+como a pessoa se situa nesse contexto. As referências permanecem
+descrições candidatas, sem qualificadores clínicos.
+[OMS, ICF Checklist, b114](https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf)

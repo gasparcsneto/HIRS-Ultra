@@ -943,6 +943,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1517,6 +1518,44 @@ class OntologyExpansionTest(unittest.TestCase):
             source = "nimh-rdoc-definitions" if parent == attachment else "pekrun-controle-valor-2024"
             self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
                               active[item]["source_ids"]), ("faceta", 1, "candidato", [source]))
+
+    def test_goal_operations_and_orientation_references_remain_conceptually_distinct(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-goal-control-orientation-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 9)
+        self.assertEqual(len(batch["relations"]), 9)
+        goal = "rdoc-operacoes-de-controle-da-meta"
+        orientation = "cif-recortes-orientacao-b114"
+        processes = {"rdoc-selecao-de-meta-em-curso", "rdoc-atualizacao-da-meta-em-curso",
+                     "rdoc-representacao-da-meta-em-curso", "rdoc-manutencao-da-meta-em-curso"}
+        references = {"cif-orientacao-referencia-temporal", "cif-orientacao-referencia-de-lugar",
+                      "cif-orientacao-referencia-de-pessoas"}
+        self.assertEqual(classes.overrides(sheet), {
+            goal: (1, "agrupamento"), orientation: (1, "agrupamento"),
+            **dict.fromkeys(processes, (1, "faceta")), **dict.fromkeys(references, (1, "condicao_funcional")),
+        })
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {goal, orientation} | processes | references)
+        self.assertEqual(parents[goal], {"rdoc-controle-cognitivo"})
+        self.assertEqual(parents[orientation], {"cif-b114"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (goal, processes, "nimh-rdoc-definitions"), (orientation, references, "oms-cif-checklist-2003"),
+        ):
+            self.assertEqual((active[parent]["kind"], active[parent]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [
