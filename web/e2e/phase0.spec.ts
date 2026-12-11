@@ -877,7 +877,8 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   test.setTimeout(105_000)
   const headers = { Origin: baseURL! }
   const design = JSON.parse(await readFile(new URL('../../catalog/hmaa-verbal-interference.json', import.meta.url), 'utf8')) as {
-    indicator: string; word_bank: string[]; trials: { target: number[] }[]
+    indicator: string; step_ms: number; word_bank: string[]
+    trials: { pair: number; condition: string; target: number[]; distractors: string[] }[]
   }
   const title = 'Recordar palavras após estímulos de intervalo'
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)
@@ -894,8 +895,11 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   await page.getByLabel('Orçamento diário de esforço').fill('10')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /^Iniciar Recordar palavras após estímulos de intervalo em / }).click()
-  const task = page.getByRole('group', { name: 'Evocação serial de palavras com intervalo' })
-  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const legend = 'Evocação serial de palavras com intervalo'
+  let task = page.getByRole('group', { name: legend })
+  let start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  let controlledPage: Page | undefined
+  const recoveryMs = 120
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
   await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
@@ -903,31 +907,96 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   await task.getByRole('button', { name: 'Interromper tentativa' }).click()
   await expect(task.getByText(/0 de 8 tentativas.*1 interrupção/)).toBeVisible()
   for (const [index, trial] of design.trials.entries()) {
-    await start.click()
     const words = trial.target.map((id) => design.word_bank[id])
+    const frames = [...words, ...trial.distractors]
+    const firstAnswer = task.getByLabel('Palavra na posição 1')
+    if (controlledPage) {
+      const cue = task.locator('.numerical-stimulus')
+      await start.click()
+      for (const [frame, text] of frames.entries()) {
+        await controlledPage.clock.runFor(frame === 0 ? 450 : design.step_ms)
+        await expect(cue).toHaveText(text)
+        await expect(firstAnswer).toHaveCount(0)
+      }
+      await controlledPage.clock.runFor(design.step_ms - 1)
+      await expect(cue).toHaveText(frames[frames.length - 1])
+      await expect(firstAnswer).toHaveCount(0)
+      await controlledPage.clock.runFor(1)
+      await expect(firstAnswer).toBeVisible()
+    } else {
+      const capture = await task.evaluateHandle((element) => {
+        const seen: string[] = []
+        const observer = new MutationObserver(() => {
+          const shown = element.querySelector('.numerical-stimulus')?.textContent?.trim()
+          if (shown && shown !== seen[seen.length - 1]) seen.push(shown)
+        })
+        observer.observe(element, { childList: true, characterData: true, subtree: true })
+        return { seen, observer }
+      })
+      await start.click()
+      await expect(firstAnswer).toBeVisible()
+      expect(await capture.evaluate(({ seen, observer }) => {
+        observer.disconnect()
+        return seen
+      })).toEqual(frames)
+      await capture.dispose()
+    }
     if (index === 0) [words[1], words[2]] = ['', 'intrusao-sintetica']
     if (index === 1) [words[0], words[1]] = [words[1], words[0]]
     for (const [position, word] of words.entries()) {
       await task.getByLabel('Palavra na posição ' + (position + 1)).fill(word)
     }
+    if (controlledPage) await controlledPage.clock.runFor(recoveryMs)
     await task.getByRole('button', { name: 'Registrar evocação' }).click()
-    if (index === 0) {
+    if (index < 2) {
       await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
       await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    }
+    if (index === 0) {
       await page.getByRole('button', { name: 'Pausar investigação' }).click()
       await page.reload()
       await page.getByRole('button', { name: 'Retomar investigação' }).click()
       await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
       await task.getByRole('checkbox').check()
     }
+    if (index === 1) {
+      // Keep the initial pair on the browser's real clock. The remaining
+      // frames use the same production timers in a fresh page and saved draft.
+      controlledPage = await page.context().newPage()
+      const now = Date.now()
+      await controlledPage.clock.install({ time: now - 60_000 })
+      await controlledPage.clock.pauseAt(now)
+      await controlledPage.goto(page.url())
+      task = controlledPage.getByRole('group', { name: legend })
+      start = task.getByRole('button', { name: 'Iniciar tentativa' })
+      await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+      await task.getByRole('checkbox').check()
+    }
   }
+  const resultsPage = controlledPage!
+  await resultsPage.clock.resume()
   await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
   await task.getByRole('button', { name: 'Concluir experimento salvo' }).click()
   await expect(task).toHaveCount(0)
   const exported = await (await request.get('/api/export')).json()
   const entry = exported.personal_research.entries[0]
-  expect(entry.experiment.draft.block.trials.map((row: { pair: number }) => row.pair)).toEqual([1, 1, 2, 2, 3, 3, 4, 4])
-  expect(entry.experiment.draft.block.trials[0].choice).toEqual([0, null, 9])
+  const recorded = entry.experiment.draft.block.trials as {
+    pair: number; condition: string; target: number[]; choice: (number | null)[]
+    presentation_ms: number; interval_ms: number; recall_ms: number
+  }[]
+  expect(recorded.map(({ pair, condition, target }) => ({ pair, condition, target })))
+    .toEqual(design.trials.map(({ pair, condition, target }) => ({ pair, condition, target })))
+  expect(recorded[0].choice).toEqual([0, null, 9])
+  const nominalMs = design.step_ms * 3
+  for (const row of recorded.slice(0, 2)) {
+    for (const elapsed of [row.presentation_ms, row.interval_ms]) {
+      expect(elapsed).toBeGreaterThanOrEqual(nominalMs - 100)
+      expect(elapsed).toBeLessThanOrEqual(nominalMs + 800)
+    }
+  }
+  for (const row of recorded.slice(2)) {
+    expect([row.presentation_ms, row.interval_ms, row.recall_ms]).toEqual([nominalMs, nominalMs, recoveryMs])
+  }
   expect(entry.experiment.summary.serial_recall).toEqual([
     { positions: 12, exact: 10, misplaced: 0, intrusions: 1, omissions: 1 },
     { positions: 12, exact: 10, misplaced: 2, intrusions: 0, omissions: 0 },
@@ -936,10 +1005,10 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   const evidencePath = '/api/personal/evidence/' + design.indicator
   const evidence = await (await request.get(evidencePath)).json()
   expect(evidence.atlas_evidence.observations).toHaveLength(1)
-  await page.goto('/#historico')
-  await page.locator('summary').filter({ hasText: title }).click()
-  await expect(page.getByText('Intervalo com pseudopalavras', { exact: true }).first()).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Consultar indicador no Atlas' })).toHaveAttribute('href', '#atlas?caracteristica=' + design.indicator)
+  await resultsPage.goto('/#historico')
+  await resultsPage.locator('summary').filter({ hasText: title }).click()
+  await expect(resultsPage.getByText('Intervalo com pseudopalavras', { exact: true }).first()).toBeVisible()
+  await expect(resultsPage.getByRole('link', { name: 'Consultar indicador no Atlas' })).toHaveAttribute('href', '#atlas?caracteristica=' + design.indicator)
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
 })
