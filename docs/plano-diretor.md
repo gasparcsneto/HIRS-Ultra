@@ -998,6 +998,14 @@ no recorte conceitual RDoC. A edição preserva os vínculos diretos e
 mantém o controle percebido separado da causalidade demonstrada.
 [Lote, definições e fontes](../catalog/ontology-social-referents-and-self-appraisal-batch.json)
 
+O Atlas 0.107.0 liga 16 primeiros indicadores em 11 macrodomínios.
+O lote delimita autodescrições, ações representadas e condições de
+participação. Os recortes VIA tratam a estrutura de ações ou artefatos
+autorais. O exemplo de orgulho conserva em fala ficcional a atribuição
+a uma consequência social. As propostas de autoria da informação e
+de avaliação de justificativa já têm referentes nos guias vigentes.
+[Lote, definições e fontes](../catalog/ontology-self-action-and-participation-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

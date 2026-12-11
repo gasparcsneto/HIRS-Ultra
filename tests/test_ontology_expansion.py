@@ -976,6 +976,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-autodescricao-acao-e-participacao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1833,6 +1834,16 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-06", "macro-31", "macro-33", "macro-37", "macro-38", "macro-44", "macro-47"},
             {"carver-brief-cope-1997", "kaufman-dominios-criatividade-2012", "nimh-rdoc-definitions",
              "oms-cif-capitulo-d8", "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "rauthmann-diamonds-2014"},
+        )
+
+    def test_self_action_and_participation_observations_preserve_context_and_actor(self):
+        self.assert_new_direct_observations(
+            "ontology-self-action-and-participation-observables-batch.json",
+            "hio-observaveis-de-autodescricao-acao-e-participacao.tsv", 16,
+            {"macro-04", "macro-08", "macro-22", "macro-26", "macro-27", "macro-28", "macro-33", "macro-37",
+             "macro-38", "macro-39", "macro-49"},
+            {"mdmq-br-2017", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes", "ocde-pisa-criatividade",
+             "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "via-classificacao-2004", "zaki-williams-regulacao-interpessoal-2013"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

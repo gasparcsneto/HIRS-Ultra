@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.106.0",
+  "ontology_release": "0.107.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5125,6 +5125,102 @@
       "context": "Sequência autoral e ficcional sem tarefa motora real, privação, aconselhamento ou avaliação clínica.",
       "window": "Entre duas tentativas da mesma ação descrita e retorno entre elas.",
       "limitation": "A sequência descreve mudança e retorno, sem atribuir causalidade ou mecanismo neural. Receber retorno, mudar meta ou repetir ação sem alteração identificável não estabelecem refinamento. Registro descritivo de evento, sem inferir aprendizagem, recompensa neural ou causalidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-capacidade-de-area-delimitada-declarada": {
+      "method": "Relato opcional de capacidade percebida numa área demarcada por duas tarefas exemplificativas, com qualificador/límite atribuído pela pessoa, sem realizar/acertar as tarefas.",
+      "context": "Autodescrição em área genérica e voluntária, sem executar tarefas, usar itens ou coletar desempenho.",
+      "window": "Ao declarar a autorrepresentação da área, com horizonte informado e separado do desempenho de qualquer tentativa.",
+      "limitation": "O juízo de área fica separado de dominar um passo de tarefa imediata. Domínio de um passo imediato, previsão de sucesso, confiança no acerto e execução medida não demonstram juízo sobre a capacidade da área. Corte se não sustentar diferença de referente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-caracteristica-autodescrita-como-recorrente": {
+      "method": "Registrar que uma autodescrição explícita se refere a aspecto que a própria pessoa percebe como recorrente, com delimitação do contexto, sem classificar o conteúdo como traço aferido.",
+      "context": "Reflexão opcional de caráter genérico com categoria temporal, sem preservar narrativas livres, rótulos sensíveis ou inventário.",
+      "window": "Uma autodescrição voluntária antes de apresentar rótulos; tempo de referência declarado.",
+      "limitation": "A habitualidade é declarada. A ficha não mede estabilidade ou traço. Crença formulada com clareza, episódio isolado ou estabilidade entre medições são referentes distintos. Manter apenas se o novo campo de habitualidade não repetir o registro vigente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-resposta-persistente-descrita-apos-mudanca-de-valor": {
+      "method": "Cotejar sequência autoral na qual uma resposta antes ligada a retorno continua após a personagem declarar que o retorno perdeu valor; manter pista e oportunidade comparáveis e registrar o histórico explicitado.",
+      "context": "Duas cenas ficcionais pareadas, sem alterar retornos de participantes, provocar privação ou gerar consequência real.",
+      "window": "Duas ocasiões fictícias antes/depois de mudança de valor declarada.",
+      "limitation": "A persistência descrita não fundamenta diagnóstico ou atribuição de hábito individual. Repetir com retorno igualmente valorizado, ausência de oportunidade ou simples repetição treinada não informa persistência frente à mudança de valor. Não alterar retornos de pessoas, inferir hábito individual ou induzir privação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-pertencimento-corporal-declarado-por-personagem": {
+      "method": "Em vinheta textual neutra, identificar menção explícita de personagem de que uma parte do corpo observada é sua, separando reconhecimento de pertencimento e controle de movimento.",
+      "context": "Vinheta textual fictícia, sem imagens corporais, instruções de estimulação, medições ou contexto de saúde.",
+      "window": "Durante a cena ficcional única, sem estimulação visual/corporal nem contexto de saúde.",
+      "limitation": "Esta ficha trata uma declaração da personagem, sem inferir alteração clínica. Dizer quem moveu uma peça, controle da ação e mera correspondência visual não estabelecem propriedade relatada. Excluir sem contraste explícito; nenhuma medida clínica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-orientacao-autoral-integra-criterios-distintos": {
+      "method": "Em artefato autoral de orientação neutra, identificar recomendação que integra dois critérios explicitamente distintos e liga ambos a uma ação aplicável.",
+      "context": "Material autoral, neutro e fictício, com um problema e um artefato de orientação, sem itens VIA.",
+      "window": "Um problema e uma resposta com critérios presentes no mesmo material autoral.",
+      "limitation": "A unidade é a estrutura da orientação, não uma força atribuída a uma pessoa. Repetir a opinião alheia ou apontar divergência sem integrá-la numa orientação não satisfaz. Avaliar estrutura da resposta, sem itens ou julgamento de força pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-coordenacao-de-contribuicoes-em-plano-sintetico": {
+      "method": "Em plano sintético de equipe, registrar ato de organização que vincula contribuições de pelo menos dois papéis a objetivo compartilhado e prevê como manter a colaboração.",
+      "context": "Plano autoral de equipe fictícia com papéis genéricos e objetivo explícito, sem autorrelato de pessoas reais.",
+      "window": "Após aceitar uma tarefa fictícia, antes de avaliar o resultado coletivo.",
+      "limitation": "Distinguir cargo, ação de coordenação e realização da própria contribuição. Ter cargo, tomar iniciativa ou cumprir a parte própria sem organizar contribuições não estabelece o recorte. Sem pontuar pessoa ou equipe. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-reconhecimento-de-destreza-com-criterio-no-artefato": {
+      "method": "Identificar menção de aspecto concreto de excelência ou destreza em artefato/execução neutra de autoria fictícia, incluindo razão com critério apresentado.",
+      "context": "Amostra fictícia de execução neutra, sem apreciar performance de pessoa real ou aplicar escala.",
+      "window": "Após contato com um exemplo delimitado, antes de rótulos de afeto.",
+      "limitation": "A unidade é o reconhecimento do aspecto descrito, separado de prazer ou admiração geral. Prazer, simpatia pelo autor ou mera preferência não substituem reconhecimento de destreza; excluir se só registrar admiração estética já prevista. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-decisao-final-transferida-para-outro-papel": {
+      "method": "Em vinheta neutra, registrar se a personagem com responsabilidade inicial transfere explicitamente a decisão final a outro papel e quem passa a deter a decisão.",
+      "context": "Cenário autoral neutro, com responsabilidade inicial, destinatário e decisão em termos não identificáveis.",
+      "window": "Da responsabilidade inicial à atribuição explícita de decisão final no mesmo episódio fictício.",
+      "limitation": "O registro difere de aconselhamento, interrupção ou delegação de execução. Solicitar parecer, delegar só execução ou deixar a decisão em suspenso não configura transferência. Sem aplicar inventário ou inferir estilo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-interacao-escolhida-por-finalidade-regulatoria-propria": {
+      "method": "De proposta narrada por personagem, extrair interação escolhida com finalidade explicitamente de alterar a própria experiência afetiva em contexto cotidiano neutro.",
+      "context": "Vinheta autoral cotidiana sem indução de emoção, pessoa real ou história do participante.",
+      "window": "Finalidade declarada antes da interação e efeito posterior separado se o material mencionar.",
+      "limitation": "Finalidade anterior e efeito posterior são registros distintos. Desejar mudar o estado de outra pessoa, interação sem objetivo afetivo ou efeito percebido sem finalidade prévia não atendem. Nenhum relato de vivência afetiva própria. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-contato-iniciado-fora-da-rede-ficticia": {
+      "method": "Identificar contato breve efetivamente iniciado com pessoa explicitamente fora da rede habitual, em vinheta autoral neutra e sem identidade.",
+      "context": "Cena autoral neutra e sem detalhes de pessoa real, com familiaridade do papel definida.",
+      "window": "Início do contato na ocasião delimitada, antes de inferir troca longa.",
+      "limitation": "Uma oportunidade de contato não indica que ele foi iniciado. Contato com pessoa conhecida, disponibilidade de contato ou mera etapa de conversação não estabelecem vínculo de familiaridade ou contato efetuado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-acao-de-manutencao-de-papel-formal": {
+      "method": "Identificar ação descrita de manutenção de uma relação por papel institucional previamente definido, vinculando o canal formal ao objetivo dessa relação.",
+      "context": "Cena fictícia de papéis institucionais estáveis, sem organização ou trabalhador real.",
+      "window": "Uma interação sob papéis estáveis já declarados na cena.",
+      "limitation": "O papel e a ação de manter a relação são registros distintos. Ajustar regra entre pares, ocupar título sem interagir ou simplesmente usar um canal público não demonstra vínculo formal. Cortar sem unidade própria. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-contato-atual-que-mantem-vinculo-informal": {
+      "method": "Extrair ato descrito de manter um vínculo informal já estabelecido, distinguindo o vínculo anterior e um contato atual que explicitamente o conserva.",
+      "context": "Vinheta autoral com dois momentos em uma relação inventada e papéis genéricos.",
+      "window": "Dois marcos descritos no período fictício, sem nomes ou rede real.",
+      "limitation": "Copresença ou primeiro contato carecem do referente temporal desta ficha. Primeiro contato, copresença ou proximidade percebida sem momento de manutenção não satisfazem o alvo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-produto-comum-disponivel-na-janela-descrita": {
+      "method": "Identificar disponibilidade ou indisponibilidade de produto comum de consumo necessário à atividade delimitada em vinheta, sem expectativas de ingestão ou saúde.",
+      "context": "Contexto autoral em que a disponibilidade ambiental tem referência própria, sem prescrição, saúde ou consumo real.",
+      "window": "Antes da ação, na janela de acesso descrita.",
+      "limitation": "Disponibilidade é condição ambiental e não estabelece consumo ou aptidão. Consumir algo, preferi-lo ou declarar capacidade de acessar não estabelece a condição ambiental. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-troca-economica-efetivada-na-cena": {
+      "method": "Na troca fictícia de baixa complexidade, distinguir etapa de transação econômica efetivada de comparar opções ou simular pagamento.",
+      "context": "Vinheta inteiramente ficcional de troca de baixa complexidade, sem montantes, pagamento ou aconselhamento real.",
+      "window": "Da oferta explícita ao aceite/contrapartida descritos; valores simbólicos não retidos.",
+      "limitation": "Oferta, comparação de alternativas e aquisição sem contrapartida têm outros referentes. Planejar aquisição, dispor de dinheiro ou preferir produto sem efetivar troca não satisfaz a unidade. Sem decisão financeira real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-escolha-visual-ligada-a-restricao-de-comunicacao": {
+      "method": "Examinar produção visual autoral que comunica uma mensagem definida e identificar como a forma escolhida atende a uma restrição de comunicação, sem julgar originalidade.",
+      "context": "Material autoral neutro com mensagem e restrição conhecidas, sem itens ou rúbricas do PISA e sem avaliar originalidade.",
+      "window": "Depois da produção e antes de retorno externo ou atribuição de nota.",
+      "limitation": "A ligação forma–mensagem não confirma criatividade nem qualidade geral. Autodescrever tentativa como criativa, apreciar uma imagem ou seguir regra sem comunicar a mensagem não estabelece esta operação. Sem usar itens ou rúbricas PISA. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs107-orgulho-explicito-por-consequencia-na-vinheta": {
+      "method": "Extrair de fala explicitada por personagem em vinheta neutra o orgulho referido a uma consequência social valorizada e que a personagem atribui a ação sua.",
+      "context": "Narrativa autoral neutra e ficcional, sem pergunta pelo estado de participante, sem transtorno ou identificação.",
+      "window": "Após a consequência, na mesma narrativa, sem perguntar estado pessoal ao participante.",
+      "limitation": "Separar consequência social, ato e atribuição sem imputar emoção ou causa. Orgulho pelo ato por si, atributo pessoal ou consequência de êxito sem contexto social não fundamenta o referente. Excluir se a narrativa não permitir separar ato, consequência e atribuição; não imputar emoção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }
