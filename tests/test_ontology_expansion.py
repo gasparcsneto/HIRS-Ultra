@@ -936,6 +936,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1232,6 +1233,45 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual((active[key]["version"], active[key]["status"], active[key]["source_ids"]),
                              (1, "candidato", [source]))
             self.assertEqual(active[key]["kind"], "subdominio" if category == "agrupamento" else "faceta")
+
+    def test_aesthetic_affect_curation_adds_states_without_reclassifying_existing_objects(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-aesthetic-affect-contrast-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 6)
+        self.assertEqual(len(batch["relations"]), 6)
+        pleasant = "estetica-schindler-respostas-agradaveis"
+        unpleasant = "estetica-schindler-respostas-desagradaveis"
+        groups = {pleasant, unpleasant}
+        states = {
+            "estetica-schindler-divertimento": pleasant,
+            "estetica-schindler-relaxamento": pleasant,
+            "estetica-schindler-feiura-sentida": unpleasant,
+            "estetica-schindler-tedio-apreciacao": unpleasant,
+        }
+        self.assertEqual(classes.overrides(sheet), {**dict.fromkeys(groups, (1, "agrupamento")),
+                                                     **dict.fromkeys(states, (1, "estado"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), groups | set(states))
+        source = ["schindler-emocoes-esteticas-2017"]
+        self.assertTrue(all(edge["predicate"] == "parte_de" and edge["source_ids"] == source
+                            for edge in batch["relations"]))
+        for group in groups:
+            self.assertEqual(parents[group], {"macro-35"})
+            self.assertEqual(active[group]["kind"], "subdominio")
+        for state, parent in states.items():
+            self.assertEqual(parents[state], {parent})
+            self.assertEqual(active[state]["kind"], "faceta")
+            self.assertEqual((active[state]["status"], active[state]["version"], active[state]["source_ids"]),
+                             ("candidato", 1, source))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

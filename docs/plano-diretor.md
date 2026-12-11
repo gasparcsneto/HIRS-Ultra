@@ -820,3 +820,13 @@ são características distintas. Uma pessoa pode relatar cansaço e
 concluir a atividade sem limitação percebida. As duas fichas são
 recortes curatoriais do domínio PROMIS. O lote preserva o grafo
 direto e a oferta de atividades. [RDoC, Sleep and Wakefulness](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [HealthMeasures, definições dos domínios PROMIS para adultos](https://healthmeasures.net/promis-basics/promis-domains/)
+
+O Atlas 0.67.0 acrescenta dois agrupamentos curatoriais e quatro
+estados candidatos no domínio de experiência estética. Divertir-se
+com uma obra pode ocorrer sem usar humor com outras pessoas.
+Estar sonolento diante de um objeto deixa em aberto a experiência de
+tranquilização. Um juízo de feiura pode ocorrer sem desagrado.
+Entediar-se numa fila pode coexistir com envolvimento na apreciação.
+Cada distinção situa o estado em seu objeto e contexto. A estrutura
+de medida desses agrupamentos ainda requer investigação.
+[Schindler et al., 2017](https://doi.org/10.1371/journal.pone.0178899)

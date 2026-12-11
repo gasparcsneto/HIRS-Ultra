@@ -1,0 +1,165 @@
+{
+  "base_release": "0.66.0",
+  "release": "0.67.0",
+  "nodes": [
+    {
+      "id": "estetica-schindler-respostas-agradaveis",
+      "kind": "subdominio",
+      "label": "Respostas agradáveis durante a apreciação estética",
+      "definition": "Agrupamento curatorial de experiências agradáveis que acompanham o encontro estético. Este recorte inclui divertimento e relaxamento, sem impor uma dimensão comum de ativação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-divertimento",
+      "kind": "faceta",
+      "label": "Divertimento sentido diante de um objeto estético",
+      "definition": "Experiência agradável de achar divertido um aspecto de algo que se aprecia, como uma situação cômica em uma obra ou apresentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-relaxamento",
+      "kind": "faceta",
+      "label": "Relaxamento sentido durante a apreciação estética",
+      "definition": "Experiência agradável de menor tensão ou de tranquilização percebida no contato com um objeto ou ambiente apreciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-respostas-desagradaveis",
+      "kind": "subdominio",
+      "label": "Respostas desagradáveis durante a apreciação estética",
+      "definition": "Agrupamento curatorial de experiências desagradáveis no encontro estético. Este recorte distingue o desagrado estético sentido e o tédio atribuído à apreciação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-feiura-sentida",
+      "kind": "faceta",
+      "label": "Feiura sentida em um encontro estético",
+      "definition": "Desagrado sentido que a pessoa associa à feiura percebida no aspecto formal ou sensível de um objeto apreciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-tedio-apreciacao",
+      "kind": "faceta",
+      "label": "Tédio durante a apreciação estética",
+      "definition": "Mal-estar de falta de envolvimento ou interesse sentido enquanto a pessoa aprecia uma obra, objeto, apresentação ou ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "estetica-schindler-respostas-agradaveis",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-divertimento",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-agradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-relaxamento",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-agradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-respostas-desagradaveis",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-feiura-sentida",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-desagradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-tedio-apreciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-desagradaveis",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "sources": []
+}
