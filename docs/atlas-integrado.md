@@ -15,6 +15,12 @@ O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação inde
 
 As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos dois registros distintos ligados ao mesmo nó e à mesma revisão. A interface mostra separadamente a contagem de métodos. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
 
+A contagem de cobertura local e o filtro de lacunas usam os mesmos
+elementos elegíveis na edição do catálogo exibida. Um vínculo só cobre
+um elemento nessa contagem quando a API indica revisão ativa e a revisão
+coincide com a que o Atlas apresenta. As linhas de revisões anteriores
+ou de elementos retirados continuam na consulta histórica.
+
 Os links de cobertura, proveniência e temporalidade do relatório HMAA abrem
 o dossiê correspondente no Atlas. Nos níveis Deep e Ultra, a seção de
 temporalidade também oferece a cronologia dos nós com vínculos. O retorno

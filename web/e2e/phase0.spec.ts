@@ -201,12 +201,13 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   await page.route('**/api/foundation', (route) => route.fulfill({ json: {
     ...foundation,
     ontology: { ...foundation.ontology, nodes: [...foundation.ontology.nodes,
+      { ...withdrawn, version: 1, status: 'candidato' },
       { ...withdrawn, label, version: label === withdrawn.label ? withdrawn.version : withdrawn.version + 1 }] },
   } }))
   await page.route('**/api/personal/evidence/coverage', (route) => route.fulfill({ json: [
-    { ...coverage, node_id: 'chc21-ga-um' },
+    { ...coverage, node_id: 'chc21-ga-um', active_revision: true },
     { ...coverage, node_id: 'rdoc-agencia', active_revision: true },
-    { ...coverage, node_id: withdrawn.id, contrary: 1 },
+    { ...coverage, node_id: withdrawn.id, active_revision: true, contrary: 1 },
     { ...coverage, node_id: 'exemplo-sintetico-ausente' },
   ] }))
   await page.goto('/')
@@ -229,6 +230,14 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
 
   await page.getByRole('button', { name: 'Ver cobertura local' }).click()
   const filter = page.getByLabel('Filtrar cobertura')
+  const investigable = eligible.filter((row) => row.kind !== 'macrodominio')
+  await expect(page.getByText(/vínculos na edição atual ·/)).toHaveText(
+    new RegExp(`^1 (?:característica|elemento) com vínculos na edição atual · ${investigable.length - 1} lacunas de registro$`),
+  )
+  await query.fill('chc21-ga-um')
+  await expect(page.getByText('Revisão 1 · histórica · 1 vínculo(s) · 0 discordância(s) · 0 inconclusivo(s)', {
+    exact: true,
+  })).toBeVisible()
   await filter.selectOption('discordancias')
   await query.fill('REVISAO SINTETICA RETIRADA')
   await expect(page.getByRole('button', { name: withdrawn.label, exact: true })).toBeDisabled()
@@ -242,8 +251,8 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   await query.fill('rdoc-agencia')
   await expect(options).toHaveCount(1)
   await query.fill('')
-  await expect(options).toHaveText(['Selecione um resultado', ...eligible
-    .filter((row) => row.kind !== 'macrodominio' && row.id !== 'rdoc-agencia').slice(0, 30).map((row) => row.label)])
+  await expect(options).toHaveText(['Selecione um resultado', ...investigable
+    .filter((row) => row.id !== 'rdoc-agencia').slice(0, 30).map((row) => row.label)])
 
   label = 'Nomenclatura sintética atualizada'
   await page.reload()

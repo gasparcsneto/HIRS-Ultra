@@ -111,17 +111,19 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
-  const { latest, candidates, searchKeys } = useMemo(() => {
+  const { latest, candidates, investigable, searchKeys } = useMemo(() => {
     const latest = latestOntologyNodes(nodes)
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
+    const investigable = new Map(candidates.filter((item) => item.kind !== 'macrodominio')
+      .map((item) => [item.id, item.version]))
     const searchKeys = new Map([...latest].map(([id, item]) => [id, fold(item.label + ' ' + id)]))
-    return { latest, candidates, searchKeys }
+    return { latest, candidates, investigable, searchKeys }
   }, [nodes])
-  const investigable = candidates.filter((item) => item.kind !== 'macrodominio')
-  const covered = new Set(coverage?.filter((row) => row.active_revision).map((row) => row.node_id))
+  const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
+  const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
   const term = fold(query.trim())
   const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
-    && (filter !== 'lacunas' || (item.kind !== 'macrodominio' && !covered.has(item.id)))).slice(0, 30)
+    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))).slice(0, 30)
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => filter !== 'lacunas' && (searchKeys.get(row.node_id) ?? fold(' ' + row.node_id)).includes(term))
   const selected = candidates.find((item) => item.id === node)
@@ -184,7 +186,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
       })}>{coverage ? 'Atualizar cobertura' : 'Ver cobertura local'}</button>
       {coverage && <div>
         <h3>Cobertura da investigação</h3>
-        <p>{covered.size} características com vínculos na edição atual · {investigable.length - covered.size} lacunas de registro</p>
+        <p>{covered.size} {covered.size === 1 ? 'elemento' : 'elementos'} com vínculos na edição atual · {investigable.size - covered.size} lacunas de registro</p>
         <label>Filtrar cobertura<select value={filter} onChange={(event) => {
           setFilter(event.target.value); setNode(''); setDossier(undefined)
         }}>
@@ -197,7 +199,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
             onClick={() => void run(async () => { setNode(row.node_id); await refresh(row.node_id) })}>
             {latest.get(row.node_id)?.label ?? row.node_id}</button>
-          <p>Revisão {row.revision}{row.active_revision ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
+          <p>Revisão {row.revision}{isCurrent(row) ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
           <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
             {' · '}{row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
         </li>)}</ul>
