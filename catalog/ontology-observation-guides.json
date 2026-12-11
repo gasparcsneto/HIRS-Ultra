@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.58.0",
+  "ontology_release": "0.59.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -3559,6 +3559,36 @@
       "context": "Contato com conteúdo em que se pode reconhecer uma ligação sem registrar relato íntimo ou dados de terceiros",
       "window": "Na ocasião ou em recordação explicitamente marcada, com a ligação separada de respostas após orientação",
       "limitation": "Uma ligação percebida pode coexistir com desinteresse. Utilidade, familiaridade e valor geral não substituem a referência a uma experiência anterior. Registros da mesma atividade, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs59-fonte-pratica-para-localizar-informacao": {
+      "method": "Resposta aberta para indicar recurso prático com justificativa curta",
+      "context": "Situação escrita ou apresentada verbalmente em linguagem simples e registro da modalidade. Exemplo autoral: como alguém costuma descobrir se uma biblioteca abre num feriado? Aceitar fontes autorizadas e variações locais",
+      "window": "Após ouvir ou ler o problema, antes de consultar recursos ou receber exemplos",
+      "limitation": "Uma resposta pode decorrer de inferência, acesso local, linguagem ou escolarização. Registrar referência adequada ao contexto, alternativa plausível, evidência insuficiente ou omissão, sem supor conhecimento cultural geral. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs59-nomes-de-objetos-e-tempo-observado": {
+      "method": "Registro descritivo de nomes, reformulações, trocas e omissões em sequência de figuras autorais",
+      "context": "Figuras simples de objetos comuns com variantes locais de nome previstas. Material e resposta autorizados. Sem gravação ou texto de terceiros. Tornar familiaridade e uso de apoio explícitos",
+      "window": "Da exibição de cada figura à resposta em janela declarada, anotando separadamente se o relógio não foi aferido",
+      "limitation": "A identificação do objeto, a familiaridade, o modo de resposta e a visão influenciam a observação de tempo. Aceitar sinônimos previstos, declarar nome ambíguo, ausência do nome ou omissão, sem estimação de rapidez lexical geral. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs59-pulso-audivel-reconhecido-e-mantido": {
+      "method": "Anotação descritiva de batidas em relação a um pulso pré-especificado, com condição audível verificada",
+      "context": "Trecho rítmico autoral simples, intensidade confortável e método local ou observação sintética. Exigir verificação audível sem armazenar áudio. Registrar antecipação, dispositivo e latência de entrada quando pertinente",
+      "window": "Durante o trecho e por uma curta janela previamente definida após cessar o som, separadamente",
+      "limitation": "Distinguir alinhamento, dependência de pista visual, ambiguidade de tempo duplo ou metade, desistência e inaudibilidade. A latência e a coordenação motora limitam a interpretação. Ausência de som audível é condição indeterminada. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs59-inicio-de-efeito-atribuido-ao-proprio-movimento": {
+      "method": "Comparação descritiva entre atribuição própria e externa em cenários autorais com contingência conhecida",
+      "context": "Efeito visual simples, representado por deslocar uma marca após a ação própria ou exibir o mesmo deslocamento iniciado pelo sistema. Ordem e oportunidade de agir identificadas",
+      "window": "Logo após a ocorrência de cada efeito, antes de revelar qual condição o gerou",
+      "limitation": "Distinguir ação observada, condição, causa atribuída e falta de informação. Contiguidade temporal pode induzir atribuição. O registro não infere propriedade do corpo, diagnóstico ou agência geral. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
+    },
+    "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado": {
+      "method": "Justificativa situada em cenas autorais pareadas sobre informação acessível à personagem",
+      "context": "Situações fictícias equivalentes quanto à localização final de um cartão. Em uma, a personagem estava presente quando mudou; na outra, a cena não estabelece se viu ou recebeu informação posterior. Variar rótulo e ordem",
+      "window": "Imediatamente após cada cena, antes de oferecer informação faltante ou comentários",
+      "limitation": "Separar o estado do mundo, a informação acessível, a crença atribuída e a justificativa. Quando a cena não estabelece acesso, admitir mais de uma leitura e abstenção. Cenas de uma origem não são provas independentes. Registros da mesma tarefa, ocasião ou relato têm origem comum quando aplicável."
     }
   }
 }

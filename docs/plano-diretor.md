@@ -694,3 +694,13 @@ separados interesse pelo conteúdo, condições e ações declaradas.
 A continuidade refere-se a dois momentos do mesmo contato.
 Os relatos preservam a procedência da anotação e a possível
 dependência entre fichas da mesma ocasião. [HMAA](hmaa.md)
+
+O Atlas 0.59.0 acrescenta cinco indicadores candidatos em cinco
+macrodomínios com base nas taxonomias CHC e RDoC. Os observáveis
+tratam de conhecimento prático verbal, nomeação de objetos,
+manutenção de pulso musical, atribuição de um efeito a uma ação
+própria e atribuição de crença a outra pessoa sob acesso limitado
+à informação. As fichas especificam condições, janela, procedência
+e critérios de ausência ou ambiguidade. Permanecem propostas de
+observação, sem atividades habilitadas ou escores psicométricos.
+[CHC Theory 101](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf) · [RDoC, Agency and Ownership](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/agency-and-ownership) · [RDoC, Understanding Mental States](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/understanding-mental-states)

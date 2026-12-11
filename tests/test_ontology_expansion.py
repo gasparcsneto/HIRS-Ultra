@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import acquire_ontology as acquire, atus_ontology as atus, classify_ontology as classes, review_ontology as review, tpae
-from scripts.audit_scientific_coverage import current_graph
+from scripts.audit_scientific_coverage import containing_macros, current_graph
 
 
 def preceding(release, batch):
@@ -889,6 +889,46 @@ class OntologyExpansionTest(unittest.TestCase):
                                            **dict.fromkeys(interest_contexts, (1, "contexto")),
                                            **dict.fromkeys(interest_targets, (1, "indicador"))})
         mapping.update(interest_classes)
+        cognitive_social = review.load(catalog / "ontology-cognitive-social-source-observables-batch.json")
+        cognitive_social_release = self.atlas_release(catalog, cognitive_social["release"])
+        cognitive_social_base = preceding(cognitive_social_release, cognitive_social)
+        cognitive_social_sheet = catalog / "sources/hio-observaveis-cognitivo-sociais.tsv"
+        self.assertEqual(classes.batch(cognitive_social_base, cognitive_social_sheet, [],
+                                       cognitive_social_release["release"]), cognitive_social)
+        self.assertEqual(review.expand_batch(cognitive_social_base, cognitive_social), cognitive_social_release)
+        review.assess(cognitive_social_base, cognitive_social_release)
+        chc = "mcgrew-chc-codebook-2014"
+        rdoc = "nimh-rdoc-matriz-definicoes"
+        cognitive_social_targets = {
+            "hirs59-fonte-pratica-para-localizar-informacao": ("chc21-gc-k0", "macro-24", chc),
+            "hirs59-nomes-de-objetos-e-tempo-observado": ("chc21-glr-recuperar-na", "macro-17", chc),
+            "hirs59-pulso-audivel-reconhecido-e-mantido": ("chc21-ga-u8", "macro-16", chc),
+            "hirs59-inicio-de-efeito-atribuido-ao-proprio-movimento": ("rdoc21-agencia-motora", "macro-37", rdoc),
+            "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado": ("rdoc21-estados-outros", "macro-26", rdoc),
+        }
+        self.assertEqual(cognitive_social["sources"], [])
+        self.assertEqual({node["id"]: (node["kind"], node["version"], node["status"], node["source_ids"])
+                          for node in cognitive_social["nodes"]},
+                         {indicator: ("indicador", 1, "candidato", [source])
+                          for indicator, (_, _, source) in cognitive_social_targets.items()})
+        self.assertEqual(len(cognitive_social["relations"]), len(cognitive_social_targets))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in cognitive_social["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, _, source) in cognitive_social_targets.items()})
+        _, _, previous_cognitive_social_links = current_graph(cognitive_social_base)
+        active, parents, cognitive_social_links = current_graph(cognitive_social_release)
+        macros = {id_ for id_, node in active.items() if node["kind"] == "macrodominio"}
+        for indicator, (target, macro, source) in cognitive_social_targets.items():
+            self.assertFalse(previous_cognitive_social_links.get(target))
+            self.assertEqual(cognitive_social_links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        cognitive_social_classes = classes.overrides(cognitive_social_sheet)
+        self.assertEqual(cognitive_social_classes, dict.fromkeys(cognitive_social_targets, (1, "indicador")))
+        mapping.update(cognitive_social_classes)
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
