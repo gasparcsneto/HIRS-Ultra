@@ -980,6 +980,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-esteticos-e-teoria-metacognitiva.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interpretacao-e-funcionalidade.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-acoes-e-documentos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1864,6 +1865,12 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-08", "macro-14", "macro-22", "macro-27", "macro-31", "macro-35", "macro-38", "macro-46"},
             {"oms-cif-lista-2-1a", "onet-content-30-3", "schindler-emocoes-esteticas-2017",
              "schraw-moshman-teorias-metacognitivas-1995", "via-classificacao-2004"},
+        )
+
+    def test_allocation_and_situated_action_observations_preserve_method_boundaries(self):
+        self.assert_new_direct_observations(
+            "ontology-allocation-and-situated-action-observables-batch.json", "hio-observaveis-de-alocacao-e-acao-situada.tsv", 7,
+            {"macro-08", "macro-09", "macro-27"}, {"onet-content-30-3", "via-classificacao-2004"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):

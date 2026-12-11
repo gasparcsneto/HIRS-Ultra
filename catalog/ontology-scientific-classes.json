@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.110.0",
+  "ontology_release": "0.111.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1278,6 +1278,13 @@
     "hirs110-retomada-descrita-da-atividade-apos-obstaculo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs110-texto-adaptado-a-dois-publicos-com-mesmo-fato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs110-tristeza-referida-na-fala-ficcional-sobre-objeto-estetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-ato-de-mediacao-com-requisitos-das-duas-partes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-correcao-de-acao-concorrente-ja-iniciada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-destinacao-descrita-de-material-a-etapa-necessaria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-destinacao-e-registro-de-unidades-simbolicas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-redistribuicao-de-tempo-apos-restricao-de-agenda": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-alternativas-originalidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-ancora-estimativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-compromisso-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},

@@ -1032,6 +1032,15 @@ longitudinal a conteúdo exige desenho próprio para conservar a
 distinção entre disposição relatada e ação observada.
 [Lote, definições e fontes](../catalog/ontology-action-and-documentary-observables-batch.json)
 
+O Atlas 0.111.0 acrescenta sete primeiros vínculos em alocação,
+mediação e ações situadas. A curadoria deixa o recorte MDMQ sem guia
+até o cotejo primário. A edição local reúne 312 subdomínios, 1.501
+características candidatas, 1.002 indicadores, 981 elementos com
+indicador direto, 461 com atividade, 231 protocolos originais e
+30 experimentos automatizados. O inventário é estrutural. A prontidão
+operacional exige a verificação da revisão exata e revisão humana.
+[Lote, definições e fontes](../catalog/ontology-allocation-and-situated-action-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

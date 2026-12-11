@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.110.0",
+  "release": "0.111.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -35151,6 +35151,97 @@
         "schraw-moshman-teorias-metacognitivas-1995"
       ],
       "operationalization": "Em duas etapas de material autoral, exigir ligação explícita do critério de escolha de estratégia a uma proposição do quadro explicativo já registrado antes de escolher, com uma alternativa incompatível. Material autoral com postulado, critério e alternativa separados. Sem executar a estratégia ou avaliar compreensão da pessoa. Da explicitação da teoria à escolha regulatória, antes de executar a estratégia e sem revelar resultado. A vinculação antecede o resultado e não comprova eficácia. Enumerar estratégia, formalizar teoria sem escolha, ou executar sem aplicar proposição não estabelece a vinculação. Não medir teoria pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-destinacao-descrita-de-material-a-etapa-necessaria",
+      "kind": "indicador",
+      "label": "Destinação descrita de material a uma etapa definida",
+      "definition": "Registro de obtenção e destinação de um recurso material à etapa que exige seu uso em um fluxo declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Em registro autoral de fluxo de trabalho fictício, evidenciar que material ou equipamento escasso foi obtido e efetivamente destinado a uma etapa identificada segundo o uso necessário; verificar a destinação contra restrição material. Documento autoral de fluxo fictício com restrição material explicitada, sem compra ou organização real. Entre disponibilizar recurso e utilizar na etapa definida. Conservar diferença entre previsão, obtenção e destino. Previsão, disponibilidade e aplicação permanecem registradas separadamente. Listar material necessário, recurso apenas disponível, orçamento financeiro ou intenção de uso não demonstram obtenção e aplicação. Nenhum ato de compra real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-redistribuicao-de-tempo-apos-restricao-de-agenda",
+      "kind": "indicador",
+      "label": "Redistribuição descrita de tempo após restrição de agenda",
+      "definition": "Registro da mudança de janelas ou durações de pelo menos duas tarefas, mantendo suas dependências em agenda fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Cotejar plano e reagendamento numa agenda ficcional de trabalho sob janela finita; identificar redistribuição concreta de duração ou janelas de pelo menos duas tarefas e o que deixa de caber, preservando dependências. Agenda autoral com janela finita inserida na descrição, sem pressão ou cronometração da pessoa. Antes/depois de restrição de agenda introduzida diretamente no material, sem induzir pressão sobre participantes. O efeito da restrição sobre etapas que deixam de caber é parte do referente. Registrar hora ou ordem executada sem redistribuir tempo não estabelece gestão de agenda. Não contar só uma lista de prioridades; distinguir alocação de material. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-destinacao-e-registro-de-unidades-simbolicas",
+      "kind": "indicador",
+      "label": "Destinação e registro de unidades simbólicas",
+      "definition": "Registro conjunto de uma escolha de destino dos recursos simbólicos e da escrituração da contrapartida em quadro fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Em quadro contábil ficcional com unidades simbólicas, cotejar decisão explícita de destinação de recursos e registro da contrapartida após a escolha, reunindo motivo de alocação e saldo auditável aceitável. Artefato autoral com unidades inventadas e saldo verificável no próprio material, sem valores, contas ou pagamentos reais. Decisão de destinação e escrituração subsequente na mesma atividade simulada. A ficha descreve conexão entre escolher destino e registrar a aplicação, sem recomendar gestão financeira. Troca econômica isolada, mera seleção de material ou estimativa sem conferir registro não estabelecem a gestão descrita. Nenhum recurso, pagamento, recomendação financeira ou informação real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-ato-de-mediacao-com-requisitos-das-duas-partes",
+      "kind": "indicador",
+      "label": "Tentativa de mediação com requisitos das duas partes",
+      "definition": "Registro de proposta de conciliação formulada por personagem mediadora para dois requisitos divergentes explicitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Em cena de mediação neutra, identificar ato de reunificar duas partes com demandas explicitadas e uma proposta de como compatibilizar os requisitos de ambas. Registrar se ficou sem acordo, sem imputar sucesso. Cena autoral neutra com papéis e demandas ficcionais definidos, sem conflito de pessoas reais. Da exposição das duas demandas até tentativa expressa de conciliação pela personagem mediadora. A proposta mediada pode terminar sem acordo. A forma de participação é distinta de ceder como uma das partes. Ceder unilateralmente, anotar escalas de compromisso, apenas agendar reunião ou participar como uma das partes não evidencia mediação com proposta de conciliação. Excluir se houver observação anterior equivalente ao método. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+      "kind": "indicador",
+      "label": "Recusa descrita após limite de consequência explícito",
+      "definition": "Registro de opção que a personagem recusa explicitamente por superar um limite de consequência já descrito antes da escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em artefato de decisão fictício, identificar opção atraente recusada ou não executada porque ultrapassou limite de consequência adversa já explicitado; preservar decisão e consequência antecipada separadamente. Artefato autoral fictício com escolhas neutras e limite explícito, sem risco, pressão ou prêmio real. Limite enunciado antes de comparar opções, decisão registrada antes de qualquer desfecho. A unidade é a recusa vinculada à consequência antecipada, separada de procurar informações. Consultar possível consequência, adiar por falta de informação ou evitar opção sem motivo explicitado não demonstram escolha por cautela. Sem manipulação ou avaliação de traço. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+      "kind": "indicador",
+      "label": "Correção descrita de ação concorrente já iniciada",
+      "definition": "Registro da interrupção ou correção de ação concorrente iniciada e retomada do ato associado ao objetivo expresso na cena.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em sequência autoral, registrar que a personagem interrompeu ou corrigiu a própria ação concorrente já iniciada sem ordem externa, e retomou o ato ligado ao objetivo que havia explicitado. Sequência autoral inteiramente ficcional com objetivo e ordem de atos explícitos, sem indução de impulso ou teste. Da ação concorrente iniciada à correção realizada na mesma ocasião; manter ordem temporal. A unidade é a ação corretiva efetuada, separada de planejar, receber sinal externo ou inferir autocontrole geral. Planejar parar, remover previamente uma distração, parar por sinal ou perseverar sem ação concorrente não satisfazem a condição. Não duplicar medida de autocontrole SSES com a mesma operação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+      "kind": "indicador",
+      "label": "Resposta descrita após esclarecer motivo de outra personagem",
+      "definition": "Registro de mudança efetiva da resposta interpessoal da personagem focal após o esclarecimento explícito de um motivo do interlocutor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em dois turnos de episódios autorais, vincular esclarecimento explícito de motivo do interlocutor à alteração efetiva da resposta interpessoal pelo agente focal; conservar motivo, ajuste, e o que permaneceria ambíguo. Dois turnos autorais de interação fictícia com motivo e ajuste descritos, sem inferir estados de uma pessoa real. Depois da clarificação e antes de avaliar efeito social da resposta, sem falas de pessoas reais. A ação alterada possui referente distinto da revisão de uma estimativa sobre a perspectiva alheia. Reformular só uma estimativa sobre a perspectiva alheia, perguntar por esclarecimento sem ajuste ou alterar mensagem por regra explícita não demonstra adaptar a conduta ao motivo percebido. Não aferir capacidade individual. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   ],
   "relations": [
@@ -77325,6 +77416,104 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-destinacao-descrita-de-material-a-etapa-necessaria",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5-c",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-redistribuicao-de-tempo-apos-restricao-de-agenda",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5-a",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-destinacao-e-registro-de-unidades-simbolicas",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-5-b",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-ato-de-mediacao-com-requisitos-das-duas-partes",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1-d",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-prudencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-autorregulacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-inteligencia-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
       ]
     }
   ],
