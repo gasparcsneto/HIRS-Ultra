@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.80.0",
+  "release": "0.81.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -29768,6 +29768,162 @@
         "pekrun-controle-valor-2024"
       ],
       "operationalization": "Registrar condição apresentada, categoria do desfecho esperado e incerteza. Manter a ação da personagem igual entre casos. Casos autorais sem consequências pessoais; explicitar as condições e conservar a opção de informação insuficiente. Depois de apresentar a condição e antes de mostrar o desfecho ou pedir uma explicação retrospectiva. Atribuir causa após o resultado e julgar capacidade de agir são outros recortes. A expectativa não confirma a relação causal ou um padrão de crença. Registrar ausência, indeterminação, omissão e recusa conforme a oportunidade. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "pekrun-emocoes-referidas-a-pessoa-inteira",
+      "kind": "subdominio",
+      "label": "Emoções sociais referidas à pessoa como um todo",
+      "definition": "Recorte de estados afetivos cujo referente é a outra pessoa considerada como um todo. Atos, atributos e consequências têm recortes próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-orgulho-por-atributo-proprio",
+      "kind": "faceta",
+      "label": "Orgulho social por atributo próprio",
+      "definition": "Estado associado a perceber um atributo próprio como valorizado em um enquadramento social, distinguido do orgulho por realizar um ato ou obter um resultado específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-vergonha-por-acao-propria",
+      "kind": "faceta",
+      "label": "Vergonha social por ação própria",
+      "definition": "Estado associado a avaliar negativamente uma ação própria em relação a critérios sociais, atribuindo o ato a si. O objeto é a ação, com a avaliação de atributo e a culpa preservadas como juízos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-satisfacao-consigo-em-criterio-social",
+      "kind": "faceta",
+      "label": "Satisfação consigo em enquadramento social",
+      "definition": "Estado favorável referido à maneira de se avaliar em situação social, com o próprio indivíduo como objeto e sem exigir êxito em um ato particular.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-afeto-amoroso-por-outra-pessoa",
+      "kind": "faceta",
+      "label": "Afeto amoroso dirigido a outra pessoa",
+      "definition": "Estado afetivo referido à outra pessoa de forma abrangente, com o tipo de vínculo, a reciprocidade e a conduta deixados indeterminados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-simpatia-pela-pessoa",
+      "kind": "faceta",
+      "label": "Afeição favorável dirigida à pessoa (simpatia social)",
+      "definition": "Estado de disposição afetiva favorável à outra pessoa como referente global em uma ocasião, distinto de compaixão por uma dificuldade específica e de uma disposição própria duradoura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-antipatia-pela-pessoa",
+      "kind": "faceta",
+      "label": "Antipatia dirigida à pessoa",
+      "definition": "Desagrado referido à outra pessoa de forma abrangente, distinguido da avaliação desfavorável de um ato, de um atributo ou de um resultado isolado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-gratidao-por-beneficio-atribuido",
+      "kind": "faceta",
+      "label": "Gratidão por benefício atribuído à ação alheia",
+      "definition": "Estado referido a uma consequência vista como favorável para si e atribuída à ação de outra pessoa, com a atribuição preservada como apreciação de quem relata.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-raiva-por-consequencia-atribuida-a-outro",
+      "kind": "faceta",
+      "label": "Raiva por consequência adversa atribuída à ação alheia",
+      "definition": "Estado referido a uma consequência vista como adversa para si e atribuída à ação de outra pessoa, com a atribuição preservada como apreciação de quem relata.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-admiracao-por-atributo-alheio",
+      "kind": "faceta",
+      "label": "Admiração por atributo percebido em outra pessoa",
+      "definition": "Estado ligado a perceber nela um atributo valorizado. A comparação social integra a explicação proposta para esse caso, cujo objeto difere de um ato específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-tedio-epistemico-apos-impasse",
+      "kind": "faceta",
+      "label": "Tédio epistêmico após perda de relevância em um impasse",
+      "definition": "Recorte do tédio relacionado à compreensão de um problema que se tornou menos relevante para a pessoa após incongruência percebida e ainda não resolvida. A sequência temporal por si deixa a causa indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-relaxamento-durante-realizacao",
+      "kind": "faceta",
+      "label": "Relaxamento durante atividade de realização",
+      "definition": "Estado agradável e de baixa ativação tal como classificado na teoria, referido à própria atividade de realização em curso e distinto de reações após conhecer seu desfecho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-alivio-apos-desfecho-adverso-evitado",
+      "kind": "faceta",
+      "label": "Alívio retrospectivo de realização após evitar desfecho adverso",
+      "definition": "Recorte do alívio de realização que a pessoa situa ao constatar a resolução favorável de uma tarefa cujo desfecho antecipava como adverso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
     }
   ],
   "relations": [
@@ -65934,6 +66090,188 @@
         "version": 1
       },
       "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-emocoes-referidas-a-pessoa-inteira",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-orgulho-por-atributo-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-vergonha-por-acao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-satisfacao-consigo-em-criterio-social",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-afeto-amoroso-por-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-referidas-a-pessoa-inteira",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-simpatia-pela-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-referidas-a-pessoa-inteira",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-antipatia-pela-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-referidas-a-pessoa-inteira",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-gratidao-por-beneficio-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-raiva-por-consequencia-atribuida-a-outro",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-admiracao-por-atributo-alheio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-tedio-epistemico-apos-impasse",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-relaxamento-durante-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-atividade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-alivio-apos-desfecho-adverso-evitado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-de-desfechos-retrospectivos",
+        "version": 1
+      },
+      "predicate": "parte_de",
       "source_ids": [
         "pekrun-controle-valor-2024"
       ]

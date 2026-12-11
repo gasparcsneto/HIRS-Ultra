@@ -950,6 +950,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1744,6 +1745,47 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertIn(limitation, guides[indicator]["limitation"])
             self.assertIn("recusa", guides[indicator]["limitation"])
             self.assertIn("dependência", guides[indicator]["limitation"])
+
+    def test_contextual_emotions_preserve_referents_and_existing_observations(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-contextual-emotion-facets-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, previous_parents, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
+        self.assertEqual(links, previous_links)
+        whole_person = "pekrun-emocoes-referidas-a-pessoa-inteira"
+        self.assertEqual(parents[whole_person], {"pekrun-emocoes-sociais-sobre-outras-pessoas"})
+        self.assertEqual(active[whole_person]["kind"], "subdominio")
+        expected = {
+            "pekrun-emocoes-sociais-sobre-si": {
+                "pekrun-orgulho-por-atributo-proprio", "pekrun-vergonha-por-acao-propria",
+                "pekrun-satisfacao-consigo-em-criterio-social",
+            },
+            whole_person: {
+                "pekrun-afeto-amoroso-por-outra-pessoa", "pekrun-simpatia-pela-pessoa", "pekrun-antipatia-pela-pessoa",
+            },
+            "pekrun-emocoes-sociais-sobre-outras-pessoas": {
+                "pekrun-gratidao-por-beneficio-atribuido", "pekrun-raiva-por-consequencia-atribuida-a-outro",
+                "pekrun-admiracao-por-atributo-alheio",
+            },
+            "pekrun-emocoes-epistemicas": {"pekrun-tedio-epistemico-apos-impasse"},
+            "pekrun-emocoes-atividade": {"pekrun-relaxamento-durante-realizacao"},
+            "pekrun-emocoes-de-desfechos-retrospectivos": {"pekrun-alivio-apos-desfecho-adverso-evitado"},
+        }
+        states = set().union(*expected.values())
+        self.assertEqual(set(active) - set(previous), states | {whole_person})
+        self.assertEqual(classes.overrides(sheet), {whole_person: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
+        for parent, children in expected.items():
+            for identifier in children:
+                self.assertEqual(parents[identifier], {parent})
+                self.assertEqual((active[identifier]["kind"], active[identifier]["status"], active[identifier]["source_ids"]),
+                                 ("faceta", "candidato", ["pekrun-controle-valor-2024"]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

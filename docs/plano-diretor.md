@@ -1035,3 +1035,13 @@ explicita janela, recusa e limites de interpretação. O mesmo
 caso pode ser origem compartilhada de vários registros.
 [RDoC, definições oficiais](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
 · [Pekrun, 2024](https://doi.org/10.1007/s10648-024-09909-7)
+
+O Atlas 0.81.0 acrescenta doze estados candidatos e um agrupamento
+social. O recorte distingue atributos, ações, consequências e a
+pessoa como um todo na avaliação social. Atribuir uma consequência
+à ação alheia expressa a perspectiva de quem relata. Também entram
+o tédio após um impasse de compreensão, o relaxamento durante a
+atividade e o alívio diante de um desfecho favorável antes tido
+como adverso. São fichas conceituais. Os vínculos de observação e
+os instrumentos mantêm suas revisões.
+[Pekrun, 2024, Tabela 2 e pp. 20–22](https://doi.org/10.1007/s10648-024-09909-7)
