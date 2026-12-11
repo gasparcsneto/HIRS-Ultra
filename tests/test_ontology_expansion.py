@@ -935,6 +935,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1193,6 +1194,44 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(active[item]["status"], "candidato")
         self.assertEqual(active[group]["kind"], "subdominio")
         self.assertIn("podem interagir", active[group]["definition"])
+
+    def test_sleep_fatigue_curation_keeps_state_perception_and_function_separate(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-sleep-fatigue-conceptual-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        sources = ("nimh-rdoc-definitions", "promis-adult-core-domains")
+        items = {
+            "rdoc-arquitetura-estados-sono": ("macro-41", "agrupamento", sources[0], "macro-41"),
+            "rdoc-sono-estado-nrem": ("rdoc-arquitetura-estados-sono", "estado", sources[0], "macro-41"),
+            "rdoc-sono-estado-rem": ("rdoc-arquitetura-estados-sono", "estado", sources[0], "macro-41"),
+            "rdoc-sono-regulacao-homeostatica": ("rdoc-regulacao-sono-vigilia", "faceta", sources[0], "macro-41"),
+            "promis-sono-profundidade-percebida": ("promis-experiencia-sono", "faceta", sources[1], "macro-41"),
+            "promis-experiencia-fadiga": ("macro-45", "agrupamento", sources[1], "macro-45"),
+            "promis-fadiga-cansaco-percebido": ("promis-experiencia-fadiga", "estado", sources[1], "macro-45"),
+            "promis-fadiga-interferencia-no-cotidiano": ("promis-experiencia-fadiga", "condicao_funcional", sources[1], "macro-45"),
+        }
+        self.assertEqual(classes.overrides(sheet), {key: (1, category) for key, (_, category, _, _) in items.items()})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), set(items))
+        self.assertEqual({edge["from"]["id"]: edge["predicate"] for edge in batch["relations"]},
+                         dict.fromkeys(items, "parte_de"))
+        for key, (parent, category, source, macro) in items.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(containing_macros(key, macros, parents), [macro])
+            self.assertEqual((active[key]["version"], active[key]["status"], active[key]["source_ids"]),
+                             (1, "candidato", [source]))
+            self.assertEqual(active[key]["kind"], "subdominio" if category == "agrupamento" else "faceta")
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

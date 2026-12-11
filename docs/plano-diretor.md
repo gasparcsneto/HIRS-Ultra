@@ -805,3 +805,18 @@ entrega sem formular uma explicação deixa a elaboração individual
 indeterminada. Dividir tarefas sem discutir como se aprende deixa em
 aberto a elaboração entre pares. O lote acrescenta relações hierárquicas
 candidatas. [Schraw e Moshman, seção Sources of Metacognitive Theories, pp. 362–365](https://doi.org/10.1007/BF02212307)
+
+O Atlas 0.66.0 acrescenta dois agrupamentos e seis características
+candidatas em Sono e repouso e Bem-estar subjetivo. A arquitetura
+NREM e REM descreve estados fisiológicos. A profundidade percebida e
+a sensação de reparação são relatos que podem divergir entre si.
+Classificar os estágios exige observação fisiológica adequada. A
+regulação homeostática responde à história de vigília e sono, e pode
+atuar junto ao ritmo circadiano. Um horário regular, isolado, deixa
+a contribuição homeostática indeterminada.
+
+Em fadiga, a experiência de cansaço e a limitação atribuída a ela
+são características distintas. Uma pessoa pode relatar cansaço e
+concluir a atividade sem limitação percebida. As duas fichas são
+recortes curatoriais do domínio PROMIS. O lote preserva o grafo
+direto e a oferta de atividades. [RDoC, Sleep and Wakefulness](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [HealthMeasures, definições dos domínios PROMIS para adultos](https://healthmeasures.net/promis-basics/promis-domains/)
