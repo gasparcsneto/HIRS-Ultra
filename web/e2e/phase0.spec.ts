@@ -1397,12 +1397,17 @@ test('salva, retoma e vincula ao Atlas a classificação da figura composta', as
   await page.getByLabel('Foco do planejamento').selectOption('navon-estrutura-visual')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Distinguir a figura inteira/ }).click()
-  const experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  let controlled: Page | undefined
+  let experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
   await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
   await experiment.getByRole('checkbox').check()
   // Expected keys from the versioned sequence, with a deliberate local error.
   for (const [i, cross] of [true, false, false, false, false, true, true, false].entries()) {
     await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    if (controlled) {
+      await controlled.clock.runFor(1_200)
+      await controlled.clock.runFor(64)
+    }
     await expect(experiment.getByRole('img', { name: 'Estímulo visual composto' })).toBeVisible()
     await experiment.getByRole('button', { name: cross ? 'É uma cruz' : 'É um quadrado', exact: true }).click()
     await experiment.getByRole('button', { name: i === 0 ? 'Média' : 'Prefiro pular' }).click()
@@ -1414,8 +1419,16 @@ test('salva, retoma e vincula ao Atlas a classificação da figura composta', as
       await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
       await page.getByRole('button', { name: 'Retomar investigação' }).click()
       await experiment.getByRole('checkbox').check()
+      // The first trial and real reload remain on the browser clock.
+      // Controlled time advances only the pending timers and frames in repeats.
+      controlled = await openSavedMemoryWithControlledClock(page)
+      experiment = controlled.getByRole('group', { name: 'Tarefa visual original', exact: true })
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await experiment.getByRole('checkbox').check()
     }
   }
+  const resultsPage = controlled!
+  await resultsPage.clock.resume()
   await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
   await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
   await expect(experiment).toHaveCount(0)
@@ -1425,9 +1438,9 @@ test('salva, retoma e vincula ao Atlas a classificação da figura composta', as
     { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 1 },
     { trials: 4, correct: 3, errors: 1, omissions: 0, confidence_responses: 0 },
   ])
-  await page.goto('/#atlas?caracteristica=hirs28-visual-global&perspectiva=comportamental')
-  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  await expect(page.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  await resultsPage.goto('/#atlas?caracteristica=hirs28-visual-global&perspectiva=comportamental')
+  await resultsPage.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(resultsPage.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   expect((await (await request.get('/api/personal/evidence/hirs28-visual-global')).json()).links).toEqual([])
 })
@@ -1444,11 +1457,16 @@ test('busca visual original registra condições, recuperação do rascunho e ex
   await page.getByLabel('Foco do planejamento').selectOption('wolfe-busca-visual')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Localizar um triângulo entre símbolos/ }).click()
-  const experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  let controlled: Page | undefined
+  let experiment = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
   await experiment.getByLabel('Contexto da tarefa').selectOption('estudo')
   await experiment.getByRole('checkbox').check()
   for (const [i, present] of [true, false, true, false, true, false, true, false].entries()) {
     await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    if (controlled) {
+      await controlled.clock.runFor(1_200)
+      await controlled.clock.runFor(64)
+    }
     await expect(experiment.getByRole('img', { name: 'Conjunto para busca visual' })).toBeVisible()
     await experiment.getByRole('button', { name: present ? 'Há um triângulo' : 'Não há triângulo', exact: true }).click()
     await experiment.getByRole('button', { name: i === 0 ? 'Média' : 'Prefiro pular' }).click()
@@ -1460,8 +1478,16 @@ test('busca visual original registra condições, recuperação do rascunho e ex
       await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
       await page.getByRole('button', { name: 'Retomar investigação' }).click()
       await experiment.getByRole('checkbox').check()
+      // The first trial and real reload remain on the browser clock.
+      // Controlled time advances only the pending timers and frames in repeats.
+      controlled = await openSavedMemoryWithControlledClock(page)
+      experiment = controlled.getByRole('group', { name: 'Tarefa visual original', exact: true })
+      await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+      await experiment.getByRole('checkbox').check()
     }
   }
+  const resultsPage = controlled!
+  await resultsPage.clock.resume()
   await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
   await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
   await expect(experiment).toHaveCount(0)
@@ -1470,9 +1496,9 @@ test('busca visual original registra condições, recuperação do rascunho e ex
     { label: 'Seis símbolos', counts: { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 1 } },
     { label: 'Doze símbolos', counts: { trials: 4, correct: 4, errors: 0, omissions: 0, confidence_responses: 0 } },
   ])
-  await page.goto('/#atlas?caracteristica=hirs29-busca-alvo&perspectiva=comportamental')
-  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  await expect(page.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  await resultsPage.goto('/#atlas?caracteristica=hirs29-busca-alvo&perspectiva=comportamental')
+  await resultsPage.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(resultsPage.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
   expect((await (await request.get('/api/personal/evidence/hirs29-busca-alvo')).json()).links).toEqual([])
 })
