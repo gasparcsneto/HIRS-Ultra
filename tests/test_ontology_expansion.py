@@ -966,6 +966,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1782,6 +1783,15 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-01", "macro-06", "macro-10", "macro-14", "macro-41", "macro-49"},
             {"hexaco-descricoes", "hexaco-official-facets", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
              "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995",
+             "vignoles-motivos-identidade-2006"},
+        )
+
+    def test_identity_and_function_observations_separate_reported_action_and_opportunity(self):
+        self.assert_new_direct_observations(
+            "ontology-identity-function-observables-batch.json", "hio-observaveis-de-identidade-e-funcionamento.tsv", 19,
+            {"macro-01", "macro-10", "macro-14", "macro-18", "macro-19", "macro-25", "macro-37",
+             "macro-38", "macro-47", "macro-49"},
+            {"ipip-ab5c-preliminar", "oms-cif-lista-2-1a", "schraw-moshman-teorias-metacognitivas-1995",
              "vignoles-motivos-identidade-2006"},
         )
 

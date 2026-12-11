@@ -910,6 +910,15 @@ são integração e capacidade de explicação e previsão. A edição é
 conceitual e mantém os indicadores diretos existentes.
 [Lote, definições e fontes](../catalog/ontology-social-identity-metacognition-batch.json)
 
+O Atlas 0.97.0 acrescenta 19 primeiras ligações diretas em dez
+macrodomínios. Centralidade, ação relatada e contentamento mantêm
+referentes próprios. Previsão metacognitiva ocorre antes do resultado.
+As vinhetas CIF separam participação, acesso e resultado sem inferir
+capacidade. As duas operações AB5C preservam a distinção entre manter
+um arranjo e criá-lo, e comparam passos só com a mesma finalidade e
+restrições. As fichas mantêm a recusa e não usam itens instrumentais.
+[Lote, definições e fontes](../catalog/ontology-identity-function-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

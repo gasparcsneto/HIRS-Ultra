@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.96.0",
+  "ontology_release": "0.97.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4633,6 +4633,120 @@
       "context": "Vinheta autoral impessoal de comunidade fictícia, sem identificar serviço de pessoa real, registro administrativo ou informação clínica.",
       "window": "Antes de indicar se o serviço foi procurado ou surtiu algum efeito.",
       "limitation": "A oferta de ajuda por amizade e o acesso a assistência clínica têm outros referentes. Não produzir qualificador funcional ou inferir efeito do serviço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-centralidade-declarada-de-elemento-identitario": {
+      "method": "Oferecer duas referências genéricas escolhidas pela pessoa e registrar se alguma é descrita como central, com a razão apenas em categoria facultativa.",
+      "context": "Autorreflexão voluntária, sem pedir nomes, pertencimentos específicos ou informação de outras pessoas.",
+      "window": "Na ocasião da autorreflexão, antes de consultar registros anteriores.",
+      "limitation": "A apreciação favorável pode variar independentemente da centralidade. Centralidade de elemento não equivale a avaliá-lo favoravelmente, pertencer a grupo específico ou observá-lo na conduta. Sem nomes, categorias protegidas ou ranking de pessoas. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-acao-relatada-que-expressa-elemento-identitario": {
+      "method": "Anotar se a pessoa indica um ato que efetivamente ocorreu no episódio e a relação declarada com referência neutra escolhida por ela.",
+      "context": "Episódio neutro já delimitado, sem solicitar material identitário, nomes ou imagens.",
+      "window": "Logo após a descrição do episódio, antes de revisar a importância atribuída ao elemento.",
+      "limitation": "O vínculo permanece uma interpretação declarada do ato. Planejar o ato, fazer uma autodescrição ou considerar o elemento central não estabelecem ocorrência. Separar relato e ação observável; sem material pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-contentamento-declarado-com-elemento-identitario": {
+      "method": "Registrar se a pessoa descreve contentamento, neutralidade ou descontentamento com a referência escolhida, sem escala ou classificação global.",
+      "context": "Autorreflexão individual facultativa sobre referência genérica e sem conteúdo identificável.",
+      "window": "No momento em que o referente é escolhido e antes de comparar ocasiões.",
+      "limitation": "Guardar a avaliação somente com o referente declarado e consentido. Satisfação com toda a vida, com participar de um grupo ou centralidade do elemento não equivalem. Aceitar neutralidade e ausência. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-ligacao-de-experiencias-em-quadro-metacognitivo": {
+      "method": "Solicitar, se a pessoa desejar, duas descrições genéricas de aprendizagem e registrar se ela enuncia a ligação que permite entendê-las no mesmo quadro.",
+      "context": "Duas ocasiões neutras e comparáveis, com referência a experiência e crença separadas.",
+      "window": "Ao término da segunda descrição, antes de sugerir conexões.",
+      "limitation": "Não avaliar maturidade ou classificação da teoria. Só listar fatos, atribuir uma teoria a si ou lembrar a origem de uma crença não demonstra integração. Não classificar a pessoa em teoria formal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-explicacao-do-episodio-em-quadro-metacognitivo": {
+      "method": "Distinguir o evento de aprendizagem descrito da relação em um quadro metacognitivo que a pessoa usa para explicá-lo. Registrar se a relação foi explicitada.",
+      "context": "Ocasião autoral de aprendizagem com resultado conhecido e explicação facultativa.",
+      "window": "Após o resultado relatado, antes de receber interpretação de outra fonte.",
+      "limitation": "Explicação relatada não estabelece mecanismo causal. Explicar condição de uma tarefa, declarar acerto, racionalizar uma escolha ou sugerir estratégia não implica um quadro articulado nem explicação verdadeira. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-previsoes-comparadas-em-quadro-metacognitivo": {
+      "method": "Antes de duas situações neutras, registrar as previsões e a relação usada pela pessoa para justificar diferença ou semelhança entre elas.",
+      "context": "Descrição autoral de duas ocasiões comparáveis, com condição e referente explícitos e sem usar um teste.",
+      "window": "Antes de iniciar as situações ou de conhecer seus resultados.",
+      "limitation": "Não usar acerto posterior nem certeza como substituto da justificativa. Não duplicar previsão isolada de compreensão antes da leitura, decisão condicional ou acurácia de resultado. Sem medir nível de teoria ou certeza. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-tentativa-de-aprender-procedimento-de-leitura": {
+      "method": "Descrever em uma vinheta de instrução se houve tentativa de interpretar um arranjo escrito com procedimento que ainda estava sendo aprendido.",
+      "context": "Caso autoral e neutro, com procedimento e oportunidade descritos separadamente.",
+      "window": "Durante a etapa instrutiva descrita, antes de um eventual resultado.",
+      "limitation": "Não registra nível de leitura nem capacidade cognitiva. Leitura habitual, compreensão já adquirida ou aferição de desempenho em único momento não são aquisição de procedimento. Sem teste ou exposição real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-tentativa-de-aprender-procedimento-de-escrita": {
+      "method": "Em situação autoral, indicar ocorrência de tentativa de produzir uma inscrição nova e se existe orientação disponível, em campos separados.",
+      "context": "Ocasião neutra de instrução descrita, sem texto ou amostra de escrita pessoal.",
+      "window": "Na etapa inicial de tentativa de produzir a inscrição.",
+      "limitation": "Um registro escrito já dominado não mostra aquisição. Produzir texto conhecido, digitar mais rápido e memória ortográfica não são a mesma aquisição. Sem material de participantes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-tentativa-de-aprender-procedimento-de-calculo": {
+      "method": "Em vinheta de estudo, registrar se a pessoa fictícia experimenta o procedimento novo e em que etapa, separando tentativa de acerto.",
+      "context": "Situação educacional fictícia com a oportunidade de usar o procedimento explicitada.",
+      "window": "Entre a instrução descrita e uma eventual resposta, em uma ocorrência.",
+      "limitation": "Não pontuar nem inferir capacidade aritmética. Acertar cálculo conhecido, capacidade matemática alegada e tempo da interface não equivalem a aprender a calcular. Sem pontuar. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-execucao-situada-de-duas-tarefas": {
+      "method": "Em um exemplo autoral, separar tarefas iniciadas, ordem declarada e passos concorrentes ou dependentes, admitindo uma tarefa não iniciada.",
+      "context": "Vinheta de afazeres com objetivo e condições definidos, sem coletar desempenho real.",
+      "window": "Durante a janela do episódio descrito, antes da síntese de seu resultado.",
+      "limitation": "Planejamento em abstrato não demonstra execução. Lista de metas e planejamento em abstrato não demonstram execução múltipla; alternância simples em teste cognitivo tem outra unidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-etapa-propria-de-troca-em-conversa": {
+      "method": "Em uma troca neutra já descrita, indicar etapa em que a pessoa diz ter iniciado, sustentado ou encerrado a conversa, sem gravar o conteúdo.",
+      "context": "Episódio voluntário e genérico, sem áudio, citações ou identificação de outra pessoa.",
+      "window": "Na janela da conversa referida, preservando a sequência do episódio.",
+      "limitation": "Uma pessoa pode falar sem conduzir uma troca. Houve ocasião para falar, falar sozinho e notar um interlocutor não estabelecem condução da conversa. Sem áudio, citações ou identificação de terceiros. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-levantar-ou-transportar-objeto-em-vinheta": {
+      "method": "Na descrição de uma cena autoral, registrar se houve elevação ou transporte, pontos genéricos e possível ajuda, sem solicitar demonstração física.",
+      "context": "Vinheta ficcional sem risco físico e sem aferição de esforço ou peso.",
+      "window": "Do primeiro contato descrito ao término da ação, com interrupção separada.",
+      "limitation": "Uma condição de acesso ou força percebida não comprova movimento. Disponibilidade de equipamento, força percebida e gesto sem movimento de objeto não equivalem. Não solicitar demonstração física. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-pega-fina-e-reposicionamento-em-vinheta": {
+      "method": "Em situação autoral, indicar se há pega direta seguida de reposicionamento e em que passo, separando ferramenta e participação.",
+      "context": "Vinheta de manipulação sem solicitar que a pessoa realize a ação.",
+      "window": "Na etapa delimitada do afazer descrito, antes do resultado final.",
+      "limitation": "Não inferir destreza nem grau de dificuldade funcional. Destreza percebida PROMIS, disponibilidade de ferramenta e resultado final do afazer não mostram ocorrência da manipulação. Sem solicitação motora. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-tentativa-e-obtencao-de-bem-cotidiano": {
+      "method": "Em uma vinheta de retirada gratuita, separar solicitação, acesso ao ponto de entrega e obtenção. Registrar a ação, sem simular pagamento.",
+      "context": "Situação autoral genérica, sem operação administrativa ou compra real.",
+      "window": "Da primeira tentativa ao encerramento do episódio descrito.",
+      "limitation": "Disponibilidade de um recurso e obtenção do bem são referentes distintos. Sistema acessível, interesse e transação financeira não bastam. Excluir se o caso virar variante administrativa já documentada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-participacao-em-aprendizagem-informal-delimitada": {
+      "method": "Classificar se, numa vinheta de aprendizagem, houve participação na atividade e se a ocasião era independente de programa formal.",
+      "context": "Ocasião educacional fictícia com tipo de atividade, programa e participação em campos próprios.",
+      "window": "Na janela da ocasião descrita, sem inferir efeito posterior.",
+      "limitation": "A disponibilidade da ocasião não comprova participação. Acesso a formação, busca de informação sem ação e sucesso em leitura não equivalem. Não duplicar d140/d145/d150 na mesma unidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-manutencao-de-arranjo-depois-do-uso": {
+      "method": "Descrever arranjo inicial comum em situação autoral e registrar o que acontece ao final de cada uso, separando manter, recompor e reorganizar.",
+      "context": "Duas ocasiões fictícias de uso com o mesmo arranjo inicial e finalidade preservada.",
+      "window": "Ao fim de cada uso descrito, após registrar o ponto de partida.",
+      "limitation": "A manutenção de arranjo difere da organização inicial e não mede disposição geral. Arranjar materiais pela primeira vez e preferir ordem não são manutenção. Excluir equivalência com HEXACO organização ou classificação funcional idêntica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-passos-para-objetivo-concluido-sob-regra-comum": {
+      "method": "Em situação autoral, contar passos de dois percursos antes definidos, apenas se ambos preservam objetivo, qualidade e requisitos. Anotar recursos separadamente.",
+      "context": "Simulação fictícia com dois percursos funcionais e critérios de conclusão equivalentes.",
+      "window": "Após registrar o término de cada percurso em uma mesma janela.",
+      "limitation": "Passos não constituem escore de eficiência pessoal. Tempo bruto, resultado de qualidade diferente e retirar requisito não equivalem ao contraste. Não inferir traço, escore ou superioridade geral. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-condicao-de-acesso-a-sistema-habitacional": {
+      "method": "Em vinheta inventada, indicar se o programa de habitação descrito possui via de ingresso disponível à situação fictícia e guardar a condição textual como categoria.",
+      "context": "Situação ficcional de política habitacional, sem moradia ou cadastro de pessoa real.",
+      "window": "No momento descrito da possibilidade de ingresso, antes de inscrição ou uso.",
+      "limitation": "Condição de acesso não confirma recebimento de atendimento. Acessibilidade física de prédio e moradia ocupada não demonstram acesso institucional. Excluir se for repetição de ajuda geral e575. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs97-condicao-de-acesso-a-orientacao-juridica": {
+      "method": "Em vinheta inventada, registrar se a situação tem uma via institucional de orientação e classificar a condição descrita, sem avaliar direito ou caso real.",
+      "context": "Situação ficcional com canal jurídico delimitado e sem informações do participante.",
+      "window": "No recorte anterior a eventual contato com o serviço.",
+      "limitation": "Sem aconselhamento, garantia de acesso ou enquadramento jurídico individual. Exercer direito, receber ajuda informal e disponibilidade de informação aberta não equivalem. Sem dados, aconselhamento ou tarefa administrativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }
