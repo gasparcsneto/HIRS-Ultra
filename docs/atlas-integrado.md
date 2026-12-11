@@ -21,6 +21,11 @@ um elemento nessa contagem quando a API indica revisão ativa e a revisão
 coincide com a que o Atlas apresenta. As linhas de revisões anteriores
 ou de elementos retirados continuam na consulta histórica.
 
+A lista completa de elementos candidatos é montada quando seu painel
+é aberto. A busca do próprio Atlas por característica ou identificador
+continua disponível com o painel fechado. Abra a lista para usar nela
+a busca de texto do navegador.
+
 Os links de cobertura, proveniência e temporalidade do relatório HMAA abrem
 o dossiê correspondente no Atlas. Nos níveis Deep e Ultra, a seção de
 temporalidade também oferece a cronologia dos nós com vínculos. O retorno

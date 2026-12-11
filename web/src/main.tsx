@@ -341,6 +341,7 @@ function Registry({ foundation }: { foundation: Foundation }) {
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
   const [coverageScope, setCoverageScope] = useState('')
+  const [catalogOpen, setCatalogOpen] = useState(false)
   const [atlasHash, setAtlasHash] = useState(() => location.hash)
   useEffect(() => {
     const refresh = () => setAtlasHash(location.hash)
@@ -369,11 +370,11 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
       <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
-      <details className="card panel">
+      <details className="card panel" onToggle={(event) => setCatalogOpen(event.currentTarget.open)}>
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
-        <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
+        {catalogOpen && <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
           <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
-        )}</ul>
+        )}</ul>}
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>
