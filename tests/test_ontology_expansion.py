@@ -961,6 +961,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-interesse-e-funcionamento-percebido.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interesse-funcao-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-linguagem-e-sinais-sociais.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1980,6 +1981,35 @@ class OntologyExpansionTest(unittest.TestCase):
         for key, node in added.items():
             source = "promis-adult-core-domains" if key.startswith("promis-") else "renninger-bachrach-hidi-interesse-2019"
             self.assertEqual((node["kind"], node["status"], node["source_ids"]), ("faceta", "candidato", [source]))
+
+    def test_social_signals_and_language_concepts_distinguish_roles_results_and_hypotheses(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-language-social-signal-concepts-batch.json", "hio-linguagem-e-sinais-sociais.tsv",
+        )
+        reception = {key for key in added if key.startswith("rdoc-recepcao-")}
+        production = {key for key in added if key.startswith("rdoc-producao-")}
+        animacy = {key for key in added if key.startswith("rdoc-animacidade-")}
+        results = {"wagers-atracao-com-nome-nao-interposto", "wagers-custo-de-leitura-apos-atrator-plural"}
+        hypotheses = {
+            "wagers-hipotese-de-recuperacao-no-verbo", "wagers-hipotese-de-recuperacao-apos-discrepancia",
+        }
+        self.assertEqual((len(reception), len(production), len(animacy)), (3, 3, 3))
+        self.assertEqual(set(added), reception | production | animacy | results | hypotheses)
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys(reception | animacy | hypotheses, (1, "faceta")),
+            **dict.fromkeys(production, (1, "comportamento")), **dict.fromkeys(results, (1, "evidencia")),
+        })
+        for keys, parent, source in (
+            (reception, "rdoc-recepcao-sinais-nao-faciais", "nimh-rdoc-definitions"),
+            (production, "rdoc-producao-sinais-nao-faciais", "nimh-rdoc-definitions"),
+            (animacy, "rdoc-percepcao-animacidade", "nimh-rdoc-definitions"),
+            (results, "wagers-atracao-na-compreensao-de-concordancia", "wagers-lau-phillips-atracao-concordancia-2009"),
+            (hypotheses, "wagers-hipotese-de-interferencia-na-recuperacao", "wagers-lau-phillips-atracao-concordancia-2009"),
+        ):
+            for key in keys:
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(added[key]["source_ids"], [source])
+                self.assertEqual(added[key]["status"], "candidato")
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

@@ -1197,3 +1197,17 @@ a revisão voluntária de uma posição e a verificação efetiva de uma
 consequência antes de escolher são operações candidatas. Os guias
 preservam recusa, informação insuficiente e origem compartilhada.
 [Lote, definições e fontes](../catalog/ontology-interest-function-context-observables-batch.json)
+
+O Atlas 0.92.0 distingue treze recortes conceituais. Gestos,
+prosódia e vocalização não lexical têm fichas próprias para
+recepção e produção. Configuração facial, resposta contingente
+e movimento biológico são pistas possíveis de animacidade, com
+referentes distintos de identidade e interpretação de intenção.
+[RDoC, comunicação e percepção social](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+Na compreensão de concordância em inglês, a presença de atração
+com nome não interposto e a diferença de tempo na leitura após
+um atrator plural são resultados do estudo. O início da recuperação
+no verbo ou após uma discrepância permanece em hipóteses alternativas.
+As fichas conservam a língua, o desenho e os contextos da fonte.
+[Wagers, Lau e Phillips, 2009](https://doi.org/10.1016/j.jml.2009.04.002)
