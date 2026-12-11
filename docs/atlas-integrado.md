@@ -132,3 +132,10 @@ Uma convergência declarada conta registros distintos vinculados à mesma
 revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
 A comparabilidade longitudinal e a independência dependem de evidências
 próprias.
+
+No modo longitudinal dos roteiros descritivos originais, o
+planejamento verifica a atividade e as duas edições gravadas antes
+de selecionar uma referência ou um retorno. A cronologia ainda mostra
+as evidências históricas associadas. Cada edição pode ter sua própria
+linha de base. Uma edição compatível é uma condição operacional para a
+comparação, cujos limites incluem a janela, o contexto e o método.

@@ -535,10 +535,24 @@ impl Context {
         })
     }
 
-    fn protocol_observation(task: &Activity, link: &evidence::Link) -> bool {
+    fn longitudinal_guide<'a>(task: &'a Activity, settings: &Settings) -> Option<&'a Protocol> {
+        task.protocol.as_ref().filter(|protocol| {
+            matches!(settings.temporality, Temporality::Longitudinal { .. })
+                && task.eligibility == "protocolo_descritivo_original"
+                && protocol.execution.mode == "orientado"
+        })
+    }
+
+    fn protocol_observation(task: &Activity, link: &evidence::Link, settings: &Settings) -> bool {
         task.protocol.as_ref().is_none_or(|protocol| {
             !protocol.require_diary
                 || (link.node_id == protocol.atlas_node && link.observation.method == "caderno")
+        }) && Self::longitudinal_guide(task, settings).is_none_or(|protocol| {
+            link.observation.matches_recorded_protocol(
+                task.id,
+                task.edition,
+                protocol.execution.version,
+            )
         })
     }
 
@@ -588,7 +602,7 @@ impl Context {
         let anchor = self.comparison_anchor(scope, task, settings);
         self.descriptive(scope, settings)
             .filter(|link| {
-                Self::protocol_observation(task, link)
+                Self::protocol_observation(task, link, settings)
                     && self.contextual_observation(link, settings)
                     && self.recent(link)
             })
@@ -678,7 +692,7 @@ impl Context {
         let id = event.evidence_id.as_ref()?;
         self.descriptive(scope, settings).find(|link| {
             &link.id == id
-                && Self::protocol_observation(task, link)
+                && Self::protocol_observation(task, link, settings)
                 && self.contextual_observation(link, settings)
         })
     }
@@ -975,10 +989,19 @@ fn propose(
             }
             let has_observation =
                 task.needs_observation && !ctx.options(scope.id, task, settings).is_empty();
-            // An original protocol can collect its first observation during the activity.
-            // A staged follow-up still requires a comparable observation.
+            let can_collect_follow_up = Context::longitudinal_guide(task, settings).is_some()
+                && anchor.is_some_and(|(previous, remaining)| {
+                    remaining == 0
+                        && previous
+                            .observation
+                            .observed_at
+                            .get(..10)
+                            .is_some_and(|date| date < ctx.today.as_str())
+                });
+            // An original guide can collect a compatible follow-up after the interval.
             if task.needs_observation
                 && !has_observation
+                && !can_collect_follow_up
                 && (task.scope.is_none() || anchor.is_some())
             {
                 continue;
@@ -1008,11 +1031,11 @@ fn propose(
                 reasons.push("evita_repeticao");
             }
             if task.needs_observation {
-                reasons.push(if has_observation {
-                    "observacao_contextual_disponivel"
-                } else {
-                    "coletar_primeira_observacao"
-                });
+                if has_observation {
+                    reasons.push("observacao_contextual_disponivel");
+                } else if !can_collect_follow_up {
+                    reasons.push("coletar_primeira_observacao");
+                }
                 if scope.contrary > 0 {
                     reasons.push("discordancia_a_investigar");
                 }

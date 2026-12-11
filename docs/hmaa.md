@@ -515,3 +515,13 @@ conferência inclui margens por posição e distância aos resultados de
 aplicar cada operação isoladamente. As escolhas descrevem o material
 e a execução. A atividade admite estratégias diferentes e o tempo é
 registrado pelo navegador. [McGrew (2014), p. 36](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+No acompanhamento longitudinal de roteiros descritivos originais, o
+HMAA usa como âncora ou retorno um registro ativo da mesma atividade,
+da edição vigente e da mesma versão de roteiro gravada. Mantém filtros
+de revisão, consentimento, contexto e cadência. Registros avulsos, de outra
+atividade ou de edição anterior permanecem no histórico. Na ausência de
+uma âncora compatível, uma execução atual pode iniciar nova linha de base.
+Com uma âncora vigente, a pessoa pode colher um novo registro após o
+intervalo, quando houver condição de comparar datas e contexto. Esse
+critério se limita à compatibilidade operacional de uma série descritiva.

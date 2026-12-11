@@ -79,6 +79,20 @@ pub(super) struct SavedProtocolVersions {
     protocol_guide_version: Option<String>,
 }
 
+impl Observation {
+    pub(super) fn matches_recorded_protocol(
+        &self,
+        activity: &str,
+        edition: &str,
+        guide_version: &str,
+    ) -> bool {
+        self.method == "caderno"
+            && self.evidence == activity
+            && self.saved_versions.activity_version.as_deref() == Some(edition)
+            && self.saved_versions.protocol_guide_version.as_deref() == Some(guide_version)
+    }
+}
+
 #[derive(Serialize)]
 pub struct Link {
     pub(super) id: String,

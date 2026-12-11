@@ -2156,6 +2156,184 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
 }
 
 #[tokio::test]
+async fn hmaa_longitudinal_guides_check_recorded_protocol_and_editions() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    hmaa_profile(&router).await;
+    let scope = "reese-coerencia";
+    let activity = "entrevista_identidade";
+    let node = "reese21-tempo-e-lugar";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    settings["minutes"] = json!(95);
+    settings["effort"] = json!(10);
+    settings["temporality"] = json!({"mode":"longitudinal","interval_days":7});
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    let start = |revision| json!({"action":"iniciar","revision":revision,"scope":scope,"activity":activity});
+    let save = |revision, context| {
+        json!({"action":"salvar_roteiro","revision":revision,
+        "accepted":true,"context":context,"answers":{
+            "etapa-1":"Situação sintética.","etapa-2":"Ação sintética.","etapa-3":"Relato sintético."
+        }})
+    };
+    let finish =
+        |revision| json!({"action":"concluir_roteiro","revision":revision,"accepted":true});
+    let route = format!("/api/personal/evidence/{node}");
+    let dossier = || async { local(&router, Method::GET, &route, Value::Null).await.1 };
+    let connect = || {
+        open_keyed_connection(
+            &directory.join("hirs.sqlite3"),
+            &key(),
+            rusqlite::OpenFlags::default(),
+        )
+        .unwrap()
+    };
+
+    assert_eq!(post(start(1)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(save(2, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(3)).await, StatusCode::NO_CONTENT);
+    let old = dossier().await;
+    let old_source = old["links"][0]["observation"]["id"].as_str().unwrap();
+    connect()
+        .execute(
+            "UPDATE personal_entries SET activity_version='0.9.0', protocol_guide_version='0.8.0'
+             WHERE id=?",
+            [old_source],
+        )
+        .unwrap();
+    assert_eq!(
+        dossier().await["atlas_evidence"]["observations"][0]["activity_version"],
+        "0.9.0"
+    );
+    assert_eq!(post(start(4)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(save(5, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(6)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(start(7)).await, StatusCode::UNPROCESSABLE_ENTITY);
+
+    let state = dossier().await;
+    let baseline = state["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] != old_source)
+        .unwrap();
+    let baseline_source = baseline["observation"]["id"].as_str().unwrap();
+    {
+        let db = connect();
+        db.execute(
+            "UPDATE hmaa_events SET happened_at=datetime('now','-8 days')
+                    WHERE event='concluida' AND evidence_id=?",
+            [baseline["id"].as_str().unwrap()],
+        )
+        .unwrap();
+        db.execute(
+            "UPDATE personal_entries SET recorded_at=datetime('now','-8 days') WHERE id=?",
+            [baseline_source],
+        )
+        .unwrap();
+    }
+    let mut incorrect = Vec::new();
+    for (index, (recorded_activity, edition, guide_version, context)) in [
+        ("trajetoria", "1.0.0", None, "cotidiano"),
+        (
+            "relatar_reciprocidade_em_ocasiao",
+            "1.0.0",
+            Some("1.0.0"),
+            "cotidiano",
+        ),
+        (activity, "1.0.0", Some("0.7.0"), "cotidiano"),
+        (activity, "0.7.0", Some("1.0.0"), "cotidiano"),
+        (activity, "1.0.0", Some("1.0.0"), "estudo"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let id = format!("9af0ea62-3bd7-46df-841a-{:012}", index + 1);
+        connect().execute(
+            "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,consent_version,
+                 consent_accepted_at,context,narrative,protocol_guide_version)
+             SELECT ?,profile_id,?,?,consent_version,consent_accepted_at,?,narrative,?
+             FROM personal_entries WHERE id=?",
+            rusqlite::params![id,recorded_activity,edition,context,guide_version,baseline_source],
+        ).unwrap();
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id":node,"node_version":1,"source_id":id,"method":"caderno",
+                    "direction":"inconclusiva","accepted":true
+                })
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        let current = dossier().await;
+        incorrect.push(
+            current["links"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|link| link["observation"]["id"] == id)
+                .unwrap()["id"]
+                .clone(),
+        );
+    }
+    let ready = hmaa_get(&router).await;
+    let return_candidate = ready["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|candidate| candidate["activity"]["id"] == activity)
+        .unwrap();
+    let reasons = return_candidate["reasons"].as_array().unwrap();
+    assert!(reasons.contains(&json!("retorno_longitudinal")));
+    assert!(!reasons.contains(&json!("coletar_primeira_observacao")));
+    assert_eq!(post(start(7)).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        hmaa_get(&router).await["running"]["evidence_options"],
+        json!([])
+    );
+    for id in incorrect {
+        assert_eq!(
+            post(json!({"action":"concluir","revision":8,"evidence_id":id})).await,
+            StatusCode::UNPROCESSABLE_ENTITY
+        );
+    }
+    assert_eq!(post(save(8, "estudo")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(9)).await, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(post(save(9, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(10)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(start(11)).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let stored = dossier().await;
+    let observations = stored["atlas_evidence"]["observations"].as_array().unwrap();
+    assert_eq!(observations.len(), 8);
+    assert!(
+        observations
+            .iter()
+            .any(|row| row["activity_version"] == "0.9.0")
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, &route, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[tokio::test]
 async fn hmaa_only_allows_different_context_or_method_with_separate_live_links() {
     let root = private_test_root();
     let router = app(
