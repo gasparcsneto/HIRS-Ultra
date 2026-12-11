@@ -1,0 +1,477 @@
+{
+  "base_release": "0.99.0",
+  "release": "0.100.0",
+  "nodes": [
+    {
+      "id": "pekrun-antecedentes-sociais-da-realizacao",
+      "kind": "subdominio",
+      "label": "Condições sociais da avaliação de realização",
+      "definition": "Agrupamento de condições sociais no recorte da teoria de controle e valor que podem anteceder avaliações de realização. A organização descreve condições e não estabelece seus efeitos em pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+      "kind": "subdominio",
+      "label": "Condições e preparação na busca de metas",
+      "definition": "Agrupamento das características de oportunidades e da preparação ou adaptação de meios discutidas na busca de metas. A ocorrência da oportunidade e a resposta à situação são referentes distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "pekrun-demanda-da-tarefa-de-realizacao",
+      "kind": "faceta",
+      "label": "Demanda da tarefa de realização",
+      "definition": "Condições e requisitos que uma tarefa impõe para atingir seu critério de conclusão. A unidade é a exigência em relação ao repertório requerido, separada da dificuldade percebida durante sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-importancia-da-realizacao-comunicada-diretamente",
+      "kind": "faceta",
+      "label": "Importância da realização comunicada diretamente",
+      "definition": "Mensagem verbal explícita sobre a importância de uma realização no contexto. O referente é a comunicação de importância, separada da avaliação feita pelo destinatário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-entusiasmo-demonstrado-durante-a-instrucao",
+      "kind": "faceta",
+      "label": "Entusiasmo demonstrado durante a instrução",
+      "definition": "Manifestação de entusiasmo da pessoa que ensina durante a atividade, considerada como informação do ambiente da pessoa que aprende. A manifestação não estabelece como o destinatário se sentiu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-patamar-de-realizacao-esperado-por-outrem",
+      "kind": "faceta",
+      "label": "Patamar de realização esperado por outrem",
+      "definition": "Resultado ou patamar de desempenho que alguém significativo espera numa situação de realização. A expectativa externa é distinta da probabilidade de êxito percebida pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-estrutura-competitiva-de-metas-de-realizacao",
+      "kind": "faceta",
+      "label": "Estrutura competitiva de metas de realização",
+      "definition": "Arranjo da situação em que os critérios ou as possibilidades de êxito colocam desempenhos em competição. A unidade é a estrutura da tarefa, separada da meta pessoal de superar outros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-estrutura-cooperativa-de-metas-de-realizacao",
+      "kind": "faceta",
+      "label": "Estrutura cooperativa de metas de realização",
+      "definition": "Arranjo da situação em que as contribuições se articulam a um critério compartilhado de realização. A unidade é o critério conjunto, que pode existir antes que as pessoas cooperem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-retorno-sobre-o-desempenho-alcancado",
+      "kind": "faceta",
+      "label": "Retorno sobre o desempenho alcançado",
+      "definition": "Informação comunicada a respeito da realização ocorrida numa tarefa. A comunicação tem como referente o desempenho alcançado, distinguindo-se de incentivo de caráter geral e da autoavaliação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-consequencia-externa-vinculada-ao-resultado",
+      "kind": "faceta",
+      "label": "Consequência externa ligada ao resultado de realização",
+      "definition": "Condição em que uma consequência externa está definida por referência ao resultado de realização. As condições, o valor atribuído e o recebimento efetivo são elementos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-composicao-de-desempenho-do-grupo-de-referencia",
+      "kind": "faceta",
+      "label": "Composição de desempenho do grupo de referência",
+      "definition": "Composição do grupo de realização no qual a pessoa está inserida, conforme características do desempenho dos integrantes no contexto. A descrição do grupo não estabelece comparação realizada nem efeito pessoal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-valorizacao-compartilhada-da-realizacao-no-contexto",
+      "kind": "faceta",
+      "label": "Valorização compartilhada da realização no contexto",
+      "definition": "Valorização da realização compartilhada no meio sociocultural da situação. O referente coletivo distingue o recorte de avaliações de valor de um único participante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "gollwitzer-duracao-curta-de-oportunidade-de-acao",
+      "kind": "faceta",
+      "label": "Oportunidade de ação de curta duração",
+      "definition": "Condição em que a oportunidade adequada de agir em direção a uma meta fica disponível por uma janela breve. A duração da oportunidade é distinta de detectá-la ou agir nela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-baixa-evidencia-da-oportunidade-disponivel",
+      "kind": "faceta",
+      "label": "Oportunidade de ação pouco evidente",
+      "definition": "Condição em que há oportunidade adequada de ação, porém ela é pouco evidente à primeira vista na situação. Sua visibilidade contextual é distinta da atenção empregada por uma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-remocao-contextual-de-concorrente-ante-a-acao",
+      "kind": "faceta",
+      "label": "Remoção prévia de uma influência concorrente",
+      "definition": "Ajuste do ambiente em que se retira previamente uma influência concorrente para proteger a busca de uma meta. A ficha descreve o ajuste realizado, separado da intenção de responder a uma distração futura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-combinacao-de-meio-para-metas-em-conflito",
+      "kind": "faceta",
+      "label": "Meio comum para metas em conflito",
+      "definition": "Combinação pela qual se escolhe um meio único que pode servir a duas metas em conflito. A integração preserva os dois referentes, em vez de apenas alternar ações ou abandonar uma meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-ensaio-antecipado-do-vinculo-entre-ocasiao-e-resposta",
+      "kind": "faceta",
+      "label": "Ensaio antecipado do vínculo entre ocasião e resposta",
+      "definition": "Repetição mental da ligação escolhida entre uma ocasião futura específica e a resposta pretendida. A ficha descreve o ensaio discutido na fonte, sem afirmar que ele fortalece o vínculo em uma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida",
+      "kind": "faceta",
+      "label": "Troca de meio após falha com a meta preservada",
+      "definition": "Reorientação para outro meio após uma tentativa malsucedida, com preservação da meta que a tentativa anterior buscava alcançar. A alteração da via é distinta de apenas avaliar a tentativa ou mudar o objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-avaliacoes-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-planejamento-contingente",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-demanda-da-tarefa-de-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-importancia-da-realizacao-comunicada-diretamente",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-entusiasmo-demonstrado-durante-a-instrucao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-patamar-de-realizacao-esperado-por-outrem",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-estrutura-competitiva-de-metas-de-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-estrutura-cooperativa-de-metas-de-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-retorno-sobre-o-desempenho-alcancado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-consequencia-externa-vinculada-ao-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-composicao-de-desempenho-do-grupo-de-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valorizacao-compartilhada-da-realizacao-no-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-antecedentes-sociais-da-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-duracao-curta-de-oportunidade-de-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-baixa-evidencia-da-oportunidade-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-remocao-contextual-de-concorrente-ante-a-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-combinacao-de-meio-para-metas-em-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-ensaio-antecipado-do-vinculo-entre-ocasiao-e-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-condicoes-e-preparacao-da-busca",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    }
+  ],
+  "sources": []
+}

@@ -969,6 +969,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2129,6 +2130,36 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(class_overrides[key], (1, science_class))
             source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "sdt-diretorio-aspiracoes-e-condutas-treinador"
             self.assertEqual(added[key]["source_ids"], [source])
+
+    def test_learning_appraisal_and_goal_pursuit_preserve_distinct_contexts(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-learning-appraisal-goal-conditions-batch.json", "hio-condicoes-de-avaliacao-e-busca-de-metas.tsv",
+        )
+        contexts = "pekrun-antecedentes-sociais-da-realizacao"
+        pursuit = "gollwitzer-condicoes-e-preparacao-da-busca"
+        self.assertEqual(parents[contexts], {"pekrun-avaliacoes-realizacao"})
+        self.assertEqual(parents[pursuit], {"gollwitzer-planejamento-contingente"})
+        context_cases = {key for key in added if parents[key] == {contexts}}
+        self.assertEqual(len(context_cases), 10)
+        pursuit_cases = {
+            "gollwitzer-duracao-curta-de-oportunidade-de-acao": "contexto",
+            "gollwitzer-baixa-evidencia-da-oportunidade-disponivel": "contexto",
+            "gollwitzer-remocao-contextual-de-concorrente-ante-a-acao": "comportamento",
+            "gollwitzer-combinacao-de-meio-para-metas-em-conflito": "faceta",
+            "gollwitzer-ensaio-antecipado-do-vinculo-entre-ocasiao-e-resposta": "faceta",
+            "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida": "faceta",
+        }
+        self.assertEqual(set(added), {contexts, pursuit} | context_cases | pursuit_cases.keys())
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys({contexts, pursuit}, (1, "agrupamento")),
+            **dict.fromkeys(context_cases, (1, "contexto")),
+            **{key: (1, science_class) for key, science_class in pursuit_cases.items()},
+        })
+        for key in {contexts} | context_cases:
+            self.assertEqual(added[key]["source_ids"], ["pekrun-controle-valor-2024"])
+        for key in pursuit_cases.keys() | {pursuit}:
+            self.assertEqual(added[key]["source_ids"], ["gollwitzer-intencoes-implementacao-1999"])
+        self.assertTrue(all(parents[key] == {pursuit} for key in pursuit_cases))
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(

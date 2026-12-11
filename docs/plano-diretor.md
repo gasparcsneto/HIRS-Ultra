@@ -936,6 +936,15 @@ privação permanece conceitual. A saliência de incentivo fica sem guia
 até haver contraste que a distinga de preferência e previsão de retorno.
 [Lote, definições e fontes](../catalog/ontology-aspiration-situated-observables-batch.json)
 
+O Atlas 0.100.0 delimita condições sociais da avaliação de realização
+e condições de busca de metas com dois subdomínios e 16 fichas
+conceituais. Demanda da tarefa, expectativa externa, estrutura de
+metas, retorno e composição do grupo têm referentes distintos. A
+troca de meio conserva a meta, e o ensaio antecipado tem por objeto o
+pareamento de ocasião e resposta. As fichas conservam as hipóteses
+da literatura e o grafo direto da edição anterior.
+[Lote, definições e fontes](../catalog/ontology-learning-appraisal-goal-conditions-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença
