@@ -919,6 +919,15 @@ um arranjo e criá-lo, e comparam passos só com a mesma finalidade e
 restrições. As fichas mantêm a recusa e não usam itens instrumentais.
 [Lote, definições e fontes](../catalog/ontology-identity-function-observables-batch.json)
 
+O Atlas 0.98.0 separa conteúdo de aspirações, motivos da ação e
+condutas de treinadores. A edição distingue na valoração prospectiva
+as referências declaradas pela fonte, as condições do estímulo e a
+possibilidade de atribuir saliência de incentivo. A privação fica
+somente no recorte conceitual, sem coleta ou proposta de tarefa.
+A fonte institucional descreve conceitos e a edição preserva a
+elegibilidade instrumental vigente.
+[Lote, definições e fontes](../catalog/ontology-aspirations-and-reward-valuation-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

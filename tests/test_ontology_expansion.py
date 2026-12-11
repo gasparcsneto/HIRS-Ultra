@@ -967,6 +967,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1835,13 +1836,14 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertIn("recusa", guides[indicator]["limitation"])
             self.assertIn("dependência", guides[indicator]["limitation"])
 
-    def conceptual_nodes_added(self, batch_file, sheet_file):
+    def conceptual_nodes_added(self, batch_file, sheet_file, source_file=None):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / batch_file)
         release = self.atlas_release(catalog, batch["release"])
         base = preceding(release, batch)
         sheet = catalog / "sources" / sheet_file
-        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        sources = review.load(catalog / "sources" / source_file) if source_file else []
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
         self.assertEqual(review.expand_batch(base, batch), release)
         previous, previous_parents, previous_links = current_graph(base)
         active, parents, links = current_graph(release)
@@ -2086,6 +2088,39 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(class_overrides[key], (1, science_class))
             self.assertEqual(added[key]["source_ids"], [sources[key.split("-")[0]]])
             self.assertEqual(added[key]["kind"], "nuance" if science_class == "relacao" else "faceta")
+
+    def test_aspiration_valuation_and_conduct_separate_goals_behaviors_and_conditions(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-aspirations-and-reward-valuation-batch.json", "hio-aspiracoes-e-valoracao.tsv",
+            "hio-aspiracoes-e-valoracao-fontes.json",
+        )
+        groups = {
+            "sdt-conteudos-de-aspiracoes-intrinsecas": "macro-09",
+            "sdt-conteudos-de-aspiracoes-extrinsecas": "macro-09",
+            "sdt-condutas-de-treinador-frente-a-necessidades": "macro-27",
+        }
+        expected = {key: (parent, "agrupamento") for key, parent in groups.items()}
+        for parent, keys in zip(groups, (
+            ("vinculos-significativos", "crescimento-pessoal", "contribuicao-comunitaria"),
+            ("riqueza", "fama", "imagem"),
+        )):
+            expected.update({"sdt-aspiracao-" + key: (parent, "faceta") for key in keys})
+        behavior = {key for key in added if key.startswith("sdt-conduta-")}
+        self.assertEqual(len(behavior), 3)
+        expected.update(dict.fromkeys(behavior, ("sdt-condutas-de-treinador-frente-a-necessidades", "comportamento")))
+        valuations = {
+            "referencia-a-informacao-externa": "faceta", "referencia-a-contribuicao-social": "faceta",
+            "referencia-a-experiencia-previa": "faceta", "modulada-por-propriedades-do-estimulo": "contexto",
+            "condicao-de-privacao": "contexto", "atribuicao-de-saliencia-de-incentivo": "faceta",
+        }
+        expected.update({"rdoc-valoracao-recompensa-" + key: ("rdoc-valoracao-recompensa", value)
+                         for key, value in valuations.items()})
+        self.assertEqual(added.keys(), expected.keys())
+        for key, (parent, science_class) in expected.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(class_overrides[key], (1, science_class))
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "sdt-diretorio-aspiracoes-e-condutas-treinador"
+            self.assertEqual(added[key]["source_ids"], [source])
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(
