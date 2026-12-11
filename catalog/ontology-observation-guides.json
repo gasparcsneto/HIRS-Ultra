@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.102.0",
+  "ontology_release": "0.103.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4957,6 +4957,108 @@
       "context": "Vinheta autoral sem pedir relato de fracasso real, com três marcos explicitados no material.",
       "window": "Cotejo antes e depois da falha, sem elicitar fracasso vivido.",
       "limitation": "Separar mudança do meio de mudança de objetivo. Mudança só de opinião, revisão após informação genérica, via reeditada e mudança de objetivo ficam fora. Extrair só quando os três marcos estiverem presentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-intencao-imediata-de-mover-percebida-no-relato": {
+      "method": "Declaração opcional sobre ter percebido a intenção de mover uma peça em situação neutra.",
+      "context": "Descrição voluntária de uma ocasião neutra, sem medir ou induzir movimento, sem solicitar material pessoal.",
+      "window": "Imediatamente antes da ação declarada.",
+      "limitation": "Ordem temporal reconstruída por relato pode ficar indeterminada. Plano remoto ou só movimento observado não estabelece consciência da intenção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-previsao-e-efeito-sensorial-na-mesma-vinheta": {
+      "method": "Preservar a previsão sensorial expressa de personagem e o efeito visual narrado da própria ação, identificando aspecto comparável.",
+      "context": "Cena ficcional neutra com consequência visual imediata, sem estimar agência, neurofisiologia ou rapidez.",
+      "window": "Par previsão antes e efeito imediato na mesma vinheta.",
+      "limitation": "Uma comparação exige os dois termos e um aspecto sensorial comum. Acerto de meta, surpresa genérica ou um único termo do par não estabelece cotejo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-posicao-mutua-recordada-de-dois-elementos": {
+      "method": "Evocar relação de posição mútua entre dois elementos após ocultar cena autoral.",
+      "context": "Cena autoral neutra, com pares identificáveis e sem pontuação, norma ou medida de rapidez.",
+      "window": "Janela posterior declarada, sem rapidez.",
+      "limitation": "Relembrar um item sem a relação não produz este indicador. Posição isolada, reconhecer um objeto ou seguir uma rota não estabelece relação declarativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-ordem-do-acontecimento-recordada-fora-da-mencao": {
+      "method": "Evocar antes/depois entre dois acontecimentos em narrativa autoral cuja ordem de menção diverge da ordem do evento.",
+      "context": "Narrativa autoral neutra com cronologia identificável, apresentada sem tempo-limite.",
+      "window": "Após ocultar narrativa, janela declarada sem rapidez.",
+      "limitation": "A ordem de enunciação não substitui a ordem do episódio. Citar detalhe, duração ou ordem de menção não estabelece relação temporal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-referencia-propria-declarada-na-primeira-estimativa": {
+      "method": "Declarar em campos separados a própria perspectiva e a primeira estimativa sobre uma personagem, dizendo explicitamente se usou a primeira como referência.",
+      "context": "Vinheta autoral com perspectivas em campos separados, antes de revelar dado novo e sem pessoa real.",
+      "window": "Antes de qualquer novo dado da personagem.",
+      "limitation": "Similaridade entre respostas não basta para inferir ancoragem ou mecanismo. Semelhança ou estimativa isolada não prova ancoragem; interrupção por plausibilidade já existe. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-condicao-minima-declarada-antes-das-opcoes": {
+      "method": "Declarar condição mínima verificável para aceitar uma futura alternativa neutra.",
+      "context": "Cena autoral neutra com sequência controlada e sem decisão pessoal, rótulo de estilo ou pontuação.",
+      "window": "Antes de expor opções, com ordem assegurada pelo procedimento.",
+      "limitation": "Uma justificativa elaborada depois da escolha tem outro referente. Preferência vaga, primeira razão após a escolha ou parada não estabelecem limiar já fixado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-finalidade-regulatoria-e-condicao-de-resposta": {
+      "method": "Cotejar na vinheta se a finalidade regulatória declarada exige uma resposta específica do interlocutor, exigindo justificativa da condição.",
+      "context": "Vinheta autoral sem induzir emoção, sem observar conversa real ou inferir satisfação.",
+      "window": "Interação única antes de inferir um eventual efeito.",
+      "limitation": "O silêncio ou a omissão da resposta não demonstra independência. Resposta não narrada, ausente ou efeito ocorrido não demonstram independência. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-percepcao-de-experiencia-emocional-na-ocasiao": {
+      "method": "Relato opcional sobre notar em situação neutra a presença de uma experiência emocional, sem descrição da experiência.",
+      "context": "Autorreflexão de situação neutra e facultativa, sem solicitar conteúdo, intensidade ou categoria clínica.",
+      "window": "Durante a ocasião conforme relato posterior breve, com ordem indeterminável prevista.",
+      "limitation": "A temporalidade declarada pode ser indeterminada. Nomear ou explicar depois, ou notar sensação inespecífica, não estabelece percepção da experiência na ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-regra-anterior-lembrada-e-uso-relatado-na-cena": {
+      "method": "Em vinheta com regra atual e regra antiga lembrada, distinguir referência explícita à concorrência interna e exclusão voluntariamente declarada do uso da regra anterior.",
+      "context": "Vinheta autoral neutra, sem voltar a apresentar a regra anterior como pista externa e sem estimar capacidade.",
+      "window": "Ocasião específica sob regra atual, sem reapresentar a antiga como estímulo.",
+      "limitation": "A lembrança concorrente está explícita no relato da cena. O acerto por si só fica fora. Acerto isolado, distrator externo ou mera atualização não demonstram controle interno. Excluir se não se distinguir do comparador. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-repeticao-relatada-na-janela-de-manutencao": {
+      "method": "Relato opcional de repetição mental ou oral do próprio material recente na ausência da exposição, sem pedir conteúdo nem gravar.",
+      "context": "Ocasião autoral neutra de retenção breve, sem conteúdo pessoal, gravação ou identificação.",
+      "window": "Durante intervalo delimitado de manutenção, antes da evocação.",
+      "limitation": "Repetir não estabelece melhora do desempenho. Releitura, ensaio de plano futuro e acertar na evocação não demonstram a repetição durante manutenção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-ato-focal-de-auxilio-descrito-na-vinheta": {
+      "method": "Identificar ato executado pelo agente focal que auxilia outra pessoa com necessidade ou atividade explícita na vinheta.",
+      "context": "Episódio ficcional delimitado com papéis genéricos, sem atendimento real ou avaliação de altruísmo.",
+      "window": "Episódio único, separar oferta, intenção e ato.",
+      "limitation": "Diferenciar oferta, disponibilidade e ato prestado. Disponibilidade genérica, necessidade ou apoio recebido pelo agente não são ação prestada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-condicao-fisica-de-acesso-em-edificio-privado-ficticio": {
+      "method": "Cotejar atributo físico de acesso a edifício privado em percurso fictício já definido.",
+      "context": "Percurso ficcional com tipo de edifício e condição física delimitados, sem avaliar caso individual.",
+      "window": "Percurso e local especificados na descrição autoral.",
+      "limitation": "Regra formal de entrada e capacidade pessoal ficam em campos próprios. Regra administrativa, dificuldade pessoal ou edifício público não caracterizam esse atributo privado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-ato-de-apoio-associado-ao-papel-de-autoridade": {
+      "method": "Identificar ato concreto de apoio de quem exerce a função de autoridade, por exemplo conceder ajuste numa vinheta.",
+      "context": "Cena autoral neutra com exercício da função e oportunidade descritos, sem endereço ou organização real.",
+      "window": "Decisão que habilita a oportunidade delimitada, antes do uso.",
+      "limitation": "Cargo, aprovação genérica e uso posterior são referentes separados. Título, opinião favorável ou apoio familiar sem relação com papel de autoridade não estabelecem a concessão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-apoio-de-assistente-pessoal-disponivel-na-cena": {
+      "method": "Identificar disponibilidade de assistente pessoal com função explícita e qual atividade poderia apoiar.",
+      "context": "Vinheta fictícia com assistente designado e possibilidade de suporte, sem simular atendimento.",
+      "window": "Janela de oferta descrita sem exigir uso.",
+      "limitation": "Disponibilidade não confirma uso ou resultado. Ato clínico, apoio informal ou necessidade sem função de assistência designada não demonstram essa disponibilidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-regra-ficticia-de-acesso-a-protecao-social": {
+      "method": "Extrair regra de acesso a sistema hipotético de proteção social com condição e cobertura definidas.",
+      "context": "Descrição autoral hipotética de regra em momento definido, sem informação real de renda ou habilitação.",
+      "window": "Edição/momento declarado em material ficcional, sem renda ou dados reais.",
+      "limitation": "A regra do sistema não estabelece elegibilidade ou utilização individual. Apoio geral prestado ou elegibilidade pessoal alegada não demonstram a condição do sistema. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-posicao-no-coletivo-citada-para-escolha-ficticia": {
+      "method": "Registrar em categoria sem texto livre se a própria posição diante de um coletivo mais amplo foi motivo explícito de escolha fictícia.",
+      "context": "Escolha autoral entre alternativas neutras, sem pessoas reais. Guardar categoria do motivo sem narrativa livre.",
+      "window": "Após escolha, antes de exibir nomes de valores.",
+      "limitation": "O motivo declarado na ocasião não mede humildade geral. Baixa autopromoção, autoimagem ou repetir a definição não mostram motivo situado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs103-compreender-diferencas-citado-em-escolha-ficticia": {
+      "method": "Registrar em categoria sem texto livre se compreender ou aceitar diferenças foi motivo explícito da escolha fictícia, sem identidade real.",
+      "context": "Vinheta neutra sem identidade real ou categoria sensível. Guardar categoria do motivo sem narrativa livre.",
+      "window": "Após escolha, antes de categorias de valores e sem afirmação de prioridade geral.",
+      "limitation": "Motivo declarado difere de conduta observada e de prioridade geral. Concordância, temor da punição, conduta aceita ou expectativa de harmonia não estabelecem o motivo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

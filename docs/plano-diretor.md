@@ -963,6 +963,15 @@ informação sensorial já está coberto pelo nó de dinâmica. A categoria
 de generatividade aguarda definição verificável. A edição é conceitual.
 [Lote, definições e fontes](../catalog/ontology-agency-memory-social-goal-concepts-batch.json)
 
+O Atlas 0.103.0 liga 17 primeiros indicadores em dez macrodomínios.
+Os guias separam relação recuperada e item isolado, intenção
+imediata e ação, oportunidade de assistência e apoio prestado.
+Em escolhas autorais, motivo declarado ganha um referente situado.
+Os registros de sequência de materiais e intervalos de estudo já
+cobrem os dois recortes Dunlosky avaliados nesta rodada. A recusa,
+a ausência e a dependência por origem comum continuam explícitas.
+[Lote, definições e fontes](../catalog/ontology-situated-process-and-context-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

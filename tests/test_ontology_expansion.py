@@ -972,6 +972,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1811,6 +1812,16 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assert_new_direct_observations(
             "ontology-achievement-goal-context-observables-batch.json", "hio-observaveis-de-realizacao-e-busca-de-metas.tsv", 15,
             {"macro-06", "macro-09"}, {"gollwitzer-intencoes-implementacao-1999", "pekrun-controle-valor-2024"},
+        )
+
+    def test_process_and_context_observations_have_distinct_first_links(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-process-and-context-observables-batch.json", "hio-observaveis-de-processos-e-contextos.tsv", 17,
+            {"macro-04", "macro-08", "macro-17", "macro-19", "macro-22", "macro-26", "macro-28", "macro-29",
+             "macro-37", "macro-49"},
+            {"baddeley-buffer-2000", "diamond-executivas-2013", "epley-keysar-perspectiva-2004",
+             "gratz-roemer-regulacao-afetiva-2004", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
+             "schwartz-refinado-2012", "simon-limitada-1955", "zaki-williams-regulacao-interpessoal-2013"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
