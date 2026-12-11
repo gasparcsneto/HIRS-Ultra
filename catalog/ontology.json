@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.101.0",
+  "release": "0.102.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -33676,6 +33676,114 @@
         "gollwitzer-intencoes-implementacao-1999"
       ],
       "operationalization": "Extrair, de sequência fictícia autoral, a meta inicial, a falha documentada de uma via e a adoção de outra via para a mesma meta. Vinheta autoral sem pedir relato de fracasso real, com três marcos explicitados no material. Cotejo antes e depois da falha, sem elicitar fracasso vivido. Separar mudança do meio de mudança de objetivo. Mudança só de opinião, revisão após informação genérica, via reeditada e mudança de objetivo ficam fora. Extrair só quando os três marcos estiverem presentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "rdoc-cotejo-entre-efeito-sensorial-previsto-e-obtido",
+      "kind": "faceta",
+      "label": "Cotejo entre efeito sensorial previsto e ocorrido",
+      "definition": "Comparação entre a consequência sensorial prevista de uma ação própria e aquela que ocorreu. O referente é o cotejo sensorial considerado no estudo da agência motora, separado da avaliação do sucesso da ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-consciencia-da-intencao-de-mover",
+      "kind": "faceta",
+      "label": "Consciência da intenção de se mover",
+      "definition": "Reconhecimento da própria intenção imediata de se mover no contexto de uma ação voluntária. O referente é a percepção dessa intenção, distinta do movimento observado e de um plano genérico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-vinculacao-temporal-percebida-entre-ato-e-efeito",
+      "kind": "faceta",
+      "label": "Vinculação temporal percebida entre ação própria e efeito",
+      "definition": "Vinculação temporal percebida entre uma ação própria e sua consequência sensorial imediata, discutida no recorte RDoC de agência motora. A ficha não define o intervalo físico nem estabelece um mecanismo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-atenuacao-sensorial-de-consequencia-de-ato-proprio",
+      "kind": "faceta",
+      "label": "Atenuação sensorial de consequência de ação própria",
+      "definition": "Atenuação sensorial de uma consequência produzida pela própria ação, mencionada como fenômeno no recorte RDoC de agência. O objeto é o efeito sensorial associado à autoria, separado de uma redução física da intensidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-refinamento-sensoriomotor-por-informacao-reinforcada",
+      "kind": "faceta",
+      "label": "Refinamento sensório-motor por informação associada a reforço",
+      "definition": "Recorte conceitual da dinâmica sensório-motora em que informação associada a reforço integra o refinamento da especificação ou dos parâmetros do movimento. O referente é como um movimento se modifica, separado de aprender se uma ação prediz retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-relacao-espacial-em-representacao-declarativa",
+      "kind": "faceta",
+      "label": "Relação espacial em representação declarativa",
+      "definition": "Representação declarativa de posição relativa ou localização mútua entre elementos de um evento. A unidade é a relação entre elementos, separada do reconhecimento de um item ou da manutenção imediata de posições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-relacao-temporal-em-representacao-declarativa",
+      "kind": "faceta",
+      "label": "Relação temporal em representação declarativa",
+      "definition": "Representação declarativa da ordem ou da relação temporal entre elementos de um evento. O referente é a relação representada entre ocorrências, distinta da mera discriminação imediata de duração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "lang-carstensen-finalidade-social-regulacao-emocional",
+      "kind": "faceta",
+      "label": "Regulação emocional como finalidade de uma meta social",
+      "definition": "Finalidade de regular a experiência emocional que pode receber prioridade na ordenação de metas sociais no estudo de Lang e Carstensen. O referente é a finalidade priorizada, não uma estratégia executada nem um efeito emocional observado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "id": "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
+      "kind": "nuance",
+      "label": "Associação reportada de prioridade regulatória e experiência social",
+      "definition": "Na amostra de Lang e Carstensen de 2002, entre participantes que percebiam o futuro como limitado, priorizar metas de regulação emocional esteve associado a maior satisfação social e menor tensão percebida com outras pessoas. A condição e os dois resultados descrevem a associação reportada e não identificam causalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
     }
   ],
   "relations": [
@@ -74212,6 +74320,132 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-cotejo-entre-efeito-sensorial-previsto-e-obtido",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-consciencia-da-intencao-de-mover",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-vinculacao-temporal-percebida-entre-ato-e-efeito",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atenuacao-sensorial-de-consequencia-de-ato-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-refinamento-sensoriomotor-por-informacao-reinforcada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-dinamica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-relacao-espacial-em-representacao-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-relacao-temporal-em-representacao-declarativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-finalidade-social-regulacao-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-meta-significado-emocional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-horizonte-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
       ]
     }
   ],

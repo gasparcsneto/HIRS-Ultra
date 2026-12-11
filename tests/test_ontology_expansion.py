@@ -971,6 +971,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2167,6 +2168,30 @@ class OntologyExpansionTest(unittest.TestCase):
         for key in pursuit_cases.keys() | {pursuit}:
             self.assertEqual(added[key]["source_ids"], ["gollwitzer-intencoes-implementacao-1999"])
         self.assertTrue(all(parents[key] == {pursuit} for key in pursuit_cases))
+
+    def test_agency_memory_and_social_goal_concepts_preserve_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-agency-memory-social-goal-concepts-batch.json", "hio-agencia-memoria-e-metas-sociais.tsv",
+        )
+        agency = {
+            "rdoc-cotejo-entre-efeito-sensorial-previsto-e-obtido", "rdoc-consciencia-da-intencao-de-mover",
+            "rdoc-vinculacao-temporal-percebida-entre-ato-e-efeito", "rdoc-atenuacao-sensorial-de-consequencia-de-ato-proprio",
+        }
+        memory = {"rdoc-relacao-espacial-em-representacao-declarativa", "rdoc-relacao-temporal-em-representacao-declarativa"}
+        dynamic = "rdoc-refinamento-sensoriomotor-por-informacao-reinforcada"
+        goal = "lang-carstensen-finalidade-social-regulacao-emocional"
+        relation = "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado"
+        expected = {**dict.fromkeys(agency, "rdoc21-agencia-motora"), **dict.fromkeys(memory, "rdoc20-memoria-declarativa"),
+                    dynamic: "rdoc-acao-motora-dinamica", goal: "lang-carstensen-meta-significado-emocional",
+                    relation: "lang-carstensen-horizonte-metas"}
+        self.assertEqual(added.keys(), expected.keys())
+        self.assertEqual(class_overrides, {**dict.fromkeys(expected.keys() - {relation}, (1, "faceta")),
+                                          relation: (1, "relacao")})
+        for key, parent in expected.items():
+            self.assertEqual(parents[key], {parent})
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "lang-carstensen-horizonte-metas-2002"
+            self.assertEqual(added[key]["source_ids"], [source])
+        self.assertIn("percebiam o futuro como limitado", added[relation]["definition"])
 
     def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
         added, parents, class_overrides = self.conceptual_nodes_added(

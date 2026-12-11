@@ -954,6 +954,15 @@ guia o roteiro perceptivo habitual, cuja habitualidade exigiria
 observação além de uma única ocasião.
 [Lote, definições e fontes](../catalog/ontology-achievement-goal-context-observables-batch.json)
 
+O Atlas 0.102.0 distingue componentes candidatos da agência motora,
+relações espaciais e temporais na memória declarativa e a finalidade
+regulatória que pode receber prioridade entre as metas sociais. A
+associação bibliográfica preserva a condição de horizonte percebido
+como limitado na amostra de Lang e Carstensen. O refinamento por
+informação sensorial já está coberto pelo nó de dinâmica. A categoria
+de generatividade aguarda definição verificável. A edição é conceitual.
+[Lote, definições e fontes](../catalog/ontology-agency-memory-social-goal-concepts-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença
