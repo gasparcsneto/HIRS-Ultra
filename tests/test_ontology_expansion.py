@@ -953,6 +953,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referentes-e-condicoes.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-e-processos-da-criatividade.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1757,12 +1758,12 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertIn("recusa", guides[indicator]["limitation"])
             self.assertIn("dependência", guides[indicator]["limitation"])
 
-    def test_contextual_emotions_preserve_referents_and_existing_observations(self):
+    def conceptual_nodes_added(self, batch_file, sheet_file):
         catalog = review.ROOT / "catalog"
-        batch = review.load(catalog / "ontology-contextual-emotion-facets-batch.json")
+        batch = review.load(catalog / batch_file)
         release = self.atlas_release(catalog, batch["release"])
         base = preceding(release, batch)
-        sheet = catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"
+        sheet = catalog / "sources" / sheet_file
         self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
         self.assertEqual(review.expand_batch(base, batch), release)
         previous, previous_parents, previous_links = current_graph(base)
@@ -1770,9 +1771,15 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({key: active[key] for key in previous}, previous)
         self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
         self.assertEqual(links, previous_links)
+        return {key: value for key, value in active.items() if key not in previous}, parents, classes.overrides(sheet)
+
+    def test_contextual_emotions_preserve_referents_and_existing_observations(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-contextual-emotion-facets-batch.json", "hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv",
+        )
         whole_person = "pekrun-emocoes-referidas-a-pessoa-inteira"
         self.assertEqual(parents[whole_person], {"pekrun-emocoes-sociais-sobre-outras-pessoas"})
-        self.assertEqual(active[whole_person]["kind"], "subdominio")
+        self.assertEqual(added[whole_person]["kind"], "subdominio")
         expected = {
             "pekrun-emocoes-sociais-sobre-si": {
                 "pekrun-orgulho-por-atributo-proprio", "pekrun-vergonha-por-acao-propria",
@@ -1790,36 +1797,27 @@ class OntologyExpansionTest(unittest.TestCase):
             "pekrun-emocoes-de-desfechos-retrospectivos": {"pekrun-alivio-apos-desfecho-adverso-evitado"},
         }
         states = set().union(*expected.values())
-        self.assertEqual(set(active) - set(previous), states | {whole_person})
-        self.assertEqual(classes.overrides(sheet), {whole_person: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
+        self.assertEqual(set(added), states | {whole_person})
+        self.assertEqual(class_overrides, {whole_person: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
         for parent, children in expected.items():
             for identifier in children:
                 self.assertEqual(parents[identifier], {parent})
-                self.assertEqual((active[identifier]["kind"], active[identifier]["status"], active[identifier]["source_ids"]),
+                self.assertEqual((added[identifier]["kind"], added[identifier]["status"], added[identifier]["source_ids"]),
                                  ("faceta", "candidato", ["pekrun-controle-valor-2024"]))
 
     def test_pain_and_function_are_conceptual_candidates_without_observation_links(self):
-        catalog = review.ROOT / "catalog"
-        batch = review.load(catalog / "ontology-pain-function-taxonomy-batch.json")
-        release = self.atlas_release(catalog, batch["release"])
-        base = preceding(release, batch)
-        sheet = catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"
-        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
-        self.assertEqual(review.expand_batch(base, batch), release)
-        previous, previous_parents, previous_links = current_graph(base)
-        active, parents, links = current_graph(release)
-        self.assertEqual({key: active[key] for key in previous}, previous)
-        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
-        self.assertEqual(links, previous_links)
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-pain-function-taxonomy-batch.json", "hio-dor-percebida-e-funcionamento-fisico.tsv",
+        )
         group = "promis-experiencia-e-interferencia-da-dor"
         intensity = "promis-intensidade-percebida-de-dor"
         interference = {"promis-dor-interferencia-" + domain
                         for domain in ("social", "cognitiva", "emocional", "fisica", "recreativa")}
         capability = {"promis-capacidade-percebida-de-movimento-axial",
                       "promis-capacidade-fisica-em-tarefas-instrumentais"}
-        self.assertEqual(set(active) - set(previous), {group, intensity} | interference | capability)
+        self.assertEqual(set(added), {group, intensity} | interference | capability)
         self.assertEqual(parents[group], {"macro-45"})
-        self.assertEqual(classes.overrides(sheet), {
+        self.assertEqual(class_overrides, {
             group: (1, "agrupamento"), intensity: (1, "estado"),
             **dict.fromkeys(interference | capability, (1, "condicao_funcional")),
         })
@@ -1827,9 +1825,31 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(parents[key], {group})
         for key in capability:
             self.assertEqual(parents[key], {"promis-funcionamento-fisico"})
-        for key in set(active) - set(previous):
-            self.assertEqual(active[key]["status"], "candidato")
-            self.assertEqual(active[key]["source_ids"], ["promis-adult-core-domains"])
+        for node in added.values():
+            self.assertEqual(node["status"], "candidato")
+            self.assertEqual(node["source_ids"], ["promis-adult-core-domains"])
+
+    def test_creative_conditions_and_processes_preserve_distinct_scientific_classes(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-creative-environment-mechanisms-batch.json", "hio-condicoes-e-processos-da-criatividade.tsv",
+        )
+        group = "amabile-recortes-processuais-da-criatividade"
+        competence = "pekrun-regulacao-orientada-ao-desenvolvimento-de-competencia"
+        self.assertEqual(parents[group], {"amabile-processos-criativos"})
+        self.assertEqual(parents[competence], {"macro-04"})
+        self.assertEqual(added[competence]["source_ids"], ["pekrun-controle-valor-2024"])
+        self.assertEqual(len(added), 12)
+        self.assertEqual(class_overrides[group], (1, "agrupamento"))
+        contexts = {key for key, value in class_overrides.items() if value == (1, "contexto")}
+        processes = set(added) - contexts - {group, competence}
+        self.assertEqual(len(contexts), 7)
+        self.assertEqual(len(processes), 3)
+        self.assertTrue(all(parents[key] == {"amabile-condicoes-de-trabalho-para-ideias"} for key in contexts))
+        self.assertTrue(all(parents[key] == {group} for key in processes))
+        self.assertTrue(all(class_overrides[key] == (1, "faceta") for key in processes | {competence}))
+        for key in set(added) - {competence}:
+            self.assertEqual(added[key]["source_ids"], ["amabile-criatividade-componentes-2012"])
+        self.assertTrue(all(node["status"] == "candidato" for node in added.values()))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

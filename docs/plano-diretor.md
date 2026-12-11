@@ -1082,3 +1082,18 @@ parada delimitam a ocasião e a resposta disponível. As operações
 são candidatas, com alternativas de recusa e origem compartilhada
 explícitas. O lote mantém a biblioteca de atividades existente.
 [Definições, vínculos e fontes](../catalog/ontology-situated-observation-coverage-batch.json)
+
+O Atlas 0.84.0 acrescenta onze fichas conceituais em três
+macrodomínios. Sete descrevem condições de trabalho como
+pressão temporal, liberdade para escolher meios e reconhecimento
+de contribuições. Três descrevem processos de síntese, mudança
+de leitura habitual e exploração sob ambiguidade. As fichas
+preservam a distinção entre condições do ambiente e processos
+da pessoa. [Amabile, 2012](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf)
+
+A ficha de regulação pela competência descreve a proposta de
+desenvolver recursos pertinentes à tarefa antes de ocasiões
+futuras de realização. A contribuição emocional desse
+desenvolvimento permanece uma hipótese da teoria. O grafo de
+observações e a biblioteca de atividades preservam as revisões
+existentes. [Pekrun, 2024, p. 18](https://doi.org/10.1007/s10648-024-09909-7)
