@@ -951,6 +951,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1786,6 +1787,39 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[identifier], {parent})
                 self.assertEqual((active[identifier]["kind"], active[identifier]["status"], active[identifier]["source_ids"]),
                                  ("faceta", "candidato", ["pekrun-controle-valor-2024"]))
+
+    def test_pain_and_function_are_conceptual_candidates_without_observation_links(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-pain-function-taxonomy-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, previous_parents, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
+        self.assertEqual(links, previous_links)
+        group = "promis-experiencia-e-interferencia-da-dor"
+        intensity = "promis-intensidade-percebida-de-dor"
+        interference = {"promis-dor-interferencia-" + domain
+                        for domain in ("social", "cognitiva", "emocional", "fisica", "recreativa")}
+        capability = {"promis-capacidade-percebida-de-movimento-axial",
+                      "promis-capacidade-fisica-em-tarefas-instrumentais"}
+        self.assertEqual(set(active) - set(previous), {group, intensity} | interference | capability)
+        self.assertEqual(parents[group], {"macro-45"})
+        self.assertEqual(classes.overrides(sheet), {
+            group: (1, "agrupamento"), intensity: (1, "estado"),
+            **dict.fromkeys(interference | capability, (1, "condicao_funcional")),
+        })
+        for key in interference | {intensity}:
+            self.assertEqual(parents[key], {group})
+        for key in capability:
+            self.assertEqual(parents[key], {"promis-funcionamento-fisico"})
+        for key in set(active) - set(previous):
+            self.assertEqual(active[key]["status"], "candidato")
+            self.assertEqual(active[key]["source_ids"], ["promis-adult-core-domains"])
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

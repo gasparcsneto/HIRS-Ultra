@@ -1045,3 +1045,13 @@ atividade e o alívio diante de um desfecho favorável antes tido
 como adverso. São fichas conceituais. Os vínculos de observação e
 os instrumentos mantêm suas revisões.
 [Pekrun, 2024, Tabela 2 e pp. 20–22](https://doi.org/10.1007/s10648-024-09909-7)
+
+O Atlas 0.82.0 separa a intensidade percebida da dor da
+interferência que a pessoa atribui a ela ao participar de
+atividades sociais, cognitivas, emocionais, físicas e recreativas.
+Uma ocasião pode abranger mais de um referente. As fichas de
+função física distinguem a capacidade percebida para movimentos
+de regiões centrais e para afazeres instrumentais. A capacidade
+relatada e uma tarefa concluída têm significados distintos.
+As oito fichas são candidatas conceituais e preservam os vínculos
+de observação existentes. [HealthMeasures, definições de domínios adultos](https://healthmeasures.net/promis-basics/promis-domains/)
