@@ -16,12 +16,18 @@ type GridTransform = {
 type RouteTrace = {
   start_lane: number; reversed: boolean; swaps: number[]; upper_over: boolean[]; end_lanes: number[]
 }
+type CardBatch = { marked: number; total: number }
+type ProportionCase = { reference: CardBatch; options: CardBatch[] }
+type ProportionMethod = '' | 'somente_marcados' | 'somente_totais' | 'produtos' | 'indeterminado'
+type ProportionProcedure =
+  | { method: 'somente_marcados' | 'somente_totais' | 'indeterminado' }
+  | { method: 'produtos'; pair?: [number, number] }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
-    trace?: RouteTrace }[]
+    trace?: RouteTrace; proportion?: ProportionCase }[]
 }
 const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
 
@@ -42,7 +48,8 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 }
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
-  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number }
+  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
+  proportion_procedure?: ProportionProcedure }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
@@ -120,7 +127,8 @@ function initial(kind: CognitiveKind, saved?: string): Observation {
     const record = JSON.parse(saved) as Observation
     if (record.block.kind === kind) return record
   }
-  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block: { kind, trials: [] } }
+  const block = { kind, trials: [] } as Block
+  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block }
 }
 
 function ordered(value: Observation) {
@@ -187,6 +195,16 @@ function RouteBoard({ trace }: { trace: RouteTrace }) {
   </svg>
 }
 
+function CardTable({ problem }: { problem: ProportionCase }) {
+  const labels = ['Referência', 'Proposta A', 'Proposta B']
+  return <table style={{ width: '100%', tableLayout: 'fixed', overflowWrap: 'anywhere' }}>
+    <caption>Cartões marcados e no total</caption>
+    <thead><tr><th scope="col">Lote</th><th scope="col">Marcados</th><th scope="col">Total</th></tr></thead>
+    <tbody>{[problem.reference, ...problem.options].map((row, index) =>
+      <tr key={labels[index]}><th scope="row">{labels[index]}</th><td>{row.marked}</td><td>{row.total}</td></tr>)}</tbody>
+  </table>
+}
+
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
   kind: CognitiveKind; saved?: string; fixedContext: Context | null; savedContext?: Context
   consent: string; disabled: boolean; validDuration: boolean; finish: () => void
@@ -201,11 +219,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const [accepted, setAccepted] = useState(false)
   const [screen, setScreen] = useState<Screen>({ view: 'pronta' })
   const [message, setMessage] = useState('')
+  const [method, setMethod] = useState<ProportionMethod>('')
+  const [leftProduct, setLeftProduct] = useState('')
+  const [rightProduct, setRightProduct] = useState('')
   const work = useRef<HTMLDivElement>(null)
   const timer = useRef<number | null>(null)
   const cycle = useRef(0)
   const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null })
   const running = useRef(false)
+  const lockedProportion = useRef<Detection | null>(null)
 
   function stop() {
     running.current = false
@@ -216,6 +238,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
+    const locked = lockedProportion.current
+    lockedProportion.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('Tentativa interrompida. Você pode começar a próxima.')
@@ -226,6 +250,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ...current, interruptions: Math.min(200, current.interruptions + 1),
       duration_ms: elapsed,
       interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
+      block: locked && current.block.kind === 'proporcoes_cartoes'
+        ? { kind: current.block.kind, trials: [...current.block.trials, locked] } : current.block,
       }
     })
   }
@@ -247,6 +273,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
+    lockedProportion.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('')
@@ -393,7 +420,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   }
 
   function chooseDetection(response: boolean, input: Input, objectChoice?: number) {
-    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current) return
+    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current || lockedProportion.current) return
     const draft = detectionTrial(screen.signalPresent, response, input, objectChoice)
     if (draft.response === null) {
       keep(draft)
@@ -401,7 +428,26 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     }
     if (timer.current !== null) window.clearTimeout(timer.current)
     timer.current = null
+    if (kind === 'proporcoes_cartoes') {
+      lockedProportion.current = draft
+      setMethod('')
+      setLeftProduct('')
+      setRightProduct('')
+    }
     setScreen({ view: 'confianca', trial: draft })
+  }
+
+  function keepDetection(trial: Detection, confidence: number | null) {
+    let procedure: ProportionProcedure | undefined
+    if (kind === 'proporcoes_cartoes' && method) {
+      if (method === 'produtos') {
+        const complete = [leftProduct, rightProduct].every((value) => /^\d{1,4}$/.test(value) && Number(value) <= 7056)
+        procedure = complete ? { method, pair: [Number(leftProduct), Number(rightProduct)] } : { method }
+      } else {
+        procedure = { method }
+      }
+    }
+    keep({ ...trial, confidence, ...(procedure ? { proportion_procedure: procedure } : {}) })
   }
 
   function chooseCell(cell: number, input: Input) {
@@ -438,7 +484,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const complete = total === trialLimit(kind)
   const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
   return <fieldset className="cognitive-task" disabled={disabled}
-    style={kind === 'rastreamento_espacial' ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
+    style={kind === 'rastreamento_espacial' || kind === 'proporcoes_cartoes'
+      ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
     <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
       : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
@@ -496,7 +543,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               <TransformationBoard label="Grade inicial" rows={fixed.transform.reference_grid} />
               <TransformationBoard label="Grade proposta" rows={fixed.transform.proposed_grid} />
             </div>
-          </> : fixed.trace ? <RouteBoard trace={fixed.trace} /> : kind === 'busca_visual'
+          </> : fixed.trace ? <RouteBoard trace={fixed.trace} /> : fixed.proportion
+            ? <CardTable problem={fixed.proportion} /> : kind === 'busca_visual'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>
@@ -523,11 +571,35 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </div>}
       </>}
       {screen.view === 'confianca' && <>
+        {kind === 'proporcoes_cartoes' && <details>
+          <summary>Registrar procedimento (opcional)</summary>
+          <p>A escolha desta tentativa já está confirmada.</p>
+          <label>Como comparou os lotes?
+            <select value={method} onChange={(event) => setMethod(event.target.value as ProportionMethod)}>
+              <option value="">Prefiro deixar em branco</option>
+              <option value="somente_marcados">Comparei somente a contagem de marcados</option>
+              <option value="somente_totais">Comparei somente o total de cartões</option>
+              <option value="produtos">Registrei dois produtos</option>
+              <option value="indeterminado">Outro procedimento ou indeterminado</option>
+            </select>
+          </label>
+          {method === 'produtos' && <>
+            <label>Marcados da proposta × total da referência
+              <input type="number" min={0} max={7056} step={1} inputMode="numeric"
+                value={leftProduct} onChange={(event) => setLeftProduct(event.target.value)} />
+            </label>
+            <label>Marcados da referência × total da proposta
+              <input type="number" min={0} max={7056} step={1} inputMode="numeric"
+                value={rightProduct} onChange={(event) => setRightProduct(event.target.value)} />
+            </label>
+            <p>O procedimento fica indeterminado se o par estiver incompleto ou fora do intervalo.</p>
+          </>}
+        </details>}
         <p>{kind === 'confianca_logica' ? 'Qual a chance de sua resposta estar certa?' : 'Quanta confiança você tem na resposta?'}</p>
         <div className="actions">
           {confidenceLabels(kind).map((label, index) => <button type="button" key={label} className="button secondary"
-            onClick={() => keep({ ...screen.trial, confidence: index + 1 })}>{label}</button>)}
-          <button type="button" className="button secondary" onClick={() => keep(screen.trial)}>Prefiro pular</button>
+            onClick={() => keepDetection(screen.trial, index + 1)}>{label}</button>)}
+          <button type="button" className="button secondary" onClick={() => keepDetection(screen.trial, null)}>Prefiro pular</button>
         </div>
       </>}
       {kind === 'memoria_verbal' && screen.view === 'exibicao' &&

@@ -43,6 +43,51 @@ struct BinaryStimulus {
     segments: Option<Vec<[u8; 4]>>,
     transform: Option<GridTransform>,
     trace: Option<RouteTrace>,
+    proportion: Option<ProportionCase>,
+}
+
+const PROPORTION_MAX_CARDS: u16 = 84;
+
+#[derive(Clone, Copy, Deserialize)]
+struct CardBatch {
+    marked: u16,
+    total: u16,
+}
+
+impl CardBatch {
+    fn valid(self) -> bool {
+        (1..self.total).contains(&self.marked) && self.total <= PROPORTION_MAX_CARDS
+    }
+}
+
+#[derive(Deserialize)]
+struct ProportionCase {
+    reference: CardBatch,
+    options: [CardBatch; 2],
+}
+
+impl ProportionCase {
+    fn products(&self, option: CardBatch) -> [u32; 2] {
+        [
+            u32::from(option.marked) * u32::from(self.reference.total),
+            u32::from(self.reference.marked) * u32::from(option.total),
+        ]
+    }
+
+    fn reaches_a(&self) -> Option<bool> {
+        if !self.reference.valid() || !self.options.into_iter().all(CardBatch::valid) {
+            return None;
+        }
+        let matches = self.options.map(|option| {
+            let [left, right] = self.products(option);
+            left == right
+        });
+        match matches {
+            [true, false] => Some(true),
+            [false, true] => Some(false),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -133,6 +178,9 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ProporcoesCartoes {
+            return self.proportion.as_ref()?.reaches_a();
+        }
         if kind == Kind::RastreamentoEspacial {
             return self.trace.as_ref()?.reaches_a();
         }
@@ -234,6 +282,7 @@ pub enum Kind {
     ContornoEmbutido,
     TransformacaoVisual,
     RastreamentoEspacial,
+    ProporcoesCartoes,
     ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
@@ -352,6 +401,31 @@ pub struct Detection {
     object_choice: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     preview_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    proportion_procedure: Option<ProportionProcedure>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(tag = "method", rename_all = "snake_case", deny_unknown_fields)]
+enum ProportionProcedure {
+    SomenteMarcados,
+    SomenteTotais,
+    Produtos {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pair: Option<[u16; 2]>,
+    },
+    Indeterminado,
+}
+
+impl ProportionProcedure {
+    fn valid(self) -> bool {
+        match self {
+            Self::Produtos { pair: Some(pair) } => pair
+                .into_iter()
+                .all(|value| value <= PROPORTION_MAX_CARDS.pow(2)),
+            _ => true,
+        }
+    }
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -375,6 +449,7 @@ pub enum Block {
     ContornoEmbutido { trials: Vec<Detection> },
     TransformacaoVisual { trials: Vec<Detection> },
     RastreamentoEspacial { trials: Vec<Detection> },
+    ProporcoesCartoes { trials: Vec<Detection> },
     ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
@@ -421,6 +496,43 @@ struct Summary {
     confidence_accuracy: Option<ConfidenceAccuracy>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     serial_recall: Option<[SerialRecallCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    proportion_procedure: Option<ProportionProcedureCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ProportionProcedureCounts {
+    raw_count_only: usize,
+    arithmetic_discrepancy: usize,
+    verified_products: usize,
+    incorrect_choice_with_verified_products: usize,
+    undetermined: usize,
+}
+
+impl ProportionProcedureCounts {
+    fn record(&mut self, trial: &Detection, stimulus: &ProportionCase) {
+        let Some(response) = trial.response else {
+            return;
+        };
+        match trial.proportion_procedure {
+            Some(ProportionProcedure::SomenteMarcados | ProportionProcedure::SomenteTotais) => {
+                self.raw_count_only += 1;
+            }
+            Some(ProportionProcedure::Produtos {
+                pair: Some(reported),
+            }) => {
+                let option = stimulus.options[usize::from(!response)];
+                if reported.map(u32::from) == stimulus.products(option) {
+                    self.verified_products += 1;
+                    self.incorrect_choice_with_verified_products +=
+                        usize::from(stimulus.reaches_a() != Some(response));
+                } else {
+                    self.arithmetic_discrepancy += 1;
+                }
+            }
+            _ => self.undetermined += 1,
+        }
+    }
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -524,6 +636,7 @@ impl Block {
             Self::ContornoEmbutido { trials } => (trials, Kind::ContornoEmbutido),
             Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
             Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
+            Self::ProporcoesCartoes { trials } => (trials, Kind::ProporcoesCartoes),
             Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
@@ -599,10 +712,13 @@ impl Detection {
         }
     }
 
-    fn valid(&self, duration_ms: u32, limit_ms: u32) -> bool {
+    fn valid(&self, duration_ms: u32, limit_ms: u32, allow_procedure: bool) -> bool {
         (450..=10_000).contains(&self.onset_ms)
             && self.onset_ms <= duration_ms
             && (1..=2_000).contains(&self.frame_ms)
+            && self.proportion_procedure.is_none_or(|procedure| {
+                allow_procedure && self.response.is_some() && procedure.valid()
+            })
             && match (self.response, self.response_ms, self.input, self.confidence) {
                 (None, None, None, None) => true,
                 (Some(_), Some(time), Some(_), confidence) => {
@@ -643,7 +759,11 @@ impl Submission {
                     Some(trial.signal_present) == stimulus.expected_response(kind)
                         && trial.object_matches(stimulus.object_key)
                         && trial.preview_matches(design, stimulus)
-                        && trial.valid(self.duration_ms, design.limit_ms)
+                        && trial.valid(
+                            self.duration_ms,
+                            design.limit_ms,
+                            kind == Kind::ProporcoesCartoes,
+                        )
                 });
         }
         match &self.block {
@@ -703,7 +823,7 @@ impl Submission {
                     && trials.iter().all(|trial| {
                         trial.preview_ms.is_none()
                             && trial.object_matches(None)
-                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS)
+                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS, false)
                     })
             }
             Block::EstruturaVisual { trials } if kind == Kind::EstruturaVisual => {
@@ -719,7 +839,7 @@ impl Submission {
                             trial.signal_present == expected
                                 && trial.object_matches(None)
                                 && trial.preview_ms.is_none()
-                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS)
+                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, false)
                         })
             }
             _ => false,
@@ -735,6 +855,7 @@ impl Submission {
             conditions: None,
             confidence_accuracy: None,
             serial_recall: None,
+            proportion_procedure: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -829,6 +950,7 @@ impl Submission {
             | Block::ContornoEmbutido { .. }
             | Block::TransformacaoVisual { .. }
             | Block::RastreamentoEspacial { .. }
+            | Block::ProporcoesCartoes { .. }
             | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
@@ -851,9 +973,14 @@ impl Submission {
                     })
                     .collect();
                 summary.trials = trials.len();
+                let mut procedure =
+                    (kind == Kind::ProporcoesCartoes).then(ProportionProcedureCounts::default);
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
                     let condition = &mut conditions[stimulus.condition];
                     summary.record_binary(&mut condition.counts, trial);
+                    if let (Some(procedure), Some(case)) = (&mut procedure, &stimulus.proportion) {
+                        procedure.record(trial, case);
+                    }
                     if let Some(recognition) = &mut condition.recognition {
                         recognition.confidence_responses = condition.counts.confidence_responses;
                         if let Some(response) = trial.response {
@@ -862,6 +989,7 @@ impl Submission {
                     }
                 }
                 summary.conditions = Some(conditions);
+                summary.proportion_procedure = procedure;
                 if kind == Kind::ConfiancaLogica {
                     summary.confidence_accuracy = Some(confidence_accuracy(trials));
                 }

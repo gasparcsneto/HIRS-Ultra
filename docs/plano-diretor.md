@@ -681,3 +681,9 @@ estudo em oficina de ciências com oito adolescentes. A cópia
 institucional declara CC BY-NC-ND 4.0. As fichas são descrições
 autorais que permanecem como propostas de investigação.
 [Renninger, Bachrach e Hidi (2019)](https://doi.org/10.1016/j.lcsi.2018.11.007) · [Cópia institucional consultada](https://works.swarthmore.edu/fac-education/162)
+
+O HMAA 1.26.0 associa um experimento autoral ao indicador de
+casos quantitativos resolvidos. Os 16 casos usam uma referência e
+duas propostas com proporções conferidas por multiplicação cruzada.
+A resposta, as marcas da interface e o procedimento declarado
+compõem observações separadas. [HMAA](hmaa.md)

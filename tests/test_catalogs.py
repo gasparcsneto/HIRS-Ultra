@@ -2,6 +2,8 @@ import json
 import re
 import unittest
 from collections import Counter
+from fractions import Fraction
+from math import gcd
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -143,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 234)
+        self.assertEqual(len({row["id"] for row in protocols}), 235)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 196)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 32, 2: 82, 3: 78, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 32, 2: 82, 3: 79, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -638,13 +640,54 @@ class CatalogTest(unittest.TestCase):
             levels = [trial["condition"] & bit for trial in trials]
             self.assertTrue(all(len({a, b, c}) == 2 for a, b, c in zip(levels, levels[1:], levels[2:])))
 
+    def test_proportional_cases_conserve_rates_and_balance_raw_shortcuts(self):
+        fixture = read("catalog/hmaa-binary-stimuli.json")["proporcoes_cartoes"]
+        self.assertEqual(fixture["limit_ms"], 45000)
+        trials = fixture["trials"]
+        cells, positions, rates, pairs = Counter(), {}, Counter(), set()
+
+        def counts(batch):
+            marked, total = batch["marked"], batch["total"]
+            self.assertTrue(0 < marked < total <= 84)
+            return marked, total
+
+        for index, trial in enumerate(trials, start=1):
+            case = trial["proportion"]
+            reference = counts(case["reference"])
+            options = [counts(batch) for batch in case["options"]]
+            reference_rate = Fraction(*reference)
+            option_rates = [Fraction(*batch) for batch in options]
+            self.assertEqual(option_rates.count(reference_rate), 1)
+            side = option_rates.index(reference_rate)
+            self.assertEqual(trial["expected"], side == 0)
+            correct, distractor = options[side], options[1 - side]
+            larger = correct[0] > distractor[0]
+            self.assertEqual(larger, correct[1] > distractor[1])
+            proximity = [abs(good - initial) < abs(wrong - initial)
+                         for good, wrong, initial in zip(correct, distractor, reference)]
+            self.assertEqual(proximity[0], proximity[1])
+            above = option_rates[1 - side] > reference_rate
+            self.assertEqual(trial["condition"], int(above))
+            self.assertEqual(gcd(*correct), gcd(*distractor))
+            self.assertEqual([len(str(x)) for x in correct], [len(str(x)) for x in distractor])
+            self.assertTrue(gcd(*correct) % gcd(*reference) and gcd(*reference) % gcd(*correct))
+            key = (side, larger, above)
+            cells[(*key, proximity[0])] += 1
+            positions.setdefault(key, []).append(index)
+            rates[reference_rate] += 1
+            pairs.update([reference, *options])
+        self.assertEqual((len(cells), len(rates), len(pairs)), (16, 8, 48))
+        self.assertTrue(all(count == 1 for count in cells.values()))
+        self.assertTrue(all(count == 2 for count in rates.values()))
+        self.assertTrue(all(len(group) == 2 and sum(group) == 17 for group in positions.values()))
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name in {"contorno_embutido", "transformacao_visual", "rastreamento_espacial"}:
+            if name in {"contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes"}:
                 self.assertEqual(len(trials), 16)
             elif name == "integracao_regioes_visuais":
                 self.assertEqual(len(trials), 16)

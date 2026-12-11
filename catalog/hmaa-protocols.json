@@ -1,5 +1,5 @@
 {
-  "version": "1.25.0",
+  "version": "1.26.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -9940,6 +9940,36 @@
               "observable": "Coexistência de razões, dependência ou lacuna"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "proporcoes_cartoes",
+      "title": "Comparar proporções de cartões marcados",
+      "route": "#avaliacoes-modulares",
+      "instruction": "Compare a proporção de cartões marcados em dois lotes propostos com a do lote de referência. A escolha é registrada antes de qualquer explicação opcional. As tentativas duram até 45 segundos a partir da apresentação.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "level": 3,
+      "minutes": 16,
+      "effort": 2,
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gf",
+      "protocol": {
+        "atlas_node": "chs-raciocinio-casos",
+        "purpose": "Descrever escolhas sobre proporções iguais em casos autorais e distinguir a escolha de informações voluntárias sobre o procedimento.",
+        "completion": "Guardar as 16 tentativas com escolhas, omissões, marcas da interface, contexto, confiança e procedimento quando declarados.",
+        "limitation": "Matemática aprendida, leitura, estratégia e condições do dispositivo influenciam as respostas. O procedimento é autodeclarado após a escolha, e seu registro pode influir em casos seguintes. Aritmética registrada e escolha são observações distintas.",
+        "consent": "Autorizo o registro cifrado das escolhas, omissões, contexto, tempos de interface e, se eu quiser informar, do procedimento e da confiança. Posso interromper ou excluir os registros.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Os casos são autorais. O servidor confere a igualdade pela multiplicação cruzada e mantém o procedimento declarado em campo próprio.",
+          "steps": [],
+          "experiment": "proporcoes_cartoes"
         }
       }
     }

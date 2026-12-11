@@ -3290,5 +3290,355 @@
         }
       }
     ]
+  },
+  "proporcoes_cartoes": {
+    "legend": "Comparar proporções de cartões marcados",
+    "prompt": "Qual proposta tem a mesma proporção de cartões marcados do lote de referência?",
+    "yes": "Proposta A",
+    "no": "Proposta B",
+    "labels": [
+      "Proposta alternativa com proporção menor",
+      "Proposta alternativa com proporção maior"
+    ],
+    "limit_ms": 45000,
+    "trials": [
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 10,
+            "total": 22
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 33
+            },
+            {
+              "marked": 21,
+              "total": 39
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 4,
+            "total": 14
+          },
+          "options": [
+            {
+              "marked": 3,
+              "total": 12
+            },
+            {
+              "marked": 6,
+              "total": 21
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 45
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 42
+            },
+            {
+              "marked": 12,
+              "total": 27
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 33
+          },
+          "options": [
+            {
+              "marked": 8,
+              "total": 22
+            },
+            {
+              "marked": 6,
+              "total": 14
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 24,
+            "total": 54
+          },
+          "options": [
+            {
+              "marked": 28,
+              "total": 60
+            },
+            {
+              "marked": 16,
+              "total": 36
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 9,
+            "total": 30
+          },
+          "options": [
+            {
+              "marked": 6,
+              "total": 20
+            },
+            {
+              "marked": 2,
+              "total": 10
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 9,
+            "total": 21
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 35
+            },
+            {
+              "marked": 25,
+              "total": 65
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 6,
+            "total": 16
+          },
+          "options": [
+            {
+              "marked": 10,
+              "total": 25
+            },
+            {
+              "marked": 15,
+              "total": 40
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 32
+          },
+          "options": [
+            {
+              "marked": 6,
+              "total": 15
+            },
+            {
+              "marked": 9,
+              "total": 24
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 18,
+            "total": 42
+          },
+          "options": [
+            {
+              "marked": 12,
+              "total": 28
+            },
+            {
+              "marked": 20,
+              "total": 52
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 44
+          },
+          "options": [
+            {
+              "marked": 30,
+              "total": 66
+            },
+            {
+              "marked": 18,
+              "total": 48
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 10,
+            "total": 35
+          },
+          "options": [
+            {
+              "marked": 30,
+              "total": 84
+            },
+            {
+              "marked": 12,
+              "total": 42
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 16,
+            "total": 44
+          },
+          "options": [
+            {
+              "marked": 24,
+              "total": 66
+            },
+            {
+              "marked": 12,
+              "total": 30
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 40
+          },
+          "options": [
+            {
+              "marked": 20,
+              "total": 75
+            },
+            {
+              "marked": 15,
+              "total": 50
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 30,
+            "total": 72
+          },
+          "options": [
+            {
+              "marked": 20,
+              "total": 55
+            },
+            {
+              "marked": 25,
+              "total": 60
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 48
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 36
+            },
+            {
+              "marked": 21,
+              "total": 45
+            }
+          ]
+        }
+      }
+    ],
+    "indicator": "chs-raciocinio-casos"
   }
 }

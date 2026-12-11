@@ -2975,6 +2975,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "contorno_embutido"),
         ("chc21-gv", "transformacao_visual"),
         ("chc21-gv", "rastreamento_espacial"),
+        ("chc21-gf", "proporcoes_cartoes"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2984,6 +2985,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         hmaa_profile(&router).await;
         let mut settings = hmaa_get(&router).await["settings"].clone();
         settings["level"] = json!(4);
+        settings["minutes"] = json!(60);
         settings["focus"] = json!(scope);
         assert_eq!(
             hmaa_config(&router, 0, settings).await,
@@ -2992,7 +2994,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
         assert_eq!(
             post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
-            StatusCode::NO_CONTENT
+            StatusCode::NO_CONTENT,
+            "iniciar {kind} em {scope}"
         );
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
@@ -3009,7 +3012,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
                 let intentional_error = (recognition && [1, 3].contains(&index))
-                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1);
+                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1)
+                    || (kind == "proporcoes_cartoes" && [1, 5].contains(&index));
                 let response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
@@ -3019,6 +3023,26 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 }
                 if answered && !stimulus["object_key"].is_null() {
                     trial["object_choice"] = stimulus["object_key"].clone();
+                }
+                if kind == "proporcoes_cartoes" {
+                    let work = match index {
+                        1 => {
+                            let case = &stimulus["proportion"];
+                            let reference = &case["reference"];
+                            let selected = &case["options"][usize::from(!response)];
+                            let left = selected["marked"].as_u64().unwrap() * reference["total"].as_u64().unwrap();
+                            let right = reference["marked"].as_u64().unwrap() * selected["total"].as_u64().unwrap();
+                            Some(json!({"method":"produtos","pair":[left,right]}))
+                        }
+                        2 => Some(json!({"method":"somente_marcados"})),
+                        3 => Some(json!({"method":"produtos","pair":[0,0]})),
+                        4 => Some(json!({"method":"produtos"})),
+                        6 => Some(json!({"method":"somente_totais"})),
+                        _ => None,
+                    };
+                    if let Some(work) = work {
+                        trial["proportion_procedure"] = work;
+                    }
                 }
                 trial
             })
@@ -3030,11 +3054,31 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         save["accepted"] = json!(true);
         if matches!(
             kind,
-            "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial"
+            "contorno_embutido"
+                | "transformacao_visual"
+                | "rastreamento_espacial"
+                | "proporcoes_cartoes"
         ) {
             let mut forged = save.clone();
-            forged["observation"]["block"]["trials"][0]["signal_present"] = json!(true);
+            let trial = &mut forged["observation"]["block"]["trials"][0];
+            trial["signal_present"] = json!(!trial["signal_present"].as_bool().unwrap());
             assert_eq!(post(forged).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "proporcoes_cartoes" {
+            let mut omitted = save.clone();
+            omitted["observation"]["block"]["trials"][0]["proportion_procedure"] =
+                json!({"method":"somente_totais"});
+            assert_eq!(post(omitted).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut out_of_bounds = save.clone();
+            out_of_bounds["observation"]["block"]["trials"][1]["proportion_procedure"] =
+                json!({"method":"produtos","pair":[7057,0]});
+            assert_eq!(post(out_of_bounds).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "rastreamento_espacial" {
+            let mut misplaced_work = save.clone();
+            misplaced_work["observation"]["block"]["trials"][1]["proportion_procedure"] =
+                json!({"method":"indeterminado"});
+            assert_eq!(post(misplaced_work).await, StatusCode::UNPROCESSABLE_ENTITY);
         }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
@@ -3163,6 +3207,19 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(conditions[0]["counts"]["omissions"], 1);
             assert_eq!(conditions[6]["counts"]["errors"], 1);
             assert_eq!(summary["exact"], 14);
+        }
+        if kind == "proporcoes_cartoes" {
+            assert_eq!(summary["omissions"], 1);
+            assert_eq!(summary["exact"], 13);
+            assert_eq!(
+                summary["proportion_procedure"],
+                json!({
+                    "raw_count_only":2, "arithmetic_discrepancy":1,"verified_products":1,
+                    "incorrect_choice_with_verified_products":1,"undetermined":11
+                })
+            );
+        } else {
+            assert!(summary.get("proportion_procedure").is_none());
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
         assert_eq!(

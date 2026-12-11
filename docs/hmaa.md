@@ -561,3 +561,16 @@ quando aplicável e origem são declaradas. No roteiro de associações,
 o relógio é da pessoa. A observação proposta para o papel em movimento
 fica no cenário imaginado. Cada atividade usa consentimento e edição
 próprios e preserva ausência ou recusa declarada.
+
+O HMAA 1.26.0 acrescenta em Advanced 16 casos autorais de
+comparação de proporções. As opções equilibram lado correto,
+magnitude, proximidade dos números brutos e direção da taxa
+distratora. O servidor confere a igualdade com produtos inteiros.
+A interface confirma a escolha antes de oferecer confiança e um
+registro opcional do procedimento. O relatório separa omissão,
+escolha incorreta, comparação bruta declarada, discrepância nos
+produtos anotados e procedimento indeterminado. Uma interrupção
+após a escolha preserva a resposta e registra a interrupção.
+O tempo cobre a escolha na interface. Leitura, escolarização,
+estratégia e a própria pergunta sobre procedimento podem influir.
+[McGrew (2014)](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
