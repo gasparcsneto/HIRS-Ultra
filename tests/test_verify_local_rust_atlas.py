@@ -70,6 +70,28 @@ class LocalRustAtlasProofTest(unittest.TestCase):
                 self.assertEqual(result.stdout, "")
                 self.assertIn("ausente ou divergente", result.stderr)
 
+    def test_reads_the_named_commit_with_local_replacement_refs_present(self):
+        ontology = self.repository / verifier.CATALOGUES[0]
+        replacement_blob = self.blobs[0].replace(b"atual", b"outro")
+        ontology.write_bytes(replacement_blob)
+        self.addCleanup(ontology.write_bytes, self.blobs[0])
+        verifier.git(self.repository, "add", verifier.CATALOGUES[0])
+        verifier.git(
+            self.repository, "-c", "user.name=Teste", "-c", "user.email=test@example.invalid",
+            "-c", "commit.gpgSign=false", "commit", "--quiet", "-m", "Outro catálogo sintético",
+        )
+        replacement = verifier.git(self.repository, "rev-parse", "HEAD").strip().decode()
+        verifier.git(self.repository, "replace", self.sha, replacement)
+        self.addCleanup(verifier.git, self.repository, "replace", "-d", self.sha)
+
+        binary = self.repository / "original"
+        binary.write_bytes(b"\x00".join(self.blobs))
+        self.assertEqual(self.run_checker(binary).returncode, 0)
+        binary.write_bytes(b"\x00".join((replacement_blob, *self.blobs[1:])))
+        result = self.run_checker(binary)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(verifier.CATALOGUES[0], result.stderr)
+
     def test_rejects_invalid_sha_and_invalid_artifact(self):
         empty = self.repository / "empty"
         empty.touch()

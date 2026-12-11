@@ -21,7 +21,9 @@ CATALOGUES = (
 
 
 def git(repository, *args):
-    return subprocess.run(["git", *args], cwd=repository, check=True, capture_output=True).stdout
+    return subprocess.run(
+        ["git", "--no-replace-objects", *args], cwd=repository, check=True, capture_output=True,
+    ).stdout
 
 
 def verify(repository, commit, binary):
