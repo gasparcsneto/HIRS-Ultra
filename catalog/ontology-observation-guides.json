@@ -1,6 +1,6 @@
 {
   "version": "1.29.0",
-  "ontology_release": "0.98.0",
+  "ontology_release": "0.99.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -4747,6 +4747,126 @@
       "context": "Situação ficcional com canal jurídico delimitado e sem informações do participante.",
       "window": "No recorte anterior a eventual contato com o serviço.",
       "limitation": "Sem aconselhamento, garantia de acesso ou enquadramento jurídico individual. Exercer direito, receber ajuda informal e disponibilidade de informação aberta não equivalem. Sem dados, aconselhamento ou tarefa administrativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-vinculos-significativos": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Um vínculo atual ou o desejo de ser aceito não demonstram a meta. Um vínculo atual, oportunidade de conversar, desejar ser aceito, ou falar da necessidade de vínculo não prova a meta. Sem nomes ou inferência de relação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-crescimento-pessoal": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Uma mudança já percebida ou um bom desempenho não demonstram a meta futura. Sentir-se em crescimento, desempenhar bem uma tarefa ou relatá-la como interessante são outros referentes, inclusive Ryff e Renninger. Uma mudança já ocorrida não basta. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-contribuicao-comunitaria": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Participação, filiação e ajuda já realizada são referentes distintos. Filiação, participação CIF, atividade voluntária, atitude benevolente ou regra de grupo não demonstram a meta. Não registrar local ou comunidade identificável. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-riqueza": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Um pagamento esperado em uma tarefa, renda e posse não demonstram esse objetivo. Saldo, renda, classe social, preferência por luxo e recompensa por uma ação não estabelecem aspiração; não coletar cifras. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-fama": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Receber um elogio, ser notado em uma conversa ou priorizar prestígio como valor não demonstram a meta. Ser notado ou buscar atenção em uma interação, receber elogio e priorizar prestígio como valor não demonstram a aspiração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-meta-de-vida-declarada-imagem": {
+      "method": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau.",
+      "context": "Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros.",
+      "window": "Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações.",
+      "limitation": "Imagem já atribuída e notoriedade pública têm referentes distintos. Imagem já atribuída, evitar humilhação no episódio (Schwartz) e reconhecimento público (fama) são outros referentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-ato-de-apoio-em-vinheta-de-treino": {
+      "method": "Registrar o ato que, na cena descrita, fornece apoio à demanda expressa. Manter a conduta separada do efeito declarado pela personagem.",
+      "context": "Cena autoral de treino com demanda e circunstância explícitas, sem texto de instrumento ou participantes reais.",
+      "window": "Depois da demanda descrita e durante a resposta do treinador fictício.",
+      "limitation": "Indícios de necessidade satisfeita não substituem a descrição da ação. Elogio genérico, necessidade satisfeita inferida e ferramenta disponível não demonstram ato de apoio. Não usar item TMIB nem coletar treinador/aluno real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-ato-de-obstrucao-em-vinheta-de-treino": {
+      "method": "Em vinheta inventada, identificar se a resposta descrita cria um impedimento, distinguindo ato relatado, circunstância e informação insuficiente.",
+      "context": "Cena autoral com demanda explícita, em que nenhuma condição é criada para uma pessoa real.",
+      "window": "Da demanda até o fim da resposta descrita.",
+      "limitation": "Omissão do relato, dificuldade geral da tarefa e frustração não são evidência de impedimento ativo. Indiferença ou ausência de relato não demonstram obstrução. Frustração pessoal é outro objeto. Não induzir a condição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-desconsideracao-descrita-em-vinheta-de-treino": {
+      "method": "Na situação inventada com oportunidade conhecida, identificar se a conduta de desconsiderar a demanda está descrita. Manter falta de informação separada.",
+      "context": "Vinheta com demanda comunicada e período de resposta definido, sem coletar atos de pessoas reais.",
+      "window": "Dentro da oportunidade descrita, antes de avaliar eventual efeito.",
+      "limitation": "Nem a falta de informação nem a intenção presumida correspondem à conduta descrita. Falta de informação sobre a oportunidade, ajuda ausente sem interação observável ou resposta posterior não estabelecem indiferença; não inferir intenção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-informacao-factual-citada-na-avaliacao-prospectiva": {
+      "method": "Em duas cenas autorais, variar somente informação factual sem agente social. Registrar antes da escolha se essa informação é citada e separar chance de benefício.",
+      "context": "Vinhetas com o mesmo retorno sem valor material e sem perder ou retirar retorno em qualquer caso.",
+      "window": "Antes da escolha e de qualquer comentário sobre o resultado.",
+      "limitation": "A simples disponibilidade de informação não demonstra sua utilização. Informação disponível, decorar regra, prever recompensa depois de aprender pista ou acertar cálculo não demonstra uso na valoração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-contribuicao-informativa-de-grupo-citada-na-valoracao": {
+      "method": "Na vinheta, manter retorno nominal e situação, variar apenas o aporte informativo do grupo inventado e registrar se a avaliação prospectiva o usa como razão declarada.",
+      "context": "Duas cenas autorais sem grupo real, aprovação interpessoal ou recompensa material.",
+      "window": "Antes da decisão e de conhecer o resultado.",
+      "limitation": "Norma ou busca de aprovação são referentes diferentes da informação citada. Desejar aprovação, ceder por norma, ou mudar opinião sem indicar a informação usada não atende. Nenhuma pessoa ou grupo real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-experiencia-anterior-na-cena-citada-na-valoracao": {
+      "method": "Comparar histórias autorais distinguíveis pela experiência anterior da personagem. Registrar se a trajetória é citada na avaliação de um retorno que permanece disponível.",
+      "context": "Vinhetas com o mesmo retorno simbólico, sem induzir perda, privação ou aprendizagem experimental.",
+      "window": "Depois de apresentar o antecedente da história, antes de revelar resultado futuro.",
+      "limitation": "Lembrar o episódio ou reconhecer um sinal não demonstra valoração prospectiva. Recordar um ocorrido isolado, perceber contingência cue/ação ou classificar insucesso sem avaliação futura não atende. Não introduzir retirada ou perda. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-propriedade-do-estimulo-citada-na-valoracao": {
+      "method": "Apresentar duas versões autorais que variam apenas uma propriedade visual não aversiva e registrar se ela é citada ao apreciar o benefício esperado. Manter chance e retorno nominal.",
+      "context": "Vinhetas neutras, com informação e antecedente iguais e sem consequência material.",
+      "window": "Antes de escolha ou de retorno, na primeira apreciação declarada.",
+      "limitation": "Ver a propriedade ou preferir a cor não demonstra que ela orientou a avaliação do resultado. Reconhecer forma/cor e mudar sensibilidade perceptiva não informam avaliação. Se propriedade e informação externa mudam juntas, não atribuir diferença ao estímulo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-acompanhamento-visual-intencional-de-evento": {
+      "method": "Identificar na vinheta se o olhar foi dirigido deliberadamente ao evento e em que momento. Separar oportunidade de acompanhamento e ação descrita.",
+      "context": "Cena inventada com oportunidade suficiente e sem aferir visão, uso de imagem ou busca visual.",
+      "window": "Entre o início da oportunidade e o fim do evento descrito.",
+      "limitation": "Disponibilidade do evento ou reflexo do olhar não comprovam observação intencional. Disponibilidade visual, acerto de busca, direção do olhar por reflexo e discriminação visual não demonstram que a pessoa observou intencionalmente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-escuta-deliberada-de-fonte-delimitada": {
+      "method": "Na vinheta, separar presença da fonte e relato de escuta dirigida, conservando o início e fim da oportunidade como etapas.",
+      "context": "Descrição autoral de situação neutra sem gravação, estímulo auditivo real ou avaliação da audição.",
+      "window": "Da oportunidade de dirigir a escuta ao fim da janela descrita.",
+      "limitation": "Audibilidade e reconhecimento do som não demonstram intenção de escutar. Audibilidade, presença de ruído, decodificar fala e acertar discriminação sonora não são ato de escutar deliberadamente. Nenhum áudio de participante ou avaliação auditiva. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-mensagem-falada-em-situacao-descrita": {
+      "method": "Em vinheta, indicar se houve fala com conteúdo linguístico na etapa, guardando papel do destinatário como categoria e sem reproduzir palavras.",
+      "context": "Cena inventada com papéis genéricos, sem registro de áudio ou transcrição.",
+      "window": "Da oportunidade comunicativa à emissão descrita.",
+      "limitation": "Pretender falar, vocalizar sem estrutura linguística e conduzir conversa têm outros referentes. Pretender falar, vocalização não lexical, modulação afetiva e gerir conversa d350 são outros referentes. Nenhuma gravação ou transcrição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-papel-de-operacao-de-transporte-em-vinheta": {
+      "method": "Identificar se a personagem opera o meio de transporte durante a janela. Diferenciar operação, acompanhar o trajeto e acesso.",
+      "context": "Vinheta inventada e rotineira sem instruções de condução, prática real ou aferição de aptidão.",
+      "window": "Do início ao fim do trecho descrito no papel informado.",
+      "limitation": "Poder operar um meio ou dispor dele não comprova a ação. Ter acesso a transporte, fazer trajeto planejado, ser passageiro e poder conduzir não demonstram a ação. Sem prática real, guia de condução ou inferência de aptidão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-lavagem-de-maos-descrita-em-vinheta": {
+      "method": "Indicar em vinheta quando ocorre o ato descrito e se o material está disponível, em campos separados.",
+      "context": "Cena autoral sem observação íntima, desempenho, demonstração ou recomendação de produto.",
+      "window": "Entre a oportunidade de lavar as mãos e o fim da etapa descrita.",
+      "limitation": "Técnica, avaliação de higiene e disponibilidade de material são outros referentes. Técnica, qualidade da higiene, recurso disponível e capacidade não estabelecem ocorrência. Sem observação íntima, produto clínico ou solicitação de lavar-se. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-vestir-peca-externa-em-vinheta": {
+      "method": "Identificar se ocorre colocar ou retirar a peça, separando preparação, disponibilidade de ajuda e ato.",
+      "context": "Situação inventada com peça externa e sem observação íntima ou demonstração real.",
+      "window": "Do início da ação descrita ao término ou à interrupção.",
+      "limitation": "Escolher a peça e manipular fecho sem vesti-la são operações distintas. Escolher roupa, ter peça acessível, manipular botão fino e capacidade alegada não equivalem. Sem episódio íntimo, demonstração real ou perfil. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs99-ajuste-de-papel-ou-regra-da-troca-descrito": {
+      "method": "Em vinheta, registrar a mudança e se a resposta descrita modifica o papel ou a regra da troca. Guardar ambos como condições distintas.",
+      "context": "Interação autoral com mudanças explicitadas, sem atos de pessoas reais ou exame de capacidade.",
+      "window": "Entre a mudança apresentada e a resposta na mesma cena.",
+      "limitation": "Emitir fala ou iniciar conversa não demonstra ajuste de regra ou papel. Falar, iniciar conversa d350, afirmar posição própria e dificuldade social não estabelecem regular a interação complexa. Sem inferir competência, traço ou intenção de outro. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
   }
 }

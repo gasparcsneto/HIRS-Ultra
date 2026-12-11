@@ -928,6 +928,14 @@ A fonte institucional descreve conceitos e a edição preserva a
 elegibilidade instrumental vigente.
 [Lote, definições e fontes](../catalog/ontology-aspirations-and-reward-valuation-batch.json)
 
+O Atlas 0.99.0 acrescenta 20 primeiras ligações diretas. Registra o
+objeto declarado das aspirações, distingue ato descrito de oportunidade
+em cenas autorais e caracteriza referências da valoração antes de
+escolha ou resultado. Os guias mantêm recusa e indeterminação. A
+privação permanece conceitual. A saliência de incentivo fica sem guia
+até haver contraste que a distinga de preferência e previsão de retorno.
+[Lote, definições e fontes](../catalog/ontology-aspiration-situated-observables-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

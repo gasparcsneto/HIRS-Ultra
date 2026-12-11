@@ -968,6 +968,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1794,6 +1795,13 @@ class OntologyExpansionTest(unittest.TestCase):
              "macro-38", "macro-47", "macro-49"},
             {"ipip-ab5c-preliminar", "oms-cif-lista-2-1a", "schraw-moshman-teorias-metacognitivas-1995",
              "vignoles-motivos-identidade-2006"},
+        )
+
+    def test_aspiration_situated_observations_distinguish_goals_and_described_actions(self):
+        self.assert_new_direct_observations(
+            "ontology-aspiration-situated-observables-batch.json", "hio-observaveis-aspiracoes-e-situacoes.tsv", 20,
+            {"macro-06", "macro-09", "macro-16", "macro-25", "macro-27", "macro-38"},
+            {"nimh-rdoc-definitions", "oms-cif-lista-2-1a", "sdt-diretorio-aspiracoes-e-condutas-treinador"},
         )
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
