@@ -944,6 +944,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -1556,6 +1557,40 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(parents[item], {parent})
                 self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
                                   active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_self_and_other_judgments_do_not_change_existing_social_evidence(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-self-other-mental-judgment-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        own = "rdoc-objetos-do-julgamento-sobre-si"
+        other = "rdoc-objetos-da-atribuicao-mental-alheia"
+        self_judgments = {"rdoc-julgamento-de-estado-cognitivo-proprio", "rdoc-julgamento-de-estado-afetivo-proprio",
+                          "rdoc-julgamento-de-tendencia-propria"}
+        attributions = {"rdoc-atribuicao-de-intencao-a-outra-pessoa", "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+                        "rdoc-atribuicao-de-emocao-a-outra-pessoa"}
+        self.assertEqual(classes.overrides(sheet), {own: (1, "agrupamento"), other: (1, "agrupamento"),
+                                                     **dict.fromkeys(self_judgments | attributions, (1, "crenca"))})
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {own, other} | self_judgments | attributions)
+        self.assertEqual(parents[own], {"rdoc21-conhecimento-si"})
+        self.assertEqual(parents[other], {"rdoc21-estados-outros"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items in ((own, self_judgments), (other, attributions)):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
+                                  active[item]["source_ids"]), ("faceta", 1, "candidato", ["nimh-rdoc-definitions"]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

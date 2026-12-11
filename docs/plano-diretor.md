@@ -933,3 +933,18 @@ estímulo ou a lembrança de um fato, isoladamente, deixa em aberto
 como a pessoa se situa nesse contexto. As referências permanecem
 descrições candidatas, sem qualificadores clínicos.
 [OMS, ICF Checklist, b114](https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf)
+
+O Atlas 0.75.0 acrescenta dois agrupamentos e seis facetas em
+Autoconceito e Cognição social. No julgamento sobre si, distingue
+o que a pessoa considera que compreendeu ou lembrou, o que interpreta
+estar sentindo e uma tendência que percebe em diferentes ocasiões.
+Conhecer uma estratégia geral deixa em aberto se houve compreensão
+no episódio relatado.
+
+Na atribuição a outra pessoa, são objetos distintos a ação que se
+acredita que ela planeja, o resultado que se acredita que deseja
+e o afeto que se atribui à ocasião. Desejar um resultado pode
+coexistir com a decisão de permanecer sem agir. Os registros
+descrevem interpretações situadas e o vínculo já existente de
+crença atribuída é preservado.
+[RDoC, Self-Knowledge e Understanding Mental States](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
