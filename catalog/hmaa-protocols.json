@@ -10662,6 +10662,141 @@
           ]
         }
       }
+    },
+    {
+      "level": 4,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_importancia_emocional_de_transicao",
+      "title": "Situar a importância emocional de uma mudança cotidiana",
+      "instruction": "Se desejar, escolha uma mudança cotidiana de baixo risco que permita escrever sem identificar ninguém. Indique aproximadamente quando ocorreu e se a importância é lembrada daquela época ou descrita agora.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "luhmann-caracteristicas-eventos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever por que a ocasião teve importância emocional para a própria pessoa, separando essa importância do agrado e da intensidade momentânea.",
+        "completion": "Guardar a janela e uma importância atribuída, ausente ou indeterminada. Uma reação forte pode ficar registrada separadamente.",
+        "limitation": "Uma atribuição pessoal informa o que a ocasião significa no momento do relato. A intensidade momentânea, a valência e o impacto observado são outros registros. Relatos da mesma mudança podem compartilhar procedência.",
+        "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária da importância emocional de uma mudança cotidiana. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs28-evento-significado-emocional",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_uma_mudanca_de_papel, edição 1.0.0. Indicador hirs28-evento-significado-emocional, revisão 1. Fonte luhmann-eventos-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Descreva em termos gerais uma mudança. Quando aproximadamente ocorreu e de que momento vem o relato da importância?",
+              "observable": "Ocasião e janela da atribuição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que importância emocional atribui à ocasião? Se desejar, explique a razão ou indique ausência, incerteza ou que prefere não responder.",
+              "observable": "Importância e razão declaradas ou informação indisponível"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se mencionou agrado, desagrado ou uma reação forte, deixe isso separado da importância. Indique se usou a mesma ocasião em outro roteiro.",
+              "observable": "Atributos separados e origem comum"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_expectativa_antes_e_depois_de_transicao",
+      "title": "Comparar uma expectativa antes e depois de uma mudança",
+      "instruction": "Escolha, se quiser, uma mudança cotidiana em que consiga descrever uma expectativa geral sem identificar pessoas. Você pode registrar que a expectativa continuou igual. Indique para cada ponto se tem uma anotação da época ou se está reconstruindo a lembrança.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "luhmann-caracteristicas-eventos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a continuidade ou diferença relatada entre duas formulações de uma expectativa vinculada pela pessoa a uma transição.",
+        "completion": "Guardar as formulações disponíveis e a origem de cada uma. Indicar quando uma formulação antecedente estiver ausente ou for indeterminada.",
+        "limitation": "Uma lembrança atual não substitui uma anotação feita à época. O relato não estabelece que a mudança causou alteração na expectativa. Duas formulações do mesmo episódio podem compartilhar fontes.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de uma expectativa antes e depois de uma mudança. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs28-evento-mudanca-visao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_uma_mudanca_de_papel, edição 1.0.0. Indicador hirs28-evento-mudanca-visao, revisão 1. Fonte luhmann-eventos-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quando aproximadamente aconteceu a mudança e qual era sua expectativa antes dela? Indique se tem uma anotação da época ou está recorrendo à memória.",
+              "observable": "Formulação anterior e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como descreve agora a mesma expectativa? Registre eventual continuidade, diferença específica ou falta de informação para comparar.",
+              "observable": "Formulação posterior e comparação declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que ligação você atribui à mudança? Diferencie sua interpretação de uma data ou anotação e indique se a ocasião já foi usada em outro roteiro.",
+              "observable": "Atribuição pessoal e origem compartilhada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_evento_com_repertorio_cotidiano",
+      "title": "Comparar uma mudança com experiências habituais",
+      "instruction": "Se desejar, pense em uma mudança cotidiana e em experiências do mesmo tipo que você conhece. Escolha um aspecto a comparar, como o local ou a ordem dos acontecimentos. Você pode indicar que o aspecto foi usual ou que faltaram exemplos comparáveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "luhmann-caracteristicas-eventos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o que pareceu usual ou incomum diante de um repertório pessoal declarado, com referência contextual explícita.",
+        "completion": "Guardar aspecto, grupo de comparação e julgamento, ou uma indicação de que a referência ou o julgamento ficou indeterminado.",
+        "limitation": "A comparação depende das experiências invocadas pela pessoa. Um aspecto pode ser incomum e previsível. O roteiro não estima frequência populacional.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária entre um aspecto de uma mudança e experiências habituais. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs28-evento-extraordinariedade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_previsao_de_evento, edição 1.0.0. Indicador hirs28-evento-extraordinariedade, revisão 1. Fonte luhmann-eventos-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual aspecto da ocasião está comparando e quando aproximadamente ocorreu? Use uma descrição geral.",
+              "observable": "Aspecto escolhido e janela da ocasião"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A que conjunto de experiências semelhantes recorreu? Diga o que pareceu usual ou incomum nesse conjunto, ou se faltou uma referência adequada.",
+              "observable": "Grupo de referência e contraste descrito"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Era possível antecipar que o aspecto ocorreria? Registre essa informação separadamente do que pareceu incomum. Indique se está usando uma lembrança ou prefere não responder.",
+              "observable": "Previsibilidade, origem do relato e omissão"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 252)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 208)
+        self.assertEqual(len({row["id"] for row in protocols}), 255)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 211)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 90, 3: 86, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 91, 3: 86, 4: 30, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -242,6 +242,8 @@ class CatalogTest(unittest.TestCase):
             "hirs62-acesso-descrito-a-convivencia", "hirs35-concessoes-propostas-troca",
             "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
             "hirs114-cotejo-de-progresso-com-criterio-durante",
+            "hirs28-evento-significado-emocional", "hirs28-evento-mudanca-visao",
+            "hirs28-evento-extraordinariedade",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

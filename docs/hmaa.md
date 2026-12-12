@@ -725,3 +725,21 @@ transforma os relatos em evidências independentes.
 [Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) ·
 [Schraw e Moshman, 1995](https://doi.org/10.1007/BF02212307) ·
 [Flavell, 1979](https://doi.org/10.1037/0003-066X.34.10.906)
+
+### Registros sobre mudanças cotidianas
+
+Três atividades originais usam distinções da taxonomia de eventos de
+vida de Luhmann e colaboradores. O nível Standard oferece uma comparação
+com experiências habituais que explicita o grupo de referência e
+registra a previsibilidade separadamente. O nível Deep oferece roteiros
+sobre a importância emocional de uma ocasião e sobre a continuidade ou
+mudança de uma expectativa. O primeiro distingue importância, valência
+e intensidade. O segundo guarda a origem de cada formulação, inclusive
+quando a expectativa anterior é reconstruída no presente.
+
+O participante pode escolher uma ocasião de baixo risco, pausar ou
+dispensar informação. Relatos da mesma ocasião podem ter origem comum.
+As atividades descrevem mudanças escolhidas e as interpretações do
+participante. A pesquisa da fonte trata de eventos de vida marcantes e
+de um questionário próprio, cuja aplicação e pontuação seguem fora
+destes roteiros. [Resumo do estudo primário](https://pubmed.ncbi.nlm.nih.gov/32338939/)
