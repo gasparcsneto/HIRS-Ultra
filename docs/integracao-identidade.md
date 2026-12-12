@@ -94,6 +94,11 @@ O contrato histórico conserva `observed_at`. A ordem desse campo situa
 os registros na cronologia. A data em que um episódio retrospectivo
 ocorreu pode permanecer desconhecida.
 
+Na cobertura local, uma linha de revisão histórica abre o histórico
+vinculado no dossiê atual. A pessoa pode consultar a definição da
+edição registrada no vínculo. As perspectivas científicas da edição
+atual conservam o recorte por revisão e consentimento.
+
 O HIIE permanece em abstenção de mensuração conjunta. O DCHIM
 continua restrito aos experimentos sintéticos. O ASIE pode usar a
 revisão selecionada para contar vínculos, métodos, contextos e

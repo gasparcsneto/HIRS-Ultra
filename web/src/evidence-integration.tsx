@@ -119,13 +119,14 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
-  const { latest, candidates, investigable, searchKeys } = useMemo(() => {
+  const { latest, candidates, investigable, searchKeys, byRevision } = useMemo(() => {
     const latest = latestOntologyNodes(nodes)
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
     const investigable = new Map(candidates.filter((item) => item.kind !== 'macrodominio')
       .map((item) => [item.id, item.version]))
     const searchKeys = new Map([...latest].map(([id, item]) => [id, fold(item.label + ' ' + id)]))
-    return { latest, candidates, investigable, searchKeys }
+    const byRevision = new Map(nodes.map((item) => [`${item.id}:${item.version}`, item]))
+    return { latest, candidates, investigable, searchKeys, byRevision }
   }, [nodes])
   const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
   const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
@@ -133,7 +134,14 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
     && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))).slice(0, 30)
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
-    .filter((row) => filter !== 'lacunas' && (searchKeys.get(row.node_id) ?? fold(' ' + row.node_id)).includes(term))
+    .filter((row) => {
+      const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
+      return filter !== 'lacunas' && ((searchKeys.get(row.node_id) ?? fold(row.node_id)).includes(term)
+        || (recorded && fold(recorded.label).includes(term)))
+    })
+  const olderRevisions = dossier ? [...new Set(dossier.links.map((link) => link.node_version))]
+    .filter((version) => version !== dossier.node.version)
+    .sort((a, b) => b - a) : []
   const selected = candidates.find((item) => item.id === node)
   const returnScope = candidates.find(({ id, kind }) => id === requestedReport &&
     (kind === 'macrodominio' || kind === 'subdominio'))
@@ -205,8 +213,13 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
         <ul>{rows?.map((row) => <li key={row.node_id + ':' + row.revision}>
           <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
-            onClick={() => void run(async () => { setNode(row.node_id); await refresh(row.node_id) })}>
-            {latest.get(row.node_id)?.label ?? row.node_id}</button>
+            onClick={() => void run(async () => {
+              if (!isCurrent(row)) setPerspective('integrativa')
+              setNode(row.node_id)
+              await refresh(row.node_id)
+            })}>
+            {!isCurrent(row) && 'Abrir dossiê com histórico de '}
+            {byRevision.get(`${row.node_id}:${row.revision}`)?.label ?? latest.get(row.node_id)?.label ?? row.node_id}</button>
           <p>Revisão {row.revision}{isCurrent(row) ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
           <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
             {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
@@ -244,6 +257,15 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         }} />
         {perspective === 'integrativa' && <>
         <h4>Histórico vinculado</h4>
+        {olderRevisions.length > 0 && <p>A definição do dossiê é da revisão atual. O histórico guarda a revisão de cada vínculo.</p>}
+        {olderRevisions.map((version) => {
+          const previous = byRevision.get(`${dossier.node.id}:${version}`)
+          return <details key={version}>
+            <summary>Definição na revisão histórica {version}</summary>
+            {previous?.label && <p>{previous.label}</p>}
+            <p>{previous?.definition ?? 'Definição histórica indisponível.'}</p>
+          </details>
+        })}
         <details className="panel">
           <summary>Operacionalização da característica</summary>
           {dossier.node.definition && <p>{dossier.node.definition}</p>}
@@ -271,6 +293,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         {dossier.links.length === 0 && <p>Nenhum vínculo para esta característica.</p>}
         <ul>{dossier.links.map((item) => <li key={item.id}>
           {observationLabel(item.observation)} · {directions[item.direction]} · revisão {item.node_version}
+          {item.node_version !== dossier.node.version && ' · histórica'}
           <button type="button" disabled={busy} onClick={() => void run(async () => {
             await api('/personal/evidence/links/' + item.id, { method: 'DELETE' })
             await refresh(dossier.node.id)

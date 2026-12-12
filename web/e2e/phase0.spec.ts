@@ -1191,6 +1191,38 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
 })
 
+test('preserva a revisão de origem ao abrir um vínculo histórico no Atlas', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Participante sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  const source = 'd0dd1ab3-5bf8-4f87-a486-1b02db401685'
+  const narrative = 'Registro fictício reservado ao teste da revisão histórica.'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: narrative },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'bffm-extroversao', node_version: 1, source_id: source,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+
+  await page.goto('/#atlas?caracteristica=bffm-extroversao&perspectiva=temporal')
+  const perspective = page.getByLabel('Perspectiva científica')
+  await expect(perspective).toHaveValue('temporal')
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await page.getByRole('button', { name: 'Abrir dossiê com histórico de Extroversão', exact: true }).click()
+  await expect(perspective).toHaveValue('integrativa')
+  await expect(page.getByText('Revisão 2 · bffm-extroversao', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 vínculos relacionados · 0 contrários · 0 inconclusivos.', { exact: true })).toBeVisible()
+  await page.getByText('Definição na revisão histórica 1', { exact: true }).click()
+  await expect(page.getByText('Definição histórica indisponível.', { exact: true })).toBeVisible()
+  await expect(page.getByText(narrative, { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Remover vínculo', exact: true }).click()
+  await expect(page.getByText('Definição na revisão histórica 1', { exact: true })).toHaveCount(0)
+})
+
 const participantJourneys = [
   { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
   { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },
