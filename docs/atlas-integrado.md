@@ -189,3 +189,31 @@ de selecionar uma referência ou um retorno. A cronologia ainda mostra
 as evidências históricas associadas. Cada edição pode ter sua própria
 linha de base. Uma edição compatível é uma condição operacional para a
 comparação, cujos limites incluem a janela, o contexto e o método.
+
+## Escopo da consulta de evidências
+
+A consulta ao dossiê carrega vínculos do nó solicitado e dos seus
+indicadores diretos. Preserva o histórico do nó e a ordem cronológica.
+Consentimento e revisão vigente continuam determinando a inclusão de
+registros no grafo. O HMAA e a exportação mantêm a leitura integral
+necessária aos seus fluxos.
+
+Dois ensaios sintéticos mantiveram fixas 1.201 fontes e variaram apenas
+a quantidade de vínculos a um alvo alheio. Cada ensaio alternou os
+binários em quatro blocos, com 24 solicitações autenticadas por bloco.
+O JSON completo permaneceu idêntico nos dois binários e volumes.
+O plano SQL comparativo usou o índice existente por identificador de nó.
+
+| Ensaio | Vínculos alheios | Faixa de p50 na base | Faixa de p50 com filtro |
+| --- | ---: | ---: | ---: |
+| Com outra suíte em execução | 60 | 14,14–14,71 ms | 15,61–17,26 ms |
+| Com outra suíte em execução | 1.200 | 21,14–23,63 ms | 14,58–17,03 ms |
+| Sem a outra suíte, ordem invertida | 60 | 13,65–13,69 ms | 13,23–13,95 ms |
+| Sem a outra suíte, ordem invertida | 1.200 | 21,06–21,18 ms | 13,44–13,61 ms |
+
+Os tempos correspondem à rota HTTP em loopback na instância Cloud.
+O cenário maior apresentou ganho nas duas ordens. No cenário menor,
+a primeira execução teve p50 superior e a réplica apresentou faixas
+próximas. O maior p95 com filtro na réplica menor foi 20,09 ms,
+ante 15,62 ms na base. A dispersão entre blocos limita a estimativa
+de latência de cauda para outros ambientes e cargas.

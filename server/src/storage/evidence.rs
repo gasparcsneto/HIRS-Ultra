@@ -847,17 +847,27 @@ fn observation(row: &rusqlite::Row<'_>, first: usize) -> rusqlite::Result<Observ
     })
 }
 
-pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>> {
-    conn.prepare(
+pub fn links(conn: &Connection, node_ids: Option<&[&str]>) -> rusqlite::Result<Vec<Link>> {
+    let bind = node_ids
+        .map(serde_json::to_string)
+        .transpose()
+        .map_err(|error| rusqlite::Error::ToSqlConversionFailure(Box::new(error)))?;
+    let filter = if bind.is_some() {
+        "WHERE e.node_id IN (SELECT value FROM json_each(?1))"
+    } else {
+        ""
+    };
+    let sql = format!(
         "SELECT e.id, e.node_id, e.node_version, e.direction, e.linked_at, e.consent_version,
                 e.consent_accepted_at, s.method, s.id, s.context, s.observed_at, s.evidence,
                 p.activity_version, p.protocol_guide_version
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
          LEFT JOIN personal_entries p ON s.method='caderno' AND s.id=p.id AND p.profile_id=e.profile_id
             AND p.protocol_guide_version IS NOT NULL
-         WHERE ?1 IS NULL OR e.node_id=?1 ORDER BY s.observed_at DESC, e.id",
-    )?
-    .query_map([id], |row| {
+         {filter} ORDER BY s.observed_at DESC, e.id",
+    );
+    let mut statement = conn.prepare(&sql)?;
+    let rows = statement.query_map(rusqlite::params_from_iter(bind), |row| {
         let mut observation = observation(row, 7)?;
         observation.saved_versions = SavedProtocolVersions {
             activity_version: row.get(12)?,
@@ -873,8 +883,8 @@ pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>>
             consent_accepted_at: row.get(6)?,
             observation,
         })
-    })?
-    .collect()
+    })?;
+    rows.collect()
 }
 
 #[derive(Serialize)]
@@ -997,7 +1007,12 @@ impl Store {
         let consent = personal::profile(&self.conn)?
             .filter(|p| p.active)
             .ok_or(StoreError::ConsentRequired)?;
-        let all_links = links(&self.conn, None)?;
+        let study = study(node);
+        // Keep all revisions of the requested node in the dossier history.
+        let nodes: Vec<_> = std::iter::once(id.as_str())
+            .chain(study.indicators.iter().map(|indicator| indicator.id))
+            .collect();
+        let dossier_links = links(&self.conn, Some(&nodes))?;
         let available = self
             .conn
             .prepare(
@@ -1018,11 +1033,10 @@ impl Store {
             .iter()
             .filter(|entry| evidence_sources.contains(&entry["id"]))
             .collect();
-        let study = study(node);
         let instruments = instrument_matches(&node["id"]);
-        let graph = scientific_graph(node, &study, &instruments, &consent, &all_links);
-        let atlas_evidence = atlas_evidence(node, &study, &consent, &all_links);
-        let linked: Vec<_> = all_links
+        let graph = scientific_graph(node, &study, &instruments, &consent, &dossier_links);
+        let atlas_evidence = atlas_evidence(node, &study, &consent, &dossier_links);
+        let linked: Vec<_> = dossier_links
             .into_iter()
             .filter(|link| link.node_id == id)
             .collect();

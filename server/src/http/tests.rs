@@ -3666,6 +3666,20 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
             .unwrap()
             .contains("mesmo nó e revisão")
     );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({"node_id":"rdoc-agencia","node_version":1,"source_id":inputs[1],"method":"dpe",
+                "direction":"inconclusiva","accepted":true}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, after_unrelated_link) = local(&router, Method::GET, &route, Value::Null).await;
+    assert_eq!(after_unrelated_link, dossier);
     let revoke = format!("/api/dpe/sources/{}/revoke", inputs[0]);
     assert_eq!(
         local(&router, Method::POST, &revoke, json!({})).await.0,
