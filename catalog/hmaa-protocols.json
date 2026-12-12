@@ -10452,6 +10452,36 @@
           ]
         }
       }
+    },
+    {
+      "id": "contraexemplo_condicional",
+      "title": "Julgar contraexemplos em regras fictícias",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 6,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia a regra e os dois fatos de cada cena. Selecione se o caso contradiz a regra. Você pode omitir a confiança, pausar ou encerrar.",
+      "edition": "1.0.0",
+      "scope": "wason-condicional",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Descrever a classificação de casos fornecidos nas quatro combinações de uma regra condicional explícita.",
+        "completion": "Guardar consentimento, disposição, respostas, erros, omissões, confiança declarada e latências de software por combinação apresentada.",
+        "limitation": "Os casos são autorais e têm leitura e ordem próprias. A atividade descreve o desempenho neste desenho e não estima raciocínio ou capacidade geral. A latência física do dispositivo requer medida independente.",
+        "consent": "Autorizo guardar localmente e de forma cifrada minhas respostas, omissões, confiança opcional e marcas de tempo de software ao julgar os casos fictícios de uma regra condicional.",
+        "atlas_node": "hirs115-refutacao-condicional-em-caso-completo",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "reason": "Regra original e caso completamente visível em quatro combinações. Referência de curadoria wason-regra-1968. A aplicação, a janela e os registros pertencem a este desenho autoral.",
+          "steps": [],
+          "experiment": "contraexemplo_condicional"
+        }
+      }
     }
   ]
 }

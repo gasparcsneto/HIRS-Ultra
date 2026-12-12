@@ -1,0 +1,36 @@
+{
+  "base_release": "0.114.0",
+  "release": "0.115.0",
+  "nodes": [
+    {
+      "id": "hirs115-refutacao-condicional-em-caso-completo",
+      "kind": "indicador",
+      "label": "Julgamento de contraexemplo em caso já descrito",
+      "definition": "Registro da resposta sobre se um caso completamente apresentado é incompatível com uma regra condicional explícita. A unidade é classificar o caso fornecido, com seus dois fatos visíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wason-regra-1968"
+      ],
+      "operationalization": "Em uma atividade original de navegador, mostrar a regra e os fatos de uma pasta ou de um cartão fictício. Registrar a decisão de que o caso contradiz ou não contradiz a regra, em quatro combinações de antecedente e consequente. Somente o antecedente satisfeito junto ao consequente ausente contradiz a regra condicional. Registrar erros, omissões, confiança opcional e condições de exibição. Identificação de contraexemplo fornecido e escolha de um caso para testar uma hipótese correspondem a procedimentos separados."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs115-refutacao-condicional-em-caso-completo",
+        "version": 1
+      },
+      "to": {
+        "id": "cond-contraexemplo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wason-regra-1968"
+      ]
+    }
+  ],
+  "sources": []
+}

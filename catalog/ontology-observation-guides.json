@@ -1,6 +1,6 @@
 {
-  "version": "1.30.0",
-  "ontology_release": "0.114.0",
+  "version": "1.31.0",
+  "ontology_release": "0.115.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5443,6 +5443,12 @@
       "context": "Tarefa concluída com resultado e critério que possam ser descritos.",
       "window": "Após a execução. Indicar quando o critério foi escolhido.",
       "limitation": "O critério posterior não comprova intenção anterior. Juízo, explicação atribuída e reação têm registros separados. Indicar ausência, indeterminação, omissão, recusa e origem comum quando aplicáveis."
+    },
+    "hirs115-refutacao-condicional-em-caso-completo": {
+      "method": "Experimento original de julgamento condicional",
+      "context": "Casos fictícios com regra, antecedente e consequente apresentados. A decisão se restringe aos fatos da cena.",
+      "window": "Uma sessão de oito casos. O navegador registra a latência de software e a ordem tem efeito possível.",
+      "limitation": "A classificação de um caso fornecido difere de selecionar evidência ou formular uma hipótese. Leitura, exercício repetido e aparelho afetam o resultado. Omissões e confiança declarada permanecem separadas."
     }
   }
 }

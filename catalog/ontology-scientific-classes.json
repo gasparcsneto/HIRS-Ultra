@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.114.0",
+  "ontology_release": "0.115.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1288,6 +1288,7 @@
     "hirs114-cotejo-de-progresso-com-criterio-durante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs114-criterio-e-julgamento-depois-de-executar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs114-plano-de-estrategia-anterior-com-fonte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs115-refutacao-condicional-em-caso-completo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-alternativas-originalidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-ancora-estimativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-compromisso-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},

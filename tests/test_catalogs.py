@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 247)
+        self.assertEqual(len({row["id"] for row in protocols}), 248)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 204)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 86, 3: 85, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 86, 3: 86, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -744,7 +744,7 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -891,6 +891,24 @@ class CatalogTest(unittest.TestCase):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
                     self.assertEqual(sum(row["expected"] for row in group), positives)
+            elif name == "contraexemplo_condicional":
+                by_rule = {}
+                positions = Counter()
+                for position, row in enumerate(trials, start=1):
+                    rule, case = row["display"].split(". ", 1)
+                    self.assertIn(" tem ", case)
+                    self.assertIn(" está ", case)
+                    antecedent = " não tem " not in case
+                    consequent = " não está " not in case
+                    self.assertEqual(row["conditional_case"], {"antecedent": antecedent, "consequent": consequent})
+                    self.assertEqual(row["condition"], 2 * antecedent + consequent)
+                    self.assertEqual(row["expected"], antecedent and not consequent)
+                    by_rule.setdefault(rule, []).append(row["condition"])
+                    positions[row["condition"]] += position
+                self.assertEqual(len(by_rule), 2)
+                self.assertTrue(all(sorted(cases) == [0, 1, 2, 3] for cases in by_rule.values()))
+                self.assertEqual(positions, {cell: 9 for cell in range(4)})
+                self.assertEqual(sum(row["expected"] for row in trials), 2)
             elif name != "troca_regra":
                 self.assertEqual(len(trials), 8)
                 self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)

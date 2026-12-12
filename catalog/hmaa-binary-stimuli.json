@@ -4381,5 +4381,93 @@
         }
       }
     ]
+  },
+  "contraexemplo_condicional": {
+    "indicator": "hirs115-refutacao-condicional-em-caso-completo",
+    "labels": [
+      "Condição ausente, consequência ausente",
+      "Condição ausente, consequência presente",
+      "Condição presente, consequência ausente",
+      "Condição presente, consequência presente"
+    ],
+    "prompt": "Este caso contradiz a regra apresentada?",
+    "legend": "Julgue cada caso com base na regra e nos dois fatos exibidos.",
+    "limit_ms": 12000,
+    "yes": "Contradiz",
+    "no": "Não contradiz",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta não tem selo de revisão e não está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 2,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão tem marca de verificação e não está na caixa laranja.",
+        "expected": true,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 3,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta tem selo de revisão e está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão não tem marca de verificação e está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta não tem selo de revisão e está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 3,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão tem marca de verificação e está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 2,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta tem selo de revisão e não está na prateleira azul.",
+        "expected": true,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão não tem marca de verificação e não está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": false
+        }
+      }
+    ]
   }
 }

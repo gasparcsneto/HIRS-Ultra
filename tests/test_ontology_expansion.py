@@ -1041,6 +1041,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-acoes-e-documentos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-contraexemplo-condicional.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

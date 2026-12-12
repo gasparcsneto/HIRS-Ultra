@@ -677,3 +677,18 @@ registra o que se observa na cena e pode separar ausência, indeterminação
 e omissão. Cada roteiro tem consentimento e vínculo com seu indicador.
 Os registros descrevem a vinheta e os limites a partir dos quais ela pode
 ser comparada a outra observação. [Família de roteiros](../catalog/hmaa-guide-family.json)
+
+## Julgamento condicional em casos completos
+
+O Atlas 0.115.0 liga um experimento autoral de navegador ao reconhecimento
+de contraexemplo. São dois conjuntos fictícios, cada um com as quatro
+combinações de presença ou ausência da condição e da consequência. O
+servidor deriva a chave da condição presente com a consequência ausente
+e confere sua correspondência com o estímulo. A interface registra a
+classificação, omissões, confiança opcional e tempo de software. A
+frequência de contraexemplos decorre da tabela lógica deste desenho.
+A resposta constante “Não contradiz” coincide com a chave em seis dos
+oito casos. A leitura, seus atalhos, a ordem fixa e o dispositivo
+podem influenciar o registro. O relatório discrimina as quatro condições.
+O relatório tem caráter descritivo, condicionado aos casos exibidos.
+[Referência de curadoria](https://doi.org/10.1080/14640746808400161) · [Estímulos autorais](../catalog/hmaa-binary-stimuli.json)

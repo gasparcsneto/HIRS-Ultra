@@ -3037,6 +3037,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("miyake-funcoes", "conflito_simbolico"),
         ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
         ("fleming-calibracao", "confianca_logica"),
+        ("wason-condicional", "contraexemplo_condicional"),
         ("chc21-gv", "reconhecimento_arranjos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
@@ -3094,7 +3095,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
                 let intentional_error = (recognition && [1, 3].contains(&index))
-                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1)
+                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial" | "contraexemplo_condicional") && index == 1)
                     || (kind == "proporcoes_cartoes" && [1, 5].contains(&index));
                 let mut response = expected ^ intentional_error;
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
@@ -3194,6 +3195,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "transformacao_visual"
                 | "rastreamento_espacial"
                 | "proporcoes_cartoes"
+                | "contraexemplo_condicional"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3383,6 +3385,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert!((confidence["brier"].as_f64().unwrap() - 0.09).abs() < 1e-12);
         } else {
             assert!(summary.get("confidence_accuracy").is_none());
+        }
+        if kind == "contraexemplo_condicional" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 4);
+            assert!(conditions.iter().all(|row| row["counts"]["trials"] == 2));
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[2]["counts"]["errors"], 1);
         }
         if kind == "reconhecimento_arranjos" {
             let conditions = &summary["conditions"];
