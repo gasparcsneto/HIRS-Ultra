@@ -11337,6 +11337,231 @@
           ]
         }
       }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_ganho_proprio_com_destinacao_alheia_fixa",
+      "title": "Comparar ganho próprio com a destinação alheia fixa",
+      "instruction": "Imagine dois planos de horários de acesso a uma bancada fictícia. O plano A reserva 5 para você e 2 para outra pessoa. O plano B reserva 3 para você e 2 para ela. As condições de acesso são as mesmas nos dois planos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "svo-alocacao-em-diades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a importância declarada da quantidade própria quando a quantidade da outra pessoa fica fixa.",
+        "completion": "Guardar escolha, motivo e condição de informação insuficiente ou omissão, quando declarada.",
+        "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de horários de acesso a uma bancada fictícia. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs117-resultado-proprio-invocado-em-alocacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_recursos_de_transicao, edição 1.0.0. Indicador hirs117-resultado-proprio-invocado-em-alocacao, revisão 1. Fonte murphy-ackermann-handgraaf-2011-svo. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual plano você consideraria nesta situação? Você pode dizer que falta informação, que aceita ambos ou que prefere não responder.",
+              "observable": "Plano declarado, indeterminação ou omissão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que importância você atribui à sua quantidade, sabendo que a outra pessoa recebe o mesmo número de horários nos dois planos? Indique o critério que considerou.",
+              "observable": "Quantidade própria variável e destinação alheia constante"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro critério poderia levar à mesma escolha? Registre se o motivo já estava definido ou foi formulado ao responder.",
+              "observable": "Critérios alternativos e origem do motivo declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_prioridade_ao_resultado_alheio_na_alocacao",
+      "title": "Comparar o ganho da outra pessoa e o total da dupla",
+      "instruction": "Imagine que dois planos distribuem turnos fictícios para retirar materiais. O plano A reserva 1 para você e 6 para outra pessoa. O plano B reserva 3 para você e 5 para ela. Os planos são fictícios e cada papel tem as mesmas condições de acesso.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "svo-alocacao-em-diades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o papel de ganho alheio e total distribuído numa comparação hipotética de planos com quantidades explícitas.",
+        "completion": "Guardar escolha, motivo e condição de informação insuficiente ou omissão, quando declarada.",
+        "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de turnos fictícios para retirar materiais. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs117-resultado-alheio-invocado-em-alocacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_recursos_de_transicao, edição 1.0.0. Indicador hirs117-resultado-alheio-invocado-em-alocacao, revisão 1. Fonte murphy-ackermann-handgraaf-2011-svo. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual plano você consideraria nesta situação? Você pode dizer que falta informação, que aceita ambos ou que prefere não responder.",
+              "observable": "Plano declarado, indeterminação ou omissão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual peso você daria ao número de turnos da outra pessoa? Separe esse critério do total distribuído.",
+              "observable": "Ganho alheio e total distribuído"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro critério poderia levar à mesma escolha? Registre se o motivo já estava definido ou foi formulado ao responder.",
+              "observable": "Critérios alternativos e origem do motivo declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "examinar_total_conjunto_em_duas_alocacoes",
+      "title": "Examinar quanto os dois planos entregam juntos",
+      "instruction": "Imagine dois planos de períodos fictícios para ensaiar em uma sala. O plano A reserva 4 para você e 8 para outra pessoa. O plano B reserva 7 para você e 3 para ela. As condições de acesso são as mesmas nos dois planos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "svo-alocacao-em-diades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o papel de total conjunto e critério declarado numa comparação hipotética de planos com quantidades explícitas.",
+        "completion": "Guardar escolha, motivo e condição de informação insuficiente ou omissão, quando declarada.",
+        "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de períodos fictícios para ensaiar em uma sala. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs117-total-conjunto-invocado-em-alocacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de descrever_recursos_de_transicao, edição 1.0.0. Indicador hirs117-total-conjunto-invocado-em-alocacao, revisão 1. Fonte murphy-ackermann-handgraaf-2011-svo. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual plano você consideraria nesta situação? Você pode dizer que falta informação, que aceita ambos ou que prefere não responder.",
+              "observable": "Plano declarado, indeterminação ou omissão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A diferença entre as quantidades é a mesma nos dois planos. Após indicar sua escolha, diga que peso você deu ao total distribuído e ao número de períodos para você.",
+              "observable": "Total distribuído e quantidade própria com diferença absoluta constante"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro critério poderia levar à mesma escolha? Registre se o motivo já estava definido ou foi formulado ao responder.",
+              "observable": "Critérios alternativos e origem do motivo declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_diferenca_entre_duas_distribuicoes",
+      "title": "Comparar diferença e total em uma distribuição",
+      "instruction": "Imagine dois planos de senhas fictícias para usar materiais em um ateliê. O plano A reserva 5 para você e 5 para outra pessoa. O plano B reserva 3 para você e 7 para ela. As condições de acesso são as mesmas nos dois planos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "svo-alocacao-em-diades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o papel de diferença entre destinações e critério concorrente numa comparação hipotética de planos com quantidades explícitas.",
+        "completion": "Guardar escolha, motivo e condição de informação insuficiente ou omissão, quando declarada.",
+        "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de senhas fictícias para usar materiais em um ateliê. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs117-diferenca-menor-invocada-em-alocacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_o_que_esta_sob_controle, edição 1.0.0. Indicador hirs117-diferenca-menor-invocada-em-alocacao, revisão 1. Fonte murphy-ackermann-handgraaf-2011-svo. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual plano você consideraria nesta situação? Você pode dizer que falta informação, que aceita ambos ou que prefere não responder.",
+              "observable": "Plano declarado, indeterminação ou omissão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O total de senhas é o mesmo nos dois planos. Após indicar sua escolha, descreva como a diferença entre as quantidades entrou na sua decisão e se considerou outro critério.",
+              "observable": "Diferença absoluta com total constante e razão declarada após a escolha"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro critério poderia levar à mesma escolha? Registre se o motivo já estava definido ou foi formulado ao responder.",
+              "observable": "Critérios alternativos e origem do motivo declarado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_vantagem_relativa_com_resultado_proprio",
+      "title": "Comparar a própria vantagem entre dois planos",
+      "instruction": "Imagine que dois planos distribuem períodos fictícios de consulta em um arquivo. O plano A reserva 7 para você e 6 para outra pessoa. O plano B reserva 5 para você e 1 para ela. Os planos são fictícios e cada papel tem as mesmas condições de acesso.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "svo-alocacao-em-diades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o papel de ganho próprio, diferença e importância declarada numa comparação hipotética de planos com quantidades explícitas.",
+        "completion": "Guardar escolha, motivo e condição de informação insuficiente ou omissão, quando declarada.",
+        "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem.",
+        "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de períodos fictícios de consulta em um arquivo. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+        "atlas_node": "hirs117-vantagem-relativa-invocada-em-alocacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_o_que_esta_sob_controle, edição 1.0.0. Indicador hirs117-vantagem-relativa-invocada-em-alocacao, revisão 1. Fonte murphy-ackermann-handgraaf-2011-svo. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual plano você consideraria nesta situação? Você pode dizer que falta informação, que aceita ambos ou que prefere não responder.",
+              "observable": "Plano declarado, indeterminação ou omissão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual plano lhe dá mais períodos, e qual abre uma diferença maior a seu favor? Indique que importância atribuiu a cada aspecto.",
+              "observable": "Ganho próprio, diferença e importância declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro critério poderia levar à mesma escolha? Registre se o motivo já estava definido ou foi formulado ao responder.",
+              "observable": "Critérios alternativos e origem do motivo declarado"
+            }
+          ]
+        }
+      }
     }
   ]
 }

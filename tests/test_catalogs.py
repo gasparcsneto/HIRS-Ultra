@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 267)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 223)
+        self.assertEqual(len({row["id"] for row in protocols}), 272)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 228)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 99, 3: 89, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 102, 3: 91, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -173,6 +173,32 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(guide["steps"], [])
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
+
+    def test_social_allocation_examples_distinguish_the_stated_contrasts(self):
+        protocols = read("catalog/hmaa-protocols.json")["activities"]
+        plans = {}
+        for row in protocols:
+            if row["scope"] == "svo-alocacao-em-diades":
+                quantities = re.findall(r"(\d+) para você e (\d+) para", row["instruction"])
+                self.assertEqual(len(quantities), 2)
+                plans[row["id"]] = [tuple(map(int, plan)) for plan in quantities]
+        self.assertEqual(len(plans), 5)
+        own, alternate = plans["comparar_ganho_proprio_com_destinacao_alheia_fixa"]
+        self.assertGreater(own[0], alternate[0])
+        self.assertEqual(own[1], alternate[1])
+        other, alternate = plans["descrever_prioridade_ao_resultado_alheio_na_alocacao"]
+        self.assertGreater(other[1], alternate[1])
+        self.assertLess(sum(other), sum(alternate))
+        total, alternate = plans["examinar_total_conjunto_em_duas_alocacoes"]
+        self.assertGreater(sum(total), sum(alternate))
+        self.assertEqual(abs(total[0] - total[1]), abs(alternate[0] - alternate[1]))
+        self.assertLess(total[0], alternate[0])
+        balanced, alternate = plans["situar_diferenca_entre_duas_distribuicoes"]
+        self.assertLess(abs(balanced[0] - balanced[1]), abs(alternate[0] - alternate[1]))
+        self.assertEqual(sum(balanced), sum(alternate))
+        own, relative = plans["comparar_vantagem_relativa_com_resultado_proprio"]
+        self.assertGreater(own[0], relative[0])
+        self.assertLess(own[0] - own[1], relative[0] - relative[1])
 
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")
@@ -251,6 +277,9 @@ class CatalogTest(unittest.TestCase):
             "hirs80-acao-planejada-inferida-de-personagem", "hirs83-aproximacao-referida-a-vinculo-conhecido",
             "hirs83-resposta-referida-a-interrupcao-de-vinculo", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
             "hirs107-capacidade-de-area-delimitada-declarada",
+            "hirs117-resultado-proprio-invocado-em-alocacao", "hirs117-resultado-alheio-invocado-em-alocacao",
+            "hirs117-total-conjunto-invocado-em-alocacao", "hirs117-diferenca-menor-invocada-em-alocacao",
+            "hirs117-vantagem-relativa-invocada-em-alocacao",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

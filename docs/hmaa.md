@@ -776,3 +776,22 @@ e os limites de sua interpretação. Vinhetas com duas cenas
 preservam a origem compartilhada. As definições vêm da taxonomia
 RDoC. As coletas e instruções foram escritas para o HIRS.
 [Processos sociais no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+### Critérios de alocação entre duas pessoas
+
+O Atlas 0.117.0 acrescenta um agrupamento em Cooperação e preserva
+separados o resultado próprio, o resultado alheio, a soma dos dois,
+a diferença entre eles e a vantagem a favor da própria pessoa. A
+sobreposição com igualdade no juízo moral é candidata. A ficha de
+alocação descreve a razão em uma decisão hipotética delimitada.
+
+Cinco roteiros autorais no Standard e no Advanced apresentam planos
+fictícios e pedem uma escolha ou uma declaração de indeterminação,
+seguida da razão declarada. O roteiro de total varia a soma e mantém
+constante a diferença absoluta. O roteiro de diferença mantém a soma
+fixa e varia a diferença. Outro roteiro separa maior ganho próprio de
+maior vantagem relativa. A mesma escolha pode servir a vários critérios.
+O relato conserva consentimento específico e opção de omissão. A escala
+Slider Measure, suas opções e suas regras de escore permanecem fora da
+aplicação.
+[Murphy, Ackermann e Handgraaf, 2011](https://doi.org/10.1017/S1930297500004204)

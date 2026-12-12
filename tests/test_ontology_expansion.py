@@ -90,6 +90,30 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(guides[indicator]["window"].startswith(window))
             self.assertIn("origem comum", guides[indicator]["limitation"])
 
+    def test_social_allocation_curates_distinct_criteria_and_provenance(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-criterios-de-alocacao-social.tsv"
+        sources = review.load(catalog / "sources/hio-criterios-de-alocacao-social-fontes.json")
+        batch = review.load(catalog / "ontology-social-allocation-criteria-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        self.assertEqual(parents["svo-alocacao-em-diades"], {"macro-29"})
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for criterion, observation in (
+            ("privilegiar-resultado-proprio", "resultado-proprio-invocado-em-alocacao"),
+            ("privilegiar-resultado-alheio", "resultado-alheio-invocado-em-alocacao"),
+            ("privilegiar-resultado-conjunto", "total-conjunto-invocado-em-alocacao"),
+            ("reduzir-diferenca-na-distribuicao", "diferenca-menor-invocada-em-alocacao"),
+            ("ampliar-vantagem-relativa", "vantagem-relativa-invocada-em-alocacao"),
+        ):
+            node, indicator = f"svo-{criterion}", f"hirs117-{observation}"
+            self.assertEqual(parents[node], {"svo-orientacao-de-valor-social"})
+            self.assertEqual(observations[node], {indicator: {sources[0]["id"]}})
+            self.assertIn("hipotética", guides[indicator]["limitation"])
+
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 
@@ -1066,6 +1090,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-contraexemplo-condicional.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-criterios-de-alocacao-social.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

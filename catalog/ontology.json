@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.116.0",
+  "release": "0.117.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -35671,6 +35671,155 @@
         "panadero-revisao-srl-2017-pintrich"
       ],
       "operationalization": "Após atividade breve voluntária, identificar condição externa, critério de julgamento e quando o critério foi escolhido. Separar a apreciação do ambiente do desempenho obtido. Registrar e distinguir ausência, indeterminação e recusa. O julgamento situa um episódio e não demonstra efeitos causais do ambiente."
+    },
+    {
+      "id": "svo-alocacao-em-diades",
+      "kind": "subdominio",
+      "label": "Alocação de recursos entre duas pessoas",
+      "definition": "Agrupamento de critérios considerados em distribuições interdependentes entre quem decide e outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-orientacao-de-valor-social",
+      "kind": "construto",
+      "label": "Orientação de valor social",
+      "definition": "Preferências que atribuem pesos a resultados próprios e alheios quando uma decisão determina ambos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-privilegiar-resultado-proprio",
+      "kind": "faceta",
+      "label": "Prioridade ao resultado próprio na alocação",
+      "definition": "Critério que favorece o maior resultado próprio entre opções consideradas, ainda que outros resultados possam variar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-privilegiar-resultado-alheio",
+      "kind": "faceta",
+      "label": "Prioridade ao resultado da outra pessoa",
+      "definition": "Critério que favorece a opção com maior resultado para a outra pessoa na alocação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-privilegiar-resultado-conjunto",
+      "kind": "faceta",
+      "label": "Prioridade ao total conjunto distribuído",
+      "definition": "Critério que favorece a maior soma das quantidades destinadas às duas pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-reduzir-diferenca-na-distribuicao",
+      "kind": "faceta",
+      "label": "Prioridade à redução da diferença na distribuição",
+      "definition": "Critério que favorece a menor diferença entre os dois resultados em uma distribuição interdependente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "svo-ampliar-vantagem-relativa",
+      "kind": "faceta",
+      "label": "Prioridade à vantagem relativa própria",
+      "definition": "Critério que favorece a maior diferença orientada a favor do próprio resultado diante do resultado da outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "id": "hirs117-resultado-proprio-invocado-em-alocacao",
+      "kind": "indicador",
+      "label": "Resultado próprio citado ao escolher entre alocações",
+      "definition": "Escolha, critério declarado e resultados próprios disponíveis em um caso hipotético delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Apresentar opções autorais que variam o resultado próprio e mantêm constante o resultado alheio. Guardar quantidades, escolha facultativa, razão e o que ficou indeterminado. Uma escolha pode coincidir com mais de um critério. O indicador registra a razão declarada no caso, com omissão ou recusa separadas."
+    },
+    {
+      "id": "hirs117-resultado-alheio-invocado-em-alocacao",
+      "kind": "indicador",
+      "label": "Resultado da outra pessoa citado na alocação escolhida",
+      "definition": "Escolha hipotética e referência declarada ao resultado recebido pela outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Em caso autoral, variar o resultado alheio e separar o total conjunto. Guardar escolha e critério declarado em campos próprios. Distinguir critério, quantidade e indeterminação. Registrar ausência, omissão e recusa separadamente."
+    },
+    {
+      "id": "hirs117-total-conjunto-invocado-em-alocacao",
+      "kind": "indicador",
+      "label": "Total para as duas pessoas citado na comparação",
+      "definition": "Soma das duas destinações citada pela pessoa ao considerar uma alocação hipotética.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Comparar planos fictícios de totais diferentes e diferença absoluta constante. Guardar os totais e o motivo declarado após a escolha. Registrar ausência, omissão, recusa e origem comum quando aplicável."
+    },
+    {
+      "id": "hirs117-diferenca-menor-invocada-em-alocacao",
+      "kind": "indicador",
+      "label": "Diferença entre destinações citada ao escolher",
+      "definition": "Menor diferença entre destinações citada como razão em caso autoral com dois planos hipotéticos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Comparar planos fictícios de diferença absoluta variável e total constante. Guardar a razão declarada após a escolha e o plano indicado ou indeterminado. Distinguir omissão, recusa e ausência. O episódio não identifica um juízo moral geral."
+    },
+    {
+      "id": "hirs117-vantagem-relativa-invocada-em-alocacao",
+      "kind": "indicador",
+      "label": "Diferença a favor de si citada ao escolher",
+      "definition": "Vantagem relativa própria citada na comparação de dois planos hipotéticos de alocação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Comparar dois planos em que maior vantagem não coincide com maior resultado próprio. Registrar quantidades, escolha e critério declarado. Um episódio não demonstra competitividade estável. Preservar indeterminação, omissão e recusa."
     }
   ],
   "relations": [
@@ -78860,6 +79009,189 @@
       "source_ids": [
         "panadero-revisao-srl-2017-pintrich"
       ]
+    },
+    {
+      "from": {
+        "id": "svo-alocacao-em-diades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-29",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-alocacao-em-diades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-privilegiar-resultado-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-privilegiar-resultado-alheio",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-privilegiar-resultado-conjunto",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-reduzir-diferenca-na-distribuicao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-reduzir-diferenca-na-distribuicao",
+        "version": 1
+      },
+      "to": {
+        "id": "mfq2-igualdade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo",
+        "atari-mfq2"
+      ]
+    },
+    {
+      "from": {
+        "id": "svo-ampliar-vantagem-relativa",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs117-resultado-proprio-invocado-em-alocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-privilegiar-resultado-proprio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs117-resultado-alheio-invocado-em-alocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-privilegiar-resultado-alheio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs117-total-conjunto-invocado-em-alocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-privilegiar-resultado-conjunto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs117-diferenca-menor-invocada-em-alocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-reduzir-diferenca-na-distribuicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs117-vantagem-relativa-invocada-em-alocacao",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-ampliar-vantagem-relativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
     }
   ],
   "sources": [
@@ -79785,6 +80117,12 @@
       "id": "panadero-revisao-srl-2017-pintrich",
       "citation": "Panadero E. A Review of Self-regulated Learning: Six Models and Four Directions for Research. Frontiers in Psychology, 2017, 8:422. Síntese secundária, seção Pintrich’s SRL Model e Figura 10 adaptada de Pintrich (2000). CC BY na publicação.",
       "locator": "https://doi.org/10.3389/fpsyg.2017.00422",
+      "accessed_on": "2026-12-12"
+    },
+    {
+      "id": "murphy-ackermann-handgraaf-2011-svo",
+      "citation": "Murphy RO, Ackermann KA e Handgraaf MJJ. Measuring Social Value Orientation. Judgment and Decision Making, 2011, 6(8), 771–781. Conferência do conceito de orientação de valor social e da distinção entre ganho conjunto e diferença de resultados, sem reprodução da medida.",
+      "locator": "https://doi.org/10.1017/S1930297500004204",
       "accessed_on": "2026-12-12"
     }
   ]
