@@ -1098,6 +1098,23 @@ explícitas. A elegibilidade instrumental e a equivalência entre
 métodos seguem seus critérios próprios de avaliação.
 [Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) · [Lote](../catalog/ontology-zimmerman-self-regulation-phases-batch.json)
 
+O Atlas 0.116.0 distingue duas áreas da aprendizagem autorregulada
+de Pintrich, comportamento e contexto, descritas na síntese de
+Panadero. A curadoria usa rótulos e definições próprios para sete
+aspectos da Figura 10. As três sobreposições candidatas delimitam
+referentes em relação ao progresso e ao envolvimento em Zimmerman
+e à busca de apoio instrumental no Brief COPE.
+
+Cinco indicadores candidatos separam a mudança da dedicação, o
+pedido efetivo de auxílio, o acompanhamento de condições durante
+a tarefa, a tentativa de renegociação e o juízo posterior do
+ambiente. Cada ficha preserva a janela, a fonte comum quando
+conhecida e a diferença entre condição, ação, desfecho e julgamento.
+Os indicadores descrevem episódios. Sua relação com medidas de
+aprendizagem e eventual eficácia permanece uma questão empírica.
+[Panadero, 2017, Figura 10](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Lote](../catalog/ontology-pintrich-context-behavior-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

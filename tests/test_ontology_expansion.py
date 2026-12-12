@@ -93,6 +93,29 @@ class OntologyExpansionTest(unittest.TestCase):
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 
+    def test_pintrich_context_sources_keep_actions_and_judgments_separate(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"
+        sources = review.load(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich-fontes.json")
+        batch = review.load(catalog / "ontology-pintrich-context-behavior-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for concept, indicator, area, window_start in (
+            ("ajustar-esforco-durante-tarefa", "esforco-alterado-entre-etapas-de-estudo", "comportamento", "Durante"),
+            ("buscar-auxilio-em-tarefa", "pedido-de-auxilio-executado-em-tarefa", "comportamento", "No ponto"),
+            ("monitorar-mudancas-nas-condicoes", "condicoes-antes-e-depois-de-alteracao-percebida", "contexto", "Em torno"),
+            ("mudar-ou-renegociar-tarefa", "solicitacao-de-mudanca-na-tarefa-e-desfecho", "contexto", "Do momento"),
+            ("avaliar-condicoes-do-contexto", "juizo-do-ambiente-com-criterio-depois", "contexto", "Após"),
+        ):
+            node, observable = f"pintrich-srl-{concept}", f"hirs116-{indicator}"
+            self.assertEqual(parents[node], {f"pintrich-srl-regulacao-do-{area}"})
+            self.assertEqual(observations[node], {observable: {sources[0]["id"]}})
+            self.assertTrue(guides[observable]["window"].startswith(window_start))
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1042,6 +1065,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-contraexemplo-condicional.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

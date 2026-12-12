@@ -1,6 +1,6 @@
 {
-  "version": "1.32.0",
-  "ontology_release": "0.115.0",
+  "version": "1.33.0",
+  "ontology_release": "0.116.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5455,6 +5455,36 @@
       "context": "Uma divergência cotidiana de uso de recurso, com alternativas atribuídas a A e B, sem identificar pessoas reais.",
       "window": "Da proposta inicial às alterações declaradas, antes de supor desfecho.",
       "limitation": "Concessões recíprocas exigem alterações descritas de ambos os papéis. Proposta, acordo e execução ficam separados. Indicar ausência, indeterminação, omissão e fonte comum quando aplicáveis."
+    },
+    "hirs116-condicoes-antes-e-depois-de-alteracao-percebida": {
+      "method": "Cotejo descritivo de condições em dois momentos",
+      "context": "Tarefa em curso com materiais, regras ou condições externas definidos.",
+      "window": "Em torno de uma alteração percebida durante a tarefa, guardando a proveniência temporal.",
+      "limitation": "A mudança observada do contexto não estabelece mudança do desempenho. Um relato posterior pode reconstruir as duas observações de uma fonte comum."
+    },
+    "hirs116-esforco-alterado-entre-etapas-de-estudo": {
+      "method": "Registro descritivo da ação em etapas",
+      "context": "Uma tarefa delimitada, com duas etapas em que a ação comparada seja possível.",
+      "window": "Durante a execução ou retrospectivamente com as janelas distinguidas.",
+      "limitation": "Ação, quantidade de tentativas e esforço percebido têm referentes próprios. Separar recusa, ausência, indeterminação e origem comum, quando aplicável."
+    },
+    "hirs116-juizo-do-ambiente-com-criterio-depois": {
+      "method": "Autorrelato associado a critério explícito",
+      "context": "Condição do ambiente de aprendizagem escolhida após a tarefa.",
+      "window": "Após a atividade, indicando se o critério veio de antes ou foi escolhido no relato.",
+      "limitation": "Juízo sobre ambiente e avaliação do desempenho são registros próprios. O episódio não identifica efeitos causais e pode ter origem comum a outros relatos."
+    },
+    "hirs116-pedido-de-auxilio-executado-em-tarefa": {
+      "method": "Autorrelato situado de uma ação",
+      "context": "Tarefa de aprendizagem e oportunidade de solicitar recurso ou ajuda.",
+      "window": "No ponto do pedido ou em relato retrospectivo identificado.",
+      "limitation": "Necessidade percebida, pedido e resposta recebida têm registros próprios. Um episódio pode compartilhar origem com outros registros."
+    },
+    "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho": {
+      "method": "Registro de condição, solicitação e desfecho",
+      "context": "Tarefa em andamento cuja regra, prazo ou procedimento foi objeto de tentativa de mudança.",
+      "window": "Do momento da tentativa até o desfecho conhecido, com origem declarada.",
+      "limitation": "Uma solicitação registrada e uma mudança executada são observações distintas. Considerar informação indeterminada, recusa e origem comum."
     }
   }
 }
