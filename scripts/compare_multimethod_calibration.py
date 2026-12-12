@@ -30,6 +30,8 @@ SCALE_SEEDS = {"development": (9133, 9151), "validation": (10103, 10111, 10133, 
 SCALE_MARGIN = .10
 MIN_REFERENCE_SIGNAL = .10
 MIN_TRANSFER_SLOPE = .25
+CURVATURE_SEEDS = {"development": (11909, 11939), "validation": (13001, 13003, 13007, 13009)}
+REFERENCE_KNOTS = (-2., -1., 0., 1., 2.)
 
 
 def fit_measurement(theta, y):
@@ -172,7 +174,7 @@ def study():
     return output
 
 
-def scale_draws(seeds):
+def scale_draws(seeds, *, audit_n=CALIBRATION_N):
     cov = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
     for seed in seeds:
         calibration, bridge, evaluation, audit = [np.random.default_rng(stream)
@@ -187,7 +189,7 @@ def scale_draws(seeds):
         reference_noise = SCALE_REFERENCE_SD * bridge.normal(size=paired.shape)
         target = evaluation.normal(size=REPLICATES)
         target_noise = evaluation.multivariate_normal(np.zeros(2), cov, size=target.shape)
-        audit_truth = audit.normal(size=(REPLICATES, CALIBRATION_N))
+        audit_truth = audit.normal(size=(REPLICATES, audit_n))
         audit_noise = SCALE_REFERENCE_SD * audit.normal(size=audit_truth.shape)
         yield (anchor, operator, variance, paired, method_noise, reference_noise,
                target, target_noise, audit_truth, audit_noise)
@@ -296,13 +298,95 @@ def scale_study():
     return output
 
 
+def anchor_basis(values):
+    return np.stack((np.ones_like(values), values, values**2 - 1.), axis=-1)
+
+
+def anchor_knots(truth, observed):
+    """Simultaneous equivalence at prespecified, empirically bracketed anchors."""
+    basis = anchor_basis(truth)
+    error = observed - truth
+    transposed = np.swapaxes(basis, -1, -2)
+    gram = transposed @ basis
+    coefficients = np.linalg.solve(gram, transposed @ error[..., None])[..., 0]
+    residual = error - np.sum(basis * coefficients[..., None, :], axis=-1)
+    dof = truth.shape[-1] - basis.shape[-1]
+    variance = (residual**2).sum(axis=-1) / dof
+    targets = anchor_basis(np.array(REFERENCE_KNOTS))
+    projected = coefficients @ targets.T
+    uncertainty = np.sqrt(variance[..., None] * (targets.T * np.linalg.solve(gram, targets.T)).sum(axis=-2))
+    critical = t.ppf(1 - GATE_ALPHA / (2 * len(targets)), dof)
+    bracketed = (truth.min(axis=-1) <= min(REFERENCE_KNOTS)) & (truth.max(axis=-1) >= max(REFERENCE_KNOTS))
+    eligible = bracketed & np.all(np.abs(projected) + critical * uncertainty <= SCALE_MARGIN, axis=-1)
+    return eligible, projected
+
+
+def verify_anchor_knots():
+    labels = np.linspace(-2.5, 2.5, 32)
+    observed = labels + .06 * (labels**2 - 1.)
+    eligible, predicted = anchor_knots(labels, observed)
+    coefficients, _, rank, _ = lstsq(anchor_basis(labels), observed - labels, lapack_driver="gelsd")
+    np.testing.assert_(rank == 3)
+    np.testing.assert_allclose(predicted, anchor_basis(np.array(REFERENCE_KNOTS)) @ coefficients, atol=1e-12, rtol=0)
+    np.testing.assert_(not eligible)
+    np.testing.assert_(anchor_knots(labels, labels)[0])
+    unsupported = np.linspace(-1.5, 1.5, 32)
+    np.testing.assert_(not anchor_knots(unsupported, unsupported)[0])
+
+
+def curvature_study():
+    verify_affine_reference()
+    verify_anchor_knots()
+    audits = (128, 384)
+    designs = {
+        "aligned": (0., 0.), "reference_curved_low": (.06, .06),
+        "reference_curved_high": (.12, .12), "stale_audit": (.12, 0.),
+    }
+    paired_n = 64
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    results = []
+    for phase, seeds in CURVATURE_SEEDS.items():
+        (anchor, operator, variance, paired, method_noise, reference_noise,
+         truth, target_noise, audit_truth, audit_noise) = [
+            np.concatenate(column) for column in zip(*scale_draws(seeds, audit_n=max(audits)))
+        ]
+        centered_methods = paired[..., None] * LOADS + INTERCEPTS + method_noise - anchor[:, None, :]
+        target_methods = truth[:, None] * LOADS + INTERCEPTS + target_noise - anchor
+        projected = np.sum(operator[:, None, :] * centered_methods, axis=-1)
+        target = np.sum(operator * target_methods, axis=-1)
+        for design, (reference_curve, audit_curve) in designs.items():
+            reference = paired + reference_curve * (paired**2 - 1.) + reference_noise
+            estimate, predicted_variance, _, supported = affine_transfer(
+                reference[:, :paired_n], projected[:, :paired_n], target, variance, SCALE_REFERENCE_SD**2,
+            )
+            audit_observed = audit_truth + audit_curve * (audit_truth**2 - 1.) + audit_noise
+            radius = critical * np.sqrt(predicted_variance)
+            for n in audits:
+                labels, measured = audit_truth[:, :n], audit_observed[:, :n]
+                quadratic, _ = anchor_knots(labels, measured)
+                for audit, eligible in (("linear", anchor_equivalence(labels, measured)), ("knots", quadratic)):
+                    results.append(dict(phase=phase, design=design, audit=audit, audit_n=n,
+                                        audit_passes=int(eligible.sum()),
+                                        statistics=statistics(truth, estimate, radius, eligible, supported)))
+    return dict(nominal=NOMINAL, seeds=CURVATURE_SEEDS, audit_sizes=audits, knots=REFERENCE_KNOTS,
+                pairs=paired_n, replicates_per_seed=REPLICATES, correlation=SCALE_CORRELATION,
+                equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, designs=designs, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scale-study", action="store_true", help="experimento de viés de escala e erro na referência")
+    study_group = parser.add_mutually_exclusive_group()
+    study_group.add_argument("--scale-study", action="store_true", help="experimento de viés de escala e erro na referência")
+    study_group.add_argument("--curvature-study", action="store_true", help="auditoria sintética de curvatura da referência")
     args = parser.parse_args()
     start = perf_counter()
-    results = scale_study() if args.scale_study else study()
+    if args.curvature_study:
+        results = curvature_study()
+    elif args.scale_study:
+        results = scale_study()
+    else:
+        results = study()
     args.output.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Resultados sintéticos em {perf_counter() - start:.2f} s · {args.output}")
 

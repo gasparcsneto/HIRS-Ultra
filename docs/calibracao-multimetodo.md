@@ -183,3 +183,44 @@ estado de seleção. Para `n > 0`, o cálculo é
 `scipy.stats.binomtest(covered, n).proportion_ci(0.95)`. Os limites
 foram conferidos pelos quantis da distribuição beta nas mesmas
 contagens. [Código e sementes](../scripts/compare_multimethod_calibration.py)
+
+## Curvatura da referência e custo da abstenção
+
+O ensaio suplementar acrescenta à referência `γ(θ² − 1)`, com
+fator gerador `θ` normal padrão. O termo tem média e covariância
+com `θ` iguais a zero na população. A regressão linear pode
+preservar intercepto e inclinação enquanto a referência se afasta
+do fator em regiões específicas. O braço usa apenas dados
+sintéticos, 64 pares para transferência, dois conjuntos de
+sementes independentes e uma auditoria com 128 ou 384 observações.
+
+O critério experimental estima o erro da referência em `−2, −1,
+0, 1, 2` pela regressão quadrática. Os cinco intervalos t, com
+ajuste de Bonferroni, devem caber na margem de ±0,10. Os pontos
+extremos do conjunto precisam estar dentro da faixa observada na
+auditoria. A decisão vale nos cinco pontos sob a forma quadrática.
+A estimativa afim e seus intervalos continuam os mesmos nos dois
+critérios. A solução da regressão foi conferida com SVD do SciPy.
+
+| Referência na transferência | Observações de auditoria | Passaram pela auditoria linear | Passaram pela auditoria em cinco pontos |
+| --- | ---: | ---: | ---: |
+| Compatível | 128 | 2.042 / 2.048 | 0 / 2.048 |
+| Compatível | 384 | 2.048 / 2.048 | 367 / 2.048 |
+| Curvatura 0,06, auditoria contemporânea | 384 | 2.048 / 2.048 | 0 / 2.048 |
+| Curvatura 0,12, auditoria contemporânea | 384 | 2.043 / 2.048 | 0 / 2.048 |
+| Curvatura 0,12, auditoria da referência anterior | 384 | 2.048 / 2.048 | 367 / 2.048 |
+
+Na condição compatível com 384 observações, a cobertura marginal
+foi de 1.839/2.048 após o critério linear e 327/367 após o
+critério em cinco pontos. A forte perda de retenção e os poucos
+casos retidos nas caudas deixam a utilidade preditiva em aberto.
+O critério baseado em cinco pontos detectou a curvatura nos braços
+contemporâneos ao custo de abster-se também em muitos casos
+compatíveis. Na auditoria anterior, ambos os critérios continuam
+dependentes da correspondência temporal entre as referências.
+Os resultados sustentam cautela sobre a procedência da auditoria
+e a retenção. Validade e aplicação individuais seguem em revisão.
+
+```sh
+python3 scripts/compare_multimethod_calibration.py --curvature-study --output /tmp/hirs-curvatura.json
+```
