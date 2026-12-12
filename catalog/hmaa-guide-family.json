@@ -4140,6 +4140,123 @@
           "observable": "Importância, interesse e dependência"
         }
       ]
+    },
+    {
+      "id": "observar_recusa_por_limite_previo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "title": "Observar uma recusa ligada a um limite anterior",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "instruction": "Vinheta fictícia. Uma personagem precisa devolver um kit às 17h e declara esse limite antes de comparar duas opções. Recusa a opção de usar o kit fora da sala porque a devolução prevista seria às 18h. A cena termina na decisão.",
+      "purpose": "Registrar a recusa expressa e seu vínculo com uma consequência antecipada sob limite declarado antes da escolha.",
+      "completion": "Guardar o limite anterior, a opção recusada, a consequência estimada e a relação declarada ou ausente entre recusa e limite.",
+      "limitation": "A vinheta oferece uma decisão descrita, condicionada à informação explícita. Um pedido de informação, um adiamento ou uma recusa sem justificativa exige outro registro. A atividade descreve o caso e não mede prudência individual.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da decisão fictícia de recusar uma opção por limite de consequência. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "via24-prudencia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que limite a personagem declarou e em que momento da cena ele aparece em relação às opções?",
+          "observable": "Limite e ordem em que aparece"
+        },
+        {
+          "prompt": "Qual opção foi recusada? Registre a consequência antecipada e se a personagem ligou explicitamente a recusa a ela.",
+          "observable": "Opção, recusa, consequência e motivo declarado"
+        },
+        {
+          "prompt": "Separe recusar, adiar e apenas buscar informação. Se o vínculo ou a decisão estiver indeterminado, registre isso. Pode indicar ausência ou preferir omitir.",
+          "observable": "Contraste entre ações, indeterminação e recusa do participante"
+        }
+      ]
+    },
+    {
+      "id": "observar_correcao_de_acao_iniciada",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registrar_preparo_e_troca",
+        "edition": "1.0.0"
+      },
+      "title": "Observar a correção após uma ação concorrente",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "instruction": "Vinheta fictícia. Uma personagem anuncia que vai separar cartões azuis. Começa a etiquetar cartões verdes para outra tarefa. Sem receber aviso, interrompe a etiquetagem e volta a separar os azuis. Observe a ordem dos atos descritos.",
+      "purpose": "Registrar a correção já realizada depois do início de uma ação concorrente e a retomada do ato associado ao objetivo explícito.",
+      "completion": "Guardar objetivo, ação concorrente iniciada, correção executada e ato de retomada em ordem temporal, com incertezas demarcadas.",
+      "limitation": "A correção pertence à sequência fictícia. Planejar uma correção, obedecer a um aviso ou prevenir a concorrência são referentes distintos. A atividade não mede autocontrole individual.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da sequência fictícia de uma ação concorrente e sua possível correção. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "via24-autorregulacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual era o objetivo declarado e qual ação diferente começou de fato?",
+          "observable": "Objetivo explícito e primeira ação concorrente"
+        },
+        {
+          "prompt": "Que ato interrompeu ou corrigiu a ação concorrente? Identifique se e como a personagem retomou a atividade inicial.",
+          "observable": "Correção efetuada, retomada e sequência"
+        },
+        {
+          "prompt": "A cena relata execução, plano, aviso externo ou falta de informação? Registre separadamente o que não aparece. Pode preferir omitir.",
+          "observable": "Distinção de ato, plano e origem da mudança"
+        }
+      ]
+    },
+    {
+      "id": "observar_ajuste_apos_motivo_esclarecido",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "title": "Observar uma resposta alterada após um esclarecimento",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "source": "via-classificacao-2004",
+      "instruction": "Vinheta fictícia. Uma personagem envia um convite para as 15h. A colega diz que precisa antes concluir a retirada de materiais e pede outro horário. A primeira personagem envia um convite para depois dessa tarefa. A cena termina antes da resposta ao segundo convite.",
+      "purpose": "Distinguir o motivo explicitado pela interlocutora e a mudança efetivamente descrita na conduta da outra personagem.",
+      "completion": "Guardar a resposta inicial, o motivo enunciado e o ajuste ocorrido antes de qualquer consequência social observada.",
+      "limitation": "A descrição tem dois turnos e um motivo declarado. Perguntar, supor um motivo ou reformular uma interpretação não basta para registrar mudança efetiva de conduta. A atividade não mede inteligência social individual.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária do motivo declarado e da mudança de resposta na cena fictícia. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "via24-inteligencia-social",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que resposta inicial a personagem enviou e qual motivo a colega declarou para explicar sua preferência de horário?",
+          "observable": "Resposta anterior e motivo explícito"
+        },
+        {
+          "prompt": "Que resposta diferente a personagem chegou a enviar? Registre o ajuste depois da explicação, sem prever a reação futura.",
+          "observable": "Ação interpessoal alterada e sua ordem"
+        },
+        {
+          "prompt": "Houve ajuste efetivo, apenas esclarecimento ou informação insuficiente? Preserve a possibilidade de ausência e prefira omitir detalhes incertos.",
+          "observable": "Estado observado, indeterminação e omissão voluntária"
+        }
+      ]
     }
   ]
 }

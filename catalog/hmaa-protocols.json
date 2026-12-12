@@ -10317,6 +10317,141 @@
           "experiment": "reordenacao_espacial"
         }
       }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "observar_recusa_por_limite_previo",
+      "title": "Observar uma recusa ligada a um limite anterior",
+      "instruction": "Vinheta fictícia. Uma personagem precisa devolver um kit às 17h e declara esse limite antes de comparar duas opções. Recusa a opção de usar o kit fora da sala porque a devolução prevista seria às 18h. A cena termina na decisão.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a recusa expressa e seu vínculo com uma consequência antecipada sob limite declarado antes da escolha.",
+        "completion": "Guardar o limite anterior, a opção recusada, a consequência estimada e a relação declarada ou ausente entre recusa e limite.",
+        "limitation": "A vinheta oferece uma decisão descrita, condicionada à informação explícita. Um pedido de informação, um adiamento ou uma recusa sem justificativa exige outro registro. A atividade descreve o caso e não mede prudência individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da decisão fictícia de recusar uma opção por limite de consequência. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que limite a personagem declarou e em que momento da cena ele aparece em relação às opções?",
+              "observable": "Limite e ordem em que aparece"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual opção foi recusada? Registre a consequência antecipada e se a personagem ligou explicitamente a recusa a ela.",
+              "observable": "Opção, recusa, consequência e motivo declarado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Separe recusar, adiar e apenas buscar informação. Se o vínculo ou a decisão estiver indeterminado, registre isso. Pode indicar ausência ou preferir omitir.",
+              "observable": "Contraste entre ações, indeterminação e recusa do participante"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "observar_correcao_de_acao_iniciada",
+      "title": "Observar a correção após uma ação concorrente",
+      "instruction": "Vinheta fictícia. Uma personagem anuncia que vai separar cartões azuis. Começa a etiquetar cartões verdes para outra tarefa. Sem receber aviso, interrompe a etiquetagem e volta a separar os azuis. Observe a ordem dos atos descritos.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a correção já realizada depois do início de uma ação concorrente e a retomada do ato associado ao objetivo explícito.",
+        "completion": "Guardar objetivo, ação concorrente iniciada, correção executada e ato de retomada em ordem temporal, com incertezas demarcadas.",
+        "limitation": "A correção pertence à sequência fictícia. Planejar uma correção, obedecer a um aviso ou prevenir a concorrência são referentes distintos. A atividade não mede autocontrole individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da sequência fictícia de uma ação concorrente e sua possível correção. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_preparo_e_troca, edição 1.0.0. Indicador hirs111-correcao-de-acao-concorrente-ja-iniciada, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o objetivo declarado e qual ação diferente começou de fato?",
+              "observable": "Objetivo explícito e primeira ação concorrente"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ato interrompeu ou corrigiu a ação concorrente? Identifique se e como a personagem retomou a atividade inicial.",
+              "observable": "Correção efetuada, retomada e sequência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A cena relata execução, plano, aviso externo ou falta de informação? Registre separadamente o que não aparece. Pode preferir omitir.",
+              "observable": "Distinção de ato, plano e origem da mudança"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "observar_ajuste_apos_motivo_esclarecido",
+      "title": "Observar uma resposta alterada após um esclarecimento",
+      "instruction": "Vinheta fictícia. Uma personagem envia um convite para as 15h. A colega diz que precisa antes concluir a retirada de materiais e pede outro horário. A primeira personagem envia um convite para depois dessa tarefa. A cena termina antes da resposta ao segundo convite.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o motivo explicitado pela interlocutora e a mudança efetivamente descrita na conduta da outra personagem.",
+        "completion": "Guardar a resposta inicial, o motivo enunciado e o ajuste ocorrido antes de qualquer consequência social observada.",
+        "limitation": "A descrição tem dois turnos e um motivo declarado. Perguntar, supor um motivo ou reformular uma interpretação não basta para registrar mudança efetiva de conduta. A atividade não mede inteligência social individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária do motivo declarado e da mudança de resposta na cena fictícia. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs111-resposta-alterada-apos-esclarecer-motivo-alheio, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que resposta inicial a personagem enviou e qual motivo a colega declarou para explicar sua preferência de horário?",
+              "observable": "Resposta anterior e motivo explícito"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que resposta diferente a personagem chegou a enviar? Registre o ajuste depois da explicação, sem prever a reação futura.",
+              "observable": "Ação interpessoal alterada e sua ordem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve ajuste efetivo, apenas esclarecimento ou informação insuficiente? Preserve a possibilidade de ausência e prefira omitir detalhes incertos.",
+              "observable": "Estado observado, indeterminação e omissão voluntária"
+            }
+          ]
+        }
+      }
     }
   ]
 }

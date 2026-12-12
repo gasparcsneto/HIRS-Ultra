@@ -665,3 +665,15 @@ As contagens descrevem esta tarefa. O relógio do navegador registra
 eventos de software. A fonte fundamenta a distinção entre reproduzir
 uma sequência e aplicar uma regra a ela.
 [McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+## Roteiros originais de observação de decisões e ações
+
+A família de observação justificada acrescenta três vinhetas autorais.
+Uma registra uma recusa vinculada a um limite declarado antes da escolha.
+Outra acompanha a correção depois que a ação concorrente começou e a
+retomada do ato ligado ao objetivo. A terceira descreve uma resposta
+interpessoal alterada depois que o motivo foi explicitado. O participante
+registra o que se observa na cena e pode separar ausência, indeterminação
+e omissão. Cada roteiro tem consentimento e vínculo com seu indicador.
+Os registros descrevem a vinheta e os limites a partir dos quais ela pode
+ser comparada a outra observação. [Família de roteiros](../catalog/hmaa-guide-family.json)

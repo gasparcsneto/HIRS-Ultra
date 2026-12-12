@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 244)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
+        self.assertEqual(len({row["id"] for row in protocols}), 247)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 204)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 84, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 86, 3: 85, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -236,6 +236,9 @@ class CatalogTest(unittest.TestCase):
             "hirs58-interesse-situacional-disparado", "hirs58-interesse-situacional-mantido",
             "hirs58-escolha-de-procedimento-na-exploracao", "hirs58-manipulacao-de-material-na-exploracao",
             "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+            "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+            "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+            "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -392,6 +395,12 @@ class CatalogTest(unittest.TestCase):
             ("registrar_cadencia_leitura", "tempo_de_estudo", "chs-palavras-lidas", "chc21-grw-rs"),
             ("registrar_ordem_de_categorias", "registrar_preparo_e_troca", "hirs25-ordem-materiais", "dun-mistura"),
             ("registrar_repeticoes_mesma_unidade", "planejar_pratica_espacada", "hirs25-pratica-repeticoes", "newell-ganho-repeticao"),
+            ("observar_recusa_por_limite_previo", "criterio_decisao",
+             "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia", "via24-prudencia"),
+            ("observar_correcao_de_acao_iniciada", "registrar_preparo_e_troca",
+             "hirs111-correcao-de-acao-concorrente-ja-iniciada", "via24-autorregulacao"),
+            ("observar_ajuste_apos_motivo_esclarecido", "entrada_de_apoio",
+             "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio", "via24-inteligencia-social"),
         ):
             with self.subTest(variant=variant):
                 activity, base = activities[variant], activities[template]

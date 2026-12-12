@@ -2912,6 +2912,8 @@ async fn numerical_pattern_requires_edition_key_and_preserves_omissions() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn guided_library_runs_every_protocol_at_its_minimum_level() {
+    use std::collections::BTreeSet;
+
     use crate::research::hmaa::ACTIVITIES;
 
     let guided: Vec<_> = ACTIVITIES
@@ -2921,7 +2923,24 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 201);
+    let catalogue: Value =
+        serde_json::from_str(include_str!("../../../catalog/hmaa-protocols.json")).unwrap();
+    let expected: BTreeSet<_> = catalogue["activities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|item| item["protocol"]["execution"]["mode"] == "orientado")
+        .map(|item| item["id"].as_str().unwrap())
+        .collect();
+    assert!(!expected.is_empty());
+    assert_eq!(guided.len(), expected.len());
+    assert_eq!(
+        guided
+            .iter()
+            .map(|(activity, _)| activity.id)
+            .collect::<BTreeSet<_>>(),
+        expected
+    );
     let mut groups = tokio::task::JoinSet::new();
     for group in guided.chunks(guided.len().div_ceil(2)) {
         let group = group.to_vec();
