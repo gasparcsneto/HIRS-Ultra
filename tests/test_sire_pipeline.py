@@ -31,7 +31,10 @@ class BibliographyPipeline(TestCase):
         if url.startswith(API["openalex"] + "?"):
             return 200, {"results": [
                 {"display_name": "Estudo sintético", "doi": "https://doi.org/10.99999/teste",
-                 "id": "https://openalex.org/W0000", "type": "article"},
+                 "id": "https://openalex.org/W0000", "type": "article",
+                 "open_access": {"is_oa": True, "oa_status": "green"},
+                 "best_oa_location": {"version": "submittedVersion", "license": "cc-by",
+                                      "landing_page_url": "https://example.invalid/arquivo-restrito"}},
             ]}
         self.fail(f"Unexpected endpoint: {url}")
 
@@ -53,6 +56,13 @@ class BibliographyPipeline(TestCase):
         self.assertEqual(entry["doi_checks"][0]["resolucao"], "rota_registrada")
         self.assertTrue(entry["doi_checks"][0]["doi_correspondente_no_crossref"])
         self.assertEqual(entry["doi_checks"][0]["conteudo"], "pendente")
+        acquisition = next(row for row in entry["references"][0]["origens"] if row["provider"] == "openalex")
+        self.assertEqual(acquisition["reported_access"], {
+            "open": True, "status": "green", "version": "submittedVersion",
+            "license_label": "cc-by", "landing_page": "https://example.invalid/arquivo-restrito",
+            "full_text_checked": False,
+        })
+        self.assertEqual(acquisition["article_licenses"], [])
 
     def test_conflicting_dois_are_not_merged_and_provider_failure_is_explicit(self):
         records = [record("crossref", "10.99999/a", "Título", None, "a", []),

@@ -55,6 +55,15 @@ revisão confere o contrato, com interpretação sob responsabilidade humana.
 | Cognitive Atlas e CogPO | Fontes candidatas de conceitos e paradigmas. A importação de ontologia exige verificar licença, identificadores e correspondência semântica. [Cognitive Atlas](https://www.cognitiveatlas.org/api) · [CogPO](https://bioportal.bioontology.org/ontologies/COGPO?p=summary) |
 | PsyToolkit e SATEPSI | Biblioteca de tarefas e fonte de revisão profissional. Equivalência de aplicação e situação de uso continuam verificadas por edição e finalidade. [PsyToolkit](https://www.psytoolkit.org/experiment-library/) · [SATEPSI](https://satepsi.cfp.org.br/faq.cfm) |
 
+O SIRE conserva em `reported_access` a indicação de acesso, edição,
+licença e página informadas pelo OpenAlex. O texto integral continua
+com verificação pendente. Na triagem da taxonomia de Scherer, o índice
+indicou acesso verde e CC BY. O depósito identificado exibiu o resumo
+e marcou o arquivo principal como restrito. A decisão de incorporar
+material depende da versão e das condições verificadas na fonte.
+[Registro indexado](https://openalex.org/W2140535904) ·
+[Depósito da Universidade de Genebra](https://archive-ouverte.unige.ch/unige:97810)
+
 O Atlas 0.6.0 acrescenta os dez aspectos candidatos do BFAS sob um
 subdomínio com fonte identificada. As traduções são rótulos de curadoria.
 A equipe revisa sobreposições com a taxonomia anterior e conserva os 50

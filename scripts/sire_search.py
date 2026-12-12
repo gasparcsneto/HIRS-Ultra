@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import unicodedata
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,8 +84,28 @@ def europe_pmc_item(item):
 
 
 def openalex_item(item):
-    return record("openalex", clean_doi(item.get("doi")), item.get("display_name"),
-                  item.get("type"), item.get("id"), [])
+    result = record("openalex", clean_doi(item.get("doi")), item.get("display_name"),
+                    item.get("type"), item.get("id"), [])
+    access = item.get("open_access")
+    if result is not None and isinstance(access, dict):
+        location = item.get("best_oa_location")
+        location = location if isinstance(location, dict) else {}
+        status, version, license_label = access.get("oa_status"), location.get("version"), location.get("license")
+        landing_page = location.get("landing_page_url")
+        try:
+            address = urlsplit(landing_page) if isinstance(landing_page, str) and len(landing_page) <= 2048 else None
+        except ValueError:
+            address = None
+        result["reported_access"] = {
+            "open": access.get("is_oa") if type(access.get("is_oa")) is bool else None,
+            "status": status if status in ("gold", "green", "hybrid", "bronze", "closed", "diamond") else None,
+            "version": version if version in ("submittedVersion", "acceptedVersion", "publishedVersion") else None,
+            "license_label": license_label[:80] if isinstance(license_label, str) else None,
+            "landing_page": landing_page if address and address.scheme == "https" and address.hostname
+            and address.username is None else None,
+            "full_text_checked": False,
+        }
+    return result
 
 
 def record(provider, doi, title, type_label, identifier, licenses):
@@ -117,7 +137,8 @@ def search(provider, query, get):
         parser = europe_pmc_item
         path = ("resultList", "result")
     else:
-        params = {"search": query, "per-page": LIMIT, "select": "id,doi,display_name,type"}
+        params = {"search": query, "per-page": LIMIT,
+                  "select": "id,doi,display_name,type,open_access,best_oa_location"}
         parser = openalex_item
         path = ("results",)
     status, data = get(API[provider] + "?" + urlencode(params))
