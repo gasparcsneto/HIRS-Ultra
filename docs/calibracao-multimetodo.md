@@ -148,3 +148,38 @@ marginalmente e por cauda.
 ```sh
 python3 scripts/compare_multimethod_calibration.py --scale-study --output /tmp/hirs-escala.json
 ```
+
+## Incerteza das estimativas de cobertura
+
+Na consolidação, os contadores dos dois ensaios foram reanalisados
+sem repetir simulações. O recorte usa as quatro sementes de validação,
+64 pares e correlação residual de 0,80. Os intervalos binomiais
+exatos de 95% quantificam a variabilidade Monte Carlo de proporções
+de cobertura em cada cenário. As condições compartilham réplicas.
+Um teste da diferença entre estratégias exige as observações pareadas.
+
+| Cenário e recorte | Cobertas / consideradas | Cobertura | Intervalo Monte Carlo |
+| --- | ---: | ---: | ---: |
+| Referência compatível, após seleção, marginal | 1.749 / 1.966 | 89,0% | 87,5% a 90,3% |
+| Referência compatível, após seleção, cauda inferior | 109 / 121 | 90,1% | 83,3% a 94,8% |
+| Referência compatível, após seleção, cauda superior | 116 / 127 | 91,3% | 85,0% a 95,6% |
+| Viés comum à referência, antes da seleção, marginal | 1.519 / 2.048 | 74,2% | 72,2% a 76,1% |
+| Viés comum, limite de sensibilidade, antes da seleção, marginal | 1.939 / 2.048 | 94,7% | 93,6% a 95,6% |
+| Auditoria desatualizada, deriva de nível e escala, retidos, cauda inferior | 111 / 144 | 77,1% | 69,3% a 83,7% |
+| Auditoria desatualizada, deriva de nível e escala, retidos, cauda superior | 33 / 134 | 24,6% | 17,6% a 32,8% |
+
+Nos braços com referência incompatível e auditoria contemporânea,
+a abstenção total deixa a cobertura retida indefinida. No braço
+de sensibilidade sob viés comum, a largura média antes da seleção
+passou de 0,716 para 1,116 e a indicação de abstenção permaneceu.
+Os pontos acima de 90% nas caudas da condição compatível têm faixas
+com limites inferiores de 83,3% e 85,0%. Uma auditoria de calibração
+deve identificar a edição e as condições da referência no momento
+da transferência. A generalização para medições individuais permanece
+em aberto.
+
+Os contadores `covered` e `n` ficam em `statistics` por cauda e
+estado de seleção. Para `n > 0`, o cálculo é
+`scipy.stats.binomtest(covered, n).proportion_ci(0.95)`. Os limites
+foram conferidos pelos quantis da distribuição beta nas mesmas
+contagens. [Código e sementes](../scripts/compare_multimethod_calibration.py)
