@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 260)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 216)
+        self.assertEqual(len({row["id"] for row in protocols}), 267)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 223)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 94, 3: 87, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 99, 3: 89, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -247,6 +247,10 @@ class CatalogTest(unittest.TestCase):
             "hirs116-esforco-alterado-entre-etapas-de-estudo", "hirs116-pedido-de-auxilio-executado-em-tarefa",
             "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
             "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho", "hirs116-juizo-do-ambiente-com-criterio-depois",
+            "hirs77-resultado-que-personagem-quer", "hirs80-emocao-atribuida-a-personagem-em-cena",
+            "hirs80-acao-planejada-inferida-de-personagem", "hirs83-aproximacao-referida-a-vinculo-conhecido",
+            "hirs83-resposta-referida-a-interrupcao-de-vinculo", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
+            "hirs107-capacidade-de-area-delimitada-declarada",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -404,6 +408,11 @@ class CatalogTest(unittest.TestCase):
             "descrever_solicitacao_de_ajuste_na_tarefa": (3, "observacao"),
             "avaliar_condicao_do_ambiente_depois_do_estudo": (4, "reflexao"),
         })
+        gesture = by_id["registrar_gesto_proprio_em_turno_ficticio"]
+        self.assertEqual((gesture["scope"], gesture["method"], gesture["protocol"]["atlas_node"]),
+                         ("rdoc-comunicacao-social", "observacao", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra"))
+        intent = by_id["descrever_intencao_de_acao_em_vinheta"]
+        self.assertIn("execução permanece desconhecida", intent["protocol"]["execution"]["steps"][2]["prompt"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

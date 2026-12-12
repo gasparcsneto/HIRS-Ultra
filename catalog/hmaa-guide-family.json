@@ -4725,6 +4725,279 @@
       "edition": "1.0.0",
       "method": "reflexao",
       "source": "panadero-revisao-srl-2017-pintrich"
+    },
+    {
+      "id": "distinguir_desejo_de_plano_em_cenas_ficticias",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-objetos-da-atribuicao-mental-alheia",
+      "characteristic": {
+        "id": "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs77-resultado-que-personagem-quer",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Distinguir o que uma personagem deseja do que combinou fazer",
+      "instruction": "Leia duas cenas fictícias. Em ambas a personagem acredita que a reunião será na sala térrea e combina esperar ali. Na primeira, diz que gostaria de conversar depois. Na segunda, diz que gostaria de ir embora logo após a reunião.",
+      "purpose": "Registrar o resultado desejado atribuído em cada cena e a pista usada, com crença e plano mantidos nas duas cenas.",
+      "completion": "Guardar as atribuições e as pistas indicadas, admitindo informação insuficiente ou omissão.",
+      "limitation": "As cenas compartilham estrutura e a mesma ocasião de resposta. A atividade descreve duas interpretações situadas de personagens fictícias.",
+      "consent": "Autorizo guardar no laboratório cifrado minhas atribuições voluntárias de desejos nas duas cenas fictícias da reunião. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que resultado foi desejado na primeira cena? Qual parte do texto você usou?",
+          "observable": "Resultado desejado na primeira cena e pista"
+        },
+        {
+          "prompt": "Que resultado foi desejado na segunda cena? Separe o desejo do que ela combinou fazer.",
+          "observable": "Resultado desejado na segunda cena e plano declarado"
+        },
+        {
+          "prompt": "Que partes do relato ficaram indeterminadas para você? Se desejar, indique se a pista veio de uma fala ou de sua interpretação da cena.",
+          "observable": "Origem da atribuição, indeterminação ou omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "atribuir_emocao_em_uma_cena_sem_desfecho",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-objetos-da-atribuicao-mental-alheia",
+      "characteristic": {
+        "id": "rdoc-atribuicao-de-emocao-a-outra-pessoa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs80-emocao-atribuida-a-personagem-em-cena",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Examinar pistas sobre como uma personagem pode ter se sentido",
+      "instruction": "Leia uma cena fictícia. A personagem esperava que seu desenho fosse exposto naquele dia. Ao descobrir que a mostra foi adiada, fechou a pasta e mudou de assunto. Ela não disse como se sentiu.",
+      "purpose": "Registrar uma possibilidade emocional atribuída à personagem e a pista escolhida, admitindo explicações alternativas.",
+      "completion": "Guardar a pista observável e a interpretação ou indeterminação, sem exigir uma emoção única.",
+      "limitation": "Fechar a pasta e mudar de assunto são ações descritas na cena. O exercício registra a leitura da pessoa participante e admite mais de uma explicação.",
+      "consent": "Autorizo guardar no laboratório cifrado minha interpretação voluntária das pistas emocionais na cena fictícia da mostra. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "O que aconteceu e o que a personagem esperava, segundo a cena?",
+          "observable": "Evento observado e expectativa explícita"
+        },
+        {
+          "prompt": "Se desejar, indique uma emoção possível e a informação que levou a essa leitura. Você também pode marcar informação insuficiente.",
+          "observable": "Atribuição situada com pista ou indeterminação"
+        },
+        {
+          "prompt": "Que outra leitura se ajustaria ao mesmo comportamento? Separe o que observou do que interpretou, ou prefira omitir.",
+          "observable": "Alternativa e distinção entre ato e atribuição"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "descrever_intencao_de_acao_em_vinheta",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-objetos-da-atribuicao-mental-alheia",
+      "characteristic": {
+        "id": "rdoc-atribuicao-de-intencao-a-outra-pessoa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs80-acao-planejada-inferida-de-personagem",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Identificar a próxima ação planejada em uma cena",
+      "instruction": "Considere uma personagem fictícia que gostaria de estudar perto da janela. Acredita que o salão está ocupado e combina encontrar o grupo na sala menor pelo corredor. A cena termina antes que ela saia.",
+      "purpose": "Registrar a ação planejada atribuída à personagem, separando preferência, crença, intenção e execução desconhecida.",
+      "completion": "Guardar a ação que a cena permite atribuir e a pista usada, preservando o desfecho desconhecido.",
+      "limitation": "O plano declarado pode mudar após o fim da cena. O exercício registra a interpretação antes de qualquer informação sobre a execução.",
+      "consent": "Autorizo guardar no laboratório cifrado minha interpretação voluntária sobre o plano de ação de uma personagem fictícia. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "O que a personagem gostaria de fazer e o que acreditava sobre o salão?",
+          "observable": "Preferência e crença descritas"
+        },
+        {
+          "prompt": "Que ação ela planejou em seguida? Indique a frase que fundamentou sua leitura ou diga se faltou informação.",
+          "observable": "Próxima ação e pista do plano"
+        },
+        {
+          "prompt": "Qual parte da execução permanece desconhecida? Separe o combinado do que ocorreu e indique se prefere omitir.",
+          "observable": "Desfecho ausente ou omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "situar_aproximacao_em_vinculo_conhecido",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-processos-de-vinculo-seletivo",
+      "characteristic": {
+        "id": "rdoc-afiliacao-seletiva-por-vinculo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs83-aproximacao-referida-a-vinculo-conhecido",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Distinguir uma aproximação ligada a um vínculo prévio",
+      "instruction": "Leia duas cenas fictícias de uma feira de livros. Na primeira, a pessoa foi à mesa para rever alguém com quem já trocava livros regularmente. Na segunda, foi à mesa para conhecer qualquer pessoa disponível para trocar livros.",
+      "purpose": "Distinguir uma aproximação referida a um vínculo conhecido anterior de uma busca geral por companhia ou atividade.",
+      "completion": "Guardar ação e motivo descrito em cada cena, com possibilidade de registrar informações que não foram dadas.",
+      "limitation": "As duas cenas descrevem presença em um grupo. A diferença investigada é a razão declarada para a aproximação naquela ocasião.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária de aproximação e vínculo prévio em duas cenas fictícias. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que ação aparece nas duas cenas de feira? Indique apenas o que as cenas informam.",
+          "observable": "Ação descrita em ambas as cenas"
+        },
+        {
+          "prompt": "Qual aproximação foi referida a um vínculo anterior? Identifique a pista e diferencie a busca generalizada por companhia.",
+          "observable": "Aproximação seletiva e motivo atribuído"
+        },
+        {
+          "prompt": "O que permanecia desconhecido sobre cada ocasião? Se desejar, marque informação insuficiente ou prefiro não responder.",
+          "observable": "Alcance da descrição e omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "descrever_resposta_a_intervalo_de_contato_ficticio",
+      "template": {
+        "id": "descrever_recursos_de_transicao",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-processos-de-vinculo-seletivo",
+      "characteristic": {
+        "id": "rdoc-resposta-a-interrupcao-de-vinculo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs83-resposta-referida-a-interrupcao-de-vinculo",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Registrar a resposta descrita após uma pausa de contato",
+      "instruction": "Considere uma cena fictícia. Duas pessoas que revisavam cartazes juntas toda semana suspenderam a atividade por um mês porque a sala ficará fechada. No primeiro horário que teria revisão, uma delas deixou uma mensagem propondo uma data depois da reabertura.",
+      "purpose": "Separar o contato habitual, a interrupção leve e a resposta descrita logo depois na cena fictícia.",
+      "completion": "Guardar o contato anterior, o que mudou e a ação posterior, mantendo como desconhecidos os desfechos ausentes.",
+      "limitation": "A mensagem é uma ação da cena. O seu recebimento e a retomada do contato precisam de informações próprias.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária da resposta após pausa de contato em uma cena fictícia de cartazes. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que contato recorrente a cena descreve e qual condição o interrompeu?",
+          "observable": "Vínculo anterior e interrupção descrita"
+        },
+        {
+          "prompt": "Qual foi a resposta no primeiro horário após a interrupção? Indique a ação apresentada e seu momento.",
+          "observable": "Resposta situada e sequência"
+        },
+        {
+          "prompt": "A cena informa se houve resposta à mensagem ou retomada? Preserve cada desfecho ausente e indique se prefere omitir.",
+          "observable": "Respostas, desfechos ausentes e omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "registrar_gesto_proprio_em_turno_ficticio",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-comunicacao-social",
+      "characteristic": {
+        "id": "rdoc-producao-sinais-nao-faciais",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Registrar um gesto próprio numa troca fictícia de turno",
+      "instruction": "Imagine uma atividade em que você passa a vez a outra pessoa. Se for confortável, indique sua intenção e faça, em privado, um gesto simples com a mão para sinalizar a vez. Você pode prosseguir sem gesticular. Use somente uma categoria geral da ação.",
+      "purpose": "Distinguir a intenção de sinalizar, a realização observada de um gesto próprio e a ausência de ação.",
+      "completion": "Guardar a intenção e o ato ocorrido, ou indicar ausência, indeterminação ou preferência de omissão.",
+      "limitation": "A atividade usa registro categórico voluntário sem imagem, áudio ou interlocutor real. O recebimento e a interpretação do gesto por terceiros ficam fora da ocasião.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro categórico voluntário da intenção e de eventual gesto próprio numa troca fictícia de turno. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Antes de decidir se gesticula, você pretende sinalizar a passagem da vez? Pode deixar a intenção indeterminada ou preferir omitir.",
+          "observable": "Intenção registrada na janela anterior à ação"
+        },
+        {
+          "prompt": "O que ocorreu depois dessa escolha? Registre gesto intencional, movimento incidental, ausência de gesto ou informação indisponível.",
+          "observable": "Categoria da ação ocorrida"
+        },
+        {
+          "prompt": "O registro veio do momento do gesto ou foi reconstruído depois? Separe a ação do significado esperado e indique se prefere omitir.",
+          "observable": "Procedência temporal e significado pretendido"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
+    },
+    {
+      "id": "delimitar_capacidade_percebida_em_area_escolhida",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "scope": "rdoc-processos-sociais",
+      "characteristic": {
+        "id": "rdoc-julgamento-de-capacidade-propria",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs107-capacidade-de-area-delimitada-declarada",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Delimitar sua percepção de capacidade em uma área",
+      "instruction": "Se desejar, escolha uma área cotidiana sem tema sensível. Descreva dois exemplos de tarefas dessa área, como ordenar materiais ou distinguir categorias de uma coleção. Use os exemplos para delimitar a área. Passe às perguntas sem executar as tarefas.",
+      "purpose": "Descrever uma capacidade percebida em uma área delimitada e as condições a que a pessoa restringe esse julgamento.",
+      "completion": "Guardar área, dois exemplos e o qualificador do julgamento, ou indicar informação ausente ou omitida.",
+      "limitation": "Um juízo sobre uma área expressa a percepção da pessoa no horizonte informado. Predizer um acerto, dominar um passo e demonstrar desempenho exigem registros próprios.",
+      "consent": "Autorizo guardar no laboratório cifrado minha capacidade percebida voluntariamente em uma área e os limites declarados para essa percepção. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual área você quer descrever e quais duas tarefas de exemplo ajudam a delimitar seu alcance?",
+          "observable": "Área genérica e tarefas exemplificativas"
+        },
+        {
+          "prompt": "Como descreve a sua capacidade nessa área e em quais condições ou horizonte essa percepção se aplica?",
+          "observable": "Capacidade declarada, condição ou horizonte"
+        },
+        {
+          "prompt": "Se houver um limite ou dúvida sobre essa autodescrição, registre-o. Mantenha separada a lembrança de ter executado uma tarefa específica.",
+          "observable": "Limite, indeterminação e distinção de execução"
+        }
+      ],
+      "edition": "1.0.0",
+      "source": "nimh-rdoc-definitions"
     }
   ]
 }

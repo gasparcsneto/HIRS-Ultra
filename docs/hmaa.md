@@ -759,3 +759,20 @@ Cada coleta tem consentimento específico, permite indicar omissão e
 preserva a possibilidade de procedência compartilhada. O alcance das
 conclusões permanece restrito ao registro da ocasião.
 [Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)
+
+### Observações de processos sociais
+
+Sete roteiros autorais ligam indicadores de comunicação, cognição
+social e vínculos a coletas voluntárias nos níveis Standard e
+Advanced. As vinhetas separam desejo, emoção atribuída e ação
+planejada. Duas outras distinguem aproximação ligada a contato
+anterior e uma resposta a uma interrupção leve de contato.
+
+Um roteiro descreve a intenção de sinalizar e a eventual ação
+gestual em privado, com registro categórico e sem gravações.
+Outro delimita a capacidade percebida em uma área por exemplos
+de tarefas que a pessoa só descreve. Cada roteiro guarda a janela
+e os limites de sua interpretação. Vinhetas com duas cenas
+preservam a origem compartilhada. As definições vêm da taxonomia
+RDoC. As coletas e instruções foram escritas para o HIRS.
+[Processos sociais no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
