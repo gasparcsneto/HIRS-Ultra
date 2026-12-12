@@ -1070,6 +1070,9 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   let start = task.getByRole('button', { name: 'Iniciar tentativa' })
   let controlledPage: Page | undefined
   const recoveryMs = 120
+  const preparationMs = 450
+  const realPhaseToleranceMs = 800
+  const responseRenderingAllowanceMs = 1000
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
   await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
@@ -1084,7 +1087,7 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
       const cue = task.locator('.numerical-stimulus')
       await start.click()
       for (const [frame, text] of frames.entries()) {
-        await controlledPage.clock.runFor(frame === 0 ? 450 : design.step_ms)
+        await controlledPage.clock.runFor(frame === 0 ? preparationMs : design.step_ms)
         await expect(cue).toHaveText(text)
         await expect(firstAnswer).toHaveCount(0)
       }
@@ -1104,7 +1107,10 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
         return { seen, observer }
       })
       await start.click()
-      await expect(firstAnswer).toBeVisible()
+      await expect(firstAnswer).toBeVisible({
+        timeout: preparationMs + frames.length * design.step_ms
+          + 2 * realPhaseToleranceMs + responseRenderingAllowanceMs,
+      })
       expect(await capture.evaluate(({ seen, observer }) => {
         observer.disconnect()
         return seen
@@ -1161,7 +1167,7 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   for (const row of recorded.slice(0, 2)) {
     for (const elapsed of [row.presentation_ms, row.interval_ms]) {
       expect(elapsed).toBeGreaterThanOrEqual(nominalMs - 100)
-      expect(elapsed).toBeLessThanOrEqual(nominalMs + 800)
+      expect(elapsed).toBeLessThanOrEqual(nominalMs + realPhaseToleranceMs)
     }
   }
   for (const row of recorded.slice(2)) {
