@@ -3620,6 +3620,52 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
         dossier["judgment"],
         "abstencao_sem_modelo_de_medicao_autorizado"
     );
+    let indicator = "rdoc-respostas-interrompidas";
+    let link_indicator = |source: &str, direction: &str| {
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({"node_id":indicator,"node_version":1,"source_id":source,"method":"dpe",
+                "direction":direction,"accepted":true}),
+        )
+    };
+    let marker = json!("evidencias_contraditorias");
+    assert_eq!(
+        link_indicator(inputs[1], "contraria").await.0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
+    assert!(
+        !dossier["graph"]["coverage"]
+            .as_array()
+            .unwrap()
+            .contains(&marker)
+    );
+    assert!(
+        dossier["next_activity"]
+            .as_str()
+            .unwrap()
+            .contains("a qual nó")
+    );
+    assert_eq!(
+        link_indicator(inputs[0], "relacionada").await.0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+    assert!(
+        dossier["graph"]["coverage"]
+            .as_array()
+            .unwrap()
+            .contains(&marker)
+    );
+    assert!(
+        dossier["next_activity"]
+            .as_str()
+            .unwrap()
+            .contains("mesmo nó e revisão")
+    );
     let revoke = format!("/api/dpe/sources/{}/revoke", inputs[0]);
     assert_eq!(
         local(&router, Method::POST, &revoke, json!({})).await.0,
@@ -3631,4 +3677,12 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
         json!([{"method":"dpe","records":1}])
     );
     assert_eq!(dossier["atlas_evidence"]["declared_agreement"], json!([]));
+    assert_eq!(dossier["atlas_evidence"]["supporting"], 1);
+    assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
+    assert!(
+        !dossier["graph"]["coverage"]
+            .as_array()
+            .unwrap()
+            .contains(&marker)
+    );
 }

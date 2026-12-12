@@ -396,7 +396,7 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
 
 const coverageLabels: Record<string, string> = {
   catalogada: 'Catalogada', operacionalizada: 'Com operacionalização candidata',
-  observada: 'Com observação vinculada', evidencias_contraditorias: 'Com evidências declaradas em direções contraditórias',
+  observada: 'Com observação vinculada', evidencias_contraditorias: 'Direções declaradas opostas no mesmo nó e revisão',
   evidencia_insuficiente_para_inferencia: 'Evidência insuficiente para inferência psicológica',
 }
 

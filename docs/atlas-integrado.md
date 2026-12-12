@@ -177,6 +177,12 @@ revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
 A comparabilidade longitudinal e a independência dependem de evidências
 próprias.
 
+O grafo sinaliza direções declaradas opostas quando há vínculos
+vigentes relacionados e contrários para o mesmo nó e revisão. Vínculos
+em alvos diferentes, mesmo dentro do mesmo dossiê, mantêm suas direções
+separadas. O contexto e o método continuam disponíveis para examinar
+a comparabilidade. O marcador expressa declarações do participante.
+
 No modo longitudinal dos roteiros descritivos originais, o
 planejamento verifica a atividade e as duas edições gravadas antes
 de selecionar uma referência ou um retorno. A cronologia ainda mostra

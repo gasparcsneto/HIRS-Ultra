@@ -517,7 +517,7 @@ fn scientific_graph(
     links: &[Link],
 ) -> Graph {
     let mut graph = Graph {
-        version: "1.1.0",
+        version: "1.1.1",
         evaluated_psychometrically: false,
         ontology_release: &ONTOLOGY["release"],
         root: String::new(),
@@ -675,15 +675,17 @@ fn scientific_graph(
         );
     }
     let mut observed = false;
-    let mut contrary = false;
-    let mut related = false;
+    let mut directions = BTreeMap::<_, (bool, bool)>::new();
     for link in current_links(selected, study, consent, links) {
         let Some(target) = latest_node(&link.node_id, Some(link.node_version)) else {
             continue;
         };
         observed = true;
-        contrary |= link.direction == "contraria";
-        related |= link.direction == "relacionada";
+        let (related, contrary) = directions
+            .entry((link.node_id.as_str(), link.node_version))
+            .or_default();
+        *related |= link.direction == "relacionada";
+        *contrary |= link.direction == "contraria";
         let observation = &link.observation;
         let label = format!(
             "Registro local · {}",
@@ -762,7 +764,10 @@ fn scientific_graph(
     if observed {
         graph.coverage.push("observada");
     }
-    if contrary && related {
+    if directions
+        .values()
+        .any(|(related, contrary)| *related && *contrary)
+    {
         graph.coverage.push("evidencias_contraditorias");
     }
     graph
@@ -1021,19 +1026,17 @@ impl Store {
             .into_iter()
             .filter(|link| link.node_id == id)
             .collect();
-        let next_activity = if graph
-            .edges
-            .iter()
-            .any(|edge| edge.assertion == "declaracao_local" && edge.relation == "contraria")
-        {
-            "Descreva as diferenças de contexto e método. Se desejar, faça uma nova observação antes de interpretar a divergência."
+        let next_activity = if graph.coverage.contains(&"evidencias_contraditorias") {
+            "Descreva as diferenças de contexto e método dos registros com direções opostas no mesmo nó e revisão. Se desejar, faça uma nova observação."
+        } else if atlas_evidence.contrary > 0 {
+            "Há uma observação declarada contrária. Confira a qual nó ela se refere e em que contexto e método foi registrada."
         } else if !graph.coverage.contains(&"observada") {
             "Se desejar, planeje uma observação com contexto declarado ou vincule um registro existente que considere pertinente."
         } else {
             "Confira a redundância. Uma observação em outra ocasião ou por outro método pode ampliar a cobertura."
         };
         Ok(Dossier {
-            version: "1.3.0",
+            version: "1.3.1",
             node,
             sources,
             instruments,
