@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
 import {
-  assessmentReportHref, atlasHref, observationContext, observationVersions, type RecordedProtocolVersions,
+  assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions, type RecordedProtocolVersions,
 } from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
@@ -477,7 +477,8 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
       {running.evidence_options.map((item) => <option key={item.id} value={item.id}>
-        {methods[item.method] ?? item.method} · {item.context} · {dateLabel(item.observed_at)}
+        {methods[item.method] ?? item.method} · {observationContext(item.context)}
+        {' · '}{observationDateOrigin(item.method)} {dateLabel(item.observed_at)}
       </option>)}
     </select></label>}
     <label>Tempo utilizado em minutos<input type="number" min={0} max={1440} value={duration}
@@ -504,6 +505,7 @@ function GuidedActivity({ execution, consent, draft, fixedContext, disabled, val
   )
   return <fieldset disabled={disabled}>
     <legend>Roteiro guiado</legend>
+    <p>Para concluir sem compartilhar uma resposta, escreva «prefiro não responder» nessa etapa. Você pode salvar um rascunho com campos em branco.</p>
     <label>Contexto do roteiro<select value={context} disabled={fixedContext !== null}
       onChange={(event) => setContext(event.target.value as ObservationContext | '')}>
       <option value="">Selecione o contexto</option>
@@ -574,7 +576,8 @@ function AssessmentReport({ data }: { data: Snapshot }) {
             <a href={atlasHref(source.node, 'integrativa', scope.id)}>
               Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
             </a>
-            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
+            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method}
+            {' · '}{observationDateOrigin(source.method)} {dateLabel(source.observed_at)}
             {' · '}{reportDirections[source.direction] ?? source.direction}
             {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
           </li>

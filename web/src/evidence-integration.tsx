@@ -79,6 +79,13 @@ const methods: Record<string, string> = {
   dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
   sessao: 'Sessão concluída',
 }
+const dateOrigins: Record<string, string> = {
+  dpe: 'Importação registrada (UTC)', caderno: 'Entrada salva (UTC)',
+  avaliacao_externa: 'Data declarada da avaliação', sessao: 'Encerramento registrado (UTC)',
+}
+export function observationDateOrigin(method: string) {
+  return dateOrigins[method] ?? 'Data informada no registro'
+}
 const directions: Record<string, string> = {
   relacionada: 'Relação declarada', contraria: 'Contrária na opinião do participante', inconclusiva: 'Inconclusiva',
 }
@@ -94,7 +101,8 @@ export function observationVersions({ activity_version, protocol_guide_version }
   ].join(' · ')
 }
 function observationLabel(row: Observation) {
-  return [methods[row.method], row.observed_at.slice(0, 10), row.context && contexts[row.context]].filter(Boolean).join(' · ')
+  const date = `${observationDateOrigin(row.method)} ${row.observed_at.slice(0, 10).split('-').reverse().join('/')}`
+  return [methods[row.method], date, row.context && contexts[row.context]].filter(Boolean).join(' · ')
 }
 const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
@@ -201,7 +209,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
             {latest.get(row.node_id)?.label ?? row.node_id}</button>
           <p>Revisão {row.revision}{isCurrent(row) ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
           <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
-            {' · '}{row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
+            {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
         </li>)}</ul>
       </div>}
       <fieldset className="digital-fields" disabled={busy}>
@@ -302,7 +310,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     <div className="observation-kind">{resultKinds[entry.result_kind]}</div>
     <a href={atlasHref(entry.node, perspective, reportScope)}>{label(entry.node)}</a> · Revisão {entry.revision}
     <div className="observation-meta">{methods[entry.method]} · {directions[entry.direction]}</div>
-    <div className="observation-meta"><time dateTime={entry.observed_at.slice(0, 10)}>
+    <div className="observation-meta">{observationDateOrigin(entry.method)} <time dateTime={entry.observed_at.slice(0, 10)}>
       {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
       {' · '}{observationContext(entry.context)}</div>
     {perspective === 'temporal' && <div className="observation-meta">{observationVersions(entry)}</div>}
@@ -343,7 +351,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.context}</p>)}
     </>}
     {perspective === 'temporal' && <>
-      <p>Datas de observação em ordem cronológica. A sequência preserva as diferenças de contexto e método.</p>
+      <p>Cronologia pelas datas disponíveis em cada fonte. Uma entrada salva hoje pode descrever um episódio anterior.</p>
       {records.observations.length > 0
         ? <Timeline key={dossier.node.id} entries={records.observations} row={observationRow} />
         : empty}

@@ -86,6 +86,14 @@ fora do dossiê. O proprietário pode exportar ou remover vínculos.
 A exclusão de um registro e a revogação de uma fonte DPE retiram
 seus vínculos.
 
+O Atlas e a proveniência dos relatórios identificam o significado da data
+de cada fonte. Para importações, entradas e sessões, a data corresponde
+à importação, gravação ou ao encerramento registrado em UTC. Para
+avaliações externas, corresponde à data declarada para a avaliação.
+O contrato histórico conserva `observed_at`. A ordem desse campo situa
+os registros na cronologia. A data em que um episódio retrospectivo
+ocorreu pode permanecer desconhecida.
+
 O HIIE permanece em abstenção de mensuração conjunta. O DCHIM
 continua restrito aos experimentos sintéticos. O ASIE pode usar a
 revisão selecionada para contar vínculos, métodos, contextos e
