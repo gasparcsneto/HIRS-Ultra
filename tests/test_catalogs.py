@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 255)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 211)
+        self.assertEqual(len({row["id"] for row in protocols}), 260)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 216)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 91, 3: 86, 4: 30, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 94, 3: 87, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -244,6 +244,9 @@ class CatalogTest(unittest.TestCase):
             "hirs114-cotejo-de-progresso-com-criterio-durante",
             "hirs28-evento-significado-emocional", "hirs28-evento-mudanca-visao",
             "hirs28-evento-extraordinariedade",
+            "hirs116-esforco-alterado-entre-etapas-de-estudo", "hirs116-pedido-de-auxilio-executado-em-tarefa",
+            "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
+            "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho", "hirs116-juizo-do-ambiente-com-criterio-depois",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -393,6 +396,14 @@ class CatalogTest(unittest.TestCase):
         srl_steps = srl["protocol"]["execution"]["steps"]
         self.assertIn("reconstruindo a anotação depois", srl_steps[0]["prompt"])
         self.assertIn("mesma ocasião", srl_steps[2]["prompt"])
+        learning_context = [item for item in generated if item["scope"].startswith("pintrich-srl-")]
+        self.assertEqual({p["id"]: (p["level"], p["method"]) for p in learning_context}, {
+            "descrever_ajuste_de_dedicacao_durante_estudo": (2, "observacao"),
+            "registrar_pedido_de_auxilio_em_tarefa": (2, "observacao"),
+            "cotejar_alteracao_de_condicao_durante_estudo": (2, "observacao"),
+            "descrever_solicitacao_de_ajuste_na_tarefa": (3, "observacao"),
+            "avaliar_condicao_do_ambiente_depois_do_estudo": (4, "reflexao"),
+        })
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

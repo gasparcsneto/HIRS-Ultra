@@ -4530,6 +4530,201 @@
           "observable": "Previsibilidade, origem do relato e omissão"
         }
       ]
+    },
+    {
+      "id": "descrever_ajuste_de_dedicacao_durante_estudo",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "scope": "pintrich-srl-regulacao-do-comportamento",
+      "characteristic": {
+        "id": "pintrich-srl-ajustar-esforco-durante-tarefa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs116-esforco-alterado-entre-etapas-de-estudo",
+        "version": 1
+      },
+      "title": "Descrever uma mudança de dedicação entre duas etapas",
+      "instruction": "Escolha uma atividade curta em que duas etapas permitam ações parecidas. Se desejar, registre uma mudança concreta de dedicação, como decidir fazer menos ou mais tentativas dentro da mesma condição. Inclua a possibilidade de ter mantido sua forma de trabalhar.",
+      "purpose": "Registrar uma ação de ajuste da dedicação durante a própria tarefa e as condições das duas etapas.",
+      "completion": "Guardar etapa inicial, etapa seguinte e ação mantida, ajustada ou indeterminada. Guardar a razão declarada separadamente.",
+      "limitation": "O número de tentativas depende das oportunidades e da duração. Uma comparação descreve as etapas escolhidas e pode compartilhar origem com outros relatos da tarefa.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre como mantive ou ajustei a dedicação durante uma tarefa. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que atividade escolheu e o que torna as duas etapas comparáveis? Indique se a duração ou a oportunidade de agir mudou.",
+          "observable": "Tarefa, etapas e oportunidade declarada"
+        },
+        {
+          "prompt": "O que fez em cada etapa? Se puder descrever uma mudança, indique a ação que realizou e se a anotou durante ou depois.",
+          "observable": "Ação em cada etapa e origem temporal"
+        },
+        {
+          "prompt": "Qual razão você atribui à mudança? Separe essa interpretação da ação executada e indique se outra atividade usou a mesma ocasião.",
+          "observable": "Razão atribuída, eventual origem comum ou omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "method": "observacao",
+      "source": "panadero-revisao-srl-2017-pintrich"
+    },
+    {
+      "id": "registrar_pedido_de_auxilio_em_tarefa",
+      "template": {
+        "id": "descrever_recursos_de_transicao",
+        "edition": "1.0.0"
+      },
+      "scope": "pintrich-srl-regulacao-do-comportamento",
+      "characteristic": {
+        "id": "pintrich-srl-buscar-auxilio-em-tarefa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs116-pedido-de-auxilio-executado-em-tarefa",
+        "version": 1
+      },
+      "title": "Registrar um pedido de ajuda durante uma tarefa",
+      "instruction": "Escolha uma tarefa cotidiana em que precisou de um recurso ou de ajuda. Use apenas tipos de recurso e papéis genéricos. Você pode registrar que não pediu ajuda ou que o desfecho ficou desconhecido.",
+      "purpose": "Distinguir necessidade de auxílio, ação realizada e resposta disponível em uma ocasião de aprendizagem.",
+      "completion": "Guardar o contexto da tarefa e se a solicitação foi feita, com desfecho conhecido ou indeterminado.",
+      "limitation": "Pensar em pedir, fazer um pedido e obter ajuda correspondem a eventos diferentes. Uma ocasião tem alcance contextual e pode compartilhar a origem de outro registro.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre eventual pedido de ajuda e seu desfecho durante uma tarefa. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em que ponto da tarefa identificou a necessidade de ajuda ou de um recurso? Descreva o necessário sem nomes.",
+          "observable": "Ponto da tarefa e recurso necessário"
+        },
+        {
+          "prompt": "Você fez um pedido, somente considerou pedir ou prefere omitir? Se fez, descreva o tipo de pedido e quando aconteceu.",
+          "observable": "Solicitação efetiva, intenção ou omissão"
+        },
+        {
+          "prompt": "Houve alguma resposta ou acesso ao recurso? Registre separadamente ausência, resposta desconhecida e eventual uso da ocasião em outro roteiro.",
+          "observable": "Desfecho, ausência, indeterminação e procedência comum"
+        }
+      ],
+      "edition": "1.0.0",
+      "method": "observacao",
+      "source": "panadero-revisao-srl-2017-pintrich"
+    },
+    {
+      "id": "cotejar_alteracao_de_condicao_durante_estudo",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "scope": "pintrich-srl-regulacao-do-contexto",
+      "characteristic": {
+        "id": "pintrich-srl-monitorar-mudancas-nas-condicoes",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
+        "version": 1
+      },
+      "title": "Comparar uma condição de estudo que variou",
+      "instruction": "Se desejar, registre uma alteração que percebeu em material, regra ou ambiente enquanto fazia uma tarefa curta. Anote a condição anterior e a posterior na medida do possível. Informe se está recuperando a descrição de memória.",
+      "purpose": "Descrever como uma condição externa foi observada em torno de uma alteração durante uma tarefa.",
+      "completion": "Guardar a condição nos dois momentos ou identificar o momento que ficou desconhecido, com a origem temporal de cada descrição.",
+      "limitation": "Uma alteração percebida na condição externa e uma mudança de progresso da pessoa são observações distintas. Duas anotações sobre a mesma ocasião podem compartilhar fonte.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre uma mudança percebida nas condições da tarefa enquanto estudava. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Em que atividade e em torno de qual momento você percebeu uma mudança? Informe se fez anotações durante a execução ou depois.",
+          "observable": "Atividade, janela e fonte temporal"
+        },
+        {
+          "prompt": "Qual era a condição antes e qual passou a observar? Use a mesma condição nos dois momentos e preserve como indeterminado o que não pôde observar.",
+          "observable": "Condição comparada em cada momento"
+        },
+        {
+          "prompt": "Se quiser descrever seu progresso, deixe-o separado da condição externa. Informe se os registros vieram da mesma ocasião ou se prefere omitir.",
+          "observable": "Separação de referentes e origem declarada"
+        }
+      ],
+      "edition": "1.0.0",
+      "method": "observacao",
+      "source": "panadero-revisao-srl-2017-pintrich"
+    },
+    {
+      "id": "descrever_solicitacao_de_ajuste_na_tarefa",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "scope": "pintrich-srl-regulacao-do-contexto",
+      "characteristic": {
+        "id": "pintrich-srl-mudar-ou-renegociar-tarefa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho",
+        "version": 1
+      },
+      "title": "Descrever uma tentativa de ajustar uma tarefa em andamento",
+      "instruction": "Escolha uma situação passada de baixo risco em que você poderia solicitar uma mudança de regra, prazo ou procedimento. Descreva somente papéis genéricos e detalhe apenas o que desejar registrar.",
+      "purpose": "Registrar a condição inicial, eventual solicitação executada e diferença entre proposta e alteração realizada.",
+      "completion": "Guardar as informações disponíveis sobre condição, pedido e desfecho. Identificar se a tentativa ou o resultado ficou indeterminado.",
+      "limitation": "Poder ajustar, solicitar ajuste e conseguir alteração têm referentes próprios. Uma tarefa pode gerar outras observações com procedência comum.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre eventual solicitação de ajustar uma condição de uma tarefa. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que condição da tarefa estava em vigor e em que momento você pensou em alterá-la? Mencione uma regra, prazo ou procedimento em termos gerais.",
+          "observable": "Condição inicial e janela da tarefa"
+        },
+        {
+          "prompt": "Você chegou a enviar ou fazer uma solicitação? Descreva o pedido registrado ou indique se foi somente uma sugestão considerada.",
+          "observable": "Pedido executado ou apenas considerado"
+        },
+        {
+          "prompt": "Que alteração de fato ocorreu, se conhecida? Separe a resposta recebida do que mudou na tarefa e indique eventual origem comum ou recusa.",
+          "observable": "Desfecho conhecido, ausência ou omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "method": "observacao",
+      "source": "panadero-revisao-srl-2017-pintrich"
+    },
+    {
+      "id": "avaliar_condicao_do_ambiente_depois_do_estudo",
+      "template": {
+        "id": "descrever_uma_mudanca_de_papel",
+        "edition": "1.0.0"
+      },
+      "scope": "pintrich-srl-regulacao-do-contexto",
+      "characteristic": {
+        "id": "pintrich-srl-avaliar-condicoes-do-contexto",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs116-juizo-do-ambiente-com-criterio-depois",
+        "version": 1
+      },
+      "title": "Avaliar uma condição do ambiente depois de estudar",
+      "instruction": "Se desejar, escolha uma atividade já concluída e uma condição externa, como a disponibilidade de material. Guarde o critério usado para julgar aquela condição e o momento em que escolheu esse critério.",
+      "purpose": "Descrever um julgamento posterior sobre o ambiente da tarefa em relação a um critério declarado.",
+      "completion": "Guardar condição externa, critério e avaliação disponível, com origem temporal do critério.",
+      "limitation": "Um julgamento situado do ambiente preserva a perspectiva da pessoa. Uma associação com o desempenho requer observações e um desenho adicionais para investigar efeitos causais.",
+      "consent": "Autorizo guardar no laboratório cifrado meu julgamento voluntário de uma condição do ambiente de estudo com seu critério declarado. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Qual condição do ambiente pôde observar, em que atividade e em que momento? Use descrição breve.",
+          "observable": "Atividade, condição externa e janela"
+        },
+        {
+          "prompt": "Qual critério usou para julgar essa condição e quando escolheu o critério? Indique a avaliação ou marque o que ficou desconhecido.",
+          "observable": "Critério, origem temporal e julgamento"
+        },
+        {
+          "prompt": "Se quiser comentar como se saiu na tarefa, anote essa apreciação separadamente. Indique se usou a mesma ocasião em outro roteiro ou prefere omitir.",
+          "observable": "Julgamento de si separado, origem comum ou omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "source": "panadero-revisao-srl-2017-pintrich"
     }
   ]
 }

@@ -743,3 +743,19 @@ As atividades descrevem mudanças escolhidas e as interpretações do
 participante. A pesquisa da fonte trata de eventos de vida marcantes e
 de um questionário próprio, cuja aplicação e pontuação seguem fora
 destes roteiros. [Resumo do estudo primário](https://pubmed.ncbi.nlm.nih.gov/32338939/)
+
+### Comportamento e contexto na aprendizagem
+
+Cinco roteiros originais usam indicadores candidatos da curadoria de
+Pintrich. No Standard, a pessoa pode registrar a dedicação em duas
+etapas, um pedido de ajuda durante a tarefa ou uma condição externa que
+mudou. No Advanced, o roteiro separa uma mudança de tarefa considerada,
+uma solicitação realizada e seu desfecho. No Deep, a avaliação de uma
+condição do ambiente guarda o critério e o momento em que foi escolhido.
+
+Os roteiros podem começar com atividades já escolhidas ou ocorridas e
+indicam quando a lembrança substituiu uma anotação feita na ocasião.
+Cada coleta tem consentimento específico, permite indicar omissão e
+preserva a possibilidade de procedência compartilhada. O alcance das
+conclusões permanece restrito ao registro da ocasião.
+[Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)
