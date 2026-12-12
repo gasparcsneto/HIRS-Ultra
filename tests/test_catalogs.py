@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 272)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 228)
+        self.assertEqual(len({row["id"] for row in protocols}), 275)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 231)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 102, 3: 91, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 104, 3: 92, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -280,6 +280,8 @@ class CatalogTest(unittest.TestCase):
             "hirs117-resultado-proprio-invocado-em-alocacao", "hirs117-resultado-alheio-invocado-em-alocacao",
             "hirs117-total-conjunto-invocado-em-alocacao", "hirs117-diferenca-menor-invocada-em-alocacao",
             "hirs117-vantagem-relativa-invocada-em-alocacao",
+            "hirs118-leitura-humoristica-e-pista", "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
+            "hirs118-relacao-metaforica-atribuida-em-cena",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -442,6 +444,9 @@ class CatalogTest(unittest.TestCase):
                          ("rdoc-comunicacao-social", "observacao", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra"))
         intent = by_id["descrever_intencao_de_acao_em_vinheta"]
         self.assertIn("execução permanece desconhecida", intent["protocol"]["execution"]["steps"][2]["prompt"])
+        irony = by_id["comparar_leitura_literal_e_ironica_em_contextos"]
+        self.assertIn("Nas duas, a pessoa diz: O aviso chegou no momento certo.", irony["instruction"])
+        self.assertIn("Ordem e leitura prévia", irony["protocol"]["limitation"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

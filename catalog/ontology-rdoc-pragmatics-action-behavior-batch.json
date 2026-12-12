@@ -1,0 +1,434 @@
+{
+  "base_release": "0.117.0",
+  "release": "0.118.0",
+  "nodes": [
+    {
+      "id": "rdoc-recepcao-pragmatica-em-comunicacao",
+      "kind": "subdominio",
+      "label": "Interpretação pragmática na comunicação social",
+      "definition": "Agrupamento de exemplos comportamentais de interpretação de humor, ironia ou sarcasmo e metáfora na recepção de comunicação não facial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "id": "rdoc-interpretar-humor-em-mensagem",
+      "kind": "faceta",
+      "label": "Leitura humorística de uma mensagem",
+      "definition": "Atribuição de sentido humorístico a uma comunicação, considerando pistas de significado e situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "id": "rdoc-interpretar-ironia-ou-sarcasmo",
+      "kind": "faceta",
+      "label": "Leitura irônica ou sarcástica de uma mensagem",
+      "definition": "Atribuição de uma leitura irônica ou sarcástica à comunicação em função das informações da ocasião e do enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "id": "rdoc-interpretar-relacao-metaforica",
+      "kind": "faceta",
+      "label": "Interpretação do sentido metafórico de uma mensagem",
+      "definition": "Compreensão de como um enunciado transfere uma relação de um referente para outro na comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "id": "rdoc-reconhecer-acao-que-esta-em-curso",
+      "kind": "faceta",
+      "label": "Identificação da ação em curso",
+      "definition": "Distinção de qual ação é executada por um agente com base nos sinais disponíveis. A ação descrita e o propósito atribuído são referentes próximos e distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "id": "rdoc-seguir-direcao-aparente-do-olhar",
+      "kind": "faceta",
+      "label": "Orientação diante da direção do olhar",
+      "definition": "Orientação para uma região ou objeto compatível com a direção percebida do olhar de outro agente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "id": "rdoc-reproduzir-acao-observada-com-demonstracao",
+      "kind": "faceta",
+      "label": "Imitação de uma ação observada",
+      "definition": "Reprodução de aspectos reconhecíveis de uma ação demonstrada por outro agente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "id": "rdoc-correspondencia-espontanea-de-movimento",
+      "kind": "faceta",
+      "label": "Correspondência espontânea de movimento",
+      "definition": "Correspondência entre movimentos de agentes na interação, em ocasião sem instrução explícita de copiar o gesto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "id": "hirs118-leitura-humoristica-e-pista",
+      "kind": "indicador",
+      "label": "Leitura humorística atribuída e pista citada",
+      "definition": "Registro de uma interpretação humorística ou de sua ausência para mensagem fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ],
+      "operationalization": "Apresentar uma mensagem original situada. Guardar se a pessoa a leu como brincadeira e qual pista citou. Manter o quanto a pessoa se divertiu como relato distinto. Distinguir ausência, informação insuficiente, omissão e recusa."
+    },
+    {
+      "id": "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
+      "kind": "indicador",
+      "label": "Leitura de um mesmo enunciado em dois contextos",
+      "definition": "Comparação declarada de leituras literais ou irônicas para o mesmo enunciado em dois cenários escritos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ],
+      "operationalization": "Manter o enunciado de uma personagem e variar apenas uma condição descrita. Guardar a leitura e a pista citada em cada contexto. As duas leituras compartilham origem. Preservar informação insuficiente e a possibilidade de recusa."
+    },
+    {
+      "id": "hirs118-relacao-metaforica-atribuida-em-cena",
+      "kind": "indicador",
+      "label": "Relação metafórica atribuída em uma mensagem fictícia",
+      "definition": "Paráfrase que explicita quais elementos do contexto a pessoa associou à expressão metafórica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ],
+      "operationalization": "Apresentar uma frase original com situação descrita. Guardar a leitura da frase, os elementos associados e uma dúvida ou leitura alternativa. Uma paráfrase não estabelece proficiência linguística. Preservar omissão, ausência e indeterminação."
+    },
+    {
+      "id": "hirs118-acao-reconhecida-e-finalidade-em-campos-distintos",
+      "kind": "indicador",
+      "label": "Ação identificada separadamente da finalidade aparente",
+      "definition": "Identificação descritiva da ação observada, com finalidade possível em campo próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ],
+      "operationalization": "Usar cena autoral com sequência visível de dois movimentos. Registrar o movimento observado e a categoria de ação antes de perguntar a finalidade. Separar movimento, ação e objetivo atribuído. Guardar condições visuais, indeterminação e recusa."
+    },
+    {
+      "id": "hirs118-regiao-indicada-por-olhar-esquematico",
+      "kind": "indicador",
+      "label": "Região apontada a partir de uma direção de olhar",
+      "definition": "Escolha registrada da região que a pessoa julga compatível com o olhar desenhado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ],
+      "operationalization": "Apresentar desenho autoral com duas regiões e direção ocular visível. Guardar opção, ausência de resposta e condição de apresentação. A escolha manual descreve a região apontada no desenho. O movimento ocular real exige instrumentação própria."
+    },
+    {
+      "id": "hirs118-ordem-registrada-de-reproducao-voluntaria",
+      "kind": "indicador",
+      "label": "Sequência declarada ao reproduzir movimentos simples",
+      "definition": "Registro voluntário de sequência que a pessoa declara ter reproduzido após demonstração autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ],
+      "operationalization": "Usar dois movimentos simples e facultativos em demonstração original. Guardar quais passos foram executados segundo a pessoa e sua ordem. Separar demonstração, intenção, relato de execução e ausência. Uma reprodução relatada não substitui observação independente."
+    },
+    {
+      "id": "hirs118-correspondencia-de-movimentos-sem-instrucao",
+      "kind": "indicador",
+      "label": "Correspondência observada de movimentos sem instrução de cópia",
+      "definition": "Ocorrência descrita de movimentos semelhantes em duas ações, com suas janelas e condições anotadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ],
+      "operationalization": "Em eventual desenho aprovado, registrar a ordem de dois movimentos sem instrução prévia de copiar. Preservar diferenças, instruções e explicações alternativas como coincidência. Separar origem e condições. Uso com observação de terceiros exige consentimento por fonte."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-recepcao-pragmatica-em-comunicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-interpretar-humor-em-mensagem",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-pragmatica-em-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-interpretar-ironia-ou-sarcasmo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-pragmatica-em-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-interpretar-relacao-metaforica",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-pragmatica-em-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-reconhecer-acao-que-esta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-reconhecer-acao-que-esta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-acoes",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-seguir-direcao-aparente-do-olhar",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-reproduzir-acao-observada-com-demonstracao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-correspondencia-espontanea-de-movimento",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-leitura-humoristica-e-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-interpretar-humor-em-mensagem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-interpretar-ironia-ou-sarcasmo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-relacao-metaforica-atribuida-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-interpretar-relacao-metaforica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-comunicacao-nao-facial-comportamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-acao-reconhecida-e-finalidade-em-campos-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-reconhecer-acao-que-esta-em-curso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-regiao-indicada-por-olhar-esquematico",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-seguir-direcao-aparente-do-olhar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-ordem-registrada-de-reproducao-voluntaria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-reproduzir-acao-observada-com-demonstracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs118-correspondencia-de-movimentos-sem-instrucao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-correspondencia-espontanea-de-movimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nimh-rdoc-acao-unidade-comportamental",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Action Perception, unidade Behavior. Confere identificação da ação, acompanhamento de olhar, imitação e mimetismo como exemplos.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/action-perception#behavior_224",
+      "accessed_on": "2026-12-12"
+    },
+    {
+      "id": "nimh-rdoc-comunicacao-nao-facial-comportamento",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Reception of Non-Facial Communication, unidade Behavior. Confere compreensão de humor, ironia ou sarcasmo, e metáfora como exemplos.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217",
+      "accessed_on": "2026-12-12"
+    }
+  ]
+}

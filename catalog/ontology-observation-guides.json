@@ -1,6 +1,6 @@
 {
-  "version": "1.34.0",
-  "ontology_release": "0.117.0",
+  "version": "1.35.0",
+  "ontology_release": "0.118.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5515,6 +5515,48 @@
       "context": "Decisão fictícia sobre períodos fictícios de consulta em um arquivo com dois resultados por plano.",
       "window": "Depois de apresentar os planos e antes de qualquer retorno.",
       "limitation": "Uma escolha pode corresponder a vários critérios. O registro descreve uma decisão hipotética e o motivo declarado naquela ocasião. Comparações da mesma tarefa podem compartilhar origem."
+    },
+    "hirs118-leitura-humoristica-e-pista": {
+      "method": "Registro da leitura da mensagem e da pista citada.",
+      "context": "Cenário escrito autoral em português brasileiro.",
+      "window": "Depois da leitura e antes de retorno sobre a interpretação.",
+      "limitation": "O humor atribuído e o divertimento relatado têm referentes próprios. O caso não estabelece capacidade geral."
+    },
+    "hirs118-interpretacao-de-enunciado-com-contexto-alterado": {
+      "method": "Comparação de leituras de um enunciado em dois contextos.",
+      "context": "Duas vinhetas escritas com uma diferença contextual explicitada.",
+      "window": "Após cada vinheta, registrando se as duas já eram conhecidas.",
+      "limitation": "Os contextos compartilham enunciado e ocasião de coleta. Ordem e familiaridade com o texto podem influenciar o relato."
+    },
+    "hirs118-relacao-metaforica-atribuida-em-cena": {
+      "method": "Paráfrase voluntária e indicação de elementos associados.",
+      "context": "Frase escrita original em uma situação delimitada.",
+      "window": "Após a frase e antes de ler uma interpretação sugerida.",
+      "limitation": "Uma paráfrase situa uma interpretação. Idioma, contexto e experiência com a expressão podem influenciar o conteúdo."
+    },
+    "hirs118-acao-reconhecida-e-finalidade-em-campos-distintos": {
+      "method": "Registro separado de ações e finalidades atribuídas.",
+      "context": "Cena autoral com sequência visível e condições de apresentação declaradas.",
+      "window": "Logo após a ação e antes de informação sobre seu objetivo.",
+      "limitation": "A categoria, os movimentos e a finalidade aparente têm referentes próprios. A disponibilidade de um estímulo adequado permanece condição para a coleta."
+    },
+    "hirs118-regiao-indicada-por-olhar-esquematico": {
+      "method": "Escolha descritiva da região apresentada.",
+      "context": "Desenho autoral de direção ocular visível com duas regiões identificáveis.",
+      "window": "Entre a apresentação do desenho e qualquer retorno.",
+      "limitation": "Apontar voluntariamente para uma região descreve a resposta de interface. A trajetória do olhar necessita de instrumentação própria."
+    },
+    "hirs118-ordem-registrada-de-reproducao-voluntaria": {
+      "method": "Autorrelato imediato da sequência executada após uma demonstração.",
+      "context": "Dois movimentos simples e opcionais, demonstrados em material original.",
+      "window": "Após a reprodução ou a opção de não executar.",
+      "limitation": "A demonstração, a intenção e o autorrelato têm procedências distintas. Um registro direto da sequência exigiria outra modalidade autorizada."
+    },
+    "hirs118-correspondencia-de-movimentos-sem-instrucao": {
+      "method": "Observação futura de sequência de movimentos com origem por fonte.",
+      "context": "Desenho observacional ainda em curadoria, com consentimento específico e ausência de instrução de cópia.",
+      "window": "Em torno dos dois movimentos, incluindo o que ocorreu antes do primeiro.",
+      "limitation": "Coincidência, planejamento compartilhado e cópia voluntária precisam ser considerados. Os registros podem compartilhar contexto e procedimento."
     }
   }
 }

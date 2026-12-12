@@ -114,6 +114,26 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(observations[node], {indicator: {sources[0]["id"]}})
             self.assertIn("hipotética", guides[indicator]["limitation"])
 
+    def test_rdoc_behavior_examples_preserve_scope_and_separate_actions(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"
+        sources = review.load(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc-fontes.json")
+        batch = review.load(catalog / "ontology-rdoc-pragmatics-action-behavior-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        self.assertEqual(parents["rdoc-recepcao-pragmatica-em-comunicacao"], {"macro-25"})
+        operational_sources = {row["id"]: row["source_ids"][0] for row in batch["nodes"] if row["kind"] == "indicador"}
+        for edge in batch["relations"]:
+            if edge["predicate"] == "operacionaliza":
+                indicator = edge["from"]["id"]
+                self.assertEqual(observations[edge["to"]["id"]], {indicator: {operational_sources[indicator]}})
+        self.assertEqual(parents["rdoc-correspondencia-espontanea-de-movimento"], {"rdoc-percepcao-outros"})
+        self.assertEqual(parents["rdoc-reproduzir-acao-observada-com-demonstracao"], {"rdoc-percepcao-outros"})
+        self.assertEqual(len(operational_sources), 7)
+
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 
@@ -1091,6 +1111,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-contraexemplo-condicional.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-criterios-de-alocacao-social.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

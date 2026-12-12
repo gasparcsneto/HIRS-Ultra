@@ -795,3 +795,22 @@ O relato conserva consentimento específico e opção de omissão. A escala
 Slider Measure, suas opções e suas regras de escore permanecem fora da
 aplicação.
 [Murphy, Ackermann e Handgraaf, 2011](https://doi.org/10.1017/S1930297500004204)
+
+### Sentidos de mensagens e observação de ações
+
+O Atlas 0.118.0 acrescenta exemplos comportamentais das unidades de
+análise do RDoC. Três roteiros escritos oferecem interpretação de
+brincadeira, comparação de leitura de uma mesma frase em dois
+contextos e paráfrase de uma expressão metafórica. Os registros
+guardam a pista citada e a possibilidade de incerteza ou omissão.
+Uma leitura humorística e o divertimento pessoal ficam separados.
+As duas leituras da mesma frase compartilham ocasião e ordem.
+
+O lote também explicita fichas candidatas sobre ação observada,
+região apontada a partir do olhar desenhado, imitação declarada e
+correspondência de movimentos sem instrução de cópia. Essas quatro
+fichas ainda dependem de materiais e desenhos próprios para receber
+atividades. A resposta a um desenho requer distinção da medição
+ocular, e um relato de imitação exige distinção do registro direto
+de movimentos. [Comunicação não facial](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217) ·
+[Percepção de ações](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/action-perception#behavior_224)

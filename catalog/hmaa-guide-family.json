@@ -5193,6 +5193,123 @@
           "observable": "Critérios alternativos e origem do motivo declarado"
         }
       ]
+    },
+    {
+      "id": "identificar_leitura_de_brincadeira_em_mensagem",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Examinar uma possível brincadeira em uma mensagem",
+      "characteristic": {
+        "id": "rdoc-interpretar-humor-em-mensagem",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs118-leitura-humoristica-e-pista",
+        "version": 1
+      },
+      "instruction": "Leia a cena fictícia. Uma pasta de anotações passou por três mesas diferentes no mesmo dia. Ao devolvê-la, a pessoa escreveu ao grupo: A pasta merece um mapa e um carimbo de viajante.",
+      "purpose": "Registrar se a mensagem foi lida como brincadeira, com uma pista da cena ou da frase.",
+      "completion": "Guardar a leitura e a pista escolhida, ou registrar informação insuficiente, ausência ou omissão.",
+      "limitation": "A leitura da mensagem e o divertimento pessoal são registros distintos. A atividade usa linguagem escrita em uma situação específica.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária de uma possível brincadeira na cena fictícia das três mesas. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Que leitura fez da mensagem? Você pode indicar brincadeira, leitura literal, informação insuficiente ou preferir não responder.",
+          "observable": "Leitura declarada ou indeterminação"
+        },
+        {
+          "prompt": "Que informação da frase ou da cena levou a essa leitura?",
+          "observable": "Pista escolhida e origem no texto"
+        },
+        {
+          "prompt": "Se a mensagem divertiu você, indique isso separadamente da leitura de brincadeira. Você também pode omitir essa informação.",
+          "observable": "Divertimento declarado e omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "scope": "rdoc-recepcao-pragmatica-em-comunicacao",
+      "method": "reflexao",
+      "source": "nimh-rdoc-comunicacao-nao-facial-comportamento"
+    },
+    {
+      "id": "comparar_leitura_literal_e_ironica_em_contextos",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar o sentido da mesma frase em dois contextos",
+      "characteristic": {
+        "id": "rdoc-interpretar-ironia-ou-sarcasmo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
+        "version": 1
+      },
+      "instruction": "Leia duas cenas fictícias escritas. Na primeira, o aviso de uma reunião chega no dia anterior. Na segunda, chega no dia seguinte à reunião. Nas duas, a pessoa diz: O aviso chegou no momento certo.",
+      "purpose": "Descrever se a leitura da mesma frase mudou entre os dois contextos e que pista foi usada em cada leitura.",
+      "completion": "Guardar a leitura de cada cena e a pista, preservando informação insuficiente ou omissão.",
+      "limitation": "As duas leituras compartilham enunciado e ocasião. Ordem e leitura prévia das duas cenas podem influenciar as respostas.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária das leituras da mesma frase nas duas cenas da reunião. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Como leu a frase quando o aviso chegou no dia anterior? Descreva o sentido e a informação que usou.",
+          "observable": "Leitura e pista no primeiro contexto"
+        },
+        {
+          "prompt": "Como leu a mesma frase quando o aviso chegou depois da reunião? Indique eventual mudança de leitura ou informação insuficiente.",
+          "observable": "Leitura, pista e mudança no segundo contexto"
+        },
+        {
+          "prompt": "Você já conhecia os dois contextos quando fez a primeira leitura? Pode registrar incerteza ou preferir omitir.",
+          "observable": "Ordem da leitura e possibilidade de omissão"
+        }
+      ],
+      "edition": "1.0.0",
+      "scope": "rdoc-recepcao-pragmatica-em-comunicacao",
+      "method": "reflexao",
+      "source": "nimh-rdoc-comunicacao-nao-facial-comportamento"
+    },
+    {
+      "id": "relacionar_metafora_a_contexto_de_mudanca",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "title": "Explicar o sentido de uma expressão em uma cena",
+      "characteristic": {
+        "id": "rdoc-interpretar-relacao-metaforica",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs118-relacao-metaforica-atribuida-em-cena",
+        "version": 1
+      },
+      "instruction": "Leia a cena fictícia. Uma equipe mudou várias datas de um cronograma durante a semana. Ao olhar a versão seguinte, uma pessoa escreveu: O cronograma virou um corredor com portas que mudam de lugar.",
+      "purpose": "Registrar a relação atribuída entre os elementos da expressão e a mudança descrita na cena.",
+      "completion": "Guardar uma paráfrase e sua relação com o contexto, ou indicar que o sentido permaneceu indeterminado.",
+      "limitation": "A expressão admite leituras diferentes. O relato situa uma interpretação em português escrito e em uma ocasião.",
+      "consent": "Autorizo guardar no laboratório cifrado minha interpretação voluntária da expressão escrita na cena fictícia do cronograma. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "prompts": [
+        {
+          "prompt": "Como você explicaria a frase em suas próprias palavras? Você pode indicar informação insuficiente ou preferir não responder.",
+          "observable": "Paráfrase declarada ou indeterminação"
+        },
+        {
+          "prompt": "Que partes do cronograma você associou ao corredor e às portas? Registre apenas as associações que considerou.",
+          "observable": "Elementos associados e pistas da situação"
+        },
+        {
+          "prompt": "Há uma leitura alternativa que também se ajusta à cena? Indique qual detalhe ajudaria a decidir ou deixe a dúvida registrada.",
+          "observable": "Alternativa e necessidade declarada de informação"
+        }
+      ],
+      "edition": "1.0.0",
+      "scope": "rdoc-recepcao-pragmatica-em-comunicacao",
+      "method": "reflexao",
+      "source": "nimh-rdoc-comunicacao-nao-facial-comportamento"
     }
   ]
 }
