@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 251)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 207)
+        self.assertEqual(len({row["id"] for row in protocols}), 252)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 208)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 89, 3: 86, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 90, 3: 86, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -241,6 +241,7 @@ class CatalogTest(unittest.TestCase):
             "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
             "hirs62-acesso-descrito-a-convivencia", "hirs35-concessoes-propostas-troca",
             "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+            "hirs114-cotejo-de-progresso-com-criterio-durante",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -384,6 +385,12 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual((aesthetic["method"], aesthetic["protocol"]["atlas_node"]),
                          ("reflexao", "hirs109-acao-futura-vinculada-a-energia-estetica-declarada"))
         self.assertIn("antes de iniciar", aesthetic["protocol"]["execution"]["steps"][2]["prompt"])
+        srl = by_id["cotejar_progresso_durante_tarefa_de_aprendizagem"]
+        self.assertEqual((srl["scope"], srl["level"], srl["method"]),
+                         ("zimmerman-srl-realizacao", 2, "observacao"))
+        srl_steps = srl["protocol"]["execution"]["steps"]
+        self.assertIn("reconstruindo a anotação depois", srl_steps[0]["prompt"])
+        self.assertIn("mesma ocasião", srl_steps[2]["prompt"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

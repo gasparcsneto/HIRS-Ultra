@@ -703,3 +703,25 @@ execução. O encontro com um texto autoral convida a registrar eventual
 ação pretendida antes de iniciá-la, com a energização percebida em campo
 separado. O consentimento, a origem e as possibilidades de omissão são
 próprios de cada roteiro. [Família de roteiros](../catalog/hmaa-guide-family.json)
+### Acompanhamento durante uma tarefa de aprendizagem
+
+O nível Standard inclui um roteiro de anotação durante uma tarefa breve.
+O participante registra um marco alcançado, o critério de comparação e
+se a anotação veio da própria execução ou foi reconstruída depois. Uma
+mudança posterior de estratégia tem campo separado. O roteiro pode
+interromper a tarefa, e dois registros da mesma ocasião podem compartilhar
+procedência. O Atlas associa a atividade ao indicador de progresso durante
+a execução em Zimmerman, conforme a síntese de Panadero.
+
+Os roteiros de Schraw e Moshman já registram estratégia e recursos antes
+da tarefa, além da avaliação de produto e processo depois da tarefa. A
+diferença de foco preserva as definições dos dois modelos no Atlas. Para
+essas duas janelas, os roteiros existentes já oferecem a coleta prática.
+Uma experiência de dificuldade ou familiaridade no modelo de Flavell,
+por sua vez, pode ocorrer durante a tarefa sem comparação explícita com
+um marco de avanço. A janela em comum não estabelece equivalência nem
+transforma os relatos em evidências independentes.
+
+[Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Schraw e Moshman, 1995](https://doi.org/10.1007/BF02212307) ·
+[Flavell, 1979](https://doi.org/10.1037/0003-066X.34.10.906)

@@ -4374,6 +4374,45 @@
           "observable": "Direção da intenção e janela do registro"
         }
       ]
+    },
+    {
+      "id": "cotejar_progresso_durante_tarefa_de_aprendizagem",
+      "edition": "1.0.0",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "title": "Conferir seu progresso durante uma tarefa curta",
+      "method": "observacao",
+      "scope": "zimmerman-srl-realizacao",
+      "source": "panadero-revisao-srl-2017-zimmerman",
+      "instruction": "Escolha uma tarefa curta e confortável que você já queria fazer, como revisar um parágrafo do seu material de estudo. Reserve um único momento durante a tarefa para anotar até onde chegou e qual critério usou. Se a tarefa já terminou, identifique qualquer anotação que tenha sido reconstruída depois.",
+      "purpose": "Descrever a comparação que a pessoa faz entre um marco de progresso e um critério enquanto realiza uma tarefa de aprendizagem.",
+      "completion": "Guardar a janela do registro, o marco de progresso e o critério citado, ou indicar qual informação ficou ausente ou indeterminada.",
+      "limitation": "Uma pausa para anotar pode interferir no trabalho. A origem temporal é declarada. Um juízo de progresso descreve uma ocasião, e uma anotação retrospectiva permanece retrospectiva. Registros sobre a mesma tarefa podem compartilhar procedência.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário de um marco de progresso e do critério usado durante uma tarefa. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "zimmerman-srl-monitorar-progresso",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs114-cotejo-de-progresso-com-criterio-durante",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que tarefa escolheu e em que momento anotou o marco? Indique se foi durante a execução ou se está reconstruindo a anotação depois.",
+          "observable": "Tarefa e origem temporal declarada"
+        },
+        {
+          "prompt": "Qual ponto da tarefa tinha alcançado e com qual critério comparou esse avanço? Indique se o critério estava definido, ausente ou incerto.",
+          "observable": "Marco e comparação com critério"
+        },
+        {
+          "prompt": "Se mudou a forma de trabalhar depois do registro, deixe essa ação separada da comparação. Indique se a mesma ocasião foi usada em outro roteiro. Você pode marcar sem informação, não se aplica ou prefiro não responder.",
+          "observable": "Ação posterior, origem comum ou omissão"
+        }
+      ]
     }
   ]
 }
