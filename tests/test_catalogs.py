@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 248)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 204)
+        self.assertEqual(len({row["id"] for row in protocols}), 251)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 207)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 86, 3: 86, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 89, 3: 86, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -239,6 +239,8 @@ class CatalogTest(unittest.TestCase):
             "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
             "hirs111-correcao-de-acao-concorrente-ja-iniciada",
             "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+            "hirs62-acesso-descrito-a-convivencia", "hirs35-concessoes-propostas-troca",
+            "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -378,6 +380,10 @@ class CatalogTest(unittest.TestCase):
         continuity = by_id["situar_continuidade_de_interesse_no_mesmo_contato"]
         self.assertIn("dois momentos do mesmo episódio", continuity["instruction"])
         self.assertIn("reconstruída depois", continuity["instruction"])
+        aesthetic = by_id["situar_acao_pretendida_apos_texto_estetico"]
+        self.assertEqual((aesthetic["method"], aesthetic["protocol"]["atlas_node"]),
+                         ("reflexao", "hirs109-acao-futura-vinculada-a-energia-estetica-declarada"))
+        self.assertIn("antes de iniciar", aesthetic["protocol"]["execution"]["steps"][2]["prompt"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:
@@ -401,6 +407,10 @@ class CatalogTest(unittest.TestCase):
              "hirs111-correcao-de-acao-concorrente-ja-iniciada", "via24-autorregulacao"),
             ("observar_ajuste_apos_motivo_esclarecido", "entrada_de_apoio",
              "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio", "via24-inteligencia-social"),
+            ("examinar_oportunidade_de_convivencia_ficticia", "entrada_de_apoio",
+             "hirs62-acesso-descrito-a-convivencia", "allen-acesso-contexto-de-convivencia"),
+            ("descrever_concessoes_na_negociacao_ficticia", "relatar_barreira_acao",
+             "hirs35-concessoes-propostas-troca", "conflito-compromisso"),
         ):
             with self.subTest(variant=variant):
                 activity, base = activities[variant], activities[template]

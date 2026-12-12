@@ -4257,6 +4257,123 @@
           "observable": "Estado observado, indeterminação e omissão voluntária"
         }
       ]
+    },
+    {
+      "id": "examinar_oportunidade_de_convivencia_ficticia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "title": "Examinar uma condição de acesso à convivência",
+      "method": "observacao",
+      "scope": "allen-pertencimento-contextos",
+      "source": "allen-quadro-pertencimento-2021",
+      "instruction": "Considere um encontro fictício anunciado para as 18h, com entrada livre e ônibus que chegam às 18h30. Uma versão do aviso não informa a hora de encerramento. Registre a condição de acesso que o anúncio permite examinar.",
+      "purpose": "Descrever a oferta, barreira ou indeterminação da oportunidade de convivência em uma janela identificada.",
+      "completion": "Guardar a condição anunciada e a janela, indicando acesso confirmado, restrição ou desconhecimento conforme os fatos dados.",
+      "limitation": "A indicação do anúncio, o acesso confirmado, o comparecimento e a sensação de pertencer são registros diferentes. O roteiro descreve uma cena sem estimar afiliação individual.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da oferta e das barreiras de acesso na ocasião fictícia de convivência. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "allen-acesso-contexto-de-convivencia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs62-acesso-descrito-a-convivencia",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual condição de acesso está anunciada e qual é o período que o aviso informa?",
+          "observable": "Condição oferecida e janela informada"
+        },
+        {
+          "prompt": "O horário do transporte confirma alguma possibilidade ou deixa o acesso incerto? Separe a barreira do que o aviso não informa.",
+          "observable": "Barreira e informação ausente"
+        },
+        {
+          "prompt": "Que conclusão se restringe à oferta? Separe-a de comparecimento e pertencimento. Registre o que ficou indeterminado ou prefira omitir.",
+          "observable": "Escopo do registro e possibilidade de omissão"
+        }
+      ]
+    },
+    {
+      "id": "descrever_concessoes_na_negociacao_ficticia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever concessões em uma negociação fictícia",
+      "method": "observacao",
+      "scope": "conflito-abordagens",
+      "source": "rahim-conflito-1983",
+      "instruction": "Dois grupos fictícios querem usar a mesma sala durante 30 minutos. Um propõe reduzir seu uso a 20 minutos e o outro aceita começar 10 minutos mais tarde. O aviso não informa se a proposta foi executada. Use apenas os papéis A e B.",
+      "purpose": "Identificar alterações das propostas de cada parte e se a reciprocidade está documentada no episódio.",
+      "completion": "Guardar propostas iniciais, alterações atribuídas a cada parte e o resultado informado ou ausente.",
+      "limitation": "Uma proposta aceita ou uma alteração unilateral pode ser registrada separadamente de duas concessões. Sem desfecho observado, a atividade não estabelece acordo executado ou estilo habitual.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária das concessões de A e B na negociação fictícia. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "conflito-compromisso",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs35-concessoes-propostas-troca",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que proposta inicial foi registrada para A e para B? Use apenas os papéis da cena.",
+          "observable": "Propostas iniciais de cada parte"
+        },
+        {
+          "prompt": "O que cada parte ofereceu mudar? Indique se são duas alterações explícitas ou se uma parte não informou sua alternativa.",
+          "observable": "Concessões próprias de cada papel e reciprocidade documentada"
+        },
+        {
+          "prompt": "A cena informa execução ou só propostas? Marque desfecho ausente, reciprocidade indeterminada ou omissão separadamente.",
+          "observable": "Execução, informação ausente e possibilidade de omissão"
+        }
+      ]
+    },
+    {
+      "id": "situar_acao_pretendida_apos_texto_estetico",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar uma ação pretendida após apreciar um texto breve",
+      "method": "reflexao",
+      "scope": "estetica-schindler-respostas-agradaveis",
+      "source": "schindler-emocoes-esteticas-2017",
+      "instruction": "Se desejar, leia o texto autoral. Uma faixa de luz atravessa o vidro. Na parede, três sombras se desencontram. Você pode guardar uma observação breve sobre o encontro, inclusive ausência de sensação ou de ação pretendida.",
+      "purpose": "Descrever uma ação futura concreta associada pela pessoa à energização percebida no encontro estético.",
+      "completion": "Guardar objeto, momento, eventual energização e ação pretendida ou ausência, preservando a atribuição declarada.",
+      "limitation": "O relato conserva a diferença entre energia genérica, intenção vinculada ao encontro e ação realizada. A sensação não informa alteração fisiológica ou traço.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre eventual energização e ação pretendida depois de ler o texto autoral. Posso omitir respostas, pausar ou excluir o registro.",
+      "characteristic": {
+        "id": "estetica-schindler-energia-dirigida-a-uma-acao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Você leu o texto? Se desejar, diga se percebeu energia ou disposição nesse encontro. Pode indicar ausência ou preferir omitir.",
+          "observable": "Contato com o texto, sensação declarada ou ausência"
+        },
+        {
+          "prompt": "Vinculou essa disposição a uma ação futura concreta? Se sim, descreva a ação em termos gerais e indique que ligação percebeu com o texto.",
+          "observable": "Ação pretendida e atribuição ao encontro"
+        },
+        {
+          "prompt": "Separe uma sensação inespecífica, uma intenção e uma ação já realizada. Registre esta observação antes de iniciar qualquer ação mencionada.",
+          "observable": "Direção da intenção e janela do registro"
+        }
+      ]
     }
   ]
 }

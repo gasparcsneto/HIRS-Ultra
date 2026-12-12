@@ -1,5 +1,5 @@
 {
-  "version": "1.31.0",
+  "version": "1.32.0",
   "ontology_release": "0.115.0",
   "indicators": {
     "chs-inducao-acertos": {
@@ -5449,6 +5449,12 @@
       "context": "Casos fictícios com regra, antecedente e consequente apresentados. A decisão se restringe aos fatos da cena.",
       "window": "Uma sessão de oito casos. O navegador registra a latência de software e a ordem tem efeito possível.",
       "limitation": "A classificação de um caso fornecido difere de selecionar evidência ou formular uma hipótese. Leitura, exercício repetido e aparelho afetam o resultado. Omissões e confiança declarada permanecem separadas."
+    },
+    "hirs35-concessoes-propostas-troca": {
+      "method": "Roteiro descritivo com dois papéis fictícios e propostas explícitas.",
+      "context": "Uma divergência cotidiana de uso de recurso, com alternativas atribuídas a A e B, sem identificar pessoas reais.",
+      "window": "Da proposta inicial às alterações declaradas, antes de supor desfecho.",
+      "limitation": "Concessões recíprocas exigem alterações descritas de ambos os papéis. Proposta, acordo e execução ficam separados. Indicar ausência, indeterminação, omissão e fonte comum quando aplicáveis."
     }
   }
 }

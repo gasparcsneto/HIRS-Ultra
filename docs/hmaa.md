@@ -692,3 +692,14 @@ oito casos. A leitura, seus atalhos, a ordem fixa e o dispositivo
 podem influenciar o registro. O relatório discrimina as quatro condições.
 O relatório tem caráter descritivo, condicionado aos casos exibidos.
 [Referência de curadoria](https://doi.org/10.1080/14640746808400161) · [Estímulos autorais](../catalog/hmaa-binary-stimuli.json)
+
+## Registros de convivência, negociação e experiência estética
+
+Três roteiros independentes ligam a família de observação justificada
+aos indicadores já catalogados. A cena de convivência separa condição
+anunciada, restrição e acesso desconhecido. A negociação fictícia
+identifica mudanças oferecidas por cada papel e distingue proposta de
+execução. O encontro com um texto autoral convida a registrar eventual
+ação pretendida antes de iniciá-la, com a energização percebida em campo
+separado. O consentimento, a origem e as possibilidades de omissão são
+próprios de cada roteiro. [Família de roteiros](../catalog/hmaa-guide-family.json)

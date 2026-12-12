@@ -10482,6 +10482,141 @@
           "experiment": "contraexemplo_condicional"
         }
       }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "examinar_oportunidade_de_convivencia_ficticia",
+      "title": "Examinar uma condição de acesso à convivência",
+      "instruction": "Considere um encontro fictício anunciado para as 18h, com entrada livre e ônibus que chegam às 18h30. Uma versão do aviso não informa a hora de encerramento. Registre a condição de acesso que o anúncio permite examinar.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "allen-pertencimento-contextos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a oferta, barreira ou indeterminação da oportunidade de convivência em uma janela identificada.",
+        "completion": "Guardar a condição anunciada e a janela, indicando acesso confirmado, restrição ou desconhecimento conforme os fatos dados.",
+        "limitation": "A indicação do anúncio, o acesso confirmado, o comparecimento e a sensação de pertencer são registros diferentes. O roteiro descreve uma cena sem estimar afiliação individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária da oferta e das barreiras de acesso na ocasião fictícia de convivência. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs62-acesso-descrito-a-convivencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs62-acesso-descrito-a-convivencia, revisão 1. Fonte allen-quadro-pertencimento-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual condição de acesso está anunciada e qual é o período que o aviso informa?",
+              "observable": "Condição oferecida e janela informada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O horário do transporte confirma alguma possibilidade ou deixa o acesso incerto? Separe a barreira do que o aviso não informa.",
+              "observable": "Barreira e informação ausente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que conclusão se restringe à oferta? Separe-a de comparecimento e pertencimento. Registre o que ficou indeterminado ou prefira omitir.",
+              "observable": "Escopo do registro e possibilidade de omissão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_concessoes_na_negociacao_ficticia",
+      "title": "Descrever concessões em uma negociação fictícia",
+      "instruction": "Dois grupos fictícios querem usar a mesma sala durante 30 minutos. Um propõe reduzir seu uso a 20 minutos e o outro aceita começar 10 minutos mais tarde. O aviso não informa se a proposta foi executada. Use apenas os papéis A e B.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "conflito-abordagens",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar alterações das propostas de cada parte e se a reciprocidade está documentada no episódio.",
+        "completion": "Guardar propostas iniciais, alterações atribuídas a cada parte e o resultado informado ou ausente.",
+        "limitation": "Uma proposta aceita ou uma alteração unilateral pode ser registrada separadamente de duas concessões. Sem desfecho observado, a atividade não estabelece acordo executado ou estilo habitual.",
+        "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária das concessões de A e B na negociação fictícia. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs35-concessoes-propostas-troca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de relatar_barreira_acao, edição 1.0.0. Indicador hirs35-concessoes-propostas-troca, revisão 1. Fonte rahim-conflito-1983. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que proposta inicial foi registrada para A e para B? Use apenas os papéis da cena.",
+              "observable": "Propostas iniciais de cada parte"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que cada parte ofereceu mudar? Indique se são duas alterações explícitas ou se uma parte não informou sua alternativa.",
+              "observable": "Concessões próprias de cada papel e reciprocidade documentada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A cena informa execução ou só propostas? Marque desfecho ausente, reciprocidade indeterminada ou omissão separadamente.",
+              "observable": "Execução, informação ausente e possibilidade de omissão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_acao_pretendida_apos_texto_estetico",
+      "title": "Situar uma ação pretendida após apreciar um texto breve",
+      "instruction": "Se desejar, leia o texto autoral. Uma faixa de luz atravessa o vidro. Na parede, três sombras se desencontram. Você pode guardar uma observação breve sobre o encontro, inclusive ausência de sensação ou de ação pretendida.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "estetica-schindler-respostas-agradaveis",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever uma ação futura concreta associada pela pessoa à energização percebida no encontro estético.",
+        "completion": "Guardar objeto, momento, eventual energização e ação pretendida ou ausência, preservando a atribuição declarada.",
+        "limitation": "O relato conserva a diferença entre energia genérica, intenção vinculada ao encontro e ação realizada. A sensação não informa alteração fisiológica ou traço.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário sobre eventual energização e ação pretendida depois de ler o texto autoral. Posso omitir respostas, pausar ou excluir o registro.",
+        "atlas_node": "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs109-acao-futura-vinculada-a-energia-estetica-declarada, revisão 1. Fonte schindler-emocoes-esteticas-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Você leu o texto? Se desejar, diga se percebeu energia ou disposição nesse encontro. Pode indicar ausência ou preferir omitir.",
+              "observable": "Contato com o texto, sensação declarada ou ausência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Vinculou essa disposição a uma ação futura concreta? Se sim, descreva a ação em termos gerais e indique que ligação percebeu com o texto.",
+              "observable": "Ação pretendida e atribuição ao encontro"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Separe uma sensação inespecífica, uma intenção e uma ação já realizada. Registre esta observação antes de iniciar qualquer ação mencionada.",
+              "observable": "Direção da intenção e janela do registro"
+            }
+          ]
+        }
+      }
     }
   ]
 }
