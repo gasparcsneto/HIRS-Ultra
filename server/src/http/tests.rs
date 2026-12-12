@@ -2117,12 +2117,10 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
     db.lock().unwrap().set_completed_assessment_age(7);
     let ready = hmaa_get(&router).await;
     assert_eq!(ready["report"]["follow_up_wait_days"], 0);
-    assert!(
-        ready["candidates"][0]["reasons"]
-            .as_array()
-            .unwrap()
-            .contains(&json!("retorno_longitudinal"))
-    );
+    let reasons = ready["candidates"][0]["reasons"].as_array().unwrap();
+    assert!(reasons.contains(&json!("retorno_longitudinal")));
+    assert!(reasons.contains(&json!("observacao_contextual_disponivel")));
+    assert!(!reasons.contains(&json!("coletar_retorno_longitudinal")));
     assert_eq!(
         hmaa_action(&router, 3, "iniciar", Some("registrar_contexto")).await,
         StatusCode::NO_CONTENT
@@ -2295,7 +2293,9 @@ async fn hmaa_longitudinal_guides_check_recorded_protocol_and_editions() {
         .find(|candidate| candidate["activity"]["id"] == activity)
         .unwrap();
     let reasons = return_candidate["reasons"].as_array().unwrap();
-    assert!(reasons.contains(&json!("retorno_longitudinal")));
+    assert!(reasons.contains(&json!("coletar_retorno_longitudinal")));
+    assert!(!reasons.contains(&json!("retorno_longitudinal")));
+    assert!(!reasons.contains(&json!("observacao_contextual_disponivel")));
     assert!(!reasons.contains(&json!("coletar_primeira_observacao")));
     assert_eq!(post(start(7)).await, StatusCode::NO_CONTENT);
     assert_eq!(

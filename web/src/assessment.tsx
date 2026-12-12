@@ -111,6 +111,7 @@ const reasons: Record<string, string> = {
   observacao_contextual_disponivel: 'Observação contextual disponível',
   coletar_primeira_observacao: 'Coletar a primeira observação e vinculá-la no Atlas',
   discordancia_a_investigar: 'Há uma discordância declarada',
+  coletar_retorno_longitudinal: 'Colher nova observação comparável',
   retorno_longitudinal: 'Retorno com nova observação compatível',
   comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',

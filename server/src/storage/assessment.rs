@@ -17,7 +17,7 @@ use crate::research::hmaa::{
 
 use crate::research::hmaa::cognitive;
 
-const VERSION: &str = "1.9.0";
+const VERSION: &str = "1.9.1";
 const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
@@ -1042,6 +1042,9 @@ fn propose(
             }
             if anchor.is_some() {
                 match settings.temporality {
+                    Temporality::Longitudinal { .. } if !has_observation => {
+                        reasons.push("coletar_retorno_longitudinal")
+                    }
                     Temporality::Longitudinal { .. } => reasons.push("retorno_longitudinal"),
                     Temporality::Transcontextual => reasons.push("comparacao_transcontextual"),
                     Temporality::Multimetodo => reasons.push("comparacao_multimetodo"),
