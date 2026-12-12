@@ -45,6 +45,29 @@ class OntologyExpansionTest(unittest.TestCase):
         ])
         self.assertEqual(len(batch["relations"]), 3)
 
+    def test_bffm_descriptions_preserve_current_graph_and_historical_pointers(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-bffm-definitions-revision-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        old, old_parents, old_indicators = current_graph(base)
+        current, parents, indicators = current_graph(release)
+        self.assertEqual(current.keys(), old.keys())
+        self.assertEqual((parents, indicators), (old_parents, old_indicators))
+        revised = {record["id"] for record in batch["nodes"]}
+        self.assertEqual(revised, {"marcadores-cinco-grandes"} | {key for key in old if key.startswith("bffm-")})
+        for key in revised:
+            description = current[key]["definition"]
+            self.assertTrue(description.strip())
+            self.assertEqual(current[key], dict(old[key], version=2, definition=description))
+        incident = [edge for edge in base["relations"] if any(edge[side]["id"] in revised for side in ("from", "to"))]
+        self.assertEqual(len(incident), 28)
+        self.assertEqual(batch["relations"], [
+            edge | {side: dict(edge[side], version=2) for side in ("from", "to") if edge[side]["id"] in revised}
+            for edge in incident
+        ])
+
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 

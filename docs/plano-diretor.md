@@ -1052,6 +1052,19 @@ e a obtenção de um resultado correspondem a condições distintas. O lote
 é apenas relacional. As declarações do participante continuam ligadas a
 seu nó e revisão. [Glossário do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Matriz do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix) · [Lote](../catalog/ontology-rdoc-referent-overlap-batch.json)
 
+O Atlas 0.113.0 acrescenta descrições autorais ao agrupamento e a
+cinco construtos ligados à amostra inglesa de 50 itens do IPIP.
+A página oficial identifica os fatores e vincula os conjuntos de
+marcadores ao estudo de Goldberg. O Crossref confirma a referência
+bibliográfica. As descrições delimitam os marcadores desta edição.
+Intelecto e imaginação se referem ao interesse por ideias e à
+atividade imaginativa. Estabilidade emocional descreve o polo de
+menor reatividade afetiva negativa nesse conjunto. O Atlas conserva
+as fichas v1 e seus vínculos no histórico. As seis fichas v2 recebem
+as 28 relações que continuam aplicáveis. Aplicação e interpretação
+psicométrica seguem as decisões de elegibilidade por edição.
+[Amostra oficial do IPIP](https://ipip.ori.org/new_ipip-50-item-scale.htm) · [Goldberg, 1992](https://doi.org/10.1037/1040-3590.4.1.26) · [Lote](../catalog/ontology-bffm-definitions-revision-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

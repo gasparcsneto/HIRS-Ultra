@@ -1325,6 +1325,59 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     assert!(export["digital_sources"][0]["mattr20"].is_null());
 }
 
+#[tokio::test]
+async fn bffm_dossier_keeps_historical_links_separate_from_current_evidence() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let node = "bffm-extroversao";
+    let path = format!("/api/personal/evidence/{node}");
+    for (revision, source) in [
+        (1, "d0dd1ab3-5bf8-4f87-a486-1b02db401685"),
+        (2, "ccdb26d5-2f71-4e49-a0e7-ed568474baa4"),
+    ] {
+        let record = json!({"id":source,"channel":"texto_colado","context":"estudo",
+            "accepted":true,"consent_version":"1.0.0",
+            "content":{"kind":"texto","text":"Observação inteiramente sintética."}});
+        assert_eq!(
+            local(&router, Method::POST, "/api/dpe/import", record)
+                .await
+                .0,
+            StatusCode::CREATED
+        );
+        let link = json!({"node_id":node,"node_version":revision,"source_id":source,
+            "method":"dpe","direction":"inconclusiva","accepted":true});
+        assert_eq!(
+            local(&router, Method::POST, "/api/personal/evidence", link)
+                .await
+                .0,
+            StatusCode::NO_CONTENT
+        );
+        let (_, dossier) = local(&router, Method::GET, &path, Value::Null).await;
+        assert_eq!(dossier["node"]["version"], 2);
+        let mut revisions: Vec<_> = dossier["links"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|record| record["node_version"].as_i64().unwrap())
+            .collect();
+        revisions.sort_unstable();
+        assert_eq!(revisions, (1..=revision).collect::<Vec<_>>());
+        let current = dossier["atlas_evidence"]["observations"]
+            .as_array()
+            .unwrap();
+        assert_eq!(current.len(), usize::from(revision == 2));
+        assert!(current.iter().all(|row| row["revision"] == 2));
+        assert_eq!(
+            dossier["judgment"],
+            "abstencao_sem_modelo_de_medicao_autorizado"
+        );
+    }
+}
+
 async fn hmaa_profile(router: &Router) {
     assert_eq!(
         local(
