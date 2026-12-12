@@ -1,0 +1,36 @@
+{
+  "base_release": "0.52.0",
+  "release": "0.53.0",
+  "nodes": [
+    {
+      "id": "hirs53-identificacao-de-contorno-em-malha",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Identificação de contorno em malha experimental",
+      "definition": "Escolha observável sobre a presença de um contorno conhecido e visível em uma malha de traços autorais.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em uma série autoral de 16 tentativas, conservar contorno, densidade, presença, escolha, erro ou omissão e marcas da interface. Registre confiança opcional separadamente."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs53-identificacao-de-contorno-em-malha",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-cf",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    }
+  ],
+  "sources": []
+}

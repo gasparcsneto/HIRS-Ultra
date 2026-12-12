@@ -1,9 +1,16 @@
 import json
 import re
 import unittest
+from collections import Counter
+from fractions import Fraction
+from math import gcd
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+
+from scripts.classify_ontology import batch as classify_ontology_batch
+from scripts.materialize_hmaa_guides import materialize
+from scripts.compare_serial_order import report as serial_order_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +44,95 @@ class CatalogTest(unittest.TestCase):
             for endpoint in (relation["from"], relation["to"]):
                 self.assertIn((endpoint["id"], endpoint["version"]), nodes)
 
+    def test_direct_indicators_reproduce_the_versioned_batch_for_uncovered_targets(self):
+        atlas = read("catalog/ontology.json")
+        classes = read("catalog/ontology-scientific-classes.json")
+        self.assertEqual(classes["ontology_release"], atlas["release"])
+        for name, sheet in (("direct-indicators", "hio-indicadores-situados"),
+                            ("expanded-coverage", "hio-cobertura-ampliada"),
+                            ("contextual-indicators", "hio-observaveis-conceituais"),
+                            ("undercovered-operational", "hio-observaveis-macrodominios"),
+                            ("plans-and-context", "hio-observaveis-planos-contextos"),
+                            ("affect-goals-observation", "hio-indicadores-afeto-metas"),
+                            ("chc-observation", "hio-indicadores-chc-2014"),
+                            ("social-identity-observation", "hio-indicadores-sociais-identidade"),
+                            ("affect-values-observation", "hio-indicadores-afeto-valores")):
+            with self.subTest(batch=name):
+                batch = read(f"catalog/ontology-{name}-batch.json")
+                base = {
+                    **atlas,
+                    "release": batch["base_release"],
+                    "nodes": atlas["nodes"][:atlas["nodes"].index(batch["nodes"][0])],
+                    "relations": atlas["relations"][:atlas["relations"].index(batch["relations"][0])],
+                }
+                descriptors = ROOT / f"catalog/sources/{sheet}.tsv"
+                self.assertEqual(classify_ontology_batch(base, descriptors, [], batch["release"]), batch)
+                self.assertTrue(all(node in atlas["nodes"] for node in batch["nodes"]))
+                self.assertTrue(all(edge in atlas["relations"] for edge in batch["relations"]))
+                covered = {edge["to"]["id"] for edge in base["relations"] if edge["predicate"] == "operacionaliza"}
+                added = {edge["to"]["id"] for edge in batch["relations"] if edge["predicate"] == "operacionaliza"}
+                self.assertEqual(len(added), len(batch["nodes"]))
+                self.assertTrue(covered.isdisjoint(added))
+                for node in batch["nodes"]:
+                    self.assertEqual((node["kind"], node["status"]), ("indicador", "candidato"))
+                    self.assertTrue(node["operationalization"])
+                    self.assertEqual(classes["nodes"][node["id"]]["class"], "indicador")
+        added = read("catalog/ontology-undercovered-operational-batch.json")
+        guides = read("catalog/ontology-observation-guides.json")["indicators"]
+        self.assertEqual({relation["to"]["id"] for relation in added["relations"]}, {
+            "chc21-gc-my", "chc21-gc-ls", "chc21-gc-cm", "atq-associativa",
+            "atq-desconforto", "atq-prazer-intenso", "atq-sociabilidade",
+        })
+        for node in added["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        affect_values = read("catalog/ontology-affect-values-observation-batch.json")
+        distinct_targets = {edge["to"]["id"] for edge in affect_values["relations"]}
+        self.assertEqual(len(distinct_targets), 35)
+        self.assertNotIn("ni-contaminacao", distinct_targets)
+        self.assertEqual(sum(target.startswith("pekrun-resultado-") for target in distinct_targets), 7)
+        for node in affect_values["nodes"]:
+            self.assertTrue(all(guides[node["id"]][key].strip()
+                                for key in ("method", "context", "window", "limitation")))
+        self.assertEqual(guides["hirs42-importancia-declarada-necessidade"]["method"],
+                         guides["hirs42-desejo-declarado-atendimento-necessidade"]["method"])
+        self.assertIn("oral", guides["hirs37-parafrase-mensagem-oral"]["method"])
+        contextual = read("catalog/ontology-plans-and-context-batch.json")
+        self.assertEqual({relation["to"]["id"] for relation in contextual["relations"]}, {
+            "gollwitzer-ocasiao-antecipada", "gollwitzer-resposta-planejada",
+            "vignoles-continuidade-identitaria", "vignoles-distintividade-identitaria",
+            "vignoles-pertencimento-identitario", "zelazo-contexto-saliente",
+            "sapa-expressividade-emocional", "hexaco-faceta-apoio-emocional", "neff-gentileza-consigo",
+        })
+        for node in contextual["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        affect = read("catalog/ontology-affect-goals-observation-batch.json")
+        self.assertEqual(len(affect["nodes"]), 17)
+        goal_links = [edge for edge in affect["relations"] if edge["to"]["id"].startswith("elliot-")]
+        self.assertEqual([(edge["from"]["id"], edge["to"]["id"]) for edge in goal_links], [
+            ("hirs39-meta-criterio-direcao", "elliot-metas-realizacao"),
+        ])
+        for node in affect["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        chc = read("catalog/ontology-chc-observation-batch.json")
+        self.assertEqual({r["to"]["id"] for r in chc["relations"]}, {"chc21-gv-le", "chc21-gv-im"})
+        for node in chc["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+        social = read("catalog/ontology-social-identity-observation-batch.json")
+        targets = {edge["to"]["id"] for edge in social["relations"]}
+        self.assertEqual(len(targets), 17)
+        self.assertEqual({id_ for id_ in targets if id_.startswith("epley-")}, {"epley-ajustar-estimativa-perspectiva"})
+        self.assertEqual({id_ for id_ in targets if id_.startswith("lang-")},
+                         {"lang-carstensen-horizonte-metas", "lang-carstensen-tempo-futuro-percebido"})
+        self.assertNotIn("ierq-buscar-conforto", targets)
+        self.assertFalse(any(id_.startswith("fiske-") for id_ in targets))
+        for node in social["nodes"]:
+            item = guides[node["id"]]
+            self.assertTrue(all(item[key].strip() for key in ("method", "context", "window", "limitation")))
+
     def test_hmaa_original_protocols_have_complete_scoped_atlas_links(self):
         protocols = read("catalog/hmaa-protocols.json")["activities"]
         ontology = read("catalog/ontology.json")
@@ -49,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 119)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 92)
+        self.assertEqual(len({row["id"] for row in protocols}), 244)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 16, 2: 33, 3: 34, 4: 22, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 84, 4: 28, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -69,7 +165,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual"} | read("catalog/hmaa-binary-stimuli.json").keys())
+                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -78,18 +174,714 @@ class CatalogTest(unittest.TestCase):
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
 
+    def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
+        catalogue = read("catalog/hmaa-protocols.json")
+        ontology = read("catalog/ontology.json")
+        family = read("catalog/hmaa-guide-family.json")
+        generated = list(materialize(catalogue, ontology, family))
+        self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "chs-compreensao-evidencia", "chs-deducao-passo", "chs-associacoes-lembradas",
+            "hirs23-ancora-estimativa", "diamonds-interacao-registrada",
+            "hirs23-opcoes-identitarias", "hirs23-compromisso-relatado", "hirs28-evento-impacto",
+            "hirs24-ativacao-contextual", "hirs24-intencao-acao", "hirs24-incentivo-acao",
+            "hirs27-benevolencia-incidente", "schwartz21-motivo-declarado",
+            "hirs37-parafrase-mensagem-oral", "hirs37-reformulacao-para-destinatario",
+            "hirs37-associacao-espontanea-relatada", "hirs37-desconforto-sensorial-episodio",
+            "hirs37-prazer-estimulacao-intensa-episodio", "hirs37-prazer-troca-social-episodio",
+            "hirs38-acao-condicional-planejada", "hirs38-razao-continuidade-identitaria",
+            "hirs38-razao-distintividade-identitaria", "hirs38-contraste-saliencia-mesma-tarefa",
+            "hirs38-expressao-emocional-ato-proprio", "hirs38-amparo-emocional-necessidade-declarada",
+            "hirs38-cuidado-consigo-apos-dificuldade",
+            "hirs39-meta-criterio-direcao", "hirs39-resposta-emocional-ajuste", "hirs39-lapso-execucao-notado",
+            "hirs34-atributo-grupo-usado-proprio", "hirs35-sono-satisfacao-reparo-ocasiao",
+            "hirs34-ato-manter-contato-relatado", "hirs39-autofoco-publico-ocasiao",
+            "hirs35-significado-proprio-situado",
+            "hirs40-estimativa-visual-comprimento-referencia",
+            "hirs43-sequencia-de-procedimento-declarada", "hirs43-outra-atividade-adiada-em-favor-do-estudo",
+            "hirs43-aprendizagem-declarada-apos-emocao", "hirs43-contribuicao-propria-em-atividade-coletiva",
+            "hirs43-condicao-de-escolha-da-estrategia", "hirs43-esforco-concorrente-na-janela-de-estudo",
+            "hirs43-acao-de-aprofundamento-apos-exposicao",
+            "hirs43-criterio-em-dois-casos-equivalentes", "hirs43-experiencia-emocional-incomum-relatada",
+            "hirs42-consequencia-esperada-se-houver-acao", "hirs34-afeto-obra-em-ocasiao",
+            "hirs35-abordagem-divergencia-adiada", "hirs43-detalhe-sensorial-sutil-relatado",
+            "hirs43-informacao-potencialmente-enganosa-cenario",
+            "hirs28-evento-valencia", "hirs34-variacoes-regras-estaveis",
+            "hirs35-elementos-interpretacao-obra", "hirs34-reenquadramento-humor-relatado",
+            "hirs44-surpresa-apos-expectativa-contrariada", "hirs44-desejo-de-saber-ante-lacuna",
+            "hirs44-confusao-ante-informacao-contraditoria", "hirs47-frustracao-relatada-ante-impasse",
+            "hirs47-deleite-relatado-pela-explicacao",
+            "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+            "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+            "hirs46-reciprocidade-relatada-em-ocasiao", "hirs35-resposta-perspectiva-divergente",
+            "hirs35-motivo-solidario-pertenca", "hirs46-integridade-atribuida-a-fonte-apos-correcao",
+            "hirs42-liberdade-para-formar-explicacao", "hirs43-manter-compromisso-como-motivo-declarado",
+            "hirs48-bem-estar-proximo-priorizado-entre-opcoes", "hirs42-evitar-incomodo-como-motivo",
+            "hirs34-regra-formal-motivo-declarado", "hirs48-prazer-sensorial-citado-como-motivo",
+            "hirs43-continuidade-de-pratica-herdada-como-motivo", "hirs34-preservacao-ambiental-motivo",
+            "hirs48-avaliacao-da-acao-em-situacao-delimitada", "hirs35-aprovacao-esperada-acao",
+            "hirs46-pressao-social-percebida-ante-acao-definida", "hirs48-resultado-assumido-antes-do-plano",
+            "little21-proximo-passo", "little21-passo-executado", "hirs25-busca-parada",
+            "hirs42-meta-de-acuracia-e-verificacao", "rdoc21-atraso-declarado",
+            "hirs34-pergunta-explicativa-e-resposta", "hirs34-segunda-leitura-trecho",
+            "hirs25-resumo-referencia", "hirs46-interesse-declarado-pela-tarefa-antes-da-execucao",
+            "hirs36-recurso-dominio-usado-em-producao", "hirs36-condicao-exploracao-em-contexto-criativo",
+            "hirs43-esforco-atribuido-ao-estudo", "hirs43-experiencia-avaliada-como-custo-de-estudo",
+            "hirs56-competicao-atribuida-entre-equipes-ficticias",
+            "hirs56-afabilidade-atribuida-em-interacao-ficticia",
+            "hirs56-semelhancas-e-diferencas-percebidas-em-grupo", "hirs34-pertenca-satisfacao-ocasiao",
+            "hirs41-consistencia-crenca-contexto", "hirs41-exame-compromisso-assumido",
+            "hirs36-ajuste-condicao-cotidiana-executado", "hirs52-imagem-comum-preferida-em-ocasiao",
+            "hirs54-associacoes-distintas-para-conceito", "hirs48-observacao-proposta-para-diferenciar-explicacoes",
+            "hirs42-conferencias-e-revisoes-de-producao", "hirs34-novidade-motivo-escolha",
+            "hirs58-interesse-situacional-disparado", "hirs58-interesse-situacional-mantido",
+            "hirs58-escolha-de-procedimento-na-exploracao", "hirs58-manipulacao-de-material-na-exploracao",
+            "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+        })
+        epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
+        self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
+            "relatar_surpresa_apos_expectativa": 3,
+            "relatar_curiosidade_antes_da_resposta": 2,
+            "descrever_confusao_ante_contradicao": 3,
+            "registrar_frustracao_no_impasse": 3,
+            "registrar_deleite_apos_esclarecimento": 2,
+        })
+        self.assertTrue(all(item["method"] == "reflexao" for item in epistemic))
+        self.assertEqual(len({item["protocol"]["atlas_node"] for item in epistemic}), len(epistemic))
+        situated = {
+            "registrar_plano_cognitivo_antes_da_tarefa": (3, "reflexao"),
+            "registrar_avaliacao_cognitiva_apos_tarefa": (3, "reflexao"),
+            "relatar_reciprocidade_em_ocasiao": (2, "reflexao"),
+            "observar_resposta_a_perspectiva_divergente": (2, "observacao"),
+            "relatar_disposicao_solidaria_em_grupo": (2, "reflexao"),
+            "julgar_integridade_de_fonte_ficticia": (3, "reflexao"),
+        }
+        self.assertEqual({item["id"]: (item["level"], item["method"]) for item in generated
+                          if item["id"] in situated}, situated)
+        motives = {
+            "destacar_explicacao_propria": ("hirs42-liberdade-para-formar-explicacao", 2),
+            "identificar_motivo_de_manter_compromisso": ("hirs43-manter-compromisso-como-motivo-declarado", 2),
+            "explicitar_bem_estar_proximo": ("hirs48-bem-estar-proximo-priorizado-entre-opcoes", 2),
+            "registrar_incomodo_em_espaco_compartilhado": ("hirs42-evitar-incomodo-como-motivo", 1),
+            "registrar_peso_de_regra_explicita": ("hirs34-regra-formal-motivo-declarado", 1),
+            "registrar_prazer_sensorial_antecipado": ("hirs48-prazer-sensorial-citado-como-motivo", 1),
+            "registrar_continuidade_de_pratica": ("hirs43-continuidade-de-pratica-herdada-como-motivo", 2),
+            "registrar_razao_ambiental_em_uso_de_material": ("hirs34-preservacao-ambiental-motivo", 1),
+        }
+        observed = {item["id"]: item for item in generated if item["id"] in motives}
+        self.assertEqual({key: (item["protocol"]["atlas_node"], item["level"])
+                          for key, item in observed.items()}, motives)
+        self.assertEqual(len({item["protocol"]["execution"]["steps"][1]["prompt"]
+                              for item in observed.values()}), len(motives))
+        for item in observed.values():
+            execution = item["protocol"]["execution"]
+            self.assertIn("Fonte schwartz-refinado-2012.", execution["reason"])
+            first, focal, provenance = execution["steps"]
+            self.assertEqual([first["id"], focal["id"], provenance["id"]],
+                             ["contextualizar", "justificar", "qualificar"])
+            for marker in ("anotação anterior", "resposta inicial", "pergunta focal", "origem comum",
+                           "sem informação", "não se aplica", "prefiro não responder"):
+                self.assertIn(marker, provenance["prompt"])
+        decisions = {
+            "formular_avaliacao_da_acao": ("hirs48-avaliacao-da-acao-em-situacao-delimitada", 1, "reflexao"),
+            "registrar_aprovacao_esperada_em_cenario": ("hirs35-aprovacao-esperada-acao", 1, "reflexao"),
+            "distinguir_pressao_social_percebida": ("hirs46-pressao-social-percebida-ante-acao-definida", 2, "reflexao"),
+            "descrever_meta_assumida_antes_do_plano": ("hirs48-resultado-assumido-antes-do-plano", 2, "reflexao"),
+            "registrar_proximo_passo_em_projeto": ("little21-proximo-passo", 2, "reflexao"),
+            "verificar_passo_previsto_apos_janela": ("little21-passo-executado", 3, "observacao"),
+            "investigar_criterio_de_parada_da_busca": ("hirs25-busca-parada", 2, "observacao"),
+            "registrar_meta_de_acuracia_e_verificacao": ("hirs42-meta-de-acuracia-e-verificacao", 3, "reflexao"),
+            "registrar_papel_da_espera_em_uma_escolha": ("rdoc21-atraso-declarado", 1, "reflexao"),
+        }
+        decision_guides = {item["id"]: item for item in generated if item["id"] in decisions}
+        self.assertEqual({key: (item["protocol"]["atlas_node"], item["level"], item["method"])
+                          for key, item in decision_guides.items()}, decisions)
+        prompts = [item["protocol"]["execution"]["steps"] for item in decision_guides.values()]
+        self.assertEqual(len({steps[1]["prompt"] for steps in prompts}), len(decisions))
+        for steps in prompts:
+            for marker in ("anotada antes", "reconstruída depois", "imaginada",
+                           "origem comum", "sem informação", "prefiro não responder"):
+                self.assertIn(marker, steps[2]["prompt"])
+        compared = decision_guides["verificar_passo_previsto_apos_janela"]
+        self.assertIn("entre a primeira ação e o encerramento", compared["instruction"])
+        self.assertIn("podem compartilhar origem", compared["protocol"]["limitation"])
+        study_guides = {
+            "registrar_pergunta_explicativa_de_um_fato": (2, "reflexao", "dunlosky-aprendizagem-2013", "antes de consultar"),
+            "registrar_releitura_intencional_de_trecho": (2, "observacao", "dunlosky-aprendizagem-2013", "mesmo trecho"),
+            "conferir_resumo_com_passagens_de_referencia": (3, "observacao", "dunlosky-aprendizagem-2013", "palavras próprias"),
+            "situar_interesse_antes_de_criar": (1, "reflexao", "amabile-criatividade-componentes-2012", "razão externa"),
+            "identificar_recurso_de_dominio_realmente_usado": (3, "observacao", "amabile-criatividade-componentes-2012", "chegou a usá-lo"),
+            "relatar_oportunidade_contextual_para_explorar": (2, "observacao", "amabile-criatividade-componentes-2012", "Separe oferta, uso"),
+            "relatar_esforco_da_propria_atividade_de_estudo": (2, "reflexao", "flake-custo-dissertacao-2012", "demanda externa"),
+            "relatar_experiencia_avaliada_como_custo_de_estudo": (2, "reflexao", "flake-custo-dissertacao-2012", "exigir esforço"),
+        }
+        by_id = {item["id"]: item for item in generated}
+        for id_, (level, method, source, focal) in study_guides.items():
+            with self.subTest(guide=id_):
+                guide = by_id[id_]
+                execution = guide["protocol"]["execution"]
+                self.assertEqual((guide["level"], guide["method"]), (level, method))
+                self.assertIn(f"Fonte {source}.", execution["reason"])
+                self.assertIn(focal, execution["steps"][1]["prompt"])
+                qualification = execution["steps"][2]["prompt"]
+                for marker in ("origem comum", "sem informação", "não se aplica", "prefiro não responder"):
+                    self.assertIn(marker, qualification)
+        context_guides = {
+            "comparar_disputa_de_horario_ficticia": (3, "reflexao"),
+            "justificar_afabilidade_em_troca_ficticia": (2, "reflexao"),
+            "registrar_semelhancas_e_contraste_em_grupo": (3, "reflexao"),
+            "distinguir_satisfacao_pertencer_e_atividade": (1, "reflexao"),
+            "examinar_correspondencia_autodescricoes": (3, "reflexao"),
+            "relatar_reexame_compromisso_existente": (3, "reflexao"),
+            "registrar_ajuste_cotidiano_realizado": (2, "observacao"),
+            "relatar_imagem_cotidiana_desejada": (1, "reflexao"),
+            "produzir_associacoes_ao_conceito_cesto": (2, "observacao"),
+            "propor_observacao_para_papel_em_movimento": (3, "reflexao"),
+            "documentar_conferencia_producao_propria": (3, "observacao"),
+            "situar_novidade_citada_como_motivo": (1, "reflexao"),
+        }
+        focal_questions = set()
+        for id_, (level, method) in context_guides.items():
+            with self.subTest(guide=id_):
+                guide = by_id[id_]
+                self.assertEqual((guide["level"], guide["method"]), (level, method))
+                steps = guide["protocol"]["execution"]["steps"]
+                focal_questions.add(steps[1]["prompt"])
+                for marker in ("sem informação", "não se aplica", "prefiro não responder"):
+                    self.assertIn(marker, steps[2]["prompt"])
+        self.assertEqual(len(focal_questions), len(context_guides))
+        comparison = by_id["comparar_disputa_de_horario_ficticia"]
+        for condition in ("um horário", "dois horários equivalentes", "equipe A ou à B", "anote a ordem"):
+            self.assertIn(condition, comparison["instruction"])
+        self.assertIn("leu todas antes", comparison["protocol"]["execution"]["steps"][2]["prompt"])
+        self.assertIn("com seu relógio", by_id["produzir_associacoes_ao_conceito_cesto"]["instruction"])
+        self.assertIn("Não execute", by_id["propor_observacao_para_papel_em_movimento"]["instruction"])
+        interest_guides = {
+            "situar_surgimento_de_interesse_por_conteudo": (1, "reflexao"),
+            "situar_continuidade_de_interesse_no_mesmo_contato": (3, "reflexao"),
+            "distinguir_opcao_oferecida_e_escolha_na_exploracao": (2, "observacao"),
+            "descrever_disponibilidade_e_manuseio_durante_exploracao": (2, "observacao"),
+            "situar_ligacao_de_conteudo_com_experiencia_anterior": (2, "reflexao"),
+        }
+        for id_, (level, method) in interest_guides.items():
+            with self.subTest(guide=id_):
+                guide = by_id[id_]
+                execution = guide["protocol"]["execution"]
+                self.assertEqual((guide["scope"], guide["level"], guide["method"]),
+                                 ("renninger-interesse-situacional-inicial", level, method))
+                self.assertIn("Fonte renninger-bachrach-hidi-interesse-2019.", execution["reason"])
+                last_prompt = execution["steps"][2]["prompt"]
+                for marker in ("sem informação", "não se aplica", "prefiro não responder"):
+                    self.assertIn(marker, last_prompt)
+        continuity = by_id["situar_continuidade_de_interesse_no_mesmo_contato"]
+        self.assertIn("dois momentos do mesmo episódio", continuity["instruction"])
+        self.assertIn("reconstruída depois", continuity["instruction"])
+        declared = {item["id"]: item for item in catalogue["activities"]}
+        self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
+        for variant in generated:
+            self.assertEqual(variant, declared[variant["id"]])
+            self.assertEqual(variant["eligibility"], "protocolo_descritivo_original")
+            self.assertTrue(variant["protocol"]["require_diary"])
+        family["variants"][0]["indicator"]["version"] += 1
+        with self.assertRaisesRegex(ValueError, "Revisão incompatível"):
+            list(materialize(catalogue, ontology, family))
+
+    def test_guided_adaptations_have_real_indicator_links_and_distinct_collections(self):
+        activities = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}
+        relations = read("catalog/ontology.json")["relations"]
+        for variant, template, indicator, characteristic in (
+            ("registrar_cadencia_leitura", "tempo_de_estudo", "chs-palavras-lidas", "chc21-grw-rs"),
+            ("registrar_ordem_de_categorias", "registrar_preparo_e_troca", "hirs25-ordem-materiais", "dun-mistura"),
+            ("registrar_repeticoes_mesma_unidade", "planejar_pratica_espacada", "hirs25-pratica-repeticoes", "newell-ganho-repeticao"),
+        ):
+            with self.subTest(variant=variant):
+                activity, base = activities[variant], activities[template]
+                protocol, source = activity["protocol"], base["protocol"]
+                self.assertEqual(protocol["atlas_node"], indicator)
+                self.assertNotEqual(source["atlas_node"], indicator)
+                self.assertEqual(activity["method"], "observacao")
+                self.assertEqual(activity["level"], base["level"])
+                self.assertIn(f"{template}, edição {base['edition']}", protocol["execution"]["reason"])
+                self.assertNotEqual(protocol["execution"]["steps"], source["execution"]["steps"])
+                self.assertTrue(any(r["predicate"] == "operacionaliza" and r["source_ids"]
+                                    and r["from"] == {"id": indicator, "version": 1}
+                                    and r["to"] == {"id": characteristic, "version": 1} for r in relations))
+
+    def test_serial_recall_pairs_match_length_timing_and_indicator_revision(self):
+        design = read("catalog/hmaa-verbal-interference.json")
+        ontology = read("catalog/ontology.json")
+        node = next(n for n in ontology["nodes"] if n["id"] == design["indicator"])
+        self.assertEqual(node["version"], design["indicator_revision"])
+        activity = next(row for row in read("catalog/hmaa-protocols.json")["activities"]
+                        if row["id"] == "evocar_ordem_com_interferencia")
+        self.assertEqual(activity["protocol"]["atlas_node"], node["id"])
+        self.assertEqual(activity["protocol"]["execution"]["version"], design["version"])
+        self.assertEqual(len(set(design["word_bank"])), 9)
+        self.assertEqual(len(design["trials"]), 8)
+        self.assertEqual(design["step_ms"], 650)
+        sequences = set()
+        for index in range(4):
+            pair = design["trials"][index * 2:index * 2 + 2]
+            self.assertEqual({row["pair"] for row in pair}, {index + 1})
+            self.assertEqual({row["condition"] for row in pair}, {"visual", "verbal"})
+            self.assertFalse(set(pair[0]["target"]) & set(pair[1]["target"]))
+            lengths = []
+            for row in pair:
+                sequence = tuple(row["target"])
+                self.assertEqual(len(set(sequence)), 3)
+                self.assertNotIn(sequence, sequences)
+                sequences.add(sequence)
+                lengths.append([len(design["word_bank"][word]) for word in sequence])
+                self.assertEqual([len(word) for word in row["distractors"]], lengths[-1])
+            self.assertEqual(lengths[0], lengths[1])
+
+    def test_prospective_serial_orders_cross_material_position_and_condition(self):
+        original = read("catalog/hmaa-verbal-interference.json")
+        designs = serial_order_report(original)["desenhos"]
+        self.assertEqual(designs["ordem_vigente"]["formas"], [original["trials"]])
+        crossed = designs["cruzado"]
+        self.assertEqual(len(crossed["formas"]), 16)
+        target_period = Counter((tuple(row["target"]), period, row["condition"])
+                                for form in crossed["formas"] for period, row in enumerate(form))
+        self.assertEqual(len(target_period), 8 * 8 * 2)
+        self.assertEqual(set(target_period.values()), {1})
+        self.assertTrue(all(value == 0 for key, value in crossed["equilibrio"].items()
+                            if key.startswith("desequilibrio")))
+        self.assertEqual(crossed["equilibrio"]["transicoes"], {
+            "visual->visual": 24, "verbal->verbal": 24, "visual->verbal": 32, "verbal->visual": 32,
+        })
+        for scenario in ("pratica", "fadiga", "material_por_posicao"):
+            self.assertEqual(crossed["cenarios"][scenario]["vies_em_posicoes"], 0)
+        self.assertEqual(crossed["cenarios"]["transferencia_da_condicao_anterior"]["vies_em_posicoes"], .025)
+        self.assertGreater(designs["cruzado_sem_uma_forma"]["equilibrio"]["desequilibrio_maximo_por_posicao"], 0)
+
+    def test_grammar_task_balances_number_condition_and_serial_position(self):
+        trials = read("catalog/hmaa-binary-stimuli.json")["concordancia_gramatical"]["trials"]
+        cells = {}
+        self.assertEqual(len({trial["display"] for trial in trials}), 16)
+        for position, trial in enumerate(trials, 1):
+            article, _, connector, _, _ = trial["display"].split()
+            cell = (article.endswith("s"), connector == "dos", trial["expected"])
+            cells.setdefault(cell, []).append((position, article.startswith("A")))
+        self.assertEqual(len(cells), 8)
+        for rows in cells.values():
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(sum(position for position, _ in rows), 17)
+            self.assertEqual({gender for _, gender in rows}, {False, True})
+
+    def test_visual_regions_have_balanced_exposure_and_no_single_region_key(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["integracao_regioes_visuais"]
+        graph = read("catalog/ontology.json")
+        self.assertTrue(any(r["from"] == {"id": design["indicator"], "version": 1}
+                            and r["to"] == {"id": "chc21-gv-pi", "version": 1}
+                            and r["predicate"] == "operacionaliza"
+                            and "mcgrew-chc-codebook-2014" in r["source_ids"] for r in graph["relations"]))
+        self.assertEqual((design["preview_step_ms"], design["post_preview_ms"]), (650, 500))
+        marginal = Counter()
+        shapes = set()
+        for trial in design["trials"]:
+            condition, connected = trial["condition"], trial["connected"]
+            frames = [frame.splitlines() for frame in trial["preview"]]
+            self.assertEqual([len(rows) for rows in frames], [6, 6])
+            self.assertTrue(all(len(row) == 6 and set(row) <= {"■", "·"} for rows in frames for row in rows))
+            frame = condition % 2
+            if condition < 2:
+                top, bottom = tuple(frames[frame][:3]), tuple(frames[1 - frame][3:])
+                self.assertEqual(frames[frame][3:] + frames[1 - frame][:3], ["······"] * 6)
+            else:
+                top, bottom = tuple(frames[frame][:3]), tuple(frames[frame][3:])
+                self.assertEqual(frames[1 - frame], ["······"] * 6)
+            self.assertEqual([sum(row.count("■") for row in region) for region in (top, bottom)], [4, 4])
+            self.assertEqual(top[-1].index("■") == bottom[0].index("■"), connected)
+            options = [tuple(figure.splitlines()) for figure in trial["figures"]]
+            self.assertEqual(len(set(options)), 4)
+            self.assertEqual(options[trial["object_key"]], top + bottom)
+            self.assertEqual(sum(figure[:3] == top for figure in options), 2)
+            self.assertEqual(sum(figure[3:] == bottom for figure in options), 2)
+            self.assertTrue(trial["expected"])
+            self.assertNotIn((top, bottom), shapes)
+            shapes.add((top, bottom))
+            for side, region in enumerate((top, bottom)):
+                marginal[condition, side, region, connected] += 1
+        self.assertTrue(all(marginal[condition, side, region, not expected] == count
+                            for (condition, side, region, expected), count in marginal.items()))
+
+    def test_embedded_contours_pair_exact_and_near_targets(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["contorno_embutido"]
+        self.assertEqual(len(design["labels"]), 8)
+        positions, offsets, shapes = {}, {}, {}
+        boards = set()
+        for position, row in enumerate(design["trials"], start=1):
+            condition = row["condition"]
+            contour = tuple(tuple(edge) for edge in row["contour"])
+            board = frozenset(tuple(edge) for edge in row["segments"])
+            self.assertEqual(len(contour), 5)
+            self.assertEqual(len(set(contour)), 5)
+            self.assertEqual(len(board), len(row["segments"]))
+            density = 18 + 6 * (condition // 2 % 2)
+            self.assertEqual(len(board), density)
+            self.assertEqual(sum(y1 == y2 for _, y1, _, y2 in board), density // 2)
+            for x1, y1, x2, y2 in board.union(contour):
+                self.assertTrue(all(0 <= coordinate < 6 for coordinate in (x1, y1, x2, y2)))
+                self.assertIn((x2 - x1, y2 - y1), {(1, 0), (0, 1)})
+            self.assertEqual(shapes.setdefault(condition % 2, contour), contour)
+            matches = {}
+            for dx in range(6):
+                for dy in range(6):
+                    projected = {(x1 + dx, y1 + dy, x2 + dx, y2 + dy)
+                                 for x1, y1, x2, y2 in contour}
+                    if all(max(edge) < 6 for edge in projected):
+                        matches[dx, dy] = len(board & projected)
+            expected = condition >= 4
+            self.assertEqual(row["expected"], expected)
+            self.assertEqual(sum(n == 5 for n in matches.values()), int(expected))
+            self.assertEqual(sum(n == 4 for n in matches.values()), int(not expected))
+            offsets.setdefault(condition, []).append(max(matches, key=matches.get))
+            positions.setdefault(condition, []).append(position)
+            boards.add(board)
+        self.assertEqual(len(boards), 16)
+        self.assertEqual(len(set(shapes.values())), 2)
+        self.assertEqual(set(positions), set(range(8)))
+        self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+        for base in range(4):
+            self.assertEqual(sorted(offsets[base]), sorted(offsets[base + 4]))
+
+    def test_visual_transformations_control_reversed_order_and_visual_margins(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["transformacao_visual"]
+        self.assertEqual(len(design["labels"]), 8)
+        self.assertEqual(design["limit_ms"], 15000)
+
+        def rotate(grid):
+            return tuple("".join(column) for column in zip(*reversed(grid)))
+
+        def mirror(grid):
+            return tuple(row[::-1] for row in grid)
+
+        def distance(left, right):
+            return sum(a != b for a, b in zip("".join(left), "".join(right)))
+
+        def adjacency(grid):
+            return sum(a + b == "11" for line in (*grid, *zip(*grid))
+                       for a, b in zip(line, line[1:]))
+
+        keys = ("girar_90_horario", "espelhar_esquerda_direita")
+        positions, margins, costs, orbits = {}, Counter(), Counter(), set()
+        for position, case in enumerate(design["trials"], start=1):
+            condition = case["condition"]
+            expected = bool(condition & 4)
+            density = 2 + (condition & 1)
+            record = case["transform"]
+            reference, proposal = tuple(record["reference_grid"]), tuple(record["proposed_grid"])
+            for grid in [reference, proposal]:
+                self.assertEqual(len(grid), 5)
+                self.assertTrue(all(len(row) == 5 and set(row) <= {"0", "1"} for row in grid))
+                self.assertTrue(all(row.count("1") == density for row in (*grid, *zip(*grid))))
+            self.assertEqual(tuple(record["operations"]), keys[::-1] if condition & 2 else keys)
+            forward, inverse = ((rotate(mirror(reference)), mirror(rotate(reference)))
+                                if condition & 2 else (mirror(rotate(reference)), rotate(mirror(reference))))
+            self.assertNotEqual(forward, inverse)
+            single = [reference, rotate(reference), mirror(reference)]
+            self.assertTrue(set(single).isdisjoint({forward, inverse}))
+            self.assertEqual(case["expected"], expected)
+            self.assertEqual(proposal, forward if expected else inverse)
+            positions.setdefault(condition, []).append(position)
+            signature = tuple(distance(proposal, original) for original in single)
+            self.assertEqual(signature, tuple(distance(inverse if expected else forward, original)
+                                              for original in single))
+            costs[condition & 3, expected, (*signature, distance(forward, inverse))] += 1
+            for role, grid in enumerate((reference, proposal)):
+                margins[condition & 3, expected, role, "adjacency"] += adjacency(grid)
+                for index, cell in enumerate("".join(grid)):
+                    margins[condition & 3, expected, role, index] += int(cell)
+            symmetries = set()
+            rotated = reference
+            for _ in range(4):
+                symmetries.update({rotated, mirror(rotated)})
+                rotated = rotate(rotated)
+            self.assertEqual(len(symmetries), 8)
+            inverted = {tuple(row.translate(str.maketrans("01", "10")) for row in grid)
+                        for grid in symmetries}
+            orbits.add(min(symmetries | inverted))
+        self.assertEqual(len(orbits), 16)
+        self.assertEqual(set(positions), set(range(8)))
+        self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+        ordered = [row["condition"] for row in design["trials"]]
+        for bit in (1, 2, 4):
+            flags = [bool(condition & bit) for condition in ordered]
+            self.assertTrue(all(len({left, middle, right}) == 2
+                                for left, middle, right in zip(flags, flags[1:], flags[2:])))
+        for (group, expected, role, index), count in margins.items():
+            self.assertEqual(margins[group, not expected, role, index], count)
+        for (group, expected, signature), count in costs.items():
+            self.assertEqual(costs[group, not expected, signature], count)
+
+    def test_route_tracing_derives_destinations_and_balances_spatial_cues(self):
+        fixture = read("catalog/hmaa-binary-stimuli.json")["rastreamento_espacial"]
+        trials = fixture["trials"]
+        cells, indices, layouts = Counter(), {}, set()
+        margins, overpasses = Counter(), Counter()
+        for index, trial in enumerate(trials, start=1):
+            trace = trial["trace"]
+            start, reversed_, swaps = trace["start_lane"], trace["reversed"], tuple(trace["swaps"])
+            high = trace["upper_over"]
+            self.assertEqual(len(swaps), 8)
+            self.assertEqual(len(high), 8)
+            self.assertTrue(all(type(flag) is bool for flag in high))
+            self.assertTrue(all(0 <= upper < 3 for upper in swaps))
+            self.assertIn(start, (1, 2))
+            group = (reversed_, start)
+            lanes, over, crosses = list(range(4)), 0, 0
+            for column, upper in enumerate(swaps):
+                segments = lanes[upper:upper + 2]
+                margins[group, trial["expected"], column, "troca", upper] += 1
+                if start in segments:
+                    crosses += 1
+                    over += int(segments[0 if high[column] else 1] == start)
+                    margins[group, trial["expected"], column, "trajeto", None] += 1
+                lanes[upper:upper + 2] = segments[::-1]
+            self.assertEqual(crosses, 4)
+            a, b = trace["end_lanes"]
+            self.assertTrue(a != b and a % 2 == b % 2)
+            destination = lanes.index(start)
+            self.assertIn(destination, (a, b))
+            self.assertEqual(trial["expected"], destination == a)
+            condition = (4 * int(destination == a)) + (2 * int(reversed_)) + (start - 1)
+            self.assertEqual(trial["condition"], condition)
+            cells[condition] += 1
+            indices.setdefault(condition, []).append(index)
+            overpasses[group, trial["expected"], over] += 1
+            mirror = tuple(2 - upper for upper in swaps)
+            layouts.add(min(swaps, swaps[::-1], mirror, mirror[::-1]))
+        self.assertEqual(cells, {cell: 2 for cell in range(8)})
+        self.assertEqual(len(layouts), 16)
+        self.assertTrue(all(sum(positions) == 17 for positions in indices.values()))
+        for group, expected, column, role, upper in margins:
+            self.assertEqual(margins[group, expected, column, role, upper],
+                             margins[group, not expected, column, role, upper])
+        for group, expected, count in overpasses:
+            self.assertEqual(overpasses[group, expected, count], overpasses[group, not expected, count])
+        for bit in (1, 2, 4):
+            levels = [trial["condition"] & bit for trial in trials]
+            self.assertTrue(all(len({a, b, c}) == 2 for a, b, c in zip(levels, levels[1:], levels[2:])))
+
+    def test_proportional_cases_conserve_rates_and_balance_raw_shortcuts(self):
+        fixture = read("catalog/hmaa-binary-stimuli.json")["proporcoes_cartoes"]
+        self.assertEqual(fixture["limit_ms"], 45000)
+        trials = fixture["trials"]
+        cells, positions, rates, pairs = Counter(), {}, Counter(), set()
+
+        def counts(batch):
+            marked, total = batch["marked"], batch["total"]
+            self.assertTrue(0 < marked < total <= 84)
+            return marked, total
+
+        for index, trial in enumerate(trials, start=1):
+            case = trial["proportion"]
+            reference = counts(case["reference"])
+            options = [counts(batch) for batch in case["options"]]
+            reference_rate = Fraction(*reference)
+            option_rates = [Fraction(*batch) for batch in options]
+            self.assertEqual(option_rates.count(reference_rate), 1)
+            side = option_rates.index(reference_rate)
+            self.assertEqual(trial["expected"], side == 0)
+            correct, distractor = options[side], options[1 - side]
+            larger = correct[0] > distractor[0]
+            self.assertEqual(larger, correct[1] > distractor[1])
+            proximity = [abs(good - initial) < abs(wrong - initial)
+                         for good, wrong, initial in zip(correct, distractor, reference)]
+            self.assertEqual(proximity[0], proximity[1])
+            above = option_rates[1 - side] > reference_rate
+            self.assertEqual(trial["condition"], int(above))
+            self.assertEqual(gcd(*correct), gcd(*distractor))
+            self.assertEqual([len(str(x)) for x in correct], [len(str(x)) for x in distractor])
+            self.assertTrue(gcd(*correct) % gcd(*reference) and gcd(*reference) % gcd(*correct))
+            key = (side, larger, above)
+            cells[(*key, proximity[0])] += 1
+            positions.setdefault(key, []).append(index)
+            rates[reference_rate] += 1
+            pairs.update([reference, *options])
+        self.assertEqual((len(cells), len(rates), len(pairs)), (16, 8, 48))
+        self.assertTrue(all(count == 1 for count in cells.values()))
+        self.assertTrue(all(count == 2 for count in rates.values()))
+        self.assertTrue(all(len(group) == 2 and sum(group) == 17 for group in positions.values()))
+
+    def test_spatial_reordering_balances_geometry_and_delays_the_rule(self):
+        fixture = read("catalog/hmaa-spatial-reordering.json")
+        self.assertEqual((fixture["grid_size"], fixture["step_ms"], fixture["rule_delay_ms"]), (3, 650, 500))
+        self.assertEqual(len(fixture["trials"]), 12)
+        rows, geometries, ordinals = {}, set(), Counter()
+        for index, trial in enumerate(fixture["trials"], start=1):
+            target = trial["positions"]
+            self.assertEqual(len(set(target)), 3)
+            self.assertTrue(all(0 <= cell < 9 for cell in target))
+            a, b, c = [(cell % 3, cell // 3) for cell in target]
+            self.assertNotEqual((b[0] - a[0]) * (c[1] - a[1]), (b[1] - a[1]) * (c[0] - a[0]))
+            geometries.add(tuple(sorted(target)))
+            rows.setdefault(trial["condition"], []).append((index, trial["pair"], target))
+            ordinals.update((trial["condition"], cell, order) for order, cell in enumerate(target))
+        self.assertEqual(len(geometries), 12)
+        self.assertEqual(set(rows), {"direta", "inversa"})
+        self.assertTrue(all(count == 1 for count in ordinals.values()))
+        for trials in rows.values():
+            self.assertEqual({pair for _, pair, _ in trials}, set(range(1, 7)))
+            self.assertEqual(sum(index for index, _, _ in trials), 39)
+            self.assertEqual(Counter(cell for _, _, target in trials for cell in target), dict.fromkeys(range(9), 2))
+        direct = {pair: target for _, pair, target in rows["direta"]}
+        for _, pair, target in rows["inversa"]:
+            self.assertEqual(target[::-1], [(cell % 3) * 3 + 2 - cell // 3 for cell in direct[pair]])
+        activities = read("catalog/hmaa-protocols.json")["activities"]
+        activity = next(item for item in activities if item["id"] == "reordenacao_espacial")
+        self.assertEqual((activity["scope"], activity["protocol"]["atlas_node"]), ("chc21-gwm", fixture["indicator"]))
+
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "padrao_numerico", "reconhecimento_verbal", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
-            if name == "previsao_com_retorno":
+            if name == "comparacao_segmentos_em_contexto":
+                self.assertEqual(len(trials), 12)
+                families, cells = {}, {}
+                permutations, assignments, positions = Counter(), Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    case = row["length_case"]
+                    a, b = case["lengths"]
+                    self.assertTrue(40 <= a <= 72 and 40 <= b <= 72)
+                    condition = row["condition"]
+                    relation = "a_menor" if a < b else "a_maior" if a > b else "iguais"
+                    self.assertEqual(case["options"][row["object_key"]], relation)
+                    self.assertEqual(set(case["options"]), {"a_menor", "a_maior", "iguais"})
+                    self.assertTrue(row["expected"])
+                    self.assertEqual(condition, int(case["peripheral_spacing"] is not None))
+                    family = families.setdefault(case["pair"], (case["lengths"], []))
+                    self.assertEqual(family[0], case["lengths"])
+                    family[1].append(condition)
+                    cells.setdefault((condition, relation), []).append(position)
+                    permutations[condition, tuple(case["options"])] += 1
+                    positions[condition, row["object_key"]] += 1
+                    if condition:
+                        spacing = tuple(case["peripheral_spacing"])
+                        self.assertIn(spacing, {(82, 112), (112, 82)})
+                        assignments[relation, spacing] += 1
+                self.assertEqual(len(families), 6)
+                self.assertTrue(all(sorted(group) == [0, 1] for _, group in families.values()))
+                self.assertEqual(Counter(group[0] for _, group in families.values()), {0: 3, 1: 3})
+                self.assertEqual(len(cells), 6)
+                self.assertTrue(all(len(group) == 2 and sum(group) == 13 for group in cells.values()))
+                self.assertEqual(len(permutations), 12)
+                self.assertTrue(all(count == 1 for count in permutations.values()))
+                self.assertEqual(len(positions), 6)
+                self.assertTrue(all(count == 2 for count in positions.values()))
+                self.assertEqual(len(assignments), 6)
+                self.assertTrue(all(count == 1 for count in assignments.values()))
+                activity = next(item for item in activities if item["id"] == name)
+                self.assertEqual(activity["scope"], "chc21-gv")
+                self.assertEqual(activity["protocol"]["atlas_node"], fixture["indicator"])
+                continue
+            if name == "classificacao_com_acao_adiada":
+                self.assertEqual(fixture["limit_ms"], 5000)
+                self.assertEqual(len(trials), 12)
+                cells = {}
+                for position, row in enumerate(trials, start=1):
+                    case = row["prospective_case"]
+                    expected_condition = {"losango": 0, "quadrado": 1}.get(case["symbol"], 2)
+                    self.assertEqual(row["condition"], expected_condition)
+                    self.assertIn(case["stroke"], {"continua", "tracejada"})
+                    self.assertEqual(row["expected"], case["stroke"] == "continua")
+                    self.assertIsNone(row.get("object_key"))
+                    cells.setdefault((expected_condition, case["stroke"]), []).append(position)
+                self.assertEqual(len(cells), 6)
+                self.assertTrue(all(len(group) == 2 and sum(group) == 13 for group in cells.values()))
+                self.assertTrue(all(item["condition"] != 0 for item in trials[:2]))
+                activity = next(item for item in activities if item["id"] == name)
+                self.assertEqual(activity["scope"], "einstein-prospectiva-evento")
+                self.assertEqual(activity["protocol"]["atlas_node"], fixture["indicator"])
+                continue
+            if name == "acesso_informacao_personagem":
+                self.assertEqual(len(trials), 18)
+                self.assertEqual(Counter(row["condition"] for row in trials), {0: 6, 1: 6, 2: 6})
+                answers = ["local_atual", "local_anterior", "informacao_insuficiente"]
+                access = ["consulta_atualizada_confirmada", "somente_consulta_anterior_confirmada",
+                          "consulta_da_atualizacao_indeterminada"]
+                families = {}
+                condition_positions, key_positions = {}, {}
+                arrangements = Counter()
+                for position, row in enumerate(trials, start=1):
+                    case = row["information_case"]
+                    condition = row["condition"]
+                    self.assertEqual(case["access"], access[condition])
+                    self.assertEqual(set(case["options"]), set(answers))
+                    self.assertEqual(case["options"][row["object_key"]], answers[condition])
+                    self.assertNotEqual(case["previous_place"], case["updated_place"])
+                    self.assertTrue(row["expected"])
+                    facts = (case["visitor"], case["material"], case["previous_place"], case["updated_place"])
+                    family = families.setdefault(case["family"], (facts, []))
+                    self.assertEqual(family[0], facts)
+                    family[1].append(condition)
+                    condition_positions.setdefault(condition, []).append(position)
+                    key_positions.setdefault(row["object_key"], []).append(position)
+                    arrangements[condition, tuple(case["options"])] += 1
+                self.assertEqual(len(families), 6)
+                self.assertTrue(all(sorted(group) == [0, 1, 2] for _, group in families.values()))
+                self.assertEqual(len(arrangements), 18)
+                self.assertTrue(all(count == 1 for count in arrangements.values()))
+                self.assertEqual(set(key_positions), {0, 1, 2})
+                self.assertTrue(all(len(group) == 6 and sum(group) == 57
+                                    for group in [*condition_positions.values(), *key_positions.values()]))
+                protocol = next(item["protocol"] for item in activities if item["id"] == name)
+                self.assertEqual(protocol["atlas_node"], fixture["indicator"])
+                continue
+            if name in {"contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes"}:
                 self.assertEqual(len(trials), 16)
-                for condition, circles in enumerate((6, 2)):
+            elif name == "integracao_regioes_visuais":
+                self.assertEqual(len(trials), 16)
+                self.assertEqual(Counter((row["condition"], row["object_key"]) for row in trials),
+                                 {(condition, answer): 1 for condition in range(4) for answer in range(4)})
+            elif name == "atribuicao_fonte_externa":
+                self.assertEqual(len(trials), 16)
+                positions = {}
+                observed_items = set()
+                word_endings, visual_positions, repetitions = Counter(), Counter(), Counter()
+                for index, row in enumerate(trials, start=1):
+                    sources = [entry.split(" · ", 1) for entry in row["preview"]]
+                    self.assertEqual({source for source, _ in sources}, {"Fonte A", "Fonte B"})
+                    self.assertEqual(len({item for _, item in sources}), 2)
+                    self.assertTrue(all(item.isalpha() == (row["condition"] < 2) for _, item in sources))
+                    matching = [i for i, (_, item) in enumerate(sources) if item == row["display"]]
+                    self.assertEqual(matching, [row["condition"] % 2])
+                    self.assertEqual(row["expected"], sources[matching[0]][0] == "Fonte A")
+                    positions.setdefault((row["condition"], row["expected"]), []).append(index)
+                    observed_items.update(item for _, item in sources)
+                    for source, item in sources:
+                        queried = item == row["display"]
+                        if row["condition"] < 2:
+                            self.assertEqual(len(item), 5)
+                            word_endings[source, queried, item[-1]] += 1
+                        else:
+                            self.assertEqual(len(item), 2)
+                            for slot, glyph in enumerate(item):
+                                visual_positions[source, queried, slot, glyph] += 1
+                            if item[0] == item[1]:
+                                repetitions[source, queried, row["condition"]] += 1
+                self.assertEqual(len(observed_items), 32)
+                self.assertEqual(set(positions), {(i, expected) for i in range(4) for expected in (False, True)})
+                self.assertTrue(all(len(pair) == 2 and sum(pair) == 17 for pair in positions.values()))
+                self.assertEqual(visual_positions, {
+                    (source, queried, slot, glyph): 1 for source in ("Fonte A", "Fonte B")
+                    for queried in (False, True) for slot in (0, 1) for glyph in "○△□◇"
+                })
+                self.assertEqual(repetitions, {
+                    (source, queried, 2 if queried else 3): 1
+                    for source in ("Fonte A", "Fonte B") for queried in (False, True)
+                })
+                for (_, queried, ending) in word_endings:
+                    self.assertEqual(word_endings["Fonte A", queried, ending],
+                                     word_endings["Fonte B", queried, ending])
+            elif name in {"previsao_com_retorno", "pista_espacial", "aviso_temporal", "pares_figura_palavra", "concordancia_gramatical"}:
+                self.assertEqual(len(trials), 16)
+                for condition, positives in enumerate((6, 2) if name == "previsao_com_retorno" else (4, 4)):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
-                    self.assertEqual(sum(row["expected"] for row in group), circles)
+                    self.assertEqual(sum(row["expected"] for row in group), positives)
             elif name != "troca_regra":
                 self.assertEqual(len(trials), 8)
                 self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)
@@ -106,6 +898,15 @@ class CatalogTest(unittest.TestCase):
                     cells = trial["display"].split()
                     self.assertEqual(len(cells), (6, 12)[trial["condition"]])
                     self.assertEqual("△" in cells, trial["expected"])
+                elif name == "pista_espacial":
+                    left, right = trial["display"].split(" │ ")
+                    self.assertEqual((len(left.split()), len(right.split())), (4, 4))
+                    self.assertEqual((left + right).count("◆"), 1)
+                    self.assertEqual("◆" in left, trial["expected"])
+                    self.assertEqual(trial["preview"], [["←", "→"][trial["condition"] ^ int(not trial["expected"])]])
+                elif name == "aviso_temporal":
+                    self.assertEqual(trial["expected"], trial["display"] in {"◆", "■"})
+                    self.assertEqual(trial["preview"], [["+", ""][trial["condition"]]])
                 elif name == "padrao_numerico":
                     examples, proposed = trial["display"].split(" → ")
                     numbers = list(map(int, examples.split(", ")))
@@ -115,6 +916,16 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual(numbers[-1] + increments[1] == int(proposed), trial["expected"])
                 elif name == "reconhecimento_verbal":
                     self.assertEqual(trial["display"] in trial["preview"][0].split(" · "), trial["expected"])
+                elif name in {"reconhecimento_arranjos", "pares_figura_palavra"}:
+                    self.assertEqual(trial["display"] in trial["preview"], trial["expected"])
+                elif name == "concordancia_gramatical":
+                    article, _, connector, _, verb = trial["display"].removesuffix(".").split()
+                    self.assertIn(article, {"O", "A", "Os", "As"})
+                    self.assertIn(connector, {"do", "dos"})
+                    head_plural = article.endswith("s")
+                    intervening_plural = connector == "dos"
+                    self.assertEqual(int(head_plural != intervening_plural), trial["condition"])
+                    self.assertEqual(head_plural == verb.endswith("m"), trial["expected"])
                 elif name == "monitoramento_sequencial":
                     self.assertEqual(len(trial["preview"]), (5, 8)[trial["condition"]])
                     self.assertEqual("7" in trial["preview"], trial["expected"])
@@ -137,7 +948,7 @@ class CatalogTest(unittest.TestCase):
                     for _ in edges:
                         reachable |= {end for origin, end in edges if origin in reachable}
                     self.assertEqual(goal in reachable, trial["expected"])
-                else:
+                elif name == "atualizacao_memoria":
                     values = {letter: int(value) for letter, value in re.findall(r"([AB]) vale (\d+)", trial["preview"][0])}
                     if trial["condition"]:
                         direction, amount, letter = re.match(r"(Some|Subtraia) (\d+) [ad]e? ([AB])", trial["display"]).groups()
@@ -145,6 +956,89 @@ class CatalogTest(unittest.TestCase):
                     letter, answer = re.search(r"([AB]) vale (\d+)\?$", trial["display"]).groups()
                     self.assertEqual(values[letter] == int(answer), trial["expected"])
 
+
+    def test_visual_recognition_balances_foil_similarity_and_target_position(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["reconhecimento_arranjos"]
+        used = set()
+        positions = Counter()
+        foil_side = Counter()
+        serial_positions = Counter()
+
+        def distance(left, right):
+            return sum(x != y for x, y in zip(left.split(), right.split()))
+
+        for index, trial in enumerate(design["trials"], start=1):
+            first, second = trial["preview"]
+            probe = trial["display"]
+            group = trial["condition"]
+            separation = 2 + 2 * group
+            self.assertEqual(distance(first, second), separation)
+            for pattern in {first, second, probe}:
+                self.assertEqual(Counter(pattern.split()), {"○": 4, "●": 4})
+                self.assertNotIn(pattern, used)
+                used.add(pattern)
+            if trial["expected"]:
+                positions[group, trial["preview"].index(probe)] += 1
+            else:
+                distances = [distance(item, probe) for item in trial["preview"]]
+                self.assertEqual(sorted(distances), [separation, separation + 2])
+                foil_side[group, distances.index(separation)] += 1
+            serial_positions[group] += index
+        balanced = {(group, position): 1 for group in (0, 1) for position in (0, 1)}
+        self.assertEqual(positions, balanced)
+        self.assertEqual(foil_side, balanced)
+        self.assertEqual(serial_positions, {0: 18, 1: 18})
+
+    def test_spatial_cue_crosses_condition_side_and_target_position(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["pista_espacial"]
+        positions = Counter()
+        order = Counter()
+        self.assertEqual(len({trial["display"] for trial in design["trials"]}), 16)
+        for index, trial in enumerate(design["trials"], start=1):
+            condition = trial["condition"]
+            side = int(not trial["expected"])
+            groups = trial["display"].split(" │ ")
+            target_position = groups[side].split().index("◆")
+            positions[condition, side, target_position] += 1
+            order[condition, side] += index
+        self.assertEqual(positions, {(c, s, p): 1 for c in (0, 1) for s in (0, 1) for p in range(4)})
+        self.assertEqual(order, {(c, s): 34 for c in (0, 1) for s in (0, 1)})
+
+    def test_temporal_warning_balances_targets_and_nominal_intervals(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["aviso_temporal"]
+        self.assertEqual((design["preview_step_ms"], design["post_preview_ms"]), (900, 700))
+        positions = Counter()
+        order = Counter()
+        for index, trial in enumerate(design["trials"], start=1):
+            cell = (trial["condition"], trial["display"])
+            positions[cell] += 1
+            order[cell] += index
+        self.assertEqual(positions, {(c, symbol): 2 for c in (0, 1) for symbol in "◇◆□■"})
+        self.assertEqual(order, {(c, symbol): 17 for c in (0, 1) for symbol in "◇◆□■"})
+
+    def test_binding_queries_recombine_only_elements_already_seen(self):
+        design = read("catalog/hmaa-binary-stimuli.json")["pares_figura_palavra"]
+        self.assertEqual((design["preview_step_ms"], design["post_preview_ms"]), (900, 700))
+        figures = "○◇□△"
+        counts, order, order_by_figure = Counter(), Counter(), Counter()
+        words = set()
+        for index, trial in enumerate(design["trials"], start=1):
+            first, second = [pair.split(" · ") for pair in trial["preview"]]
+            position, expected = trial["condition"], trial["expected"]
+            figure, word = trial["display"].split(" · ")
+            self.assertNotEqual(first[0], second[0])
+            self.assertEqual(figure, (first, second)[position][0])
+            self.assertEqual(word, (first, second)[position if expected else 1 - position][1])
+            for _, exposed in (first, second):
+                self.assertRegex(exposed, r"^[a-z]{4}$")
+                self.assertNotIn(exposed, words)
+                words.add(exposed)
+            counts[position, expected, figure] += 1
+            order[position, expected] += index
+            order_by_figure[figure] += index
+        self.assertEqual(counts, {(p, v, f): 1 for p in (0, 1) for v in (False, True) for f in figures})
+        self.assertEqual(order, {(p, v): 34 for p in (0, 1) for v in (False, True)})
+        self.assertEqual(order_by_figure, dict.fromkeys(figures, 34))
 
     def test_fixture_is_separate_and_scoreable(self):
         registry = read("catalog/registry.json")

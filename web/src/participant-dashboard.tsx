@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Foundation } from './api'
-import { stopReasons, type Snapshot } from './assessment'
+import { planningReasons, stopReasons, type Snapshot } from './assessment'
 import { atlasHref, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
 export function ParticipantDashboard({ foundation }: { foundation: Foundation }) {
@@ -34,7 +34,8 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
   const gaps = configured && snapshot.status === 'ativo' ? macros.filter((scope) => scope.candidate_indicators > 0 && scope.observed_indicators === 0) : []
   const currentEvidence = evidence.filter((entry) => entry.active_revision)
   const atlasRoot = focus?.id ?? ''
-  const next = snapshot?.running ?? snapshot?.candidates[0]
+  const suggestion = snapshot?.candidates[0]
+  const next = snapshot?.running ?? suggestion
 
   return <>
     <div className="heading">
@@ -50,7 +51,12 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
     </section>}
     {configured && next && <section className="card panel next-activity" aria-labelledby="next-activity-title">
       <h2 id="next-activity-title">{snapshot.running ? 'Continue sua atividade' : 'Próxima atividade sugerida'}</h2>
-      <p><strong>{next.activity.title}</strong> · {next.activity.minutes} min estimados</p>
+      <p><strong>{next.activity.title}</strong> · {next.activity.minutes} min estimados · esforço {next.activity.effort}</p>
+      {!snapshot.running && suggestion && <details>
+        <summary>Por que esta atividade foi sugerida</summary>
+        <ul>{planningReasons(suggestion.reasons).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        <p>A sugestão usa informações do plano e da cobertura disponível. O ganho de informação individual permanece indeterminado.</p>
+      </details>}
       <a className="button" href="#avaliacoes-modulares?ir=atividade">{snapshot.running ? 'Abrir atividade em andamento' : 'Ver atividade no plano'}</a>
     </section>}
     {snapshot && <div className="participant-grid">

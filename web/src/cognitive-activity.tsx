@@ -1,17 +1,80 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
+import spatialOrder from '../../catalog/hmaa-spatial-reordering.json'
 import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
+import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 
 type BinaryKind = keyof typeof binaryDesigns
+type Segment = number[]
+const gridOperations: Record<string, string> = {
+  girar_90_horario: 'Gire a grade 90 graus no sentido horário.',
+  espelhar_esquerda_direita: 'Troque esquerda e direita dentro de cada linha, como num espelho vertical.',
+}
+type GridTransform = {
+  reference_grid: string[]; proposed_grid: string[]; operations: string[]
+}
+type RouteTrace = {
+  start_lane: number; reversed: boolean; swaps: number[]; upper_over: boolean[]; end_lanes: number[]
+}
+type CardBatch = { marked: number; total: number }
+type ProportionCase = { reference: CardBatch; options: CardBatch[] }
+type ProportionMethod = '' | 'somente_marcados' | 'somente_totais' | 'produtos' | 'indeterminado'
+type ProportionProcedure =
+  | { method: 'somente_marcados' | 'somente_totais' | 'indeterminado' }
+  | { method: 'produtos'; pair?: [number, number] }
+export const lengthOptions = { a_menor: 'A é mais curto', iguais: 'Têm o mesmo comprimento', a_maior: 'A é mais longo' }
+type LengthDisposition = 'indeterminacao' | 'recusa'
+type LengthCase = {
+  lengths: number[]; peripheral_spacing: number[] | null; options: (keyof typeof lengthOptions)[]
+}
+type InformationOption = 'local_anterior' | 'local_atual' | 'informacao_insuficiente'
+type NoticeAccess = 'consulta_atualizada_confirmada' | 'somente_consulta_anterior_confirmada' | 'consulta_da_atualizacao_indeterminada'
+type InformationCase = {
+  visitor: string; material: string; previous_place: string; updated_place: string
+  access: NoticeAccess; options: InformationOption[]
+}
+const informationAccessText: Record<NoticeAccess, string> = {
+  consulta_atualizada_confirmada: 'Também leu o aviso atualizado.',
+  somente_consulta_anterior_confirmada: 'Saiu antes da atualização e não recebeu notícia da mudança.',
+  consulta_da_atualizacao_indeterminada: 'O cenário não informa se chegou a ler a atualização ou recebeu notícia da mudança.',
+}
+const informationReasons = {
+  aviso_anterior: 'Considerei o aviso inicial',
+  aviso_atualizado: 'Considerei o aviso atualizado',
+  acesso_indeterminado: 'O acesso à atualização ficou sem confirmação',
+  outro: 'Outro motivo ou indeterminado',
+}
+type InformationBasis = keyof typeof informationReasons
+type InformationDetail = { kind: 'abstention' } | { kind: 'reason'; basis: InformationBasis }
+type InformationCounts = { insufficient_information: number; voluntary_abstentions: number; timed_omissions: number; justifications: number }
+const cardPaths = {
+  losango: 'M12 3 21 12 12 21 3 12Z', quadrado: 'M4 4H20V20H4Z',
+  circulo: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z', semicirculo: 'M3 16a9 9 0 0 1 18 0Z',
+  cruz: 'M12 3V21M3 12H21', triangulo: 'M12 3 21 20H3Z',
+}
+const cardSymbolNames = { losango: 'Losango', quadrado: 'Quadrado', circulo: 'Círculo', semicirculo: 'Semicírculo', cruz: 'Cruz', triangulo: 'Triângulo' }
+type ProspectiveCase = { symbol: keyof typeof cardPaths; stroke: 'continua' | 'tracejada' }
+type ProspectiveAction = { at_ms: number; input: Input }
+type ProspectiveWindow = { end: 'completa' | 'pulada' | 'interrompida'; ended_ms: number; action: ProspectiveAction | null }
+type ProspectiveCounts = { complete_marked: number; complete_unmarked: number; partial_marked: number
+  skipped: number; interrupted: number; full_classification_omissions: number }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
-  limit_ms: number; legend?: string; preview_step_ms?: number
-  trials: { condition: number; display: string; expected: boolean; preview?: string[] }[]
+  limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
+  trials: { condition: number; display: string; expected: boolean; preview?: string[];
+    object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
+    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase; length_case?: LengthCase }[]
 }
-const designs: Record<BinaryKind, BinaryDesign> = binaryDesigns
+const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | BinaryKind
+const serialRecallKind = 'evocacao_interferencia_verbal'
+const spatialOrderKind = 'reordenacao_espacial'
+export const spatialOrderDesign = spatialOrder as {
+  indicator: string; step_ms: number; startup_ms: number; rule_delay_ms: number; answer_limit_ms: number
+  labels: Record<'direta' | 'inversa', string>; trials: { condition: 'direta' | 'inversa'; positions: number[] }[]
+}
+export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof spatialOrderKind | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
@@ -20,27 +83,48 @@ type Reaction = { target: number; choice: number | null; latency_ms: number | nu
 type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
 type VerbalMemory = Memory & { recall_ms: number; option_order: number[] }
 export const verbalWords = ['ponte', 'nuvem', 'vela', 'pote', 'vento', 'folha', 'mola', 'casca', 'lua']
+type RecallStimulus = { pair: number; condition: keyof typeof verbalInterference.labels; target: number[]; distractors: string[] }
+const recallStimuli = verbalInterference.trials as RecallStimulus[]
+type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
+  choice: (number | null)[]; presentation_ms: number; interval_ms: number; recall_ms: number; input: Input
+}
+type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
-  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number }
+  frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
+  proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow; length_disposition?: LengthDisposition }
+type SpatialOrderTrial = {
+  shown_cells: number; presentation_ms: number; rule_delay_ms: number | null; recall_ms: number | null
+  choice: number[]; input: Input | null; end: 'completa' | 'tempo' | 'recusa' | 'interrompida'
+}
+type SpatialOrderProgress = Pick<SpatialOrderTrial, 'shown_cells' | 'choice' | 'input' | 'rule_delay_ms'> & {
+  started: number; presentationMs: number | null; recallStarted: number | null
+}
+type SpatialOrderCounts = { completed: number; timed_out: number; refused: number; interrupted: number; positions: SerialRecallCounts }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
+type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
-type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] } | { kind: 'memoria_verbal'; trials: VerbalMemory[] }
+type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+  | { kind: typeof spatialOrderKind; trials: SpatialOrderTrial[] }
+  | { kind: 'memoria_verbal'; trials: VerbalMemory[] } | { kind: typeof serialRecallKind; trials: SerialRecall[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
 export type ExperimentReport = {
   draft: Observation
   summary: { trials: number; exact: number; omissions: number; early: number; long_frames: number; misplaced: number
     median_correct_latency_ms: number | null; interpretation: string
     structure?: [VisualCounts, VisualCounts]
-    conditions?: { label: string; counts: VisualCounts }[]
+    conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts; length_dispositions?: { indeterminate: number; refused: number } }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
-    detection?: { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number } }
+    serial_recall?: [SerialRecallCounts, SerialRecallCounts]
+    spatial_order?: [SpatialOrderCounts, SpatialOrderCounts]
+    detection?: DetectionCounts }
 }
 
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
-const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8, estrutura_visual: visualStimuli.length }
+const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
+  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length, [spatialOrderKind]: spatialOrderDesign.trials.length }
 const displayMillis = 650
 const durationCap = 3_600_000
 
@@ -82,24 +166,116 @@ function inputFor(event: MouseEvent): Input {
 
 type Screen =
   | { view: 'pronta' | 'aguarde' }
+  | { view: 'intervalo_espacial' }
   | { view: 'antecedente'; shown: string }
   | { view: 'escolha'; target: number }
   | { view: 'deteccao'; signalPresent: boolean; ready?: boolean }
   | { view: 'confianca'; trial: Detection }
   | { view: 'exibicao'; cell: number }
   | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
+  | { view: 'evocacao'; stimulus: RecallStimulus; display: number; interval: number; recallStart: number; answers: string[] }
 
 function initial(kind: CognitiveKind, saved?: string): Observation {
   if (saved) {
     const record = JSON.parse(saved) as Observation
     if (record.block.kind === kind) return record
   }
-  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block: { kind, trials: [] } }
+  const block = { kind, trials: [] } as Block
+  return { device: 'indefinido', duration_ms: 0, interruptions: 0, block }
 }
 
 function ordered(value: Observation) {
   return JSON.stringify(value, (_, item: unknown) => item && typeof item === 'object' && !Array.isArray(item)
     ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => left.localeCompare(right))) : item)
+}
+
+function ContourBoard({ label, segments }: { label: string; segments: Segment[] }) {
+  const spacing = 16
+  const inset = 8
+  return <div>
+    <div>{label}</div>
+    <div role="img" aria-label={label} style={{
+      position: 'relative', inlineSize: 96, blockSize: 96, marginInline: 'auto', outline: '1px solid currentColor',
+    }}>
+      {segments.map(([x1, y1, x2, y2]) =>
+        <span key={`${x1}:${y1}:${x2}:${y2}`} aria-hidden="true" style={{
+          position: 'absolute', left: inset + spacing * x1 - 1, top: inset + spacing * y1 - 1,
+          width: 2 + spacing * (x2 - x1), height: 2 + spacing * (y2 - y1), background: 'currentColor',
+        }} />)}
+    </div>
+  </div>
+}
+
+function TransformationBoard({ label, rows }: { label: string; rows: string[] }) {
+  return <div>
+    <div>{label}</div>
+    <div role="img" aria-label={label} style={{
+      display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', inlineSize: 100, blockSize: 100, marginInline: 'auto',
+    }}>
+      {rows.join('').split('').map((cell, index) => <span key={index} aria-hidden="true" style={{
+        border: '1px solid currentColor', background: cell === '1' ? 'currentColor' : 'transparent',
+      }} />)}
+    </div>
+  </div>
+}
+
+function RouteBoard({ trace }: { trace: RouteTrace }) {
+  const horizontal = (column: number) => trace.reversed ? 244 - 26 * column : 36 + 26 * column
+  const vertical = (lane: number) => 17 + 24 * lane
+  const exit = trace.reversed ? 18 : 262
+  return <svg role="img" aria-label="Malha de quatro trajetos com início e finais A e B" viewBox="0 0 280 105"
+    style={{ display: 'block', width: '100%', maxWidth: 440, height: 'auto', margin: '0 auto' }}>
+    <g stroke="currentColor" strokeWidth={2} fill="none">
+      {trace.swaps.map((upper, column) => <g key={column}>
+        {[0, 1, 2, 3].map((lane) => {
+          const crossing = lane === upper || lane === upper + 1
+          const next = lane === upper ? lane + 1 : lane === upper + 1 ? lane - 1 : lane
+          const under = crossing && (lane === upper) !== trace.upper_over[column]
+          const segments = under ? [[0, .38], [.62, 1]] : [[0, 1]]
+          const y = (part: number) => vertical(lane + part * (next - lane))
+          return segments.map(([start, end]) => <line key={lane + ':' + start}
+            data-route-gap={under || undefined} x1={horizontal(column + start)} y1={y(start)}
+            x2={horizontal(column + end)} y2={y(end)} />)
+        })}
+      </g>)}
+    </g>
+    <g fill="currentColor" textAnchor="middle" dominantBaseline="middle" fontSize={16}>
+      <circle cx={horizontal(0)} cy={vertical(trace.start_lane)} r={3} />
+      <text x={trace.reversed ? 278 : 2} y={vertical(trace.start_lane) - 10}
+        textAnchor={trace.reversed ? 'end' : 'start'}>Início</text>
+      {trace.end_lanes.map((lane, index) => <text key={lane} x={exit} y={vertical(lane)}>{index === 0 ? 'A' : 'B'}</text>)}
+    </g>
+  </svg>
+}
+
+function LengthBoard({ problem }: { problem: LengthCase }) {
+  return <svg role="img" aria-label="Segmentos horizontais A e B" viewBox="0 0 272 92"
+    width="272" style={{ maxWidth: '100%', height: 'auto', display: 'block', marginInline: 'auto' }}>
+    {([64, 208] as const).map((middle, index) => {
+      const halfLength = problem.lengths[index] / 2
+      const spacing = problem.peripheral_spacing?.[index]
+      const label = index === 0 ? 'A' : 'B'
+      return <g key={label}>
+        <text x={middle} y="12" textAnchor="middle" fill="currentColor">{label}</text>
+        <line x1={middle - halfLength} x2={middle + halfLength} y1="46" y2="46"
+          stroke="currentColor" strokeWidth="3" strokeLinecap="butt" />
+        {spacing && [22, 70].map((y) => <g key={y}>
+          <rect x={middle - spacing / 2 - 2.5} y={y - 2.5} width="5" height="5" rx="1" fill="currentColor" />
+          <rect x={middle + spacing / 2 - 2.5} y={y - 2.5} width="5" height="5" rx="1" fill="currentColor" />
+        </g>)}
+      </g>
+    })}
+  </svg>
+}
+
+function CardTable({ problem }: { problem: ProportionCase }) {
+  const labels = ['Referência', 'Proposta A', 'Proposta B']
+  return <table style={{ width: '100%', tableLayout: 'fixed', overflowWrap: 'anywhere' }}>
+    <caption>Cartões marcados e no total</caption>
+    <thead><tr><th scope="col">Lote</th><th scope="col">Marcados</th><th scope="col">Total</th></tr></thead>
+    <tbody>{[problem.reference, ...problem.options].map((row, index) =>
+      <tr key={labels[index]}><th scope="row">{labels[index]}</th><td>{row.marked}</td><td>{row.total}</td></tr>)}</tbody>
+  </table>
 }
 
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
@@ -108,19 +284,54 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   save: (context: Context, observation: Observation) => void
 }) {
   const design = binaryDesign(kind)
+  const regionFrames = kind === 'integracao_regioes_visuais'
+  const lengthTrial = kind === 'comparacao_segmentos_em_contexto'
+  const informationTrial = kind === 'acesso_informacao_personagem'
+  const deferredTask = kind === 'classificacao_com_acao_adiada'
+  const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
   const [context, setContext] = useState<Context | ''>(savedContext ?? fixedContext ?? '')
   const [accepted, setAccepted] = useState(false)
   const [screen, setScreen] = useState<Screen>({ view: 'pronta' })
   const [message, setMessage] = useState('')
+  const [method, setMethod] = useState<ProportionMethod>('')
+  const [leftProduct, setLeftProduct] = useState('')
+  const [rightProduct, setRightProduct] = useState('')
+  const [acknowledged, setAcknowledged] = useState(false)
+  const [choiceInWindow, setChoiceInWindow] = useState(false)
+  const [markedInWindow, setMarkedInWindow] = useState(false)
+  const [basis, setBasis] = useState<InformationBasis | ''>('')
   const work = useRef<HTMLDivElement>(null)
   const timer = useRef<number | null>(null)
   const cycle = useRef(0)
   const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null })
   const running = useRef(false)
+  const lockedChoice = useRef<Detection | null>(null)
+
+  const spatialProgress = useRef<SpatialOrderProgress | null>(null)
+  const openWindow = useRef<{ classification: Detection; action: ProspectiveAction | null } | null>(null)
+
+  function observeWindow(end: ProspectiveWindow['end']): Detection | null {
+    const current = openWindow.current
+    if (!current) return null
+    const endedMs = Math.max(current.classification.onset_ms, Math.round(performance.now() - timing.current.start))
+    return { ...current.classification, prospective_window: { end, ended_ms: endedMs, action: current.action } }
+  }
+
+  function spatialRecord(end: SpatialOrderTrial['end'], now = performance.now()): SpatialOrderTrial | null {
+    const progress = spatialProgress.current
+    if (!progress?.shown_cells) return null
+    const recallMs = progress.recallStarted === null ? null : Math.round(now - progress.recallStarted)
+    return {
+      shown_cells: progress.shown_cells, presentation_ms: progress.presentationMs ?? Math.round(now - progress.started),
+      rule_delay_ms: progress.rule_delay_ms, recall_ms: recallMs, choice: progress.choice, input: progress.input, end,
+    }
+  }
 
   function stop() {
+    spatialProgress.current = null
+    openWindow.current = null
     running.current = false
     cycle.current += 1
     if (timer.current !== null) window.clearTimeout(timer.current)
@@ -129,6 +340,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
+    const spatial = spatialRecord('interrompida')
+    const deferred = observeWindow('interrompida')
+    const locked = lockedChoice.current
+    lockedChoice.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('Tentativa interrompida. Você pode começar a próxima.')
@@ -139,6 +354,12 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ...current, interruptions: Math.min(200, current.interruptions + 1),
       duration_ms: elapsed,
       interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
+      block: spatial && current.block.kind === spatialOrderKind
+        ? { kind: spatialOrderKind, trials: [...current.block.trials, spatial] }
+        : deferred && current.block.kind === 'classificacao_com_acao_adiada'
+        ? { kind: current.block.kind, trials: [...current.block.trials, deferred] }
+        : locked && current.block.kind === 'proporcoes_cartoes'
+          ? { kind: current.block.kind, trials: [...current.block.trials, locked] } : current.block,
       }
     })
   }
@@ -157,20 +378,25 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | Memory | VerbalMemory | Detection) {
+  function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
+    lockedChoice.current = null
     stop()
     setScreen({ view: 'pronta' })
     setMessage('')
     setObservation((current) => ({
       ...current,
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
-      block: 'latency_ms' in trial && current.block.kind === 'escolha_visual'
+      block: 'shown_cells' in trial && current.block.kind === spatialOrderKind
+        ? { kind: spatialOrderKind, trials: [...current.block.trials, trial] }
+        : 'pair' in trial && current.block.kind === serialRecallKind
+        ? { kind: serialRecallKind, trials: [...current.block.trials, trial] }
+        : 'latency_ms' in trial && current.block.kind === 'escolha_visual'
         ? { kind: 'escolha_visual', trials: [...current.block.trials, trial] }
-        : 'recall_ms' in trial && current.block.kind === 'memoria_verbal'
+        : 'option_order' in trial && current.block.kind === 'memoria_verbal'
           ? { kind: 'memoria_verbal', trials: [...current.block.trials, trial] }
-        : 'presentation_ms' in trial && current.block.kind === 'memoria_espacial'
+          : 'presentation_ms' in trial && 'target' in trial && !('pair' in trial) && current.block.kind === 'memoria_espacial'
           ? { kind: 'memoria_espacial', trials: [...current.block.trials, trial] }
           : 'signal_present' in trial && hasDetectionTrials(current.block)
             ? { kind: current.block.kind, trials: [...current.block.trials, trial] } : current.block,
@@ -179,6 +405,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   function start() {
     if (running.current || disabled || document.hidden) return
+    setChoiceInWindow(false)
+    setMarkedInWindow(false)
     const token = ++cycle.current
     running.current = true
     timing.current = { start: performance.now(), signal: 0, frame: 0, preview: null }
@@ -187,6 +415,31 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     work.current?.focus()
     const schedule = (ms: number, callback: () => void) => {
       timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
+    }
+    if (kind === serialRecallKind) {
+      const stimulus = recallStimuli[observation.block.trials.length]
+      const showSequence = (items: string[], done: (elapsed: number) => void) => {
+        const started = performance.now()
+        const step = verbalInterference.step_ms
+        const show = (index: number) => {
+          if (index < items.length) {
+            setScreen({ view: 'antecedente', shown: items[index] })
+            schedule(step, () => show(index + 1))
+            return
+          }
+          const elapsed = Math.round(performance.now() - started)
+          const nominal = step * items.length
+          if (elapsed < nominal - 100 || elapsed > nominal + 800) return interrupt()
+          done(elapsed)
+        }
+        show(0)
+      }
+      schedule(450, () => showSequence(stimulus.target.map((index) => verbalInterference.word_bank[index]), (display) => {
+        showSequence(stimulus.distractors, (interval) => {
+          setScreen({ view: 'evocacao', stimulus, display, interval, recallStart: performance.now(), answers: ['', '', ''] })
+        })
+      }))
+      return
     }
     if (observation.block.kind === 'escolha_visual' || observation.block.kind === 'deteccao_visual' || observation.block.kind === 'estrutura_visual' || design) {
       const block = observation.block
@@ -197,21 +450,30 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       const signalPresent = fixed?.expected ?? (stimulus
         ? stimulus.focus === 'global' ? stimulus.whole_cross : stimulus.parts_cross
         : block.kind === 'deteccao_visual' && randomIndex(8 - block.trials.length) < 4 - shown)
-      const presentQuestion = () => schedule(500 + randomIndex(700), () => {
+      const presentQuestion = () => schedule(design?.post_preview_ms ?? (500 + randomIndex(700)), () => {
         setScreen(block.kind === 'escolha_visual' ? { view: 'escolha', target } : { view: 'deteccao', signalPresent })
         requestAnimationFrame((previous) => requestAnimationFrame((current) => {
           if (cycle.current !== token) return
           timing.current.frame = Math.max(1, Math.round(current - previous))
           timing.current.signal = current
           if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interrupt()
+          if (deferredTask) openWindow.current = { classification: detectionTrial(signalPresent, null, null), action: null }
           if (fixed) setScreen({ view: 'deteccao', signalPresent, ready: true })
-          schedule(answerMillis, () => {
-            if (block.kind === 'escolha_visual') {
+          const expire = () => {
+            if (deferredTask) {
+              const observed = observeWindow('completa')
+              if (!observed?.prospective_window) return interrupt()
+              const exposure = observed.prospective_window.ended_ms - observed.onset_ms
+              if (exposure < answerMillis) return schedule(answerMillis - exposure + 1, expire)
+              if (exposure > answerMillis + 800) return interrupt()
+              keep(observed)
+            } else if (block.kind === 'escolha_visual') {
               keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null })
             } else {
               keep(detectionTrial(signalPresent, null, null))
             }
-          })
+          }
+          schedule(answerMillis, expire)
         }))
       })
       const preview = fixed?.preview
@@ -235,20 +497,52 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         })
       } else presentQuestion()
     } else {
-      const positions = shufflePositions()
+      const spatial = kind === spatialOrderKind
+      const positions = spatial ? spatialOrderDesign.trials[observation.block.trials.length].positions : shufflePositions()
       const target: Cells = [positions[0], positions[1], positions[2]]
+      const step = spatial ? spatialOrderDesign.step_ms : displayMillis
       const order = kind === 'memoria_verbal' ? shufflePositions() : Array.from({ length: 9 }, (_, index) => index)
-      schedule(450, () => {
+      schedule(spatial ? spatialOrderDesign.startup_ms : 450, () => {
         const began = performance.now()
+        const progress: SpatialOrderProgress | null = spatial ? {
+          started: began, shown_cells: 0, presentationMs: null, recallStarted: null,
+          rule_delay_ms: null, choice: [], input: null,
+        } : null
+        spatialProgress.current = progress
         const show = (index: number) => {
           if (index === target.length) {
             const display = Math.round(performance.now() - began)
             if (display > 15_000) return interrupt()
-            setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
+            if (progress) {
+              progress.presentationMs = display
+              if (display < step * 3 - 100 || display > step * 3 + 800) return interrupt()
+              setScreen({ view: 'intervalo_espacial' })
+              const gapStart = performance.now()
+              schedule(spatialOrderDesign.rule_delay_ms, () => {
+                const recallStart = performance.now()
+                const delay = Math.round(recallStart - gapStart)
+                if (delay < spatialOrderDesign.rule_delay_ms - 100 || delay > spatialOrderDesign.rule_delay_ms + 800) return interrupt()
+                progress.rule_delay_ms = delay
+                progress.recallStarted = recallStart
+                setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart })
+                const expire = () => {
+                  const row = spatialRecord('tempo')
+                  if (!row || row.recall_ms === null) return interrupt()
+                  const remaining = spatialOrderDesign.answer_limit_ms - row.recall_ms
+                  if (remaining > 0) return schedule(remaining + 1, expire)
+                  if (remaining < -800) return interrupt()
+                  keep(row)
+                }
+                schedule(spatialOrderDesign.answer_limit_ms, expire)
+              })
+            } else {
+              setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart: performance.now() })
+            }
             return
           }
+          if (progress) progress.shown_cells = index + 1
           setScreen({ view: 'exibicao', cell: target[index] })
-          schedule(displayMillis, () => show(index + 1))
+          schedule(step, () => show(index + 1))
         }
         show(0)
       })
@@ -265,7 +559,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     })
   }
 
-  function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null): Detection {
+  function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null, objectChoice?: number): Detection {
     const onset = Math.round(timing.current.signal - timing.current.start)
     const responseTime = Math.max(onset + 1, Math.round(performance.now() - timing.current.start))
     const accepted = response !== null && responseTime - onset <= answerMillis
@@ -274,25 +568,97 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       response_ms: accepted ? responseTime : null, input: accepted ? input : null,
       frame_ms: timing.current.frame, confidence: null,
       ...(timing.current.preview === null ? {} : { preview_ms: timing.current.preview }),
+      ...(!accepted || objectChoice === undefined ? {} : { object_choice: objectChoice }),
     }
   }
 
-  function chooseDetection(response: boolean, input: Input) {
-    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current) return
-    const draft = detectionTrial(screen.signalPresent, response, input)
-    if (draft.response === null) {
+  function chooseDetection(response: boolean, input: Input, objectChoice?: number) {
+    if (screen.view !== 'deteccao' || !timing.current.signal || !running.current || lockedChoice.current) return
+    const draft = detectionTrial(screen.signalPresent, response, input, objectChoice)
+    if (deferredTask) {
+      const current = openWindow.current
+      if (current && current.classification.response === null && draft.response !== null) {
+        current.classification = draft
+        setChoiceInWindow(true)
+      }
+      return
+    }
+    if (draft.response === null || lengthTrial) {
       keep(draft)
       return
     }
     if (timer.current !== null) window.clearTimeout(timer.current)
     timer.current = null
+    if (kind === 'proporcoes_cartoes' || informationTrial) {
+      lockedChoice.current = draft
+      setMethod('')
+      setLeftProduct('')
+      setRightProduct('')
+      setBasis('')
+    }
     setScreen({ view: 'confianca', trial: draft })
+  }
+
+  function keepDetection(trial: Detection, confidence: number | null) {
+    let procedure: ProportionProcedure | undefined
+    if (kind === 'proporcoes_cartoes' && method) {
+      if (method === 'produtos') {
+        const complete = [leftProduct, rightProduct].every((value) => /^\d{1,4}$/.test(value) && Number(value) <= 7056)
+        procedure = complete ? { method, pair: [Number(leftProduct), Number(rightProduct)] } : { method }
+      } else {
+        procedure = { method }
+      }
+    }
+    keep({ ...trial, confidence, ...(procedure ? { proportion_procedure: procedure } : {}),
+      ...(informationTrial && basis ? { information_detail: { kind: 'reason', basis } } : {}) })
+  }
+
+  function markDeferredCard(input: Input) {
+    const current = openWindow.current
+    if (!current || current.action) return
+    const atMs = Math.max(current.classification.onset_ms + 1, Math.round(performance.now() - timing.current.start))
+    if (atMs - current.classification.onset_ms > answerMillis) return
+    current.action = { at_ms: atMs, input }
+    setMarkedInWindow(true)
+  }
+
+  function skipDeferredCard() {
+    const observed = observeWindow('pulada')
+    if (observed?.prospective_window && observed.prospective_window.ended_ms - observed.onset_ms < answerMillis) keep(observed)
+  }
+
+  function recordLengthDisposition(disposition: LengthDisposition) {
+    if (screen.view !== 'deteccao' || !screen.ready || !running.current) return
+    const trial = detectionTrial(screen.signalPresent, null, null)
+    if (performance.now() - timing.current.signal <= answerMillis) trial.length_disposition = disposition
+    keep(trial)
+  }
+
+  function abstainFromInformationCase() {
+    if (screen.view !== 'deteccao' || !screen.ready || !running.current) return
+    const trial = detectionTrial(screen.signalPresent, null, null)
+    if (performance.now() - timing.current.signal <= answerMillis) {
+      trial.information_detail = { kind: 'abstention' }
+    }
+    keep(trial)
   }
 
   function chooseCell(cell: number, input: Input) {
     if (screen.view !== 'recuperacao' || !running.current || screen.choices.includes(cell)) return
     const choices = [...screen.choices, cell]
     const modality = screen.input && screen.input !== input ? 'outro' : input
+    const progress = spatialProgress.current
+    if (progress) {
+      const now = performance.now()
+      if (now - screen.recallStart >= spatialOrderDesign.answer_limit_ms) return
+      progress.choice = choices
+      progress.input = modality
+      if (choices.length === 3) {
+        const row = spatialRecord('completa', now)
+        if (row) keep(row)
+        return
+      }
+    }
     if (choices.length < 3) {
       setScreen({ ...screen, choices, input: modality })
       return
@@ -303,14 +669,39 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     } : memory)
   }
 
+  function declineSpatialOrder() {
+    const row = spatialRecord('recusa')
+    if (row && row.recall_ms !== null && row.recall_ms < spatialOrderDesign.answer_limit_ms) keep(row)
+  }
+
+  function recordRecall(input: Input) {
+    if (screen.view !== 'evocacao') return
+    const choice = screen.answers.map((answer) => {
+      const word = answer.normalize('NFC').trim().toLocaleLowerCase('pt-BR')
+      if (!word) return null
+      const index = verbalInterference.word_bank.indexOf(word)
+      return index < 0 ? verbalInterference.word_bank.length : index
+    })
+    const { pair, condition, target } = screen.stimulus
+    keep({ pair, condition, target, choice, input, presentation_ms: screen.display, interval_ms: screen.interval,
+      recall_ms: Math.max(0, Math.floor(performance.now() - screen.recallStart)) })
+  }
+
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
+  const length = fixed?.length_case
+  const information = fixed?.information_case
+  const card = fixed?.prospective_case
   const visual = kind === 'estrutura_visual' ? visualStimuli[total] : null
   const isRunning = screen.view !== 'pronta'
   const complete = total === trialLimit(kind)
   const savedMatches = saved !== undefined && ordered(initial(kind, saved)) === ordered(observation) && context === savedContext
-  return <fieldset className="cognitive-task" disabled={disabled}>
-    <legend>{design?.legend ?? (kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
+  return <fieldset className="cognitive-task" disabled={disabled}
+    style={kind === 'rastreamento_espacial' || kind === 'proporcoes_cartoes'
+      ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
+    <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
+      : kind === spatialOrderKind ? 'Reordenação de posições'
+      : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
     <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
       onChange={(event) => setContext(event.target.value as Context | '')}>
@@ -323,10 +714,17 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     </select></label>
     <label className="checkbox"><input type="checkbox" checked={accepted} disabled={isRunning}
       onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+    {deferredTask && total === 0 && !isRunning && <>
+      <p>Classifique a moldura do cartão como contínua ou tracejada. Em cada cartão, você pode responder até a tela avançar.
+        Mais tarde, se aparecer um losango no centro do cartão, use “Marcar cartão” uma vez naquele cartão e continue
+        classificando a moldura. O botão “Marcar cartão” fica disponível em todos os cartões. Você pode pular um cartão ou interromper.</p>
+      <label className="checkbox"><input type="checkbox" checked={acknowledged}
+        onChange={(event) => setAcknowledged(event.target.checked)} />Li a regra desta atividade.</label>
+    </>}
     <div ref={work} tabIndex={0} className="cognitive-stimulus" role="group" aria-label="Área de estímulos"
       onKeyDown={(event) => {
         if (event.repeat) return
-        if (screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
+        if (!regionFrames && !informationTrial && !deferredTask && !lengthTrial && screen.view === 'deteccao' && ['s', 'n'].includes(event.key.toLowerCase())) {
           event.preventDefault()
           chooseDetection(event.key.toLowerCase() === 's', 'teclado')
         }
@@ -337,10 +735,18 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       }}>
       <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit(kind)} />
       <p role="status">{total} de {trialLimit(kind)} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
-      {screen.view === 'aguarde' && <p>Aguarde o sinal.</p>}
+      {screen.view === 'aguarde' && !silentWait && <p>Aguarde o sinal.</p>}
       {kind === 'previsao_com_retorno' && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
         <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
-      {screen.view === 'antecedente' && <p className="cognitive-cue numerical-stimulus" role="status">{screen.shown}</p>}
+      {regionFrames && (screen.view === 'antecedente' || screen.view === 'aguarde') &&
+        <pre className="cognitive-cue numerical-stimulus" aria-hidden="true"
+          style={{ fontFamily: 'monospace', lineHeight: 1.15, letterSpacing: '0.16em' }}>
+          {screen.view === 'antecedente' ? screen.shown : Array(6).fill('······').join('\n')}
+        </pre>}
+      {!regionFrames && (screen.view === 'antecedente' || (silentWait && screen.view === 'aguarde')) &&
+        <p className="cognitive-cue numerical-stimulus" role={silentWait ? undefined : 'status'} aria-hidden={silentWait || undefined}>
+          {(screen.view === 'antecedente' && screen.shown) || '\u00a0'}
+        </p>}
       {kind === 'escolha_visual' && screen.view === 'escolha' && <>
         <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
         <div className="actions">{sideNames.map((name, index) => <button key={name} type="button" className="button secondary"
@@ -349,11 +755,33 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           <p>{design.prompt}</p>
-          {kind === 'busca_visual'
+          {card ? screen.ready && <div role="img"
+            aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}
+            style={{ border: '3px ' + (card.stroke === 'continua' ? 'solid' : 'dashed'),
+              inlineSize: '6rem', blockSize: '5rem', margin: '1rem auto', display: 'grid', placeItems: 'center' }}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36">
+              <path d={cardPaths[card.symbol]} fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </div> : length ? <LengthBoard problem={length} /> : information ? <div>
+            <p>{information.visitor} procura {information.material} e leu o aviso inicial.</p>
+            <p>Aviso inicial · {information.previous_place}</p>
+            <p>Aviso atualizado · {information.updated_place}. Este é o local atual.</p>
+            <p>{informationAccessText[information.access]}</p>
+          </div> : fixed.contour && fixed.segments ? <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+            <ContourBoard label="Contorno de referência" segments={fixed.contour} />
+            <ContourBoard label="Malha de busca" segments={fixed.segments} />
+          </div> : fixed.transform ? <>
+            <ol>{fixed.transform.operations.map((operation) => <li key={operation}>{gridOperations[operation] ?? operation}</li>)}</ol>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+              <TransformationBoard label="Grade inicial" rows={fixed.transform.reference_grid} />
+              <TransformationBoard label="Grade proposta" rows={fixed.transform.proposed_grid} />
+            </div>
+          </> : fixed.trace ? <RouteBoard trace={fixed.trace} /> : fixed.proportion
+            ? <CardTable problem={fixed.proportion} /> : kind === 'busca_visual'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>
-            : <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
+            : fixed.display && <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
         </> : visual ? <>
           <p><strong>{visual.focus === 'global' ? 'Olhe a figura inteira.' : 'Olhe os símbolos pequenos.'}</strong> A forma pedida é uma cruz?</p>
           <div role="img" aria-label="Estímulo visual composto" className="cognitive-grid structure-stimulus">
@@ -364,17 +792,77 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         </> : <p className="cognitive-cue" aria-label={screen.signalPresent ? 'Círculo e triângulo entre os traços' : 'Dois círculos entre os traços'}>
           {screen.signalPresent ? '— ○ △ —' : '— ○ ○ —'}
         </p>}
-        <div className="actions">
+        {card ? <div className="actions">
+          <button type="button" className="button secondary" disabled={!screen.ready || choiceInWindow}
+            onClick={(event) => chooseDetection(true, inputFor(event))}>{design?.yes}</button>
+          <button type="button" className="button secondary" disabled={!screen.ready || choiceInWindow}
+            onClick={(event) => chooseDetection(false, inputFor(event))}>{design?.no}</button>
+          <button type="button" className="button secondary" disabled={!screen.ready || markedInWindow}
+            onClick={(event) => markDeferredCard(inputFor(event))}>Marcar cartão</button>
+          <button type="button" className="button secondary" disabled={!screen.ready} onClick={skipDeferredCard}>Pular cartão</button>
+        </div> : length ? <div className="actions">
+          {length.options.map((option, index) => <button key={option} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>
+            {lengthOptions[option]}
+          </button>)}
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={() => recordLengthDisposition('indeterminacao')}>Não consigo determinar</button>
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={() => recordLengthDisposition('recusa')}>Prefiro não responder</button>
+        </div> : information ? <div className="actions">
+          {information.options.map((option, index) => <button key={option} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed?.object_key, inputFor(event), index)}>
+            {option === 'local_anterior' ? information.previous_place : option === 'local_atual'
+              ? information.updated_place : 'O cenário não permite determinar'}
+          </button>)}
+          <button type="button" className="button secondary" disabled={!screen.ready}
+            onClick={abstainFromInformationCase}>Prefiro não responder</button>
+        </div> : regionFrames && fixed?.figures ? <div className="actions">
+          {fixed.figures.map((figure, index) => <button key={figure} type="button" className="button secondary"
+            disabled={!screen.ready} onClick={(event) => chooseDetection(index === fixed.object_key, inputFor(event), index)}>
+            <span aria-hidden="true" style={{ display: 'block', whiteSpace: 'pre', fontFamily: 'monospace', lineHeight: 1.15 }}>{figure}</span>
+            Figura {index + 1}
+          </button>)}
+        </div> : <div className="actions">
           <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(true, inputFor(event))}>{design?.yes ?? (visual ? 'É uma cruz' : 'Vi um triângulo')}</button>
           <button type="button" className="button secondary" disabled={!!fixed && !screen.ready} onClick={(event) => chooseDetection(false, inputFor(event))}>{design?.no ?? (visual ? 'É um quadrado' : 'Não vi um triângulo')}</button>
-        </div>
+        </div>}
       </>}
       {screen.view === 'confianca' && <>
+        {informationTrial && <label>Justificativa opcional<select value={basis}
+          onChange={(event) => setBasis(event.target.value as InformationBasis | '')}>
+          <option value="">Sem justificativa</option>
+          {Object.entries(informationReasons).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>}
+        {kind === 'proporcoes_cartoes' && <details>
+          <summary>Registrar procedimento (opcional)</summary>
+          <p>A escolha desta tentativa já está confirmada.</p>
+          <label>Como comparou os lotes?
+            <select value={method} onChange={(event) => setMethod(event.target.value as ProportionMethod)}>
+              <option value="">Prefiro deixar em branco</option>
+              <option value="somente_marcados">Comparei somente a contagem de marcados</option>
+              <option value="somente_totais">Comparei somente o total de cartões</option>
+              <option value="produtos">Registrei dois produtos</option>
+              <option value="indeterminado">Outro procedimento ou indeterminado</option>
+            </select>
+          </label>
+          {method === 'produtos' && <>
+            <label>Marcados da proposta × total da referência
+              <input type="number" min={0} max={7056} step={1} inputMode="numeric"
+                value={leftProduct} onChange={(event) => setLeftProduct(event.target.value)} />
+            </label>
+            <label>Marcados da referência × total da proposta
+              <input type="number" min={0} max={7056} step={1} inputMode="numeric"
+                value={rightProduct} onChange={(event) => setRightProduct(event.target.value)} />
+            </label>
+            <p>O procedimento fica indeterminado se o par estiver incompleto ou fora do intervalo.</p>
+          </>}
+        </details>}
         <p>{kind === 'confianca_logica' ? 'Qual a chance de sua resposta estar certa?' : 'Quanta confiança você tem na resposta?'}</p>
         <div className="actions">
           {confidenceLabels(kind).map((label, index) => <button type="button" key={label} className="button secondary"
-            onClick={() => keep({ ...screen.trial, confidence: index + 1 })}>{label}</button>)}
-          <button type="button" className="button secondary" onClick={() => keep(screen.trial)}>Prefiro pular</button>
+            onClick={() => keepDetection(screen.trial, index + 1)}>{label}</button>)}
+          <button type="button" className="button secondary" onClick={() => keepDetection(screen.trial, null)}>Prefiro pular</button>
         </div>
       </>}
       {kind === 'memoria_verbal' && screen.view === 'exibicao' &&
@@ -384,19 +872,34 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         <div className="actions">{screen.order.map((i) => <button key={i} type="button" className="button secondary"
           disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}>{verbalWords[i]}</button>)}</div>
       </>}
-      {kind === 'memoria_espacial' && (screen.view === 'exibicao' || screen.view === 'recuperacao') && <>
-        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : 'Selecione as posições na mesma ordem.'}</p>
+      {screen.view === 'evocacao' && <>
+        <p>Escreva as três palavras na ordem em que apareceram. Deixe em branco o que não lembrar. O texto digitado fica na tela até a confirmação.</p>
+        {screen.answers.map((answer, index) => <label key={index}>Palavra na posição {index + 1}
+          <input type="text" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={32}
+            value={answer} onChange={(event) => setScreen({ ...screen,
+              answers: screen.answers.map((previous, position) => position === index ? event.target.value : previous) })} />
+        </label>)}
+        <button type="button" className="button secondary" onClick={(event) => recordRecall(inputFor(event))}>Registrar evocação</button>
+      </>}
+      {(kind === 'memoria_espacial' || kind === spatialOrderKind)
+        && (screen.view === 'exibicao' || screen.view === 'recuperacao' || screen.view === 'intervalo_espacial') && <>
+        <p>{screen.view === 'exibicao' ? 'Observe as posições.' : screen.view === 'intervalo_espacial' ? 'Aguarde a regra.'
+          : kind === spatialOrderKind ? spatialOrderDesign.labels[spatialOrderDesign.trials[total].condition] + '.'
+            : 'Selecione as posições na mesma ordem.'}</p>
         <div className="cognitive-grid">
-          {Array.from({ length: 9 }, (_, i) => screen.view === 'exibicao' ?
+          {Array.from({ length: 9 }, (_, i) => screen.view === 'intervalo_espacial' ? <span key={i}>·</span> : screen.view === 'exibicao' ?
             <span key={i} aria-label={screen.cell === i ? `Posição apresentada ${i + 1}` : undefined}
               className={screen.cell === i ? 'lit' : ''}>{screen.cell === i ? '●' : '·'}</span> :
             <button key={i} type="button" disabled={screen.choices.includes(i)} onClick={(event) => chooseCell(i, inputFor(event))}
               aria-label={`Posição ${i + 1}`}>{i + 1}</button>)}
         </div>
+        {kind === spatialOrderKind && screen.view === 'recuperacao' && <div className="actions">
+          <button type="button" className="button secondary" onClick={declineSpatialOrder}>Prefiro não responder</button>
+        </div>}
       </>}
     </div>
     <div className="actions">
-      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning} onClick={start}>Iniciar tentativa</button>}
+      {!complete && <button type="button" className="button" disabled={!accepted || !context || isRunning || (deferredTask && total === 0 && !acknowledged)} onClick={start}>Iniciar tentativa</button>}
       {isRunning && <button type="button" className="button secondary" onClick={() => interrupt()}>Interromper tentativa</button>}
       <button type="button" className="button secondary" disabled={!accepted || !context || isRunning}
         onClick={() => { if (context) save(context, observation) }}>Salvar tentativa(s)</button>

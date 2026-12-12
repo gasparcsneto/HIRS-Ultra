@@ -1,0 +1,549 @@
+{
+  "base_release": "0.98.0",
+  "release": "0.99.0",
+  "nodes": [
+    {
+      "id": "hirs99-meta-de-vida-declarada-vinculos-significativos",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de vínculos significativos",
+      "definition": "Registro de que formar ou sustentar relações que a pessoa considera significativas é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Um vínculo atual ou o desejo de ser aceito não demonstram a meta. Um vínculo atual, oportunidade de conversar, desejar ser aceito, ou falar da necessidade de vínculo não prova a meta. Sem nomes ou inferência de relação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-meta-de-vida-declarada-crescimento-pessoal",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de crescimento pessoal",
+      "definition": "Registro de que desenvolver formas próprias de agir ou compreender é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Uma mudança já percebida ou um bom desempenho não demonstram a meta futura. Sentir-se em crescimento, desempenhar bem uma tarefa ou relatá-la como interessante são outros referentes, inclusive Ryff e Renninger. Uma mudança já ocorrida não basta. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-meta-de-vida-declarada-contribuicao-comunitaria",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de contribuição comunitária",
+      "definition": "Registro de que contribuir de algum modo para a comunidade é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Participação, filiação e ajuda já realizada são referentes distintos. Filiação, participação CIF, atividade voluntária, atitude benevolente ou regra de grupo não demonstram a meta. Não registrar local ou comunidade identificável. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-meta-de-vida-declarada-riqueza",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de riqueza",
+      "definition": "Registro de que acumular riqueza como resultado desejado de vida é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Um pagamento esperado em uma tarefa, renda e posse não demonstram esse objetivo. Saldo, renda, classe social, preferência por luxo e recompensa por uma ação não estabelecem aspiração; não coletar cifras. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-meta-de-vida-declarada-fama",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de fama",
+      "definition": "Registro de que alcançar notoriedade pública é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Receber um elogio, ser notado em uma conversa ou priorizar prestígio como valor não demonstram a meta. Ser notado ou buscar atenção em uma interação, receber elogio e priorizar prestígio como valor não demonstram a aspiração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-meta-de-vida-declarada-imagem",
+      "kind": "indicador",
+      "label": "Meta de vida declarada de imagem",
+      "definition": "Registro de que construir ou sustentar uma imagem que se deseja apresentar é descrito como resultado buscado em uma meta de vida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar somente se a pessoa refere esse resultado em sua própria formulação facultativa. Guardar a categoria sem solicitar narrativa livre, ranking ou grau. Reflexão prospectiva genérica, sem nomes, locais, cifras, imagens, atributos sensíveis ou informações de terceiros. Na formulação atual da meta, antes de comparar com outras ocasiões ou perguntar por meios e realizações. Imagem já atribuída e notoriedade pública têm referentes distintos. Imagem já atribuída, evitar humilhação no episódio (Schwartz) e reconhecimento público (fama) são outros referentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-ato-de-apoio-em-vinheta-de-treino",
+      "kind": "indicador",
+      "label": "Ato de apoio a uma necessidade em vinheta de treino",
+      "definition": "Identificação de ato descrito de apoio a uma necessidade explicitada em situação fictícia de treino.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Registrar o ato que, na cena descrita, fornece apoio à demanda expressa. Manter a conduta separada do efeito declarado pela personagem. Cena autoral de treino com demanda e circunstância explícitas, sem texto de instrumento ou participantes reais. Depois da demanda descrita e durante a resposta do treinador fictício. Indícios de necessidade satisfeita não substituem a descrição da ação. Elogio genérico, necessidade satisfeita inferida e ferramenta disponível não demonstram ato de apoio. Não usar item TMIB nem coletar treinador/aluno real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-ato-de-obstrucao-em-vinheta-de-treino",
+      "kind": "indicador",
+      "label": "Ato de obstrução de uma necessidade em vinheta de treino",
+      "definition": "Identificação de ato descrito que cria impedimento ativo frente à necessidade explicitada na cena.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Em vinheta inventada, identificar se a resposta descrita cria um impedimento, distinguindo ato relatado, circunstância e informação insuficiente. Cena autoral com demanda explícita, em que nenhuma condição é criada para uma pessoa real. Da demanda até o fim da resposta descrita. Omissão do relato, dificuldade geral da tarefa e frustração não são evidência de impedimento ativo. Indiferença ou ausência de relato não demonstram obstrução. Frustração pessoal é outro objeto. Não induzir a condição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-desconsideracao-descrita-em-vinheta-de-treino",
+      "kind": "indicador",
+      "label": "Desconsideração descrita de uma demanda em vinheta de treino",
+      "definition": "Identificação de conduta que, na cena, desconsidera uma necessidade explicitada sem ato ativo de impedimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "operationalization": "Na situação inventada com oportunidade conhecida, identificar se a conduta de desconsiderar a demanda está descrita. Manter falta de informação separada. Vinheta com demanda comunicada e período de resposta definido, sem coletar atos de pessoas reais. Dentro da oportunidade descrita, antes de avaliar eventual efeito. Nem a falta de informação nem a intenção presumida correspondem à conduta descrita. Falta de informação sobre a oportunidade, ajuda ausente sem interação observável ou resposta posterior não estabelecem indiferença; não inferir intenção. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-informacao-factual-citada-na-avaliacao-prospectiva",
+      "kind": "indicador",
+      "label": "Informação factual citada ao avaliar retorno simbólico",
+      "definition": "Citação de informação factual externa como referência declarada ao estimar chance ou benefício de um retorno simbólico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em duas cenas autorais, variar somente informação factual sem agente social. Registrar antes da escolha se essa informação é citada e separar chance de benefício. Vinhetas com o mesmo retorno sem valor material e sem perder ou retirar retorno em qualquer caso. Antes da escolha e de qualquer comentário sobre o resultado. A simples disponibilidade de informação não demonstra sua utilização. Informação disponível, decorar regra, prever recompensa depois de aprender pista ou acertar cálculo não demonstra uso na valoração. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-contribuicao-informativa-de-grupo-citada-na-valoracao",
+      "kind": "indicador",
+      "label": "Contribuição de grupo fictício citada na valoração",
+      "definition": "Citação de uma informação apresentada por grupo fictício como razão para avaliar chance ou benefício do mesmo retorno simbólico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Na vinheta, manter retorno nominal e situação, variar apenas o aporte informativo do grupo inventado e registrar se a avaliação prospectiva o usa como razão declarada. Duas cenas autorais sem grupo real, aprovação interpessoal ou recompensa material. Antes da decisão e de conhecer o resultado. Norma ou busca de aprovação são referentes diferentes da informação citada. Desejar aprovação, ceder por norma, ou mudar opinião sem indicar a informação usada não atende. Nenhuma pessoa ou grupo real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-experiencia-anterior-na-cena-citada-na-valoracao",
+      "kind": "indicador",
+      "label": "Experiência anterior citada ao avaliar retorno futuro",
+      "definition": "Citação da experiência anterior da personagem como referência de chance ou benefício em avaliação prospectiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Comparar histórias autorais distinguíveis pela experiência anterior da personagem. Registrar se a trajetória é citada na avaliação de um retorno que permanece disponível. Vinhetas com o mesmo retorno simbólico, sem induzir perda, privação ou aprendizagem experimental. Depois de apresentar o antecedente da história, antes de revelar resultado futuro. Lembrar o episódio ou reconhecer um sinal não demonstra valoração prospectiva. Recordar um ocorrido isolado, perceber contingência cue/ação ou classificar insucesso sem avaliação futura não atende. Não introduzir retirada ou perda. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-propriedade-do-estimulo-citada-na-valoracao",
+      "kind": "indicador",
+      "label": "Propriedade do estímulo citada na valoração prospectiva",
+      "definition": "Citação de uma propriedade não aversiva da apresentação como razão explícita ao avaliar o mesmo retorno simbólico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Apresentar duas versões autorais que variam apenas uma propriedade visual não aversiva e registrar se ela é citada ao apreciar o benefício esperado. Manter chance e retorno nominal. Vinhetas neutras, com informação e antecedente iguais e sem consequência material. Antes de escolha ou de retorno, na primeira apreciação declarada. Ver a propriedade ou preferir a cor não demonstra que ela orientou a avaliação do resultado. Reconhecer forma/cor e mudar sensibilidade perceptiva não informam avaliação. Se propriedade e informação externa mudam juntas, não atribuir diferença ao estímulo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-acompanhamento-visual-intencional-de-evento",
+      "kind": "indicador",
+      "label": "Acompanhamento visual deliberado de evento descrito",
+      "definition": "Registro de direção deliberada do olhar para acompanhar acontecimento delimitado na descrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar na vinheta se o olhar foi dirigido deliberadamente ao evento e em que momento. Separar oportunidade de acompanhamento e ação descrita. Cena inventada com oportunidade suficiente e sem aferir visão, uso de imagem ou busca visual. Entre o início da oportunidade e o fim do evento descrito. Disponibilidade do evento ou reflexo do olhar não comprovam observação intencional. Disponibilidade visual, acerto de busca, direção do olhar por reflexo e discriminação visual não demonstram que a pessoa observou intencionalmente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-escuta-deliberada-de-fonte-delimitada",
+      "kind": "indicador",
+      "label": "Escuta deliberada de fonte em situação descrita",
+      "definition": "Registro de ação intencional de dirigir a escuta a uma fonte em intervalo delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Na vinheta, separar presença da fonte e relato de escuta dirigida, conservando o início e fim da oportunidade como etapas. Descrição autoral de situação neutra sem gravação, estímulo auditivo real ou avaliação da audição. Da oportunidade de dirigir a escuta ao fim da janela descrita. Audibilidade e reconhecimento do som não demonstram intenção de escutar. Audibilidade, presença de ruído, decodificar fala e acertar discriminação sonora não são ato de escutar deliberadamente. Nenhum áudio de participante ou avaliação auditiva. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-mensagem-falada-em-situacao-descrita",
+      "kind": "indicador",
+      "label": "Mensagem falada em situação descrita",
+      "definition": "Registro de ocorrência de emissão vocal de uma mensagem linguística na situação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta, indicar se houve fala com conteúdo linguístico na etapa, guardando papel do destinatário como categoria e sem reproduzir palavras. Cena inventada com papéis genéricos, sem registro de áudio ou transcrição. Da oportunidade comunicativa à emissão descrita. Pretender falar, vocalizar sem estrutura linguística e conduzir conversa têm outros referentes. Pretender falar, vocalização não lexical, modulação afetiva e gerir conversa d350 são outros referentes. Nenhuma gravação ou transcrição. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-papel-de-operacao-de-transporte-em-vinheta",
+      "kind": "indicador",
+      "label": "Operação descrita de transporte em papel de condutor",
+      "definition": "Registro de participação como operador de um meio de transporte na cena descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar se a personagem opera o meio de transporte durante a janela. Diferenciar operação, acompanhar o trajeto e acesso. Vinheta inventada e rotineira sem instruções de condução, prática real ou aferição de aptidão. Do início ao fim do trecho descrito no papel informado. Poder operar um meio ou dispor dele não comprova a ação. Ter acesso a transporte, fazer trajeto planejado, ser passageiro e poder conduzir não demonstram a ação. Sem prática real, guia de condução ou inferência de aptidão. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-lavagem-de-maos-descrita-em-vinheta",
+      "kind": "indicador",
+      "label": "Lavagem de mãos descrita em cena rotineira",
+      "definition": "Registro da ocorrência de lavagem das mãos em etapa de rotina delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Indicar em vinheta quando ocorre o ato descrito e se o material está disponível, em campos separados. Cena autoral sem observação íntima, desempenho, demonstração ou recomendação de produto. Entre a oportunidade de lavar as mãos e o fim da etapa descrita. Técnica, avaliação de higiene e disponibilidade de material são outros referentes. Técnica, qualidade da higiene, recurso disponível e capacidade não estabelecem ocorrência. Sem observação íntima, produto clínico ou solicitação de lavar-se. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-vestir-peca-externa-em-vinheta",
+      "kind": "indicador",
+      "label": "Colocar ou retirar peça externa em cena descrita",
+      "definition": "Registro de colocação ou retirada descrita de uma peça externa de vestuário em episódio delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar se ocorre colocar ou retirar a peça, separando preparação, disponibilidade de ajuda e ato. Situação inventada com peça externa e sem observação íntima ou demonstração real. Do início da ação descrita ao término ou à interrupção. Escolher a peça e manipular fecho sem vesti-la são operações distintas. Escolher roupa, ter peça acessível, manipular botão fino e capacidade alegada não equivalem. Sem episódio íntimo, demonstração real ou perfil. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs99-ajuste-de-papel-ou-regra-da-troca-descrito",
+      "kind": "indicador",
+      "label": "Ajuste de papel ou regra durante interação descrita",
+      "definition": "Registro de ajuste descrito de papel ou regra de interação após mudança na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta, registrar a mudança e se a resposta descrita modifica o papel ou a regra da troca. Guardar ambos como condições distintas. Interação autoral com mudanças explicitadas, sem atos de pessoas reais ou exame de capacidade. Entre a mudança apresentada e a resposta na mesma cena. Emitir fala ou iniciar conversa não demonstra ajuste de regra ou papel. Falar, iniciar conversa d350, afirmar posição própria e dificuldade social não estabelecem regular a interação complexa. Sem inferir competência, traço ou intenção de outro. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-vinculos-significativos",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-vinculos-significativos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-crescimento-pessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-crescimento-pessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-contribuicao-comunitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-contribuicao-comunitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-riqueza",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-riqueza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-fama",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-fama",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-meta-de-vida-declarada-imagem",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-aspiracao-imagem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-ato-de-apoio-em-vinheta-de-treino",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conduta-de-treinador-de-apoio-a-necessidades",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-ato-de-obstrucao-em-vinheta-de-treino",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conduta-de-treinador-de-obstrucao-de-necessidades",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-desconsideracao-descrita-em-vinheta-de-treino",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conduta-indiferente-de-treinador-as-necessidades",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-informacao-factual-citada-na-avaliacao-prospectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-informacao-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-contribuicao-informativa-de-grupo-citada-na-valoracao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-contribuicao-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-experiencia-anterior-na-cena-citada-na-valoracao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-experiencia-previa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-propriedade-do-estimulo-citada-na-valoracao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa-modulada-por-propriedades-do-estimulo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-acompanhamento-visual-intencional-de-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d110",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-escuta-deliberada-de-fonte-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d115",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-mensagem-falada-em-situacao-descrita",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d330",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-papel-de-operacao-de-transporte-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d475",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-lavagem-de-maos-descrita-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d510",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-vestir-peca-externa-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d540",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs99-ajuste-de-papel-ou-regra-da-troca-descrito",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d720",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    }
+  ],
+  "sources": []
+}

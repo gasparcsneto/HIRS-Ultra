@@ -1,0 +1,4 @@
+id	kind	label	definition	parent	source	overlaps	operationalization	class	version
+rdoc-acao-motora-iniciacao	faceta	Iniciação da ação motora (RDoC)	Processos relacionados ao início do plano de ação já selecionado, incluindo a temporização do começo do movimento.	rdoc-acao-motora	nimh-rdoc-definitions	-	-	faceta	1
+rdoc-acao-motora-inibicao-termino	faceta	Inibição e término da ação motora (RDoC)	Processos relacionados a suprimir planos motores antes ou durante uma ação e a reconhecer quando ela foi concluída.	rdoc-acao-motora	nimh-rdoc-definitions	rdoc-inibicao-resposta	-	faceta	1
+rdoc-padroes-motores-inatos	construto	Padrões motores inatos (RDoC)	Planos de ação não aprendidos que podem ser desencadeados por estímulos internos ou externos.	macro-37	nimh-rdoc-definitions	-	-	indeterminado	1

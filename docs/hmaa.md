@@ -1,5 +1,11 @@
 # Avaliações modulares do HIRS Ultra
 
+A visão geral abre a investigação no plano e mostra o tempo e o esforço
+previstos da próxima atividade elegível. As razões vêm da mesma seleção
+que alimenta o plano, incluindo lacuna de registro, condições de
+reutilização, finalidade e orçamento quando aplicáveis. O ganho de
+informação individual permanece indeterminado.
+
 O HMAA 1.2 organiza a investigação individual em profundidades cumulativas.
 Quem participa pode ajustar separadamente profundidade, áreas cobertas,
 métodos, tempo e temporalidade. O perfil muda a profundidade padrão.
@@ -123,8 +129,10 @@ Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
 As características com vínculos nos relatórios abrem seu dossiê
-no Atlas. Os relatórios mostram separadamente progresso,
-cobertura descritiva e proveniência. A confiabilidade e validade
+no Atlas. Os links do relatório para o Atlas e o Histórico oferecem
+retorno à mesma área com foco no título. A área consultada pode ser
+diferente do foco de planejamento salvo. Os relatórios mostram
+separadamente progresso, cobertura descritiva e proveniência. A confiabilidade e validade
 de escores dependem de revisão científica e dos dados apropriados.
 O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
 informação apenas quando há parâmetros conhecidos.
@@ -368,3 +376,292 @@ de verificação externa para comparações temporais.
 ## Preparação pela biblioteca e progresso
 
 O HMAA 1.9.0 aceita uma atividade original preferida no recorte do plano. A priorização ocorre depois das verificações vigentes e antes da seleção sob orçamento. Escolher a ficha na biblioteca prepara o foco, que só passa a valer após salvar a configuração. As conclusões da visão geral são contadas sob o consentimento atual, separadamente da cobertura por vínculos e da duração declarada. [Jornada e auditoria](auditoria-previa-alpha.md)
+
+Na revisão 1.10.0, o nível Advanced ganhou um roteiro de comparação de
+estratégias em dois cenários com o mesmo trecho e propósitos distintos,
+referenciado a Schraw e Moshman (1995). O nível Standard ganhou um roteiro
+de registro de demandas concorrentes no estudo, referenciado a Flake (2012).
+O primeiro preserva as justificativas e as condições declaradas de escolha.
+O segundo mantém separados a previsão, o relato situado e o esforço atribuído.
+Os dois usam consentimentos próprios e remetem aos indicadores vigentes do
+Atlas. O uso é descritivo e nenhuma tarefa produz escore psicométrico.
+
+O HMAA 1.11.0 inclui no nível Advanced um roteiro de aprofundamento
+após o primeiro contato com um tema, com referência à classificação VIA
+de 2004. A atividade registra data ou ordem aproximada, oportunidade
+concreta, ação posterior, recusa e motivo declarado. Ela tem consentimento
+próprio e separa ação voluntária, exigida, mista e incerta. O relato descreve
+uma ocasião e não sustenta escores ou características estáveis.
+
+O HMAA 1.12.0 inclui no nível Advanced uma comparação de dois casos
+fictícios equivalentes com fonte VIA (2004). A ordem, o critério, as
+escolhas e a comparabilidade percebida ficam explícitos. No nível
+Standard, uma atividade com referência a Averill (1999) registra a
+novidade emocional declarada, a referência pessoal e sua eventual
+ausência. Intensidade e aprendizagem têm observações próprias. Os dois
+roteiros usam consentimento independente e dispensam pontuação psicológica.
+
+A tarefa de integração de regiões visuais do HMAA 1.13.0 usa 16 figuras
+autorais em grades de seis por seis. As regiões aparecem em dois quadros
+de 650 ms, sucessivamente ou juntas, com posição temporal balanceada.
+Cada região fica visível em um único quadro. A resposta abre depois de
+500 ms e tem janela de quatro segundos. A continuidade do material depende do
+alinhamento dos extremos. Dentro de cada condição, uma região isolada
+pode integrar tanto figuras contínuas quanto separadas. A sequência também
+demanda memória breve. As figuras são distintas e a ordem é fixa.
+Quatro alternativas combinam duas variantes de cada região. Uma região
+sozinha deixa duas opções compatíveis. O registro guarda a figura escolhida,
+omissões, confiança, interrupções e tempo
+de software. O vínculo CHC PI rev. 1 usa McGrew (2014).
+
+O HMAA 1.14.0 reúne cinco roteiros guiados em macrodomínios distintos.
+Eles descrevem uma consequência antecipada antes da ação, afeto em uma
+ocasião de apreciação, adiamento de uma divergência, percepção sensorial
+espontânea e interpretação de um indício em jogo fictício. Cada roteiro
+tem consentimento e vínculo próprios. O contexto, a procedência temporal,
+a ausência de informação e a recusa são registráveis sem atribuir escores.
+
+O HMAA 1.15.0 inclui quatro roteiros de transições de vida, imaginação,
+experiência estética e humor. Eles descrevem a valência de um aspecto
+com datas próprias, alternativas sob regras fixas, interpretação
+ancorada em um elemento percebido e releitura humorada relatada. Cada
+atividade tem um consentimento e uma ligação próprios com o Atlas.
+As transições conservam sua classificação como contexto.
+
+O HMAA 1.16.0 inclui cinco roteiros de autorreflexão sobre emoções
+epistêmicas, cada um com consentimento, registro e vínculo próprios.
+Surpresa, confusão e frustração diante de impasse estão no nível Advanced.
+Curiosidade antes da resposta e deleite pelo esclarecimento percebido estão
+no Standard. Os roteiros separam expectativa prévia, contradição percebida,
+tentativa de esclarecimento e reação relatada conforme a janela aplicável.
+Preserve indicação de origem comum quando vários registros vierem da mesma
+ocasião. As atividades descrevem relatos situados e preservam a possibilidade
+de recusa, omissão e exclusão. [Pekrun (2024)](https://doi.org/10.1007/s10648-024-09909-7)
+
+O HMAA 1.17.0 oferece seis roteiros com vínculos distintos. Em Advanced,
+o planejamento cognitivo é registrado antes da tarefa e a avaliação do
+produto e do processo depois dela. Um cenário fictício registra a impressão
+sobre como uma fonte comunicou uma correção. Em Standard, os roteiros
+situam a reciprocidade percebida, observam a resposta própria a divergência
+e registram a disposição de contribuir ligada à pertença a um grupo.
+A procedência permanece comum quando dois registros vêm da mesma ocasião.
+O participante pode indicar ausência, incerteza ou recusa em cada roteiro.
+
+O HMAA 1.18.0 acrescenta um experimento de atribuição de fonte. A série
+autoral apresenta dois itens marcados com fontes fictícias distintas e
+reexibe um deles sem a marca. As 16 tentativas cruzam fonte, posição
+de exposição e material, com duas ocorrências por célula em posições
+com média 8,5. O servidor confere a fonte a partir da exposição
+catalogada. Os materiais também balanceiam o comprimento e a última
+letra das palavras, assim como a posição dos glifos e suas repetições.
+Respostas, erros, omissões e confiança opcional integram
+um registro cifrado vinculado à edição. As marcas temporais descrevem
+eventos do navegador. O roteiro guiado de recordação espontânea mantém
+seu próprio vínculo no Atlas. [Johnson, Hashtroudi e Lindsay (1993)](https://doi.org/10.1037/0033-2909.114.1.3)
+
+O HMAA 1.19.0 inclui uma atividade Advanced de busca de contorno. A
+referência fica visível à mesma escala e orientação da malha. A pessoa
+indica se os cinco segmentos aparecem juntos em alguma posição. As 16
+malhas autorais cruzam presença, densidade de 18 ou 24 segmentos e dois
+contornos. Cada condição ocorre em duas posições de média 8,5. O servidor
+enumera as translações e o teste do catálogo verifica a ausência de
+quase-alvo adicional em malhas positivas e um único quase-alvo de quatro
+segmentos em cada negativa. Respostas, erros, omissões, confiança opcional
+e marcas do navegador compõem o registro descritivo cifrado. A ordem é
+fixa e visão, estratégia, tamanho da tela e familiaridade podem afetar o
+desempenho. A atividade não estima capacidade visual geral nem latência
+física. [McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.20.0 oferece oito roteiros de reflexão sobre motivos de escolha.
+No Essential, eles tratam de incômodo previsto, regra explícita,
+prazer sensorial antecipado e razão ambiental. No Standard, tratam de
+explicação própria, compromisso assumido, bem-estar de alguém próximo
+e continuidade de uma prática aprendida. Cada roteiro distingue
+anotação anterior, menção na resposta inicial e resposta à pergunta
+focal. A interface mostra as perguntas desde o início. A distinção
+temporal é declarada pelo participante, que pode indicá-la como
+indeterminada. As instruções pedem que motivo, escolha e desfecho sejam
+distinguidos no texto e que a origem comum seja explicitada quando
+pertinente. Cada etapa aceita respostas como “sem informação”, “não se
+aplica” ou “prefiro não responder”. Os relatos descrevem escolhas
+situadas e cenários fictícios. [Schwartz et al. (2012)](https://doi.org/10.1037/a0029393)
+
+Os relatórios Deep e Ultra exibem o contexto de cada vínculo autorizado.
+Quando a atividade tem roteiro registrado, mostram também a edição da
+atividade e a versão do roteiro gravadas no momento do registro. A
+cronologia do Atlas apresenta os mesmos metadados. Para anotações
+manuais, fontes digitais e outros registros sem roteiro gravado,
+aparece a indicação de que as edições do protocolo estão indisponíveis.
+Comparações longitudinais continuam sujeitas à adequação do método, da
+janela, do contexto e das edições.
+
+O HMAA 1.21.0 acrescenta nove roteiros originais entre Essential e
+Advanced. Eles distinguem avaliação da ação, aprovação esperada e
+pressão percebida. Outras atividades registram meta assumida, passo
+planejado, execução em uma janela posterior, motivo para parar uma
+busca, escolha de verificação e papel da espera anunciada. As perguntas
+ficam visíveis na mesma tela. O participante declara se a informação
+foi registrada antes, durante, reconstruída depois ou imaginada, e
+identifica origem comum quando pertinente. Cenários fictícios,
+recordações e ações relatadas mantêm suas procedências. [Ajzen (1991)](https://doi.org/10.1016/0749-5978%2891%2990020-T) · [Gollwitzer (1999)](https://doi.org/10.1037/0003-066X.54.7.493) · [Little (1983)](https://doi.org/10.1177/0013916583153002) · [Simon (1955)](https://doi.org/10.2307/1884852) · [Kunda (1990)](https://doi.org/10.1037/0033-2909.108.3.480) · [RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+O HMAA 1.22.0 acrescenta em Advanced a atividade de transformação de
+grades. O participante julga o resultado de giro e espelho na ordem
+indicada. As duas grades permanecem visíveis na mesma escala, sem quadros
+intermediários. As 16 tentativas cruzam ordem, presença do resultado
+correto e densidade. A proposta incorreta corresponde à ordem invertida.
+O servidor deriva a resposta por geometria e separa erro e omissão. A
+conferência inclui margens por posição e distância aos resultados de
+aplicar cada operação isoladamente. As escolhas descrevem o material
+e a execução. A atividade admite estratégias diferentes e o tempo é
+registrado pelo navegador. [McGrew (2014), p. 36](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+No acompanhamento longitudinal de roteiros descritivos originais, o
+HMAA usa como âncora ou retorno um registro ativo da mesma atividade,
+da edição vigente e da mesma versão de roteiro gravada. Mantém filtros
+de revisão, consentimento, contexto e cadência. Registros avulsos, de outra
+atividade ou de edição anterior permanecem no histórico. Na ausência de
+uma âncora compatível, uma execução atual pode iniciar nova linha de base.
+Com uma âncora vigente, a pessoa pode colher um novo registro após o
+intervalo, quando houver condição de comparar datas e contexto. Esse
+critério se limita à compatibilidade operacional de uma série descritiva.
+
+O HMAA 1.23.0 acrescenta oito roteiros descritivos em Essential, Standard
+e Advanced. Três situam uma pergunta explicativa, a releitura de um
+trecho e a conferência de um resumo com sua referência. Três distinguem
+interesse pela tarefa criativa, uso de um recurso do domínio e
+disponibilidade de uma oportunidade de exploração. Os dois roteiros de
+estudo restantes separam esforço percebido e experiência avaliada como
+custo. Cada roteiro guarda sua atividade, edição, consentimento e
+indicador. As perguntas aparecem juntas e a ordem da anotação é
+declarada. O participante pode registrar ausência, informação
+indisponível ou recusa em uma resposta. Os registros podem compartilhar
+uma origem e descrevem episódios, recursos e percepções situados.
+[Dunlosky et al. (2013)](https://doi.org/10.1177/1529100612453266) · [Amabile (2012)](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf) · [Flake (2012)](https://commons.lib.jmu.edu/master201019/208/)
+
+O HMAA 1.24.0 acrescenta em Advanced o rastreamento de trajetos em
+16 malhas autorais de quatro linhas. Um pequeno intervalo no traço
+indica a passagem inferior. As opções A e B ficam na mesma malha que o
+marcador de início. O desenho cruza direção, faixa inicial e final
+correto. O servidor acompanha as trocas de faixa registradas para
+conferir a chave. A análise geométrica confere equilíbrio por posição,
+ordem, cruzamentos da linha consultada e passagens superiores. O relato
+descreve as escolhas naquela apresentação e utiliza tempos do aplicativo.
+Visão, estratégia e condições de apresentação podem influenciar a tarefa.
+[McGrew (2014), p. 37](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.25.0 acrescenta 12 roteiros descritivos de Essential a Advanced.
+Eles situam julgamentos sobre equipes fictícias, afabilidade, semelhanças
+percebidas, satisfação de pertencer, autodescrições e reexame de um
+compromisso. Outros registram ajuste de rotina, imagem desejada,
+associações escritas, uma observação que poderia distinguir duas
+explicações, conferência de um aviso próprio e novidade como motivo
+declarado. As perguntas do roteiro aparecem juntas. Ordem, duração
+quando aplicável e origem são declaradas. No roteiro de associações,
+o relógio é da pessoa. A observação proposta para o papel em movimento
+fica no cenário imaginado. Cada atividade usa consentimento e edição
+próprios e preserva ausência ou recusa declarada.
+
+O HMAA 1.26.0 acrescenta em Advanced 16 casos autorais de
+comparação de proporções. As opções equilibram lado correto,
+magnitude, proximidade dos números brutos e direção da taxa
+distratora. O servidor confere a igualdade com produtos inteiros.
+A interface confirma a escolha antes de oferecer confiança e um
+registro opcional do procedimento. O relatório separa omissão,
+escolha incorreta, comparação bruta declarada, discrepância nos
+produtos anotados e procedimento indeterminado. Uma interrupção
+após a escolha preserva a resposta e registra a interrupção.
+O tempo cobre a escolha na interface. Leitura, escolarização,
+estratégia e a própria pergunta sobre procedimento podem influir.
+[McGrew (2014)](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+O HMAA 1.27.0 acrescenta cinco roteiros sobre interesse situacional.
+Dois situam o surgimento do interesse pelo conteúdo e sua
+continuidade dentro do mesmo contato. Três registram opção
+disponível e escolha feita, oportunidade de manuseio e ação, e
+ligação percebida com uma experiência anterior. A pessoa indica a
+origem e a janela do relato. A disponibilidade e o uso podem
+coexistir com falta de interesse. Cada roteiro aceita recusa ou
+ausência e preserva seu consentimento e sua edição.
+[Renninger, Bachrach e Hidi (2019)](https://doi.org/10.1016/j.lcsi.2018.11.007)
+
+O HMAA 1.28.0 inclui 18 casos autorais de informação disponível
+para uma personagem. Cada conjunto preserva o mesmo aviso inicial
+e o mesmo local atualizado nas três condições. O caso informa
+se a personagem leu a atualização, recebeu apenas a informação
+anterior ou teve acesso indeterminado. A ordem das três opções
+varia em cada condição. A chave no servidor expressa apenas
+compatibilidade com as premissas da cena.
+
+As contagens por condição registram respostas compatíveis,
+outras escolhas, informação insuficiente, recusa voluntária e
+omissão após o tempo. Informação insuficiente pode também ser
+uma resposta compatível. Confiança e justificativa categórica
+têm campos próprios e são opcionais. O rascunho mantém a escolha
+quando a justificativa for interrompida. A leitura, a compreensão
+e as condições de exibição influenciam essas observações. A coleta
+segue o consentimento, a exportação e a exclusão do HMAA.
+
+## Classificação de cartões com intenção adiada
+
+O HMAA 1.29.0 oferece uma tarefa original Advanced que complementa o roteiro
+`Distinguir lembrar e executar`. A série usa doze cartões com moldura
+contínua ou tracejada. Há quatro ocasiões com a pista combinada, quatro com
+um distrator de forma próxima e quatro com outros símbolos. Em cada condição,
+cada moldura aparece duas vezes, com posição média 6,5 na série.
+
+A classificação e a marca são registradas separadamente, com a posição e o
+relógio de software. No contrato interno reaproveitado, `signal_present` é a
+chave da classificação da moldura contínua. A condição de pista é derivada do
+símbolo naquela posição no catálogo. A primeira resposta de cada tipo
+permanece registrada até o fim da janela. Pular ou interromper preserva os
+eventos observados e deixa explícito que a oportunidade foi parcial. O Atlas
+liga a execução ao indicador `hirs30-evento-execucao` com a edição e o contexto.
+
+As condições têm a mesma posição média na série. As frequências de transição
+entre condições variam. Pular ou interromper os primeiros cartões altera o
+intervalo efetivo antes da primeira pista. A disponibilidade do botão, as
+reapresentações, a ordem fixa, a atenção à pista e diferenças entre
+dispositivos limitam a interpretação. Uma janela
+sem marca não permite identificar se a pessoa percebeu a pista ou lembrou
+da intenção. As marcas do navegador não medem a apresentação física.
+A fonte fundamenta a noção de intenção adiada. Os cartões, a cronologia
+e a regra de marcação são autorais. [Einstein e McDaniel, 1990](https://doi.org/10.1037/0278-7393.16.4.717)
+
+## Comparação de segmentos com marcas periféricas
+
+O HMAA 1.30.0 inclui seis pares de segmentos, apresentados em quadros
+neutros e com marcas periféricas. Ambos os segmentos de cada quadro usam
+a mesma escala de desenho, contraste, alinhamento e largura de traço.
+O servidor calcula a chave pelos comprimentos inteiros do catálogo.
+O relatório separa respostas substantivas, indeterminações, recusas e
+omissões por tempo, com contagens por condição e vínculo ao Atlas.
+
+As geometrias se repetem entre as condições. A posição média dos tipos
+de relação e a ordem das opções foram equilibradas no desenho. Ordem
+fixa, hábito, visão e dispositivo podem influenciar o julgamento.
+Nenhum efeito de enquadramento foi estabelecido empiricamente. O
+relógio registra eventos de software. A fonte fundamenta o tema do
+julgamento visual. Os quadros são originais do HIRS.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+## Reordenação de posições
+
+O HMAA 1.31.0 utiliza a grade espacial existente e apresenta três
+posições por tentativa. Após a exibição e um intervalo em branco,
+a regra solicita a ordem direta ou inversa. As doze sequências
+autorais equilibram o uso das células por regra. A chave é
+derivada da sequência e da regra catalogadas.
+
+O relatório separa posições exatas, elementos vistos fora da posição,
+seleções fora do conjunto e omissões nas oportunidades completas.
+Uma recusa ou interrupção preserva a seleção parcial sem imputar
+erros às posições sem oportunidade. A regra pode ficar sem exposição.
+A seleção e a janela observadas ficam no rascunho cifrado.
+
+Ordem fixa, prática, familiaridade com a grade, leitura da regra,
+estratégias de lembrança e o dispositivo podem influenciar os registros.
+As contagens descrevem esta tarefa. O relógio do navegador registra
+eventos de software. A fonte fundamenta a distinção entre reproduzir
+uma sequência e aplicar uma regra a ela.
+[McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)

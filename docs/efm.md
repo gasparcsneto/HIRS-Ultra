@@ -135,3 +135,19 @@ um registro. A resposta 405 expôs o erro do teste. A versão
 corrigida usa a rota própria de exclusão do vínculo e exige que
 a conclusão fique indisponível para reutilização. A aplicação
 continua rejeitando o uso de um indicador diferente no recibo.
+
+## Inicialização concorrente do SQLCipher
+
+No PR #33, o preflight local interrompeu a publicação quando dois
+testes de migração abriram bancos cifrados em paralelo sob `umask 0077`.
+O SQLCipher rejeitou a aplicação da chave antes de concluir sua
+inicialização adicional. Oito repetições isoladas da dupla de testes
+passaram antes da correção. A ordem de inicialização na dependência
+permite que a segunda conexão chegue antes da conclusão da primeira.
+
+A abertura e a aplicação da chave passam pela mesma exclusão mútua no
+servidor, na inspeção de backups e nas fixtures de migração. O teste
+`concurrent_keyed_store_startup` sincroniza o início de oito aberturas
+em diretórios privados distintos e exige um cabeçalho cifrado em cada
+banco. A matriz de permissões continua exercitando as migrações em
+processos novos sob `0000`, `0022` e `0077`.

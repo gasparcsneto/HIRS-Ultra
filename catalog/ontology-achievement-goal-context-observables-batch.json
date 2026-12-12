@@ -1,0 +1,414 @@
+{
+  "base_release": "0.100.0",
+  "release": "0.101.0",
+  "nodes": [
+    {
+      "id": "hirs101-requisito-explicito-de-tarefa-autoral",
+      "kind": "indicador",
+      "label": "Requisito explícito de uma tarefa fictícia",
+      "definition": "Registro do requisito de conclusão explicitado numa instrução autoral e da operação necessária para atendê-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Leitura de instrução autoral antes de iniciar: identificar requisito explícito de conclusão e recurso ou operação requerida. Uma tarefa fictícia com instrução e critério determinados, sem realização ou aferição de capacidade. Antes da tarefa fictícia, uma instrução delimitada. Distinguir requisitos do texto e avaliação da pessoa. Rótulo difícil sem requisito, familiaridade ou desempenho já obtido; não inferir habilidade ou intensidade percebida. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-importancia-expressa-em-mensagem-de-realizacao",
+      "kind": "indicador",
+      "label": "Importância expressa em mensagem sobre a realização",
+      "definition": "Presença de mensagem verbal explícita que atribui importância à realização delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Identificar comunicação explícita de que uma realização importa em texto ficcional autoral. Cena autoral de instrução, com fonte genérica da mensagem e tarefa em campos separados. Antes ou durante a tarefa da vinheta; marcar ocasião e alvo da mensagem. A mensagem é a unidade, sem ratificar sua avaliação. Incentivo genérico, expressão afetiva sem enunciado e avaliação própria do destinatário não satisfazem o critério. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-entusiasmo-descrito-no-ato-de-ensinar",
+      "kind": "indicador",
+      "label": "Manifestação descrita de entusiasmo durante a instrução",
+      "definition": "Ocorrência narrada de uma manifestação de entusiasmo vinculada ao ato de ensinar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Marcar comportamento de entusiasmo explicitamente narrado/mostrado no material autoral e vinculado ao momento de instrução. Vinheta autoral com descrição da conduta durante a instrução, sem áudio ou observação real. Durante a instrução fictícia. Guardar a manifestação descrita e a situação, sem classificar o estado interno. Termo avaliativo ou exclamação isolada sem contexto não demonstra a manifestação, nem se atribui estado interno a docente/aluno. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-patamar-comunicado-antes-da-tarefa",
+      "kind": "indicador",
+      "label": "Patamar de realização comunicado por outra pessoa",
+      "definition": "Identificação da expectativa externa explicitada para uma tarefa e de seu patamar referido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Recuperar a expectativa externa e o patamar específico de êxito explicitado na vinheta. Vinheta autoral com expectativas e resultados futuros delimitados, sem pressão imposta à pessoa. Comunicação anterior ao desfecho da tarefa fictícia. Separar mensagem externa e previsão de êxito do participante. Acreditar ser capaz, perceber pressão genérica ou desejar aprovação não estabelece patamar comunicado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-regra-de-exito-por-comparacao-entre-desempenhos",
+      "kind": "indicador",
+      "label": "Regra de êxito por comparação entre desempenhos",
+      "definition": "Registro de condição de êxito que depende da comparação ou exclusividade entre desempenhos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Extrair de uma regra autoral o critério de comparação ou exclusividade entre desempenhos. Regra de cenário autoral e neutro, com papéis fictícios, sem comparar participantes reais. Regra divulgada antes da tarefa fictícia. O arranjo situacional pode coexistir com elementos cooperativos. Meta pessoal de vencer ou desempenhos exibidos lado a lado não configuram critério de êxito competitivo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-criterio-comum-de-exito-por-contribuicoes",
+      "kind": "indicador",
+      "label": "Critério compartilhado de êxito por contribuições",
+      "definition": "Registro de critério de êxito comum definido pela combinação das contribuições em uma situação descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Extrair de outra regra autoral a condição de êxito que depende de contribuições compartilhadas. Regra autoral com contribuições e resultado ficcionais, sem avaliar cooperação individual. Regra divulgada antes da tarefa fictícia. Separar regra de êxito e execução de contribuições. Copresença, esforço simultâneo e mera possibilidade de conversar não constituem critério comum. Os dois tipos de regra podem coexistir. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-mensagem-factual-sobre-desempenho-ocorrido",
+      "kind": "indicador",
+      "label": "Mensagem factual sobre desempenho ocorrido",
+      "definition": "Registro de mensagem que traz informação sobre desempenho já ocorrido na tarefa delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Identificar mensagem factual pós-tarefa que se refere ao desempenho concreto já alcançado no episódio fictício. Episódio fictício com tarefa, desfecho e mensagem em etapas próprias, sem resultado pessoal. Após o término da tarefa fictícia, mesmo episódio. Reconhecimento e informação podem coexistir na mesma mensagem. Reconhecimento sem informação de desempenho, autoavaliação e incentivo geral ficam fora. Uma mensagem pode conter informação e elogio. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-regra-de-consequencia-externa-por-resultado",
+      "kind": "indicador",
+      "label": "Regra de consequência externa vinculada ao resultado",
+      "definition": "Identificação de consequência externa expressamente ligada a um resultado em uma regra anterior à tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Extrair de regra autoral uma consequência externa explicitamente condicionada ao resultado. Vinheta com consequência simbólica neutra, sem aplicação, perda ou valor material. Antes que se saiba o resultado, mesma tarefa fictícia. Anotar condição expressa sem presumir importância ou recebimento. Consequência apenas desejada ou mencionada sem vínculo ao resultado não conta. Separar regra, avaliação e recebimento. Usar exemplo neutro não monetário. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-composicao-ficticia-de-grupo-com-criterio-comum",
+      "kind": "indicador",
+      "label": "Composição fictícia de grupo por critério comum de desempenho",
+      "definition": "Registro de categoria agregada de desempenho do grupo sob o mesmo critério explicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Classificar característica explicitada em agregados fictícios, com grupo de referência e critério de desempenho comum pré-definido. Material autoral e inteiramente inventado, com agregados e sem lista de indivíduos. Ao apresentar grupo e desempenho de referência no material autoral. A descrição do grupo sozinha não informa como alguém se comparou. Sem grupo ou critério comum: indeterminado. Proibidas tabelas individuais reais, inferência de comparação pessoal ou efeito psicológico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-limites-de-disponibilidade-de-oportunidade",
+      "kind": "indicador",
+      "label": "Limites descritos de disponibilidade de uma oportunidade",
+      "definition": "Início e fim descritos da janela em que uma ação voltada à meta é possível, com critério de brevidade local.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Extrair dois limites de disponibilidade da ação na cronologia autoral; registrar duração e critério local de brevidade definido no cenário. Cronologia inventada sem urgência real, tempo de reação ou observação pessoal. Do primeiro instante disponível ao término da oportunidade, não o tempo de reação. O critério de janela breve é restrito ao cenário. Se faltar um limite, duração indeterminada. Pressa percebida ou detectar o sinal não equivale a janela curta. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-oportunidade-confirmada-apresentada-por-pistas",
+      "kind": "indicador",
+      "label": "Oportunidade confirmada apresentada indiretamente",
+      "definition": "Registro de oportunidade confirmada cuja forma de apresentação exige recuperar informação de pistas em vez de enunciado direto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Em vinheta autoral com oportunidade confirmada, contrastar opção apresentada como explícita com opção só recuperável de pistas; justificar pela forma de apresentação. Duas vinhetas equivalentes com oportunidade confirmada, variando a apresentação, sem cronômetro. Material completo da mesma ocasião fictícia, sem cronômetro. Classificar a apresentação, sem medir percepção, capacidade ou atenção. Sem confirmação da oportunidade, pista ambígua ou mera falta de atenção: indeterminação. Usar como atributo da apresentação, não de capacidade da pessoa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-retirada-relatada-de-concorrente-antes-do-inicio",
+      "kind": "indicador",
+      "label": "Retirada relatada de concorrente antes do início",
+      "definition": "Registro voluntário de ajuste já ocorrido que retira influência concorrente antes de iniciar a atividade referida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Com consentimento para relato, registrar um ajuste já efetuado, a influência concorrente identificada e o marco de início posterior. Relato episódico facultativo de situação neutra, sem reunir detalhes identificáveis ou induzir mudanças. Uma preparação situada; posição relativa ao início declarada, nunca auditada por terceiros. A sequência é declarada e permanece distinta de uma intenção. Plano sem execução, remoção após início e mudança sem concorrente caracterizado não estabelecem remoção prévia. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-meio-proposto-para-preservar-duas-metas",
+      "kind": "indicador",
+      "label": "Meio proposto para preservar duas metas em conflito",
+      "definition": "Identificação de um mesmo meio proposto para atender duas metas explicitamente concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Identificar duas metas inicialmente concorrentes e justificar como um mesmo meio proposto preserva ambas em uma vinheta. Vinheta autoral neutra com duas metas e seu conflito descritos, sem avaliar sucesso real. Plano/mudança especificada antes de conhecer desfecho. O pareamento declara a finalidade do meio e não sua eficácia. Alternar meios, escolher apenas uma das metas ou citar meio único sem atender ambas não satisfaz a unidade. Não medir eficácia. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-ensaio-relatado-do-par-ocasiao-resposta",
+      "kind": "indicador",
+      "label": "Ensaio relatado do par ocasião–resposta",
+      "definition": "Relato de repassar mentalmente o vínculo específico entre situação futura e resposta escolhida antes de encontrar a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Relato voluntário e opcional de ter repassado antecipadamente o par ocasião–resposta, com indicação de anterioridade suficiente. Relato voluntário de episódio neutro, mantendo o vínculo em categoria e sem recuperar conteúdo pessoal. Um episódio de preparação anterior ao encontro com a situação. A ocorrência declarada é distinta do fortalecimento do vínculo. Enunciar um plano, ensaiar só a ação ou recordar após encontrar a situação não são ensaio antecipado do par. Sem inferir associação fortalecida ou automatismo. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs101-via-alternativa-descrita-apos-falha",
+      "kind": "indicador",
+      "label": "Via alternativa descrita após falha com a meta preservada",
+      "definition": "Presença de uma meta preservada, falha documentada de uma via e adoção de outra via na mesma sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Extrair, de sequência fictícia autoral, a meta inicial, a falha documentada de uma via e a adoção de outra via para a mesma meta. Vinheta autoral sem pedir relato de fracasso real, com três marcos explicitados no material. Cotejo antes e depois da falha, sem elicitar fracasso vivido. Separar mudança do meio de mudança de objetivo. Mudança só de opinião, revisão após informação genérica, via reeditada e mudança de objetivo ficam fora. Extrair só quando os três marcos estiverem presentes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs101-requisito-explicito-de-tarefa-autoral",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-demanda-da-tarefa-de-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-importancia-expressa-em-mensagem-de-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-importancia-da-realizacao-comunicada-diretamente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-entusiasmo-descrito-no-ato-de-ensinar",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-entusiasmo-demonstrado-durante-a-instrucao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-patamar-comunicado-antes-da-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-patamar-de-realizacao-esperado-por-outrem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-regra-de-exito-por-comparacao-entre-desempenhos",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-estrutura-competitiva-de-metas-de-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-criterio-comum-de-exito-por-contribuicoes",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-estrutura-cooperativa-de-metas-de-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-mensagem-factual-sobre-desempenho-ocorrido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-retorno-sobre-o-desempenho-alcancado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-regra-de-consequencia-externa-por-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-consequencia-externa-vinculada-ao-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-composicao-ficticia-de-grupo-com-criterio-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-composicao-de-desempenho-do-grupo-de-referencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-limites-de-disponibilidade-de-oportunidade",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-duracao-curta-de-oportunidade-de-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-oportunidade-confirmada-apresentada-por-pistas",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-baixa-evidencia-da-oportunidade-disponivel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-retirada-relatada-de-concorrente-antes-do-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-remocao-contextual-de-concorrente-ante-a-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-meio-proposto-para-preservar-duas-metas",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-combinacao-de-meio-para-metas-em-conflito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-ensaio-relatado-do-par-ocasiao-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-ensaio-antecipado-do-vinculo-entre-ocasiao-e-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs101-via-alternativa-descrita-apos-falha",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    }
+  ],
+  "sources": []
+}

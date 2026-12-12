@@ -9,17 +9,38 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
 } from 'lucide-react'
-import { api, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
+import { api, latestOntologyNodes, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
 import { PersonalResearch } from './personal'
 import { DigitalSources } from './digital'
-import { DchimComparison } from './dchim'
 import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
 import { OwnerAccess } from './access'
 import './style.css'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+function ModelsRoute() {
+  const [loaded, setLoaded] = useState<{ comparison: typeof import('./dchim')['DchimComparison'] } | 'failed'>()
+
+  useEffect(() => {
+    let mounted = true
+    void import('./dchim').then(
+      ({ DchimComparison }) => { if (mounted) setLoaded({ comparison: DchimComparison }) },
+      () => { if (mounted) setLoaded('failed') },
+    )
+    return () => { mounted = false }
+  }, [])
+
+  if (!loaded) return <p role="status">Carregando a comparação de modelos…</p>
+  if (loaded === 'failed') return <>
+    <p role="alert">Não foi possível carregar a comparação de modelos.</p>
+    <button type="button" className="button secondary" onClick={() => location.reload()}>Recarregar página</button>
+  </>
+
+  const Comparison = loaded.comparison
+  return <Comparison />
+}
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -115,7 +136,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
                 <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
               </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
-              {page === 'modelos' && <DchimComparison />}
+              {page === 'modelos' && <ModelsRoute />}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}
@@ -320,6 +341,7 @@ function Registry({ foundation }: { foundation: Foundation }) {
 function Atlas({ foundation }: { foundation: Foundation }) {
   const [query, setQuery] = useState('')
   const [coverageScope, setCoverageScope] = useState('')
+  const [catalogOpen, setCatalogOpen] = useState(false)
   const [atlasHash, setAtlasHash] = useState(() => location.hash)
   useEffect(() => {
     const refresh = () => setAtlasHash(location.hash)
@@ -327,7 +349,9 @@ function Atlas({ foundation }: { foundation: Foundation }) {
     return () => window.removeEventListener('hashchange', refresh)
   }, [])
   const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
-  const macros = foundation.ontology.nodes.filter(({ kind }) => kind === 'macrodominio')
+  const currentNodes = [...latestOntologyNodes(foundation.ontology.nodes).values()]
+    .filter(({ status }) => status !== 'descontinuado')
+  const macros = currentNodes.filter(({ kind }) => kind === 'macrodominio')
   const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
@@ -346,11 +370,11 @@ function Atlas({ foundation }: { foundation: Foundation }) {
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
       <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
-      <details className="card panel">
+      <details className="card panel" onToggle={(event) => setCatalogOpen(event.currentTarget.open)}>
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
-        <ul>{foundation.ontology.nodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
+        {catalogOpen && <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
           <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
-        )}</ul>
+        )}</ul>}
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>

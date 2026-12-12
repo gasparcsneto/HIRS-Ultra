@@ -11,11 +11,71 @@ O Atlas 0.19.0 oferece seis perspectivas. Elas são opções de navegação inde
 | Comportamental | Registros descritivos, experimentos originais e resultados externos com proveniência declarada |
 | Contextual | Observações agrupadas pelo contexto declarado, com categoria para contexto indisponível |
 | Temporal | Sequência observada, método, contexto e janela operacional |
-| Integrativa | Concordâncias declaradas entre fontes distintas, discordâncias, lacunas, proveniência e planejamento |
+| Integrativa | Concordâncias declaradas entre registros distintos, discordâncias, lacunas, proveniência e planejamento |
 
-As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos duas fontes distintas ligadas ao mesmo nó e à mesma revisão. A interface mantém a contagem de métodos independente da contagem de fontes. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
+As perspectivas usam o mesmo dossiê local que alimenta o grafo. Os resumos consideram o consentimento vigente e a revisão atual da característica ou de indicador diretamente associado. O histórico anterior continua no dossiê. A concordância declarada exige ao menos dois registros distintos ligados ao mesmo nó e à mesma revisão. A interface mostra separadamente a contagem de métodos. Vínculos pertinentes, contrários e inconclusivos permanecem visíveis. A ausência de registro descreve a cobertura da investigação.
+
+A contagem de cobertura local e o filtro de lacunas usam os mesmos
+elementos elegíveis na edição do catálogo exibida. Um vínculo só cobre
+um elemento nessa contagem quando a API indica revisão ativa e a revisão
+coincide com a que o Atlas apresenta. As linhas de revisões anteriores
+ou de elementos retirados continuam na consulta histórica.
+
+A lista completa de elementos candidatos é montada quando seu painel
+é aberto. A busca do próprio Atlas por característica ou identificador
+continua disponível com o painel fechado. Abra a lista para usar nela
+a busca de texto do navegador.
+
+Os links de cobertura, proveniência e temporalidade do relatório HMAA abrem
+o dossiê correspondente no Atlas. Nos níveis Deep e Ultra, a seção de
+temporalidade também oferece a cronologia dos nós com vínculos. O retorno
+foca o título do relatório e recupera sua área, inclusive após recarga e
+quando a área difere do foco de planejamento salvo. O Atlas apresenta os
+metadados das evidências e a narrativa permanece no Histórico autorizado.
+Um dossiê de macrodomínio segue o recorte do Atlas e pode ficar sem
+observações quando o relatório inclui evidência em nós descendentes.
+
+A cronologia mostra data, revisão, método, contexto e tipo de resultado. Os
+filtros selecionam metadados dos vínculos fornecidos pelo HIIE. A contagem
+indica vínculos exibidos e mantém visíveis as diferenças de método e contexto
+quando os filtros estão abertos. A comparação longitudinal segue os critérios
+vigentes do HMAA para consentimento, protocolo, revisão, contexto e intervalo.
+[Acompanhamento longitudinal](hmaa.md)
 
 A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
+
+## Margem da jornada Deep em WebKit
+
+Na revisão `4b097d9`, quatro execuções locais sintéticas repetiram a
+jornada Deep no WebKit em ordem sem trace, com trace, com trace, sem
+trace. O limite permaneceu em 30 s, com um trabalhador, sem novas
+tentativas automáticas. Três execuções atingiram o limite e a quarta
+terminou em uma asserção da matriz responsiva aos 29,8 s. Nenhuma
+concluiu a jornada neste ensaio. Os registros disponíveis da quarta
+rodada identificam a etapa, sem identificar falha de largura.
+
+Cada trace registrou 14 leituras do snapshot HMAA pelo navegador, com
+medianas de 1.012 e 1.011 ms. O tempo mediano de espera pela resposta
+foi de 1.008 e 1.009 ms. A mesma leitura da fixture durou de 1,76 a
+2,00 s nas quatro rodadas. As leituras podem se sobrepor. Esses tempos
+localizam a investigação no snapshot HMAA e ainda não isolam sua
+operação interna mais custosa.
+
+O HMAA passou a indexar as características por escopo a partir do
+catálogo público em memória. A comparação com a varredura anterior
+confere pertencimento e ordem em todos os escopos. Em oito rodadas
+alternadas com dois perfis sintéticos e bancos cifrados equivalentes,
+os snapshots completos dos 361 escopos coincidiram para cada perfil
+e recorte. A ausência de sessão continuou produzindo HTTP 401 e a
+revogação do consentimento, HTTP 403. A mediana de 24 leituras
+aquecidas por variante caiu de 1.017,08 para 49,19 ms no executor local.
+Os resultados dependem do catálogo e do ambiente desse ensaio.
+
+No pareamento seguinte da jornada Deep em WebKit, a base atingiu o
+prazo em uma rodada e completou a outra em 29,6 s. A revisão concluiu
+as duas rodadas em 8,0 e 8,2 s sob o mesmo limite local de 30 s.
+Esse ganho foi observado em emulação sintética. A CI desta revisão
+segue pendente.
 
 ## Cobertura e curadoria
 
@@ -101,3 +161,25 @@ e um seletor relativo incompleto no teste do painel de alocação. A URL sem
 parâmetro de perspectiva voltou a abrir a integração por padrão. O teste
 do painel passou a localizar o cenário na seção correta, preservando a
 asserção numérica e a matriz responsiva.
+
+## Procedência dos registros na cronologia
+
+A cronologia mostra contexto, revisão do Atlas e as edições de protocolo
+e roteiro guardadas em cada registro autorizado, quando disponíveis.
+O relatório Deep ou Ultra utiliza os mesmos metadados por vínculo. As
+edições vêm do registro cifrado e continuam visíveis mesmo que o catálogo
+passe a outra edição. Registros sem edição de roteiro têm ausência
+explícita. A apresentação exclui os textos associados a esses vínculos e
+as condições de consentimento e exclusão continuam aplicáveis.
+
+Uma convergência declarada conta registros distintos vinculados à mesma
+revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
+A comparabilidade longitudinal e a independência dependem de evidências
+próprias.
+
+No modo longitudinal dos roteiros descritivos originais, o
+planejamento verifica a atividade e as duas edições gravadas antes
+de selecionar uma referência ou um retorno. A cronologia ainda mostra
+as evidências históricas associadas. Cada edição pode ter sua própria
+linha de base. Uma edição compatível é uma condição operacional para a
+comparação, cujos limites incluem a janela, o contexto e o método.

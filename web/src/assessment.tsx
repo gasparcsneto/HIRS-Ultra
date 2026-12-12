@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
-import { atlasHref } from './evidence-integration'
+import {
+  assessmentReportHref, atlasHref, observationContext, observationVersions, type RecordedProtocolVersions,
+} from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
@@ -74,7 +76,10 @@ export type Snapshot = {
     level: number
     observed_nodes: number
     characteristics: { id: string; label: string }[]
-    provenance: { link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string }[]
+    provenance: (RecordedProtocolVersions & {
+      link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string
+      context?: string | null
+    })[]
     follow_up_wait_days: number | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
     reused: { activity: Activity; scope: string; happened_at: string; evidence_id: string | null }[]
@@ -110,7 +115,14 @@ const reasons: Record<string, string> = {
   comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
 }
+export function planningReasons(codes: string[]) {
+  return codes.map((code) => reasons[code]).filter(Boolean)
+}
+
 const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diário', avaliacao_externa: 'Avaliação externa', sessao: 'Sessão concluída' }
+const reportDirections: Record<string, string> = {
+  relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
+}
 export const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
@@ -153,6 +165,7 @@ export function ModularAssessment() {
   const protocolId = route.get('protocolo')
   const prepare = route.get('preparar') === '1'
   const jumpToPlan = route.get('ir') === 'atividade'
+  const jumpToReport = route.get('ir') === 'relatorio'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
   const [editScope, setEditScope] = useState('')
@@ -199,7 +212,8 @@ export function ModularAssessment() {
   const planLoaded = snapshot !== undefined && draft !== undefined
   useEffect(() => {
     if (jumpToPlan && planLoaded) document.getElementById('hmaa-plan')?.focus()
-  }, [jumpToPlan, planLoaded])
+    if (jumpToReport && planLoaded) document.getElementById('hmaa-report')?.focus()
+  }, [jumpToPlan, jumpToReport, planLoaded])
 
   function update(patch: Partial<Settings>) {
     setDraft((current) => current && { ...current, ...patch })
@@ -368,7 +382,7 @@ export function ModularAssessment() {
             <li key={scope + activity.id}>
               <h3>{activity.title}</h3>
               <p>{scope_label} · {planningMethods[activity.method]} · {activity.minutes} min · Esforço {activity.effort}</p>
-              <p>{explanation.map((item) => reasons[item]).filter(Boolean).join(' · ')}</p>
+              <p>{planningReasons(explanation).join(' · ')}</p>
               <div className="actions">
                 <button className="button" disabled={busy} aria-label={`Iniciar ${activity.title} em ${scope_label}`}
                   onClick={() => operate('iniciar', { scope, activity: activity.id })}>Iniciar</button>
@@ -378,7 +392,7 @@ export function ModularAssessment() {
             </li>
           ))}
         </ul>}
-        <p><a href="#planejamento">Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
+        <p><a href={'#planejamento?' + new URLSearchParams({ relatorio: reportScope })}>Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
         <ProtocolLibrary protocolId={protocolId} activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
           chooseScope={(scope) => update({ focus: scope })}
           enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />
@@ -532,19 +546,22 @@ function AssessmentReport({ data }: { data: Snapshot }) {
   const scope = data.scopes.find((entry) => entry.id === report.scope)
   const level = levels.find((entry) => entry.id === report.level)
   return <>
-    <h2 id="hmaa-report">{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
+    <h2 id="hmaa-report" tabIndex={-1}>{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
-      <p><a href={atlasHref(scope.id, 'estrutural')}>Abrir este escopo no Atlas</a>
-        {' · '}<a href={atlasHref(scope.id, 'temporal')}>Consultar a perspectiva temporal</a></p>
+      <p><a href={atlasHref(scope.id, 'estrutural', scope.id)}>Abrir este escopo no Atlas</a>
+        {' · '}<a href={atlasHref(scope.id, 'temporal', scope.id)}>Consultar a perspectiva temporal</a>
+        {' · '}<a href={'#historico?' + new URLSearchParams({ voltar: assessmentReportHref(scope.id) })}>Abrir histórico pessoal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
       <p>{scope.observed_indicators} de {scope.candidate_indicators} indicadores candidatos com vínculo no escopo.</p>
-      <p>O progresso registra atividades. A incerteza psicométrica permanece indeterminada enquanto faltarem medidas validadas.</p>
+      <p>O progresso registra atividades concluídas. Os vínculos indicam registros disponíveis. Hipóteses exigem investigação e a precisão psicométrica permanece indeterminada.</p>
       {report.level >= 2 && <>
         <h3>Cobertura descritiva</h3>
         <p>{report.observed_nodes} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} vínculos de evidência no escopo.</p>
-        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => <li key={node.id}><a href={atlasLink(node.id)}>{node.label}</a></li>)}</ul>}
+        {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => (
+          <li key={node.id}><a href={atlasHref(node.id, 'integrativa', scope.id)}>{node.label}</a></li>
+        ))}</ul>}
         {report.follow_up_wait_days !== null && <p>{report.follow_up_wait_days > 0
           ? `Retorno disponível em ${report.follow_up_wait_days} dia(s) se houver nova observação compatível.`
           : 'A janela de retorno está aberta para uma nova observação comparável.'}</p>}
@@ -552,7 +569,14 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>
         {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
-          <li key={source.link_id}><a href={atlasLink(source.node)}>{source.node}</a> · Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)} · {source.direction}</li>
+          <li key={source.link_id}>
+            <a href={atlasHref(source.node, 'integrativa', scope.id)}>
+              Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
+            </a>
+            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
+            {' · '}{reportDirections[source.direction] ?? source.direction}
+            {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
+          </li>
         ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
           <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)} · janela operacional de {record.activity.reuse_days} dias{record.evidence_id ? ' · observação vinculada' : ''}</li>
@@ -564,6 +588,12 @@ function AssessmentReport({ data }: { data: Snapshot }) {
           ? `${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}`
           : 'Sem período observado.'} · {report.timing.contrary} vínculos contrários · {report.timing.inconclusive} inconclusivos.</p>
         <p>Métodos {report.timing.methods.map((method) => methods[method] ?? method).join(', ') || 'indisponíveis'}. Contextos {report.timing.contexts.join(', ') || 'indisponíveis'}.</p>
+        {report.characteristics.length > 0 && <>
+          <h4>Cronologia por característica</h4>
+          <ul>{report.characteristics.map((node) => <li key={node.id}>
+            <a href={atlasHref(node.id, 'temporal', scope.id)}>Cronologia de {node.label}</a>
+          </li>)}</ul>
+        </>}
       </>}
       {report.level === 5 && <>
         <h3>Elegibilidade e lacunas</h3>

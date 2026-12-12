@@ -2,6 +2,7 @@ import { MultidimensionalLab } from './multidimensional-lab'
 import { PolytomousLab } from './polytomous'
 import { useEffect, useState } from 'react'
 import { api } from './api'
+import { assessmentReportHref } from './evidence-integration'
 
 interface Scenario {
   id: string
@@ -37,6 +38,7 @@ const labels: Record<string, string> = {
 }
 
 export function AdaptivePlanning() {
+  const reportScope = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
   const [report, setReport] = useState<Report>()
   const [choice, setChoice] = useState('preferencia_a')
   const [error, setError] = useState('')
@@ -53,6 +55,7 @@ export function AdaptivePlanning() {
     <div className="heading">
       <h1>Planejamento adaptativo</h1>
       <p>Explore como prioridades e restrições mudam a escolha de atividades em um ensaio sintético do ASIE.</p>
+      {reportScope && <a className="button secondary" href={assessmentReportHref(reportScope)}>Voltar ao relatório da área</a>}
     </div>
     {error && <p role="alert" className="alert">{error}</p>}
     {!report && !error && <p role="status">Carregando ensaio…</p>}
@@ -88,6 +91,7 @@ export function AdaptivePlanning() {
       <section className="history">
         <h2>Atividades do ensaio</h2>
         <p>As estimativas usam dados e parâmetros simulados. O ensaio planeja atividades, sem selecionar itens de testes ou emitir escores.</p>
+        <p><a href="#modelos">Examinar a calibração e os modelos contextuais em séries simuladas</a></p>
         <ul>{report.activities.map((activity) => <li key={activity.id}>
           {labels[activity.id]} · {activity.minutes} min · esforço {activity.effort}
           {!activity.authorized ? ' · Aplicação bloqueada' : !activity.available ? ' · Indisponível' : ' · Elegível na simulação'}

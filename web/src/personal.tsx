@@ -1,9 +1,10 @@
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
+import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
+import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -26,6 +27,9 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
   const [entryId, setEntryId] = useState<string>()
   const activity = protocol.activities.find(({ id }) => id === activityId)
   const returnRoute = new URLSearchParams(location.hash.split('?')[1]).get('voltar') ?? ''
+  const showReturn = notebook?.profile?.active
+    && (returnRoute === '#avaliacoes-modulares' || returnRoute.startsWith('#avaliacoes-modulares?'))
+  const returnToReport = historyOnly && new URLSearchParams(returnRoute.split('?')[1]).get('ir') === 'relatorio'
 
   async function load() {
     setNotebook(await api<Notebook>('/personal'))
@@ -89,8 +93,9 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
       <p>{historyOnly ? 'Consulte sessões, registros descritivos e resultados externos com sua proveniência.' : 'Faça registros voluntários e acompanhe sua investigação neste dispositivo.'}</p>
     </div>
     {error && <p role="alert" className="alert">{error}</p>}
-    {notebook?.profile?.active && (returnRoute === '#avaliacoes-modulares' || returnRoute.startsWith('#avaliacoes-modulares?')) &&
-      <a className="button" href={returnRoute}>Voltar ao meu plano</a>}
+    {showReturn && <a className="button" href={returnRoute}>
+      {returnToReport ? 'Voltar ao relatório da área' : 'Voltar ao meu plano'}
+    </a>}
     {!notebook && busy && <p role="status">Carregando registros…</p>}
     {historyOnly && notebook && !notebook.profile && <p>O histórico aparece após o cadastro local. <a href="#pesquisa-pessoal">Abrir cadastro</a></p>}
     {!historyOnly && notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
@@ -160,7 +165,7 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
       <div className="actions">
         <a className="button secondary" href="#dados-digitais">Importar texto voluntariamente</a>
         <a className="button secondary" href="#academy">Estudar na HIRS Academy</a>
-        {historyOnly && <a className="button secondary" href="#avaliacoes-modulares">Voltar às avaliações modulares</a>}
+        {historyOnly && !showReturn && <a className="button secondary" href="#avaliacoes-modulares">Voltar às avaliações modulares</a>}
       </div>
     </section>
   </>
@@ -174,15 +179,48 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const verbal = draft.block.kind === 'memoria_verbal'
   const structure = summary.structure
   const design = binaryDesign(draft.block.kind)
-  const conditions = summary.conditions ?? structure?.map((counts, i) => ({ counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos' }))
-  const node = design?.indicator ?? (structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
+  const conditions = summary.conditions ?? structure?.map((counts, i) => ({
+    counts, label: i === 0 ? 'Figura inteira' : 'Símbolos pequenos', recognition: undefined, information: undefined, prospective: undefined, length_dispositions: undefined,
+  }))
+  const serial = draft.block.kind === 'evocacao_interferencia_verbal'
+  const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
+  const recognizedFormat = draft.block.kind === 'pares_figura_palavra' ? 'pares' : 'padrões'
+  const node = design?.indicator ?? (summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
-    {conditions ? <dl>{conditions.map(({ label, counts: condition }) => <div key={label}>
+    {summary.spatial_order ? <dl>{(['direta', 'inversa'] as const).map((condition, index) => {
+      const row = summary.spatial_order?.[index]
+      return row && <div key={condition}>
+        <dt>{spatialOrderDesign.labels[condition]}</dt>
+        <dd>{row.completed} completas · {row.timed_out} encerradas por tempo · {row.refused} recusas · {row.interrupted} interrupções</dd>
+        <dd>{row.positions.exact} de {row.positions.positions} posições esperadas em oportunidades completas
+          {' · '}{row.positions.misplaced} fora de ordem · {row.positions.intrusions} fora do conjunto · {row.positions.omissions} omitidas</dd>
+      </div>
+    })}</dl> : summary.serial_recall ? <dl>{(['visual', 'verbal'] as const).map((condition, index) => {
+      const count = summary.serial_recall?.[index]
+      return count && <div key={condition}>
+        <dt>{verbalInterference.labels[condition]}</dt>
+        <dd>{count.exact} de {count.positions} palavras em ordem · {count.misplaced} fora de posição · {count.intrusions} intrusões · {count.omissions} omissões</dd>
+      </div>
+    })}</dl> : conditions ? <dl>{conditions.map(({ label, counts: condition, recognition, information, prospective, length_dispositions }) => <div key={label}>
       <dt>{label}</dt>
-      <dd>{condition.correct} {draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · {condition.errors} divergências · {condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>
+      {prospective ? <dd>{condition.correct} classificações esperadas · {condition.errors} divergências
+        {' · '}{prospective.full_classification_omissions} omissões da classificação em janelas completas
+        {' · '}{prospective.complete_marked} janelas completas com marca · {prospective.complete_unmarked} sem marca
+        {' · '}{prospective.skipped} puladas · {prospective.interrupted} interrompidas · {prospective.partial_marked} marcas em janelas parciais</dd>
+        : length_dispositions ? <dd>{condition.correct} de {condition.correct + condition.errors} escolhas compatíveis com a geometria
+          {' · '}{length_dispositions.indeterminate} indeterminações · {length_dispositions.refused} recusas
+          {' · '}{condition.omissions} omissões por tempo</dd>
+        : information ? <dd>{condition.correct} respostas compatíveis com as premissas · {condition.errors} outras respostas
+        {' · '}{information.insufficient_information} seleções de informação insuficiente
+        {' · '}{information.voluntary_abstentions} recusas · {information.timed_omissions} omissões por tempo
+        {' · '}{information.justifications} justificativas · {condition.confidence_responses} registros de confiança</dd>
+        : <dd>{recognition
+        ? `${recognition.hits} reconhecimentos corretos · ${recognition.false_alarms} falsos reconhecimentos · ${recognition.misses} ${recognizedFormat} vistos rejeitados · ${recognition.correct_rejections} distratores rejeitados`
+        : `${condition.correct} ${draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · ${condition.errors} divergências`}
+        {' · '}{condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>}
     </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
       : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`
@@ -195,19 +233,64 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
       {' '}{summary.confidence_accuracy.brier === null ? 'indisponível' : new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(summary.confidence_accuracy.brier)}.</p>}
     <details>
       <summary>Condições por tentativa</summary>
-      <ol>{draft.block.trials.map((trial, index) => <li key={index}>
+      <ol>{draft.block.trials.map((trial, index) => {
+        if ('shown_cells' in trial) {
+          const rule = spatialOrderDesign.trials[index].condition
+          const end = { completa: 'Completa', tempo: 'Encerrada por tempo', recusa: 'Recusa voluntária', interrompida: 'Interrompida' }[trial.end]
+          return <li key={index}>{trial.rule_delay_ms === null ? 'Regra ainda não apresentada' : spatialOrderDesign.labels[rule]}
+            {' · '}{end} · {trial.shown_cells} posições exibidas · Exposição de software {ms.format(trial.presentation_ms)} ms
+            {trial.rule_delay_ms !== null && ' · Intervalo ' + ms.format(trial.rule_delay_ms) + ' ms'}
+            {trial.recall_ms !== null && ' · Janela observada ' + ms.format(trial.recall_ms) + ' ms'}
+            {' · '}{trial.choice.length ? 'Seleção ' + trial.choice.map((cell) => cell + 1).join(', ') : 'Sem seleção registrada'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
+        const length = design?.trials[index].length_case
+        if (design && length && 'signal_present' in trial) {
+          const option = trial.object_choice === undefined ? undefined : length.options[trial.object_choice]
+          const decision = option ? lengthOptions[option] : trial.length_disposition === 'indeterminacao' ? 'Não conseguiu determinar'
+            : trial.length_disposition === 'recusa' ? 'Recusa voluntária' : 'Omissão por tempo'
+          return <li key={index}>{design.labels[design.trials[index].condition]} · {decision}
+            {' · '}Apresentação de software {ms.format(trial.onset_ms)} ms
+            {trial.response_ms !== null && ' · Resposta em ' + ms.format(trial.response_ms - trial.onset_ms) + ' ms'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
+        const information = design?.trials[index].information_case
+        const window = 'prospective_window' in trial ? trial.prospective_window : undefined
+        if (design && window && 'signal_present' in trial) {
+          const end = { completa: 'Janela completa', pulada: 'Cartão pulado', interrompida: 'Exposição interrompida' }[window.end]
+          const choice = trial.response === null ? 'Sem classificação registrada' : trial.response ? design.yes : design.no
+          const action = window.action
+          return <li key={index}>{design.labels[design.trials[index].condition]} · {choice} · {end}
+            {' · '}{action ? 'Marca em ' + ms.format(action.at_ms - trial.onset_ms) + ' ms · ' + inputs[action.input]
+              : window.end === 'completa' ? 'Sem marca' : 'Sem marca na parte observada'}
+            {' · '}Janela de software {ms.format(window.ended_ms - trial.onset_ms)} ms
+            {trial.response_ms !== null && ' · Classificação em ' + ms.format(trial.response_ms - trial.onset_ms) + ' ms'}
+            {trial.input && ' · ' + inputs[trial.input]}
+          </li>
+        }
+        const chosen = information && 'object_choice' in trial && trial.object_choice !== undefined
+          ? information.options[trial.object_choice] : undefined
+        return <li key={index}>
         {'latency_ms' in trial
           ? `Sinal ${trial.target === 0 ? 'esquerdo' : 'direito'} · ${trial.latency_ms === null ? 'Omissão' : (trial.choice === 0 ? 'Escolheu esquerda' : 'Escolheu direita') + ' em ' + ms.format(trial.latency_ms) + ' ms'} · Quadro ${trial.frame_ms} ms`
           : 'signal_present' in trial
-            ? `${design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].preview?.join(' / ') ? 'Material apresentado ' + design.trials[index].preview?.join(' / ') + ' · ' : ''}${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? design.yes : design.no}${draft.block.kind === 'previsao_com_retorno' ? ' · Retorno ' + (trial.signal_present ? 'círculo' : 'quadrado') : ''}`
+            ? `${design && information ? `${design.labels[design.trials[index].condition]} · ${trial.information_detail?.kind === 'abstention' ? 'Recusa voluntária'
+              : chosen === 'local_anterior' ? information.previous_place : chosen === 'local_atual' ? information.updated_place
+                : chosen === 'informacao_insuficiente' ? 'Informação insuficiente' : 'Omissão por tempo'}`
+              : design ? `${design.labels[design.trials[index].condition]} · ${design.trials[index].preview?.join(' / ') ? 'Material apresentado ' + design.trials[index].preview?.join(' / ') + ' · ' : ''}${design.trials[index].display} · ${trial.response === null ? 'Omissão' : trial.response ? design.yes : design.no}${draft.block.kind === 'previsao_com_retorno' ? ' · Retorno ' + (trial.signal_present ? 'círculo' : 'quadrado') : ''}`
               : structure
               ? `${visualStimuli[index].focus === 'global' ? 'Figura inteira' : 'Símbolos pequenos'} · Forma pedida ${trial.signal_present ? 'cruz' : 'quadrado'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu cruz' : 'Respondeu quadrado'}`
-              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · Exposição anterior ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : confidenceLabels(draft.block.kind)[trial.confidence - 1]}`
-          : 'recall_ms' in trial
+              : `Triângulo ${trial.signal_present ? 'presente' : 'ausente'} · ${trial.response === null ? 'Omissão' : trial.response ? 'Respondeu presente' : 'Respondeu ausente'}`} · Apresentação de software ${trial.onset_ms} ms${trial.preview_ms === undefined ? '' : ' · ' + previewLabel + ' ' + trial.preview_ms + ' ms'} · ${trial.response_ms === null ? 'Sem evento de resposta' : 'Latência de software ' + (trial.response_ms - trial.onset_ms) + ' ms'} · Quadro ${trial.frame_ms} ms · Confiança ${trial.confidence === null ? 'não declarada' : confidenceLabels(draft.block.kind)[trial.confidence - 1]}`
+          : 'pair' in trial
+            ? `Par ${trial.pair} · ${verbalInterference.labels[trial.condition]} · Palavras ${trial.target.map((i) => verbalInterference.word_bank[i]).join(', ')} · Resposta ${trial.choice.map((i) => i === null ? 'omissão' : verbalInterference.word_bank[i] ?? 'intrusão não transcrita').join(', ')} · Exposição ${trial.presentation_ms} ms · Intervalo ${trial.interval_ms} ms · Evocação ${trial.recall_ms} ms`
+          : 'option_order' in trial
             ? `Palavras ${trial.target.map((i) => verbalWords[i]).join(', ')} · Resposta ${trial.choice.map((i) => verbalWords[i]).join(', ')} · Ordem das opções ${trial.option_order.map((i) => verbalWords[i]).join(', ')} · Exposição ${trial.presentation_ms} ms · Seleção ${trial.recall_ms} ms`
           : `Posições ${trial.target.map((cell) => cell + 1).join(', ')} · Resposta ${trial.choice.map((cell) => cell + 1).join(', ')} · Exposição ${trial.presentation_ms} ms`}
         {trial.input && ' · ' + inputs[trial.input]}
-      </li>)}</ol>
+        {!information && 'object_choice' in trial && trial.object_choice !== undefined && ` · Escolheu figura ${trial.object_choice + 1}`}
+      </li>})}</ol>
       {!!draft.interruption_events?.length && <ul>{draft.interruption_events.map((event, index) => <li key={index}>
         {({ pagina_oculta: 'Página oculta', perda_de_foco: 'Perda de foco', manual: 'Interrupção manual ou pausa' })[event.reason]}
         {' após ' + ms.format(event.elapsed_ms / 1000) + ' s de atividade'}

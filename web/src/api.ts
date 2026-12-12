@@ -43,6 +43,15 @@ export interface Foundation {
   hmaa_library: { levels: Level[]; protocols: Activity[] }
 }
 
+export function latestOntologyNodes(nodes: Foundation['ontology']['nodes']) {
+  const latest = new Map<string, Foundation['ontology']['nodes'][number]>()
+  for (const node of nodes) {
+    const previous = latest.get(node.id)
+    if (!previous || node.version > previous.version) latest.set(node.id, node)
+  }
+  return latest
+}
+
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message)

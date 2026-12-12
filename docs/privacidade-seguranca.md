@@ -1,7 +1,8 @@
 # Privacidade e segurança
 
-A Fase 0 oferece um único laboratório por processo, sem contas de usuário.
-Os testes e experimentos de pesquisa usam somente dados sintéticos. O navegador recebe a interface e a API
+O servidor oferece um laboratório por processo, com chave de acesso e sessão
+de proprietário. Os testes e experimentos de desenvolvimento usam somente
+dados sintéticos. O navegador recebe a interface e a API
 pela mesma origem. SQLCipher cifra o banco em repouso. A chave precisa ter
 32 bytes aleatórios, representados por 64 dígitos hexadecimais. Guarde-a
 fora do repositório e separada dos backups. Use `HIRS_DB_KEY_FILE` com caminho
@@ -93,8 +94,8 @@ fonte. Projete a exclusão em cadeia e a expiração a partir dessa dependência
 ## Caderno e agentes locais
 
 O caderno conserva narrativas digitadas com consentimento separado,
-dentro do banco SQLCipher. O controle de acesso permanece a cargo
-do ambiente local e de um eventual proxy privado autenticado.
+dentro do banco SQLCipher. O servidor exige sessão autenticada para
+leituras e operações, além de eventual autenticação do proxy privado.
 A exclusão global inclui o caderno. A revogação do caderno impede
 novas escritas e preserva leitura, exclusão e exportação do histórico.
 JSON exportado, backups e dispositivos precisam de proteção própria.
@@ -103,3 +104,27 @@ A API de curadoria recebe apenas o manifesto público incorporado ao
 binário. Não aceita texto privado como entrada. Os modelos de
 demonstração operam em simulações. Consulte a separação de dados e
 finalidades no [fluxo de pesquisa pessoal](pesquisa-pessoal.md).
+
+## Verificação isolada da beta no Cloud
+
+O ensaio operacional usa duas instâncias sintéticas com chaves e
+diretórios privados independentes. A sessão da instância A recebe
+HTTP 401 na instância B, que permanece sem seu registro. A exportação
+sem sessão recebe HTTP 401 e a origem cruzada recebe HTTP 403.
+O cookie da origem HTTPS usa `Secure`, `HttpOnly` e
+`SameSite=Strict`. O teste confirma o bloqueio temporário
+de autenticação após chave inválida e a invalidação da sessão no logout.
+
+A cópia SQLCipher verificou o esquema 11 e modo 0600. O conteúdo
+armazenado foi preservado na restauração com a chave correta. O
+restaurador recusou chave errada e destino já ocupado. A recuperação
+de acesso trocou a chave de sessão e preservou a chave SQLCipher.
+A revogação impediu nova gravação e a exclusão global removeu o
+perfil e os registros da exportação do banco ativo. Cópias e
+exportações anteriores têm ciclo de retenção próprio.
+
+O ensaio cobre a fronteira de uma conta proprietária por processo.
+A candidata privada usa portal autenticado do Cloud, sessão no HIRS
+e armazenamento sintético separado da referência do PR #27. O
+piloto com pessoas exige revisão de segurança e ambiente separado.
+[Plano de validação](plano-validacao-beta.md)

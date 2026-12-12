@@ -1,0 +1,150 @@
+# Calibração multimétodo com cargas estimadas
+
+O ensaio sintético cruza correlações residuais de 0, 0,45 e 0,80
+com 16, 64 e 128 pares. Dois métodos observam o mesmo fator em
+escala unitária. Em cada réplica, 128 observações independentes com
+fator conhecido por desenho identificam e estimam os interceptos,
+cargas e covariância dos métodos. A amostra pareada estima o
+deslocamento comparando os métodos a uma referência de erro
+aleatório com desvio-padrão assumido de 0,12. Uma terceira amostra
+fornece a observação-alvo fora do ajuste. Uma âncora de escala em dados reais exige sustentação própria,
+independente do tamanho da amostra.
+[Ensaio anterior e motivação multimétodo](confiabilidade-multimetodo.md)
+
+O protocolo de simulação fixou as sementes de desenvolvimento e
+validação, o intervalo nominal de 90%, o deslocamento positivo de
+0,20 e as duas caudas a partir de ±1,5. O diagnóstico de contraste
+usa corte bilateral de 5%, com aproximação t e erro-padrão que
+inclui a referência e a estimação de cargas. A regra mais
+conservadora exige ainda procedência comparável documentada.
+O desenho simula essa documentação como premissa externa
+independente, inclusive um cenário sem documentação sob
+compatibilidade. O contraste mede apenas a diferença relativa
+entre os métodos e a referência. A sensibilidade expande cada extremidade em 0,20
+sob uma hipótese explícita sobre viés residual. As quatro sementes de validação avaliam o limite e o corte
+fixados no protocolo.
+
+## Intervalos e seleção
+
+Os pesos de mínimos quadrados generalizados satisfazem
+\(w^T\widehat L=1\), com cargas \(\widehat L\) estimadas nos
+dados etiquetados. A diferença entre alvo e média dos pares
+elimina o intercepto comum do ajuste. Sua variância aproximada
+inclui o erro dos dois métodos, o da média da referência e a
+incerteza da carga por aproximação delta. Os intervalos são
+aproximados. A estimação da covariância e do operador entra nos
+valores ajustados, sem integração posterior completa.
+
+Exemplo com 64 pares, correlação residual 0,80 e 2.048 réplicas.
+A cobertura usa toda a amostra na primeira coluna e somente as
+réplicas retidas na segunda. Os denominadores das duas caudas
+são 125 e 133 antes da seleção.
+
+| Desenho e método | Cobertura antes | Cobertura retida | Retenção | Largura média antes / retida |
+| --- | ---: | ---: | ---: | ---: |
+| Compatível, covariância diagonal | 77,3% | 77,3% | 96,0% | 0,604 / 0,604 |
+| Compatível, ajuste pareado e procedência | 88,8% | 89,0% | 96,0% | 0,716 / 0,717 |
+| Viés na referência e nos métodos, só contraste | 74,2% | 74,3% | 95,8% | 0,716 / 0,717 |
+| Viés na referência e nos métodos, com procedência | 74,2% | — | 0% | 0,716 / — |
+| Mesmo viés, sensibilidade com procedência | 94,7% | — | 0% | 1,116 / — |
+
+No cenário compatível, a cobertura retida do ajuste foi 109/121
+na cauda inferior e 116/127 na superior. Com viés comum também
+na referência e só o contraste, caiu para 98/120 e 92/127. A
+correção limitou o viés quando apenas os métodos foram deslocados.
+Ainda assim, entre os 259/2.048 retidos com 16 pares nesse desenho
+a cobertura foi 210/259 (81,1%), ante 88,7% antes da seleção.
+Com 128 pares nenhuma réplica desse braço passou pelo contraste;
+a cobertura retida fica indeterminada. Os resultados preservam
+esse custo da seleção. As duas caudas desse braço com 16 pares
+retiveram só 15 observações cada.
+
+Se a localização do fator for livre na transferência, é possível
+deslocá-la e compensar a mudança nos interceptos dos métodos e
+da referência, preservando a distribuição observável. A cobertura
+da análise de sensibilidade depende do limite assumido, e o
+centro e o RMSE permanecem iguais. A calibração por faixa requer verificação própria mesmo com
+referência compatível. O ensaio está restrito à simulação
+unifatorial. A validação psicométrica e a generalização para
+MTMM multidimensional exigem outros desenhos.
+
+## Reprodução
+
+Use NumPy e SciPy. O ensaio compara o ajuste de regressão e o
+operador GLS com soluções independentes de mínimos quadrados em
+SciPy (SVD e QR com pivotamento) na tolerância de 10⁻¹². Em
+validação, os RMSEs das cargas ficaram entre 0,019 e 0,024 e os
+da correlação entre 0,032 e 0,089. O JSON contém vieses, RMSEs,
+larguras, cobertura, retenção e números de casos por braço,
+marginal e por cauda, antes e após seleção.
+
+```sh
+python3 scripts/compare_multimethod_calibration.py --output /tmp/hirs-multimetodo.json
+```
+
+[Código do ensaio](../scripts/compare_multimethod_calibration.py)
+
+## Transferência com viés de escala
+
+O seguimento compara correção só de nível com transferência afim
+por erro de medição na referência. Cada réplica usa quatro amostras
+disjuntas. Uma amostra de 128 observações de fator conhecido estima
+o operador dos métodos com correlação residual de 0,80. A segunda
+ajusta a transferência com 16, 64 ou 128 pares. A terceira fornece
+o alvo fora do ajuste. A quarta audita a referência com 128 fatores
+conhecidos e erro aleatório de desvio-padrão 0,20. A experimentação
+varia o ganho multiplicativo de 1 a 1,25 nos métodos e na referência,
+com deslocamentos comuns de 0 ou 0,20. Há duas sementes de
+desenvolvimento e quatro distintas de validação, com 512 réplicas
+por semente e condições pareadas dentro de cada fase.
+
+A inclinação afim usa a covariância método–referência dividida pela
+variância da referência corrigida pela variância do seu erro,
+conhecida por desenho. A inversão fornece um valor na escala da
+referência. Os intervalos de 90% propagam a variância do alvo e a
+incerteza do ajuste por aproximação delta dos momentos dos pares.
+A correção de nível usa a variância das diferenças pareadas. O
+ensaio supõe erros aditivos independentes entre referência e métodos,
+condicionados ao fator. O cálculo usa a covariância estimada dos
+métodos e trata o operador ajustado como fixo nos intervalos.
+
+O protocolo fixa margens de equivalência de ±0,10 para o intercepto
+da referência em torno de zero e para sua inclinação em torno de
+um. Dois intervalos t simultâneos de pelo menos 95% por Bonferroni
+precisam ficar inteiramente nas margens. A transferência afim ainda
+exige variância de sinal da referência superior a 0,10 e inclinação
+estimada superior a 0,25. As taxas de retenção usam todos os casos
+tentados. Antes da seleção, as métricas usam os casos estimáveis.
+O braço de auditoria desatualizada simula uma referência compatível
+na auditoria que sofreu deriva durante a transferência.
+
+Com 64 pares e sem deslocamento comum, em 2.048 réplicas de
+validação por braço, foram observados os seguintes resultados.
+
+| Condição | Ajuste | Cobertura antes | Cobertura retida | Retenção | Largura antes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Escalas compatíveis | Nível | 89,1% | 89,0% | 99,7% | 0,716 |
+| Escala dos métodos alterada | Nível | 72,0% | 72,0% | 99,7% | 0,723 |
+| Escala dos métodos alterada | Afim | 89,5% | 89,4% | 99,7% | 0,586 |
+| Escala da referência alterada | Afim | 78,2% | — | 0% | 0,905 |
+| Escala da referência alterada, auditoria desatualizada | Afim | 78,2% | 78,2% | 99,7% | 0,905 |
+
+Com auditoria desatualizada e alterações combinadas de nível e
+escala da referência, o ajuste afim reteve 2.041 de 2.048 casos.
+A cobertura retida foi 1.453/2.041 no total, 111/144 na cauda
+inferior e 33/134 na superior. A auditoria contemporânea levou à
+abstenção nesse braço. A localização e a escala compartilhadas
+seguem indistinguíveis por comparação relativa quando as duas
+medições mudam juntas. A recuperação do fator é condicionada à
+escala identificada fora da transferência. O método, os limiares e
+as amostras pertencem ao ensaio sintético.
+
+A verificação reproduz uma transferência exata, detecta ausência de
+sinal e compara a solução fechada com as equações de momentos
+resolvidas numericamente pelo SciPy. O JSON contém denominadores,
+viés, RMSE, largura, cobertura e retenção para os 120 braços,
+marginalmente e por cauda.
+
+```sh
+python3 scripts/compare_multimethod_calibration.py --scale-study --output /tmp/hirs-escala.json
+```

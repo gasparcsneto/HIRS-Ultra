@@ -13,8 +13,8 @@ libm = "0.2"
 jiff = { version = "0.2.38", default-features = false, features = ["std", "tzdb-bundle-always"] }
 nalgebra = { version = "0.35", default-features = false, features = ["std"] }
 rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 subtle = "2.6"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

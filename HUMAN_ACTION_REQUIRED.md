@@ -1,4 +1,4 @@
-# Decisões humanas para a primeira bateria HIRS
+# Decisões humanas do HIRS Ultra
 
 A finalidade candidata é a investigação descritiva individual, privada, de adultos em português brasileiro. Cada decisão vale para uma edição, população, modalidade e finalidade. Os instrumentos desta fila permanecem bloqueados. Use o SIRE para registrar a situação e o TPAE para manter recibos e pareceres privados. [Matriz SIRE](docs/modelagem-cognitiva-dinamica.md#decisões-para-a-primeira-bateria)
 
@@ -48,7 +48,13 @@ mudança de elegibilidade. [Cotejo WHO-5, IPIP-50, BFI e ERQ](docs/primeira-bate
 
 > Prezada equipe, estamos identificando o formulário utilizado no estudo DOI 10.1007/s00406-011-0255-x. Podem indicar uma cópia autorizada com instruções, rótulos e pontuação, ou informar o acervo que a mantém? Para uma eventual aplicação privada e descritiva em software local, podem também indicar a quem cabe esclarecer os direitos sobre a redação brasileira? Buscamos somente documentação de edição, sem dados de participantes. Obrigado, [nome e vínculo].
 
-## Dependências operacionais do proprietário
+## Decisões operacionais da beta privada
 
-- Solicitar a um administrador do repositório a conferência da proteção e dos checks obrigatórios da branch main. O agente pode conferir a configuração visível e aplicar o procedimento com acesso administrativo. [Procedimento administrativo](docs/engenharia-ci.md)
-- Executar os testes físicos em MacBook e iPhone com perfil sintético, incluindo conexão privada, sessão, exportação, tela, entrada e instrumentação de latência quando aplicável. Registrar modelo, sistema, navegador e SHA. [Checklist do operador](docs/alpha-operacao.md)
+| Responsável | Ação concreta | Evidência para encerrar a pendência |
+| --- | --- | --- |
+| Administrador do GitHub | Revisar a proposta `325327b`, executar a alteração em runner Ubuntu 24.04 autorizado e decidir sobre a publicação do workflow. Configurar e conferir proteção da `main` com os checks obrigatórios. | Logs de execução e revisão humana do diff. Regra de proteção visível ao administrador. A leitura pública retornou `protected: false` e a consulta administrativa retornou HTTP 403 em 9 de dezembro de 2026. |
+| Proprietário do laboratório | Revisar a demonstração privada com dados sintéticos. Quando autorizado, executar o checklist físico com MacBook e iPhone e calibrar a latência das tarefas de interesse. | SHA, navegador, sistema, modelo de dispositivo e resultado de cada teste. A precisão física requer instrumentação. |
+| Responsável científico e instância ética aplicável | Aprovar a finalidade, o consentimento, o protocolo, a governança e o ambiente separado antes de convocar participantes ou coletar dados reais. | Procedimento e critérios de aceitação registrados antes da coleta e autorizações aplicáveis arquivadas em ambiente privado. |
+| Curador, titular dos direitos e psicólogo habilitado | Usar a ordem de trabalho, a tabela de edições e as minutas deste documento para completar cada dossiê. O proprietário decide se autoriza o contato. | Direitos e edição conferidos, revisão da evidência e da modalidade, enquadramento da finalidade e parecer de elegibilidade por edição. |
+
+[Procedimento administrativo](docs/engenharia-ci.md) · [Checklist físico](docs/alpha-operacao.md) · [Plano de validação](docs/plano-validacao-beta.md)

@@ -1,4 +1,4 @@
-use std::{fs, os::unix::fs::PermissionsExt};
+use std::{fs, os::unix::fs::PermissionsExt, sync::Barrier, thread};
 
 use axum::{
     body::{Body, to_bytes},
@@ -9,7 +9,10 @@ use tempfile::TempDir;
 use tower::ServiceExt;
 
 use super::*;
-use crate::maintenance::{create_private_directory, private_test_root};
+use crate::{
+    maintenance::{create_private_directory, private_test_root},
+    storage::open_keyed_connection,
+};
 
 const HOST: &str = "127.0.0.1:3000";
 const ORIGIN: &str = "http://127.0.0.1:3000";
@@ -471,6 +474,24 @@ async fn digital_import_preserves_absence_without_treating_it_as_zero() {
     );
 }
 
+#[test]
+fn concurrent_keyed_store_startup() {
+    let root = private_test_root();
+    let start = Barrier::new(8);
+    thread::scope(|scope| {
+        for index in 0..8 {
+            let directory = root.path().join(format!("database-{index}"));
+            let start = &start;
+            scope.spawn(move || {
+                start.wait();
+                drop(Store::open(&directory, &key()).unwrap());
+                let path = directory.join("hirs.sqlite3");
+                assert_ne!(&fs::read(path).unwrap()[..16], b"SQLite format 3\0");
+            });
+        }
+    });
+}
+
 #[tokio::test]
 async fn database_upgrade_preserves_original_consent() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
@@ -485,8 +506,7 @@ async fn database_upgrade_preserves_original_consent() {
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let connection = rusqlite::Connection::open(&path).unwrap();
-    connection.pragma_update(None, "key", key()).unwrap();
+    let connection = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     connection
         .execute_batch(include_str!("../../migrations/0001_foundation.sql"))
         .unwrap();
@@ -797,8 +817,7 @@ fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let old = rusqlite::Connection::open(&path).unwrap();
-    old.pragma_update(None, "key", key()).unwrap();
+    let old = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     for migration in [
         include_str!("../../migrations/0001_foundation.sql"),
         include_str!("../../migrations/0002_digital_sources.sql"),
@@ -1465,7 +1484,20 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(snapshot["protocols"].as_array().unwrap().len(), 119);
+    let mut delivered: Vec<_> = snapshot["protocols"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    let mut registered: Vec<_> = crate::research::hmaa::ACTIVITIES
+        .iter()
+        .filter(|row| row.protocol.is_some())
+        .map(|row| row.id)
+        .collect();
+    delivered.sort_unstable();
+    registered.sort_unstable();
+    assert_eq!(delivered, registered);
     assert!(
         snapshot["candidates"]
             .as_array()
@@ -2124,6 +2156,184 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
 }
 
 #[tokio::test]
+async fn hmaa_longitudinal_guides_check_recorded_protocol_and_editions() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    hmaa_profile(&router).await;
+    let scope = "reese-coerencia";
+    let activity = "entrevista_identidade";
+    let node = "reese21-tempo-e-lugar";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    settings["minutes"] = json!(95);
+    settings["effort"] = json!(10);
+    settings["temporality"] = json!({"mode":"longitudinal","interval_days":7});
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    let start = |revision| json!({"action":"iniciar","revision":revision,"scope":scope,"activity":activity});
+    let save = |revision, context| {
+        json!({"action":"salvar_roteiro","revision":revision,
+        "accepted":true,"context":context,"answers":{
+            "etapa-1":"Situação sintética.","etapa-2":"Ação sintética.","etapa-3":"Relato sintético."
+        }})
+    };
+    let finish =
+        |revision| json!({"action":"concluir_roteiro","revision":revision,"accepted":true});
+    let route = format!("/api/personal/evidence/{node}");
+    let dossier = || async { local(&router, Method::GET, &route, Value::Null).await.1 };
+    let connect = || {
+        open_keyed_connection(
+            &directory.join("hirs.sqlite3"),
+            &key(),
+            rusqlite::OpenFlags::default(),
+        )
+        .unwrap()
+    };
+
+    assert_eq!(post(start(1)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(save(2, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(3)).await, StatusCode::NO_CONTENT);
+    let old = dossier().await;
+    let old_source = old["links"][0]["observation"]["id"].as_str().unwrap();
+    connect()
+        .execute(
+            "UPDATE personal_entries SET activity_version='0.9.0', protocol_guide_version='0.8.0'
+             WHERE id=?",
+            [old_source],
+        )
+        .unwrap();
+    assert_eq!(
+        dossier().await["atlas_evidence"]["observations"][0]["activity_version"],
+        "0.9.0"
+    );
+    assert_eq!(post(start(4)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(save(5, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(6)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(start(7)).await, StatusCode::UNPROCESSABLE_ENTITY);
+
+    let state = dossier().await;
+    let baseline = state["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] != old_source)
+        .unwrap();
+    let baseline_source = baseline["observation"]["id"].as_str().unwrap();
+    {
+        let db = connect();
+        db.execute(
+            "UPDATE hmaa_events SET happened_at=datetime('now','-8 days')
+                    WHERE event='concluida' AND evidence_id=?",
+            [baseline["id"].as_str().unwrap()],
+        )
+        .unwrap();
+        db.execute(
+            "UPDATE personal_entries SET recorded_at=datetime('now','-8 days') WHERE id=?",
+            [baseline_source],
+        )
+        .unwrap();
+    }
+    let mut incorrect = Vec::new();
+    for (index, (recorded_activity, edition, guide_version, context)) in [
+        ("trajetoria", "1.0.0", None, "cotidiano"),
+        (
+            "relatar_reciprocidade_em_ocasiao",
+            "1.0.0",
+            Some("1.0.0"),
+            "cotidiano",
+        ),
+        (activity, "1.0.0", Some("0.7.0"), "cotidiano"),
+        (activity, "0.7.0", Some("1.0.0"), "cotidiano"),
+        (activity, "1.0.0", Some("1.0.0"), "estudo"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let id = format!("9af0ea62-3bd7-46df-841a-{:012}", index + 1);
+        connect().execute(
+            "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,consent_version,
+                 consent_accepted_at,context,narrative,protocol_guide_version)
+             SELECT ?,profile_id,?,?,consent_version,consent_accepted_at,?,narrative,?
+             FROM personal_entries WHERE id=?",
+            rusqlite::params![id,recorded_activity,edition,context,guide_version,baseline_source],
+        ).unwrap();
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id":node,"node_version":1,"source_id":id,"method":"caderno",
+                    "direction":"inconclusiva","accepted":true
+                })
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        let current = dossier().await;
+        incorrect.push(
+            current["links"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|link| link["observation"]["id"] == id)
+                .unwrap()["id"]
+                .clone(),
+        );
+    }
+    let ready = hmaa_get(&router).await;
+    let return_candidate = ready["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|candidate| candidate["activity"]["id"] == activity)
+        .unwrap();
+    let reasons = return_candidate["reasons"].as_array().unwrap();
+    assert!(reasons.contains(&json!("retorno_longitudinal")));
+    assert!(!reasons.contains(&json!("coletar_primeira_observacao")));
+    assert_eq!(post(start(7)).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        hmaa_get(&router).await["running"]["evidence_options"],
+        json!([])
+    );
+    for id in incorrect {
+        assert_eq!(
+            post(json!({"action":"concluir","revision":8,"evidence_id":id})).await,
+            StatusCode::UNPROCESSABLE_ENTITY
+        );
+    }
+    assert_eq!(post(save(8, "estudo")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(9)).await, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(post(save(9, "cotidiano")).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(finish(10)).await, StatusCode::NO_CONTENT);
+    assert_eq!(post(start(11)).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let stored = dossier().await;
+    let observations = stored["atlas_evidence"]["observations"].as_array().unwrap();
+    assert_eq!(observations.len(), 8);
+    assert!(
+        observations
+            .iter()
+            .any(|row| row["activity_version"] == "0.9.0")
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, &route, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[tokio::test]
 async fn hmaa_only_allows_different_context_or_method_with_separate_live_links() {
     let root = private_test_root();
     let router = app(
@@ -2233,6 +2443,11 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
     assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
     assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
     assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
+    for row in report["provenance"].as_array().unwrap() {
+        assert!(row["context"].as_str().is_some());
+        assert_eq!(row.get("activity_version"), Some(&Value::Null));
+        assert_eq!(row.get("protocol_guide_version"), Some(&Value::Null));
+    }
     assert!(report.get("score").is_none());
 }
 
@@ -2353,9 +2568,50 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
     assert!(!dossier.to_string().contains("A ação sintética"));
     assert_eq!(dossier["links"][0]["observation"]["evidence"], activity);
     let evidence_id = dossier["links"][0]["id"].as_str().unwrap();
+    let entry_id = dossier["links"][0]["observation"]["id"].as_str().unwrap();
+    let observed = &dossier["atlas_evidence"]["observations"][0];
+    assert_eq!(observed["activity_version"], "1.0.0");
+    assert_eq!(observed["protocol_guide_version"], "1.0.0");
+    let report_path = format!("{HMAA}?scope={scope}");
+    let report_in_scope = || async {
+        let (status, data) = local(&app, Method::GET, &report_path, Value::Null).await;
+        assert_eq!(status, StatusCode::OK);
+        data
+    };
+    let advanced = report_in_scope().await["report"]["provenance"][0].clone();
+    assert_eq!(advanced["link_id"], evidence_id);
+    assert!(advanced.get("context").is_none());
+    assert!(advanced.get("activity_version").is_none());
     let (_, exported) = local(&app, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(exported["assessment"]["drafts"], json!([]));
     assert!(exported.to_string().contains("A ação sintética"));
+    {
+        let path = root.path().join("data/hirs.sqlite3");
+        let db = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+        assert_eq!(
+            db.execute(
+                "UPDATE personal_entries SET activity_version='0.9.0', protocol_guide_version='0.8.0'
+                 WHERE id=?",
+                [entry_id],
+            )
+            .unwrap(),
+            1
+        );
+    }
+    let mut settings = configure(hmaa_get(&app).await["settings"].clone());
+    settings["level"] = json!(4);
+    assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
+    let (_, historical) = local(&app, Method::GET, route, Value::Null).await;
+    let observed = &historical["atlas_evidence"]["observations"][0];
+    let report = report_in_scope().await["report"]["provenance"][0].clone();
+    for row in [observed, &report] {
+        assert_eq!(row["link_id"], evidence_id);
+        assert_eq!(row["context"], "cotidiano");
+        assert_eq!(row["activity_version"], "0.9.0");
+        assert_eq!(row["protocol_guide_version"], "0.8.0");
+        assert!(!row.to_string().contains(entry_id));
+        assert!(!row.to_string().contains("A ação sintética"));
+    }
     assert_eq!(
         local(
             &app,
@@ -2367,9 +2623,7 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
         .0,
         StatusCode::NO_CONTENT
     );
-    let mut settings = configure(hmaa_get(&app).await["settings"].clone());
-    settings["level"] = json!(4);
-    assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
+    assert_eq!(report_in_scope().await["report"]["provenance"], json!([]));
     assert_eq!(post(app.clone(), start(8)).await, StatusCode::NO_CONTENT);
     assert_eq!(
         post(app.clone(), save(9, complete, true)).await,
@@ -2403,8 +2657,7 @@ fn database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_dr
         .mode(0o600)
         .open(&path)
         .unwrap();
-    let old = rusqlite::Connection::open(&path).unwrap();
-    old.pragma_update(None, "key", key()).unwrap();
+    let old = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
     for migration in &crate::storage::MIGRATIONS[..10] {
         old.execute_batch(migration).unwrap();
     }
@@ -2604,7 +2857,7 @@ async fn numerical_pattern_requires_edition_key_and_preserves_omissions() {
     );
 }
 
-#[tokio::test]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn guided_library_runs_every_protocol_at_its_minimum_level() {
     use crate::research::hmaa::ACTIVITIES;
 
@@ -2615,79 +2868,92 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             (!protocol.execution.steps.is_empty()).then_some((activity, protocol))
         })
         .collect();
-    assert_eq!(guided.len(), 92);
-    for (activity, protocol) in guided {
-        let root = private_test_root();
-        let router = app(
-            Store::open(&root.path().join("data"), &key()).unwrap(),
-            &root,
-        );
-        let scope = activity.scope.unwrap();
-        let status = |request| async { local(&router, Method::POST, HMAA_ACTION, request).await.0 };
-        hmaa_profile(&router).await;
-        let mut settings = hmaa_get(&router).await["settings"].clone();
-        settings["level"] = json!(activity.level);
-        settings["focus"] = json!(scope);
-        settings["minutes"] = json!(95);
-        settings["effort"] = json!(10);
-        assert_eq!(
-            hmaa_config(&router, 0, settings).await,
-            StatusCode::NO_CONTENT,
-            "{}",
-            activity.id
-        );
-        assert_eq!(
-            status(json!({"action":"iniciar","revision":1,"scope":scope,"activity":activity.id}))
-                .await,
-            StatusCode::NO_CONTENT,
-            "{}",
-            activity.id
-        );
-        let answers: serde_json::Map<String, Value> = protocol
-            .execution
-            .steps
-            .iter()
-            .map(|step| {
-                (
-                    step.id.to_owned(),
-                    json!("Observação sintética de verificação."),
-                )
-            })
-            .collect();
-        assert_eq!(status(json!({"action":"salvar_roteiro","revision":2,"accepted":true,"context":"cotidiano","answers":answers})).await,
-            StatusCode::NO_CONTENT, "{}", activity.id);
-        assert_eq!(
-            status(json!({"action":"pausar","revision":3})).await,
-            StatusCode::NO_CONTENT
-        );
-        assert_eq!(
-            hmaa_get(&router).await["running"]["draft"]["answers"],
-            json!(answers)
-        );
-        assert_eq!(
-            status(json!({"action":"retomar","revision":4})).await,
-            StatusCode::NO_CONTENT
-        );
-        assert_eq!(status(json!({"action":"concluir_roteiro","revision":5,"accepted":true,"actual_minutes":activity.minutes})).await,
-            StatusCode::NO_CONTENT, "{}", activity.id);
-        let route = format!("/api/personal/evidence/{}", protocol.atlas_node);
-        let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
-        assert_eq!(dossier["links"][0]["observation"]["evidence"], activity.id);
-        let result_kind = if activity.eligibility == "experimento_original_descritivo" {
-            "experimento_original"
-        } else {
-            "observacao_descritiva"
-        };
-        assert_eq!(
-            dossier["atlas_evidence"]["observations"][0]["result_kind"], result_kind,
-            "{}",
-            activity.id
-        );
-        assert!(
-            !dossier
-                .to_string()
-                .contains("Observação sintética de verificação.")
-        );
+    assert_eq!(guided.len(), 201);
+    let mut groups = tokio::task::JoinSet::new();
+    for group in guided.chunks(guided.len().div_ceil(2)) {
+        let group = group.to_vec();
+        groups.spawn(async move {
+            for (activity, protocol) in group {
+                let root = private_test_root();
+                let router = app(
+                    Store::open(&root.path().join("data"), &key()).unwrap(),
+                    &root,
+                );
+                let scope = activity.scope.unwrap();
+                let status = |request| async { local(&router, Method::POST, HMAA_ACTION, request).await.0 };
+                hmaa_profile(&router).await;
+                let mut settings = hmaa_get(&router).await["settings"].clone();
+                settings["level"] = json!(activity.level);
+                settings["focus"] = json!(scope);
+                settings["minutes"] = json!(95);
+                settings["effort"] = json!(10);
+                assert_eq!(
+                    hmaa_config(&router, 0, settings).await,
+                    StatusCode::NO_CONTENT,
+                    "{}",
+                    activity.id
+                );
+                assert_eq!(
+                    status(json!({"action":"iniciar","revision":1,"scope":scope,"activity":activity.id}))
+                        .await,
+                    StatusCode::NO_CONTENT,
+                    "{}",
+                    activity.id
+                );
+                let answers: serde_json::Map<String, Value> = protocol
+                    .execution
+                    .steps
+                    .iter()
+                    .map(|step| {
+                        (
+                            step.id.to_owned(),
+                            json!("Observação sintética de verificação."),
+                        )
+                    })
+                    .collect();
+                assert_eq!(status(json!({"action":"salvar_roteiro","revision":2,"accepted":true,"context":"cotidiano","answers":answers})).await,
+                    StatusCode::NO_CONTENT, "{}", activity.id);
+                assert_eq!(
+                    status(json!({"action":"pausar","revision":3})).await,
+                    StatusCode::NO_CONTENT
+                );
+                assert_eq!(
+                    hmaa_get(&router).await["running"]["draft"]["answers"],
+                    json!(answers)
+                );
+                assert_eq!(
+                    status(json!({"action":"retomar","revision":4})).await,
+                    StatusCode::NO_CONTENT
+                );
+                assert_eq!(status(json!({"action":"concluir_roteiro","revision":5,"accepted":true,"actual_minutes":activity.minutes})).await,
+                    StatusCode::NO_CONTENT, "{}", activity.id);
+                let route = format!("/api/personal/evidence/{}", protocol.atlas_node);
+                let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
+                assert_eq!(dossier["links"][0]["observation"]["evidence"], activity.id);
+                let result_kind = if activity.eligibility == "experimento_original_descritivo" {
+                    "experimento_original"
+                } else {
+                    "observacao_descritiva"
+                };
+                let record = &dossier["atlas_evidence"]["observations"][0];
+                assert_eq!(record["activity_version"], activity.edition, "{}", activity.id);
+                assert_eq!(record["protocol_guide_version"], protocol.execution.version, "{}", activity.id);
+                assert_eq!(record["context"], "cotidiano", "{}", activity.id);
+                assert_eq!(
+                    record["result_kind"], result_kind,
+                    "{}",
+                    activity.id
+                );
+                assert!(
+                    !dossier
+                        .to_string()
+                        .contains("Observação sintética de verificação.")
+                );
+            }
+        });
+    }
+    while let Some(result) = groups.join_next().await {
+        result.expect("cada grupo deve verificar os seus roteiros em bancos isolados");
     }
 }
 
@@ -2699,6 +2965,23 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("miyake-funcoes", "conflito_simbolico"),
         ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
         ("fleming-calibracao", "confianca_logica"),
+        ("chc21-gv", "reconhecimento_arranjos"),
+        ("atencao-redes", "pista_espacial"),
+        ("atencao-redes", "aviso_temporal"),
+        ("chc21-gv", "integracao_regioes_visuais"),
+        ("baddeley-sistemas", "pares_figura_palavra"),
+        ("chc21-gc", "concordancia_gramatical"),
+        ("johnson-monitoramento-fonte", "atribuicao_fonte_externa"),
+        ("chc21-gv", "contorno_embutido"),
+        ("chc21-gv", "transformacao_visual"),
+        ("chc21-gv", "rastreamento_espacial"),
+        ("chc21-gf", "proporcoes_cartoes"),
+        ("rdoc21-processos-outros", "acesso_informacao_personagem"),
+        (
+            "einstein-prospectiva-evento",
+            "classificacao_com_acao_adiada",
+        ),
+        ("chc21-gv", "comparacao_segmentos_em_contexto"),
     ] {
         let root = private_test_root();
         let router = app(
@@ -2708,6 +2991,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         hmaa_profile(&router).await;
         let mut settings = hmaa_get(&router).await["settings"].clone();
         settings["level"] = json!(4);
+        settings["minutes"] = json!(60);
         settings["focus"] = json!(scope);
         assert_eq!(
             hmaa_config(&router, 0, settings).await,
@@ -2716,8 +3000,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
         assert_eq!(
             post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
-            StatusCode::NO_CONTENT
+            StatusCode::NO_CONTENT,
+            "iniciar {kind} em {scope}"
         );
+        let deferred = kind == "classificacao_com_acao_adiada";
+        let length_comparison = kind == "comparacao_segmentos_em_contexto";
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
             .unwrap()
@@ -2725,17 +3012,207 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             .enumerate()
             .map(|(index, stimulus)| {
                 let expected = stimulus["expected"].as_bool().unwrap();
-                let answered = index > 0;
-                json!({"signal_present":expected,"response":answered.then_some(expected),
-                    "onset_ms":600,"response_ms":answered.then_some(1000),"frame_ms":16,
-                    "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)})
+                let information = kind == "acesso_informacao_personagem";
+                let answered = index > 0 && !(information && index == 1)
+                    && !(length_comparison && index < 3);
+                let recognition = kind == "reconhecimento_arranjos";
+                let preview = fixtures[kind]["preview_step_ms"].as_u64().map(|step| {
+                    step * stimulus["preview"].as_array().unwrap().len() as u64
+                });
+                let onset = preview.unwrap_or_default() + 600
+                    + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
+                let intentional_error = (recognition && [1, 3].contains(&index))
+                    || (matches!(kind, "pares_figura_palavra" | "atribuicao_fonte_externa" | "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial") && index == 1)
+                    || (kind == "proporcoes_cartoes" && [1, 5].contains(&index));
+                let mut response = expected ^ intentional_error;
+                let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
+                    "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
+                    "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
+                if deferred {
+                    let classified = ![0, 4, 5].contains(&index);
+                    let end = match index {
+                        4 => "pulada",
+                        5 => "interrompida",
+                        _ => "completa",
+                    };
+                    trial["response"] = json!(classified.then_some(expected ^ (index == 2)));
+                    trial["response_ms"] = json!(classified.then_some(onset + 400));
+                    trial["input"] = json!(classified.then_some("toque"));
+                    trial["confidence"] = Value::Null;
+                    trial["prospective_window"] = json!({
+                        "end": end, "ended_ms": onset + if index == 4 || index == 5 { 600 } else { 5000 },
+                        "action": match index {
+                            0 | 5 => Some(json!({"at_ms":onset+500,"input":"toque"})),
+                            2 => Some(json!({"at_ms":onset+200,"input":"teclado"})),
+                            _ => None,
+                        }
+                    });
+                }
+                if let Some(preview) = preview {
+                    trial["preview_ms"] = json!(preview);
+                }
+                if answered && !stimulus["object_key"].is_null() {
+                    trial["object_choice"] = stimulus["object_key"].clone();
+                }
+                if length_comparison {
+                    trial["confidence"] = Value::Null;
+                    match index {
+                        1 => trial["length_disposition"] = json!("indeterminacao"),
+                        2 => trial["length_disposition"] = json!("recusa"),
+                        3 => {
+                            let key = stimulus["object_key"].as_u64().unwrap();
+                            trial["object_choice"] = json!((key + 1) % 3);
+                            trial["response"] = json!(false);
+                        }
+                        _ => {}
+                    }
+                }
+                if information && index == 1 {
+                    trial["information_detail"] = json!({"kind":"abstention"});
+                }
+                if information && index == 2 {
+                    trial["information_detail"] = json!({"kind":"reason","basis":"outro"});
+                }
+                if information && index == 3 {
+                    let key = stimulus["object_key"].as_u64().unwrap();
+                    let options = stimulus["information_case"]["options"].as_array().unwrap();
+                    let undecided = options.iter().position(|option| option == "informacao_insuficiente").unwrap() as u64;
+                    trial["object_choice"] = json!(undecided);
+                    response = undecided == key;
+                    trial["response"] = json!(response);
+                }
+                if kind == "proporcoes_cartoes" {
+                    let work = match index {
+                        1 => {
+                            let case = &stimulus["proportion"];
+                            let reference = &case["reference"];
+                            let selected = &case["options"][usize::from(!response)];
+                            let left = selected["marked"].as_u64().unwrap() * reference["total"].as_u64().unwrap();
+                            let right = reference["marked"].as_u64().unwrap() * selected["total"].as_u64().unwrap();
+                            Some(json!({"method":"produtos","pair":[left,right]}))
+                        }
+                        2 => Some(json!({"method":"somente_marcados"})),
+                        3 => Some(json!({"method":"produtos","pair":[0,0]})),
+                        4 => Some(json!({"method":"produtos"})),
+                        6 => Some(json!({"method":"somente_totais"})),
+                        _ => None,
+                    };
+                    if let Some(work) = work {
+                        trial["proportion_procedure"] = work;
+                    }
+                }
+                trial
             })
             .collect();
         let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
-            "accepted":false,"observation":{"device":"celular","duration_ms":30000,
+            "accepted":false,"observation":{"device":"celular","duration_ms":if deferred { 80000 } else { 30000 },
             "interruptions":0,"block":{"kind":kind,"trials":trials}}});
+        if deferred {
+            save["observation"]["interruptions"] = json!(2);
+            save["observation"]["interruption_events"] = json!([
+                {"reason":"manual","elapsed_ms":100},
+                {"reason":"pagina_oculta","elapsed_ms":28750}
+            ]);
+        }
         assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
         save["accepted"] = json!(true);
+        if matches!(
+            kind,
+            "contorno_embutido"
+                | "transformacao_visual"
+                | "rastreamento_espacial"
+                | "proporcoes_cartoes"
+        ) {
+            let mut forged = save.clone();
+            let trial = &mut forged["observation"]["block"]["trials"][0];
+            trial["signal_present"] = json!(!trial["signal_present"].as_bool().unwrap());
+            assert_eq!(post(forged).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "proporcoes_cartoes" {
+            let mut omitted = save.clone();
+            omitted["observation"]["block"]["trials"][0]["proportion_procedure"] =
+                json!({"method":"somente_totais"});
+            assert_eq!(post(omitted).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut out_of_bounds = save.clone();
+            out_of_bounds["observation"]["block"]["trials"][1]["proportion_procedure"] =
+                json!({"method":"produtos","pair":[7057,0]});
+            assert_eq!(post(out_of_bounds).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "rastreamento_espacial" {
+            let mut misplaced_work = save.clone();
+            misplaced_work["observation"]["block"]["trials"][1]["proportion_procedure"] =
+                json!({"method":"indeterminado"});
+            assert_eq!(post(misplaced_work).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "acesso_informacao_personagem" {
+            let mut bad_index = save.clone();
+            bad_index["observation"]["block"]["trials"][2]["object_choice"] = json!(3);
+            assert_eq!(post(bad_index).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut forged_key = save.clone();
+            forged_key["observation"]["block"]["trials"][2]["response"] = json!(false);
+            assert_eq!(post(forged_key).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut unrecorded_choice = save.clone();
+            unrecorded_choice["observation"]["block"]["trials"][0]["information_detail"] =
+                json!({"kind":"reason","basis":"aviso_atualizado"});
+            assert_eq!(
+                post(unrecorded_choice).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        }
+        if length_comparison {
+            let mut absent_and_answered = save.clone();
+            absent_and_answered["observation"]["block"]["trials"][3]["length_disposition"] =
+                json!("recusa");
+            assert_eq!(
+                post(absent_and_answered).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+            let mut wrong_key = save.clone();
+            wrong_key["observation"]["block"]["trials"][3]["response"] = json!(true);
+            assert_eq!(post(wrong_key).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut outside_options = save.clone();
+            outside_options["observation"]["block"]["trials"][3]["object_choice"] = json!(3);
+            assert_eq!(
+                post(outside_options).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        }
+        if deferred {
+            let mut after_skip = save.clone();
+            after_skip["observation"]["block"]["trials"][4]["prospective_window"]["action"] =
+                json!({"at_ms":2000,"input":"mouse"});
+            assert_eq!(post(after_skip).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut fabricated_condition = save.clone();
+            fabricated_condition["observation"]["block"]["trials"][2]["signal_present"] =
+                json!(false);
+            assert_eq!(
+                post(fabricated_condition).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+            let mut early_finish = save.clone();
+            early_finish["observation"]["block"]["trials"][0]["prospective_window"]["ended_ms"] =
+                json!(3000);
+            assert_eq!(post(early_finish).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut unreported_interruption = save.clone();
+            unreported_interruption["observation"]["interruptions"] = json!(0);
+            unreported_interruption["observation"]["interruption_events"] = json!([]);
+            assert_eq!(
+                post(unreported_interruption).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        } else if kind == "acesso_informacao_personagem" {
+            let mut misplaced = save.clone();
+            misplaced["observation"]["block"]["trials"][0]["prospective_window"] =
+                json!({"end":"pulada","ended_ms":2100,"action":null});
+            assert_eq!(post(misplaced).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut misplaced_length = save.clone();
+            misplaced_length["observation"]["block"]["trials"][0]["length_disposition"] =
+                json!("indeterminacao");
+            assert_eq!(
+                post(misplaced_length).await,
+                StatusCode::UNPROCESSABLE_ENTITY
+            );
+        }
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
             post(json!({"revision":3,"action":"pausar"})).await,
@@ -2761,6 +3238,72 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if length_comparison {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["exact"], 8);
+            let conditions = summary["conditions"].as_array().unwrap();
+            let count = |key: &str| {
+                conditions
+                    .iter()
+                    .map(|row| row["length_dispositions"][key].as_u64().unwrap())
+                    .sum::<u64>()
+            };
+            assert_eq!(count("indeterminate"), 1);
+            assert_eq!(count("refused"), 1);
+            let trials = &entry["experiment"]["draft"]["block"]["trials"];
+            assert!(trials[0]["length_disposition"].is_null());
+            assert!(trials[1]["response_ms"].is_null());
+            assert_eq!(trials[2]["length_disposition"], "recusa");
+        }
+        if deferred {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["conditions"][0]["counts"]["errors"], 1);
+            assert_eq!(
+                summary["conditions"][0]["prospective"]["complete_marked"],
+                1
+            );
+            assert_eq!(
+                summary["conditions"][0]["prospective"]["complete_unmarked"],
+                2
+            );
+            assert_eq!(summary["conditions"][0]["prospective"]["skipped"], 1);
+            assert_eq!(summary["conditions"][1]["prospective"]["partial_marked"], 1);
+            assert_eq!(summary["conditions"][1]["prospective"]["interrupted"], 1);
+            assert_eq!(
+                summary["conditions"][1]["prospective"]["full_classification_omissions"],
+                1
+            );
+            let trials = &entry["experiment"]["draft"]["block"]["trials"];
+            assert!(trials[0]["response"].is_null());
+            assert_eq!(trials[0]["prospective_window"]["action"]["input"], "toque");
+            assert_eq!(
+                entry["experiment"]["draft"]["interruption_events"][0]["elapsed_ms"],
+                100
+            );
+        }
+        if kind == "acesso_informacao_personagem" {
+            assert_eq!(summary["trials"], 18);
+            let conditions = summary["conditions"].as_array().unwrap();
+            let sum = |field: &str| {
+                conditions
+                    .iter()
+                    .map(|row| row["information"][field].as_u64().unwrap())
+                    .sum::<u64>()
+            };
+            assert_eq!(sum("voluntary_abstentions"), 1);
+            assert_eq!(sum("timed_omissions"), 1);
+            assert_eq!(sum("justifications"), 1);
+            assert!(sum("insufficient_information") >= 5);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert!(trials[0]["information_detail"].is_null());
+            assert_eq!(
+                trials[1]["information_detail"],
+                json!({"kind":"abstention"})
+            );
+            assert!(!entry.to_string().contains("guia da mostra de cartazes"));
+        }
         if kind == "confianca_logica" {
             let confidence = &summary["confidence_accuracy"];
             assert_eq!(confidence["missing_among_answers"], 1);
@@ -2768,6 +3311,114 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert!((confidence["brier"].as_f64().unwrap() - 0.09).abs() < 1e-12);
         } else {
             assert!(summary.get("confidence_accuracy").is_none());
+        }
+        if kind == "reconhecimento_arranjos" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(
+                conditions[0]["recognition"],
+                json!({"hits":1,"false_alarms":0,"misses":0,"correct_rejections":2,"confidence_responses":3})
+            );
+            assert_eq!(
+                conditions[1]["recognition"],
+                json!({"hits":1,"false_alarms":1,"misses":1,"correct_rejections":1,"confidence_responses":3})
+            );
+        }
+        if kind == "pista_espacial" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["trials"], 8);
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["correct"], 8);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials.len(), 16);
+            assert_eq!(trials[1]["preview_ms"], 800);
+            assert_eq!(trials[1]["onset_ms"], 1400);
+        }
+        if kind == "aviso_temporal" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["correct"], 8);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials[0]["preview_ms"], 900);
+            assert_eq!(trials[1]["preview_ms"], 900);
+        }
+        if kind == "integracao_regioes_visuais" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 4);
+            assert!(
+                conditions
+                    .iter()
+                    .all(|condition| condition["counts"]["trials"] == 4)
+            );
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials.len(), 16);
+            assert!(trials.iter().all(|trial| trial["preview_ms"] == 1300));
+            assert!(trials[0].get("object_choice").is_none());
+            assert_eq!(
+                trials[1]["object_choice"],
+                fixtures[kind]["trials"][1]["object_key"]
+            );
+        }
+        if kind == "pares_figura_palavra" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["recognition"]["false_alarms"], 1);
+            assert_eq!(conditions[0]["recognition"]["hits"], 4);
+            assert_eq!(conditions[1]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["recognition"]["hits"], 3);
+            let trials = entry["experiment"]["draft"]["block"]["trials"]
+                .as_array()
+                .unwrap();
+            assert_eq!(trials[0]["preview_ms"], 1800);
+            assert_eq!(trials[1]["preview_ms"], 1800);
+        }
+        if kind == "concordancia_gramatical" {
+            let conditions = &summary["conditions"];
+            assert_eq!(conditions[0]["counts"]["trials"], 8);
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["correct"], 8);
+            assert!(conditions[0].get("recognition").is_none());
+        }
+        if kind == "atribuicao_fonte_externa" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 4);
+            assert!(
+                conditions
+                    .iter()
+                    .all(|condition| condition["counts"]["trials"] == 4)
+            );
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["errors"], 1);
+            assert_eq!(summary["exact"], 14);
+        }
+        if matches!(
+            kind,
+            "contorno_embutido" | "transformacao_visual" | "rastreamento_espacial"
+        ) {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 8);
+            assert!(conditions.iter().all(|cell| cell["counts"]["trials"] == 2));
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[6]["counts"]["errors"], 1);
+            assert_eq!(summary["exact"], 14);
+        }
+        if kind == "proporcoes_cartoes" {
+            assert_eq!(summary["omissions"], 1);
+            assert_eq!(summary["exact"], 13);
+            assert_eq!(
+                summary["proportion_procedure"],
+                json!({
+                    "raw_count_only":2, "arithmetic_discrepancy":1,"verified_products":1,
+                    "incorrect_choice_with_verified_products":1,"undetermined":11
+                })
+            );
+        } else {
+            assert!(summary.get("proportion_procedure").is_none());
         }
         let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
         assert_eq!(
@@ -2779,6 +3430,145 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
         assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
     }
+}
+
+#[tokio::test]
+async fn spatial_reordering_preserves_rule_prefix_and_missing_opportunities() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "chc21-gwm";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(4);
+    settings["minutes"] = json!(60);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let kind = "reordenacao_espacial";
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+        StatusCode::NO_CONTENT
+    );
+    let design: Value = serde_json::from_str(include_str!(
+        "../../../catalog/hmaa-spatial-reordering.json"
+    ))
+    .unwrap();
+    let trials: Vec<_> = design["trials"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let mut expected = row["positions"].as_array().unwrap().clone();
+            if row["condition"] == "inversa" && index != 2 {
+                expected.reverse();
+            }
+            let mut trial = json!({"shown_cells":3,"presentation_ms":1950,"rule_delay_ms":500,
+            "recall_ms":900,"choice":expected,"input":"teclado","end":"completa"});
+            match index {
+                3 => {
+                    trial["choice"] = json!([6]);
+                    trial["end"] = json!("recusa");
+                }
+                4 => {
+                    trial = json!({"shown_cells":2,"presentation_ms":850,"rule_delay_ms":null,
+                    "recall_ms":null,"choice":[],"input":null,"end":"interrompida"});
+                }
+                5 => {
+                    trial["choice"] = json!([]);
+                    trial["input"] = Value::Null;
+                    trial["recall_ms"] = json!(10000);
+                    trial["end"] = json!("tempo");
+                }
+                6 => {
+                    trial["choice"] = json!([4]);
+                    trial["recall_ms"] = json!(10000);
+                    trial["end"] = json!("tempo");
+                }
+                7 => {
+                    trial["choice"] = json!([8]);
+                    trial["end"] = json!("interrompida");
+                }
+                _ => {}
+            }
+            trial
+        })
+        .collect();
+    let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
+        "accepted":false,"observation":{"device":"celular","duration_ms":70000,"interruptions":3,
+            "interruption_events":[{"reason":"manual","elapsed_ms":100},
+                {"reason":"pagina_oculta","elapsed_ms":15400},
+                {"reason":"manual","elapsed_ms":44500}],
+            "block":{"kind":kind,"trials":trials}}});
+    assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
+    save["accepted"] = json!(true);
+    let mut duplicate = save.clone();
+    duplicate["observation"]["block"]["trials"][0]["choice"] = json!([0, 0, 4]);
+    assert_eq!(post(duplicate).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut premature = save.clone();
+    premature["observation"]["block"]["trials"][4]["choice"] = json!([3]);
+    premature["observation"]["block"]["trials"][4]["input"] = json!("toque");
+    assert_eq!(post(premature).await, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut rule_overwritten = save.clone();
+    rule_overwritten["observation"]["block"]["trials"][1]["condition"] = json!("direta");
+    assert_eq!(
+        post(rule_overwritten).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let mut no_interruptions = save.clone();
+    no_interruptions["observation"]["interruptions"] = json!(0);
+    no_interruptions["observation"]["interruption_events"] = json!([]);
+    assert_eq!(
+        post(no_interruptions).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(post(save).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":3,"action":"pausar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":4,"action":"retomar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":5,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let route = "/api/personal/evidence/chs-manipulacao-ordem";
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entry = &export["personal_research"]["entries"][0];
+    let summary = &entry["experiment"]["summary"];
+    assert_eq!(summary["trials"], 12);
+    let direct = &summary["spatial_order"][0];
+    let inverse = &summary["spatial_order"][1];
+    assert_eq!(direct["refused"], 1);
+    assert_eq!(direct["interrupted"], 2);
+    assert_eq!(inverse["positions"]["misplaced"], 2);
+    assert_eq!(inverse["positions"]["intrusions"], 1);
+    assert_eq!(inverse["positions"]["omissions"], 5);
+    assert_eq!(inverse["timed_out"], 2);
+    let trials = &entry["experiment"]["draft"]["block"]["trials"];
+    assert_eq!(trials[3]["choice"], json!([6]));
+    assert!(trials[4]["recall_ms"].is_null());
+    assert_eq!(trials[7]["choice"], json!([8]));
+    let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &entry_route, Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
 }
 
 #[tokio::test]

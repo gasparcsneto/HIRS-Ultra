@@ -35,14 +35,343 @@ static VISUAL_STIMULI: LazyLock<[VisualStimulus; STRUCTURE_TRIALS]> = LazyLock::
 struct BinaryStimulus {
     condition: usize,
     expected: bool,
+    display: String,
+    object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
+    contour: Option<[[u8; 4]; 5]>,
+    segments: Option<Vec<[u8; 4]>>,
+    transform: Option<GridTransform>,
+    trace: Option<RouteTrace>,
+    proportion: Option<ProportionCase>,
+    information_case: Option<InformationCase>,
+    prospective_case: Option<ProspectiveCase>,
+    length_case: Option<LengthCase>,
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum LengthComparison {
+    AMenor,
+    Iguais,
+    AMaior,
+}
+
+#[derive(Deserialize)]
+struct LengthCase {
+    lengths: [u16; 2],
+    peripheral_spacing: Option<[u16; 2]>,
+    options: [LengthComparison; 3],
+}
+
+impl LengthCase {
+    fn key(&self, condition: usize) -> Option<u8> {
+        let [a, b] = self.lengths;
+        let geometry = match a.cmp(&b) {
+            std::cmp::Ordering::Less => LengthComparison::AMenor,
+            std::cmp::Ordering::Equal => LengthComparison::Iguais,
+            std::cmp::Ordering::Greater => LengthComparison::AMaior,
+        };
+        let context_valid = match self.peripheral_spacing {
+            None => condition == 0,
+            Some([82, 112] | [112, 82]) => condition == 1,
+            Some(_) => false,
+        };
+        let [first, second, third] = self.options;
+        if !context_valid
+            || ![a, b].into_iter().all(|length| (40..=72).contains(&length))
+            || first == second
+            || first == third
+            || second == third
+        {
+            return None;
+        }
+        self.options
+            .iter()
+            .position(|&option| option == geometry)
+            .and_then(|index| u8::try_from(index).ok())
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum CardSymbol {
+    Losango,
+    Quadrado,
+    Circulo,
+    Semicirculo,
+    Cruz,
+    Triangulo,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum CardStroke {
+    Continua,
+    Tracejada,
+}
+
+#[derive(Deserialize)]
+struct ProspectiveCase {
+    symbol: CardSymbol,
+    stroke: CardStroke,
+}
+
+impl ProspectiveCase {
+    fn condition(&self) -> usize {
+        match self.symbol {
+            CardSymbol::Losango => 0,
+            CardSymbol::Quadrado => 1,
+            _ => 2,
+        }
+    }
+
+    fn expected(&self) -> bool {
+        matches!(self.stroke, CardStroke::Continua)
+    }
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum InformationOption {
+    LocalAnterior,
+    LocalAtual,
+    InformacaoInsuficiente,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum NoticeAccess {
+    ConsultaAtualizadaConfirmada,
+    SomenteConsultaAnteriorConfirmada,
+    ConsultaDaAtualizacaoIndeterminada,
+}
+
+#[derive(Deserialize)]
+struct InformationCase {
+    previous_place: String,
+    updated_place: String,
+    access: NoticeAccess,
+    options: [InformationOption; 3],
+}
+
+impl InformationCase {
+    fn key(&self, condition: usize) -> Option<u8> {
+        use InformationOption::*;
+        let (expected_condition, answer) = match self.access {
+            NoticeAccess::ConsultaAtualizadaConfirmada => (0, LocalAtual),
+            NoticeAccess::SomenteConsultaAnteriorConfirmada => (1, LocalAnterior),
+            NoticeAccess::ConsultaDaAtualizacaoIndeterminada => (2, InformacaoInsuficiente),
+        };
+        let [a, b, c] = self.options;
+        if condition != expected_condition
+            || self.previous_place.trim().is_empty()
+            || self.updated_place.trim().is_empty()
+            || self.previous_place.trim() == self.updated_place.trim()
+            || a == b
+            || a == c
+            || b == c
+        {
+            return None;
+        }
+        self.options
+            .iter()
+            .position(|option| *option == answer)
+            .map(|index| index as u8)
+    }
+}
+
+const PROPORTION_MAX_CARDS: u16 = 84;
+
+#[derive(Clone, Copy, Deserialize)]
+struct CardBatch {
+    marked: u16,
+    total: u16,
+}
+
+impl CardBatch {
+    fn valid(self) -> bool {
+        (1..self.total).contains(&self.marked) && self.total <= PROPORTION_MAX_CARDS
+    }
+}
+
+#[derive(Deserialize)]
+struct ProportionCase {
+    reference: CardBatch,
+    options: [CardBatch; 2],
+}
+
+impl ProportionCase {
+    fn products(&self, option: CardBatch) -> [u32; 2] {
+        [
+            u32::from(option.marked) * u32::from(self.reference.total),
+            u32::from(self.reference.marked) * u32::from(option.total),
+        ]
+    }
+
+    fn reaches_a(&self) -> Option<bool> {
+        if !self.reference.valid() || !self.options.into_iter().all(CardBatch::valid) {
+            return None;
+        }
+        let matches = self.options.map(|option| {
+            let [left, right] = self.products(option);
+            left == right
+        });
+        match matches {
+            [true, false] => Some(true),
+            [false, true] => Some(false),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct RouteTrace {
+    start_lane: u8,
+    swaps: [u8; 8],
+    end_lanes: [u8; 2],
+}
+
+impl RouteTrace {
+    fn reaches_a(&self) -> Option<bool> {
+        let [a, b] = self.end_lanes;
+        if self.start_lane >= 4 || a >= 4 || b >= 4 || a == b {
+            return None;
+        }
+        let mut lane = self.start_lane;
+        for upper in self.swaps {
+            if upper >= 3 {
+                return None;
+            }
+            if lane == upper {
+                lane += 1;
+            } else if lane == upper + 1 {
+                lane -= 1;
+            }
+        }
+        match lane {
+            end if end == a => Some(true),
+            end if end == b => Some(false),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum GridOperation {
+    #[serde(rename = "girar_90_horario")]
+    GirarHorario,
+    EspelharEsquerdaDireita,
+}
+
+#[derive(Deserialize)]
+struct GridTransform {
+    reference_grid: [String; 5],
+    proposed_grid: [String; 5],
+    operations: [GridOperation; 2],
+}
+
+impl GridTransform {
+    fn mask(grid: &[String; 5]) -> Option<u32> {
+        grid.iter().enumerate().try_fold(0, |mask, (y, row)| {
+            if row.len() != 5 {
+                return None;
+            }
+            row.bytes()
+                .enumerate()
+                .try_fold(mask, |mask, (x, cell)| match cell {
+                    b'0' => Some(mask),
+                    b'1' => Some(mask | 1 << (5 * y + x)),
+                    _ => None,
+                })
+        })
+    }
+
+    fn apply(mask: u32, operation: GridOperation) -> u32 {
+        let mut result = 0;
+        for index in 0..25 {
+            if mask & (1 << index) == 0 {
+                continue;
+            }
+            let (x, y) = (index % 5, index / 5);
+            let (next_x, next_y) = match operation {
+                GridOperation::GirarHorario => (4 - y, x),
+                GridOperation::EspelharEsquerdaDireita => (4 - x, y),
+            };
+            result |= 1 << (5 * next_y + next_x);
+        }
+        result
+    }
+
+    fn matches(&self) -> Option<bool> {
+        let original = Self::mask(&self.reference_grid)?;
+        let proposed = Self::mask(&self.proposed_grid)?;
+        Some(self.operations.into_iter().fold(original, Self::apply) == proposed)
+    }
+}
+
+impl BinaryStimulus {
+    fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ComparacaoSegmentosEmContexto {
+            let derived = self.length_case.as_ref()?.key(self.condition)?;
+            return (self.object_key == Some(derived) && self.expected).then_some(true);
+        }
+        if kind == Kind::ClassificacaoComAcaoAdiada {
+            let case = self.prospective_case.as_ref()?;
+            return (self.condition == case.condition() && self.expected == case.expected())
+                .then_some(case.expected());
+        }
+        if kind == Kind::AcessoInformacaoPersonagem {
+            let derived = self.information_case.as_ref()?.key(self.condition)?;
+            return (self.object_key == Some(derived) && self.expected).then_some(true);
+        }
+        if kind == Kind::ProporcoesCartoes {
+            return self.proportion.as_ref()?.reaches_a();
+        }
+        if kind == Kind::RastreamentoEspacial {
+            return self.trace.as_ref()?.reaches_a();
+        }
+        if kind == Kind::TransformacaoVisual {
+            return self.transform.as_ref()?.matches();
+        }
+        if kind == Kind::ContornoEmbutido {
+            let contour = self.contour.as_ref()?;
+            let segments = self.segments.as_ref()?;
+            let max_x = contour.iter().flat_map(|&[x1, _, x2, _]| [x1, x2]).max()?;
+            let max_y = contour.iter().flat_map(|&[_, y1, _, y2]| [y1, y2]).max()?;
+            let offsets_x = 0..=5_u8.checked_sub(max_x)?;
+            let offsets_y = 0..=5_u8.checked_sub(max_y)?;
+            return Some(offsets_x.into_iter().any(|dx| {
+                offsets_y.clone().any(|dy| {
+                    contour.iter().all(|&[x1, y1, x2, y2]| {
+                        segments.contains(&[x1 + dx, y1 + dy, x2 + dx, y2 + dy])
+                    })
+                })
+            }));
+        }
+        if kind != Kind::AtribuicaoFonteExterna {
+            return Some(self.expected);
+        }
+        self.preview.iter().find_map(|entry| {
+            let (source, item) = entry.split_once(" · ")?;
+            if item != self.display {
+                return None;
+            }
+            match source {
+                "Fonte A" => Some(true),
+                "Fonte B" => Some(false),
+                _ => None,
+            }
+        })
+    }
 }
 
 #[derive(Deserialize)]
 struct BinaryDesign {
     labels: Vec<String>,
     preview_step_ms: Option<u32>,
+    post_preview_ms: Option<u32>,
     limit_ms: u32,
     trials: Vec<BinaryStimulus>,
 }
@@ -52,17 +381,99 @@ static BINARY_DESIGNS: LazyLock<BTreeMap<Kind, BinaryDesign>> = LazyLock::new(||
         .expect("estímulos binários originais")
 });
 
+#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RecallCondition {
+    Visual,
+    Verbal,
+}
+
+#[derive(Deserialize)]
+struct RecallStimulus {
+    pair: u8,
+    condition: RecallCondition,
+    target: [u8; 3],
+    distractors: [String; 3],
+}
+
+#[derive(Deserialize)]
+struct RecallDesign {
+    step_ms: u32,
+    trials: Vec<RecallStimulus>,
+}
+
+static RECALL_DESIGN: LazyLock<RecallDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-verbal-interference.json"
+    ))
+    .expect("estímulos originais de evocação serial")
+});
+
+#[derive(Clone, Copy, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum SpatialOrder {
+    Direta,
+    Inversa,
+}
+
+#[derive(Deserialize)]
+struct SpatialOrderStimulus {
+    condition: SpatialOrder,
+    positions: [u8; 3],
+}
+
+impl SpatialOrderStimulus {
+    fn expected(&self) -> [u8; 3] {
+        let mut expected = self.positions;
+        if self.condition == SpatialOrder::Inversa {
+            expected.reverse();
+        }
+        expected
+    }
+}
+
+#[derive(Deserialize)]
+struct SpatialOrderDesign {
+    step_ms: u32,
+    rule_delay_ms: u32,
+    answer_limit_ms: u32,
+    trials: Vec<SpatialOrderStimulus>,
+}
+
+static SPATIAL_ORDER: LazyLock<SpatialOrderDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-spatial-reordering.json"
+    ))
+    .expect("sequência original de reordenação espacial")
+});
+
 #[derive(Clone, Copy, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
     MemoriaEspacial,
+    ReordenacaoEspacial,
     MemoriaVerbal,
+    EvocacaoInterferenciaVerbal,
     DeteccaoVisual,
     EstruturaVisual,
     BuscaVisual,
+    PistaEspacial,
+    AvisoTemporal,
+    IntegracaoRegioesVisuais,
     PadraoNumerico,
     ReconhecimentoVerbal,
+    ReconhecimentoArranjos,
+    ParesFiguraPalavra,
+    AtribuicaoFonteExterna,
+    ContornoEmbutido,
+    TransformacaoVisual,
+    RastreamentoEspacial,
+    ProporcoesCartoes,
+    AcessoInformacaoPersonagem,
+    ClassificacaoComAcaoAdiada,
+    ComparacaoSegmentosEmContexto,
+    ConcordanciaGramatical,
     AtualizacaoMemoria,
     TrocaRegra,
     MonitoramentoSequencial,
@@ -108,6 +519,76 @@ pub struct Memory {
     input: Input,
 }
 
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum SpatialOrderEnd {
+    Completa,
+    Tempo,
+    Recusa,
+    Interrompida,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SpatialOrderTrial {
+    shown_cells: u8,
+    presentation_ms: u32,
+    rule_delay_ms: Option<u32>,
+    recall_ms: Option<u32>,
+    choice: Vec<u8>,
+    input: Option<Input>,
+    end: SpatialOrderEnd,
+}
+
+impl SpatialOrderTrial {
+    fn valid(&self) -> bool {
+        let design = &*SPATIAL_ORDER;
+        if !(1..=3).contains(&self.shown_cells)
+            || self.choice.len() > 3
+            || self
+                .choice
+                .iter()
+                .enumerate()
+                .any(|(index, cell)| *cell >= 9 || self.choice[..index].contains(cell))
+            || self.input.is_some() == self.choice.is_empty()
+        {
+            return false;
+        }
+        let last_frame = design.step_ms * u32::from(self.shown_cells - 1);
+        if self.presentation_ms < last_frame.saturating_sub(100) {
+            return false;
+        }
+        match (self.rule_delay_ms, self.recall_ms) {
+            (None, None) => {
+                self.choice.is_empty() && matches!(self.end, SpatialOrderEnd::Interrompida)
+            }
+            (Some(delay), Some(recall)) => {
+                let display = design.step_ms * 3;
+                let nominal_gap = design.rule_delay_ms;
+                let limit = design.answer_limit_ms;
+                self.shown_cells == 3
+                    && (display.saturating_sub(100)..=display + 800).contains(&self.presentation_ms)
+                    && (nominal_gap.saturating_sub(100)..=nominal_gap + 800).contains(&delay)
+                    && match self.end {
+                        SpatialOrderEnd::Completa => self.choice.len() == 3 && recall <= limit,
+                        SpatialOrderEnd::Tempo => {
+                            self.choice.len() < 3 && (limit..=limit + 800).contains(&recall)
+                        }
+                        SpatialOrderEnd::Recusa => self.choice.len() < 3 && recall < limit,
+                        SpatialOrderEnd::Interrompida => self.choice.len() < 3,
+                    }
+            }
+            _ => false,
+        }
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        u64::from(self.presentation_ms)
+            + u64::from(self.rule_delay_ms.unwrap_or(0))
+            + u64::from(self.recall_ms.unwrap_or(0))
+    }
+}
+
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct VerbalMemory {
@@ -117,6 +598,38 @@ pub struct VerbalMemory {
     recall_ms: u32,
     option_order: [u8; 9],
     input: Input,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SerialRecall {
+    pair: u8,
+    condition: RecallCondition,
+    target: [u8; 3],
+    choice: [Option<u8>; 3],
+    presentation_ms: u32,
+    interval_ms: u32,
+    recall_ms: u32,
+    input: Input,
+}
+
+impl SerialRecall {
+    fn matches(&self, stimulus: &RecallStimulus, step_ms: u32) -> bool {
+        let timing_matches = |elapsed: u32, steps: usize| {
+            let nominal = step_ms * steps as u32;
+            (nominal - 100..=nominal + 800).contains(&elapsed)
+        };
+        self.pair == stimulus.pair
+            && self.condition == stimulus.condition
+            && self.target == stimulus.target
+            && timing_matches(self.presentation_ms, stimulus.target.len())
+            && timing_matches(self.interval_ms, stimulus.distractors.len())
+            && self.choice.iter().flatten().all(|&code| code <= 9)
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        u64::from(self.presentation_ms) + u64::from(self.interval_ms) + u64::from(self.recall_ms)
+    }
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -145,7 +658,86 @@ pub struct Detection {
     input: Option<Input>,
     confidence: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    object_choice: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     preview_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    proportion_procedure: Option<ProportionProcedure>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    information_detail: Option<InformationDetail>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    prospective_window: Option<ProspectiveWindow>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    length_disposition: Option<LengthDisposition>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum LengthDisposition {
+    Indeterminacao,
+    Recusa,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum WindowEnd {
+    Completa,
+    Pulada,
+    Interrompida,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ProspectiveAction {
+    at_ms: u32,
+    input: Input,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ProspectiveWindow {
+    end: WindowEnd,
+    ended_ms: u32,
+    action: Option<ProspectiveAction>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+enum InformationDetail {
+    Abstention,
+    Reason { basis: InformationBasis },
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum InformationBasis {
+    AvisoAnterior,
+    AvisoAtualizado,
+    AcessoIndeterminado,
+    Outro,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(tag = "method", rename_all = "snake_case", deny_unknown_fields)]
+enum ProportionProcedure {
+    SomenteMarcados,
+    SomenteTotais,
+    Produtos {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pair: Option<[u16; 2]>,
+    },
+    Indeterminado,
+}
+
+impl ProportionProcedure {
+    fn valid(self) -> bool {
+        match self {
+            Self::Produtos { pair: Some(pair) } => pair
+                .into_iter()
+                .all(|value| value <= PROPORTION_MAX_CARDS.pow(2)),
+            _ => true,
+        }
+    }
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -153,12 +745,28 @@ pub struct Detection {
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
     MemoriaEspacial { trials: Vec<Memory> },
+    ReordenacaoEspacial { trials: Vec<SpatialOrderTrial> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
+    EvocacaoInterferenciaVerbal { trials: Vec<SerialRecall> },
     DeteccaoVisual { trials: Vec<Detection> },
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
+    PistaEspacial { trials: Vec<Detection> },
+    AvisoTemporal { trials: Vec<Detection> },
+    IntegracaoRegioesVisuais { trials: Vec<Detection> },
     PadraoNumerico { trials: Vec<Detection> },
     ReconhecimentoVerbal { trials: Vec<Detection> },
+    ReconhecimentoArranjos { trials: Vec<Detection> },
+    ParesFiguraPalavra { trials: Vec<Detection> },
+    AtribuicaoFonteExterna { trials: Vec<Detection> },
+    ContornoEmbutido { trials: Vec<Detection> },
+    TransformacaoVisual { trials: Vec<Detection> },
+    RastreamentoEspacial { trials: Vec<Detection> },
+    ProporcoesCartoes { trials: Vec<Detection> },
+    AcessoInformacaoPersonagem { trials: Vec<Detection> },
+    ClassificacaoComAcaoAdiada { trials: Vec<Detection> },
+    ComparacaoSegmentosEmContexto { trials: Vec<Detection> },
+    ConcordanciaGramatical { trials: Vec<Detection> },
     AtualizacaoMemoria { trials: Vec<Detection> },
     TrocaRegra { trials: Vec<Detection> },
     MonitoramentoSequencial { trials: Vec<Detection> },
@@ -202,6 +810,102 @@ struct Summary {
     conditions: Option<Vec<ConditionResult>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     confidence_accuracy: Option<ConfidenceAccuracy>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    serial_recall: Option<[SerialRecallCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    spatial_order: Option<[SpatialOrderCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    proportion_procedure: Option<ProportionProcedureCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ProportionProcedureCounts {
+    raw_count_only: usize,
+    arithmetic_discrepancy: usize,
+    verified_products: usize,
+    incorrect_choice_with_verified_products: usize,
+    undetermined: usize,
+}
+
+impl ProportionProcedureCounts {
+    fn record(&mut self, trial: &Detection, stimulus: &ProportionCase) {
+        let Some(response) = trial.response else {
+            return;
+        };
+        match trial.proportion_procedure {
+            Some(ProportionProcedure::SomenteMarcados | ProportionProcedure::SomenteTotais) => {
+                self.raw_count_only += 1;
+            }
+            Some(ProportionProcedure::Produtos {
+                pair: Some(reported),
+            }) => {
+                let option = stimulus.options[usize::from(!response)];
+                if reported.map(u32::from) == stimulus.products(option) {
+                    self.verified_products += 1;
+                    self.incorrect_choice_with_verified_products +=
+                        usize::from(stimulus.reaches_a() != Some(response));
+                } else {
+                    self.arithmetic_discrepancy += 1;
+                }
+            }
+            _ => self.undetermined += 1,
+        }
+    }
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct SerialRecallCounts {
+    positions: usize,
+    exact: usize,
+    misplaced: usize,
+    intrusions: usize,
+    omissions: usize,
+}
+
+impl SerialRecallCounts {
+    fn add(&mut self, trial: &SerialRecall) {
+        self.record(&trial.target, &trial.choice);
+    }
+
+    fn record(&mut self, target: &[u8; 3], choice: &[Option<u8>; 3]) {
+        for (position, response) in choice.iter().enumerate() {
+            self.positions += 1;
+            match response {
+                None => self.omissions += 1,
+                Some(code) if *code == target[position] => self.exact += 1,
+                Some(code) if target.contains(code) => self.misplaced += 1,
+                Some(_) => self.intrusions += 1,
+            }
+        }
+    }
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct SpatialOrderCounts {
+    completed: usize,
+    timed_out: usize,
+    refused: usize,
+    interrupted: usize,
+    positions: SerialRecallCounts,
+}
+
+impl SpatialOrderCounts {
+    fn record(&mut self, trial: &SpatialOrderTrial, stimulus: &SpatialOrderStimulus) {
+        match trial.end {
+            SpatialOrderEnd::Completa => self.completed += 1,
+            SpatialOrderEnd::Tempo => self.timed_out += 1,
+            SpatialOrderEnd::Recusa => {
+                self.refused += 1;
+                return;
+            }
+            SpatialOrderEnd::Interrompida => {
+                self.interrupted += 1;
+                return;
+            }
+        }
+        let choice = std::array::from_fn(|index| trial.choice.get(index).copied());
+        self.positions.record(&stimulus.expected(), &choice);
+    }
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -243,6 +947,54 @@ struct VisualCounts {
 struct ConditionResult {
     label: String,
     counts: VisualCounts,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    recognition: Option<DetectionCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    information: Option<InformationCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    prospective: Option<ProspectiveCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    length_dispositions: Option<LengthDispositions>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct LengthDispositions {
+    indeterminate: usize,
+    refused: usize,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct ProspectiveCounts {
+    complete_marked: usize,
+    complete_unmarked: usize,
+    partial_marked: usize,
+    skipped: usize,
+    interrupted: usize,
+    full_classification_omissions: usize,
+}
+
+impl ProspectiveCounts {
+    fn record(&mut self, trial: &Detection, window: &ProspectiveWindow) {
+        match window.end {
+            WindowEnd::Completa => {
+                self.complete_marked += usize::from(window.action.is_some());
+                self.complete_unmarked += usize::from(window.action.is_none());
+                self.full_classification_omissions += usize::from(trial.response.is_none());
+            }
+            WindowEnd::Pulada => self.skipped += 1,
+            WindowEnd::Interrompida => self.interrupted += 1,
+        }
+        self.partial_marked +=
+            usize::from(!matches!(window.end, WindowEnd::Completa) && window.action.is_some());
+    }
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct InformationCounts {
+    insufficient_information: usize,
+    voluntary_abstentions: usize,
+    timed_omissions: usize,
+    justifications: usize,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -254,12 +1006,43 @@ struct DetectionCounts {
     confidence_responses: usize,
 }
 
+impl DetectionCounts {
+    fn record_response(&mut self, signal_present: bool, response: bool) {
+        match (signal_present, response) {
+            (true, true) => self.hits += 1,
+            (false, true) => self.false_alarms += 1,
+            (true, false) => self.misses += 1,
+            (false, false) => self.correct_rejections += 1,
+        }
+    }
+}
+
 impl Block {
     fn binary(&self) -> Option<(&[Detection], &BinaryDesign, Kind)> {
         let (trials, kind) = match self {
             Self::BuscaVisual { trials } => (trials, Kind::BuscaVisual),
+            Self::PistaEspacial { trials } => (trials, Kind::PistaEspacial),
+            Self::AvisoTemporal { trials } => (trials, Kind::AvisoTemporal),
+            Self::IntegracaoRegioesVisuais { trials } => (trials, Kind::IntegracaoRegioesVisuais),
             Self::PadraoNumerico { trials } => (trials, Kind::PadraoNumerico),
             Self::ReconhecimentoVerbal { trials } => (trials, Kind::ReconhecimentoVerbal),
+            Self::ReconhecimentoArranjos { trials } => (trials, Kind::ReconhecimentoArranjos),
+            Self::ParesFiguraPalavra { trials } => (trials, Kind::ParesFiguraPalavra),
+            Self::AtribuicaoFonteExterna { trials } => (trials, Kind::AtribuicaoFonteExterna),
+            Self::ContornoEmbutido { trials } => (trials, Kind::ContornoEmbutido),
+            Self::TransformacaoVisual { trials } => (trials, Kind::TransformacaoVisual),
+            Self::RastreamentoEspacial { trials } => (trials, Kind::RastreamentoEspacial),
+            Self::ProporcoesCartoes { trials } => (trials, Kind::ProporcoesCartoes),
+            Self::ComparacaoSegmentosEmContexto { trials } => {
+                (trials, Kind::ComparacaoSegmentosEmContexto)
+            }
+            Self::ClassificacaoComAcaoAdiada { trials } => {
+                (trials, Kind::ClassificacaoComAcaoAdiada)
+            }
+            Self::AcessoInformacaoPersonagem { trials } => {
+                (trials, Kind::AcessoInformacaoPersonagem)
+            }
+            Self::ConcordanciaGramatical { trials } => (trials, Kind::ConcordanciaGramatical),
             Self::AtualizacaoMemoria { trials } => (trials, Kind::AtualizacaoMemoria),
             Self::TrocaRegra { trials } => (trials, Kind::TrocaRegra),
             Self::MonitoramentoSequencial { trials } => (trials, Kind::MonitoramentoSequencial),
@@ -278,7 +1061,18 @@ impl Summary {
         counts.trials += 1;
         self.long_frames += usize::from(trial.frame_ms > 50);
         counts.confidence_responses += usize::from(trial.confidence.is_some());
+        if matches!(
+            trial.information_detail,
+            Some(InformationDetail::Abstention)
+        ) || trial.length_disposition.is_some()
+        {
+            return;
+        }
         match trial.response {
+            None if trial
+                .prospective_window
+                .as_ref()
+                .is_some_and(|window| !matches!(window.end, WindowEnd::Completa)) => {}
             None => {
                 counts.omissions += 1;
                 self.omissions += 1;
@@ -310,6 +1104,54 @@ fn unique_cells(cells: &[u8; 3]) -> bool {
 }
 
 impl Detection {
+    fn prospective_valid(&self, kind: Kind, duration_ms: u32, limit: u32) -> bool {
+        if kind != Kind::ClassificacaoComAcaoAdiada {
+            return self.prospective_window.is_none();
+        }
+        let Some(window) = &self.prospective_window else {
+            return false;
+        };
+        let Some(exposure) = window.ended_ms.checked_sub(self.onset_ms) else {
+            return false;
+        };
+        self.confidence.is_none()
+            && window.ended_ms <= duration_ms
+            && match window.end {
+                WindowEnd::Completa => (limit..=limit + 800).contains(&exposure),
+                WindowEnd::Pulada => exposure < limit,
+                WindowEnd::Interrompida => true,
+            }
+            && self
+                .response_ms
+                .is_none_or(|response| response <= window.ended_ms)
+            && window.action.as_ref().is_none_or(|action| {
+                action.at_ms > self.onset_ms
+                    && action.at_ms <= window.ended_ms
+                    && action.at_ms - self.onset_ms <= limit
+            })
+    }
+
+    fn information_valid(&self, case: Option<&InformationCase>, kind: Kind) -> bool {
+        if kind != Kind::AcessoInformacaoPersonagem {
+            return self.information_detail.is_none();
+        }
+        case.is_some()
+            && self.object_choice.is_none_or(|choice| choice < 3)
+            && match self.information_detail {
+                Some(InformationDetail::Abstention) => self.response.is_none(),
+                Some(InformationDetail::Reason { .. }) => self.response.is_some(),
+                None => true,
+            }
+    }
+
+    fn object_matches(&self, key: Option<u8>) -> bool {
+        match (key, self.object_choice, self.response) {
+            (None, None, _) | (Some(_), None, None) => true,
+            (Some(key), Some(choice), Some(correct)) => choice < 4 && correct == (choice == key),
+            _ => false,
+        }
+    }
+
     fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
         match (design.preview_step_ms, self.preview_ms) {
             (None, None) => stimulus.preview.is_empty(),
@@ -318,15 +1160,26 @@ impl Detection {
                 !stimulus.preview.is_empty()
                     && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
                     && ms < self.onset_ms
+                    && design
+                        .post_preview_ms
+                        .is_none_or(|gap| self.onset_ms - ms >= gap)
             }
             _ => false,
         }
     }
 
-    fn valid(&self, duration_ms: u32, limit_ms: u32) -> bool {
+    fn valid(&self, duration_ms: u32, limit_ms: u32, kind: Kind) -> bool {
         (450..=10_000).contains(&self.onset_ms)
             && self.onset_ms <= duration_ms
             && (1..=2_000).contains(&self.frame_ms)
+            && self.proportion_procedure.is_none_or(|procedure| {
+                kind == Kind::ProporcoesCartoes && self.response.is_some() && procedure.valid()
+            })
+            && (kind != Kind::ComparacaoSegmentosEmContexto
+                || self.object_choice.is_none_or(|choice| choice < 3))
+            && self.length_disposition.is_none_or(|_| {
+                kind == Kind::ComparacaoSegmentosEmContexto && self.response.is_none()
+            })
             && match (self.response, self.response_ms, self.input, self.confidence) {
                 (None, None, None, None) => true,
                 (Some(_), Some(time), Some(_), confidence) => {
@@ -361,12 +1214,29 @@ impl Submission {
             observed <= target && (!complete || observed == target)
         };
         if let Some((trials, design, expected_kind)) = self.block.binary() {
+            let windows = || {
+                trials
+                    .iter()
+                    .filter_map(|trial| trial.prospective_window.as_ref())
+            };
             return kind == expected_kind
+                && (kind != Kind::ClassificacaoComAcaoAdiada
+                    || (windows()
+                        .map(|window| u64::from(window.ended_ms))
+                        .sum::<u64>()
+                        <= u64::from(self.duration_ms)
+                        && windows()
+                            .filter(|window| matches!(window.end, WindowEnd::Interrompida))
+                            .count()
+                            <= usize::from(self.interruptions)))
                 && length(trials.len(), design.trials.len())
                 && trials.iter().zip(&design.trials).all(|(trial, stimulus)| {
-                    trial.signal_present == stimulus.expected
+                    Some(trial.signal_present) == stimulus.expected_response(kind)
+                        && trial.object_matches(stimulus.object_key)
+                        && trial.information_valid(stimulus.information_case.as_ref(), kind)
+                        && trial.prospective_valid(kind, self.duration_ms, design.limit_ms)
                         && trial.preview_matches(design, stimulus)
-                        && trial.valid(self.duration_ms, design.limit_ms)
+                        && trial.valid(self.duration_ms, design.limit_ms, kind)
                 });
         }
         match &self.block {
@@ -383,6 +1253,20 @@ impl Submission {
                                 _ => false,
                             }
                     })
+            }
+            Block::ReordenacaoEspacial { trials } if kind == Kind::ReordenacaoEspacial => {
+                length(trials.len(), SPATIAL_ORDER.trials.len())
+                    && trials.iter().all(SpatialOrderTrial::valid)
+                    && trials
+                        .iter()
+                        .map(SpatialOrderTrial::elapsed_ms)
+                        .sum::<u64>()
+                        <= u64::from(self.duration_ms)
+                    && trials
+                        .iter()
+                        .filter(|row| matches!(row.end, SpatialOrderEnd::Interrompida))
+                        .count()
+                        <= usize::from(self.interruptions)
             }
             Block::MemoriaEspacial { trials } if kind == Kind::MemoriaEspacial => {
                 length(trials.len(), MEMORY_TRIALS)
@@ -406,6 +1290,18 @@ impl Submission {
                                 <= self.duration_ms
                     })
             }
+            Block::EvocacaoInterferenciaVerbal { trials }
+                if kind == Kind::EvocacaoInterferenciaVerbal =>
+            {
+                let design = &*RECALL_DESIGN;
+                length(trials.len(), design.trials.len())
+                    && trials
+                        .iter()
+                        .zip(&design.trials)
+                        .all(|(trial, stimulus)| trial.matches(stimulus, design.step_ms))
+                    && trials.iter().map(SerialRecall::elapsed_ms).sum::<u64>()
+                        <= u64::from(self.duration_ms)
+            }
             Block::DeteccaoVisual { trials } if kind == Kind::DeteccaoVisual => {
                 let present = trials.iter().filter(|trial| trial.signal_present).count();
                 length(trials.len(), DETECTION_TRIALS)
@@ -413,7 +1309,10 @@ impl Submission {
                     && trials.len() - present <= DETECTION_TRIALS / 2
                     && trials.iter().all(|trial| {
                         trial.preview_ms.is_none()
-                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS)
+                            && trial.object_matches(None)
+                            && trial.information_valid(None, kind)
+                            && trial.prospective_window.is_none()
+                            && trial.valid(self.duration_ms, REACTION_LIMIT_MS, kind)
                     })
             }
             Block::EstruturaVisual { trials } if kind == Kind::EstruturaVisual => {
@@ -427,8 +1326,11 @@ impl Submission {
                                 Focus::Local => stimulus.parts_cross,
                             };
                             trial.signal_present == expected
+                                && trial.object_matches(None)
+                                && trial.information_valid(None, kind)
+                                && trial.prospective_window.is_none()
                                 && trial.preview_ms.is_none()
-                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS)
+                                && trial.valid(self.duration_ms, STRUCTURE_LIMIT_MS, kind)
                         })
             }
             _ => false,
@@ -443,6 +1345,8 @@ impl Submission {
             structure: None,
             conditions: None,
             confidence_accuracy: None,
+            serial_recall: None, spatial_order: None,
+            proportion_procedure: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -473,11 +1377,36 @@ impl Submission {
                     );
                 }
             }
+            Block::ReordenacaoEspacial { trials } => {
+                let mut counts = [SpatialOrderCounts::default(), SpatialOrderCounts::default()];
+                for (trial, stimulus) in trials.iter().zip(&SPATIAL_ORDER.trials) {
+                    counts[usize::from(stimulus.condition == SpatialOrder::Inversa)]
+                        .record(trial, stimulus);
+                }
+                summary.trials = trials.len();
+                summary.exact = counts.iter().map(|row| row.positions.exact).sum();
+                summary.omissions = counts.iter().map(|row| row.positions.omissions).sum();
+                summary.misplaced = counts.iter().map(|row| row.positions.misplaced).sum();
+                summary.spatial_order = Some(counts);
+                summary.interpretation = "Contagens descritivas das oportunidades completas por regra. Pausas, lembrança, ordem, leitura da regra e dispositivo afetam a resposta. Janelas recusadas ou interrompidas mantêm apenas as escolhas efetivamente registradas.".into();
+            }
             Block::MemoriaEspacial { trials } => {
                 summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));
             }
             Block::MemoriaVerbal { trials } => {
                 summary.record_memory(trials.iter().map(|row| (&row.target, &row.choice)));
+            }
+            Block::EvocacaoInterferenciaVerbal { trials } => {
+                let mut counts = [SerialRecallCounts::default(), SerialRecallCounts::default()];
+                for trial in trials {
+                    counts[usize::from(trial.condition == RecallCondition::Verbal)].add(trial);
+                }
+                summary.trials = trials.len();
+                summary.exact = counts.iter().map(|count| count.exact).sum();
+                summary.omissions = counts.iter().map(|count| count.omissions).sum();
+                summary.misplaced = counts.iter().map(|count| count.misplaced).sum();
+                summary.serial_recall = Some(counts);
+                summary.interpretation = "Contagens descritivas por condição, sem escore. Leitura, digitação, ordem fixa, prática e diferenças visuais podem influenciar as respostas.".into();
             }
             Block::DeteccaoVisual { trials } => {
                 let mut counts = DetectionCounts::default();
@@ -497,12 +1426,7 @@ impl Submission {
                     {
                         summary.early += 1;
                     }
-                    match (trial.signal_present, response) {
-                        (true, true) => counts.hits += 1,
-                        (false, true) => counts.false_alarms += 1,
-                        (true, false) => counts.misses += 1,
-                        (false, false) => counts.correct_rejections += 1,
-                    }
+                    counts.record_response(trial.signal_present, response);
                 }
                 summary.exact = counts.hits + counts.correct_rejections;
                 summary.detection = Some(counts);
@@ -519,8 +1443,22 @@ impl Submission {
                 summary.structure = Some(conditions);
             }
             Block::BuscaVisual { .. }
+            | Block::PistaEspacial { .. }
+            | Block::AvisoTemporal { .. }
+            | Block::IntegracaoRegioesVisuais { .. }
             | Block::PadraoNumerico { .. }
             | Block::ReconhecimentoVerbal { .. }
+            | Block::ReconhecimentoArranjos { .. }
+            | Block::ParesFiguraPalavra { .. }
+            | Block::AtribuicaoFonteExterna { .. }
+            | Block::ContornoEmbutido { .. }
+            | Block::TransformacaoVisual { .. }
+            | Block::RastreamentoEspacial { .. }
+            | Block::ProporcoesCartoes { .. }
+            | Block::AcessoInformacaoPersonagem { .. }
+            | Block::ClassificacaoComAcaoAdiada { .. }
+            | Block::ComparacaoSegmentosEmContexto { .. }
+            | Block::ConcordanciaGramatical { .. }
             | Block::AtualizacaoMemoria { .. }
             | Block::TrocaRegra { .. }
             | Block::MonitoramentoSequencial { .. }
@@ -534,13 +1472,70 @@ impl Submission {
                     .map(|label| ConditionResult {
                         label: label.clone(),
                         counts: VisualCounts::default(),
+                        recognition: matches!(
+                            kind,
+                            Kind::ReconhecimentoArranjos | Kind::ParesFiguraPalavra
+                        )
+                        .then(DetectionCounts::default),
+                        information: (kind == Kind::AcessoInformacaoPersonagem)
+                            .then(InformationCounts::default),
+                        prospective: (kind == Kind::ClassificacaoComAcaoAdiada)
+                            .then(ProspectiveCounts::default),
+                        length_dispositions: (kind == Kind::ComparacaoSegmentosEmContexto)
+                            .then(LengthDispositions::default),
                     })
                     .collect();
                 summary.trials = trials.len();
+                let mut procedure =
+                    (kind == Kind::ProporcoesCartoes).then(ProportionProcedureCounts::default);
                 for (trial, stimulus) in trials.iter().zip(&design.trials) {
-                    summary.record_binary(&mut conditions[stimulus.condition].counts, trial);
+                    let condition = &mut conditions[stimulus.condition];
+                    summary.record_binary(&mut condition.counts, trial);
+                    if let Some(counts) = &mut condition.length_dispositions {
+                        match trial.length_disposition {
+                            Some(LengthDisposition::Indeterminacao) => counts.indeterminate += 1,
+                            Some(LengthDisposition::Recusa) => counts.refused += 1,
+                            None => {}
+                        }
+                    }
+                    if let (Some(counts), Some(window)) =
+                        (&mut condition.prospective, &trial.prospective_window)
+                    {
+                        counts.record(trial, window);
+                    }
+                    if let (Some(counts), Some(case)) =
+                        (&mut condition.information, &stimulus.information_case)
+                    {
+                        counts.insufficient_information += usize::from(
+                            trial
+                                .object_choice
+                                .and_then(|index| case.options.get(usize::from(index)))
+                                == Some(&InformationOption::InformacaoInsuficiente),
+                        );
+                        counts.voluntary_abstentions += usize::from(matches!(
+                            trial.information_detail,
+                            Some(InformationDetail::Abstention)
+                        ));
+                        counts.timed_omissions += usize::from(
+                            trial.response.is_none() && trial.information_detail.is_none(),
+                        );
+                        counts.justifications += usize::from(matches!(
+                            trial.information_detail,
+                            Some(InformationDetail::Reason { .. })
+                        ));
+                    }
+                    if let (Some(procedure), Some(case)) = (&mut procedure, &stimulus.proportion) {
+                        procedure.record(trial, case);
+                    }
+                    if let Some(recognition) = &mut condition.recognition {
+                        recognition.confidence_responses = condition.counts.confidence_responses;
+                        if let Some(response) = trial.response {
+                            recognition.record_response(trial.signal_present, response);
+                        }
+                    }
                 }
                 summary.conditions = Some(conditions);
+                summary.proportion_procedure = procedure;
                 if kind == Kind::ConfiancaLogica {
                     summary.confidence_accuracy = Some(confidence_accuracy(trials));
                 }
@@ -679,6 +1674,12 @@ mod tests {
     fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
         for (kind, code) in [
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
+            (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
+            (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
+            (Kind::AtribuicaoFonteExterna, "atribuicao_fonte_externa"),
+            (Kind::PistaEspacial, "pista_espacial"),
+            (Kind::AvisoTemporal, "aviso_temporal"),
+            (Kind::IntegracaoRegioesVisuais, "integracao_regioes_visuais"),
             (Kind::AtualizacaoMemoria, "atualizacao_memoria"),
             (Kind::MonitoramentoSequencial, "monitoramento_sequencial"),
         ] {
@@ -695,6 +1696,24 @@ mod tests {
             );
             let mut recorded = record;
             recorded["block"]["trials"][0]["preview_ms"] = json!(nominal);
+            if let Some(gap) = d.post_preview_ms {
+                let mut early = recorded.clone();
+                early["block"]["trials"][0]["onset_ms"] = json!(nominal + gap - 1);
+                assert!(
+                    !serde_json::from_value::<Submission>(early)
+                        .unwrap()
+                        .valid(kind, false)
+                );
+            }
+            if kind == Kind::AtribuicaoFonteExterna {
+                let mut wrong = recorded.clone();
+                wrong["block"]["trials"][0]["signal_present"] = json!(!trial.expected);
+                assert!(
+                    !serde_json::from_value::<Submission>(wrong)
+                        .unwrap()
+                        .valid(kind, false)
+                );
+            }
             let draft = serde_json::from_value::<Submission>(recorded).unwrap();
             assert!(draft.valid(kind, false));
             assert!(!draft.valid(kind, true));
@@ -702,6 +1721,26 @@ mod tests {
             assert_eq!(report["summary"]["omissions"], 1);
             assert_eq!(report["draft"]["block"]["trials"][0]["preview_ms"], nominal);
         }
+    }
+
+    #[test]
+    fn visual_identification_requires_the_chosen_figure_to_match_correctness() {
+        let kind = Kind::IntegracaoRegioesVisuais;
+        let mut value = json!({"device":"celular","interruptions":0,"duration_ms":5000,
+            "block": {"kind":"integracao_regioes_visuais","trials":[{"signal_present":true,"response":true,
+                "onset_ms":2000,"response_ms":2500,"frame_ms":16,"input":"toque","confidence":null,
+                "preview_ms":1300, "object_choice":1}]}});
+        assert!(
+            !serde_json::from_value::<Submission>(value.clone())
+                .unwrap()
+                .valid(kind, false)
+        );
+        value["block"]["trials"][0]["object_choice"] = json!(0);
+        assert!(
+            serde_json::from_value::<Submission>(value)
+                .unwrap()
+                .valid(kind, false)
+        );
     }
 
     #[test]
@@ -728,5 +1767,67 @@ mod tests {
                 .unwrap()
                 .valid(Kind::MemoriaVerbal, false)
         );
+    }
+
+    #[test]
+    fn serial_recall_verifies_the_schedule_and_counts_positions_without_raw_text() {
+        let kind = Kind::EvocacaoInterferenciaVerbal;
+        let trials: Vec<_> = RECALL_DESIGN
+            .trials
+            .iter()
+            .map(|trial| {
+                json!({
+                    "pair":trial.pair, "condition":trial.condition, "target":trial.target,
+                    "choice":[trial.target[0], null, 9], "presentation_ms":1950, "interval_ms":1950,
+                    "recall_ms":650, "input":"teclado"
+                })
+            })
+            .collect();
+        let mut record = json!({"device":"celular","interruptions":0,"duration_ms":41_000,
+            "block":{"kind":"evocacao_interferencia_verbal","trials":trials}});
+        let draft: Submission = serde_json::from_value(record.clone()).unwrap();
+        assert!(draft.valid(kind, true));
+        assert!(!draft.valid(Kind::MemoriaVerbal, true));
+        let counts = draft.report().summary.serial_recall.unwrap();
+        for condition in counts {
+            assert_eq!(
+                (
+                    condition.positions,
+                    condition.exact,
+                    condition.intrusions,
+                    condition.omissions
+                ),
+                (12, 4, 4, 4)
+            );
+        }
+        let first = record["block"]["trials"][0].clone();
+        for (key, wrong) in [
+            ("target", json!([8, 7, 6])),
+            ("pair", json!(2)),
+            ("condition", json!("verbal")),
+            ("interval_ms", json!(300)),
+            ("choice", json!([0, 10, null])),
+        ] {
+            record["block"]["trials"][0][key] = wrong;
+            assert!(
+                !serde_json::from_value::<Submission>(record.clone())
+                    .unwrap()
+                    .valid(kind, true)
+            );
+            record["block"]["trials"][0] = first.clone();
+        }
+        record["duration_ms"] = json!(5_000);
+        assert!(
+            !serde_json::from_value::<Submission>(record.clone())
+                .unwrap()
+                .valid(kind, true)
+        );
+        record["block"]["trials"]
+            .as_array_mut()
+            .unwrap()
+            .truncate(1);
+        let partial: Submission = serde_json::from_value(record).unwrap();
+        assert!(partial.valid(kind, false));
+        assert!(!partial.valid(kind, true));
     }
 }

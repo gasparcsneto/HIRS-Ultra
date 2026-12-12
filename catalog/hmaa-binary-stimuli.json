@@ -1,4 +1,291 @@
 {
+  "aviso_temporal": {
+    "labels": [
+      "Com aviso temporal",
+      "Sem aviso temporal"
+    ],
+    "indicator": "hirs35-aviso-sem-localizacao-prontidao",
+    "prompt": "O símbolo exibido está preenchido?",
+    "yes": "Sim, preenchido",
+    "no": "Não, contorno",
+    "limit_ms": 3300,
+    "legend": "Resposta original com e sem aviso temporal",
+    "preview_step_ms": 900,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◆",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "■",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          ""
+        ],
+        "display": "□",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "+"
+        ],
+        "display": "■",
+        "expected": true
+      }
+    ],
+    "post_preview_ms": 700
+  },
+  "pista_espacial": {
+    "labels": [
+      "Pista e alvo do mesmo lado",
+      "Pista e alvo em lados opostos"
+    ],
+    "indicator": "hirs35-localizacao-pista-espacial",
+    "prompt": "O losango preenchido apareceu no conjunto da esquerda?",
+    "yes": "Sim, à esquerda",
+    "no": "Não, à direita",
+    "limit_ms": 3500,
+    "legend": "Orientação original por pista espacial",
+    "preview_step_ms": 800,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◆ ◇ × │ ○ ◇ ◇ ×",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "× ◇ × ○ │ ○ × ◆ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◇ ○ ○ │ ○ ◇ × ◆",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "◆ ◇ ○ × │ ○ × ◇ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◇ × ◇ │ ◇ ◆ × ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◇ ○ ◆ × │ ◇ ○ × ×",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "○ ◇ × ◆ │ × ○ ◇ ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "○ × ◇ ○ │ ◆ × ◇ ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "◇ ◇ ○ × │ × ◆ ○ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◇ ◆ ○ │ × ◇ × ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◇ ○ × ◆ │ × ◇ ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ ◇ ○ × │ ◆ ○ × ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "→"
+        ],
+        "display": "× ◆ ◇ ○ │ ◇ ◇ × ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "→"
+        ],
+        "display": "× ○ × ◇ │ ◇ × ◆ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "←"
+        ],
+        "display": "○ × ◇ ○ │ × ○ ◇ ◆",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "←"
+        ],
+        "display": "◆ ◇ ○ × │ ○ ◇ ○ ×",
+        "expected": true
+      }
+    ]
+  },
   "busca_visual": {
     "labels": [
       "Seis símbolos",
@@ -183,6 +470,253 @@
     ],
     "preview_step_ms": 1800,
     "legend": "Reconhecimento original de palavras"
+  },
+  "pares_figura_palavra": {
+    "labels": [
+      "Consulta pela primeira figura",
+      "Consulta pela segunda figura"
+    ],
+    "indicator": "hirs35-conjuncao-temporaria-duas-modalidades",
+    "prompt": "A figura e a palavra estavam juntas?",
+    "yes": "Estavam juntas",
+    "no": "Estavam separadas",
+    "limit_ms": 3800,
+    "legend": "Reconhecimento original de pares de figura e palavra",
+    "preview_step_ms": 900,
+    "post_preview_ms": 700,
+    "trials": [
+      {
+        "condition": 1,
+        "preview": [
+          "△ · vaso",
+          "□ · mola"
+        ],
+        "display": "□ · mola",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "△ · copo",
+          "○ · jato"
+        ],
+        "display": "△ · jato",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ · cama",
+          "◇ · mapa"
+        ],
+        "display": "◇ · cama",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "○ · lago",
+          "□ · duna"
+        ],
+        "display": "○ · lago",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "△ · pera",
+          "○ · laje"
+        ],
+        "display": "○ · pera",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "◇ · pote",
+          "△ · fita"
+        ],
+        "display": "◇ · pote",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ · selo",
+          "△ · tela"
+        ],
+        "display": "△ · tela",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "□ · vela",
+          "△ · cabo"
+        ],
+        "display": "□ · cabo",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "○ · rolo",
+          "◇ · lodo"
+        ],
+        "display": "○ · lodo",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ · voto",
+          "◇ · pato"
+        ],
+        "display": "◇ · pato",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "△ · sino",
+          "◇ · dedo"
+        ],
+        "display": "△ · sino",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ · pano",
+          "□ · urna"
+        ],
+        "display": "□ · pano",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "□ · teto",
+          "○ · lupa"
+        ],
+        "display": "□ · teto",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ · talo",
+          "△ · ramo"
+        ],
+        "display": "△ · talo",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "◇ · feno",
+          "□ · saco"
+        ],
+        "display": "◇ · saco",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ · nota",
+          "○ · muro"
+        ],
+        "display": "○ · muro",
+        "expected": true
+      }
+    ]
+  },
+  "reconhecimento_arranjos": {
+    "labels": [
+      "Exposições com padrões mais semelhantes",
+      "Exposições com padrões menos semelhantes"
+    ],
+    "indicator": "chs-reconhecimento-visual",
+    "prompt": "O padrão apareceu entre os dois apresentados?",
+    "yes": "Apareceu",
+    "no": "Não apareceu",
+    "limit_ms": 3500,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ● ○ ○ ○ ○ ●",
+          "● ● ○ ○ ○ ● ○ ●"
+        ],
+        "display": "● ● ● ○ ○ ○ ○ ●",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ ○ ● ● ○ ○ ● ●",
+          "○ ○ ● ○ ● ● ● ○"
+        ],
+        "display": "● ● ○ ○ ○ ○ ● ●",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ○ ○ ○ ● ○ ● ●",
+          "● ○ ● ○ ● ○ ● ○"
+        ],
+        "display": "● ○ ● ○ ● ● ○ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ ● ○ ○ ● ○ ● ●",
+          "● ○ ● ○ ○ ○ ● ●"
+        ],
+        "display": "● ○ ● ○ ○ ○ ● ●",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "● ● ○ ● ● ○ ○ ○",
+          "○ ● ● ● ○ ○ ○ ●"
+        ],
+        "display": "○ ○ ● ● ○ ● ● ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ○ ○ ● ● ○ ○",
+          "○ ● ○ ● ● ● ○ ○"
+        ],
+        "display": "○ ● ○ ● ● ● ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "● ● ● ○ ● ○ ○ ○",
+          "○ ○ ● ● ● ○ ● ○"
+        ],
+        "display": "● ● ● ○ ● ○ ○ ○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "● ● ● ○ ○ ○ ● ○",
+          "● ● ● ○ ○ ● ○ ○"
+        ],
+        "display": "○ ● ● ○ ● ○ ● ○",
+        "expected": false
+      }
+    ],
+    "legend": "Reconhecimento original de padrões visuais",
+    "preview_step_ms": 900
   },
   "atualizacao_memoria": {
     "labels": [
@@ -662,5 +1196,3190 @@
       }
     ],
     "legend": "Declarar confiança em conclusões"
+  },
+  "concordancia_gramatical": {
+    "labels": [
+      "Substantivos no mesmo número",
+      "Substantivos em números diferentes"
+    ],
+    "indicator": "hirs37-relacao-gramatical-enunciado",
+    "prompt": "O verbo concorda em número com o núcleo do sujeito?",
+    "yes": "Sim, concorda",
+    "no": "Não concorda",
+    "limit_ms": 12000,
+    "legend": "Decisões de concordância segundo a convenção escrita indicada",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "O mapa do ciclista desbotam.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "O caderno dos artistas amarelam.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "A lista do grupo muda.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "A pasta dos desenhistas rasga.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "As placas do estacionamento brilha.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Os livros dos alunos pesam.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Os relógios do estúdio atrasam.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "As caixas dos feirantes tomba.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "Os bilhetes dos músicos circula.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "As chaves do portão emperram.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "As fichas dos técnicos secam.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "Os envelopes do correio chega.",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "O cartão dos visitantes vence.",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "O monitor do laboratório falha.",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "A janela dos apartamentos fecham.",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "A luminária do corredor piscam.",
+        "expected": false
+      }
+    ]
+  },
+  "integracao_regioes_visuais": {
+    "labels": [
+      "Sequência: região superior primeiro",
+      "Sequência: região inferior primeiro",
+      "Simultânea: primeiro quadro",
+      "Simultânea: segundo quadro"
+    ],
+    "indicator": "hirs43-objeto-identificado-por-regioes-sequenciais",
+    "prompt": "Qual figura corresponde às duas regiões apresentadas?",
+    "yes": "Figura identificada",
+    "no": "Figura diferente",
+    "limit_ms": 4000,
+    "legend": "Integração de regiões visuais",
+    "preview_step_ms": 650,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "■·····\n■■····\n·■····\n······\n······\n······",
+          "······\n······\n······\n····■·\n····■■\n·····■"
+        ],
+        "connected": false,
+        "object_key": 0,
+        "figures": [
+          "■·····\n■■····\n·■····\n····■·\n····■■\n·····■",
+          "■·····\n■■····\n·■····\n·■····\n■■····\n■·····",
+          "·····■\n····■■\n····■·\n····■·\n····■■\n·····■",
+          "·····■\n····■■\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n······\n······\n······",
+          "■·····\n■■····\n·■····\n·■····\n·■■···\n··■···"
+        ],
+        "connected": true,
+        "object_key": 0,
+        "figures": [
+          "■·····\n■■····\n·■····\n·■····\n·■■···\n··■···",
+          "■·····\n■■····\n·■····\n····■·\n···■■·\n···■··",
+          "·····■\n····■■\n····■·\n·■····\n·■■···\n··■···",
+          "·····■\n····■■\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n·■····\n·■■···\n··■···",
+          "··■···\n·■■···\n·■····\n······\n······\n······"
+        ],
+        "connected": true,
+        "object_key": 0,
+        "figures": [
+          "··■···\n·■■···\n·■····\n·■····\n·■■···\n··■···",
+          "··■···\n·■■···\n·■····\n····■·\n···■■·\n···■··",
+          "···■··\n···■■·\n····■·\n·■····\n·■■···\n··■···",
+          "···■··\n···■■·\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "··■···\n·■■···\n·■····\n····■·\n····■■\n·····■",
+          "······\n······\n······\n······\n······\n······"
+        ],
+        "connected": false,
+        "object_key": 0,
+        "figures": [
+          "··■···\n·■■···\n·■····\n····■·\n····■■\n·····■",
+          "··■···\n·■■···\n·■····\n·■····\n■■····\n■·····",
+          "···■··\n···■■·\n····■·\n····■·\n····■■\n·····■",
+          "···■··\n···■■·\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "■·····\n■■····\n·■····\n······\n······\n······",
+          "······\n······\n······\n·■····\n■■····\n■·····"
+        ],
+        "connected": true,
+        "object_key": 1,
+        "figures": [
+          "·····■\n····■■\n····■·\n····■·\n····■■\n·····■",
+          "■·····\n■■····\n·■····\n·■····\n■■····\n■·····",
+          "■·····\n■■····\n·■····\n····■·\n····■■\n·····■",
+          "·····■\n····■■\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n······\n······\n······",
+          "■·····\n■■····\n·■····\n····■·\n···■■·\n···■··"
+        ],
+        "connected": false,
+        "object_key": 1,
+        "figures": [
+          "·····■\n····■■\n····■·\n·■····\n·■■···\n··■···",
+          "■·····\n■■····\n·■····\n····■·\n···■■·\n···■··",
+          "■·····\n■■····\n·■····\n·■····\n·■■···\n··■···",
+          "·····■\n····■■\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n····■·\n···■■·\n···■··",
+          "··■···\n·■■···\n·■····\n······\n······\n······"
+        ],
+        "connected": false,
+        "object_key": 1,
+        "figures": [
+          "···■··\n···■■·\n····■·\n·■····\n·■■···\n··■···",
+          "··■···\n·■■···\n·■····\n····■·\n···■■·\n···■··",
+          "··■···\n·■■···\n·■····\n·■····\n·■■···\n··■···",
+          "···■··\n···■■·\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "··■···\n·■■···\n·■····\n·■····\n■■····\n■·····",
+          "······\n······\n······\n······\n······\n······"
+        ],
+        "connected": true,
+        "object_key": 1,
+        "figures": [
+          "···■··\n···■■·\n····■·\n····■·\n····■■\n·····■",
+          "··■···\n·■■···\n·■····\n·■····\n■■····\n■·····",
+          "··■···\n·■■···\n·■····\n····■·\n····■■\n·····■",
+          "···■··\n···■■·\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "···■··\n···■■·\n····■·\n·■····\n■■····\n■·····",
+          "······\n······\n······\n······\n······\n······"
+        ],
+        "connected": false,
+        "object_key": 2,
+        "figures": [
+          "··■···\n·■■···\n·■····\n·■····\n■■····\n■·····",
+          "··■···\n·■■···\n·■····\n····■·\n····■■\n·····■",
+          "···■··\n···■■·\n····■·\n·■····\n■■····\n■·····",
+          "···■··\n···■■·\n····■·\n····■·\n····■■\n·····■"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "·····■\n····■■\n····■·\n······\n······\n······",
+          "······\n······\n······\n····■·\n····■■\n·····■"
+        ],
+        "connected": true,
+        "object_key": 2,
+        "figures": [
+          "■·····\n■■····\n·■····\n····■·\n····■■\n·····■",
+          "■·····\n■■····\n·■····\n·■····\n■■····\n■·····",
+          "·····■\n····■■\n····■·\n····■·\n····■■\n·····■",
+          "·····■\n····■■\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n······\n······\n······",
+          "·····■\n····■■\n····■·\n·■····\n·■■···\n··■···"
+        ],
+        "connected": false,
+        "object_key": 2,
+        "figures": [
+          "■·····\n■■····\n·■····\n·■····\n·■■···\n··■···",
+          "■·····\n■■····\n·■····\n····■·\n···■■·\n···■··",
+          "·····■\n····■■\n····■·\n·■····\n·■■···\n··■···",
+          "·····■\n····■■\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n·■····\n·■■···\n··■···",
+          "···■··\n···■■·\n····■·\n······\n······\n······"
+        ],
+        "connected": false,
+        "object_key": 2,
+        "figures": [
+          "··■···\n·■■···\n·■····\n·■····\n·■■···\n··■···",
+          "··■···\n·■■···\n·■····\n····■·\n···■■·\n···■··",
+          "···■··\n···■■·\n····■·\n·■····\n·■■···\n··■···",
+          "···■··\n···■■·\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "···■··\n···■■·\n····■·\n····■·\n····■■\n·····■",
+          "······\n······\n······\n······\n······\n······"
+        ],
+        "connected": true,
+        "object_key": 3,
+        "figures": [
+          "···■··\n···■■·\n····■·\n·■····\n■■····\n■·····",
+          "··■···\n·■■···\n·■····\n····■·\n····■■\n·····■",
+          "··■···\n·■■···\n·■····\n·■····\n■■····\n■·····",
+          "···■··\n···■■·\n····■·\n····■·\n····■■\n·····■"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "·····■\n····■■\n····■·\n······\n······\n······",
+          "······\n······\n······\n·■····\n■■····\n■·····"
+        ],
+        "connected": false,
+        "object_key": 3,
+        "figures": [
+          "·····■\n····■■\n····■·\n····■·\n····■■\n·····■",
+          "■·····\n■■····\n·■····\n·■····\n■■····\n■·····",
+          "■·····\n■■····\n·■····\n····■·\n····■■\n·····■",
+          "·····■\n····■■\n····■·\n·■····\n■■····\n■·····"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n······\n······\n······",
+          "·····■\n····■■\n····■·\n····■·\n···■■·\n···■··"
+        ],
+        "connected": true,
+        "object_key": 3,
+        "figures": [
+          "·····■\n····■■\n····■·\n·■····\n·■■···\n··■···",
+          "■·····\n■■····\n·■····\n····■·\n···■■·\n···■··",
+          "■·····\n■■····\n·■····\n·■····\n·■■···\n··■···",
+          "·····■\n····■■\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "······\n······\n······\n····■·\n···■■·\n···■··",
+          "···■··\n···■■·\n····■·\n······\n······\n······"
+        ],
+        "connected": true,
+        "object_key": 3,
+        "figures": [
+          "···■··\n···■■·\n····■·\n·■····\n·■■···\n··■···",
+          "··■···\n·■■···\n·■····\n····■·\n···■■·\n···■··",
+          "··■···\n·■■···\n·■····\n·■····\n·■■···\n··■···",
+          "···■··\n···■■·\n····■·\n····■·\n···■■·\n···■··"
+        ]
+      }
+    ]
+  },
+  "atribuicao_fonte_externa": {
+    "legend": "Atribuição de fonte externa",
+    "labels": [
+      "Palavra na primeira exposição",
+      "Palavra na segunda exposição",
+      "Figura na primeira exposição",
+      "Figura na segunda exposição"
+    ],
+    "indicator": "hirs51-atribuicao-de-fonte-em-consulta-controlada",
+    "prompt": "De qual fonte veio o item mostrado agora?",
+    "yes": "Fonte A",
+    "no": "Fonte B",
+    "limit_ms": 5000,
+    "preview_step_ms": 800,
+    "post_preview_ms": 650,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "caixa",
+        "expected": true,
+        "preview": [
+          "Fonte A · caixa",
+          "Fonte B · rampa"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "pedra",
+        "expected": false,
+        "preview": [
+          "Fonte A · corda",
+          "Fonte B · pedra"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "△□",
+        "expected": true,
+        "preview": [
+          "Fonte B · △△",
+          "Fonte A · △□"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "○○",
+        "expected": true,
+        "preview": [
+          "Fonte A · ○○",
+          "Fonte B · ○◇"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "papel",
+        "expected": false,
+        "preview": [
+          "Fonte B · papel",
+          "Fonte A · cesto"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "○△",
+        "expected": false,
+        "preview": [
+          "Fonte A · ◇◇",
+          "Fonte B · ○△"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "farol",
+        "expected": true,
+        "preview": [
+          "Fonte B · haste",
+          "Fonte A · farol"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "□□",
+        "expected": false,
+        "preview": [
+          "Fonte B · □□",
+          "Fonte A · ○□"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "△◇",
+        "expected": false,
+        "preview": [
+          "Fonte B · △◇",
+          "Fonte A · △○"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "vidro",
+        "expected": true,
+        "preview": [
+          "Fonte B · trigo",
+          "Fonte A · vidro"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "◇○",
+        "expected": false,
+        "preview": [
+          "Fonte A · □△",
+          "Fonte B · ◇○"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "vento",
+        "expected": false,
+        "preview": [
+          "Fonte B · vento",
+          "Fonte A · folha"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "□◇",
+        "expected": true,
+        "preview": [
+          "Fonte A · □◇",
+          "Fonte B · □○"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "◇△",
+        "expected": true,
+        "preview": [
+          "Fonte B · ◇□",
+          "Fonte A · ◇△"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "telha",
+        "expected": false,
+        "preview": [
+          "Fonte A · torre",
+          "Fonte B · telha"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "linha",
+        "expected": true,
+        "preview": [
+          "Fonte A · linha",
+          "Fonte B · porta"
+        ]
+      }
+    ]
+  },
+  "contorno_embutido": {
+    "labels": [
+      "Ausente · 18 segmentos · contorno 1",
+      "Ausente · 18 segmentos · contorno 2",
+      "Ausente · 24 segmentos · contorno 1",
+      "Ausente · 24 segmentos · contorno 2",
+      "Presente · 18 segmentos · contorno 1",
+      "Presente · 18 segmentos · contorno 2",
+      "Presente · 24 segmentos · contorno 1",
+      "Presente · 24 segmentos · contorno 2"
+    ],
+    "indicator": "hirs53-identificacao-de-contorno-em-malha",
+    "legend": "Busca de contorno",
+    "prompt": "O contorno de referência aparece inteiro na malha?",
+    "yes": "Está na malha",
+    "no": "Não está na malha",
+    "limit_ms": 12000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 1, 0, 2],
+          [0, 1, 1, 1],
+          [1, 1, 1, 2],
+          [1, 3, 1, 4],
+          [1, 3, 2, 3],
+          [2, 1, 2, 2],
+          [2, 1, 3, 1],
+          [2, 2, 2, 3],
+          [2, 2, 3, 2],
+          [2, 3, 3, 3],
+          [3, 0, 3, 1],
+          [3, 0, 4, 0],
+          [3, 3, 4, 3],
+          [3, 4, 4, 4],
+          [3, 5, 4, 5],
+          [4, 0, 4, 1],
+          [4, 1, 4, 2],
+          [4, 2, 4, 3]
+        ]
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 0, 1],
+          [0, 0, 1, 0],
+          [0, 3, 1, 3],
+          [0, 4, 0, 5],
+          [1, 0, 1, 1],
+          [1, 0, 2, 0],
+          [1, 1, 1, 2],
+          [1, 3, 1, 4],
+          [1, 4, 1, 5],
+          [1, 4, 2, 4],
+          [2, 1, 2, 2],
+          [2, 1, 3, 1],
+          [2, 3, 3, 3],
+          [2, 4, 2, 5],
+          [2, 5, 3, 5],
+          [3, 1, 4, 1],
+          [4, 0, 5, 0],
+          [4, 1, 4, 2],
+          [4, 2, 5, 2],
+          [4, 3, 5, 3],
+          [4, 4, 4, 5],
+          [4, 5, 5, 5],
+          [5, 2, 5, 3],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 1, 1, 1],
+          [0, 2, 0, 3],
+          [0, 2, 1, 2],
+          [0, 3, 0, 4],
+          [0, 4, 0, 5],
+          [0, 4, 1, 4],
+          [1, 0, 2, 0],
+          [1, 4, 1, 5],
+          [2, 0, 3, 0],
+          [2, 1, 3, 1],
+          [2, 2, 3, 2],
+          [2, 4, 3, 4],
+          [2, 5, 3, 5],
+          [3, 0, 3, 1],
+          [3, 1, 3, 2],
+          [3, 1, 4, 1],
+          [3, 2, 3, 3],
+          [3, 2, 4, 2],
+          [4, 0, 4, 1],
+          [4, 1, 4, 2],
+          [4, 5, 5, 5],
+          [5, 1, 5, 2]
+        ]
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 3, 1, 3],
+          [0, 4, 0, 5],
+          [0, 5, 1, 5],
+          [1, 0, 1, 1],
+          [1, 1, 1, 2],
+          [1, 2, 1, 3],
+          [1, 2, 2, 2],
+          [1, 5, 2, 5],
+          [2, 0, 2, 1],
+          [2, 2, 3, 2],
+          [2, 3, 3, 3],
+          [2, 5, 3, 5],
+          [4, 1, 4, 2],
+          [4, 3, 5, 3],
+          [4, 4, 4, 5],
+          [4, 4, 5, 4],
+          [5, 1, 5, 2],
+          [5, 4, 5, 5]
+        ]
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 1, 1, 1],
+          [0, 3, 0, 4],
+          [0, 4, 1, 4],
+          [1, 0, 1, 1],
+          [1, 0, 2, 0],
+          [1, 1, 1, 2],
+          [1, 2, 1, 3],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2],
+          [2, 2, 2, 3],
+          [2, 3, 3, 3],
+          [2, 4, 2, 5],
+          [2, 5, 3, 5],
+          [3, 0, 3, 1],
+          [3, 0, 4, 0],
+          [4, 1, 5, 1],
+          [4, 3, 4, 4]
+        ]
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 0, 0, 1],
+          [0, 0, 1, 0],
+          [0, 1, 0, 2],
+          [0, 3, 0, 4],
+          [0, 3, 1, 3],
+          [0, 4, 1, 4],
+          [1, 0, 2, 0],
+          [1, 3, 1, 4],
+          [1, 3, 2, 3],
+          [1, 5, 2, 5],
+          [2, 4, 2, 5],
+          [3, 0, 3, 1],
+          [3, 0, 4, 0],
+          [3, 1, 3, 2],
+          [3, 2, 4, 2],
+          [3, 3, 4, 3],
+          [3, 4, 3, 5],
+          [4, 1, 5, 1],
+          [4, 2, 5, 2],
+          [4, 3, 4, 4],
+          [4, 4, 5, 4],
+          [5, 1, 5, 2],
+          [5, 2, 5, 3],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 0, 3],
+          [0, 3, 1, 3],
+          [0, 4, 0, 5],
+          [0, 4, 1, 4],
+          [0, 5, 1, 5],
+          [1, 1, 1, 2],
+          [1, 2, 2, 2],
+          [1, 3, 1, 4],
+          [1, 3, 2, 3],
+          [2, 1, 3, 1],
+          [2, 4, 2, 5],
+          [2, 5, 3, 5],
+          [3, 1, 4, 1],
+          [3, 2, 4, 2],
+          [3, 3, 3, 4],
+          [3, 4, 4, 4],
+          [4, 0, 4, 1],
+          [4, 0, 5, 0],
+          [4, 1, 4, 2],
+          [4, 2, 5, 2],
+          [5, 3, 5, 4],
+          [5, 4, 5, 5]
+        ]
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 2, 1, 2],
+          [1, 0, 1, 1],
+          [1, 1, 1, 2],
+          [1, 2, 2, 2],
+          [1, 4, 1, 5],
+          [2, 0, 2, 1],
+          [2, 0, 3, 0],
+          [2, 2, 3, 2],
+          [2, 5, 3, 5],
+          [3, 0, 3, 1],
+          [3, 0, 4, 0],
+          [3, 1, 3, 2],
+          [3, 2, 4, 2],
+          [3, 4, 4, 4],
+          [4, 4, 4, 5],
+          [5, 0, 5, 1],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 2, 0, 3],
+          [0, 2, 1, 2],
+          [1, 1, 2, 1],
+          [1, 2, 2, 2],
+          [1, 4, 1, 5],
+          [2, 1, 2, 2],
+          [2, 2, 2, 3],
+          [2, 4, 3, 4],
+          [3, 0, 4, 0],
+          [3, 1, 4, 1],
+          [3, 3, 3, 4],
+          [3, 4, 3, 5],
+          [3, 4, 4, 4],
+          [3, 5, 4, 5],
+          [4, 1, 4, 2],
+          [4, 2, 4, 3],
+          [4, 5, 5, 5],
+          [5, 4, 5, 5]
+        ]
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 4, 0, 5],
+          [0, 5, 1, 5],
+          [1, 0, 2, 0],
+          [1, 2, 1, 3],
+          [1, 3, 1, 4],
+          [1, 5, 2, 5],
+          [2, 0, 2, 1],
+          [2, 0, 3, 0],
+          [2, 1, 2, 2],
+          [2, 2, 2, 3],
+          [2, 4, 2, 5],
+          [2, 4, 3, 4],
+          [2, 5, 3, 5],
+          [3, 0, 4, 0],
+          [3, 1, 3, 2],
+          [3, 1, 4, 1],
+          [3, 3, 4, 3],
+          [3, 4, 3, 5],
+          [4, 1, 4, 2],
+          [4, 1, 5, 1],
+          [4, 2, 5, 2],
+          [4, 3, 4, 4],
+          [5, 0, 5, 1]
+        ]
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 0, 0, 1],
+          [0, 0, 1, 0],
+          [0, 1, 0, 2],
+          [0, 1, 1, 1],
+          [0, 2, 0, 3],
+          [0, 3, 0, 4],
+          [0, 4, 1, 4],
+          [0, 5, 1, 5],
+          [1, 0, 1, 1],
+          [1, 0, 2, 0],
+          [1, 1, 1, 2],
+          [1, 4, 1, 5],
+          [1, 4, 2, 4],
+          [2, 0, 2, 1],
+          [2, 3, 2, 4],
+          [3, 0, 4, 0],
+          [3, 1, 4, 1],
+          [3, 2, 3, 3],
+          [3, 3, 4, 3],
+          [4, 1, 5, 1],
+          [4, 2, 5, 2],
+          [4, 4, 4, 5],
+          [4, 4, 5, 4],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 4, 0, 5],
+          [0, 4, 1, 4],
+          [0, 5, 1, 5],
+          [1, 0, 1, 1],
+          [1, 1, 1, 2],
+          [2, 1, 2, 2],
+          [2, 3, 3, 3],
+          [3, 0, 3, 1],
+          [3, 1, 4, 1],
+          [3, 2, 4, 2],
+          [3, 3, 3, 4],
+          [3, 4, 4, 4],
+          [4, 0, 4, 1],
+          [4, 1, 5, 1],
+          [4, 2, 5, 2],
+          [4, 4, 4, 5],
+          [4, 5, 5, 5],
+          [5, 2, 5, 3]
+        ]
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 1, 1, 1],
+          [0, 2, 1, 2],
+          [0, 4, 1, 4],
+          [0, 5, 1, 5],
+          [1, 0, 1, 1],
+          [1, 4, 1, 5],
+          [2, 0, 3, 0],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2],
+          [3, 1, 3, 2],
+          [3, 2, 3, 3],
+          [3, 3, 3, 4],
+          [3, 4, 3, 5],
+          [3, 5, 4, 5],
+          [4, 1, 5, 1],
+          [4, 3, 4, 4],
+          [4, 4, 5, 4],
+          [5, 4, 5, 5]
+        ]
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 0, 1],
+          [0, 1, 0, 2],
+          [0, 2, 1, 2],
+          [1, 2, 2, 2],
+          [2, 1, 2, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 1, 0, 2],
+          [0, 1, 1, 1],
+          [0, 3, 0, 4],
+          [0, 4, 0, 5],
+          [0, 4, 1, 4],
+          [1, 0, 1, 1],
+          [1, 0, 2, 0],
+          [1, 1, 2, 1],
+          [1, 2, 1, 3],
+          [1, 4, 2, 4],
+          [1, 5, 2, 5],
+          [2, 0, 2, 1],
+          [2, 0, 3, 0],
+          [2, 1, 2, 2],
+          [2, 1, 3, 1],
+          [2, 2, 2, 3],
+          [2, 3, 2, 4],
+          [2, 5, 3, 5],
+          [3, 1, 3, 2],
+          [3, 4, 4, 4],
+          [4, 0, 5, 0],
+          [5, 0, 5, 1],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 2, 0, 3],
+          [0, 3, 0, 4],
+          [0, 3, 1, 3],
+          [0, 4, 0, 5],
+          [0, 5, 1, 5],
+          [1, 2, 1, 3],
+          [1, 5, 2, 5],
+          [2, 0, 2, 1],
+          [2, 0, 3, 0],
+          [2, 3, 2, 4],
+          [2, 3, 3, 3],
+          [3, 0, 3, 1],
+          [3, 1, 4, 1],
+          [3, 3, 4, 3],
+          [4, 0, 4, 1],
+          [4, 1, 4, 2],
+          [4, 1, 5, 1],
+          [4, 2, 4, 3],
+          [4, 2, 5, 2],
+          [4, 3, 4, 4],
+          [4, 3, 5, 3],
+          [4, 5, 5, 5],
+          [5, 3, 5, 4]
+        ]
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "contour": [
+          [0, 0, 1, 0],
+          [1, 0, 1, 1],
+          [1, 1, 2, 1],
+          [2, 1, 2, 2],
+          [2, 2, 3, 2]
+        ],
+        "segments": [
+          [0, 0, 1, 0],
+          [0, 1, 0, 2],
+          [0, 1, 1, 1],
+          [1, 0, 1, 1],
+          [1, 3, 1, 4],
+          [2, 0, 3, 0],
+          [2, 1, 3, 1],
+          [2, 3, 3, 3],
+          [2, 4, 2, 5],
+          [3, 4, 4, 4],
+          [3, 5, 4, 5],
+          [4, 2, 4, 3],
+          [4, 4, 4, 5],
+          [4, 4, 5, 4],
+          [4, 5, 5, 5],
+          [5, 2, 5, 3],
+          [5, 3, 5, 4],
+          [5, 4, 5, 5]
+        ]
+      }
+    ]
+  },
+  "transformacao_visual": {
+    "labels": [
+      "Giro antes do espelho · 10 células · Ordem invertida",
+      "Giro antes do espelho · 15 células · Ordem invertida",
+      "Espelho antes do giro · 10 células · Ordem invertida",
+      "Espelho antes do giro · 15 células · Ordem invertida",
+      "Giro antes do espelho · 10 células · Ordem indicada",
+      "Giro antes do espelho · 15 células · Ordem indicada",
+      "Espelho antes do giro · 10 células · Ordem indicada",
+      "Espelho antes do giro · 15 células · Ordem indicada"
+    ],
+    "indicator": "hirs54-configuracao-prevista-apos-transformacoes",
+    "legend": "Transformação da grade",
+    "prompt": "A grade proposta corresponde ao resultado ao fazer as operações na ordem indicada?",
+    "yes": "Corresponde",
+    "no": "Não corresponde",
+    "limit_ms": 15000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "10100",
+            "11000",
+            "00110",
+            "00011",
+            "01001"
+          ],
+          "proposed_grid": [
+            "11000",
+            "01100",
+            "00101",
+            "10010",
+            "00011"
+          ]
+        }
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "10010",
+            "00101",
+            "00101",
+            "11000",
+            "01010"
+          ],
+          "proposed_grid": [
+            "00110",
+            "10001",
+            "00110",
+            "11000",
+            "01001"
+          ]
+        }
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "01101",
+            "11001",
+            "00111",
+            "10110",
+            "11010"
+          ],
+          "proposed_grid": [
+            "01011",
+            "11001",
+            "10110",
+            "00111",
+            "11100"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "01101",
+            "11100",
+            "01011",
+            "10011",
+            "10110"
+          ],
+          "proposed_grid": [
+            "01101",
+            "11100",
+            "10011",
+            "00111",
+            "11010"
+          ]
+        }
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "10100",
+            "10010",
+            "00110",
+            "01001",
+            "01001"
+          ],
+          "proposed_grid": [
+            "11000",
+            "00011",
+            "10100",
+            "01100",
+            "00011"
+          ]
+        }
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "01011",
+            "10011",
+            "01101",
+            "11100",
+            "10110"
+          ],
+          "proposed_grid": [
+            "00111",
+            "10011",
+            "11100",
+            "01101",
+            "11010"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "01010",
+            "00101",
+            "00101",
+            "10010",
+            "11000"
+          ],
+          "proposed_grid": [
+            "00011",
+            "10001",
+            "01100",
+            "10010",
+            "01100"
+          ]
+        }
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "01101",
+            "10011",
+            "11010",
+            "01101",
+            "10110"
+          ],
+          "proposed_grid": [
+            "01101",
+            "10110",
+            "10011",
+            "01101",
+            "11010"
+          ]
+        }
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "11100",
+            "11100",
+            "01011",
+            "10011",
+            "00111"
+          ],
+          "proposed_grid": [
+            "11010",
+            "11100",
+            "11001",
+            "00111",
+            "00111"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "10001",
+            "01010",
+            "10100",
+            "01100",
+            "00011"
+          ],
+          "proposed_grid": [
+            "10100",
+            "01010",
+            "00110",
+            "01001",
+            "10001"
+          ]
+        }
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "11100",
+            "01101",
+            "10110",
+            "10011",
+            "01011"
+          ],
+          "proposed_grid": [
+            "11010",
+            "11100",
+            "00111",
+            "10011",
+            "01101"
+          ]
+        }
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "00011",
+            "11000",
+            "01100",
+            "00011",
+            "10100"
+          ],
+          "proposed_grid": [
+            "01001",
+            "01100",
+            "00101",
+            "10010",
+            "10010"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "11100",
+            "10011",
+            "11010",
+            "01101",
+            "00111"
+          ],
+          "proposed_grid": [
+            "11010",
+            "10110",
+            "11001",
+            "01101",
+            "00111"
+          ]
+        }
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "11010",
+            "00111",
+            "11100",
+            "11001",
+            "00111"
+          ],
+          "proposed_grid": [
+            "10110",
+            "10110",
+            "01101",
+            "11001",
+            "01011"
+          ]
+        }
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "transform": {
+          "operations": [
+            "espelhar_esquerda_direita",
+            "girar_90_horario"
+          ],
+          "reference_grid": [
+            "01001",
+            "01010",
+            "10100",
+            "00110",
+            "10001"
+          ],
+          "proposed_grid": [
+            "10001",
+            "01010",
+            "01100",
+            "00011",
+            "10100"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "transform": {
+          "operations": [
+            "girar_90_horario",
+            "espelhar_esquerda_direita"
+          ],
+          "reference_grid": [
+            "00011",
+            "10010",
+            "01100",
+            "01001",
+            "10100"
+          ],
+          "proposed_grid": [
+            "01001",
+            "00011",
+            "10100",
+            "01100",
+            "10010"
+          ]
+        }
+      }
+    ]
+  },
+  "rastreamento_espacial": {
+    "labels": [
+      "Esquerda para direita · Segunda faixa · Final B",
+      "Esquerda para direita · Terceira faixa · Final B",
+      "Direita para esquerda · Segunda faixa · Final B",
+      "Direita para esquerda · Terceira faixa · Final B",
+      "Esquerda para direita · Segunda faixa · Final A",
+      "Esquerda para direita · Terceira faixa · Final A",
+      "Direita para esquerda · Segunda faixa · Final A",
+      "Direita para esquerda · Terceira faixa · Final A"
+    ],
+    "indicator": "hirs54-trajeto-seguido-em-campo-de-linhas",
+    "legend": "Rastreamento de trajetos",
+    "prompt": "Siga a linha marcada em Início. Nos cruzamentos, a linha continua pelo seu traço. Qual final alcança?",
+    "yes": "Final A",
+    "no": "Final B",
+    "limit_ms": 20000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": false,
+          "swaps": [
+            0,
+            2,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": true,
+          "swaps": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            1,
+            2,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": true,
+          "swaps": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            2,
+            0,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": false,
+          "swaps": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": false,
+          "swaps": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": true,
+          "swaps": [
+            0,
+            1,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": true,
+          "swaps": [
+            0,
+            2,
+            0,
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": false,
+          "swaps": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 5,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": false,
+          "swaps": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": true,
+          "swaps": [
+            2,
+            1,
+            2,
+            0,
+            0,
+            1,
+            2,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 7,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": true,
+          "swaps": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            0,
+            2,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 4,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": false,
+          "swaps": [
+            1,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": false,
+          "swaps": [
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 3,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 2,
+          "reversed": true,
+          "swaps": [
+            2,
+            1,
+            0,
+            1,
+            2,
+            0,
+            2,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 6,
+        "expected": true,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": true,
+          "swaps": [
+            2,
+            1,
+            2,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "trace": {
+          "start_lane": 1,
+          "reversed": false,
+          "swaps": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            2,
+            2
+          ],
+          "upper_over": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "end_lanes": [
+            1,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "proporcoes_cartoes": {
+    "legend": "Comparar proporções de cartões marcados",
+    "prompt": "Qual proposta tem a mesma proporção de cartões marcados do lote de referência?",
+    "yes": "Proposta A",
+    "no": "Proposta B",
+    "labels": [
+      "Proposta alternativa com proporção menor",
+      "Proposta alternativa com proporção maior"
+    ],
+    "limit_ms": 45000,
+    "trials": [
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 10,
+            "total": 22
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 33
+            },
+            {
+              "marked": 21,
+              "total": 39
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 4,
+            "total": 14
+          },
+          "options": [
+            {
+              "marked": 3,
+              "total": 12
+            },
+            {
+              "marked": 6,
+              "total": 21
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 45
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 42
+            },
+            {
+              "marked": 12,
+              "total": 27
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 33
+          },
+          "options": [
+            {
+              "marked": 8,
+              "total": 22
+            },
+            {
+              "marked": 6,
+              "total": 14
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 24,
+            "total": 54
+          },
+          "options": [
+            {
+              "marked": 28,
+              "total": 60
+            },
+            {
+              "marked": 16,
+              "total": 36
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 9,
+            "total": 30
+          },
+          "options": [
+            {
+              "marked": 6,
+              "total": 20
+            },
+            {
+              "marked": 2,
+              "total": 10
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 9,
+            "total": 21
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 35
+            },
+            {
+              "marked": 25,
+              "total": 65
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 6,
+            "total": 16
+          },
+          "options": [
+            {
+              "marked": 10,
+              "total": 25
+            },
+            {
+              "marked": 15,
+              "total": 40
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 32
+          },
+          "options": [
+            {
+              "marked": 6,
+              "total": 15
+            },
+            {
+              "marked": 9,
+              "total": 24
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 18,
+            "total": 42
+          },
+          "options": [
+            {
+              "marked": 12,
+              "total": 28
+            },
+            {
+              "marked": 20,
+              "total": 52
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 44
+          },
+          "options": [
+            {
+              "marked": 30,
+              "total": 66
+            },
+            {
+              "marked": 18,
+              "total": 48
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 10,
+            "total": 35
+          },
+          "options": [
+            {
+              "marked": 30,
+              "total": 84
+            },
+            {
+              "marked": 12,
+              "total": 42
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 16,
+            "total": 44
+          },
+          "options": [
+            {
+              "marked": 24,
+              "total": 66
+            },
+            {
+              "marked": 12,
+              "total": 30
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 12,
+            "total": 40
+          },
+          "options": [
+            {
+              "marked": 20,
+              "total": 75
+            },
+            {
+              "marked": 15,
+              "total": 50
+            }
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 30,
+            "total": 72
+          },
+          "options": [
+            {
+              "marked": 20,
+              "total": 55
+            },
+            {
+              "marked": 25,
+              "total": 60
+            }
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "proportion": {
+          "reference": {
+            "marked": 20,
+            "total": 48
+          },
+          "options": [
+            {
+              "marked": 15,
+              "total": 36
+            },
+            {
+              "marked": 21,
+              "total": 45
+            }
+          ]
+        }
+      }
+    ],
+    "indicator": "chs-raciocinio-casos"
+  },
+  "acesso_informacao_personagem": {
+    "labels": [
+      "Leitura atualizada confirmada",
+      "Só leitura anterior confirmada",
+      "Leitura da atualização indeterminada"
+    ],
+    "indicator": "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+    "legend": "Informação disponível para uma personagem",
+    "prompt": "Com base no que esta pessoa teve condições de ler, onde ela esperaria encontrar o material?",
+    "yes": "Opção que corresponde ao cenário",
+    "no": "Outra opção",
+    "limit_ms": 35000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_anterior",
+            "informacao_insuficiente",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_atual",
+            "informacao_insuficiente",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 3,
+          "visitor": "Visitante A",
+          "material": "mapa do percurso de leitura",
+          "previous_place": "Mesa da varanda",
+          "updated_place": "Balcão da recepção",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 4,
+          "visitor": "Visitante B",
+          "material": "folheto da oficina de desenho",
+          "previous_place": "Mesa do jardim",
+          "updated_place": "Quiosque da praça",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 1,
+          "visitor": "Visitante A",
+          "material": "programa da feira de materiais",
+          "previous_place": "Balcão da entrada",
+          "updated_place": "Mesa do corredor",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_atual",
+            "local_anterior"
+          ]
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "information_case": {
+          "family": 6,
+          "visitor": "Visitante B",
+          "material": "roteiro da biblioteca comunitária",
+          "previous_place": "Quiosque do corredor",
+          "updated_place": "Mesa da entrada",
+          "access": "consulta_da_atualizacao_indeterminada",
+          "options": [
+            "local_anterior",
+            "local_atual",
+            "informacao_insuficiente"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "information_case": {
+          "family": 2,
+          "visitor": "Visitante B",
+          "material": "guia da mostra de cartazes",
+          "previous_place": "Quiosque do pátio",
+          "updated_place": "Balcão da janela",
+          "access": "somente_consulta_anterior_confirmada",
+          "options": [
+            "informacao_insuficiente",
+            "local_anterior",
+            "local_atual"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "information_case": {
+          "family": 5,
+          "visitor": "Visitante A",
+          "material": "ficha da visita ao ateliê",
+          "previous_place": "Balcão da galeria",
+          "updated_place": "Mesa do vestíbulo",
+          "access": "consulta_atualizada_confirmada",
+          "options": [
+            "local_atual",
+            "local_anterior",
+            "informacao_insuficiente"
+          ]
+        }
+      }
+    ]
+  },
+  "classificacao_com_acao_adiada": {
+    "indicator": "hirs30-evento-execucao",
+    "legend": "Classificar cartões com contornos",
+    "prompt": "Como é a moldura externa do cartão?",
+    "yes": "Contínua",
+    "no": "Tracejada",
+    "labels": [
+      "Pista combinada",
+      "Distrator de forma próxima",
+      "Outro símbolo"
+    ],
+    "post_preview_ms": 550,
+    "limit_ms": 5000,
+    "trials": [
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "semicirculo",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "cruz",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "triangulo",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "prospective_case": {
+          "symbol": "losango",
+          "stroke": "continua"
+        }
+      },
+      {
+        "condition": 2,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "circulo",
+          "stroke": "tracejada"
+        }
+      },
+      {
+        "condition": 1,
+        "expected": false,
+        "display": "",
+        "prospective_case": {
+          "symbol": "quadrado",
+          "stroke": "tracejada"
+        }
+      }
+    ]
+  },
+  "comparacao_segmentos_em_contexto": {
+    "labels": [
+      "Sem elementos periféricos",
+      "Com elementos periféricos"
+    ],
+    "indicator": "hirs54-julgamento-de-igualdade-com-contexto-visual",
+    "legend": "Comparar segmentos em quadros visuais",
+    "prompt": "Compare o comprimento dos dois segmentos horizontais, sem medir ou alterar a apresentação.",
+    "yes": "Julgamento compatível com a geometria",
+    "no": "Outro julgamento",
+    "limit_ms": 12000,
+    "trials": [
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L3",
+          "lengths": [
+            56,
+            64
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "iguais",
+            "a_menor",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L2",
+          "lengths": [
+            54,
+            54
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_menor",
+            "iguais",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L5",
+          "lengths": [
+            64,
+            56
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_menor",
+            "iguais",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L3",
+          "lengths": [
+            56,
+            64
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_menor",
+            "a_maior",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L2",
+          "lengths": [
+            54,
+            54
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "iguais",
+            "a_maior",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L5",
+          "lengths": [
+            64,
+            56
+          ],
+          "peripheral_spacing": [
+            82,
+            112
+          ],
+          "options": [
+            "a_maior",
+            "a_menor",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L4",
+          "lengths": [
+            62,
+            48
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "iguais",
+            "a_menor",
+            "a_maior"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L6",
+          "lengths": [
+            68,
+            68
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_menor",
+            "a_maior",
+            "iguais"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 2,
+        "length_case": {
+          "pair": "L1",
+          "lengths": [
+            48,
+            62
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "iguais",
+            "a_maior",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 0,
+        "length_case": {
+          "pair": "L4",
+          "lengths": [
+            62,
+            48
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_maior",
+            "iguais",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L6",
+          "lengths": [
+            68,
+            68
+          ],
+          "peripheral_spacing": [
+            112,
+            82
+          ],
+          "options": [
+            "a_maior",
+            "iguais",
+            "a_menor"
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "expected": true,
+        "display": "",
+        "object_key": 1,
+        "length_case": {
+          "pair": "L1",
+          "lengths": [
+            48,
+            62
+          ],
+          "peripheral_spacing": null,
+          "options": [
+            "a_maior",
+            "a_menor",
+            "iguais"
+          ]
+        }
+      }
+    ]
   }
 }

@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import acquire_ontology as acquire, atus_ontology as atus, classify_ontology as classes, review_ontology as review, tpae
+from scripts.audit_scientific_coverage import containing_macros, current_graph
 
 
 def preceding(release, batch):
@@ -12,8 +13,23 @@ def preceding(release, batch):
 
 
 class OntologyExpansionTest(unittest.TestCase):
+    def atlas_release(self, catalog, target):
+        published = review.load(catalog / "ontology.json")
+        extensions = {
+            batch["release"]: batch
+            for batch in map(review.load, catalog.glob("ontology-*-batch.json"))
+        }
+        while published["release"] != target:
+            extension = extensions.pop(published["release"])
+            for key in ("nodes", "relations", "sources"):
+                if extension[key]:
+                    self.assertEqual(published[key][-len(extension[key]):], extension[key])
+            published = preceding(published, extension)
+        return published
+
     def multimethod_base(self, catalog):
-        return preceding(review.load(catalog / "ontology.json"), review.load(catalog / "ontology-multimethod-batch.json"))
+        batch = review.load(catalog / "ontology-multimethod-batch.json")
+        return preceding(self.atlas_release(catalog, batch["release"]), batch)
 
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
@@ -195,8 +211,8 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
-        published = review.load(catalog / "ontology.json")
         batch = review.load(catalog / "ontology-multimethod-batch.json")
+        published = self.atlas_release(catalog, batch["release"])
         sheet = catalog / "sources/hio-multimetodo.tsv"
         self.assertEqual(classes.batch(current, sheet,
                          review.load(catalog / "sources/hio-multimetodo-fontes.json"), published["release"]), batch)
@@ -204,15 +220,2141 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(current, published)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         mapping.update(classes.overrides(sheet))
-        classified = classes.manifest(published, mapping)
+        taxonomy = review.load(catalog / "ontology-documented-taxonomies-batch.json")
+        taxonomy_release = self.atlas_release(catalog, taxonomy["release"])
+        taxonomy_base = preceding(taxonomy_release, taxonomy)
+        taxonomy_sheet = catalog / "sources/hio-taxonomias-documentadas.tsv"
+        taxonomy_sources = review.load(catalog / "sources/hio-taxonomias-documentadas-fontes.json")
+        self.assertEqual(classes.batch(taxonomy_base, taxonomy_sheet, taxonomy_sources, taxonomy_release["release"]),
+                         taxonomy)
+        self.assertEqual(review.expand_batch(taxonomy_base, taxonomy), taxonomy_release)
+        review.assess(taxonomy_base, taxonomy_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in taxonomy["nodes"]), 5)
+        self.assertTrue(all(n["status"] == "candidato" and n["kind"] != "indicador" for n in taxonomy["nodes"]))
+        self.assertEqual(len([edge for edge in taxonomy["relations"] if edge["predicate"] == "sobrepoe"]), 3)
+        mapping.update(classes.overrides(taxonomy_sheet))
+        focused = review.load(catalog / "ontology-focused-cognitive-batch.json")
+        focused_release = self.atlas_release(catalog, focused["release"])
+        focused_base = preceding(focused_release, focused)
+        focused_sheet = catalog / "sources/hio-taxonomia-cognitiva-curada.tsv"
+        focused_sources = review.load(catalog / "sources/hio-taxonomia-cognitiva-curada-fontes.json")
+        self.assertEqual(classes.batch(focused_base, focused_sheet, focused_sources, focused_release["release"]), focused)
+        self.assertEqual(review.expand_batch(focused_base, focused), focused_release)
+        review.assess(focused_base, focused_release)
+        self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
+                            for node in focused["nodes"]))
+        self.assertNotIn("hexaco-faceta-modestia", {node["id"] for node in focused["nodes"]})
+        self.assertEqual({edge["to"]["id"] for edge in focused["relations"]
+                          if edge["from"]["id"].startswith("sapa-") and edge["predicate"] == "parte_de"},
+                         {"sapa-fatores-estreitos", "macro-01"})
+        self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "scs-autocompaixao"
+                            and set(edge["source_ids"]) == {"neff-autocompaixao-teoria-2003", "scs-autocompaixao-origem"}
+                            for edge in focused["relations"]))
+        mapping.update(classes.overrides(focused_sheet))
+        primary = review.load(catalog / "ontology-primary-taxonomy-batch.json")
+        primary_release = self.atlas_release(catalog, primary["release"])
+        primary_base = preceding(primary_release, primary)
+        primary_sheet = catalog / "sources/hio-taxonomias-principais.tsv"
+        primary_sources = review.load(catalog / "sources/hio-taxonomias-principais-fontes.json")
+        self.assertEqual(classes.batch(primary_base, primary_sheet, primary_sources, primary_release["release"]), primary)
+        self.assertEqual(review.expand_batch(primary_base, primary), primary_release)
+        review.assess(primary_base, primary_release)
+        self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
+                            for node in primary["nodes"]))
+        fcbti = [n["kind"] for n in primary["nodes"] if n["id"].startswith("fcbti-")]
+        vignoles = [n["kind"] for n in primary["nodes"] if n["id"].startswith("vignoles-")]
+        self.assertEqual(fcbti, ["subdominio", "subdominio"])
+        self.assertEqual(vignoles.count("faceta"), 6)
+        self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "caps-padrao-se-entao"
+                            and len(edge["source_ids"]) == 2 for edge in primary["relations"]))
+        mapping.update(classes.overrides(primary_sheet))
+        social = review.load(catalog / "ontology-social-temperament-batch.json")
+        social_release = self.atlas_release(catalog, social["release"])
+        social_base = preceding(social_release, social)
+        social_sheet = catalog / "sources/hio-taxonomias-tracos-motivacao.tsv"
+        social_sources = review.load(catalog / "sources/hio-taxonomias-tracos-motivacao-fontes.json")
+        self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
+        self.assertEqual(review.expand_batch(social_base, social), social_release)
+        review.assess(social_base, social_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 7)
+        self.assertEqual(sum(n["kind"] == "faceta" for n in social["nodes"]), 21)
+        self.assertTrue(all(node["status"] == "candidato" for node in social["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
+        mapping.update(classes.overrides(social_sheet))
+        chc = review.load(catalog / "ontology-chc-2014-complement-batch.json")
+        chc_release = self.atlas_release(catalog, chc["release"])
+        chc_base = preceding(chc_release, chc)
+        chc_sheet = catalog / "sources/hio-chc-2014-complemento.tsv"
+        self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
+        self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
+        review.assess(chc_base, chc_release)
+        codes = {n["id"] for n in chc["nodes"]}
+        self.assertEqual(len(codes), 10)
+        self.assertTrue(all(n["kind"] == "construto" and n["status"] == "candidato" for n in chc["nodes"]))
+        self.assertIn("chc21-ga-u1-u9", codes)
+        self.assertTrue(codes.isdisjoint({"chc21-ga-u1", "chc21-ga-u9", "chc21-ga-up", "chc21-glr-recuperar-la"}))
+        mapping.update(classes.overrides(chc_sheet))
+        revision = review.load(catalog / "ontology-chc-2014-revision-batch.json")
+        revised_release = self.atlas_release(catalog, revision["release"])
+        self.assertEqual(review.expand_batch(chc_release, revision), revised_release)
+        review.assess(chc_release, revised_release)
+        self.assertEqual({node["id"] for node in revised_release["nodes"]},
+                         {node["id"] for node in chc_release["nodes"]})
+        um_versions = [node for node in revised_release["nodes"] if node["id"] == "chc21-ga-um"]
+        self.assertEqual([node["version"] for node in um_versions], [1, 2])
+        self.assertEqual([node["source_ids"] for node in um_versions], [["mcgrew-chc-codebook-2014"]] * 2)
+        self.assertEqual({(edge["from"]["version"], edge["to"]["id"], edge["predicate"])
+                          for edge in revised_release["relations"] if edge["from"]["id"] == "chc21-ga-um"},
+                         {(1, "chc21-ga", "parte_de"), (2, "chc21-ga", "parte_de")})
+        mapping["chc21-ga-um"] = (2, "capacidade_cognitiva")
+        social = review.load(catalog / "ontology-social-emotion-learning-batch.json")
+        social_release = self.atlas_release(catalog, social["release"])
+        social_base = preceding(social_release, social)
+        social_sheet = catalog / "sources/hio-taxonomias-sociais-aprendizagem.tsv"
+        social_sources = review.load(catalog / "sources/hio-taxonomias-sociais-aprendizagem-fontes.json")
+        self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
+        self.assertEqual(review.expand_batch(social_base, social), social_release)
+        review.assess(social_base, social_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 8)
+        self.assertEqual(sum(n["kind"] in {"construto", "faceta"} for n in social["nodes"]), 26)
+        self.assertTrue(all(n["status"] == "candidato" for n in social["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
+        self.assertEqual(sum(n["id"].startswith("luyckx-") and n["kind"] == "faceta" for n in social["nodes"]), 4)
+        mapping.update(classes.overrides(social_sheet))
+        affect = review.load(catalog / "ontology-personality-motivation-affect-batch.json")
+        affect_release = self.atlas_release(catalog, affect["release"])
+        affect_base = preceding(affect_release, affect)
+        affect_sheet = catalog / "sources/hio-personalidade-motivacao-afeto.tsv"
+        affect_sources = review.load(catalog / "sources/hio-personalidade-motivacao-afeto-fontes.json")
+        self.assertEqual(classes.batch(affect_base, affect_sheet, affect_sources, affect_release["release"]), affect)
+        self.assertEqual(review.expand_batch(affect_base, affect), affect_release)
+        review.assess(affect_base, affect_release)
+        self.assertEqual(sum(n["kind"] == "subdominio" for n in affect["nodes"]), 6)
+        self.assertEqual(sum(n["kind"] == "faceta" for n in affect["nodes"]), 32)
+        self.assertTrue(all(node["status"] == "candidato" for node in affect["nodes"]))
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in affect["relations"]))
+        self.assertEqual(
+            [edge["to"]["id"] for edge in affect["relations"]
+             if edge["from"]["id"] == "hexaco-altruismo-intersticial" and edge["predicate"] == "parte_de"],
+            ["hexaco-taxonomia"],
+        )
+        outcomes = [node for node in affect["nodes"] if node["id"].startswith("pekrun-resultado-")]
+        self.assertEqual(len(outcomes), 7)
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"] for node in outcomes))
+        mapping.update(classes.overrides(affect_sheet))
+        context = review.load(catalog / "ontology-context-taxonomies-coverage-batch.json")
+        context_release = self.atlas_release(catalog, context["release"])
+        context_base = preceding(context_release, context)
+        context_sheet = catalog / "sources/hio-taxonomias-contextos-metacognicao.tsv"
+        context_sources = review.load(catalog / "sources/hio-taxonomias-contextos-metacognicao-fontes.json")
+        self.assertEqual(classes.batch(context_base, context_sheet, context_sources,
+                                       context_release["release"]), context)
+        self.assertEqual(review.expand_batch(context_base, context), context_release)
+        review.assess(context_base, context_release)
+        context_overrides = classes.overrides(context_sheet)
+        self.assertEqual({name for _, name in context_overrides.values()},
+                         {"agrupamento", "contexto", "crenca", "faceta", "indicador"})
+        kaufman = [node for node in context["nodes"] if node["id"].startswith("kaufman-2012-contexto-")]
+        self.assertEqual(len(kaufman), 5)
+        self.assertTrue(all(context_overrides[node["id"]] == (1, "contexto") for node in kaufman))
+        targets = {edge["to"]["id"] for edge in context["relations"] if edge["predicate"] == "operacionaliza"}
+        self.assertEqual(len(targets), sum(node["kind"] == "indicador" for node in context["nodes"]))
+        prior_targets = {edge["to"]["id"] for edge in context_base["relations"] if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(targets.isdisjoint(prior_targets))
+        self.assertTrue(targets.isdisjoint({"schraw-moshman-teoria-tacita", "schraw-moshman-teoria-formal"}))
+        self.assertTrue(all(node["status"] == "candidato" for node in context["nodes"]))
+        for node in context["nodes"]:
+            if node["kind"] == "indicador":
+                self.assertTrue(all(guides["indicators"][node["id"]][key].strip()
+                                    for key in ("method", "context", "window", "limitation")))
+        mapping.update(context_overrides)
+        epistemic = review.load(catalog / "ontology-epistemic-emotions-batch.json")
+        epistemic_release = self.atlas_release(catalog, epistemic["release"])
+        epistemic_base = preceding(epistemic_release, epistemic)
+        epistemic_sheet = catalog / "sources/hio-emocoes-epistemicas.tsv"
+        self.assertEqual(epistemic["sources"], [])
+        self.assertEqual(classes.batch(epistemic_base, epistemic_sheet, [], epistemic_release["release"]), epistemic)
+        self.assertEqual(review.expand_batch(epistemic_base, epistemic), epistemic_release)
+        review.assess(epistemic_base, epistemic_release)
+        epistemic_classes = classes.overrides(epistemic_sheet)
+        self.assertEqual(epistemic_classes["pekrun-emocoes-epistemicas"], (1, "agrupamento"))
+        expected_states = {"pekrun-epistemica-surpresa", "pekrun-epistemica-curiosidade", "pekrun-epistemica-confusao"}
+        self.assertEqual({id for id, classification in epistemic_classes.items() if classification == (1, "estado")},
+                         expected_states)
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            and node["status"] == "candidato" for node in epistemic["nodes"]))
+        self.assertEqual({edge["predicate"] for edge in epistemic["relations"]}, {"parte_de", "operacionaliza"})
+        operational = [edge for edge in epistemic["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["to"]["id"] for edge in operational}, expected_states)
+        self.assertEqual(len(operational), 3)
+        for edge in operational:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(epistemic_classes)
+        regulation = review.load(catalog / "ontology-metacognitive-regulation-batch.json")
+        regulation_release = self.atlas_release(catalog, regulation["release"])
+        regulation_base = preceding(regulation_release, regulation)
+        regulation_sheet = catalog / "sources/hio-regulacao-metacognitiva.tsv"
+        self.assertEqual(regulation["sources"], [])
+        self.assertEqual(classes.batch(regulation_base, regulation_sheet, [], regulation_release["release"]),
+                         regulation)
+        self.assertEqual(review.expand_batch(regulation_base, regulation), regulation_release)
+        review.assess(regulation_base, regulation_release)
+        regulation_classes = classes.overrides(regulation_sheet)
+        self.assertEqual(regulation_classes["schraw-moshman-regulacao-cognicao"], (1, "agrupamento"))
+        operations = {"schraw-moshman-regulacao-planejamento", "schraw-moshman-regulacao-avaliacao"}
+        self.assertEqual({id for id, value in regulation_classes.items() if value == (1, "capacidade_cognitiva")},
+                         operations)
+        self.assertTrue(all(node["source_ids"] == ["schraw-moshman-teorias-metacognitivas-1995"]
+                            and node["status"] == "candidato" for node in regulation["nodes"]))
+        overlaps = [edge for edge in regulation["relations"] if edge["predicate"] == "sobrepoe"]
+        self.assertEqual([(edge["from"]["id"], edge["to"]["id"]) for edge in overlaps],
+                         [("schraw-moshman-regulacao-cognicao", "flavell-monitoramento")])
+        self.assertEqual(set(overlaps[0]["source_ids"]),
+                         {"schraw-moshman-teorias-metacognitivas-1995", "flavell-monitoramento-1979"})
+        observed = [edge for edge in regulation["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["to"]["id"] for edge in observed}, operations)
+        self.assertEqual(len(observed), 2)
+        self.assertTrue(all(guides["indicators"][edge["from"]["id"]]["window"].strip() for edge in observed))
+        mapping.update(regulation_classes)
+        transverse = review.load(catalog / "ontology-balanced-direct-observables-batch.json")
+        transverse_release = self.atlas_release(catalog, transverse["release"])
+        transverse_base = preceding(transverse_release, transverse)
+        transverse_sheet = catalog / "sources/hio-indicadores-operacionais-transversais.tsv"
+        self.assertEqual(transverse["sources"], [])
+        self.assertEqual(classes.batch(transverse_base, transverse_sheet, [], transverse_release["release"]),
+                         transverse)
+        self.assertEqual(review.expand_batch(transverse_base, transverse), transverse_release)
+        review.assess(transverse_base, transverse_release)
+        transverse_classes = classes.overrides(transverse_sheet)
+        self.assertEqual(set(transverse_classes.values()), {(1, "indicador")})
+        expected_sources = {
+            "onet-2-b-2-i": "onet-content-30-3",
+            "cif-d315": "oms-cif-lista-2-1a",
+            "ryff-relacoes-positivas": "ryff-bem-estar-revisao-2014",
+            "amabile-interesse-tarefa": "amabile-criatividade-componentes-2012",
+            "meti-integridade": "hendriks-meti-2015",
+            "tpb-norma": "ajzen-planejado-1991",
+        }
+        previous_targets = {edge["to"]["id"] for edge in transverse_base["relations"]
+                            if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(set(expected_sources).isdisjoint(previous_targets))
+        self.assertEqual(len(transverse["relations"]), len(expected_sources))
+        self.assertEqual({edge["to"]["id"]: edge["source_ids"][0] for edge in transverse["relations"]},
+                         expected_sources)
+        for edge in transverse["relations"]:
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], 1)
+            self.assertTrue(all(guides["indicators"][edge["from"]["id"]][key].strip()
+                                for key in ("method", "context", "window", "limitation")))
+        self.assertTrue(all(node["kind"] == "indicador" and node["status"] == "candidato"
+                            for node in transverse["nodes"]))
+        mapping.update(transverse_classes)
+        pekrun = review.load(catalog / "ontology-pekrun-social-appraisals-batch.json")
+        pekrun_release = self.atlas_release(catalog, pekrun["release"])
+        pekrun_base = preceding(pekrun_release, pekrun)
+        pekrun_sheet = catalog / "sources/hio-emocoes-sociais-epistemicas.tsv"
+        self.assertEqual(pekrun["sources"], [])
+        self.assertEqual(classes.batch(pekrun_base, pekrun_sheet, [], pekrun_release["release"]), pekrun)
+        self.assertEqual(review.expand_batch(pekrun_base, pekrun), pekrun_release)
+        review.assess(pekrun_base, pekrun_release)
+        pekrun_classes = classes.overrides(pekrun_sheet)
+        groups = {"pekrun-emocoes-sociais-sobre-si", "pekrun-emocoes-sociais-sobre-outras-pessoas"}
+        self.assertEqual({key for key, value in pekrun_classes.items() if value == (1, "agrupamento")}, groups)
+        states = {key for key, value in pekrun_classes.items() if value == (1, "estado")}
+        self.assertEqual(len(states), 8)
+        self.assertEqual({edge["to"]["id"] for edge in pekrun["relations"]
+                          if edge["predicate"] == "parte_de" and edge["from"]["id"] in groups},
+                         {"macro-27"})
+        self.assertEqual({edge["from"]["id"] for edge in pekrun["relations"]
+                          if edge["predicate"] == "parte_de" and edge["to"]["id"] == "pekrun-emocoes-epistemicas"},
+                         {"pekrun-epistemica-frustracao", "pekrun-epistemica-deleite"})
+        self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            and node["status"] == "candidato" for node in pekrun["nodes"]))
+        overlaps = {(edge["from"]["id"], edge["to"]["id"]) for edge in pekrun["relations"]
+                    if edge["predicate"] == "sobrepoe"}
+        self.assertEqual(overlaps, {("pekrun-social-compaixao-situada", "bfi2-compaixao"),
+                                    ("pekrun-epistemica-frustracao", "pekrun-atividade-frustracao")})
+        operational = [edge for edge in pekrun["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual(len(operational), 8)
+        self.assertEqual({edge["to"]["id"] for edge in operational}, states)
+        self.assertEqual({edge["from"]["id"] for edge in operational},
+                         {key for key, value in pekrun_classes.items() if value == (1, "indicador")})
+        for edge in operational:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        self.assertEqual({edge["predicate"] for edge in pekrun["relations"]},
+                         {"parte_de", "sobrepoe", "operacionaliza"})
+        mapping.update(pekrun_classes)
+        balanced = review.load(catalog / "ontology-balanced-values-cognition-batch.json")
+        balanced_release = self.atlas_release(catalog, balanced["release"])
+        balanced_base = preceding(balanced_release, balanced)
+        balanced_sheet = catalog / "sources/hio-indicadores-valores-cognicao.tsv"
+        self.assertEqual(balanced["sources"], [])
+        self.assertEqual(classes.batch(balanced_base, balanced_sheet, [], balanced_release["release"]), balanced)
+        self.assertEqual(review.expand_batch(balanced_base, balanced), balanced_release)
+        review.assess(balanced_base, balanced_release)
+        balanced_classes = classes.overrides(balanced_sheet)
+        self.assertEqual(set(balanced_classes.values()), {(1, "indicador")})
+        expected_targets = {
+            "schwartz21-hedonismo": "schwartz-refinado-2012",
+            "schwartz21-benevolencia-cuidado": "schwartz-refinado-2012",
+            "gollwitzer-meta-assumida": "gollwitzer-intencoes-implementacao-1999",
+            "tpb-atitude": "ajzen-planejado-1991",
+            "vignoles-eficacia-identitaria": "vignoles-motivos-identidade-2006",
+            "vignoles-sentido-identitario": "vignoles-motivos-identidade-2006",
+            "ocde-criatividade-cientifica": "ocde-pisa-criatividade",
+            "meti-benevolencia": "hendriks-meti-2015",
+        }
+        already_observed = {edge["to"]["id"] for edge in balanced_base["relations"]
+                            if edge["predicate"] == "operacionaliza"}
+        self.assertTrue(set(expected_targets).isdisjoint(already_observed))
+        self.assertEqual(len(balanced["relations"]), len(expected_targets))
+        self.assertEqual({edge["to"]["id"]: edge["source_ids"][0] for edge in balanced["relations"]},
+                         expected_targets)
+        self.assertEqual({node["id"] for node in balanced["nodes"]}, set(balanced_classes))
+        for edge in balanced["relations"]:
+            self.assertEqual((edge["predicate"], edge["to"]["version"]), ("operacionaliza", 1))
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        self.assertTrue(all(node["status"] == "candidato" for node in balanced["nodes"]))
+        mapping.update(balanced_classes)
+        motor = review.load(catalog / "ontology-rdoc-motor-actions-batch.json")
+        motor_release = self.atlas_release(catalog, motor["release"])
+        motor_base = preceding(motor_release, motor)
+        motor_sheet = catalog / "sources/hio-rdoc-acoes-motoras.tsv"
+        initial = classes.batch(motor_base, motor_sheet, [], motor_release["release"])
+        self.assertEqual(motor["sources"], [])
+        self.assertEqual(motor["nodes"][:-1], initial["nodes"])
+        self.assertEqual(motor["relations"][:-1], initial["relations"])
+        self.assertEqual(review.expand_batch(motor_base, motor), motor_release)
+        review.assess(motor_base, motor_release)
+        classifications = classes.overrides(motor_sheet)
+        self.assertEqual(classifications, {
+            "rdoc-acao-motora-iniciacao": (1, "faceta"),
+            "rdoc-acao-motora-inibicao-termino": (1, "faceta"),
+            "rdoc-padroes-motores-inatos": (1, "indeterminado"),
+        })
+        indicator = "rdoc-acao-tempo-inicio"
+        initiation = "rdoc-acao-motora-iniciacao"
+        self.assertEqual([node["version"] for node in motor_release["nodes"] if node["id"] == indicator],
+                         [1, 2])
+        self.assertEqual([(edge["from"]["version"], edge["to"]["id"]) for edge in motor_release["relations"]
+                          if edge["predicate"] == "operacionaliza" and edge["from"]["id"] == indicator],
+                         [(1, "rdoc-acao-motora-planejamento"), (2, initiation)])
+        self.assertTrue(any(edge["from"]["id"] == "hirs31-plano-motor" and edge["predicate"] == "operacionaliza"
+                            and edge["to"]["id"] == "rdoc-acao-motora-planejamento"
+                            for edge in motor_release["relations"]))
+        overlap = [(edge["from"]["id"], edge["to"]["id"]) for edge in motor["relations"]
+                   if edge["predicate"] == "sobrepoe"]
+        self.assertEqual(overlap, [("rdoc-acao-motora-inibicao-termino", "rdoc-inibicao-resposta")])
+        self.assertEqual(motor["relations"][-1]["source_ids"], ["nimh-rdoc-definitions"])
+        active, _, linked_indicators = current_graph(motor_release)
+        self.assertEqual(active[indicator]["version"], 2)
+        self.assertEqual(linked_indicators[initiation], {indicator: {"nimh-rdoc-definitions"}})
+        self.assertNotIn(indicator, linked_indicators["rdoc-acao-motora-planejamento"])
+        self.assertIn("hirs31-plano-motor", linked_indicators["rdoc-acao-motora-planejamento"])
+        guide = guides["indicators"][indicator]
+        self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(classifications)
+        perceived = review.load(catalog / "ontology-promis-perceived-cognition-batch.json")
+        perceived_release = self.atlas_release(catalog, perceived["release"])
+        perceived_base = preceding(perceived_release, perceived)
+        perceived_sheet = catalog / "sources/hio-cognicao-funcional-percebida.tsv"
+        self.assertEqual(perceived["sources"], [])
+        self.assertEqual(classes.batch(perceived_base, perceived_sheet, [], perceived_release["release"]),
+                         perceived)
+        self.assertEqual(review.expand_batch(perceived_base, perceived), perceived_release)
+        review.assess(perceived_base, perceived_release)
+        perceived_classes = classes.overrides(perceived_sheet)
+        group_contexts = {
+            "promis-cognicao-percebida-funcoes": "macro-14",
+            "promis-cognicao-percebida-repercussoes": "macro-38",
+        }
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in perceived["relations"]
+                          if edge["predicate"] == "parte_de" and edge["from"]["id"] in group_contexts},
+                         group_contexts)
+        self.assertEqual({key for key, value in perceived_classes.items() if value == (1, "agrupamento")},
+                         set(group_contexts))
+        appraisals = {key for key, value in perceived_classes.items() if value == (1, "crenca")}
+        self.assertEqual(len(appraisals), 7)
+        self.assertTrue(all(node["source_ids"] == ["promis-adult-core-domains"] and node["status"] == "candidato"
+                            for node in perceived["nodes"]))
+        self.assertEqual({edge["predicate"] for edge in perceived["relations"]}, {"parte_de", "operacionaliza"})
+        perceived_edges = [edge for edge in perceived["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual(len(perceived_edges), 5)
+        self.assertEqual({edge["to"]["id"] for edge in perceived_edges}, appraisals - {
+            "promis-cognicao-percebida-percepcao-notada", "promis-cognicao-percebida-impacto-qualidade-vida",
+        })
+        for edge in perceived_edges:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(perceived_classes)
+        source_task = review.load(catalog / "ontology-source-attribution-batch.json")
+        source_release = self.atlas_release(catalog, source_task["release"])
+        source_base = preceding(source_release, source_task)
+        self.assertEqual(review.expand_batch(source_base, source_task), source_release)
+        review.assess(source_base, source_release)
+        self.assertEqual(source_task["sources"], [])
+        experiment_node, = source_task["nodes"]
+        relation, = source_task["relations"]
+        self.assertEqual(experiment_node["kind"], "indicador")
+        self.assertEqual(experiment_node["status"], "candidato")
+        self.assertEqual(relation["predicate"], "operacionaliza")
+        self.assertEqual(relation["to"], {"id": "johnson-fonte-externa", "version": 1})
+        self.assertEqual(relation["from"], {"id": experiment_node["id"], "version": 1})
+        self.assertEqual(relation["source_ids"], ["johnson-monitoramento-fonte-1993"])
+        _, _, source_indicators = current_graph(source_release)
+        self.assertTrue({"hirs30-fonte-externa", experiment_node["id"]}
+                        .issubset(source_indicators["johnson-fonte-externa"]))
+        sapa = review.load(catalog / "ontology-sapa-visibility-adaptability-batch.json")
+        sapa_release = self.atlas_release(catalog, sapa["release"])
+        sapa_base = preceding(sapa_release, sapa)
+        sapa_sheet = catalog / "sources/hio-sapa-visibilidade-adaptacao.tsv"
+        self.assertEqual(sapa["sources"], [])
+        self.assertEqual(classes.batch(sapa_base, sapa_sheet, [], sapa_release["release"]), sapa)
+        self.assertEqual(review.expand_batch(sapa_base, sapa), sapa_release)
+        review.assess(sapa_base, sapa_release)
+        sapa_classes = classes.overrides(sapa_sheet)
+        self.assertEqual(sapa_classes, {
+            "sapa-preferencia-por-imagem-comum": (1, "preferencia"),
+            "sapa-adaptabilidade-percebida": (1, "faceta"),
+            "hirs52-imagem-comum-preferida-em-ocasiao": (1, "indicador"),
+            "hirs52-ajuste-percebido-a-mudanca-de-rotina": (1, "indicador"),
+        })
+        self.assertEqual({edge["to"]["id"] for edge in sapa["relations"] if edge["predicate"] == "parte_de"},
+                         {"sapa-fatores-estreitos"})
+        self.assertTrue(all(node["source_ids"] == ["condon-sapa-spi-preprint-v1"]
+                            and node["status"] == "candidato" for node in sapa["nodes"]))
+        observed = [edge for edge in sapa["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in observed}, {
+            "hirs52-imagem-comum-preferida-em-ocasiao": "sapa-preferencia-por-imagem-comum",
+            "hirs52-ajuste-percebido-a-mudanca-de-rotina": "sapa-adaptabilidade-percebida",
+        })
+        for edge in observed:
+            guide = guides["indicators"][edge["from"]["id"]]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+        mapping.update(sapa_classes)
+        contour = review.load(catalog / "ontology-embedded-contour-batch.json")
+        contour_release = self.atlas_release(catalog, contour["release"])
+        contour_base = preceding(contour_release, contour)
+        self.assertEqual(review.expand_batch(contour_base, contour), contour_release)
+        review.assess(contour_base, contour_release)
+        node, = contour["nodes"]
+        edge, = contour["relations"]
+        self.assertEqual(node["status"], "candidato")
+        self.assertEqual(edge["predicate"], "operacionaliza")
+        self.assertEqual(edge["to"], {"id": "chc21-gv-cf", "version": 1})
+        self.assertEqual(edge["source_ids"], ["mcgrew-chc-codebook-2014"])
+        self.assertTrue(guides["indicators"][node["id"]]["limitation"].strip())
+        chc = review.load(catalog / "ontology-chc-perception-memory-fluency-batch.json")
+        chc_release = self.atlas_release(catalog, chc["release"])
+        chc_base = preceding(chc_release, chc)
+        chc_sheet = catalog / "sources/hio-observaveis-chc-percepcao-memoria-fluencia.tsv"
+        self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
+        self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
+        review.assess(chc_base, chc_release)
+        targets = {
+            "hirs54-unidades-de-sentido-lembradas-apos-narrativa": "chc21-glr-aprender-mm",
+            "hirs54-associacoes-distintas-para-conceito": "chc21-glr-recuperar-fa",
+            "hirs54-formulacoes-da-mesma-mensagem": "chc21-glr-recuperar-fe",
+            "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum": "chc21-glr-recuperar-ff",
+            "hirs54-configuracao-prevista-apos-transformacoes": "chc21-gv-vz",
+            "hirs54-identidade-atribuida-a-imagem-incompleta": "chc21-gv-cs",
+            "hirs54-trajeto-seguido-em-campo-de-linhas": "chc21-gv-ss",
+            "hirs54-julgamento-de-igualdade-com-contexto-visual": "chc21-gv-il",
+        }
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in chc["relations"]}, targets)
+        self.assertEqual(len(chc["relations"]), len(targets))
+        self.assertEqual({row["id"] for row in chc["nodes"]}, set(targets))
+        self.assertEqual(chc["sources"], [])
+        self.assertTrue(all(row["kind"] == "indicador" and row["status"] == "candidato"
+                            for row in chc["nodes"]))
+        _, _, prior_links = current_graph(chc_base)
+        _, _, current_links = current_graph(chc_release)
+        for edge in chc["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], 1)
+            self.assertEqual(edge["source_ids"], ["mcgrew-chc-codebook-2014"])
+            self.assertFalse(prior_links.get(target))
+            self.assertEqual(set(current_links[target]), {indicator})
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        mapping.update(classes.overrides(chc_sheet))
+        existential = review.load(catalog / "ontology-pekrun-existential-emotions-batch.json")
+        existential_release = self.atlas_release(catalog, existential["release"])
+        existential_base = preceding(existential_release, existential)
+        existential_sheet = catalog / "sources/hio-emocoes-existenciais-pekrun-2024.tsv"
+        self.assertEqual(classes.batch(existential_base, existential_sheet, [],
+                                       existential_release["release"]), existential)
+        self.assertEqual(review.expand_batch(existential_base, existential), existential_release)
+        review.assess(existential_base, existential_release)
+        domain = "pekrun-emocoes-existenciais-saude"
+        states = {
+            "pekrun-existencial-felicidade-ligada-a-saude",
+            "pekrun-existencial-alivio-apos-recuperacao",
+            "pekrun-existencial-ansiedade-por-desfecho-incerto",
+            "pekrun-existencial-desesperanca-ante-desfecho-adverso",
+            "pekrun-existencial-esperanca-ante-melhora",
+            "pekrun-existencial-tristeza-por-alteracao-de-saude",
+        }
+        self.assertEqual({node["id"]: node["kind"] for node in existential["nodes"]},
+                         {domain: "subdominio", **dict.fromkeys(states, "faceta")})
+        self.assertTrue(all(node["status"] == "candidato" and "operationalization" not in node
+                            and node["source_ids"] == ["pekrun-controle-valor-2024"]
+                            for node in existential["nodes"]))
+        self.assertEqual(existential["sources"], [])
+        self.assertEqual(len(existential["relations"]), 7)
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"])
+                          for edge in existential["relations"]}, {
+                              domain: ("parte_de", {"id": "macro-03", "version": 1}),
+                              **dict.fromkeys(states, ("parte_de", {"id": domain, "version": 1})),
+                          })
+        self.assertTrue((states | {domain}).isdisjoint(guides["indicators"]))
+        existential_classes = classes.overrides(existential_sheet)
+        self.assertEqual(existential_classes,
+                         {domain: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
+        mapping.update(existential_classes)
+        attribution = review.load(catalog / "ontology-social-attributions-context-batch.json")
+        attribution_release = self.atlas_release(catalog, attribution["release"])
+        attribution_base = preceding(attribution_release, attribution)
+        attribution_sheet = catalog / "sources/hio-atribuicoes-sociais-contexto.tsv"
+        self.assertEqual(classes.batch(attribution_base, attribution_sheet, [],
+                                       attribution_release["release"]), attribution)
+        self.assertEqual(review.expand_batch(attribution_base, attribution), attribution_release)
+        review.assess(attribution_base, attribution_release)
+        group = "fiske-antecedentes-relacionais-percebidos"
+        beliefs = {"fiske-posicao-relativa-atribuida", "fiske-competicao-intergrupal-percebida"}
+        attribution_targets = {
+            "hirs56-posicao-atribuida-a-equipe-ficticia": "fiske-posicao-relativa-atribuida",
+            "hirs56-competicao-atribuida-entre-equipes-ficticias": "fiske-competicao-intergrupal-percebida",
+            "hirs56-calor-atribuido-a-equipe-ficticia": "fiske-calor-atribuido",
+            "hirs56-competencia-atribuida-a-equipe-ficticia": "fiske-competencia-atribuida",
+            "hirs56-capacidade-atribuida-a-personagem-em-acao": "abele-agencia-competencia",
+            "hirs56-iniciativa-atribuida-na-busca-de-objetivo": "abele-agencia-assertividade",
+            "hirs56-afabilidade-atribuida-em-interacao-ficticia": "abele-comunhao-afabilidade",
+            "hirs56-semelhancas-e-diferencas-percebidas-em-grupo": "grupo-homogeneidade",
+        }
+        self.assertEqual({node["id"]: node["kind"] for node in attribution["nodes"]},
+                         {group: "subdominio", **dict.fromkeys(beliefs, "faceta"),
+                          **dict.fromkeys(attribution_targets, "indicador")})
+        self.assertTrue(all(node["status"] == "candidato" for node in attribution["nodes"]))
+        self.assertEqual(attribution["sources"], [])
+        self.assertEqual(len(attribution["relations"]), 11)
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in attribution["relations"]
+                          if edge["predicate"] == "parte_de"},
+                         {group: "macro-26", **dict.fromkeys(beliefs, group)})
+        operations = [edge for edge in attribution["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in operations}, attribution_targets)
+        _, _, prior_links = current_graph(attribution_base)
+        _, _, current_links = current_graph(attribution_release)
+        contexts = set()
+        for edge in operations:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertFalse(prior_links.get(target))
+            self.assertEqual(set(current_links[target]), {indicator})
+            self.assertEqual(edge["to"]["version"], 1)
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+            if target.startswith("fiske-"):
+                self.assertEqual(edge["source_ids"], ["fiske-conteudo-estereotipos-2002"])
+                self.assertIn("um ou dois horários", guide["context"])
+                contexts.add(guide["context"])
+            else:
+                source = "abele-agencia-comunhao-facetas-2016" if target.startswith("abele-") else "leach-identificacao-2008"
+                self.assertEqual(edge["source_ids"], [source])
+        self.assertEqual(len(contexts), 1)
+        attribution_classes = classes.overrides(attribution_sheet)
+        self.assertEqual(attribution_classes,
+                         {group: (1, "agrupamento"), **dict.fromkeys(beliefs, (1, "crenca")),
+                          **dict.fromkeys(attribution_targets, (1, "indicador"))})
+        mapping.update(attribution_classes)
+        values = review.load(catalog / "ontology-personality-values-situated-batch.json")
+        values_release = self.atlas_release(catalog, values["release"])
+        values_base = preceding(values_release, values)
+        values_sheet = catalog / "sources/hio-personalidade-e-valores-situados.tsv"
+        self.assertEqual(classes.batch(values_base, values_sheet, [], values_release["release"]), values)
+        self.assertEqual(review.expand_batch(values_base, values), values_release)
+        review.assess(values_base, values_release)
+        value_targets = {
+            "hirs57-franqueza-ante-vantagem-interpessoal": "hexaco-faceta-sinceridade",
+            "hirs57-ganho-proprio-ante-registro-incorreto": "hexaco-faceta-justica",
+            "hirs57-sinal-material-de-prestigio-na-escolha": "hexaco-faceta-desinteresse-luxo",
+            "hirs57-merito-proprio-ante-reconhecimento-compartilhado": "hexaco-modestia",
+            "hirs57-ordenacao-propria-mantida-em-conjunto": "hexaco-faceta-organizacao",
+            "hirs57-esforco-voluntario-ate-criterio-delimitado": "hexaco-faceta-diligencia",
+            "hirs57-alternativa-incomum-considerada-em-situacao-neutra": "hexaco-faceta-nao-convencionalidade",
+            "hirs57-resposta-propria-apos-atrito-breve": "hexaco-faceta-paciencia",
+            "hirs57-preservacao-de-imagem-ante-correcao-visivel": "schwartz21-imagem",
+            "hirs57-reconhecimento-de-competencia-como-motivo-da-meta": "schwartz21-realizacao",
+        }
+        self.assertEqual(values["sources"], [])
+        self.assertEqual({node["id"]: (node["kind"], node["status"]) for node in values["nodes"]},
+                         dict.fromkeys(value_targets, ("indicador", "candidato")))
+        self.assertEqual({edge["from"]["id"]: edge["to"]["id"] for edge in values["relations"]}, value_targets)
+        self.assertEqual(len(values["relations"]), len(value_targets))
+        _, _, previous_links = current_graph(values_base)
+        _, _, new_links = current_graph(values_release)
+        for edge in values["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertEqual((edge["predicate"], edge["to"]["version"]), ("operacionaliza", 1))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(set(new_links[target]), {indicator})
+            source = {"hexaco-modestia": "hexaco-descricoes",
+                      "schwartz21-imagem": "schwartz-refinado-2012",
+                      "schwartz21-realizacao": "schwartz-refinado-2012"}.get(target, "hexaco-official-facets")
+            self.assertEqual(edge["source_ids"], [source])
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        value_classes = classes.overrides(values_sheet)
+        self.assertEqual(value_classes, dict.fromkeys(value_targets, (1, "indicador")))
+        mapping.update(value_classes)
+        interests = review.load(catalog / "ontology-early-situational-interest-batch.json")
+        interests_release = self.atlas_release(catalog, interests["release"])
+        interests_base = preceding(interests_release, interests)
+        interests_sheet = catalog / "sources/hio-interesse-situacional-inicial.tsv"
+        interests_sources = review.load(catalog / "sources/hio-interesse-situacional-fontes.json")
+        self.assertEqual(classes.batch(interests_base, interests_sheet, interests_sources,
+                                       interests_release["release"]), interests)
+        self.assertEqual(review.expand_batch(interests_base, interests), interests_release)
+        review.assess(interests_base, interests_release)
+        interest_group = "renninger-interesse-situacional-inicial"
+        interest_states = {"renninger-interesse-situacional-disparado", "renninger-interesse-situacional-mantido"}
+        interest_contexts = {
+            "renninger-novidade-no-contato-com-conteudo", "renninger-escolha-de-procedimento-na-exploracao",
+            "renninger-trabalho-conjunto-no-conteudo", "renninger-manipulacao-de-material-na-exploracao",
+            "renninger-ligacao-do-conteudo-a-experiencia-propria",
+        }
+        interest_targets = {f"hirs58-{id_.removeprefix('renninger-')}": id_
+                            for id_ in interest_states | interest_contexts}
+        interest_source = "renninger-bachrach-hidi-interesse-2019"
+        self.assertEqual([(record["id"], record["locator"]) for record in interests["sources"]],
+                         [(interest_source, "https://doi.org/10.1016/j.lcsi.2018.11.007")])
+        self.assertEqual({node["id"]: node["kind"] for node in interests["nodes"]},
+                         {interest_group: "subdominio",
+                          **dict.fromkeys(interest_states | interest_contexts, "faceta"),
+                          **dict.fromkeys(interest_targets, "indicador")})
+        self.assertTrue(all(node["status"] == "candidato" and node["source_ids"] == [interest_source]
+                            for node in interests["nodes"]))
+        self.assertEqual(len(interests["relations"]), 15)
+        relations = {edge["from"]["id"]: (edge["predicate"], edge["to"]["id"])
+                     for edge in interests["relations"]}
+        self.assertEqual(relations, {interest_group: ("parte_de", "macro-07"),
+                                    **dict.fromkeys(interest_states | interest_contexts, ("parte_de", interest_group)),
+                                    **{id_: ("operacionaliza", target) for id_, target in interest_targets.items()}})
+        self.assertTrue(all(edge["source_ids"] == [interest_source] and edge["to"]["version"] == 1
+                            for edge in interests["relations"]))
+        _, _, prior_interest_links = current_graph(interests_base)
+        _, _, current_interest_links = current_graph(interests_release)
+        for indicator, target in interest_targets.items():
+            self.assertFalse(prior_interest_links.get(target))
+            self.assertEqual(set(current_interest_links[target]), {indicator})
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        interest_activities = [
+            entry for entry in review.load(catalog / "hmaa-protocols.json")["activities"]
+            if entry["protocol"]["atlas_node"] in interest_targets
+        ]
+        expected_interest_activities = {
+            "situar_surgimento_de_interesse_por_conteudo": "hirs58-interesse-situacional-disparado",
+            "situar_continuidade_de_interesse_no_mesmo_contato": "hirs58-interesse-situacional-mantido",
+            "distinguir_opcao_oferecida_e_escolha_na_exploracao": "hirs58-escolha-de-procedimento-na-exploracao",
+            "descrever_disponibilidade_e_manuseio_durante_exploracao": "hirs58-manipulacao-de-material-na-exploracao",
+            "situar_ligacao_de_conteudo_com_experiencia_anterior": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+        }
+        self.assertEqual(len(interest_activities), len(expected_interest_activities))
+        self.assertEqual({entry["id"]: entry["protocol"]["atlas_node"] for entry in interest_activities},
+                         expected_interest_activities)
+        self.assertEqual(set(interest_targets) - set(expected_interest_activities.values()), {
+            "hirs58-novidade-no-contato-com-conteudo",
+            "hirs58-trabalho-conjunto-no-conteudo",
+        })
+        consents = set()
+        for entry in interest_activities:
+            protocol = entry["protocol"]
+            self.assertEqual((entry["scope"], entry["edition"], entry["eligibility"]),
+                             (interest_group, "1.0.0", "protocolo_descritivo_original"))
+            self.assertIn(f"Fonte {interest_source}.", protocol["execution"]["reason"])
+            self.assertTrue(protocol["consent"].strip())
+            consents.add(protocol["consent"])
+        self.assertEqual(len(consents), len(interest_activities))
+        interest_classes = classes.overrides(interests_sheet)
+        self.assertEqual(interest_classes, {interest_group: (1, "agrupamento"),
+                                           **dict.fromkeys(interest_states, (1, "estado")),
+                                           **dict.fromkeys(interest_contexts, (1, "contexto")),
+                                           **dict.fromkeys(interest_targets, (1, "indicador"))})
+        mapping.update(interest_classes)
+        cognitive_social = review.load(catalog / "ontology-cognitive-social-source-observables-batch.json")
+        cognitive_social_release = self.atlas_release(catalog, cognitive_social["release"])
+        cognitive_social_base = preceding(cognitive_social_release, cognitive_social)
+        cognitive_social_sheet = catalog / "sources/hio-observaveis-cognitivo-sociais.tsv"
+        self.assertEqual(classes.batch(cognitive_social_base, cognitive_social_sheet, [],
+                                       cognitive_social_release["release"]), cognitive_social)
+        self.assertEqual(review.expand_batch(cognitive_social_base, cognitive_social), cognitive_social_release)
+        review.assess(cognitive_social_base, cognitive_social_release)
+        chc = "mcgrew-chc-codebook-2014"
+        rdoc = "nimh-rdoc-matriz-definicoes"
+        cognitive_social_targets = {
+            "hirs59-fonte-pratica-para-localizar-informacao": ("chc21-gc-k0", "macro-24", chc),
+            "hirs59-nomes-de-objetos-e-tempo-observado": ("chc21-glr-recuperar-na", "macro-17", chc),
+            "hirs59-pulso-audivel-reconhecido-e-mantido": ("chc21-ga-u8", "macro-16", chc),
+            "hirs59-inicio-de-efeito-atribuido-ao-proprio-movimento": ("rdoc21-agencia-motora", "macro-37", rdoc),
+            "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado": ("rdoc21-estados-outros", "macro-26", rdoc),
+        }
+        self.assertEqual(cognitive_social["sources"], [])
+        self.assertEqual({node["id"]: (node["kind"], node["version"], node["status"], node["source_ids"])
+                          for node in cognitive_social["nodes"]},
+                         {indicator: ("indicador", 1, "candidato", [source])
+                          for indicator, (_, _, source) in cognitive_social_targets.items()})
+        self.assertEqual(len(cognitive_social["relations"]), len(cognitive_social_targets))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in cognitive_social["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, _, source) in cognitive_social_targets.items()})
+        _, _, previous_cognitive_social_links = current_graph(cognitive_social_base)
+        active, parents, cognitive_social_links = current_graph(cognitive_social_release)
+        macros = {id_ for id_, node in active.items() if node["kind"] == "macrodominio"}
+        for indicator, (target, macro, source) in cognitive_social_targets.items():
+            self.assertFalse(previous_cognitive_social_links.get(target))
+            self.assertEqual(cognitive_social_links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides["indicators"][indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+        cognitive_social_classes = classes.overrides(cognitive_social_sheet)
+        self.assertEqual(cognitive_social_classes, dict.fromkeys(cognitive_social_targets, (1, "indicador")))
+        mapping.update(cognitive_social_classes)
+        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referentes-e-condicoes.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-e-processos-da-criatividade.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-percepcao-e-avaliacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-interesse-e-funcionamento-percebido.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interesse-funcao-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-linguagem-e-sinais-sociais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-sinal-social-e-contexto.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-autodescricao-acao-e-participacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-referentes-esteticos-e-teoria-metacognitiva.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interpretacao-e-funcionalidade.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-acoes-e-documentos.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
+        classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
-                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca"}
+                    "rdoc23-posicoes":"capacidade_cognitiva", "caps-unidades-expectativas":"crenca",
+                    "occ-eventos":"agrupamento", "ryff-proposito-vida":"faceta",
+                    "amabile-ambiente-social":"contexto", "gollwitzer-ocasiao-antecipada":"contexto",
+                    "zelazo-contexto-saliente":"contexto", "zelazo-contexto-relativamente-neutro":"contexto",
+                    "watson-dimensoes-afetivas-positivo-referenciado":"estado",
+                    "watson-dimensoes-afetivas-negativo-referenciado":"estado",
+                    "broadbent-lapsos-cotidianos-memoria":"comportamento",
+                    "epstein-modos-de-pensamento-confianca-intuicao":"crenca",
+                    "chc21-glr-recuperar-fx":"capacidade_cognitiva", "chc21-gv-pi":"capacidade_cognitiva",
+                    "chc21-ga-u1-u9":"capacidade_cognitiva",
+                    "fiske-competencia-atribuida":"crenca", "rose-corruminacao-relatada":"comportamento",
+                    "lang-carstensen-tempo-futuro-percebido":"crenca",
+                    "lang-carstensen-meta-conhecimento":"preferencia",
+                    "bpnt-frustracao-autonomia":"estado", "bpnt-importancia-declarada":"preferencia",
+                    "pekrun-controle-percebido":"crenca", "pekrun-resultado-alegria":"estado",
+                    "pekrun-resultado-esperanca":"estado"}
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
             classes.manifest(latest, mapping)
+
+    def test_aesthetic_response_groups_preserve_conceptual_scope_and_provenance(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-aesthetic-response-conceptual-groups-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-respostas-esteticas-schindler.tsv"
+        sources = review.load(catalog / "sources/hio-respostas-esteticas-schindler-fontes.json")
+        source = "schindler-emocoes-esteticas-2017"
+        self.assertEqual([(row["id"], row["locator"]) for row in sources],
+                         [(source, "https://doi.org/10.1371/journal.pone.0178899")])
+        self.assertIn("Creative Commons Attribution", sources[0]["citation"])
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+
+        prototypical = "estetica-schindler-respostas-prototipicas"
+        epistemic = "estetica-schindler-respostas-epistemicas"
+        groups = {prototypical, epistemic}
+        parent_by_state = {
+            "estetica-schindler-fascinio": prototypical,
+            "estetica-schindler-comocao": prototypical,
+            "estetica-schindler-assombro": prototypical,
+            "estetica-schindler-nostalgia": prototypical,
+            "estetica-schindler-desafio-interpretativo": epistemic,
+            "estetica-schindler-esclarecimento-percebido": epistemic,
+        }
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual({row["id"]: row["kind"] for row in batch["nodes"]},
+                         {**dict.fromkeys(groups, "subdominio"), **dict.fromkeys(parent_by_state, "faceta")})
+        self.assertTrue(all(row["source_ids"] == [source] and row["version"] == 1
+                            and row["status"] == "candidato" for row in batch["nodes"]))
+        expected_parents = {**dict.fromkeys(groups, "macro-35"), **parent_by_state}
+        self.assertEqual(len(batch["relations"]), len(expected_parents))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {node: ("parte_de", {"id": parent, "version": 1}, [source])
+                          for node, parent in expected_parents.items()})
+        self.assertEqual(classes.overrides(sheet),
+                         {**dict.fromkeys(groups, (1, "agrupamento")), **dict.fromkeys(parent_by_state, (1, "estado"))})
+        _, _, linked_indicators = current_graph(release)
+        self.assertTrue(all(not linked_indicators.get(node) for node in expected_parents))
+
+    def test_belonging_context_distinguishes_participation_opportunity_motive_and_perception(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-belonging-context-allen-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-pertencimento-contextual-allen.tsv"
+        sources = review.load(catalog / "sources/hio-pertencimento-contextual-allen-fontes.json")
+        source = "allen-quadro-pertencimento-2021"
+        self.assertEqual([(row["id"], row["locator"]) for row in sources],
+                         [(source, "https://doi.org/10.1080/00049530.2021.1883409")])
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+        subgroup = "allen-pertencimento-contextos"
+        concepts = {
+            "allen-acesso-contexto-de-convivencia": "contexto",
+            "allen-motivo-de-conexao-com-lugar": "preferencia",
+            "allen-encaixe-percebido-em-ambiente": "crenca",
+        }
+        self.assertEqual(len(batch["nodes"]), 4)
+        self.assertEqual({node["id"]: node["kind"] for node in batch["nodes"]},
+                         {subgroup: "subdominio", **dict.fromkeys(concepts, "faceta")})
+        self.assertTrue(all(node["status"] == "candidato" and node["source_ids"] == [source]
+                            and node["version"] == 1 for node in batch["nodes"]))
+        self.assertEqual(classes.overrides(sheet),
+                         {subgroup: (1, "agrupamento"),
+                          **{identifier: (1, value) for identifier, value in concepts.items()}})
+        self.assertEqual(len(batch["relations"]), 4)
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {identifier: ("parte_de", {"id": parent, "version": 1}, [source])
+                          for identifier, parent in {subgroup: "macro-32", **dict.fromkeys(concepts, subgroup)}.items()})
+        previous, _, previous_links = current_graph(base)
+        active, _, links = current_graph(release)
+        for existing in ("cif-d9-comunidade", "cif-d910", "vignoles-pertencimento-identitario"):
+            self.assertEqual(active[existing], previous[existing])
+        self.assertEqual(links, previous_links)
+
+    def test_belonging_and_aesthetic_indicators_add_distinct_source_grounded_targets(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-belonging-aesthetic-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        review.assess(base, release)
+        belonging = "allen-quadro-pertencimento-2021"
+        aesthetic = "schindler-emocoes-esteticas-2017"
+        targets = {
+            "hirs62-acesso-descrito-a-convivencia": ("allen-acesso-contexto-de-convivencia", belonging, "macro-32"),
+            "hirs62-conexao-com-lugar-citada-como-razao": ("allen-motivo-de-conexao-com-lugar", belonging, "macro-32"),
+            "hirs62-ter-lugar-percebido-na-convivencia": ("allen-encaixe-percebido-em-ambiente", belonging, "macro-32"),
+            "hirs62-atencao-cativada-por-elemento-estetico": ("estetica-schindler-fascinio", aesthetic, "macro-35"),
+            "hirs62-sensacao-de-ser-tocado-pelo-objeto-estetico": ("estetica-schindler-comocao", aesthetic, "macro-35"),
+            "hirs62-passagem-percebida-a-sentido-estetico": ("estetica-schindler-esclarecimento-percebido", aesthetic, "macro-35"),
+        }
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), len(targets))
+        self.assertEqual(len(batch["relations"]), len(targets))
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(targets, (1, "indicador")))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, source, _) in targets.items()})
+        _, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for indicator, (target, source, macro) in targets.items():
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"], active[indicator]["source_ids"]),
+                             ("indicador", "candidato", [source]))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+
+    def test_method_diverse_observables_bind_distinct_targets_without_combining_methods(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-method-diverse-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-metodos-distintos.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        targets = {
+            "hirs63-companhia-escolhida-com-tarefa-equivalente": ("hexaco-faceta-sociabilidade", "hexaco-official-facets", "macro-01"),
+            "hirs63-segmento-inicial-de-fala-discriminado": ("chc21-ga-pc", "mcgrew-chc-codebook-2014", "macro-16"),
+            "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra": ("rdoc-producao-sinais-nao-faciais", "nimh-rdoc-definitions", "macro-25"),
+            "hirs63-anseio-pelo-passado-evocado-na-apreciacao": ("estetica-schindler-nostalgia", "schindler-emocoes-esteticas-2017", "macro-35"),
+        }
+        self.assertEqual(len(batch["nodes"]), len(targets))
+        self.assertEqual(len(batch["relations"]), len(targets))
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(targets, (1, "indicador")))
+        self.assertEqual({edge["from"]["id"]: (edge["predicate"], edge["to"], edge["source_ids"])
+                          for edge in batch["relations"]},
+                         {indicator: ("operacionaliza", {"id": target, "version": 1}, [source])
+                          for indicator, (target, source, _) in targets.items()})
+        _, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for indicator, (target, source, macro) in targets.items():
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"], active[indicator]["source_ids"]),
+                             ("indicador", "candidato", [source]))
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(links[target], {indicator: {source}})
+            self.assertEqual(containing_macros(indicator, macros, parents), [macro])
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("compartilhar origem", guide["limitation"])
+        phoneme = "hirs63-segmento-inicial-de-fala-discriminado"
+        self.assertIn("se os segmentos iniciais coincidem", active[phoneme]["definition"])
+        self.assertIn("iguais ou diferentes", guides[phoneme]["method"])
+        self.assertIn("sem contraste fonológico demonstrado", guides[phoneme]["limitation"])
+
+    def test_balanced_acquisition_adds_reviewed_direct_observables_in_eight_macros(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-balanced-operational-acquisition-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 10)
+        self.assertEqual(len(batch["relations"]), 10)
+        added = {node["id"] for node in batch["nodes"]}
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
+        old, _, old_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual(set(active) - set(old), added)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        targets, scopes, sources = set(), set(), set()
+        for edge in batch["relations"]:
+            identifier = edge["from"]["id"]
+            target = edge["to"]["id"]
+            targets.add(target)
+            scopes.update(containing_macros(identifier, macros, parents))
+            sources.update(edge["source_ids"])
+            self.assertIn(identifier, added)
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], old[target]["version"])
+            self.assertEqual(active[identifier]["status"], "candidato")
+            self.assertEqual(active[identifier]["source_ids"], edge["source_ids"])
+            self.assertFalse(old_links.get(target))
+            self.assertEqual(links[target], {identifier: set(edge["source_ids"])})
+            guide = guides[identifier]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("compartilhar origem", guide["limitation"])
+        self.assertEqual(len(targets), 10)
+        self.assertEqual(scopes, {"macro-04", "macro-15", "macro-16", "macro-18",
+                                  "macro-26", "macro-35", "macro-37", "macro-47"})
+        self.assertEqual(sources, {"dunlosky-aprendizagem-2013", "mcgrew-chc-codebook-2014",
+                                   "nimh-rdoc-definitions", "roediger-karpicke-2006",
+                                   "schindler-emocoes-esteticas-2017", "zaki-williams-regulacao-interpessoal-2013"})
+
+    def test_metacognitive_theory_origins_preserve_existing_types_and_direct_links(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-metacognitive-theory-origins-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-origens-teorias-metacognitivas.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        source = "schraw-moshman-teorias-metacognitivas-1995"
+        group = "schraw-moshman-origens-de-teorias"
+        facets = {"schraw-moshman-origem-aprendizagem-cultural", "schraw-moshman-origem-elaboracao-individual",
+                  "schraw-moshman-origem-construcao-entre-pares"}
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), facets | {group})
+        self.assertEqual(len(batch["relations"]), 4)
+        self.assertTrue(all(edge["predicate"] == "parte_de" and edge["source_ids"] == [source]
+                            for edge in batch["relations"]))
+        self.assertEqual(parents[group], {"macro-14"})
+        self.assertEqual(classes.overrides(sheet), {**dict.fromkeys(facets, (1, "faceta")), group: (1, "agrupamento")})
+        for item in facets:
+            self.assertEqual(parents[item], {group})
+            self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["source_ids"]),
+                             ("faceta", 1, [source]))
+            self.assertEqual(active[item]["status"], "candidato")
+        self.assertEqual(active[group]["kind"], "subdominio")
+        self.assertIn("podem interagir", active[group]["definition"])
+
+    def test_sleep_fatigue_curation_keeps_state_perception_and_function_separate(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-sleep-fatigue-conceptual-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        sources = ("nimh-rdoc-definitions", "promis-adult-core-domains")
+        items = {
+            "rdoc-arquitetura-estados-sono": ("macro-41", "agrupamento", sources[0], "macro-41"),
+            "rdoc-sono-estado-nrem": ("rdoc-arquitetura-estados-sono", "estado", sources[0], "macro-41"),
+            "rdoc-sono-estado-rem": ("rdoc-arquitetura-estados-sono", "estado", sources[0], "macro-41"),
+            "rdoc-sono-regulacao-homeostatica": ("rdoc-regulacao-sono-vigilia", "faceta", sources[0], "macro-41"),
+            "promis-sono-profundidade-percebida": ("promis-experiencia-sono", "faceta", sources[1], "macro-41"),
+            "promis-experiencia-fadiga": ("macro-45", "agrupamento", sources[1], "macro-45"),
+            "promis-fadiga-cansaco-percebido": ("promis-experiencia-fadiga", "estado", sources[1], "macro-45"),
+            "promis-fadiga-interferencia-no-cotidiano": ("promis-experiencia-fadiga", "condicao_funcional", sources[1], "macro-45"),
+        }
+        self.assertEqual(classes.overrides(sheet), {key: (1, category) for key, (_, category, _, _) in items.items()})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), set(items))
+        self.assertEqual({edge["from"]["id"]: edge["predicate"] for edge in batch["relations"]},
+                         dict.fromkeys(items, "parte_de"))
+        for key, (parent, category, source, macro) in items.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(containing_macros(key, macros, parents), [macro])
+            self.assertEqual((active[key]["version"], active[key]["status"], active[key]["source_ids"]),
+                             (1, "candidato", [source]))
+            self.assertEqual(active[key]["kind"], "subdominio" if category == "agrupamento" else "faceta")
+
+    def test_aesthetic_affect_curation_adds_states_without_reclassifying_existing_objects(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-aesthetic-affect-contrast-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 6)
+        self.assertEqual(len(batch["relations"]), 6)
+        pleasant = "estetica-schindler-respostas-agradaveis"
+        unpleasant = "estetica-schindler-respostas-desagradaveis"
+        groups = {pleasant, unpleasant}
+        states = {
+            "estetica-schindler-divertimento": pleasant,
+            "estetica-schindler-relaxamento": pleasant,
+            "estetica-schindler-feiura-sentida": unpleasant,
+            "estetica-schindler-tedio-apreciacao": unpleasant,
+        }
+        self.assertEqual(classes.overrides(sheet), {**dict.fromkeys(groups, (1, "agrupamento")),
+                                                     **dict.fromkeys(states, (1, "estado"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), groups | set(states))
+        source = ["schindler-emocoes-esteticas-2017"]
+        self.assertTrue(all(edge["predicate"] == "parte_de" and edge["source_ids"] == source
+                            for edge in batch["relations"]))
+        for group in groups:
+            self.assertEqual(parents[group], {"macro-35"})
+            self.assertEqual(active[group]["kind"], "subdominio")
+        for state, parent in states.items():
+            self.assertEqual(parents[state], {parent})
+            self.assertEqual(active[state]["kind"], "faceta")
+            self.assertEqual((active[state]["status"], active[state]["version"], active[state]["source_ids"]),
+                             ("candidato", 1, source))
+
+    def test_value_objects_and_plan_functions_preserve_conceptual_boundaries(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-activity-value-plan-function-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        value = "pekrun-objetos-e-razoes-do-valor"
+        plan = "gollwitzer-finalidades-do-plano-em-execucao"
+        value_facets = {f"pekrun-valor-{reason}-{object_name}"
+                        for reason in ("intrinseco", "instrumental")
+                        for object_name in ("da-atividade", "do-resultado")}
+        functions = {"gollwitzer-plano-para-iniciar-na-ocasiao", "gollwitzer-plano-para-proteger-acao-em-curso"}
+        self.assertEqual(classes.overrides(sheet), {value: (1, "agrupamento"), plan: (1, "agrupamento"),
+                                                     **dict.fromkeys(value_facets, (1, "preferencia")),
+                                                     **dict.fromkeys(functions, (1, "faceta"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), {value, plan} | value_facets | functions)
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        self.assertEqual(parents[value], {"macro-06"})
+        self.assertEqual(parents[plan], {"macro-09"})
+        for group, items, source in (
+            (value, value_facets, "pekrun-controle-valor-2024"),
+            (plan, functions, "gollwitzer-intencoes-implementacao-1999"),
+        ):
+            self.assertEqual((active[group]["kind"], active[group]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {group})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_contextual_observations_add_only_eight_direct_links(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-local-operational-diversity-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        added = {node["id"] for node in batch["nodes"]}
+        self.assertEqual(len(added), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
+        old, _, old_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual(set(active) - set(old), added)
+        self.assertEqual({key: active[key] for key in old}, old)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        targets, scopes, sources = set(), set(), set()
+        for edge in batch["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            targets.add(target)
+            scopes.update(containing_macros(indicator, macros, parents))
+            sources.update(edge["source_ids"])
+            self.assertIn(indicator, added)
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], old[target]["version"])
+            self.assertEqual(active[indicator]["status"], "candidato")
+            self.assertEqual(active[indicator]["source_ids"], edge["source_ids"])
+            self.assertFalse(old_links.get(target))
+            self.assertEqual(links[target], {indicator: set(edge["source_ids"])})
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("origem comum", guide["limitation"])
+            self.assertIn("recusa", guide["limitation"])
+        self.assertEqual(len(targets), 8)
+        self.assertEqual(scopes, {"macro-05", "macro-06", "macro-09", "macro-14", "macro-25", "macro-45"})
+        self.assertEqual(sources, {"gollwitzer-intencoes-implementacao-1999", "martin-usos-humor-2003",
+                                   "nimh-rdoc-definitions", "pekrun-controle-valor-2024",
+                                   "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995"})
+        self.assertEqual({target for target in set(links) | set(old_links) if links.get(target) != old_links.get(target)},
+                         targets)
+
+    def test_creative_operations_and_digital_adoption_preserve_distinct_sources_and_types(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-problem-technology-taxonomy-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"
+        sources = review.load(catalog / "sources/hio-resolucao-criativa-e-adocao-digital-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], sources)
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        creativity = "amabile-funcoes-no-processo-de-solucao-criativa"
+        adoption = "sdt-adocao-de-tecnologia-recorte-conceitual"
+        operations = {"amabile-explicitacao-do-problema-criativo", "amabile-preparacao-para-solucao-criativa",
+                      "amabile-teste-de-viabilidade-da-solucao", "amabile-comunicacao-da-solucao-proposta"}
+        motive = "sdt-motivo-de-adocao-tecnologia-especifica"
+        competence = "sdt-competencia-percebida-uso-tecnologia-especifica"
+        self.assertEqual(classes.overrides(sheet), {creativity: (1, "agrupamento"), adoption: (1, "agrupamento"),
+                                                     **dict.fromkeys(operations, (1, "comportamento")),
+                                                     motive: (1, "faceta"), competence: (1, "crenca")})
+        before, _, prior_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, prior_links)
+        self.assertEqual(set(active) - set(before), operations | {creativity, adoption, motive, competence})
+        self.assertEqual(parents[creativity], {"macro-21"})
+        self.assertEqual(parents[adoption], {"macro-48"})
+        self.assertEqual({row["id"] for row in sources}, {"sdt-acta-descricao-institucional"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (creativity, operations, "amabile-criatividade-componentes-2012"),
+            (adoption, {motive, competence}, "sdt-acta-descricao-institucional"),
+        ):
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_declarative_operations_and_agreement_hypothesis_stay_separate(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-memory-agreement-processes-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"
+        sources = review.load(catalog / "sources/hio-memoria-declarativa-e-concordancia-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], sources)
+        self.assertEqual(len(batch["nodes"]), 7)
+        self.assertEqual(len(batch["relations"]), 7)
+        memory = "rdoc-operacoes-da-memoria-declarativa"
+        language = "wagers-atracao-na-compreensao-de-concordancia"
+        operations = {"rdoc-codificacao-declarativa", "rdoc-consolidacao-declarativa", "rdoc-recuperacao-declarativa"}
+        effect = "wagers-efeito-de-atracao-ante-violacao"
+        hypothesis = "wagers-hipotese-de-interferencia-na-recuperacao"
+        self.assertEqual(classes.overrides(sheet), {memory: (1, "agrupamento"), language: (1, "agrupamento"),
+                                                     **dict.fromkeys(operations | {effect, hypothesis}, (1, "faceta"))})
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), operations | {memory, language, effect, hypothesis})
+        self.assertEqual(parents[memory], {"macro-17"})
+        self.assertEqual(parents[language], {"macro-24"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (memory, operations, "nimh-rdoc-definitions"),
+            (language, {effect, hypothesis}, "wagers-lau-phillips-atracao-concordancia-2009"),
+        ):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+        self.assertIn("experimentos de compreensão em inglês", active[effect]["definition"])
+        self.assertTrue(active[hypothesis]["definition"].startswith("Hipótese"))
+
+    def test_causal_appraisals_and_habit_cues_remain_conceptual(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-causal-appraisal-habit-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        appraisal = "pekrun-expectativas-e-atribuicoes-causais"
+        habits = "rdoc-pistas-e-rotinas-cognitivas-habituais"
+        beliefs = {"pekrun-expectativa-de-resultado-por-condicao", "pekrun-atribuicao-retrospectiva-a-propria-intencao",
+                   "pekrun-atribuicao-retrospectiva-a-condicao-situacional"}
+        cues = {"rdoc-pista-ambiental-de-rotina-habitual", "rdoc-pista-interna-de-rotina-habitual"}
+        sequence = "rdoc-sequencia-cognitiva-habitual"
+        self.assertEqual(classes.overrides(sheet), {
+            appraisal: (1, "agrupamento"), habits: (1, "agrupamento"),
+            **dict.fromkeys(beliefs, (1, "crenca")), **dict.fromkeys(cues, (1, "contexto")), sequence: (1, "faceta"),
+        })
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {appraisal, habits, sequence} | beliefs | cues)
+        self.assertEqual(parents[appraisal], {"macro-23"})
+        self.assertEqual(parents[habits], {"macro-39"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (appraisal, beliefs, "pekrun-controle-valor-2024"),
+            (habits, cues | {sequence}, "nimh-rdoc-definitions"),
+        ):
+            self.assertEqual((active[parent]["kind"], active[parent]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_outcome_affect_and_selective_attachment_use_nested_conceptual_scopes(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-outcome-affect-attachment-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 9)
+        self.assertEqual(len(batch["relations"]), 9)
+        prospective = "pekrun-emocoes-de-desfechos-prospectivos"
+        retrospective = "pekrun-emocoes-de-desfechos-retrospectivos"
+        attachment = "rdoc-processos-de-vinculo-seletivo"
+        emotions = {
+            "pekrun-alegria-antecipada-de-exito": prospective, "pekrun-seguranca-serena-de-exito": prospective,
+            "pekrun-contentamento-apos-exito": retrospective, "pekrun-decepcao-apos-desfecho": retrospective,
+        }
+        bonds = {"rdoc-afiliacao-seletiva-por-vinculo", "rdoc-resposta-a-interrupcao-de-vinculo"}
+        groups = {prospective: "pekrun-emocoes-resultado", retrospective: "pekrun-emocoes-resultado",
+                  attachment: "rdoc20-afiliacao"}
+        self.assertEqual(classes.overrides(sheet), {
+            **dict.fromkeys(groups, (1, "agrupamento")),
+            **dict.fromkeys(emotions, (1, "estado")), **dict.fromkeys(bonds, (1, "faceta")),
+        })
+        before, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(before), set(groups) | set(emotions) | bonds)
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for group, parent in groups.items():
+            self.assertEqual(parents[group], {parent})
+            self.assertEqual(active[group]["kind"], "subdominio")
+        for item, parent in {**emotions, **dict.fromkeys(bonds, attachment)}.items():
+            self.assertEqual(parents[item], {parent})
+            source = "nimh-rdoc-definitions" if parent == attachment else "pekrun-controle-valor-2024"
+            self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
+                              active[item]["source_ids"]), ("faceta", 1, "candidato", [source]))
+
+    def test_goal_operations_and_orientation_references_remain_conceptually_distinct(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-goal-control-orientation-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 9)
+        self.assertEqual(len(batch["relations"]), 9)
+        goal = "rdoc-operacoes-de-controle-da-meta"
+        orientation = "cif-recortes-orientacao-b114"
+        processes = {"rdoc-selecao-de-meta-em-curso", "rdoc-atualizacao-da-meta-em-curso",
+                     "rdoc-representacao-da-meta-em-curso", "rdoc-manutencao-da-meta-em-curso"}
+        references = {"cif-orientacao-referencia-temporal", "cif-orientacao-referencia-de-lugar",
+                      "cif-orientacao-referencia-de-pessoas"}
+        self.assertEqual(classes.overrides(sheet), {
+            goal: (1, "agrupamento"), orientation: (1, "agrupamento"),
+            **dict.fromkeys(processes, (1, "faceta")), **dict.fromkeys(references, (1, "condicao_funcional")),
+        })
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {goal, orientation} | processes | references)
+        self.assertEqual(parents[goal], {"rdoc-controle-cognitivo"})
+        self.assertEqual(parents[orientation], {"cif-b114"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items, source in (
+            (goal, processes, "nimh-rdoc-definitions"), (orientation, references, "oms-cif-checklist-2003"),
+        ):
+            self.assertEqual((active[parent]["kind"], active[parent]["source_ids"]), ("subdominio", [source]))
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def test_self_and_other_judgments_do_not_change_existing_social_evidence(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-self-other-mental-judgment-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        own = "rdoc-objetos-do-julgamento-sobre-si"
+        other = "rdoc-objetos-da-atribuicao-mental-alheia"
+        self_judgments = {"rdoc-julgamento-de-estado-cognitivo-proprio", "rdoc-julgamento-de-estado-afetivo-proprio",
+                          "rdoc-julgamento-de-tendencia-propria"}
+        attributions = {"rdoc-atribuicao-de-intencao-a-outra-pessoa", "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+                        "rdoc-atribuicao-de-emocao-a-outra-pessoa"}
+        self.assertEqual(classes.overrides(sheet), {own: (1, "agrupamento"), other: (1, "agrupamento"),
+                                                     **dict.fromkeys(self_judgments | attributions, (1, "crenca"))})
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(old), {own, other} | self_judgments | attributions)
+        self.assertEqual(parents[own], {"rdoc21-conhecimento-si"})
+        self.assertEqual(parents[other], {"rdoc21-estados-outros"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, items in ((own, self_judgments), (other, attributions)):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in items:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["version"], active[item]["status"],
+                                  active[item]["source_ids"]), ("faceta", 1, "candidato", ["nimh-rdoc-definitions"]))
+
+    def test_interest_and_work_contexts_preserve_observations_and_distinguish_norms_from_beliefs(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-interest-work-contexts-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        self.assertEqual(len(batch["nodes"]), 8)
+        self.assertEqual(len(batch["relations"]), 8)
+        interest = "renninger-condicoes-de-acompanhamento-e-desafio"
+        work = "amabile-condicoes-de-trabalho-para-ideias"
+        beliefs = {"renninger-desafio-percebido-na-exploracao", "renninger-apropriacao-percebida-de-parte-da-exploracao"}
+        conversation = "renninger-conversa-orientadora-na-exploracao"
+        contexts = {"amabile-norma-de-critica-severa-a-ideias", "amabile-norma-de-compartilhamento-de-ideias",
+                    "amabile-meios-de-elaboracao-de-propostas-no-trabalho"}
+        items = beliefs | contexts | {conversation}
+        self.assertEqual(classes.overrides(sheet), {
+            interest: (1, "agrupamento"), work: (1, "agrupamento"),
+            **dict.fromkeys(beliefs, (1, "crenca")), **dict.fromkeys(contexts | {conversation}, (1, "contexto")),
+        })
+        previous, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual(links, previous_links)
+        self.assertEqual(set(active) - set(previous), items | {interest, work})
+        self.assertEqual(parents[interest], {"renninger-interesse-situacional-inicial"})
+        self.assertEqual(parents[work], {"macro-46"})
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"]))
+        for parent, children, source in (
+            (interest, beliefs | {conversation}, "renninger-bachrach-hidi-interesse-2019"),
+            (work, contexts, "amabile-criatividade-componentes-2012"),
+        ):
+            self.assertEqual(active[parent]["kind"], "subdominio")
+            for item in children:
+                self.assertEqual(parents[item], {parent})
+                self.assertEqual((active[item]["kind"], active[item]["status"], active[item]["version"],
+                                  active[item]["source_ids"]), ("faceta", "candidato", 1, [source]))
+
+    def assert_new_direct_observations(self, batch_file, sheet_file, size, scopes, sources):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / batch_file)
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources" / sheet_file
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(batch["sources"], [])
+        added = {node["id"] for node in batch["nodes"]}
+        self.assertEqual(len(added), size)
+        self.assertEqual(len(batch["relations"]), size)
+        self.assertEqual(classes.overrides(sheet), dict.fromkeys(added, (1, "indicador")))
+        old, _, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in old}, old)
+        self.assertEqual(set(active) - set(old), added)
+        macros = {key for key, value in active.items() if value["kind"] == "macrodominio"}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        targets, observed_scopes, cited_sources = set(), set(), set()
+        for edge in batch["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            targets.add(target)
+            observed_scopes.update(containing_macros(indicator, macros, parents))
+            cited_sources.update(edge["source_ids"])
+            self.assertIn(indicator, added)
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["to"]["version"], old[target]["version"])
+            self.assertEqual(active[indicator]["status"], "candidato")
+            self.assertEqual(active[indicator]["source_ids"], edge["source_ids"])
+            self.assertFalse(previous_links.get(target))
+            self.assertEqual(links[target], {indicator: set(edge["source_ids"])})
+            guide = guides[indicator]
+            self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
+            self.assertIn("recusa", guide["limitation"])
+            self.assertRegex(guide["limitation"], r"compartilha(?:m|r) origem")
+        self.assertEqual(len(targets), size)
+        self.assertEqual(observed_scopes, scopes)
+        self.assertEqual(cited_sources, sources)
+        self.assertEqual({target for target in set(links) | set(previous_links)
+                          if links.get(target) != previous_links.get(target)}, targets)
+
+    def test_appraisal_and_context_guides_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-appraisal-context-observables-batch.json", "hio-observaveis-de-juizo-e-contexto.tsv", 8,
+            {"macro-07", "macro-12", "macro-19", "macro-23", "macro-26", "macro-46", "macro-47"},
+            {"amabile-criatividade-componentes-2012", "nimh-rdoc-definitions",
+             "pekrun-controle-valor-2024", "renninger-bachrach-hidi-interesse-2019"},
+        )
+
+    def test_learning_work_and_adoption_observations_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-learning-work-adoption-observables-batch.json",
+            "hio-observaveis-aprendizagem-trabalho-e-adocao.tsv", 10,
+            {"macro-06", "macro-07", "macro-21", "macro-46", "macro-48"},
+            {"amabile-criatividade-componentes-2012", "pekrun-controle-valor-2024",
+             "renninger-bachrach-hidi-interesse-2019", "sdt-acta-descricao-institucional"},
+        )
+
+    def test_comparison_and_feedback_observations_add_individual_direct_links(self):
+        self.assert_new_direct_observations(
+            "ontology-comparison-feedback-observables-batch.json",
+            "hio-observaveis-de-comparacao-e-retorno.tsv", 15,
+            {"macro-06", "macro-12", "macro-15", "macro-16", "macro-17",
+             "macro-19", "macro-23", "macro-26", "macro-39"},
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "pekrun-controle-valor-2024"},
+        )
+
+    def test_situated_observations_distinguish_referents_and_conditions(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-observation-coverage-batch.json",
+            "hio-observaveis-de-referentes-e-condicoes.tsv", 16,
+            {"macro-03", "macro-16", "macro-19", "macro-27", "macro-28", "macro-37", "macro-42", "macro-47"},
+            {"nimh-rdoc-definitions", "oms-cif-checklist-2003",
+             "pekrun-controle-valor-2024", "promis-adult-core-domains"},
+        )
+
+    def test_perception_and_appraisal_observations_preserve_distinct_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-perception-appraisal-observables-batch.json",
+            "hio-observaveis-de-percepcao-e-avaliacao.tsv", 16,
+            {"macro-03", "macro-06", "macro-15", "macro-16", "macro-17",
+             "macro-23", "macro-27", "macro-39", "macro-47"},
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "pekrun-controle-valor-2024"},
+        )
+
+    def test_context_and_regulation_observations_preserve_distinct_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-context-regulation-observables-batch.json",
+            "hio-observaveis-contexto-e-regulacao.tsv", 15,
+            {"macro-04", "macro-09", "macro-14", "macro-28", "macro-33", "macro-46"},
+            {"amabile-criatividade-componentes-2012", "gollwitzer-intencoes-implementacao-1999",
+             "pekrun-controle-valor-2024", "rose-corruminacao-2002", "schraw-moshman-teorias-metacognitivas-1995"},
+        )
+
+    def test_aesthetic_and_cognitive_observations_add_direct_links_without_encoding_claims(self):
+        self.assert_new_direct_observations(
+            "ontology-aesthetic-cognitive-observables-batch.json",
+            "hio-observaveis-de-apreciacao-e-cognicao.tsv", 20,
+            {"macro-17", "macro-24", "macro-27", "macro-35", "macro-38", "macro-47", "macro-49"},
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-matriz-definicoes", "oms-cif-lista-2-1a",
+             "pekrun-controle-valor-2024", "promis-adult-core-domains", "schindler-emocoes-esteticas-2017"},
+        )
+
+    def test_interest_function_and_context_observations_preserve_distinct_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-interest-function-context-observables-batch.json",
+            "hio-observaveis-de-interesse-funcao-e-contexto.tsv", 17,
+            {"macro-01", "macro-07", "macro-14", "macro-28", "macro-31", "macro-49"},
+            {"hexaco-official-facets", "oms-cif-lista-2-1a",
+             "promis-adult-core-domains", "renninger-bachrach-hidi-interesse-2019"},
+        )
+
+    def test_social_signal_and_context_observations_preserve_roles_and_provenance(self):
+        self.assert_new_direct_observations(
+            "ontology-social-signal-context-observables-batch.json",
+            "hio-observaveis-de-sinal-social-e-contexto.tsv", 16,
+            {"macro-01", "macro-06", "macro-25", "macro-26", "macro-31", "macro-42", "macro-45"},
+            {"condon-sapa-spi-preprint-v1", "hexaco-official-facets", "nimh-rdoc-definitions",
+             "oms-cif-lista-2-1a", "promis-adult-core-domains", "ryff-bem-estar-revisao-2014"},
+        )
+
+    def test_reference_and_learning_observations_link_first_distinct_referents(self):
+        self.assert_new_direct_observations(
+            "ontology-reference-learning-observables-batch.json",
+            "hio-observaveis-de-referencia-e-aprendizagem.tsv", 10,
+            {"macro-01", "macro-06", "macro-10", "macro-14", "macro-41", "macro-49"},
+            {"hexaco-descricoes", "hexaco-official-facets", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
+             "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995",
+             "vignoles-motivos-identidade-2006"},
+        )
+
+    def test_identity_and_function_observations_separate_reported_action_and_opportunity(self):
+        self.assert_new_direct_observations(
+            "ontology-identity-function-observables-batch.json", "hio-observaveis-de-identidade-e-funcionamento.tsv", 19,
+            {"macro-01", "macro-10", "macro-14", "macro-18", "macro-19", "macro-25", "macro-37",
+             "macro-38", "macro-47", "macro-49"},
+            {"ipip-ab5c-preliminar", "oms-cif-lista-2-1a", "schraw-moshman-teorias-metacognitivas-1995",
+             "vignoles-motivos-identidade-2006"},
+        )
+
+    def test_aspiration_situated_observations_distinguish_goals_and_described_actions(self):
+        self.assert_new_direct_observations(
+            "ontology-aspiration-situated-observables-batch.json", "hio-observaveis-aspiracoes-e-situacoes.tsv", 20,
+            {"macro-06", "macro-09", "macro-16", "macro-25", "macro-27", "macro-38"},
+            {"nimh-rdoc-definitions", "oms-cif-lista-2-1a", "sdt-diretorio-aspiracoes-e-condutas-treinador"},
+        )
+
+    def test_achievement_context_observations_preserve_roles_and_temporal_order(self):
+        self.assert_new_direct_observations(
+            "ontology-achievement-goal-context-observables-batch.json", "hio-observaveis-de-realizacao-e-busca-de-metas.tsv", 15,
+            {"macro-06", "macro-09"}, {"gollwitzer-intencoes-implementacao-1999", "pekrun-controle-valor-2024"},
+        )
+
+    def test_process_and_context_observations_have_distinct_first_links(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-process-and-context-observables-batch.json", "hio-observaveis-de-processos-e-contextos.tsv", 17,
+            {"macro-04", "macro-08", "macro-17", "macro-19", "macro-22", "macro-26", "macro-28", "macro-29",
+             "macro-37", "macro-49"},
+            {"baddeley-buffer-2000", "diamond-executivas-2013", "epley-keysar-perspectiva-2004",
+             "gratz-roemer-regulacao-afetiva-2004", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
+             "schwartz-refinado-2012", "simon-limitada-1955", "zaki-williams-regulacao-interpessoal-2013"},
+        )
+
+    def test_learning_and_social_context_observations_preserve_declared_referents(self):
+        self.assert_new_direct_observations(
+            "ontology-learning-social-and-context-observables-batch.json", "hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv", 11,
+            {"macro-06", "macro-31", "macro-33", "macro-37", "macro-38", "macro-44", "macro-47"},
+            {"carver-brief-cope-1997", "kaufman-dominios-criatividade-2012", "nimh-rdoc-definitions",
+             "oms-cif-capitulo-d8", "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "rauthmann-diamonds-2014"},
+        )
+
+    def test_self_action_and_participation_observations_preserve_context_and_actor(self):
+        self.assert_new_direct_observations(
+            "ontology-self-action-and-participation-observables-batch.json",
+            "hio-observaveis-de-autodescricao-acao-e-participacao.tsv", 16,
+            {"macro-04", "macro-08", "macro-22", "macro-26", "macro-27", "macro-28", "macro-33", "macro-37",
+             "macro-38", "macro-39", "macro-49"},
+            {"mdmq-br-2017", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes", "ocde-pisa-criatividade",
+             "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "via-classificacao-2004", "zaki-williams-regulacao-interpessoal-2013"},
+        )
+
+    def test_interpretation_and_function_observations_preserve_methods_and_windows(self):
+        self.assert_new_direct_observations(
+            "ontology-interpretation-and-functional-referents-observables-batch.json",
+            "hio-observaveis-de-interpretacao-e-funcionalidade.tsv", 14,
+            {"macro-03", "macro-14", "macro-25", "macro-31", "macro-35", "macro-38", "macro-43"},
+            {"barrett-diferenciacao-emocional-2001", "oms-cif-lista-2-1a", "schindler-emocoes-esteticas-2017",
+             "schraw-moshman-teorias-metacognitivas-1995"},
+        )
+
+    def test_action_and_documentary_observations_preserve_first_link_scope(self):
+        self.assert_new_direct_observations(
+            "ontology-action-and-documentary-observables-batch.json", "hio-observaveis-de-acoes-e-documentos.tsv", 13,
+            {"macro-08", "macro-14", "macro-22", "macro-27", "macro-31", "macro-35", "macro-38", "macro-46"},
+            {"oms-cif-lista-2-1a", "onet-content-30-3", "schindler-emocoes-esteticas-2017",
+             "schraw-moshman-teorias-metacognitivas-1995", "via-classificacao-2004"},
+        )
+
+    def test_allocation_and_situated_action_observations_preserve_method_boundaries(self):
+        self.assert_new_direct_observations(
+            "ontology-allocation-and-situated-action-observables-batch.json", "hio-observaveis-de-alocacao-e-acao-situada.tsv", 7,
+            {"macro-08", "macro-09", "macro-27"}, {"onet-content-30-3", "via-classificacao-2004"},
+        )
+
+    def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-motivated-reasoning-operations-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, previous_parents, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
+        group = "kunda-operacoes-do-raciocinio-motivado"
+        self.assertEqual(parents[group], {"kunda-direcao-raciocinio-motivado"})
+        self.assertEqual(active[group]["kind"], "subdominio")
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        cases = {
+            "kunda-acesso-a-crencas-na-deliberacao": (
+                "hirs78-primeira-razao-recuperada-para-deliberar", "antes de alternativas",
+                "não demonstra ordem cognitiva completa"),
+            "kunda-construcao-de-justificativa": (
+                "hirs78-ligacao-entre-razao-e-conclusao-proposta", "antes de avaliar",
+                "lista de razões não estabelece ligação"),
+            "kunda-avaliacao-de-justificativa": (
+                "hirs78-criterio-aplicado-a-justificativa", "depois de apresentar",
+                "não mede qualidade geral do raciocínio"),
+        }
+        self.assertEqual(set(active) - set(previous), {group} | set(cases) |
+                         {indicator for indicator, _, _ in cases.values()})
+        self.assertEqual({key: value for key, value in links.items() if key not in cases}, previous_links)
+        for target, (indicator, window, limitation) in cases.items():
+            self.assertEqual(parents[target], {group})
+            self.assertEqual(active[target]["kind"], "faceta")
+            self.assertEqual(links[target], {indicator: {"kunda-raciocinio-motivado-1990"}})
+            self.assertEqual((active[indicator]["kind"], active[indicator]["status"]), ("indicador", "candidato"))
+            self.assertIn(window, guides[indicator]["window"].lower())
+            self.assertIn(limitation, guides[indicator]["limitation"])
+            self.assertIn("recusa", guides[indicator]["limitation"])
+            self.assertIn("dependência", guides[indicator]["limitation"])
+
+    def conceptual_nodes_added(self, batch_file, sheet_file, source_file=None):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / batch_file)
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources" / sheet_file
+        sources = review.load(catalog / "sources" / source_file) if source_file else []
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, previous_parents, previous_links = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        self.assertEqual({key: parents[key] for key in previous_parents}, previous_parents)
+        self.assertEqual(links, previous_links)
+        return {key: value for key, value in active.items() if key not in previous}, parents, classes.overrides(sheet)
+
+    def test_contextual_emotions_preserve_referents_and_existing_observations(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-contextual-emotion-facets-batch.json", "hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv",
+        )
+        whole_person = "pekrun-emocoes-referidas-a-pessoa-inteira"
+        self.assertEqual(parents[whole_person], {"pekrun-emocoes-sociais-sobre-outras-pessoas"})
+        self.assertEqual(added[whole_person]["kind"], "subdominio")
+        expected = {
+            "pekrun-emocoes-sociais-sobre-si": {
+                "pekrun-orgulho-por-atributo-proprio", "pekrun-vergonha-por-acao-propria",
+                "pekrun-satisfacao-consigo-em-criterio-social",
+            },
+            whole_person: {
+                "pekrun-afeto-amoroso-por-outra-pessoa", "pekrun-simpatia-pela-pessoa", "pekrun-antipatia-pela-pessoa",
+            },
+            "pekrun-emocoes-sociais-sobre-outras-pessoas": {
+                "pekrun-gratidao-por-beneficio-atribuido", "pekrun-raiva-por-consequencia-atribuida-a-outro",
+                "pekrun-admiracao-por-atributo-alheio",
+            },
+            "pekrun-emocoes-epistemicas": {"pekrun-tedio-epistemico-apos-impasse"},
+            "pekrun-emocoes-atividade": {"pekrun-relaxamento-durante-realizacao"},
+            "pekrun-emocoes-de-desfechos-retrospectivos": {"pekrun-alivio-apos-desfecho-adverso-evitado"},
+        }
+        states = set().union(*expected.values())
+        self.assertEqual(set(added), states | {whole_person})
+        self.assertEqual(class_overrides, {whole_person: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
+        for parent, children in expected.items():
+            for identifier in children:
+                self.assertEqual(parents[identifier], {parent})
+                self.assertEqual((added[identifier]["kind"], added[identifier]["status"], added[identifier]["source_ids"]),
+                                 ("faceta", "candidato", ["pekrun-controle-valor-2024"]))
+
+    def test_pain_and_function_are_conceptual_candidates_without_observation_links(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-pain-function-taxonomy-batch.json", "hio-dor-percebida-e-funcionamento-fisico.tsv",
+        )
+        group = "promis-experiencia-e-interferencia-da-dor"
+        intensity = "promis-intensidade-percebida-de-dor"
+        interference = {"promis-dor-interferencia-" + domain
+                        for domain in ("social", "cognitiva", "emocional", "fisica", "recreativa")}
+        capability = {"promis-capacidade-percebida-de-movimento-axial",
+                      "promis-capacidade-fisica-em-tarefas-instrumentais"}
+        self.assertEqual(set(added), {group, intensity} | interference | capability)
+        self.assertEqual(parents[group], {"macro-45"})
+        self.assertEqual(class_overrides, {
+            group: (1, "agrupamento"), intensity: (1, "estado"),
+            **dict.fromkeys(interference | capability, (1, "condicao_funcional")),
+        })
+        for key in interference | {intensity}:
+            self.assertEqual(parents[key], {group})
+        for key in capability:
+            self.assertEqual(parents[key], {"promis-funcionamento-fisico"})
+        for node in added.values():
+            self.assertEqual(node["status"], "candidato")
+            self.assertEqual(node["source_ids"], ["promis-adult-core-domains"])
+
+    def test_creative_conditions_and_processes_preserve_distinct_scientific_classes(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-creative-environment-mechanisms-batch.json", "hio-condicoes-e-processos-da-criatividade.tsv",
+        )
+        group = "amabile-recortes-processuais-da-criatividade"
+        competence = "pekrun-regulacao-orientada-ao-desenvolvimento-de-competencia"
+        self.assertEqual(parents[group], {"amabile-processos-criativos"})
+        self.assertEqual(parents[competence], {"macro-04"})
+        self.assertEqual(added[competence]["source_ids"], ["pekrun-controle-valor-2024"])
+        self.assertEqual(len(added), 12)
+        self.assertEqual(class_overrides[group], (1, "agrupamento"))
+        contexts = {key for key, value in class_overrides.items() if value == (1, "contexto")}
+        processes = set(added) - contexts - {group, competence}
+        self.assertEqual(len(contexts), 7)
+        self.assertEqual(len(processes), 3)
+        self.assertTrue(all(parents[key] == {"amabile-condicoes-de-trabalho-para-ideias"} for key in contexts))
+        self.assertTrue(all(parents[key] == {group} for key in processes))
+        self.assertTrue(all(class_overrides[key] == (1, "faceta") for key in processes | {competence}))
+        for key in set(added) - {competence}:
+            self.assertEqual(added[key]["source_ids"], ["amabile-criatividade-componentes-2012"])
+        self.assertTrue(all(node["status"] == "candidato" for node in added.values()))
+
+    def test_situated_regulation_preserves_distinct_conversational_and_cognitive_objects(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-situated-regulation-processes-batch.json", "hio-processos-de-regulacao-situada.tsv",
+        )
+        group_signal = "gollwitzer-mecanismos-candidatos-sinal-acao"
+        group_dialogue = "rose-componentes-conversacionais-da-corruminacao"
+        self.assertEqual(parents[group_signal], {"gollwitzer-planejamento-contingente"})
+        self.assertEqual(parents[group_dialogue], {"rose-corruminacao-relatada"})
+        expected = {
+            group_signal: ("faceta", {
+                "gollwitzer-perceber-ocasiao-definida", "gollwitzer-atender-ocasiao-sob-concorrencia",
+                "gollwitzer-recordar-ocasiao-combinada",
+            }),
+            group_dialogue: ("comportamento", {
+                "rose-retomar-dificuldade-ja-discutida", "rose-especular-sobre-dificuldade-na-conversa",
+                "rose-concentrar-conversa-no-afeto-desagradavel",
+            }),
+            "schraw-moshman-regulacao-planejamento": ("faceta", {
+                "schraw-prever-compreensao-antes-da-leitura", "schraw-sequenciar-estrategias-antes-da-tarefa",
+            }),
+            "schraw-moshman-regulacao-avaliacao": ("faceta", {
+                "schraw-apreciar-produto-aprendido", "schraw-apreciar-processo-de-regulacao-usado",
+            }),
+        }
+        self.assertEqual(set(added), {group_signal, group_dialogue} | set().union(*(ids for _, ids in expected.values())))
+        for parent, (science_class, children) in expected.items():
+            for key in children:
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(class_overrides[key], (1, science_class))
+                self.assertEqual(added[key]["status"], "candidato")
+        self.assertNotIn("gollwitzer-iniciar-resposta-ao-encontrar-sinal", added)
+
+    def test_activation_and_experience_preserve_conceptual_classes_and_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-activation-experience-objects-batch.json", "hio-ativacao-e-objetos-da-experiencia.tsv",
+        )
+        group = "rdoc-evocacao-e-modulacao-da-ativacao"
+        activation = {key for key in added if key.startswith("rdoc-ativacao-")}
+        rhythms = {"rdoc-sincronizacao-circadiana-por-sinais-recorrentes", "rdoc-organizacao-circadiana-antecipatoria"}
+        aesthetic = {key for key in added if key.startswith("estetica-schindler-")}
+        referents = {
+            "pekrun-raiva-dirigida-a-atividade-em-curso": "pekrun-emocoes-atividade",
+            "pekrun-tristeza-apos-desfecho-de-realizacao": "pekrun-emocoes-de-desfechos-retrospectivos",
+            "pekrun-insatisfacao-consigo-em-criterio-social": "pekrun-emocoes-sociais-sobre-si",
+        }
+        self.assertEqual(parents[group], {"rdoc-ativacao"})
+        self.assertEqual(len(activation), 5)
+        self.assertEqual(len(aesthetic), 4)
+        self.assertEqual(set(added), {group} | activation | rhythms | aesthetic | set(referents))
+        self.assertEqual(class_overrides, {
+            group: (1, "agrupamento"), **dict.fromkeys(activation | rhythms, (1, "faceta")),
+            **dict.fromkeys(aesthetic | set(referents), (1, "estado")),
+        })
+        self.assertTrue(all(parents[key] == {group} for key in activation))
+        self.assertTrue(all(parents[key] == {"rdoc-ritmos-circadianos"} for key in rhythms))
+        self.assertTrue(all(parents[key] == {parent} for key, parent in referents.items()))
+        self.assertTrue(all(item["status"] == "candidato" for item in added.values()))
+
+    def test_interest_and_perceived_function_distinguish_context_and_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-interest-perceived-function-batch.json", "hio-interesse-e-funcionamento-percebido.tsv",
+        )
+        return_interest = "renninger-disposicao-de-retomar-conteudo"
+        self.assertEqual(parents[return_interest], {"macro-07"})
+        self.assertEqual(class_overrides[return_interest], (1, "preferencia"))
+        expected = {
+            "renninger-condicoes-de-acompanhamento-e-desafio": {
+                "renninger-afeto-intenso-durante-contato-com-conteudo": "estado",
+                "renninger-reconhecimento-de-si-em-papel-na-exploracao": "crenca",
+                "renninger-tecnologia-usada-na-exploracao-do-conteudo": "contexto",
+                "renninger-conhecimento-previo-disponivel-na-exploracao": "faceta",
+            },
+            "promis-experiencia-sono": {"promis-restauracao-percebida-apos-sono": "estado"},
+            "promis-cognicao-percebida-funcoes": {
+                "promis-nitidez-percebida-do-pensamento": "condicao_funcional",
+                "promis-mudanca-percebida-na-propria-funcao-cognitiva": "condicao_funcional",
+            },
+        }
+        self.assertEqual(set(added), {return_interest} | set().union(*expected.values()))
+        for parent, children in expected.items():
+            for key, scientific_class in children.items():
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(class_overrides[key], (1, scientific_class))
+        for key, node in added.items():
+            source = "promis-adult-core-domains" if key.startswith("promis-") else "renninger-bachrach-hidi-interesse-2019"
+            self.assertEqual((node["kind"], node["status"], node["source_ids"]), ("faceta", "candidato", [source]))
+
+    def test_social_signals_and_language_concepts_distinguish_roles_results_and_hypotheses(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-language-social-signal-concepts-batch.json", "hio-linguagem-e-sinais-sociais.tsv",
+        )
+        reception = {key for key in added if key.startswith("rdoc-recepcao-")}
+        production = {key for key in added if key.startswith("rdoc-producao-")}
+        animacy = {key for key in added if key.startswith("rdoc-animacidade-")}
+        results = {"wagers-atracao-com-nome-nao-interposto", "wagers-custo-de-leitura-apos-atrator-plural"}
+        hypotheses = {
+            "wagers-hipotese-de-recuperacao-no-verbo", "wagers-hipotese-de-recuperacao-apos-discrepancia",
+        }
+        self.assertEqual((len(reception), len(production), len(animacy)), (3, 3, 3))
+        self.assertEqual(set(added), reception | production | animacy | results | hypotheses)
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys(reception | animacy | hypotheses, (1, "faceta")),
+            **dict.fromkeys(production, (1, "comportamento")), **dict.fromkeys(results, (1, "evidencia")),
+        })
+        for keys, parent, source in (
+            (reception, "rdoc-recepcao-sinais-nao-faciais", "nimh-rdoc-definitions"),
+            (production, "rdoc-producao-sinais-nao-faciais", "nimh-rdoc-definitions"),
+            (animacy, "rdoc-percepcao-animacidade", "nimh-rdoc-definitions"),
+            (results, "wagers-atracao-na-compreensao-de-concordancia", "wagers-lau-phillips-atracao-concordancia-2009"),
+            (hypotheses, "wagers-hipotese-de-interferencia-na-recuperacao", "wagers-lau-phillips-atracao-concordancia-2009"),
+        ):
+            for key in keys:
+                self.assertEqual(parents[key], {parent})
+                self.assertEqual(added[key]["source_ids"], [source])
+                self.assertEqual(added[key]["status"], "candidato")
+        roles_and_modalities = {
+            "rdoc-recepcao-de-gesto-social-nao-facial": ("Perceber", "gesto"),
+            "rdoc-producao-de-gesto-social-nao-facial": ("Usar", "gesto"),
+            "rdoc-recepcao-de-prosodia-afetiva": ("Perceber", "entonação"),
+            "rdoc-producao-de-prosodia-afetiva": ("Usar", "entonacional"),
+            "rdoc-recepcao-de-vocalizacao-social-nao-lexical": ("Perceber", "vocalização"),
+            "rdoc-producao-de-vocalizacao-social-nao-lexical": ("Usar", "vocalização"),
+        }
+        for key, (role, modality) in roles_and_modalities.items():
+            self.assertTrue(added[key]["definition"].startswith(role), key)
+            self.assertIn(modality, added[key]["definition"], key)
+
+    def test_social_identity_and_metacognition_keep_literature_relations_distinct(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-social-identity-metacognition-batch.json",
+            "hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv",
+        )
+        groups = (
+            ("fiske-perfil-misto-", "fiske-dimensoes-percepcao-intergrupal", 2, "crenca"),
+            ("fiske-evidencia-", "fiske-antecedentes-relacionais-percebidos", 2, "relacao"),
+            ("schraw-funcao-", "schraw-moshman-formas-teoria", 4, "faceta"),
+        )
+        identity = {
+            "vignoles-centralidade-de-elemento-identitario": "faceta",
+            "vignoles-realizacao-de-elemento-identitario": "faceta",
+            "vignoles-satisfacao-com-elemento-identitario": "estado",
+            "vignoles-associacao-motivos-com-centralidade": "relacao",
+            "vignoles-trajetorias-para-definicao-identitaria": "relacao",
+        }
+        expected = {key: ("vignoles-motivos-identitarios", science_class)
+                    for key, science_class in identity.items()}
+        for prefix, parent, count, science_class in groups:
+            matching = {key for key in added if key.startswith(prefix)}
+            self.assertEqual(len(matching), count)
+            expected.update(dict.fromkeys(matching, (parent, science_class)))
+        self.assertEqual(set(added), expected.keys())
+        sources = {"fiske": "fiske-conteudo-estereotipos-2002", "vignoles": "vignoles-motivos-identidade-2006",
+                   "schraw": "schraw-moshman-teorias-metacognitivas-1995"}
+        for key, (parent, science_class) in expected.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(class_overrides[key], (1, science_class))
+            self.assertEqual(added[key]["source_ids"], [sources[key.split("-")[0]]])
+            self.assertEqual(added[key]["kind"], "nuance" if science_class == "relacao" else "faceta")
+
+    def test_aspiration_valuation_and_conduct_separate_goals_behaviors_and_conditions(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-aspirations-and-reward-valuation-batch.json", "hio-aspiracoes-e-valoracao.tsv",
+            "hio-aspiracoes-e-valoracao-fontes.json",
+        )
+        groups = {
+            "sdt-conteudos-de-aspiracoes-intrinsecas": "macro-09",
+            "sdt-conteudos-de-aspiracoes-extrinsecas": "macro-09",
+            "sdt-condutas-de-treinador-frente-a-necessidades": "macro-27",
+        }
+        expected = {key: (parent, "agrupamento") for key, parent in groups.items()}
+        for parent, keys in zip(groups, (
+            ("vinculos-significativos", "crescimento-pessoal", "contribuicao-comunitaria"),
+            ("riqueza", "fama", "imagem"),
+        )):
+            expected.update({"sdt-aspiracao-" + key: (parent, "faceta") for key in keys})
+        behavior = {key for key in added if key.startswith("sdt-conduta-")}
+        self.assertEqual(len(behavior), 3)
+        expected.update(dict.fromkeys(behavior, ("sdt-condutas-de-treinador-frente-a-necessidades", "comportamento")))
+        valuations = {
+            "referencia-a-informacao-externa": "faceta", "referencia-a-contribuicao-social": "faceta",
+            "referencia-a-experiencia-previa": "faceta", "modulada-por-propriedades-do-estimulo": "contexto",
+            "condicao-de-privacao": "contexto", "atribuicao-de-saliencia-de-incentivo": "faceta",
+        }
+        expected.update({"rdoc-valoracao-recompensa-" + key: ("rdoc-valoracao-recompensa", value)
+                         for key, value in valuations.items()})
+        self.assertEqual(added.keys(), expected.keys())
+        for key, (parent, science_class) in expected.items():
+            self.assertEqual(parents[key], {parent})
+            self.assertEqual(class_overrides[key], (1, science_class))
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "sdt-diretorio-aspiracoes-e-condutas-treinador"
+            self.assertEqual(added[key]["source_ids"], [source])
+
+    def test_learning_appraisal_and_goal_pursuit_preserve_distinct_contexts(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-learning-appraisal-goal-conditions-batch.json", "hio-condicoes-de-avaliacao-e-busca-de-metas.tsv",
+        )
+        contexts = "pekrun-antecedentes-sociais-da-realizacao"
+        pursuit = "gollwitzer-condicoes-e-preparacao-da-busca"
+        self.assertEqual(parents[contexts], {"pekrun-avaliacoes-realizacao"})
+        self.assertEqual(parents[pursuit], {"gollwitzer-planejamento-contingente"})
+        context_cases = {key for key in added if parents[key] == {contexts}}
+        self.assertEqual(len(context_cases), 10)
+        pursuit_cases = {
+            "gollwitzer-duracao-curta-de-oportunidade-de-acao": "contexto",
+            "gollwitzer-baixa-evidencia-da-oportunidade-disponivel": "contexto",
+            "gollwitzer-remocao-contextual-de-concorrente-ante-a-acao": "comportamento",
+            "gollwitzer-combinacao-de-meio-para-metas-em-conflito": "faceta",
+            "gollwitzer-ensaio-antecipado-do-vinculo-entre-ocasiao-e-resposta": "faceta",
+            "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida": "faceta",
+        }
+        self.assertEqual(set(added), {contexts, pursuit} | context_cases | pursuit_cases.keys())
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys({contexts, pursuit}, (1, "agrupamento")),
+            **dict.fromkeys(context_cases, (1, "contexto")),
+            **{key: (1, science_class) for key, science_class in pursuit_cases.items()},
+        })
+        for key in {contexts} | context_cases:
+            self.assertEqual(added[key]["source_ids"], ["pekrun-controle-valor-2024"])
+        for key in pursuit_cases.keys() | {pursuit}:
+            self.assertEqual(added[key]["source_ids"], ["gollwitzer-intencoes-implementacao-1999"])
+        self.assertTrue(all(parents[key] == {pursuit} for key in pursuit_cases))
+
+    def test_agency_memory_and_social_goal_concepts_preserve_referents(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-agency-memory-social-goal-concepts-batch.json", "hio-agencia-memoria-e-metas-sociais.tsv",
+        )
+        agency = {
+            "rdoc-cotejo-entre-efeito-sensorial-previsto-e-obtido", "rdoc-consciencia-da-intencao-de-mover",
+            "rdoc-vinculacao-temporal-percebida-entre-ato-e-efeito", "rdoc-atenuacao-sensorial-de-consequencia-de-ato-proprio",
+        }
+        memory = {"rdoc-relacao-espacial-em-representacao-declarativa", "rdoc-relacao-temporal-em-representacao-declarativa"}
+        dynamic = "rdoc-refinamento-sensoriomotor-por-informacao-reinforcada"
+        goal = "lang-carstensen-finalidade-social-regulacao-emocional"
+        relation = "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado"
+        expected = {**dict.fromkeys(agency, "rdoc21-agencia-motora"), **dict.fromkeys(memory, "rdoc20-memoria-declarativa"),
+                    dynamic: "rdoc-acao-motora-dinamica", goal: "lang-carstensen-meta-significado-emocional",
+                    relation: "lang-carstensen-horizonte-metas"}
+        self.assertEqual(added.keys(), expected.keys())
+        self.assertEqual(class_overrides, {**dict.fromkeys(expected.keys() - {relation}, (1, "faceta")),
+                                          relation: (1, "relacao")})
+        for key, parent in expected.items():
+            self.assertEqual(parents[key], {parent})
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "lang-carstensen-horizonte-metas-2002"
+            self.assertEqual(added[key]["source_ids"], [source])
+        self.assertIn("percebiam o futuro como limitado", added[relation]["definition"])
+
+    def test_achievement_and_agentic_literature_preserve_source_specific_relations(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-achievement-feedback-and-agentic-literature-batch.json",
+            "hio-avaliacao-realizacao-e-relacoes-agencia.tsv",
+        )
+        group = "pekrun-vias-de-efeito-e-retorno"
+        self.assertEqual(parents[group], {"pekrun-avaliacoes-realizacao"})
+        appraisal = "pekrun-apreciacao-de-competencia-atual-na-atividade"
+        focus = "pekrun-refoco-entre-exito-e-insucesso-ainda-incertos"
+        self.assertEqual(parents[appraisal], {"pekrun-avaliacoes-realizacao"})
+        self.assertEqual(parents[focus], {"pekrun-emocoes-resultado"})
+        propositions = {key for key in added if parents[key] == {group}}
+        associations = {key for key in added if key.startswith("abele-")}
+        self.assertEqual((len(propositions), len(associations)), (9, 4))
+        self.assertEqual(set(added), {group, appraisal, focus} | propositions | associations)
+        self.assertEqual(class_overrides, {
+            group: (1, "agrupamento"), appraisal: (1, "crenca"), focus: (1, "faceta"),
+            **dict.fromkeys(propositions | associations, (1, "relacao")),
+        })
+        for key in added:
+            source = "abele-agencia-comunhao-facetas-2016" if key in associations else "pekrun-controle-valor-2024"
+            self.assertEqual(added[key]["source_ids"], [source])
+        self.assertIn("somente na amostra francesa", added["abele-associacao-competencia-e-conscienciosidade"]["definition"])
+        self.assertIn("australiana permaneceu inconclusivo", added["abele-contraste-afabilidade-moralidade-e-extroversao"]["definition"])
+
+    def test_social_and_self_appraisal_concepts_preserve_objects_and_propositions(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-social-referents-and-self-appraisal-batch.json", "hio-referentes-sociais-e-apreciacoes-de-si.tsv",
+        )
+        self_states = {key for key in added if parents[key] == {"pekrun-emocoes-sociais-sobre-si"}}
+        other_states = {key for key in added if parents[key] == {"pekrun-emocoes-sociais-sobre-outras-pessoas"}}
+        epistemic = {key for key in added if parents[key] == {"pekrun-emocoes-epistemicas"}}
+        self.assertEqual((len(self_states), len(other_states), len(epistemic)), (3, 2, 3))
+        agency = "rdoc-agencia-atribuida-ao-proprio-pensamento"
+        judgments = {"rdoc-julgamento-de-capacidade-propria", "rdoc-julgamento-de-caracteristica-propria"}
+        self.assertEqual(set(added), self_states | other_states | epistemic | {agency} | judgments)
+        self.assertEqual(parents[agency], {"rdoc-agencia"})
+        self.assertTrue(all(parents[key] == {"rdoc-autoconhecimento-estados"} for key in judgments))
+        self.assertEqual(class_overrides, {
+            **dict.fromkeys(self_states | other_states, (1, "estado")),
+            **dict.fromkeys(epistemic, (1, "relacao")),
+            agency: (1, "faceta"), **dict.fromkeys(judgments, (1, "crenca")),
+        })
+        for key in added:
+            source = "nimh-rdoc-definitions" if key.startswith("rdoc-") else "pekrun-controle-valor-2024"
+            self.assertEqual(added[key]["source_ids"], [source])
+
+    def test_aesthetic_and_metacognitive_referents_do_not_replace_existing_nodes(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-aesthetic-referents-and-metacognitive-theory-batch.json",
+            "hio-referentes-esteticos-e-teoria-metacognitiva.tsv",
+        )
+        aesthetic = {
+            "estetica-schindler-encantamento-pelo-objeto": "prototipicas",
+            "estetica-schindler-surpresa-em-encontro-estetico": "epistemicas",
+            "estetica-schindler-confusao-pela-indecifrabilidade": "desagradaveis",
+            "estetica-schindler-tristeza-distinta-de-comocao": "desagradaveis",
+            "estetica-schindler-vitalidade-percebida-disponivel": "agradaveis",
+            "estetica-schindler-energia-dirigida-a-uma-acao": "agradaveis",
+        }
+        processes = {
+            "schraw-distinguir-postulado-metacognitivo-e-dado", "schraw-avaliar-evidencia-aparte-da-teoria",
+            "schraw-revisar-forma-da-teoria-ante-contraprova", "schraw-formalizacao-deliberada-de-pressuposto-informal",
+        }
+        self.assertEqual(set(added), aesthetic.keys() | processes)
+        self.assertEqual(class_overrides, {**dict.fromkeys(aesthetic, (1, "estado")),
+                                          **dict.fromkeys(processes, (1, "faceta"))})
+        for key, parent in aesthetic.items():
+            self.assertEqual(parents[key], {"estetica-schindler-respostas-" + parent})
+            self.assertEqual(added[key]["source_ids"], ["schindler-emocoes-esteticas-2017"])
+        for key in processes:
+            self.assertEqual(parents[key], {"schraw-moshman-formas-teoria"})
+            self.assertEqual(added[key]["source_ids"], ["schraw-moshman-teorias-metacognitivas-1995"])
+
+    def test_threat_loss_and_learning_concepts_preserve_context_and_response_boundaries(self):
+        added, parents, class_overrides = self.conceptual_nodes_added(
+            "ontology-threat-loss-learning-concepts-batch.json", "hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv",
+        )
+        partitions = (
+            ("rdoc-ameaca-aguda", ("rdoc-ameaca-imediata-", "rdoc-representacao-interna-de-perigo-"), 3),
+            ("rdoc-ameaca-potencial", ("rdoc-ameaca-potencial-",), 4),
+            ("rdoc-ameaca-sustentada", ("rdoc-ameaca-sustentada-",), 3),
+            ("rdoc-perda", ("rdoc-perda-de-referencia-",), 2),
+            ("rdoc-nao-recompensa", ("rdoc-nao-recompensa-por-",), 2),
+            ("rdoc-aprendizagem-recompensa", ("rdoc-aprendizagem-recompensa-referencia-",), 3),
+        )
+        classified = set()
+        for parent, prefixes, size in partitions:
+            children = {key for key in added if key.startswith(prefixes)}
+            self.assertEqual(len(children), size)
+            self.assertTrue(classified.isdisjoint(children))
+            self.assertTrue(all(parents[key] == {parent} for key in children))
+            classified.update(children)
+        self.assertEqual(classified, set(added))
+        beliefs = {key for key, value in class_overrides.items() if value == (1, "crenca")}
+        self.assertEqual(beliefs, {"rdoc-ameaca-potencial-probabilidade-tida-como-baixa",
+                                   "rdoc-ameaca-potencial-probabilidade-indeterminada"})
+        self.assertEqual(sum(value == (1, "contexto") for value in class_overrides.values()), 10)
+        self.assertEqual(sum(value == (1, "faceta") for value in class_overrides.values()), 5)
+        for node in added.values():
+            self.assertEqual((node["kind"], node["status"], node["source_ids"]),
+                             ("faceta", "candidato", ["nimh-rdoc-definitions"]))
 
     def test_complete_diary_does_not_conflate_zero_with_missing_or_overlap(self):
         episodes = [

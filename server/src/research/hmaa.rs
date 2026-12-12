@@ -243,6 +243,7 @@ pub struct Index {
     revisions: BTreeMap<&'static str, i64>,
     labels: BTreeMap<&'static str, &'static str>,
     characteristics: BTreeSet<&'static str>,
+    characteristics_by_scope: BTreeMap<&'static str, Vec<&'static str>>,
     indicators: BTreeSet<&'static str>,
 }
 
@@ -434,6 +435,22 @@ pub static INDEX: LazyLock<Index> = LazyLock::new(|| {
             }
         })
         .collect();
+    let characteristics: BTreeSet<_> = nodes
+        .iter()
+        .filter(|(_, (_, node))| {
+            matches!(
+                node["kind"].as_str(),
+                Some("construto" | "faceta" | "nuance" | "indicador")
+            )
+        })
+        .map(|(id, _)| *id)
+        .collect();
+    let mut characteristics_by_scope = BTreeMap::<_, Vec<_>>::new();
+    for &id in &characteristics {
+        for &scope in ancestry[id].keys() {
+            characteristics_by_scope.entry(scope).or_default().push(id);
+        }
+    }
     Index {
         scopes,
         ancestry,
@@ -441,16 +458,8 @@ pub static INDEX: LazyLock<Index> = LazyLock::new(|| {
             .iter()
             .map(|(id, (_, node))| (*id, node["label"].as_str().expect("rótulo")))
             .collect(),
-        characteristics: nodes
-            .iter()
-            .filter(|(_, (_, node))| {
-                matches!(
-                    node["kind"].as_str(),
-                    Some("construto" | "faceta" | "nuance" | "indicador")
-                )
-            })
-            .map(|(id, _)| *id)
-            .collect(),
+        characteristics,
+        characteristics_by_scope,
         indicators: nodes
             .iter()
             .filter(|(_, (_, node))| node["kind"] == "indicador")
@@ -474,10 +483,11 @@ impl Index {
     }
 
     pub fn characteristics(&self, scope: &str) -> impl Iterator<Item = &'static str> {
-        self.characteristics
-            .iter()
+        self.characteristics_by_scope
+            .get(scope)
+            .into_iter()
+            .flatten()
             .copied()
-            .filter(move |id| self.belongs(id, scope))
     }
 
     pub fn is_characteristic(&self, id: &str) -> bool {
@@ -512,6 +522,25 @@ impl Index {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reverse_characteristic_index_preserves_membership_and_order_for_every_scope() {
+        for scope in &INDEX.scopes {
+            let scanned: Vec<_> = INDEX
+                .characteristics
+                .iter()
+                .copied()
+                .filter(|id| INDEX.belongs(id, scope.id))
+                .collect();
+            assert_eq!(
+                INDEX.characteristics(scope.id).collect::<Vec<_>>(),
+                scanned,
+                "{}",
+                scope.id
+            );
+        }
+        assert_eq!(INDEX.characteristics("escopo-inexistente").count(), 0);
+    }
 
     #[test]
     fn all_catalogued_scopes_support_inheritance_and_voluntary_exclusion() {
