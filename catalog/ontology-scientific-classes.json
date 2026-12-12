@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.113.0",
+  "ontology_release": "0.114.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -1285,6 +1285,9 @@
     "hirs111-destinacao-e-registro-de-unidades-simbolicas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs111-redistribuicao-de-tempo-apos-restricao-de-agenda": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs114-cotejo-de-progresso-com-criterio-durante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs114-criterio-e-julgamento-depois-de-executar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs114-plano-de-estrategia-anterior-com-fonte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-alternativas-originalidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-ancora-estimativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs23-compromisso-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
@@ -2884,6 +2887,17 @@
     "zaki-regulacao-emocional-interpessoal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "zelazo-contexto-relativamente-neutro": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
     "zelazo-contexto-saliente": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
-    "zelazo-contextualidade-executiva": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"}
+    "zelazo-contextualidade-executiva": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-analisar-tarefa": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-antecipacao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-atribuir-resultado": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-autorreflexao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-avaliar-desempenho": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-definir-meta": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-monitorar-progresso": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-planejar-estrategia": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-reagir-resultado": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-realizacao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "zimmerman-srl-regular-envolvimento": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
   }
 }

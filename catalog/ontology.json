@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.113.0",
+  "release": "0.114.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -35314,6 +35314,177 @@
         "ipip-bffm"
       ],
       "definition": "Disposição candidata para o interesse por ideias e para a atividade imaginativa no repertório abordado pelos marcadores verbais desta edição."
+    },
+    {
+      "id": "zimmerman-srl-antecipacao",
+      "kind": "subdominio",
+      "label": "Fase de antecipação na aprendizagem autorregulada de Zimmerman",
+      "definition": "Agrupamento teórico de processos de análise da tarefa, planejamento e crenças motivacionais que antecedem a execução de uma tarefa de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-realizacao",
+      "kind": "subdominio",
+      "label": "Fase de realização na aprendizagem autorregulada de Zimmerman",
+      "definition": "Agrupamento teórico de processos de execução, acompanhamento do progresso e controle do envolvimento durante uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-autorreflexao",
+      "kind": "subdominio",
+      "label": "Fase de autorreflexão na aprendizagem autorregulada de Zimmerman",
+      "definition": "Agrupamento teórico de processos posteriores à execução, incluindo a avaliação do desempenho, as atribuições e as reações ao resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-analisar-tarefa",
+      "kind": "faceta",
+      "label": "Análise antecipada da tarefa de aprendizagem",
+      "definition": "Delimitação das condições e exigências da tarefa na fase anterior à execução, no modelo cíclico de Zimmerman.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-definir-meta",
+      "kind": "faceta",
+      "label": "Definição de meta para uma tarefa de aprendizagem",
+      "definition": "Formulação de um resultado pretendido antes da execução da tarefa, em função da análise da atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-planejar-estrategia",
+      "kind": "faceta",
+      "label": "Planejamento de estratégia antes da execução",
+      "definition": "Escolha antecipada de uma forma de proceder para alcançar a meta da tarefa no modelo de Zimmerman. A estratégia realmente usada pertence a outra fase.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-monitorar-progresso",
+      "kind": "faceta",
+      "label": "Acompanhamento do próprio progresso durante a tarefa",
+      "definition": "Acompanhamento do próprio avanço durante a execução de uma tarefa de aprendizagem. O referente é o juízo de progresso naquele momento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-regular-envolvimento",
+      "kind": "faceta",
+      "label": "Regulação do envolvimento durante a execução",
+      "definition": "Uso de estratégias durante a tarefa para sustentar o envolvimento cognitivo e motivacional. O referente é o procedimento usado, separado do acompanhamento do progresso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-avaliar-desempenho",
+      "kind": "faceta",
+      "label": "Avaliação do desempenho após a tarefa de aprendizagem",
+      "definition": "Juízo posterior à execução sobre como a tarefa foi realizada, preservando o critério adotado e a distinção em relação à explicação do resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-atribuir-resultado",
+      "kind": "faceta",
+      "label": "Atribuição de resultado após uma tarefa de aprendizagem",
+      "definition": "Interpretação, pela própria pessoa, de fatores aos quais atribui o sucesso ou a dificuldade depois da execução. O referente é a explicação atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "zimmerman-srl-reagir-resultado",
+      "kind": "faceta",
+      "label": "Reação declarada ao resultado da tarefa de aprendizagem",
+      "definition": "Resposta posterior ao juízo sobre a execução e à interpretação do resultado, descrita no ciclo de aprendizagem autorregulada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "id": "hirs114-plano-de-estrategia-anterior-com-fonte",
+      "kind": "indicador",
+      "label": "Anotação de estratégia antes de iniciar uma tarefa",
+      "definition": "Registro de procedimento previsto e meta declarada antes do início da tarefa de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ],
+      "operationalization": "Em tarefa voluntária delimitada, anotar meta e procedimento previsto antes de começar. Registrar a janela, a fonte da ordem temporal e eventual reconstrução posterior em campos separados. A anotação e a execução podem divergir. Registrar ausência, indeterminação, omissão e recusa separadamente. Campos do mesmo episódio podem compartilhar origem."
+    },
+    {
+      "id": "hirs114-cotejo-de-progresso-com-criterio-durante",
+      "kind": "indicador",
+      "label": "Cotejo do progresso com um critério durante a tarefa",
+      "definition": "Registro do estado percebido do progresso e do critério usado para julgá-lo durante a execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ],
+      "operationalization": "Em ocasião delimitada ainda em curso, anotar um marco e o critério com que ele foi comparado. Distinguir anotação da ocasião e relato retrospectivo, juízo de avanço e estratégia posterior. A interrupção para anotar interfere na tarefa. Registrar ausência, indeterminação, omissão e recusa separadamente. Campos do mesmo episódio podem compartilhar origem."
+    },
+    {
+      "id": "hirs114-criterio-e-julgamento-depois-de-executar",
+      "kind": "indicador",
+      "label": "Julgamento posterior em relação ao critério declarado",
+      "definition": "Registro de juízo posterior à tarefa, indicando o critério usado e o resultado descrito em relação a ele.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ],
+      "operationalization": "Depois de uma tarefa curta voluntária, identificar o critério, dizer quando foi escolhido e cotejá-lo com um resultado descrito. Guardar separadamente eventual causa atribuída e reação. Um critério escolhido depois não documenta a intenção inicial. Registrar ausência, indeterminação, omissão e recusa separadamente. Campos do mesmo episódio podem compartilhar origem."
     }
   ],
   "relations": [
@@ -78007,6 +78178,247 @@
       "source_ids": [
         "soto-john-bfi2-2017"
       ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-antecipacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-autorreflexao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-analisar-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-antecipacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-definir-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-antecipacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-planejar-estrategia",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-antecipacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-planejar-estrategia",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman",
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-monitorar-progresso",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-monitorar-progresso",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-monitoramento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman",
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-regular-envolvimento",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-avaliar-desempenho",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-autorreflexao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-avaliar-desempenho",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman",
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-atribuir-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-autorreflexao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "zimmerman-srl-reagir-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-autorreflexao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs114-plano-de-estrategia-anterior-com-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-planejar-estrategia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs114-cotejo-de-progresso-com-criterio-durante",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-monitorar-progresso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs114-criterio-e-julgamento-depois-de-executar",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-avaliar-desempenho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
     }
   ],
   "sources": [
@@ -78921,6 +79333,12 @@
       "citation": "Center for Self-Determination Theory. Diretório Questionnaires, descrições conceituais de Aspirations Index e Tripartite Measure of Interpersonal Behaviors-Coach. Sem itens ou regras de aplicação.",
       "locator": "https://selfdeterminationtheory.org/questionnaires/",
       "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "panadero-revisao-srl-2017-zimmerman",
+      "citation": "Panadero E. A Review of Self-regulated Learning: Six Models and Four Directions for Research. Frontiers in Psychology, 2017, 8:422. Síntese secundária, seção Zimmerman’s Cyclical Phases Model e Figura 3. CC BY.",
+      "locator": "https://doi.org/10.3389/fpsyg.2017.00422",
+      "accessed_on": "2026-12-12"
     }
   ]
 }

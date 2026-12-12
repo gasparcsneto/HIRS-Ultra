@@ -69,6 +69,27 @@ A ingestão de dados reais e a habilitação de itens dependem dos critérios de
 revisão documentados. As fases descrevem dependências técnicas e científicas, sem
 fixar datas de liberação.
 
+### Consolidação científica e arquitetural
+
+A etapa inicia no SHA `50dc1c621e80892e6f7cbe4df4f34c46577d457e`.
+A auditoria inclui a cadeia do PR #33 e os fluxos individuais,
+multimétodo e longitudinais. A expansão prioriza ligações entre
+referentes, métodos, atividades e evidências já rastreáveis.
+
+| Elemento | Próximo marco candidato |
+| --- | ---: |
+| Subdomínios | 350 |
+| Características | 2.000 |
+| Indicadores | 2.000 |
+| Elementos com indicador direto | 1.500 |
+| Elementos com atividade associada | 750 |
+| Protocolos originais | 300 |
+| Experimentos automatizados | 50 |
+
+As contagens descrevem o catálogo e a capacidade de investigação.
+A evidência de validade de cada uso depende de desenho, método e
+revisão próprios.
+
 ## Candidata 0.2.0-alpha
 
 A revisão acumula o histórico até o PR #19 e a expansão atual.
@@ -1064,6 +1085,18 @@ as fichas v1 e seus vínculos no histórico. As seis fichas v2 recebem
 as 28 relações que continuam aplicáveis. Aplicação e interpretação
 psicométrica seguem as decisões de elegibilidade por edição.
 [Amostra oficial do IPIP](https://ipip.ori.org/new_ipip-50-item-scale.htm) · [Goldberg, 1992](https://doi.org/10.1037/1040-3590.4.1.26) · [Lote](../catalog/ontology-bffm-definitions-revision-batch.json)
+
+O Atlas 0.114.0 organiza a aprendizagem autorregulada de Zimmerman
+em antecipação, realização e autorreflexão, conforme a síntese
+secundária consultada de Panadero. Análise da tarefa, meta, estratégia
+prevista, progresso, regulação, juízo, atribuição e reação mantêm
+referentes próprios. As relações com Schraw e Moshman e com Nelson
+indicam sobreposição candidata. As três fichas de observação
+distinguem registro prospectivo, anotação durante a tarefa e
+julgamento posterior. A ordem declarada e a origem comum ficam
+explícitas. A elegibilidade instrumental e a equivalência entre
+métodos seguem seus critérios próprios de avaliação.
+[Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) · [Lote](../catalog/ontology-zimmerman-self-regulation-phases-batch.json)
 
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em

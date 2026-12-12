@@ -1,6 +1,6 @@
 {
-  "version": "1.29.0",
-  "ontology_release": "0.113.0",
+  "version": "1.30.0",
+  "ontology_release": "0.114.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5425,6 +5425,24 @@
       "context": "Dois turnos autorais de interação fictícia com motivo e ajuste descritos, sem inferir estados de uma pessoa real.",
       "window": "Depois da clarificação e antes de avaliar efeito social da resposta, sem falas de pessoas reais.",
       "limitation": "A ação alterada possui referente distinto da revisão de uma estimativa sobre a perspectiva alheia. Reformular só uma estimativa sobre a perspectiva alheia, perguntar por esclarecimento sem ajuste ou alterar mensagem por regra explícita não demonstra adaptar a conduta ao motivo percebido. Não aferir capacidade individual. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    "hirs114-plano-de-estrategia-anterior-com-fonte": {
+      "method": "Anotação voluntária prospectiva",
+      "context": "Tarefa curta de aprendizagem com uma meta e procedimento previstos.",
+      "window": "Antes de iniciar a atividade. Marcar separadamente qualquer reconstrução posterior.",
+      "limitation": "O planejamento observado tem como unidade a anotação. Ele não estabelece cumprimento ou eficácia da estratégia. Indicar ausência, indeterminação, omissão, recusa e origem comum quando aplicáveis."
+    },
+    "hirs114-cotejo-de-progresso-com-criterio-durante": {
+      "method": "Registro de progresso com contexto",
+      "context": "Tarefa em realização com marco de progresso e critério declarado.",
+      "window": "Durante a execução, antes do encerramento e da avaliação final.",
+      "limitation": "A anotação pode interromper o trabalho. O juízo de progresso não estabelece mudança de estratégia nem precisão metacognitiva geral. Indicar ausência, indeterminação, omissão, recusa e origem comum quando aplicáveis."
+    },
+    "hirs114-criterio-e-julgamento-depois-de-executar": {
+      "method": "Registro descritivo posterior à tarefa",
+      "context": "Tarefa concluída com resultado e critério que possam ser descritos.",
+      "window": "Após a execução. Indicar quando o critério foi escolhido.",
+      "limitation": "O critério posterior não comprova intenção anterior. Juízo, explicação atribuída e reação têm registros separados. Indicar ausência, indeterminação, omissão, recusa e origem comum quando aplicáveis."
     }
   }
 }

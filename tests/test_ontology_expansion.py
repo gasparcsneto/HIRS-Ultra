@@ -68,6 +68,28 @@ class OntologyExpansionTest(unittest.TestCase):
             for edge in incident
         ])
 
+    def test_self_regulated_learning_phases_keep_observations_in_their_windows(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"
+        source_sheet = catalog / "sources/hio-aprendizagem-autorregulada-zimmerman-fontes.json"
+        batch = review.load(catalog / "ontology-zimmerman-self-regulation-phases-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, review.load(source_sheet), batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for concept, indicator, phase, window in (
+            ("planejar-estrategia", "hirs114-plano-de-estrategia-anterior-com-fonte", "antecipacao", "Antes"),
+            ("monitorar-progresso", "hirs114-cotejo-de-progresso-com-criterio-durante", "realizacao", "Durante"),
+            ("avaliar-desempenho", "hirs114-criterio-e-julgamento-depois-de-executar", "autorreflexao", "Após"),
+        ):
+            node = f"zimmerman-srl-{concept}"
+            self.assertEqual(parents[node], {f"zimmerman-srl-{phase}"})
+            self.assertEqual(observations[node], {indicator: {"panadero-revisao-srl-2017-zimmerman"}})
+            self.assertTrue(guides[indicator]["window"].startswith(window))
+            self.assertIn("origem comum", guides[indicator]["limitation"])
+
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 
@@ -1018,6 +1040,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interpretacao-e-funcionalidade.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-acoes-e-documentos.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
