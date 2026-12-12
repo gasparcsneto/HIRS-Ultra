@@ -1041,6 +1041,17 @@ indicador direto, 461 com atividade, 231 protocolos originais e
 operacional exige a verificação da revisão exata e revisão humana.
 [Lote, definições e fontes](../catalog/ontology-allocation-and-situated-action-observables-batch.json)
 
+O Atlas 0.112.0 registra três sobreposições candidatas entre fichas RDoC
+de classes diferentes. O cotejo do glossário e da matriz do NIMH
+reconhece os referentes compartilhados de atribuição de estados mentais,
+percepção de animacidade e diferença entre recompensa prevista e obtida.
+As duas páginas têm a mesma origem institucional. As classes e definições
+das fichas permitem conservar diferenças de escopo. A resposta inicial à
+recompensa segue em revisão porque a primeira apresentação de um reforçador
+e a obtenção de um resultado correspondem a condições distintas. O lote
+é apenas relacional. As declarações do participante continuam ligadas a
+seu nó e revisão. [Glossário do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Matriz do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix) · [Lote](../catalog/ontology-rdoc-referent-overlap-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

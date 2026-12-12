@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.111.0",
+  "release": "0.112.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -77514,6 +77514,48 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc23-mentalizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-compreensao-estados-mentais",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc23-animacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-animacidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc21-erro-previsao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-erro-predicao-recompensa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
       ]
     }
   ],

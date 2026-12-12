@@ -31,6 +31,20 @@ class OntologyExpansionTest(unittest.TestCase):
         batch = review.load(catalog / "ontology-multimethod-batch.json")
         return preceding(self.atlas_release(catalog, batch["release"]), batch)
 
+    def test_rdoc_referent_overlaps_preserve_operational_coverage(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-rdoc-referent-overlap-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(current_graph(release), current_graph(base))
+        self.assertEqual(review.assess(base, release)["sobreposicoes_propostas"], [
+            ["rdoc23-mentalizacao", "rdoc-compreensao-estados-mentais"],
+            ["rdoc23-animacidade", "rdoc-percepcao-animacidade"],
+            ["rdoc21-erro-previsao", "rdoc-erro-predicao-recompensa"],
+        ])
+        self.assertEqual(len(batch["relations"]), 3)
+
     def operational_base(self, catalog):
         return preceding(self.multimethod_base(catalog), review.load(catalog / "ontology-operational-coverage-batch.json"))
 
