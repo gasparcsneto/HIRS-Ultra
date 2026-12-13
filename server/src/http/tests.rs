@@ -3144,6 +3144,83 @@ fn database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_dr
 }
 
 #[tokio::test]
+async fn renewal_keeps_old_grant_revoked_if_the_clock_goes_back() {
+    let root = private_test_root();
+    let directory = root.path().join("data");
+    drop(Store::open(&directory, &key()).unwrap());
+    let path = directory.join("hirs.sqlite3");
+    let fixture = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+    fixture
+        .execute_batch(
+            "INSERT INTO personal_profile(id,alias,consent_version,accepted_at,revoked_at)
+        VALUES (1,'Sintético','1.0.0','2199-01-01T12:00:00.000Z','2199-01-01T12:00:00.001Z');",
+        )
+        .unwrap();
+    drop(fixture);
+
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let (status, error) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        profile.clone(),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert!(error["error"].as_str().unwrap().contains("relógio local"));
+    let (_, notebook) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(notebook["profile"]["active"], false);
+    assert_eq!(
+        notebook["profile"]["accepted_at"],
+        "2199-01-01T12:00:00.000Z"
+    );
+    assert_eq!(
+        notebook["profile"]["revoked_at"],
+        "2199-01-01T12:00:00.001Z"
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/planning",
+            json!({"priority":"observacao","minutes":12,"effort":3})
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+    drop(router);
+
+    let fixture = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+    fixture
+        .execute_batch(
+            "UPDATE personal_profile SET accepted_at='2000-01-01T12:00:00Z',
+        revoked_at='2000-01-01T12:00:01Z' WHERE id=1;",
+        )
+        .unwrap();
+    drop(fixture);
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    for _ in 0..2 {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/profile",
+                profile.clone()
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let (_, notebook) = local(&router, Method::GET, "/api/personal", Value::Null).await;
+    assert_eq!(notebook["profile"]["active"], true);
+    assert_ne!(notebook["profile"]["accepted_at"], "2000-01-01T12:00:00Z");
+    assert!(notebook["profile"]["revoked_at"].is_null());
+}
+
+#[tokio::test]
 async fn database_upgrade_preserves_legacy_sessions_without_reusing_consent() {
     use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
 

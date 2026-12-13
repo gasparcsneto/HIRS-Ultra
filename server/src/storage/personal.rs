@@ -268,13 +268,17 @@ impl Store {
                 return Err(StoreError::Conflict);
             }
         } else {
-            tx.execute(
+            let changed = tx.execute(
                 "INSERT INTO personal_profile(id,alias,consent_version,accepted_at)
                  VALUES (1,?,?,strftime('%Y-%m-%dT%H:%M:%fZ','now'))
                  ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,
-                    consent_version=excluded.consent_version,accepted_at=excluded.accepted_at,revoked_at=NULL",
+                    consent_version=excluded.consent_version,accepted_at=excluded.accepted_at,revoked_at=NULL
+                 WHERE julianday(excluded.accepted_at) > julianday(personal_profile.accepted_at)",
                 params![alias, CONSENT_VERSION],
             )?;
+            if changed == 0 {
+                return Err(StoreError::ConsentTimeUnavailable);
+            }
         }
         tx.commit()?;
         Ok(())

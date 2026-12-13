@@ -97,6 +97,7 @@ pub enum StoreError {
     Database,
     InvalidSubmission,
     ConsentRequired,
+    ConsentTimeUnavailable,
     Conflict,
 }
 

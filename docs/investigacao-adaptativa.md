@@ -53,6 +53,11 @@ sessão nova registra a versão e o instante da aceitação. Sessões
 legadas com consentimento de origem desconhecido ficam no histórico
 e fora das contagens. O caderno usa identificador, edição e versão
 do roteiro para classificar seus registros.
+Ao renovar o consentimento, o relógio local precisa indicar um
+instante posterior ao da aceitação anterior. Empates e retrocessos
+mantêm a revogação em vigor. O participante pode confirmar novamente
+quando a data e a hora do laboratório permitirem distinguir as duas
+aceitações. A renovação conserva os registros anteriores no histórico.
 Os registros sem correspondência nessa classificação ficam em uma
 contagem separada. A consulta usa só metadados e o histórico pode
 continuar disponível para controle local e exportação.

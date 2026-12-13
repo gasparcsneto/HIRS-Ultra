@@ -199,6 +199,10 @@ impl From<StoreError> for ApiError {
             StoreError::ConsentRequired => {
                 Self(StatusCode::FORBIDDEN, "É necessário consentimento ativo.")
             }
+            StoreError::ConsentTimeUnavailable => Self(
+                StatusCode::CONFLICT,
+                "O relógio local ainda não distingue a nova confirmação de consentimento. Confira a data e a hora do laboratório e tente novamente.",
+            ),
             StoreError::InvalidSubmission => Self(
                 StatusCode::UNPROCESSABLE_ENTITY,
                 "Respostas ou versão da tarefa inválidas.",
