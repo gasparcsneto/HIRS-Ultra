@@ -88,6 +88,38 @@ reproduziu o SHA-256 `1b3f4ad9127fbbcfe10d05b9e5454999eafca6463db8c3ace9808f88bf
 python3 scripts/compare_cognitive_processes.py /tmp/hirs-hpcl-demo.json --latency-sensitivity /tmp/hirs-sensibilidade-atraso.json
 ```
 
+### Curvas de prática com as mesmas tentativas futuras
+
+Comparamos uma média estacionária, um decaimento exponencial e um
+decaimento de potência. As duas curvas estimam uma assíntota e um
+excesso inicial não negativos, com taxa desconhecida em uma grade.
+O ajuste usa as primeiras 12 ou 40 repetições. A comparação usa, nos
+dois casos, as mesmas tentativas 41 a 64, com seis sementes e ruído
+compartilhado entre os desenhos. A faixa de taxas próximas usa uma
+tolerância de 1% no resíduo do treino. Ela descreve sensibilidade do
+ajuste. Os casos de amplitude nula ou taxa na borda são sinalizados
+para abstenção na interpretação da taxa.
+[Newell e Rosenbloom, 1981](https://iiif.library.cmu.edu/file/Newell_box00089_fld06179_doc0001/Newell_box00089_fld06179_doc0001.pdf) · [Heathcote, Brown e Mewhort, 2000](https://doi.org/10.3758/BF03212979)
+
+Quando o gerador era exponencial, esse modelo teve o menor RMSE em
+uma das seis sementes com 12 repetições e em quatro com 40. Quando
+o gerador era de potência, a potência teve menor RMSE em cinco de
+seis nos dois cortes. A potência também foi melhor em todas as
+sementes no corte de 40 quando a curva simulada era a média de duas
+exponenciais. No controle estacionário, a média venceu ou empatou
+em cinco de seis nos dois cortes. O modelo com menor erro futuro
+deixa em aberto a forma do processo gerador.
+
+Uma otimização contínua multivariada conferiu os 96 ajustes. A
+diferença máxima de RMSE de treino foi de 0,057 ms. O JSON repetido
+teve SHA-256 `9151399d6677b1d701554f47cceb99b2d9967511a1520f2a68712b04b9177fc5`.
+O exercício usa tempos simulados e mantém a classificação das
+observações pessoais como descritiva.
+
+```bash
+python3 scripts/compare_cognitive_processes.py --practice-curves /tmp/hirs-curvas-pratica.json
+```
+
 ## Viabilidade de CAT e MCAT
 
 Os 24 cenários anteriores permanecem como referência, assim como os dez resultados negativos do compromisso de montagem sombra. O relatório de viabilidade acrescenta 12 condições pareadas com 128 pessoas sintéticas por condição. Compara formas fixas, informação de Fisher e montagem sombra em comprimentos de 4, 8, 12 e 20, com cotas iguais nos dois eixos. Varia largura de dificuldade, discriminação, prior, perturbação de itens e redução de banco por eixo. Todos os braços recebem as mesmas respostas potenciais na respectiva condição. O efeito das perturbações mede erro quando os parâmetros nominais são usados como conhecidos.

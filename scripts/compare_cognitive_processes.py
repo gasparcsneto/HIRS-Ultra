@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 from scipy.integrate import quad
+from scipy.optimize import nnls
 from scipy.signal import lfilter
 from scipy.special import expit, logit
 from scipy.stats import norm
@@ -103,11 +104,83 @@ def diffusion_latency_sensitivity(data):
                 results=results)
 
 
+def practice_basis(model, trials, rate):
+    if model == "exponential":
+        return np.exp(-rate * (trials - 1.))
+    return trials**(-rate)
+
+
+def fit_practice_curve(model, trials, times, rates):
+    """Profile an unknown rate with nonnegative asymptote and initial excess."""
+    profiles = []
+    for rate in rates:
+        basis = np.column_stack([np.ones(len(trials)), practice_basis(model, trials, rate)])
+        weights, residual = nnls(basis, times)
+        profiles.append((residual, float(rate), weights))
+    residual, rate, (asymptote, excess) = min(profiles, key=lambda item: item[0])
+    near = [trial_rate for loss, trial_rate, _ in profiles if loss <= residual * 1.01]
+    return dict(rate=rate, asymptote=float(asymptote), initial_excess=float(excess),
+                near_best_rates=[min(near), max(near)],
+                rate_on_grid_boundary=rate in (rates[0], rates[-1]))
+
+
+def practice_curves_study():
+    trials = np.arange(1, 65, dtype=float)
+    training_sizes = (12, 40)
+    validation_start = training_sizes[-1]
+    rates = np.geomspace(0.005, 2., 161)
+    seeds = (47183, 47189, 47191, 47207, 47221, 47237)
+    generating_curves = {
+        "stationary": np.full_like(trials, .53),
+        "exponential": .33 + .44 * practice_basis("exponential", trials, .10),
+        "power": .33 + .44 * practice_basis("power", trials, .50),
+        "combined_exponentials": .33 + .22 * practice_basis("exponential", trials, .22)
+        + .22 * practice_basis("exponential", trials, .025),
+    }
+
+    def errors(predicted, held_out):
+        residual = predicted - held_out
+        return dict(rmse=float(np.sqrt(np.mean(residual**2))), bias=float(np.mean(residual)))
+
+    results = []
+    for seed in seeds:
+        noise = np.random.default_rng(seed).normal(0., .045, len(trials))
+        for generator, expected in generating_curves.items():
+            observed = expected + noise
+            for train_n in training_sizes:
+                training, held_out = observed[:train_n], observed[validation_start:]
+                stationary = errors(training.mean(), held_out)
+                models = {}
+                for model in ("exponential", "power"):
+                    estimate = fit_practice_curve(model, trials[:train_n], training, rates)
+                    forecast = estimate["asymptote"] + estimate["initial_excess"] * practice_basis(
+                        model, trials[validation_start:], estimate["rate"])
+                    models[model] = {**estimate, **errors(forecast, held_out),
+                                     "abstention": ("amplitude_de_ganho_no_limite"
+                                                    if estimate["initial_excess"] <= 1e-10 else
+                                                    "taxa_no_limite_da_grade" if estimate["rate_on_grid_boundary"]
+                                                    else None)}
+                results.append(dict(seed=seed, generator=generator, train_n=train_n,
+                                    held_out_n=len(held_out), stationary=stationary, **models))
+    return dict(evidence="simulacao_exclusiva", training_sizes=training_sizes,
+                validation_trials=[validation_start + 1, len(trials)],
+                rate_grid=dict(n=len(rates), minimum=float(rates[0]), maximum=float(rates[-1])),
+                near_best_training_residual_relative_tolerance=.01, seeds=seeds, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("report", type=Path)
+    parser.add_argument("report", type=Path, nargs="?")
     parser.add_argument("--latency-sensitivity", type=Path, help="salva a sensibilidade a atraso sintético do DDM")
+    parser.add_argument("--practice-curves", type=Path, help="compara curvas sintéticas de prática com corte temporal")
     args = parser.parse_args()
+    if args.practice_curves:
+        study = practice_curves_study()
+        args.practice_curves.write_text(json.dumps(study, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    if args.report is None:
+        if args.practice_curves and not args.latency_sensitivity:
+            return
+        parser.error("informe o relatório sintético para a comparação dos processos ou use --practice-curves")
     source = args.report.read_bytes()
     data = json.loads(source).get("cognitive_processes", {})
     if data.get("evidence") != "simulacao_exclusiva":
