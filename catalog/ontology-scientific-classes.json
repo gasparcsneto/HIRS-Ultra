@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.173.0",
+  "ontology_release": "0.174.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4074,6 +4074,26 @@
     "hirs172-sequencia-gradual-documentada-e-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs172-tempos-estimados-dois-procedimentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs172-tipo-e-totalidade-da-meta-formulada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs173-compatibilidade-com-regra-depois-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs173-compatibilidade-com-regra-depois-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-apoio-que-preserva-escolha-e-resolucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-aspecto-fora-da-representacao-do-modelo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-conteudo-gerado-e-verificacao-humana-descritos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-contribuicao-humana-e-transformacao-digital": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-decisoes-reservadas-a-pessoa-em-fluxo-colaborativo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-escala-e-unidade-preservadas-em-representacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-ferramenta-de-busca-escolhida-pelo-tipo-de-fonte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-finalidade-de-ferramenta-de-coleta-identificada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-fronteira-do-impacto-ambiental-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-funcao-de-servico-digital-e-acao-possivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-hipotese-testada-por-uma-mudanca-controlada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-modo-de-entrada-adaptado-e-confirmado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-oportunidades-de-aprendizagem-cotejadas-por-finalidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-origem-ativa-ou-passiva-de-registro-digital": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-pista-nao-verbal-disponivel-por-canal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-prazo-de-retencao-e-finalidade-discriminados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-produtor-e-canal-de-distribuicao-identificados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-recusa-e-reversao-disponiveis-em-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-registro-de-recomendacoes-em-dois-perfis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

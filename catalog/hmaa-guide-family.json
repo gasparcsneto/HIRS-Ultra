@@ -17205,6 +17205,201 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "distinguir_produtor_e_canal_em_aviso",
+      "title": "Distinguir quem produziu e quem distribuiu um aviso",
+      "instruction": "Distinguir o responsável indicado em um aviso fictício, o canal que republica o aviso e a parte do conteúdo atribuída a cada papel. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro separado da autoria ou órgão informado e da via pela qual uma informação fictícia se tornou disponível.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-informacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Identificar papéis anunciados não confirma autoria e não substitui a verificação da fonte.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs174-produtor-e-canal-de-distribuicao-identificados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir quem produziu e quem distribuiu um aviso». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um quadro de avisos fictício reproduz um texto assinado por «Equipe da biblioteca». Qual origem está indicada?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que função o quadro cumpre e qual parte do conteúdo depende de consultar a fonte?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação permanece ausente para conferir a origem?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "situar_origem_de_campos_em_registro_ficticio",
+      "title": "Situar a origem de campos em um registro fictício",
+      "instruction": "Num exemplo com uma mensagem voluntária e uma marca automática de horário sintetizada, anotar a origem de cada campo e os casos sem informação suficiente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Classificação de quais informações foram inseridas voluntariamente e quais apareceram como consequência do uso descrito.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-comunicacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "O cenário descreve uma hipótese operacional de origem. Registro automático e reutilização autorizada exigem evidências distintas.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs174-origem-ativa-ou-passiva-de-registro-digital",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-identidade-digital",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Situar a origem de campos em um registro fictício». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num registro inventado, o campo «nota» foi preenchido pela pessoa e o sistema acrescentou um horário. Que distinção pode fazer?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual origem você atribuiria a um campo cuja documentação não informa como foi criado?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que explicação faria falta para decidir sobre a reutilização do registro?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_unidades_em_duas_representacoes",
+      "title": "Cotejar unidades em duas representações",
+      "instruction": "Comparar uma tabela de medidas sintetizadas com uma descrição textual original e anotar o que preserva unidade, quantidade e referente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro das unidades, categorias e valores mantidos ou alterados entre duas representações do mesmo conjunto fictício.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-criacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "As condições de contexto e o significado percebido precisam ser descritos. Equivalência de medida psicométrica não decorre da comparação.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs174-escala-e-unidade-preservadas-em-representacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-integracao-conteudo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar unidades em duas representações». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma tabela fictícia informa «Mesa A: 80 cm» e «Mesa B: 1 m». Que unidade cabe a cada valor?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Um resumo apresenta «A 80, B 1». Que informação precisa recuperar antes de comparar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Como apresentaria a informação com o referente e a unidade ainda disponíveis?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "examinar_recusa_e_reversao_em_aviso",
+      "title": "Examinar recusa e reversão em um aviso fictício",
+      "instruction": "Comparar duas descrições fictícias de inscrição em avisos e apontar como recusar ou reverter cada escolha, aceitando informação insuficiente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Inventário dos controles que permitem adiar, recusar ou reverter uma escolha diante de uma apresentação digital que favorece uma opção.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-seguranca-bem-estar",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Encontrar um controle não mede bem-estar nem demonstra manipulação ou seu efeito. Qualquer investigação causal exigiria desenho apropriado.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs174-recusa-e-reversao-disponiveis-em-proposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-bem-estar-digital",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Examinar recusa e reversão em um aviso fictício». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um aviso fictício oferece receber lembretes. Em uma versão aparece «Mais tarde» e na outra há apenas «Ativar». Que condições estão visíveis?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual opção permite adiar e em qual versão a reversão ainda precisaria ser verificada?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação não está nas duas descrições?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "comparar_acesso_por_teclado_e_toque",
+      "title": "Comparar acesso por teclado e toque em um cenário",
+      "instruction": "Em um formulário fictício, comparar ações possíveis por teclado e toque e indicar que mudança permitiria concluir a mesma seleção na condição descrita. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da modalidade de entrada de um exemplo, da necessidade a que ela responde e da confirmação disponível sobre acesso.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-problemas",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Proposta de configuração, disponibilidade para a pessoa e acessibilidade verificada exigem registros próprios.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs174-modo-de-entrada-adaptado-e-confirmado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-necessidades-respostas-digitais",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Comparar acesso por teclado e toque em um cenário». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em um exemplo fictício, um comando de toque seleciona um cartão, mas o teclado não alcança a mesma opção descrita. Que diferença está explícita?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual condição e qual teste ajudariam a verificar a mesma seleção por teclado?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que resultado continua indeterminado sem executar o teste?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

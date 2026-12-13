@@ -1119,3 +1119,21 @@ regra anterior também pode decorrer de erro aritmético, leitura ou outra
 estratégia. A ordem fixa, o pequeno número de oportunidades e a ausência
 de linha de base adequada impedem atribuir um efeito causal à troca.
 Registros anteriores podem ter o campo indisponível.
+
+### Atlas 0.174.0. Situações de aprendizagem digital
+
+Vinte indicadores autorais ligados a 18 grupos existentes descrevem
+campos observáveis em situações fictícias de aprendizagem digital. A
+folha guarda os identificadores dos resultados de aprendizagem do
+Anexo 2 do DigComp 3.0 que motivaram cada proposta. Os recortes
+LO4.3.18, LO5.2.12 e LO5.4.13 consideram a errata sobre escolhas
+induzidas, assistência digital e resolução de problemas, respectivamente.
+[Folha de curadoria](../catalog/sources/hio-observaveis-de-aprendizagem-digital-digcomp30.tsv) · [DigComp 3.0, Anexo 2, CC BY 4.0](https://doi.org/10.2760/0001149) · [Errata do JRC](https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30-resources/digcomp-30-errata_en)
+
+Cinco roteiros usam material original em português brasileiro para
+examinar atribuição de origem, produção automática de campos,
+representação de unidades, acessibilidade de entrada e controles de
+recusa. Cada roteiro registra somente as escolhas voluntárias que o
+participante autoriza. As propostas descrevem desempenho ou raciocínio
+em um exemplo e deixam em aberto a transferência para outros contextos.
+A adaptação dos termos é de responsabilidade do HIRS Ultra.

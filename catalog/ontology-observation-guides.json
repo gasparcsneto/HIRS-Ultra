@@ -1,6 +1,6 @@
 {
-  "version": "1.79.0",
-  "ontology_release": "0.173.0",
+  "version": "1.80.0",
+  "ontology_release": "0.174.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8857,6 +8857,126 @@
       "context": "Protocolo autoral de regra variável, com paridade e múltiplo de três. A ordem dos estímulos permanece fixa.",
       "window": "Somente nas trocas de regra da execução registrada. Tentativas iniciais, regras repetidas e omissões têm tratamento próprio.",
       "limitation": "Compatibilidade exclusiva com uma regra não identifica o processo usado pela pessoa. Respostas esperadas coincidentes não discriminam as regras. Omissão, interrupção e recusa não recebem imputação, e campos que compartilham origem podem depender entre si."
+    },
+    "hirs174-ferramenta-de-busca-escolhida-pelo-tipo-de-fonte": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Dois acervos locais fictícios com escopos diferentes. Referente curricular DigComp 3.0, Anexo 2, LO1.1.10.",
+      "window": "Antes de formular qualquer consulta.",
+      "limitation": "Escolha de acervo, formulação de consulta e qualidade de resultados são registros distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-produtor-e-canal-de-distribuicao-identificados": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Ficha inventada, sem conteúdo de redes reais. Referente curricular DigComp 3.0, Anexo 2, LO1.2.02.",
+      "window": "Na leitura da ficha, antes da avaliação do conteúdo.",
+      "limitation": "Identificar papéis anunciados não confirma autoria e não substitui a verificação da fonte. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-registro-de-recomendacoes-em-dois-perfis": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Cartões originais sobre recomendações, sem rastreamento ou conta pessoal. Referente curricular DigComp 3.0, Anexo 2, LO1.2.06.",
+      "window": "Após apresentar as duas listas.",
+      "limitation": "O contraste mostra o alcance da seleção no cenário. Origem, motivo e impacto do filtro dependem de dados adicionais. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-finalidade-de-ferramenta-de-coleta-identificada": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Sem coleta efetiva, identificadores ou serviços externos. Referente curricular DigComp 3.0, Anexo 2, LO1.3.11.",
+      "window": "No momento de escolher a ferramenta para o exemplo.",
+      "limitation": "Função conhecida e adequação em uso exigem verificações distintas. A escolha não mede competência global. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-funcao-de-servico-digital-e-acao-possivel": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Exemplos originais sem contato com órgãos reais ou envio de dados. Referente curricular DigComp 3.0, Anexo 2, LO2.3.06.",
+      "window": "Após ler cada página inventada, antes de efetuar qualquer ação.",
+      "limitation": "Ação informada no cenário difere de acesso efetivo, cumprimento de regra e participação real. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-decisoes-reservadas-a-pessoa-em-fluxo-colaborativo": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Colaboração fictícia com saídas preparadas e nenhum envio a IA. Referente curricular DigComp 3.0, Anexo 2, LO2.4.08.",
+      "window": "Do rascunho inicial à decisão final no exemplo.",
+      "limitation": "Atribuição de papéis descrita não confirma confiabilidade, eficácia ou qualidade de colaboração real. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-pista-nao-verbal-disponivel-por-canal": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Situação fictícia em duas modalidades, sem registro de imagem, voz ou conversa real. Referente curricular DigComp 3.0, Anexo 2, LO2.5.02.",
+      "window": "Depois de apresentar os dois formatos.",
+      "limitation": "Presença de pista e inferência de intenção são informações distintas. Uma pista ausente pode impedir a interpretação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-origem-ativa-ou-passiva-de-registro-digital": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Artefato fictício sem serviços, eventos ou dados de contas reais. Referente curricular DigComp 3.0, Anexo 2, LO2.6.13.",
+      "window": "Na inspeção da origem descrita em cada campo.",
+      "limitation": "O cenário descreve uma hipótese operacional de origem. Registro automático e reutilização autorizada exigem evidências distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-conteudo-gerado-e-verificacao-humana-descritos": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Texto autoral com sugestão fictícia, sem consulta a serviço externo. Referente curricular DigComp 3.0, Anexo 2, LO3.1.06.",
+      "window": "Na preparação do aviso, antes da eventual divulgação.",
+      "limitation": "Verificação declarada, fidelidade do conteúdo e responsabilidade pela decisão têm evidências distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-escala-e-unidade-preservadas-em-representacao": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Amostra fictícia de informação numérica sem dados pessoais. Referente curricular DigComp 3.0, Anexo 2, LO3.2.13.",
+      "window": "Na revisão entre as duas representações.",
+      "limitation": "As condições de contexto e o significado percebido precisam ser descritos. Equivalência de medida psicométrica não decorre da comparação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Exemplos textuais definidos, sem classificação jurídica de material real ou suposição sobre jurisdição. Referente curricular DigComp 3.0, Anexo 2, LO3.3.11.",
+      "window": "Na leitura da ficha de atribuição.",
+      "limitation": "O registro avalia a leitura das indicações fornecidas, sem determinar direitos aplicáveis ou autorizações. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-aspecto-fora-da-representacao-do-modelo": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Cenário neutro de estimativa de ocupação de prateleiras, sem automatizar decisões reais. Referente curricular DigComp 3.0, Anexo 2, LO3.4.11.",
+      "window": "Após apresentar regra e situação, antes de extrapolar.",
+      "limitation": "Identificar uma omissão ajuda a interpretar alcance do modelo. Isso não comprova viés, estima erro ou valida uma previsão. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-prazo-de-retencao-e-finalidade-discriminados": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Texto fictício, sem usar formulários ou dados reais. Referente curricular DigComp 3.0, Anexo 2, LO4.2.14.",
+      "window": "Antes de qualquer decisão voluntária de compartilhar.",
+      "limitation": "A leitura do aviso descreve declarações do cenário. Não demonstra que a política é seguida ou juridicamente adequada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-recusa-e-reversao-disponiveis-em-proposta": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Protótipos estáticos e fictícios, com descrição transparente e sem inscrição real. Referente curricular DigComp 3.0, Anexo 2, LO4.3.18.",
+      "window": "Antes da seleção proposta e ao revisar a reversão.",
+      "limitation": "Encontrar um controle não mede bem-estar nem demonstra manipulação ou seu efeito. Qualquer investigação causal exigiria desenho apropriado. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-fronteira-do-impacto-ambiental-declarada": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Fichas autorais sem estimativas de emissões ou comparações de empresas reais. Referente curricular DigComp 3.0, Anexo 2, LO4.4.09.",
+      "window": "Na revisão de fonte e limites da comparação.",
+      "limitation": "Um inventário de etapas não estima emissão, consumo ou impacto sem medida e fronteira comparáveis. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-hipotese-testada-por-uma-mudanca-controlada": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Caso neutro de visualização de arquivo fictício, sem atuar em sistemas reais. Referente curricular DigComp 3.0, Anexo 2, LO5.1.09.",
+      "window": "Depois das duas condições descritas, com ordem conhecida.",
+      "limitation": "Uma comparação ilustrativa não prova a causa da falha nem demonstra solução estável. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-modo-de-entrada-adaptado-e-confirmado": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Cenário original de acessibilidade, sem associar necessidade a diagnóstico ou condição real. Referente curricular DigComp 3.0, Anexo 2, LO5.2.12.",
+      "window": "Durante a comparação funcional das opções de entrada.",
+      "limitation": "Proposta de configuração, disponibilidade para a pessoa e acessibilidade verificada exigem registros próprios. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-contribuicao-humana-e-transformacao-digital": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Criação fictícia sem ferramentas ou serviços externos. Referente curricular DigComp 3.0, Anexo 2, LO5.3.06.",
+      "window": "Depois de apresentar o rascunho e o procedimento.",
+      "limitation": "Essa decomposição descreve papéis na tarefa. Não estima criatividade nem valor da contribuição individual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-apoio-que-preserva-escolha-e-resolucao": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Cenário de ensino fictício, sem avaliação, tutoria real ou dados de terceiros. Referente curricular DigComp 3.0, Anexo 2, LO5.4.13.",
+      "window": "Na revisão do roteiro, separando proposta de sessão realizada.",
+      "limitation": "Oferecer ajuda não demonstra autonomia, confiança ou capacidade adquirida. A conclusão sobre aprendizagem dependeria de acompanhamento apropriado. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs174-oportunidades-de-aprendizagem-cotejadas-por-finalidade": {
+      "method": "Análise voluntária e descritiva de material original, com possibilidade de registrar informação insuficiente.",
+      "context": "Catálogo fictício de aprendizagem, sem cadastro ou serviço externo. Referente curricular DigComp 3.0, Anexo 2, LO5.4.14.",
+      "window": "Na escolha preliminar, antes de iniciar uma atividade.",
+      "limitation": "Disponibilidade declarada, adequação e aprendizagem efetiva precisam de observações separadas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

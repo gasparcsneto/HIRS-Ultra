@@ -2914,6 +2914,40 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(classes.overrides(sheet)[target], (1, "agrupamento"))
         self.assertTrue(all(active[indicator]["kind"] == "indicador" for indicator in fields.values()))
 
+    def test_digcomp_learning_outcomes_add_distinct_observables_to_existing_groups(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-digcomp30-learning-outcome-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-de-aprendizagem-digital-digcomp30.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        previous, _, previous_links = current_graph(base)
+        active, _, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in previous}, previous)
+        codes = {}
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                codes[row["id"]] = row["source_label"]
+        self.assertEqual(len(codes), 20)
+        self.assertEqual(len(set(codes.values())), 20)
+        self.assertTrue({"LO4.3.18", "LO5.2.12", "LO5.4.13"} <= set(codes.values()))
+        targets = {}
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for edge in batch["relations"]:
+            indicator, target = edge["from"]["id"], edge["to"]["id"]
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(edge["source_ids"], ["jrc-digcomp30-2025"])
+            self.assertEqual(active[indicator]["status"], "candidato")
+            self.assertIn(codes[indicator], guides[indicator]["context"])
+            self.assertTrue(previous_links[target])
+            targets.setdefault(target, set()).add(indicator)
+        self.assertEqual(len(targets), 18)
+        self.assertEqual(set(active) - set(previous), set(codes))
+        for target, indicators in targets.items():
+            self.assertEqual(set(links[target]) - set(previous_links[target]), indicators)
+            self.assertEqual({key: links[target][key] for key in previous_links[target]}, previous_links[target])
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")

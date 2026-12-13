@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 600)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 536)
+        self.assertEqual(len({row["id"] for row in protocols}), 605)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 541)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 268, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 273, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -280,6 +280,11 @@ class CatalogTest(unittest.TestCase):
             "hirs172-atividade-prevista-com-dois-objetivos",
             "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
             "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+            "hirs174-produtor-e-canal-de-distribuicao-identificados",
+            "hirs174-origem-ativa-ou-passiva-de-registro-digital",
+            "hirs174-escala-e-unidade-preservadas-em-representacao",
+            "hirs174-recusa-e-reversao-disponiveis-em-proposta",
+            "hirs174-modo-de-entrada-adaptado-e-confirmado",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
