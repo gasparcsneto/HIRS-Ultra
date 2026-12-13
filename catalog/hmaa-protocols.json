@@ -17414,7 +17414,7 @@
       "instruction": "Observe formas mostradas uma a uma. Depois, compare a fileira com a ordem em que elas apareceram. Responda se as formas e a ordem foram mantidas. Você pode pausar.",
       "protocol": {
         "purpose": "Observar julgamentos sobre sequências curtas e longas, com repetições, troca de vizinhas ou substituição de uma forma.",
-        "completion": "Guardar respostas, omissões, condições, confiança facultativa, interrupções e marcas de software em 24 tentativas.",
+        "completion": "Guardar respostas, omissões, condições, confiança facultativa, interrupções e marcas de software em 12 tentativas.",
         "limitation": "As condições também diferem no tempo total de apresentação. Visão, teclado ou toque e navegador podem afetar o resultado. A atividade não mede capacidade de memória isolada nem constitui teste validado.",
         "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas da tarefa original de ordenação de formas. Posso pausar ou encerrar.",
         "atlas_node": "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes",

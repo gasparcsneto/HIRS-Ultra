@@ -2875,5 +2875,5 @@ test('comparação de formas só abre resposta após a sequência e retoma o reg
   expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(1400)
   await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
   await page.reload()
-  await expect(task.getByText(/1 de 24 tentativas/)).toBeVisible()
+  await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
 })

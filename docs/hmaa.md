@@ -1184,7 +1184,7 @@ condições escolhidas.
 
 A atividade original alterna ordens de três e cinco formas. Cada extensão
 é cruzada com repetição exata, troca de posições vizinhas e substituição de
-uma forma. As seis condições têm quatro tentativas cada. O servidor
+uma forma. As seis condições têm duas tentativas cada. O servidor
 recalcula a chave a partir dos estímulos publicados. O histórico mantém
 erros, omissões, confiança facultativa, condição e marcas do navegador.
 A extensão da sequência e seu tempo total de exposição covariam. O registro

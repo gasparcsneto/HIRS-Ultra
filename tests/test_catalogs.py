@@ -1064,7 +1064,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotEqual(positions[0], positions[1])
             elif name == "conferir_ordem_de_formas":
                 self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (500, 400))
-                self.assertEqual(len({tuple(row["preview"]) for row in trials}), 24)
+                self.assertEqual(len({tuple(row["preview"]) for row in trials}), 12)
                 self.assertEqual(len(fixture["labels"]), 6)
                 groups, position_sums = Counter(), Counter()
                 for position, row in enumerate(trials, 1):
@@ -1085,8 +1085,8 @@ class CatalogTest(unittest.TestCase):
                         self.assertEqual(positions[1] - positions[0], 1)
                     groups[condition] += 1
                     position_sums[condition] += position
-                self.assertEqual(groups, dict.fromkeys(range(6), 4))
-                self.assertEqual(position_sums, dict.fromkeys(range(6), 50))
+                self.assertEqual(groups, dict.fromkeys(range(6), 2))
+                self.assertEqual(position_sums, dict.fromkeys(range(6), 13))
             elif name == "prever_simbolos_em_tres_trechos":
                 self.assertEqual([row["condition"] for row in trials], [0]*8 + [1]*8 + [2]*8)
                 for block, count in enumerate((6, 2, 6)):

@@ -3101,6 +3101,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         );
         let deferred = kind == "classificacao_com_acao_adiada";
         let length_comparison = kind == "comparacao_segmentos_em_contexto";
+        let shape_order = kind == "conferir_ordem_de_formas";
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
             .unwrap()
@@ -3203,7 +3204,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             })
             .collect();
         let mut save = json!({"revision":2,"action":"salvar_experimento","context":"estudo",
-            "accepted":false,"observation":{"device":"celular","duration_ms":if deferred { 80000 } else { 30000 },
+            "accepted":false,"observation":{"device":"celular","duration_ms":if shape_order { 120000 } else if deferred { 80000 } else { 30000 },
             "interruptions":0,"block":{"kind":kind,"trials":trials}}});
         if deferred {
             save["observation"]["interruptions"] = json!(2);
@@ -3211,6 +3212,14 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 {"reason":"manual","elapsed_ms":100},
                 {"reason":"pagina_oculta","elapsed_ms":28750}
             ]);
+        }
+        if shape_order {
+            save["observation"]["interruptions"] = json!(12);
+            save["observation"]["interruption_events"] = json!(
+                (100000..100012)
+                    .map(|elapsed_ms| json!({"reason":"pagina_oculta","elapsed_ms":elapsed_ms}))
+                    .collect::<Vec<_>>()
+            );
         }
         assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
         save["accepted"] = json!(true);
@@ -3355,16 +3364,16 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(summary["conditions"][1]["counts"]["trials"], 8);
             assert_eq!(summary["conditions"][2]["counts"]["trials"], 8);
         }
-        if kind == "conferir_ordem_de_formas" {
-            assert_eq!(summary["trials"], 24);
-            assert_eq!(summary["exact"], 23);
+        if shape_order {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["exact"], 11);
             let conditions = summary["conditions"].as_array().unwrap();
             assert_eq!(conditions.len(), 6);
             assert_eq!(conditions[0]["counts"]["omissions"], 1);
             assert!(
                 conditions
                     .iter()
-                    .all(|group| group["counts"]["trials"] == 4)
+                    .all(|group| group["counts"]["trials"] == 2)
             );
             assert_eq!(
                 entry["experiment"]["draft"]["block"]["trials"][0]["preview_ms"],
