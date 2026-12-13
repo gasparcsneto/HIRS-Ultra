@@ -256,7 +256,10 @@ static FOUNDATION_JSON: LazyLock<Bytes> = LazyLock::new(|| {
 });
 
 async fn foundation() -> impl IntoResponse {
-    ([(header::CONTENT_TYPE, "application/json")], FOUNDATION_JSON.clone())
+    (
+        [(header::CONTENT_TYPE, "application/json")],
+        FOUNDATION_JSON.clone(),
+    )
 }
 
 async fn notebook(State(db): State<Database>) -> Result<Json<personal::Notebook>, ApiError> {
