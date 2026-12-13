@@ -808,9 +808,15 @@ As duas leituras da mesma frase compartilham ocasião e ordem.
 
 O lote também explicita fichas candidatas sobre ação observada,
 região apontada a partir do olhar desenhado, imitação declarada e
-correspondência de movimentos sem instrução de cópia. Essas quatro
-fichas ainda dependem de materiais e desenhos próprios para receber
-atividades. A resposta a um desenho requer distinção da medição
-ocular, e um relato de imitação exige distinção do registro direto
+correspondência de movimentos sem instrução de cópia. Os desenhos
+para ação observada, imitação e correspondência ainda estão em
+curadoria. Um relato de imitação exige distinção do registro direto
 de movimentos. [Comunicação não facial](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217) ·
 [Percepção de ações](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/action-perception#behavior_224)
+
+O experimento original de pistas de direção registra escolhas manuais
+em oito tentativas com olhos esquemáticos ou setas. Cada formato tem
+duas ocorrências de cada lado. O relatório preserva resposta, confiança
+facultativa, omissão e duração no navegador por formato. As formas
+visuais e a ordem fixa limitam a comparação. Medir a trajetória ocular
+ou o tempo físico exigiria equipamento e calibração próprios.

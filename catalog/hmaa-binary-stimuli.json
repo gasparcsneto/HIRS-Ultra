@@ -4469,5 +4469,91 @@
         }
       }
     ]
+  },
+  "direcao_olhar_esquematico": {
+    "indicator": "hirs118-regiao-indicada-por-olhar-esquematico",
+    "labels": [
+      "Olhar esquemático",
+      "Marcador direcional"
+    ],
+    "prompt": "Qual lado da tela a pista indica?",
+    "yes": "À direita",
+    "no": "À esquerda",
+    "limit_ms": 12000,
+    "legend": "Escolha o lado indicado na sua tela. A pista pode aparecer como dois olhos desenhados ou como uma seta. A tarefa guarda escolhas e tempos do navegador.",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": false
+        }
+      }
+    ]
   }
 }

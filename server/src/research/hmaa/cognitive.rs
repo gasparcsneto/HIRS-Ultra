@@ -48,12 +48,19 @@ struct BinaryStimulus {
     prospective_case: Option<ProspectiveCase>,
     length_case: Option<LengthCase>,
     conditional_case: Option<ConditionalCase>,
+    directional_cue: Option<DirectionalCue>,
 }
 
 #[derive(Deserialize)]
 struct ConditionalCase {
     antecedent: bool,
     consequent: bool,
+}
+
+#[derive(Deserialize)]
+struct DirectionalCue {
+    right: bool,
+    symbolic: bool,
 }
 
 #[derive(Clone, Copy, Deserialize, PartialEq)]
@@ -320,6 +327,11 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::DirecaoOlharEsquematico {
+            let cue = self.directional_cue.as_ref()?;
+            return (self.condition == usize::from(cue.symbolic) && self.expected == cue.right)
+                .then_some(cue.right);
+        }
         if kind == Kind::ContraexemploCondicional {
             let case = self.conditional_case.as_ref()?;
             let condition = 2 * usize::from(case.antecedent) + usize::from(case.consequent);
@@ -494,6 +506,7 @@ pub enum Kind {
     PrevisaoComRetorno,
     ConfiancaLogica,
     ContraexemploCondicional,
+    DirecaoOlharEsquematico,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -788,6 +801,7 @@ pub enum Block {
     PrevisaoComRetorno { trials: Vec<Detection> },
     ConfiancaLogica { trials: Vec<Detection> },
     ContraexemploCondicional { trials: Vec<Detection> },
+    DirecaoOlharEsquematico { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1065,6 +1079,7 @@ impl Block {
             Self::PrevisaoComRetorno { trials } => (trials, Kind::PrevisaoComRetorno),
             Self::ConfiancaLogica { trials } => (trials, Kind::ConfiancaLogica),
             Self::ContraexemploCondicional { trials } => (trials, Kind::ContraexemploCondicional),
+            Self::DirecaoOlharEsquematico { trials } => (trials, Kind::DirecaoOlharEsquematico),
 
             _ => return None,
         };
@@ -1481,7 +1496,8 @@ impl Submission {
             | Block::ConflitoSimbolico { .. }
             | Block::PrevisaoComRetorno { .. }
             | Block::ConfiancaLogica { .. }
-            | Block::ContraexemploCondicional { .. } => {
+            | Block::ContraexemploCondicional { .. }
+            | Block::DirecaoOlharEsquematico { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

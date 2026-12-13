@@ -3038,6 +3038,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
         ("fleming-calibracao", "confianca_logica"),
         ("wason-condicional", "contraexemplo_condicional"),
+        ("rdoc-processos-sociais", "direcao_olhar_esquematico"),
         ("chc21-gv", "reconhecimento_arranjos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
@@ -3196,6 +3197,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "rastreamento_espacial"
                 | "proporcoes_cartoes"
                 | "contraexemplo_condicional"
+                | "direcao_olhar_esquematico"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3392,6 +3394,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert!(conditions.iter().all(|row| row["counts"]["trials"] == 2));
             assert_eq!(conditions[0]["counts"]["omissions"], 1);
             assert_eq!(conditions[2]["counts"]["errors"], 1);
+        }
+        if kind == "direcao_olhar_esquematico" {
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 2);
+            assert_eq!(conditions[0]["counts"]["trials"], 4);
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert_eq!(conditions[1]["counts"]["correct"], 4);
         }
         if kind == "reconhecimento_arranjos" {
             let conditions = &summary["conditions"];

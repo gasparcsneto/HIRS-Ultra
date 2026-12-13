@@ -59,14 +59,25 @@ type ProspectiveAction = { at_ms: number; input: Input }
 type ProspectiveWindow = { end: 'completa' | 'pulada' | 'interrompida'; ended_ms: number; action: ProspectiveAction | null }
 type ProspectiveCounts = { complete_marked: number; complete_unmarked: number; partial_marked: number
   skipped: number; interrupted: number; full_classification_omissions: number }
+type DirectionalCue = { right: boolean; symbolic: boolean }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
-    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase; length_case?: LengthCase }[]
+    trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
+    length_case?: LengthCase; directional_cue?: DirectionalCue }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
+
+function DirectionalCueBoard({ cue }: { cue: DirectionalCue }) {
+  return <div role="img" aria-label="Pista visual de direção" className="cognitive-directional-cue"
+    data-side={cue.right ? 'direita' : 'esquerda'} data-cue={cue.symbolic ? 'marcador' : 'olhar'}>
+    {cue.symbolic
+      ? <span aria-hidden="true" className="direction-marker">{cue.right ? '→' : '←'}</span>
+      : <><span aria-hidden="true" className="direction-eye" /><span aria-hidden="true" className="direction-eye" /></>}
+  </div>
+}
 
 const serialRecallKind = 'evocacao_interferencia_verbal'
 const spatialOrderKind = 'reordenacao_espacial'
@@ -762,7 +773,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36">
               <path d={cardPaths[card.symbol]} fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
-          </div> : length ? <LengthBoard problem={length} /> : information ? <div>
+          </div> : fixed.directional_cue ? screen.ready && <DirectionalCueBoard cue={fixed.directional_cue} />
+            : length ? <LengthBoard problem={length} /> : information ? <div>
             <p>{information.visitor} procura {information.material} e leu o aviso inicial.</p>
             <p>Aviso inicial · {information.previous_place}</p>
             <p>Aviso atualizado · {information.updated_place}. Este é o local atual.</p>

@@ -11697,6 +11697,36 @@
           ]
         }
       }
+    },
+    {
+      "id": "direcao_olhar_esquematico",
+      "title": "Indicar o lado sugerido por uma pista visual",
+      "instruction": "Observe cada pista e indique o lado na sua tela. Você pode pausar e retomar. Se o estímulo ficar ilegível, a ausência de resposta pode ser registrada ao fim da tentativa.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "level": 3,
+      "minutes": 6,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "needs_observation": true,
+      "scope": "rdoc-processos-sociais",
+      "protocol": {
+        "purpose": "Registrar o lado selecionado diante de um olhar esquemático ou de uma seta e descrever as respostas por formato.",
+        "completion": "Concluir o bloco original de oito tentativas, preservando respostas, omissões, confiança facultativa e interrupções.",
+        "limitation": "O desenho e a seta têm formas diferentes e seguem uma ordem fixa. A resposta manual descreve o lado escolhido. Medir a trajetória ocular ou o tempo físico exige instrumentação própria.",
+        "consent": "Autorizo guardar neste laboratório cifrado minhas escolhas, omissões e tempos do navegador em pistas visuais de direção. Posso pausar ou excluir o registro.",
+        "atlas_node": "hirs118-regiao-indicada-por-olhar-esquematico",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "reason": "Pistas esquemáticas autorais com lateralidade definida nos estímulos. Referente candidato do RDoC e registro descritivo por formato.",
+          "experiment": "direcao_olhar_esquematico",
+          "steps": []
+        }
+      }
     }
   ]
 }
