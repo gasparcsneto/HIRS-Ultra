@@ -1,6 +1,6 @@
 {
-  "version": "1.84.0",
-  "ontology_release": "0.178.0",
+  "version": "1.85.0",
+  "ontology_release": "0.179.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9469,6 +9469,108 @@
       "context": "Exemplo textual original, sem gravação ou rótulos sobre pessoas reais.",
       "window": "Na apresentação conjunta da expressão e do contexto descritos.",
       "limitation": "Leitura de um sinal, intenção do emissor e emoção efetivamente experimentada são distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-evento-apresentado-por-condicao": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Demonstração com figuras ou sons próprios.",
+      "window": "Uma condição e uma apresentação descritas.",
+      "limitation": "O registro documenta a execução declarada. A precisão física da apresentação exige instrumentação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-regra-comunicada-antes-de-responder": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Demonstração autorizada com instrução disponível.",
+      "window": "Preparação e tentativa na mesma versão do roteiro.",
+      "limitation": "Disponibilidade da instrução não estabelece que a pessoa a compreendeu ou a seguiu. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-acao-pedida-e-emitida-em-tentativa": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Tarefa original com tentativa identificável.",
+      "window": "Uma tentativa em condição declarada.",
+      "limitation": "Uma omissão com janela válida e um registro ausente representam situações diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-pista-pertinente-e-pista-concorrente": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Tarefa ilustrativa própria com duas pistas e regra conhecida.",
+      "window": "Uma oportunidade de resposta.",
+      "limitation": "Um registro isolado depende de leitura, percepção e regra e não estima eficiência de redes atencionais. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-registro-de-substituicao-de-entrada": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Demonstração de atualização com símbolos originais.",
+      "window": "Uma troca e uma resposta no roteiro.",
+      "limitation": "Uma única troca pode envolver recordação, leitura e estratégia. Não estima um fator executivo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-padrao-breve-relatado-apos-pausa": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Demonstração voluntária sob audição confortável, com descrição do dispositivo.",
+      "window": "Uma sequência e uma evocação breve.",
+      "limitation": "A observação depende de audibilidade, discriminação, repetição e acesso ao ambiente. Não estima audição ou memória geral. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-pista-de-animacidade-explicitada": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Cena original com movimento de formas.",
+      "window": "Uma cena e um julgamento.",
+      "limitation": "A descrição não verifica a natureza da figura, nem capacidade social geral. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-transformacao-criativa-de-arranjo-comum": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Organização de materiais ou atividade familiar sem dados de terceiros.",
+      "window": "Uma proposta examinada em seu contexto.",
+      "limitation": "O relato não estabelece originalidade para outras pessoas, qualidade da solução ou classificação do participante. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-criterio-tecnico-em-producao-criativa": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Prática especializada sem material de clientes, parceiros ou empregadores.",
+      "window": "Uma decisão de projeto.",
+      "limitation": "Descrever um critério e sua verificação não confirma proficiência ou reconhecimento profissional. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-sequencia-de-retomada-de-dificuldade": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Transcrição original curta ou descrição fictícia.",
+      "window": "Uma conversa e dois momentos ordenados.",
+      "limitation": "O padrão em um exemplo não estabelece frequência, motivo, sofrimento ou qualidade da relação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-permanencia-de-afeto-como-tema": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Exemplo ficcional leve e opcional.",
+      "window": "Uma sequência de trocas descritas.",
+      "limitation": "O registro se limita ao tema conversacional e não determina estado emocional dos interlocutores ou padrão clínico. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-intencao-favoravel-e-execucao-questionada": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Cenário inventado sem grupos demográficos reais.",
+      "window": "Uma avaliação de um mesmo alvo.",
+      "limitation": "Atribuições informam a descrição do cenário. Não verificam capacidades, intenção real ou afeto do avaliador. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-execucao-capaz-e-intencao-questionada": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Cenário inventado sem grupos demográficos reais.",
+      "window": "Uma avaliação de um mesmo alvo.",
+      "limitation": "O desenho não mede preconceito, inveja ou capacidade de pessoas reais. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-atribuicao-favoravel-depois-de-episodio-adverso": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Narrativa original de situação cotidiana fictícia.",
+      "window": "Dois pontos ordenados de um mesmo relato.",
+      "limitation": "O registro não prova melhora objetiva, durabilidade, resiliência ou benefício da adversidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-autoria-atribuida-e-efeito-percebido": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Ação própria cotidiana de baixo risco ou exemplo fictício.",
+      "window": "Uma ação e o efeito relatado próximo a ela.",
+      "limitation": "Associação relatada não estabelece causa nem generaliza agência para outros contextos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-estado-identificado-e-indicio-declarado": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Reflexão breve, com possibilidade de usar uma voz fictícia e omitir conteúdo sensível.",
+      "window": "Uma situação e o estado referido naquele momento.",
+      "limitation": "O indício relatado não verifica a exatidão do julgamento nem autoriza interpretação clínica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs179-indisponibilidade-de-atividade-valorizada": {
+      "method": "Registro descritivo voluntário do sinal, referente ou condição e da interpretação que a pessoa explicitou.",
+      "context": "Exemplo inventado de mudança de rotina ou acesso.",
+      "window": "Antes e depois de uma mudança identificada na narrativa.",
+      "limitation": "A indisponibilidade e a importância referida não pressupõem sofrimento, alteração clínica ou reação particular. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

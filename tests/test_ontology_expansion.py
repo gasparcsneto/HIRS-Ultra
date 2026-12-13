@@ -2943,6 +2943,16 @@ class OntologyExpansionTest(unittest.TestCase):
              "pekrun-controle-valor-2024", "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995"},
         )
 
+    def test_task_roles_and_situated_actions_replay_as_direct_observations(self):
+        self.assert_new_direct_observations(
+            "ontology-task-roles-and-situated-action-batch.json",
+            "hio-observaveis-de-papeis-tarefas-e-acoes.tsv", 17,
+            {"macro-03", "macro-10", "macro-15", "macro-16", "macro-19", "macro-26", "macro-28", "macro-33", "macro-47"},
+            {"fan-atencao-2002", "fiske-conteudo-estereotipos-2002", "kaufman-beghetto-2009", "mcadams-mclean-2013",
+             "mcgrew-chc-codebook-2014", "miyake-executivas-2000", "nimh-rdoc-definitions", "nimh-rdoc-matriz-2026",
+             "rose-corruminacao-2002", "turner-laird-cogpo-2012"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

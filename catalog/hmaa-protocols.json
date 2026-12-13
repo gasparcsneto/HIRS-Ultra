@@ -1,5 +1,5 @@
 {
-  "version": "1.93.0",
+  "version": "1.94.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -27436,6 +27436,231 @@
             {
               "id": "qualificar",
               "prompt": "Que parte da solução ou do resultado ainda está em aberto?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_evento_em_condicao_de_tarefa",
+      "title": "Descrever o evento apresentado em uma condição",
+      "instruction": "Anotar, em um protocolo autorizado, o evento apresentado, sua modalidade e a condição a que pertence. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogpo-paradigmas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificação do evento oferecido para observação em uma condição específica.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O registro documenta a execução declarada. A precisão física da apresentação exige instrumentação.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever o evento apresentado em uma condição». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs179-evento-apresentado-por-condicao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs179-evento-apresentado-por-condicao, revisão 1. Fonte turner-laird-cogpo-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual condição sintética você escolheu?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que evento foi oferecido e em qual modalidade?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação da apresentação ficou ausente?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_resposta_solicitada_e_registrada",
+      "title": "Separar a resposta pedida da resposta registrada",
+      "instruction": "Anotar classe de resposta pedida e classe de resposta observada, com omissão ou registro indisponível se pertinente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogpo-paradigmas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Dois campos de uma condição para a classe de ação solicitada e o evento de resposta efetivamente disponível.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma omissão com janela válida e um registro ausente representam situações diferentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar a resposta pedida da resposta registrada». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs179-acao-pedida-e-emitida-em-tentativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs179-acao-pedida-e-emitida-em-tentativa, revisão 1. Fonte turner-laird-cogpo-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a tentativa e a condição?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual ação era solicitada? Qual foi de fato registrada?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve omissão com janela conhecida ou falta de registro?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_pista_de_movimento_atribuido",
+      "title": "Descrever uma pista de animacidade em cena fictícia",
+      "instruction": "Com uma figura fictícia em movimento, registrar se houve atribuição de animacidade, que pista foi indicada e se a pessoa permaneceu incerta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc23-percepcao-social",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Atribuição de animacidade acompanhada da característica visível que motivou o julgamento.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "A descrição não verifica a natureza da figura, nem capacidade social geral.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma pista de animacidade em cena fictícia». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs179-pista-de-animacidade-explicitada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs179-pista-de-animacidade-explicitada, revisão 1. Fonte nimh-rdoc-matriz-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Descreva uma cena simples inventada com figuras em movimento.",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você atribuiria animacidade a alguma figura? Qual pista usou?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A pista admite uma explicação sem animacidade ou permanece ambígua?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_mudanca_em_arranjo_cotidiano",
+      "title": "Registrar uma mudança em um arranjo cotidiano",
+      "instruction": "Escolher um arranjo cotidiano fictício ou próprio, registrar a mudança e em que sentido ela difere da solução usual naquele contexto. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "criatividade-quatro-c",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Mudança proposta para um problema ordinário descrita em relação ao arranjo inicial e à finalidade prática.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O relato não estabelece originalidade para outras pessoas, qualidade da solução ou classificação do participante.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar uma mudança em um arranjo cotidiano». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs179-transformacao-criativa-de-arranjo-comum",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs179-transformacao-criativa-de-arranjo-comum, revisão 1. Fonte kaufman-beghetto-2009. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual arranjo comum estava colocado no exemplo?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que mudança foi proposta e para que serviria?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que ela difere do arranjo anterior? O que permanece incerto?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_autoria_e_efeito_em_relato",
+      "title": "Separar autoria e efeito em uma ação descrita",
+      "instruction": "Num exemplo voluntário e simples, anotar que ação a pessoa diz ter iniciado, que efeito percebeu e que alternativa para o efeito considera possível. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc-processos-sociais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrição situada da ação que a pessoa indica ter iniciado e do efeito que associa à ação.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Associação relatada não estabelece causa nem generaliza agência para outros contextos.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar autoria e efeito em uma ação descrita». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs179-autoria-atribuida-e-efeito-percebido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs179-autoria-atribuida-e-efeito-percebido, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Escolha uma ação simples descrita ou inventada.",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte você atribui à ação própria e que mudança foi percebida?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra explicação para a mudança permanece possível?",
               "observable": "Informação adicional ou limitação"
             }
           ]

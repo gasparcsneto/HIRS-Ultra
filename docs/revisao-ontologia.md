@@ -1197,6 +1197,26 @@ registros de sono tratam duração estimada, experiência percebida ao
 despertar e marcos narrados em campos distintos.
 [Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-sinais-sociais-e-metacognicao.tsv)
 
+### Atlas 0.179.0. Condições de tarefa e ações situadas
+
+A revisão acrescenta 17 primeiros indicadores diretos em nove
+macrodomínios. Os campos inspirados em CogPO distinguem evento
+apresentado, regra comunicada e ação emitida, incluindo omissão e
+registro indisponível. Pistas concorrentes, atualização de informação e
+ordem sonora ficam vinculadas às condições do exemplo. Os registros de
+criatividade situam a proposta em uma finalidade cotidiana ou em um
+critério de prática especializada. As vinhetas interpessoais registram
+atribuições e a ordem dos temas. Relatos de autoria, significado ou
+perda preservam o contexto declarado e admitem informação insuficiente.
+
+Cinco roteiros originais usam a família guiada existente e têm
+consentimentos próprios. Os observáveis pertencem ao cenário, à tentativa
+ou ao relato. A pista de animacidade foi vinculada à versão específica
+da matriz RDoC. O alerta de possível sobreposição com a entrada anterior
+continua em revisão e as duas fontes não contam como confirmações
+independentes. Os materiais resultantes são descritivos.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-papeis-tarefas-e-acoes.tsv)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

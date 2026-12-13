@@ -18375,6 +18375,201 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "descrever_evento_em_condicao_de_tarefa",
+      "title": "Descrever o evento apresentado em uma condição",
+      "instruction": "Anotar, em um protocolo autorizado, o evento apresentado, sua modalidade e a condição a que pertence. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Identificação do evento oferecido para observação em uma condição específica.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "cogpo-paradigmas",
+      "method": "observacao",
+      "source": "turner-laird-cogpo-2012",
+      "limitation": "O registro documenta a execução declarada. A precisão física da apresentação exige instrumentação.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs179-evento-apresentado-por-condicao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogpo-paradigmas-estimulo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever o evento apresentado em uma condição». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual condição sintética você escolheu?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que evento foi oferecido e em qual modalidade?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação da apresentação ficou ausente?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "separar_resposta_solicitada_e_registrada",
+      "title": "Separar a resposta pedida da resposta registrada",
+      "instruction": "Anotar classe de resposta pedida e classe de resposta observada, com omissão ou registro indisponível se pertinente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Dois campos de uma condição para a classe de ação solicitada e o evento de resposta efetivamente disponível.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "cogpo-paradigmas",
+      "method": "observacao",
+      "source": "turner-laird-cogpo-2012",
+      "limitation": "Uma omissão com janela válida e um registro ausente representam situações diferentes.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs179-acao-pedida-e-emitida-em-tentativa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogpo-paradigmas-resposta",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar a resposta pedida da resposta registrada». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a tentativa e a condição?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual ação era solicitada? Qual foi de fato registrada?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Houve omissão com janela conhecida ou falta de registro?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_pista_de_movimento_atribuido",
+      "title": "Descrever uma pista de animacidade em cena fictícia",
+      "instruction": "Com uma figura fictícia em movimento, registrar se houve atribuição de animacidade, que pista foi indicada e se a pessoa permaneceu incerta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Atribuição de animacidade acompanhada da característica visível que motivou o julgamento.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc23-percepcao-social",
+      "method": "observacao",
+      "source": "nimh-rdoc-matriz-2026",
+      "limitation": "A descrição não verifica a natureza da figura, nem capacidade social geral.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs179-pista-de-animacidade-explicitada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc23-animacidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma pista de animacidade em cena fictícia». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Descreva uma cena simples inventada com figuras em movimento.",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Você atribuiria animacidade a alguma figura? Qual pista usou?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "A pista admite uma explicação sem animacidade ou permanece ambígua?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_mudanca_em_arranjo_cotidiano",
+      "title": "Registrar uma mudança em um arranjo cotidiano",
+      "instruction": "Escolher um arranjo cotidiano fictício ou próprio, registrar a mudança e em que sentido ela difere da solução usual naquele contexto. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Mudança proposta para um problema ordinário descrita em relação ao arranjo inicial e à finalidade prática.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "criatividade-quatro-c",
+      "method": "reflexao",
+      "source": "kaufman-beghetto-2009",
+      "limitation": "O relato não estabelece originalidade para outras pessoas, qualidade da solução ou classificação do participante.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs179-transformacao-criativa-de-arranjo-comum",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "kb-little",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar uma mudança em um arranjo cotidiano». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual arranjo comum estava colocado no exemplo?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que mudança foi proposta e para que serviria?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Em que ela difere do arranjo anterior? O que permanece incerto?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "separar_autoria_e_efeito_em_relato",
+      "title": "Separar autoria e efeito em uma ação descrita",
+      "instruction": "Num exemplo voluntário e simples, anotar que ação a pessoa diz ter iniciado, que efeito percebeu e que alternativa para o efeito considera possível. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Descrição situada da ação que a pessoa indica ter iniciado e do efeito que associa à ação.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc-processos-sociais",
+      "method": "reflexao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "Associação relatada não estabelece causa nem generaliza agência para outros contextos.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs179-autoria-atribuida-e-efeito-percebido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-agencia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar autoria e efeito em uma ação descrita». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Escolha uma ação simples descrita ou inventada.",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que parte você atribui à ação própria e que mudança foi percebida?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que outra explicação para a mudança permanece possível?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

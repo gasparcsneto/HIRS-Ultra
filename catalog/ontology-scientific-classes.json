@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.178.0",
+  "ontology_release": "0.179.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4176,6 +4176,23 @@
     "hirs178-relacao-explicita-entre-regras-de-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs178-resposta-esperada-em-contextos-contrastantes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs178-suposicoes-de-estudo-expressas-sem-integracao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs178-suposicoes-de-estudo-expressas-sem-integracao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-acao-pedida-e-emitida-em-tentativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-atribuicao-favoravel-depois-de-episodio-adverso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-autoria-atribuida-e-efeito-percebido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-criterio-tecnico-em-producao-criativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-estado-identificado-e-indicio-declarado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-evento-apresentado-por-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-execucao-capaz-e-intencao-questionada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-indisponibilidade-de-atividade-valorizada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-intencao-favoravel-e-execucao-questionada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-padrao-breve-relatado-apos-pausa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-permanencia-de-afeto-como-tema": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-pista-de-animacidade-explicitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-pista-pertinente-e-pista-concorrente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-registro-de-substituicao-de-entrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-regra-comunicada-antes-de-responder": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-sequencia-de-retomada-de-dificuldade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs179-transformacao-criativa-de-arranjo-comum": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.178.0",
+  "release": "0.179.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -51489,6 +51489,227 @@
         "obo-mf-2025-07-08"
       ],
       "operationalization": "Em cena fictícia sem uso de fotografias, separar uma descrição simples de expressão facial da mensagem que ela poderia sugerir. Indicar quando não é possível concluir."
+    },
+    {
+      "id": "hirs179-evento-apresentado-por-condicao",
+      "kind": "indicador",
+      "label": "Evento apresentado em uma condição de tarefa",
+      "definition": "Identificação do evento oferecido para observação em uma condição específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ],
+      "operationalization": "Anotar, em um protocolo autorizado, o evento apresentado, sua modalidade e a condição a que pertence."
+    },
+    {
+      "id": "hirs179-regra-comunicada-antes-de-responder",
+      "kind": "indicador",
+      "label": "Regra comunicada antes da resposta experimental",
+      "definition": "Descrição da relação entre a condição ilustrada e a resposta solicitada na instrução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ],
+      "operationalization": "Resumir a regra com redação própria, registrar quando foi comunicada e distinguir regra pedida de ação ocorrida."
+    },
+    {
+      "id": "hirs179-acao-pedida-e-emitida-em-tentativa",
+      "kind": "indicador",
+      "label": "Ação pedida e ação registrada na mesma tentativa",
+      "definition": "Dois campos de uma condição para a classe de ação solicitada e o evento de resposta efetivamente disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ],
+      "operationalization": "Anotar classe de resposta pedida e classe de resposta observada, com omissão ou registro indisponível se pertinente."
+    },
+    {
+      "id": "hirs179-pista-pertinente-e-pista-concorrente",
+      "kind": "indicador",
+      "label": "Pistas pertinente e concorrente antes da escolha",
+      "definition": "Descrição do papel de cada pista e da escolha observada em um exemplo com instrução explícita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fan-atencao-2002"
+      ],
+      "operationalization": "Em um exemplo original breve, indicar qual pista a regra torna pertinente, qual compete e qual resposta foi escolhida ou omitida."
+    },
+    {
+      "id": "hirs179-registro-de-substituicao-de-entrada",
+      "kind": "indicador",
+      "label": "Registro da substituição de uma entrada mantida",
+      "definition": "Estado relatado de um conjunto pequeno antes e depois de uma instrução de substituição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Em um cenário original com três símbolos, anotar a posição a substituir, a informação nova e o conjunto reportado após a troca."
+    },
+    {
+      "id": "hirs179-padrao-breve-relatado-apos-pausa",
+      "kind": "indicador",
+      "label": "Relação entre ordem apresentada e ordem relatada de sons",
+      "definition": "Sequência curta de categorias sonoras familiares apresentada e repetida depois de um intervalo informado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Usar sons próprios distinguíveis, anotar a ordem apresentada, a pausa aproximada e a ordem relatada, com faltas explícitas."
+    },
+    {
+      "id": "hirs179-pista-de-animacidade-explicitada",
+      "kind": "indicador",
+      "label": "Pista relatada ao descrever uma figura como animada",
+      "definition": "Atribuição de animacidade acompanhada da característica visível que motivou o julgamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ],
+      "operationalization": "Com uma figura fictícia em movimento, registrar se houve atribuição de animacidade, que pista foi indicada e se a pessoa permaneceu incerta."
+    },
+    {
+      "id": "hirs179-transformacao-criativa-de-arranjo-comum",
+      "kind": "indicador",
+      "label": "Transformação relatada de um arranjo cotidiano",
+      "definition": "Mudança proposta para um problema ordinário descrita em relação ao arranjo inicial e à finalidade prática.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ],
+      "operationalization": "Escolher um arranjo cotidiano fictício ou próprio, registrar a mudança e em que sentido ela difere da solução usual naquele contexto."
+    },
+    {
+      "id": "hirs179-criterio-tecnico-em-producao-criativa",
+      "kind": "indicador",
+      "label": "Justificativa técnica em uma produção criativa especializada",
+      "definition": "Relação declarada entre uma escolha de projeto e um critério técnico de determinada prática.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ],
+      "operationalization": "Em um projeto próprio ou fictício, indicar a solução, a exigência técnica e o que mostraria se a exigência foi atendida."
+    },
+    {
+      "id": "hirs179-sequencia-de-retomada-de-dificuldade",
+      "kind": "indicador",
+      "label": "Retomada de uma dificuldade no encadeamento de uma conversa",
+      "definition": "Dois momentos declarados de conversa em que a mesma dificuldade é mencionada e retomada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ],
+      "operationalization": "Com um diálogo inventado, indicar o primeiro tópico, a passagem anterior à retomada e o tema retomado, sem identificar pessoas reais."
+    },
+    {
+      "id": "hirs179-permanencia-de-afeto-como-tema",
+      "kind": "indicador",
+      "label": "Afeto desagradável mantido como tema de diálogo fictício",
+      "definition": "Trocas consecutivas de um diálogo inventado que permanecem sobre a mesma experiência afetiva desagradável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ],
+      "operationalization": "Identificar em palavras próprias o tópico em cada troca e indicar quando o diálogo muda de assunto ou permanece no afeto descrito."
+    },
+    {
+      "id": "hirs179-intencao-favoravel-e-execucao-questionada",
+      "kind": "indicador",
+      "label": "Intenção favorável e execução questionada na mesma descrição",
+      "definition": "Duas atribuições distintas sobre um mesmo grupo fictício, com intenção favorável e capacidade de execução questionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Em um grupo fictício, registrar separadamente intenção atribuída e capacidade de execução atribuída e declarar em que trecho se apoiam."
+    },
+    {
+      "id": "hirs179-execucao-capaz-e-intencao-questionada",
+      "kind": "indicador",
+      "label": "Execução considerada capaz e intenção questionada na mesma descrição",
+      "definition": "Duas atribuições distintas sobre um mesmo grupo fictício, com execução considerada capaz e intenção favorável questionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Em outro grupo fictício, registrar separadamente capacidade de execução atribuída e intenção atribuída e declarar em que trecho se apoiam."
+    },
+    {
+      "id": "hirs179-atribuicao-favoravel-depois-de-episodio-adverso",
+      "kind": "indicador",
+      "label": "Significado favorável atribuído depois de episódio adverso",
+      "definition": "Sequência narrativa em que a pessoa atribui significado favorável posterior a um episódio inicialmente descrito como adverso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Num relato breve e fictício, identificar como o narrador caracteriza o início e que significado posterior ele atribui, sem pedir experiências pessoais adversas."
+    },
+    {
+      "id": "hirs179-autoria-atribuida-e-efeito-percebido",
+      "kind": "indicador",
+      "label": "Autoria atribuída e efeito relatado de ação própria",
+      "definition": "Descrição situada da ação que a pessoa indica ter iniciado e do efeito que associa à ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Num exemplo voluntário e simples, anotar que ação a pessoa diz ter iniciado, que efeito percebeu e que alternativa para o efeito considera possível."
+    },
+    {
+      "id": "hirs179-estado-identificado-e-indicio-declarado",
+      "kind": "indicador",
+      "label": "Estado próprio identificado e indício declarado",
+      "definition": "Julgamento situado da pessoa sobre um estado próprio, acompanhado do indício explicitamente mencionado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em situação leve ou inventada, registrar o estado indicado, o indício que sustenta a descrição e a parte que permanece incerta."
+    },
+    {
+      "id": "hirs179-indisponibilidade-de-atividade-valorizada",
+      "kind": "indicador",
+      "label": "Indisponibilidade declarada de referência não social valorizada",
+      "definition": "Referência não social cujo acesso mudou, com registro da importância atribuída antes da mudança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em cenário fictício leve, identificar objeto, lugar ou atividade que deixou de estar disponível e a razão declarada de sua relevância."
     }
   ],
   "relations": [
@@ -114385,6 +114606,244 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-evento-apresentado-por-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas-estimulo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-regra-comunicada-antes-de-responder",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas-instrucao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-acao-pedida-e-emitida-em-tentativa",
+        "version": 1
+      },
+      "to": {
+        "id": "cogpo-paradigmas-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "turner-laird-cogpo-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-pista-pertinente-e-pista-concorrente",
+        "version": 1
+      },
+      "to": {
+        "id": "fan-conflito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fan-atencao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-registro-de-substituicao-de-entrada",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-padrao-breve-relatado-apos-pausa",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-um",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-pista-de-animacidade-explicitada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-animacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-transformacao-criativa-de-arranjo-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "kb-little",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-criterio-tecnico-em-producao-criativa",
+        "version": 1
+      },
+      "to": {
+        "id": "kb-pro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-beghetto-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-sequencia-de-retomada-de-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-retomar-dificuldade-ja-discutida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-permanencia-de-afeto-como-tema",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-concentrar-conversa-no-afeto-desagradavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-intencao-favoravel-e-execucao-questionada",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-perfil-misto-calor-elevado-competencia-baixa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-execucao-capaz-e-intencao-questionada",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-perfil-misto-competencia-elevada-calor-baixo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-atribuicao-favoravel-depois-de-episodio-adverso",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-redencao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-autoria-atribuida-e-efeito-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-agencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-estado-identificado-e-indicio-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-autoconhecimento-estados",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs179-indisponibilidade-de-atividade-valorizada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-perda-de-referencia-nao-social-significativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
       ]
     }
   ],
