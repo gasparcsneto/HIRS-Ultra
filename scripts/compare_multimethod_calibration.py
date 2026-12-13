@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Sensitivity of synthetic two-method transfer with independently fitted measurement."""
 import argparse
+from hashlib import sha256
 import json
-from math import comb
+from math import comb, sqrt
 from pathlib import Path
 from time import perf_counter
 
@@ -976,6 +977,55 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None, estimate
     return report
 
 
+def mixture_summary(control, perturbed, perturbed_fraction):
+    if not 0 <= perturbed_fraction <= 1:
+        raise ValueError("Fração sintética fora do intervalo unitário.")
+    scenarios = [(1 - perturbed_fraction, control), (perturbed_fraction, perturbed)]
+    output = {}
+    for stage in ("before_selection", "after_selection"):
+        weighted_groups = []
+        for fraction, statistics_by_stage in scenarios:
+            available = statistics_by_stage["before_selection"]["n"]
+            group = statistics_by_stage[stage]
+            if not 0 <= group["covered"] <= group["n"] <= available or not available:
+                raise ValueError("Contagens da auditoria incompatíveis.")
+            weighted_groups.append((fraction / available, group))
+        masses = [weight * group["n"] for weight, group in weighted_groups]
+        mass = sum(masses)
+        output[stage] = {"available_fraction": mass, "perturbed_fraction": None,
+                         "coverage": None, "width": None, "bias": None, "rmse": None}
+        if mass:
+            output[stage].update(
+                perturbed_fraction=masses[1] / mass,
+                coverage=sum(weight * group["covered"] for weight, group in weighted_groups) / mass,
+                width=sum(w * group["width"] for w, (_, group) in zip(masses, weighted_groups) if w) / mass,
+                bias=sum(w * group["bias"] for w, (_, group) in zip(masses, weighted_groups) if w) / mass,
+                rmse=sqrt(sum(w * group["rmse"] ** 2 for w, (_, group) in zip(masses, weighted_groups) if w) / mass),
+            )
+    return output
+
+
+def audit_mixture_study(report):
+    gate = "location_or_fligner_split_alpha"
+    scenarios = ("shared_location_shift", "shared_location_shift_also_in_reference",
+                 "excess_shared_noise", "excess_shared_noise_also_in_reference")
+    fractions = (.10, .30, .50)
+    results = []
+    for error_model in ("gaussian", "student_t3"):
+        experiment = report[error_model]
+        rows = {(row["paired_audit_n"], row["mode"]): row["predictive"] for row in experiment["results"]
+                if row["phase"] == "validation" and row["gate"] == gate}
+        for size in experiment["paired_audit_sizes"]:
+            for mode in scenarios:
+                control, perturbed = rows[size, "compatible"], rows[size, mode]
+                for stratum in ("marginal", "lower_tail", "upper_tail"):
+                    for fraction in fractions:
+                        summary = mixture_summary(control[stratum], perturbed[stratum], fraction)
+                        results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
+                                            stratum=stratum, mixture_fraction=fraction, **summary))
+    return dict(nominal=NOMINAL, gate=gate, mixture_fractions=fractions, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -997,9 +1047,15 @@ def main():
                              help="compara rejeição e sensibilidade das auditorias sob caudas pesadas sintéticas")
     study_group.add_argument("--paired-location-and-scale", action="store_true",
                              help="compara dispersão e deslocamentos sob centros estimados independentemente")
+    study_group.add_argument("--paired-audit-mixtures", type=Path,
+                             help="repondera o JSON sintético de localização e dispersão, sem nova simulação")
     args = parser.parse_args()
     start = perf_counter()
-    if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
+    if args.paired_audit_mixtures:
+        source = args.paired_audit_mixtures.read_bytes()
+        results = audit_mixture_study(json.loads(source))
+        results["simulation_sha256"] = sha256(source).hexdigest()
+    elif args.reference_dependence or args.reference_bounds or args.reference_bernstein:
         results = reference_dependence_study(include_covariance_bounds=args.reference_bounds,
                                              include_polynomial_envelope=args.reference_bernstein)
     elif args.reference_target_variance:

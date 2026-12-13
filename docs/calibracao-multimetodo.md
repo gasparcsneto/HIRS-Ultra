@@ -624,3 +624,47 @@ quando não houver informação independente sobre o viés compartilhado.
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-location-and-scale --output /tmp/hirs-localizacao-dispersao.json
 ```
+
+### Cobertura após seleção em misturas sintéticas de cenários
+
+A simulação de localização e dispersão acima usa amostras de auditoria e
+alvo separadas dentro de cada cenário. Quando o tipo de perturbação é
+fixo, selecionar alvos pela auditoria não corrige o erro gerado no alvo.
+Em uma mistura, a auditoria pode alterar a proporção dos cenários
+representados depois da seleção. Essa mudança de composição é uma
+explicação distinta para a cobertura observada entre os alvos retidos.
+
+O cálculo reaproveita as contagens de validação e a regra conjunta
+predefinida. Para um cenário com peso (w_s), (n_s) alvos antes da
+seleção, (a_s) admitidos e (c_s) admitidos cujos intervalos cobrem
+o alvo, a cobertura após seleção é
+(sum_s w_s c_s/n_s mathbin{/} sum_s w_s a_s/n_s).
+O mesmo cálculo é feito dentro de cada estrato. Largura, viés e erro
+quadrático são ponderados pela massa admitida. Sem alvos admitidos, a
+cobertura permanece indeterminada.
+
+As proporções de 10%, 30% e 50% são hipóteses sintéticas de sensibilidade.
+Em 128 pares com 30% de perturbação de localização, os resultados
+marginais foram os seguintes.
+
+| Erro gerador | O deslocamento atinge a referência? | Admitidos | Cobertura entre admitidos | Cenário perturbado entre admitidos |
+| --- | --- | ---: | ---: | ---: |
+| Gaussiano | Não | 66,6% | 88,8% | 0,0% |
+| Gaussiano | Sim | 95,2% | 82,1% | 30,0% |
+| t com três graus de liberdade | Não | 67,0% | 93,1% | 0,0% |
+| t com três graus de liberdade | Sim | 95,8% | 87,3% | 30,0% |
+
+A largura média foi 0,709 nos quatro casos. Para a cauda inferior t,
+a cobertura entre admitidos passou de 93,4% com referência independente
+a 85,5% quando a mesma perturbação atingiu a referência. Com aumento de
+dispersão e referência independente, as rejeições foram menos seletivas
+sob erros gaussianos e 13,2% dos alvos retidos ainda provinham do
+cenário perturbado. Os resultados são reponderações das mesmas simulações,
+sem novas amostras independentes, estimativas de prevalência real ou
+calibração para uso pessoal. Sem informação que justifique a
+independência da referência, o critério de abstenção permanece vigente.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-location-and-scale --output /tmp/hirs-localizacao-dispersao.json
+python3 scripts/compare_multimethod_calibration.py --paired-audit-mixtures /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-misturas.json
+```
