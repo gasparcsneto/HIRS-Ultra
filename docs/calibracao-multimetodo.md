@@ -269,3 +269,49 @@ independente. Nenhuma estimativa individual usa este ensaio.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-dependence --output /tmp/hirs-dependencia-referencia.json
 ```
+
+### Limites para a dependência desconhecida
+
+O ensaio de sensibilidade preserva os 48 braços anteriores e reaproveita
+os mesmos pares e sementes em 48 braços adicionais. A correlação entre
+o erro da referência e o do primeiro método varia no gerador. Os novos
+braços usam somente um limite simétrico para essa correlação, de 0,30
+ou 0,65. Esses limites servem ao ensaio sintético. Seu uso com dados
+individuais exigiria justificação e calibração independentes.
+
+Com momentos de erro fixos, a inclinação afim varia linearmente com a
+covariância assumida. O centro preditivo é linear no inverso da
+inclinação, e o vetor dos termos de incerteza é quadrático nesse
+inverso. Calculamos o desvio padrão nos dois extremos e no ponto médio
+do inverso. A soma dos módulos dos três pesos da interpolação quadrática
+é no máximo 1,25. Multiplicar o maior desvio por esse fator e acrescentar
+a meia amplitude dos centros produz um intervalo conservador que contém
+os intervalos condicionais do método afim para a faixa assumida. O limite
+zero coincide com o ajuste original. Inclinações insuficientes nos
+extremos mantêm a abstenção. O ponto médio serve apenas para representar
+o intervalo.
+
+Na validação com desvio de 0,60 na ponte, 128 pares e correlação geradora
++0,60, a auditoria marginal reteve 2.040 de 2.048 réplicas em cada braço.
+As larguras usam a escala sintética do alvo.
+
+| Hipótese de calibração | Cobertura marginal | Cauda inferior | Cauda superior | Largura média |
+| --- | ---: | ---: | ---: | ---: |
+| Independência | 87,0% | 81,8% | 80,1% | 0,667 |
+| Covariância geradora fornecida | 88,1% | 90,2% | 83,7% | 0,714 |
+| Envelope com limite 0,30 | 96,2% | 95,8% | 93,6% | 0,913 |
+| Envelope com limite 0,65 | 97,6% | 97,9% | 97,9% | 1,010 |
+
+O intervalo mais largo ganhou cobertura nesse cenário a um custo de
+precisão. A correlação geradora fica fora do limite de 0,30. Sua
+cobertura observada permanece específica da simulação. A construção
+protege contra a variação dos ajustes dentro da faixa, sujeita à
+aproximação de cada intervalo condicional. Para verificar o cálculo,
+o script testa contenção em 41 covariâncias fixas e três alvos,
+coincidência sem amplitude e abstenção quando o sinal da transferência
+fica insuficiente. A fusão pessoal permanece sujeita à revisão e à
+abstenção estabelecidas anteriormente.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-bounds --output /tmp/hirs-limites-referencia.json
+```

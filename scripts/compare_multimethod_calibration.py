@@ -374,7 +374,58 @@ def curvature_study():
                 equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, designs=designs, results=results)
 
 
-def reference_dependence_study():
+def reference_covariance_envelope(reference, method, target, variance, error_variance,
+                                  covariance_bound, critical):
+    """Bound the original affine predictive intervals over symmetric covariance assumptions."""
+    bound = np.abs(covariance_bound)
+    first, first_var, first_slope, first_valid = affine_transfer(
+        reference, method, target, variance, error_variance, error_covariance=-bound)
+    last, last_var, last_slope, last_valid = affine_transfer(
+        reference, method, target, variance, error_variance, error_covariance=bound)
+    supported = first_valid & last_valid
+    # The estimate is linear in inverse slope. Slope is affine in the covariance.
+    # The harmonic mean is the middle point in inverse-slope coordinates.
+    upper_weight = np.where(supported, first_slope, 1.) / np.where(supported, first_slope + last_slope, 2.)
+    _, middle_var, _, middle_valid = affine_transfer(
+        reference, method, target, variance, error_variance,
+        error_covariance=bound * (2 * upper_weight - 1))
+    # The vector of scaled influence terms and future error is quadratic in inverse slope.
+    # At the two endpoints and midpoint, quadratic Lagrange weights have absolute sum <= 1.25.
+    scale = np.where(bound > 0, 1.25, 1.)
+    spread = critical * scale * np.sqrt(np.maximum(np.maximum(first_var, last_var), middle_var))
+    return (first + last) / 2, np.abs(first - last) / 2 + spread, supported & middle_valid
+
+
+def verify_reference_covariance_envelope():
+    reference = np.linspace(-1.2, 1.2, num=16)
+    method = .35 + 1.1 * reference + .15 * np.cos(2 * reference)
+    targets = np.array([-1.7, .35, 1.8])
+    variance, error_variance = .04, .04
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    bound = .08
+
+    def envelope(span):
+        return reference_covariance_envelope(reference, method, targets, variance,
+                                             error_variance, span, critical)
+
+    center, radius, available = envelope(bound)
+    np.testing.assert_(available)
+    for covariance in np.linspace(-bound, bound, num=41):
+        fitted, forecast, _, _ = affine_transfer(reference, method, targets, variance,
+                                                  error_variance, error_covariance=covariance)
+        np.testing.assert_(np.all(np.abs(fitted - center) + critical * np.sqrt(forecast) <= radius + 1e-12))
+    point, width, available = envelope(0.)
+    fitted, forecast, _, _ = affine_transfer(reference, method, targets, variance, error_variance)
+    np.testing.assert_(available)
+    np.testing.assert_allclose(point, fitted, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(width, critical * np.sqrt(forecast), rtol=0, atol=1e-12)
+    np.testing.assert_(not envelope(1.)[2])
+    flat_reference = np.zeros_like(reference)
+    np.testing.assert_(not reference_covariance_envelope(
+        flat_reference, method, targets, variance, error_variance, bound, critical)[2])
+
+
+def reference_dependence_study(*, include_covariance_bounds=False):
     """Evaluate a marginally aligned reference with a correlated-in-pair error."""
     reference_example = np.linspace(-1.5, 1.5, num=16)
     method_example = .4 + 1.2 * reference_example + .03 * np.cos(reference_example)
@@ -405,6 +456,9 @@ def reference_dependence_study():
     reference_variance = SCALE_REFERENCE_SD**2
     covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
     critical = norm.ppf((1 + NOMINAL) / 2)
+    correlation_bounds = (.30, .65) if include_covariance_bounds else ()
+    if include_covariance_bounds:
+        verify_reference_covariance_envelope()
     results = []
     for phase, seeds in REFERENCE_DEPENDENCE_SEEDS.items():
         (anchor, operator, variance, paired, method_noise, independent_noise,
@@ -416,6 +470,7 @@ def reference_dependence_study():
             bridge = spread * paired
             methods = bridge[..., None] * LOADS + INTERCEPTS + method_noise
             projected = np.sum(operator[:, None, :] * (methods - anchor[:, None, :]), axis=-1)
+            covariance_per_correlation = (SCALE_REFERENCE_SD / METHOD_SD[0]) * (operator @ covariance[:, 0])
             for correlation in reference_correlations:
                 shared = correlation * SCALE_REFERENCE_SD / METHOD_SD[0]
                 reference = bridge + shared * method_noise[..., 0] + np.sqrt(1 - correlation**2) * independent_noise
@@ -433,10 +488,24 @@ def reference_dependence_study():
                             statistics=statistics(truth, estimate, critical * np.sqrt(forecast_variance),
                                                   audit_passes, estimable),
                         ))
-    return dict(nominal=NOMINAL, seeds=REFERENCE_DEPENDENCE_SEEDS, bridge_spreads=bridge_spreads,
-                paired_sizes=paired_sizes, reference_correlations=reference_correlations,
-                replicates_per_seed=REPLICATES, calibration_n=CALIBRATION_N, correlation=SCALE_CORRELATION,
-                equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, tail=TAIL, results=results)
+                    for bound in correlation_bounds:
+                        midpoint, radius, estimable = reference_covariance_envelope(
+                            r, m, target, variance, reference_variance,
+                            bound * covariance_per_correlation, critical)
+                        results.append(dict(
+                            phase=phase, bridge_spread=spread, pairs=n, reference_error_rho=correlation,
+                            model="covariance_envelope", assumed_abs_rho_max=bound,
+                            truth_within_bound=abs(correlation) <= bound,
+                            marginal_audit_passes=int(audit_passes.sum()),
+                            interval_statistics=statistics(truth, midpoint, radius, audit_passes, estimable),
+                        ))
+    report = dict(nominal=NOMINAL, seeds=REFERENCE_DEPENDENCE_SEEDS, bridge_spreads=bridge_spreads,
+                  paired_sizes=paired_sizes, reference_correlations=reference_correlations,
+                  replicates_per_seed=REPLICATES, calibration_n=CALIBRATION_N, correlation=SCALE_CORRELATION,
+                  equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, tail=TAIL, results=results)
+    if include_covariance_bounds:
+        report["correlation_bounds"] = correlation_bounds
+    return report
 
 
 def main():
@@ -446,10 +515,11 @@ def main():
     study_group.add_argument("--scale-study", action="store_true", help="experimento de viés de escala e erro na referência")
     study_group.add_argument("--curvature-study", action="store_true", help="auditoria sintética de curvatura da referência")
     study_group.add_argument("--reference-dependence", action="store_true", help="simula o erro da referência dependente do método")
+    study_group.add_argument("--reference-bounds", action="store_true", help="compara envelopes para dependência desconhecida")
     args = parser.parse_args()
     start = perf_counter()
-    if args.reference_dependence:
-        results = reference_dependence_study()
+    if args.reference_dependence or args.reference_bounds:
+        results = reference_dependence_study(include_covariance_bounds=args.reference_bounds)
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:
