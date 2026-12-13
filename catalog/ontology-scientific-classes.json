@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.148.0",
+  "ontology_release": "0.149.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3684,6 +3684,26 @@
     "mpq-bf-recorte-documentado": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "mpq-bf-sc": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "mpq-bf-sp": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
-    "mpq-bf-sr": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
+    "mpq-bf-sr": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cogatlas-condicoes-e-observacoes-em-inferencia": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "cogatlas-julgamento-de-tempo": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-4a3fd79d09c5b": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-4a3fd79d09e07": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-4a3fd79d0a20c": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-4a3fd79d0a590": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-557b47abe9a34": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-cn3u8gjwlteuo": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "cogatlas-trm-mejaepf9qqvee": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "crocetti-compromisso-e-reconsideracao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "crocetti-reconsideracao-de-compromisso": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "hirs149-alcance-de-regra-com-caso-contrario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-alternativa-para-compromisso-vigente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-certeza-e-informacao-periodo-decisorio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-classificacao-de-evento-ao-mudar-marco": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-conclusao-diante-de-condicao-confirmada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-continuidade-ou-substituicao-entre-ocasioes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-criterio-distintivo-entre-causas-compativeis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-discrepancia-identificada-e-fonte-do-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs149-distancia-estimada-e-distancia-documentada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

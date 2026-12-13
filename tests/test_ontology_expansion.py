@@ -506,6 +506,26 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertCountEqual(direct, facets.values())
         self.assertEqual({edge["predicate"] for edge in batch["relations"]}, {"parte_de", "sobrepoe", "operacionaliza"})
 
+    def test_identity_reconsideration_separates_declared_option_from_change_record(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-inferencia-tempo-e-compromisso.tsv"
+        sources = review.load(catalog / "sources/hio-inferencia-tempo-e-compromisso-fontes.json")
+        batch = review.load(catalog / "ontology-inference-time-and-identity-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, _, observations = current_graph(release)
+        pair = observations["crocetti-reconsideracao-de-compromisso"]
+        self.assertEqual(set(pair), {
+            "hirs149-alternativa-para-compromisso-vigente", "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+        })
+        activities = review.load(catalog / "hmaa-protocols.json")["activities"]
+        chosen = {row["protocol"]["atlas_node"]: row for row in activities if row["protocol"]["atlas_node"] in pair}
+        self.assertEqual({row["method"] for row in chosen.values()}, {"observacao", "reflexao"})
+        self.assertEqual(len({row["protocol"]["consent"] for row in chosen.values()}), 2)
+        self.assertEqual({edge["predicate"] for edge in batch["relations"]}, {"parte_de", "sobrepoe", "operacionaliza"})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1659,6 +1679,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-tci-r-facetas-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-mpq-bf-facetas-e-observaveis.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-inferencia-tempo-e-compromisso.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

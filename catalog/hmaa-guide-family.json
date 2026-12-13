@@ -12447,6 +12447,201 @@
           "observable": "Retomada e limites da lembrança"
         }
       ]
+    },
+    {
+      "id": "separar_regra_confirmacao_e_conclusao",
+      "title": "Distinguir condição confirmada e conclusão",
+      "instruction": "Considere a regra fictícia: se as caixas de papel estiverem lacradas, a sala do fundo pode recebê-las hoje. Você recebeu apenas a notícia de que as caixas chegaram. Responda primeiro com essa informação e depois suponha que os lacres foram conferidos.",
+      "purpose": "Guardar quais fatos autorizam aplicar a regra em cada momento.",
+      "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-condicoes-e-observacoes-em-inferencia",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Compreensão do aviso e validade da inferência podem divergir. Desempenho se refere à cena.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs149-conclusao-diante-de-condicao-confirmada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d09e07",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Distinguir condição confirmada e conclusão». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual condição o aviso exige e que fato chegou primeiro?",
+          "observable": "Regra e fato inicialmente disponíveis"
+        },
+        {
+          "prompt": "O que é possível concluir antes da conferência dos lacres?",
+          "observable": "Limite da conclusão inicial"
+        },
+        {
+          "prompt": "O que a confirmação dos lacres permite concluir? Ela garante que as caixas já foram guardadas?",
+          "observable": "Conclusão e limite após a confirmação"
+        }
+      ]
+    },
+    {
+      "id": "comparar_explicacoes_de_mudanca_em_cena",
+      "title": "Investigar duas explicações para um resultado",
+      "instruction": "Numa cena fictícia, massas de dois pães ficaram diferentes. Eles passaram tempos diferentes no forno e foram misturados por tempos diferentes. Nenhuma outra observação foi fornecida.",
+      "purpose": "Distinguir causas possíveis de observações que poderiam favorecer uma explicação.",
+      "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-condicoes-e-observacoes-em-inferencia",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "A hipótese proposta não é um efeito causal demonstrado. A confirmação exigiria desenho e dados apropriados.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs149-criterio-distintivo-entre-causas-compativeis",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d09c5b",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Investigar duas explicações para um resultado». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que duas explicações podem ser formuladas usando as informações da cena?",
+          "observable": "Hipóteses propostas"
+        },
+        {
+          "prompt": "Que comparação manteria uma condição igual e deixaria variar a outra?",
+          "observable": "Comparação proposta e condição controlada"
+        },
+        {
+          "prompt": "Que resultado enfraqueceria sua primeira explicação? O que ainda ficaria em dúvida?",
+          "observable": "Resultado contrário e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "conferir_estimativa_entre_datas",
+      "title": "Comparar intervalo lembrado com duas datas",
+      "instruction": "Escolha dois acontecimentos neutros que ocorreram em datas verificáveis. Antes de consultar as datas, anote a diferença estimada em dias. Confira depois a diferença registrada, se as duas datas estiverem disponíveis.",
+      "purpose": "Separar uma estimativa inicial, sua referência documental e o caso indisponível.",
+      "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-julgamento-de-tempo",
+      "method": "observacao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Unidade, precisão das datas e familiaridade com o calendário afetam a diferença.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs149-distancia-estimada-e-distancia-documentada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-cn3u8gjwlteuo",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Comparar intervalo lembrado com duas datas». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a estimativa escrita antes de consultar as datas?",
+          "observable": "Estimativa inicial em dias"
+        },
+        {
+          "prompt": "As duas datas estavam disponíveis? Que diferença consta ao compará-las?",
+          "observable": "Disponibilidade e intervalo documentado"
+        },
+        {
+          "prompt": "Que parte depende apenas da lembrança? Pode omitir as datas específicas.",
+          "observable": "Origem e lacuna do registro"
+        }
+      ]
+    },
+    {
+      "id": "considerar_alternativa_no_mesmo_dominio",
+      "title": "Refletir sobre uma alternativa à escolha atual",
+      "instruction": "Escolha um compromisso cotidiano de baixo risco que seja seu, ou imagine um. Pode ser uma prática criativa ou um plano de estudo livre. Descreva a alternativa em palavras gerais e indique se o caso é fictício.",
+      "purpose": "Distinguir escolha em vigor, consideração de alternativa e decisão declarada.",
+      "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+      "edition": "1.0.0",
+      "scope": "crocetti-compromisso-e-reconsideracao",
+      "method": "reflexao",
+      "source": "crocetti-rubini-meeus-identidade-2008",
+      "limitation": "A alternativa considerada e uma alteração efetivamente assumida são eventos distintos. O relato não classifica a identidade.",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs149-alternativa-para-compromisso-vigente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Refletir sobre uma alternativa à escolha atual». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que escolha permanece em vigor? O caso é real ou fictício?",
+          "observable": "Compromisso e tipo de relato"
+        },
+        {
+          "prompt": "Que alternativa para a mesma finalidade você está considerando, se houver uma?",
+          "observable": "Alternativa em consideração"
+        },
+        {
+          "prompt": "Alguma mudança foi assumida ou a decisão segue em aberto? O que ainda falta?",
+          "observable": "Decisão declarada e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "comparar_duas_anotacoes_da_mesma_escolha",
+      "title": "Conferir registros da mesma escolha em duas ocasiões",
+      "instruction": "Use duas anotações próprias sobre a mesma escolha cotidiana. Mantenha a ordem e o intervalo entre elas e use só descrições genéricas. Se uma não estiver disponível, registre a lacuna sem reconstruir a anotação.",
+      "purpose": "Examinar continuidade, comparação de alternativa ou alteração documentada sem combinar fontes não comparáveis.",
+      "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+      "edition": "1.0.0",
+      "scope": "crocetti-compromisso-e-reconsideracao",
+      "method": "observacao",
+      "source": "crocetti-rubini-meeus-identidade-2008",
+      "limitation": "As duas anotações podem compartilhar fonte e enquadramento. Ausência de anotação não demonstra ausência de mudança.",
+      "template": {
+        "id": "revisitar_a_propria_narrativa",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Conferir registros da mesma escolha em duas ocasiões». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "As anotações tratam da mesma escolha? Qual foi o intervalo informado?",
+          "observable": "Referente e janela entre as fontes"
+        },
+        {
+          "prompt": "Que papel a escolha em vigor e a alternativa tinham na primeira e na segunda anotação?",
+          "observable": "Conteúdo de cada anotação"
+        },
+        {
+          "prompt": "A segunda anotação documenta mudança, apenas consideração ou continuidade? O que ficou indeterminado?",
+          "observable": "Situação documentada e lacunas"
+        }
+      ]
     }
   ]
 }

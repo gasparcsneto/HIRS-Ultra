@@ -1,5 +1,5 @@
 {
-  "version": "1.64.0",
+  "version": "1.65.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20498,6 +20498,231 @@
               "id": "qualificar",
               "prompt": "Retomou a atividade naquela ocasião? Que parte da sequência não recorda?",
               "observable": "Retomada e limites da lembrança"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_regra_confirmacao_e_conclusao",
+      "title": "Distinguir condição confirmada e conclusão",
+      "instruction": "Considere a regra fictícia: se as caixas de papel estiverem lacradas, a sala do fundo pode recebê-las hoje. Você recebeu apenas a notícia de que as caixas chegaram. Responda primeiro com essa informação e depois suponha que os lacres foram conferidos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-condicoes-e-observacoes-em-inferencia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar quais fatos autorizam aplicar a regra em cada momento.",
+        "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+        "limitation": "Compreensão do aviso e validade da inferência podem divergir. Desempenho se refere à cena.",
+        "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Distinguir condição confirmada e conclusão». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs149-conclusao-diante-de-condicao-confirmada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs149-conclusao-diante-de-condicao-confirmada, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual condição o aviso exige e que fato chegou primeiro?",
+              "observable": "Regra e fato inicialmente disponíveis"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que é possível concluir antes da conferência dos lacres?",
+              "observable": "Limite da conclusão inicial"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que a confirmação dos lacres permite concluir? Ela garante que as caixas já foram guardadas?",
+              "observable": "Conclusão e limite após a confirmação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_explicacoes_de_mudanca_em_cena",
+      "title": "Investigar duas explicações para um resultado",
+      "instruction": "Numa cena fictícia, massas de dois pães ficaram diferentes. Eles passaram tempos diferentes no forno e foram misturados por tempos diferentes. Nenhuma outra observação foi fornecida.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-condicoes-e-observacoes-em-inferencia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir causas possíveis de observações que poderiam favorecer uma explicação.",
+        "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+        "limitation": "A hipótese proposta não é um efeito causal demonstrado. A confirmação exigiria desenho e dados apropriados.",
+        "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Investigar duas explicações para um resultado». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs149-criterio-distintivo-entre-causas-compativeis",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs149-criterio-distintivo-entre-causas-compativeis, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que duas explicações podem ser formuladas usando as informações da cena?",
+              "observable": "Hipóteses propostas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que comparação manteria uma condição igual e deixaria variar a outra?",
+              "observable": "Comparação proposta e condição controlada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que resultado enfraqueceria sua primeira explicação? O que ainda ficaria em dúvida?",
+              "observable": "Resultado contrário e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_estimativa_entre_datas",
+      "title": "Comparar intervalo lembrado com duas datas",
+      "instruction": "Escolha dois acontecimentos neutros que ocorreram em datas verificáveis. Antes de consultar as datas, anote a diferença estimada em dias. Confira depois a diferença registrada, se as duas datas estiverem disponíveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-julgamento-de-tempo",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar uma estimativa inicial, sua referência documental e o caso indisponível.",
+        "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+        "limitation": "Unidade, precisão das datas e familiaridade com o calendário afetam a diferença.",
+        "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Comparar intervalo lembrado com duas datas». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs149-distancia-estimada-e-distancia-documentada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs149-distancia-estimada-e-distancia-documentada, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a estimativa escrita antes de consultar as datas?",
+              "observable": "Estimativa inicial em dias"
+            },
+            {
+              "id": "justificar",
+              "prompt": "As duas datas estavam disponíveis? Que diferença consta ao compará-las?",
+              "observable": "Disponibilidade e intervalo documentado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte depende apenas da lembrança? Pode omitir as datas específicas.",
+              "observable": "Origem e lacuna do registro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "considerar_alternativa_no_mesmo_dominio",
+      "title": "Refletir sobre uma alternativa à escolha atual",
+      "instruction": "Escolha um compromisso cotidiano de baixo risco que seja seu, ou imagine um. Pode ser uma prática criativa ou um plano de estudo livre. Descreva a alternativa em palavras gerais e indique se o caso é fictício.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "crocetti-compromisso-e-reconsideracao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir escolha em vigor, consideração de alternativa e decisão declarada.",
+        "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+        "limitation": "A alternativa considerada e uma alteração efetivamente assumida são eventos distintos. O relato não classifica a identidade.",
+        "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Refletir sobre uma alternativa à escolha atual». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs149-alternativa-para-compromisso-vigente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs149-alternativa-para-compromisso-vigente, revisão 1. Fonte crocetti-rubini-meeus-identidade-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que escolha permanece em vigor? O caso é real ou fictício?",
+              "observable": "Compromisso e tipo de relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que alternativa para a mesma finalidade você está considerando, se houver uma?",
+              "observable": "Alternativa em consideração"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma mudança foi assumida ou a decisão segue em aberto? O que ainda falta?",
+              "observable": "Decisão declarada e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 14,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_duas_anotacoes_da_mesma_escolha",
+      "title": "Conferir registros da mesma escolha em duas ocasiões",
+      "instruction": "Use duas anotações próprias sobre a mesma escolha cotidiana. Mantenha a ordem e o intervalo entre elas e use só descrições genéricas. Se uma não estiver disponível, registre a lacuna sem reconstruir a anotação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "crocetti-compromisso-e-reconsideracao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Examinar continuidade, comparação de alternativa ou alteração documentada sem combinar fontes não comparáveis.",
+        "completion": "Salvar as respostas disponíveis. A falta de uma informação ou a recusa pode ser registrada.",
+        "limitation": "As duas anotações podem compartilhar fonte e enquadramento. Ausência de anotação não demonstra ausência de mudança.",
+        "consent": "Autorizo o registro local cifrado das respostas voluntárias a «Conferir registros da mesma escolha em duas ocasiões». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de revisitar_a_propria_narrativa, edição 1.0.0. Indicador hirs149-continuidade-ou-substituicao-entre-ocasioes, revisão 1. Fonte crocetti-rubini-meeus-identidade-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "As anotações tratam da mesma escolha? Qual foi o intervalo informado?",
+              "observable": "Referente e janela entre as fontes"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que papel a escolha em vigor e a alternativa tinham na primeira e na segunda anotação?",
+              "observable": "Conteúdo de cada anotação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A segunda anotação documenta mudança, apenas consideração ou continuidade? O que ficou indeterminado?",
+              "observable": "Situação documentada e lacunas"
             }
           ]
         }

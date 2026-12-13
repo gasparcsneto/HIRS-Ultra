@@ -1,6 +1,6 @@
 {
-  "version": "1.54.0",
-  "ontology_release": "0.148.0",
+  "version": "1.55.0",
+  "ontology_release": "0.149.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7411,6 +7411,60 @@
       "context": "Cena textual de conflito leve, com recusa possível e sem pedido de relato de agressão real.",
       "window": "De uma leitura da cena à classificação da informação como mostrada, declarada ou interpretada.",
       "limitation": "A classificação descreve a cena e a interpretação de quem leu. Não estima agressividade nem permite atribuir intenção real."
+    },
+    "hirs149-conclusao-diante-de-condicao-confirmada": {
+      "method": "Resposta em cenário textual com condição expressa e campos separados para regra, fato e conclusão.",
+      "context": "Aviso fictício sobre entrega de materiais, com confirmação ou situação ainda desconhecida.",
+      "window": "Uma leitura até a justificativa registrada.",
+      "limitation": "Compreensão do aviso e validade da inferência podem divergir. Desempenho se refere à cena."
+    },
+    "hirs149-alcance-de-regra-com-caso-contrario": {
+      "method": "Registro da regra proposta antes de examinar um caso adicional.",
+      "context": "Grupo de figuras ou opções fictícias que permite descrever uma regularidade sem induzir consenso.",
+      "window": "Da regra inicial ao exame do caso que pode restringi-la.",
+      "limitation": "Considerar um caso contrário não estabelece a validade geral da regra revisada."
+    },
+    "hirs149-criterio-distintivo-entre-causas-compativeis": {
+      "method": "Análise escrita de cenário fictício com hipóteses, previsão discriminativa e dados em falta.",
+      "context": "Desfecho simples com duas explicações compatíveis, sem relações causais pré-estabelecidas.",
+      "window": "Da leitura à indicação de uma observação ou comparação adicional.",
+      "limitation": "A hipótese proposta não é um efeito causal demonstrado. A confirmação exigiria desenho e dados apropriados."
+    },
+    "hirs149-discrepancia-identificada-e-fonte-do-criterio": {
+      "method": "Observação de critério e saída de uma tarefa própria, com origem da detecção.",
+      "context": "Procedimento cotidiano já encerrado e conferível sem dados de outras pessoas.",
+      "window": "Do passo executado à primeira comparação com o critério.",
+      "limitation": "A oportunidade de conferência muda o que pode ser detectado. Sem critério registrado, o evento fica indeterminado."
+    },
+    "hirs149-certeza-e-informacao-periodo-decisorio": {
+      "method": "Declaração prospectiva da confiança antes de observar o resultado.",
+      "context": "Decisão fictícia ou cotidiana de baixo risco com desfecho ainda desconhecido.",
+      "window": "Entre a leitura e a consulta posterior ao desfecho.",
+      "limitation": "Uma declaração localizada não permite estimar calibração ou confiança geral."
+    },
+    "hirs149-distancia-estimada-e-distancia-documentada": {
+      "method": "Observação autoral de estimativa inicial e diferença entre duas datas disponíveis.",
+      "context": "Dois acontecimentos neutros de um cronograma público ou pessoal sem detalhes sensíveis.",
+      "window": "Da estimativa registrada à consulta das datas daquele mesmo par.",
+      "limitation": "Unidade, precisão das datas e familiaridade com o calendário afetam a diferença."
+    },
+    "hirs149-classificacao-de-evento-ao-mudar-marco": {
+      "method": "Classificação do mesmo acontecimento datado sob dois marcos de referência.",
+      "context": "Cronograma fictício com datas explícitas, incluindo igualdade com um dos marcos quando pertinente.",
+      "window": "Uma leitura das duas referências e uma resposta por referência.",
+      "limitation": "O registro depende das datas e da interpretação do marco. Não mede orientação temporal clínica."
+    },
+    "hirs149-alternativa-para-compromisso-vigente": {
+      "method": "Autorreflexão sobre uma escolha própria e uma alternativa considerada no mesmo domínio.",
+      "context": "Compromisso cotidiano em área escolhida, como prática criativa ou estudo livre. A pessoa pode omitir o assunto específico.",
+      "window": "Estado da consideração na ocasião do registro.",
+      "limitation": "A alternativa considerada e uma alteração efetivamente assumida são eventos distintos. O relato não classifica a identidade."
+    },
+    "hirs149-continuidade-ou-substituicao-entre-ocasioes": {
+      "method": "Observação comparativa de duas anotações próprias, mantendo a origem e as datas separadas.",
+      "context": "Revisão voluntária de registros referentes à mesma escolha e ao mesmo domínio.",
+      "window": "Intervalo entre as duas anotações identificadas. Sem segunda anotação, registrar indisponibilidade.",
+      "limitation": "As duas anotações podem compartilhar fonte e enquadramento. Ausência de anotação não demonstra ausência de mudança."
     }
   }
 }

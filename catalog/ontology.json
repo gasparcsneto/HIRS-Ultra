@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.148.0",
+  "release": "0.149.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -45242,6 +45242,255 @@
         "white-et-al-mpq-bf-2023"
       ],
       "operationalization": "Identificar o ato ou fala mostrado numa cena fictícia, separar a intenção enunciada pelo personagem da intenção atribuída por quem observa e registrar informação insuficiente quando houver ambiguidade."
+    },
+    {
+      "id": "cogatlas-condicoes-e-observacoes-em-inferencia",
+      "kind": "subdominio",
+      "label": "Condições, observações e explicações no raciocínio",
+      "definition": "Agrupamento editorial para inferências a partir de condições, generalizações ou observações com possíveis explicações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-julgamento-de-tempo",
+      "kind": "subdominio",
+      "label": "Distância e classificação temporal de acontecimentos",
+      "definition": "Agrupamento editorial para ordenar um acontecimento em relação a um marco e estimar sua distância no tempo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "crocetti-compromisso-e-reconsideracao",
+      "kind": "subdominio",
+      "label": "Compromisso, exploração e reconsideração na identidade",
+      "definition": "Agrupamento do Atlas para preservar a separação dessas três dimensões na proposta de Crocetti e colegas. Os processos próximos de outras abordagens mantêm suas próprias fichas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d09e07",
+      "kind": "faceta",
+      "label": "Raciocínio a partir de condição explícita",
+      "definition": "Raciocínio que examina o que pode ser concluído quando uma proposição estabelece uma condição e se dispõe de informação sobre seu cumprimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a590",
+      "kind": "faceta",
+      "label": "Generalização inferida de casos observados",
+      "definition": "Processo de propor uma regularidade mais ampla a partir de casos particulares. Permanece aberta a possibilidade de observações futuras incompatíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d09c5b",
+      "kind": "faceta",
+      "label": "Inferência de relação causal a partir de evidências",
+      "definition": "Processo de formular ou avaliar se uma ocorrência contribuiu para outra, considerando as condições que sustentam uma explicação causal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a20c",
+      "kind": "faceta",
+      "label": "Detecção de erro na execução",
+      "definition": "Processo que identifica uma discrepância entre uma ação, resposta ou estado obtido e o pertinente critério da tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-557b47abe9a34",
+      "kind": "faceta",
+      "label": "Certeza declarada quanto ao desfecho de uma decisão",
+      "definition": "Grau de confiança que a pessoa atribui ao próprio conhecimento sobre qual desfecho é provável naquele cenário decisório.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-cn3u8gjwlteuo",
+      "kind": "faceta",
+      "label": "Distância temporal estimada de um acontecimento",
+      "definition": "Processo de estimar quão distante no tempo está um acontecimento passado ou esperado em relação a um marco explícito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-mejaepf9qqvee",
+      "kind": "faceta",
+      "label": "Classificação de acontecimentos como passados, presentes ou futuros",
+      "definition": "Processo de colocar acontecimentos em uma categoria temporal em relação ao marco considerado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "crocetti-reconsideracao-de-compromisso",
+      "kind": "faceta",
+      "label": "Reconsideração de um compromisso identitário vigente",
+      "definition": "Consideração da possibilidade de substituir um compromisso vigente por uma alternativa no mesmo domínio. O recorte preserva a diferença entre refletir sobre uma escolha e considerar sua substituição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "id": "hirs149-conclusao-diante-de-condicao-confirmada",
+      "kind": "indicador",
+      "label": "Conclusão com confirmação da condição",
+      "definition": "Registrar a condição disponível, se ela foi confirmada na cena e a conclusão que a pessoa diz ser sustentada por essa informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar a condição disponível, se ela foi confirmada na cena e a conclusão que a pessoa diz ser sustentada por essa informação."
+    },
+    {
+      "id": "hirs149-alcance-de-regra-com-caso-contrario",
+      "kind": "indicador",
+      "label": "Alcance de regra diante de um caso contrário",
+      "definition": "Registrar a regra inicialmente proposta para casos observados, o novo caso que não a satisfaz e a restrição acrescentada ou a decisão de suspendê-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar a regra inicialmente proposta para casos observados, o novo caso que não a satisfaz e a restrição acrescentada ou a decisão de suspendê-la."
+    },
+    {
+      "id": "hirs149-criterio-distintivo-entre-causas-compativeis",
+      "kind": "indicador",
+      "label": "Informação necessária para distinguir duas explicações causais",
+      "definition": "Registrar duas explicações para o mesmo desfecho fictício, a observação adicional desejada e o resultado que enfraqueceria cada explicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar duas explicações para o mesmo desfecho fictício, a observação adicional desejada e o resultado que enfraqueceria cada explicação."
+    },
+    {
+      "id": "hirs149-discrepancia-identificada-e-fonte-do-criterio",
+      "kind": "indicador",
+      "label": "Discrepância identificada e fonte do critério",
+      "definition": "Registrar o passo executado, o critério explícito a que foi comparado e se a discrepância foi reconhecida antes ou depois da conferência externa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar o passo executado, o critério explícito a que foi comparado e se a discrepância foi reconhecida antes ou depois da conferência externa."
+    },
+    {
+      "id": "hirs149-certeza-e-informacao-periodo-decisorio",
+      "kind": "indicador",
+      "label": "Certeza declarada antes do desfecho",
+      "definition": "Registrar o desfecho esperado, a confiança declarada e a informação que poderia mudá-la antes de consultar o que ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar o desfecho esperado, a confiança declarada e a informação que poderia mudá-la antes de consultar o que ocorreu."
+    },
+    {
+      "id": "hirs149-distancia-estimada-e-distancia-documentada",
+      "kind": "indicador",
+      "label": "Distância temporal estimada e documentada",
+      "definition": "Anotar a estimativa de tempo entre dois acontecimentos neutros antes de consultar as datas, registrar a unidade e conferir a diferença quando as datas estiverem disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Anotar a estimativa de tempo entre dois acontecimentos neutros antes de consultar as datas, registrar a unidade e conferir a diferença quando as datas estiverem disponíveis."
+    },
+    {
+      "id": "hirs149-classificacao-de-evento-ao-mudar-marco",
+      "kind": "indicador",
+      "label": "Classificação do mesmo acontecimento sob dois marcos",
+      "definition": "Registrar como se classifica um acontecimento de data conhecida em relação a dois marcos declarados e em qual marco a classificação muda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar como se classifica um acontecimento de data conhecida em relação a dois marcos declarados e em qual marco a classificação muda."
+    },
+    {
+      "id": "hirs149-alternativa-para-compromisso-vigente",
+      "kind": "indicador",
+      "label": "Alternativa considerada diante de compromisso vigente",
+      "definition": "Registrar a escolha vigente, uma alternativa que seria possível adotar no mesmo domínio e se a comparação ainda está em aberto ou motivou uma decisão declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ],
+      "operationalization": "Registrar a escolha vigente, uma alternativa que seria possível adotar no mesmo domínio e se a comparação ainda está em aberto ou motivou uma decisão declarada."
+    },
+    {
+      "id": "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+      "kind": "indicador",
+      "label": "Continuidade ou substituição documentada entre ocasiões",
+      "definition": "Comparar duas anotações autorais sobre a mesma escolha, distinguindo manutenção, alternativa apenas considerada e substituição declarada, e preservando seu intervalo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ],
+      "operationalization": "Comparar duas anotações autorais sobre a mesma escolha, distinguindo manutenção, alternativa apenas considerada e substituição declarada, e preservando seu intervalo."
     }
   ],
   "relations": [
@@ -100407,6 +100656,361 @@
       "source_ids": [
         "white-et-al-mpq-bf-2023"
       ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-condicoes-e-observacoes-em-inferencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-julgamento-de-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "crocetti-compromisso-e-reconsideracao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-10",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "crocetti-compromisso-e-reconsideracao",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-formacao-identitaria-2006",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008",
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "crocetti-compromisso-e-reconsideracao",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-identidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09e07",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-condicoes-e-observacoes-em-inferencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09e07",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-1-a-1-b-4",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a590",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-condicoes-e-observacoes-em-inferencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09c5b",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-condicoes-e-observacoes-em-inferencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09c5b",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-expectativas-e-atribuicoes-causais",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a20c",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-557b47abe9a34",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-cn3u8gjwlteuo",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-julgamento-de-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-mejaepf9qqvee",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-julgamento-de-tempo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "crocetti-compromisso-e-reconsideracao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "luyckx-exploracao-profundidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008",
+        "luyckx-exploracao-compromisso-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-conclusao-diante-de-condicao-confirmada",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09e07",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-alcance-de-regra-com-caso-contrario",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a590",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-criterio-distintivo-entre-causas-compativeis",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09c5b",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-discrepancia-identificada-e-fonte-do-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a20c",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-certeza-e-informacao-periodo-decisorio",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-557b47abe9a34",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-distancia-estimada-e-distancia-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-cn3u8gjwlteuo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-classificacao-de-evento-ao-mudar-marco",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-mejaepf9qqvee",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-alternativa-para-compromisso-vigente",
+        "version": 1
+      },
+      "to": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+        "version": 1
+      },
+      "to": {
+        "id": "crocetti-reconsideracao-de-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "crocetti-rubini-meeus-identidade-2008"
+      ]
     }
   ],
   "sources": [
@@ -101500,6 +102104,12 @@
       "id": "patrick-curtin-tellegen-mpq-bf-2002",
       "citation": "Patrick, Curtin e Tellegen (2002). Development and validation of a brief form of the Multidimensional Personality Questionnaire. Psychological Assessment 14(2), 150–163. DOI 10.1037/1040-3590.14.2.150. Identificação bibliográfica da edição confirmada por Crossref e pela referência de White et al. (2023).",
       "locator": "https://doi.org/10.1037/1040-3590.14.2.150",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "crocetti-rubini-meeus-identidade-2008",
+      "citation": "Crocetti, Rubini e Meeus (2008). Capturing the dynamics of identity formation in various ethnic groups: Development and validation of a three-dimensional model. Journal of Adolescence 31(2), 207–222. DOI 10.1016/j.adolescence.2007.09.002. Publicado online em 2007. Três dimensões nomeadas no resumo primário depositado pelo editor no Crossref. Os participantes do estudo eram adolescentes.",
+      "locator": "https://doi.org/10.1016/j.adolescence.2007.09.002",
       "accessed_on": "2026-12-13"
     }
   ]

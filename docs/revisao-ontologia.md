@@ -763,3 +763,23 @@ originais preservam a procedência, a recusa e os limites da observação.
 O recorte mantém a identidade instrumental separada de observações
 situadas. Não inclui formulários, pontuação ou liberação de aplicação.
 [Folha de curadoria](../catalog/sources/hio-mpq-bf-facetas-e-observaveis.tsv)
+
+### Atlas 0.149.0. Inferência, referência temporal e compromissos
+
+Sete conceitos do Cognitive Atlas têm identificadores da edição já
+curada. O lote separa conclusões condicionais, regularidades inferidas,
+explicações causais propostas, detecção de discrepâncias, certeza
+declarada e julgamentos de distância ou posição no tempo. As relações
+com outras taxonomias representam sobreposição candidata. Os roteiros
+originais guardam condições da cena e observações que poderiam
+enfraquecer uma hipótese. [Cognitive Atlas](https://doi.org/10.3389/fninf.2011.00017)
+
+A reconsideração de um compromisso no recorte de Crocetti e colegas
+recebe dois indicadores. O primeiro registra uma alternativa considerada.
+O segundo exige duas anotações sobre o mesmo compromisso e registra
+continuidade, substituição documentada ou informação insuficiente. O
+histórico preserva a janela, a autorização e a separação entre métodos.
+A fonte primária estudou adolescentes. As atividades originais servem a
+registros descritivos localizados e preservam os bloqueios instrumentais.
+[Crocetti et al., 2008](https://doi.org/10.1016/j.adolescence.2007.09.002) ·
+[Folha de curadoria](../catalog/sources/hio-inferencia-tempo-e-compromisso.tsv)
