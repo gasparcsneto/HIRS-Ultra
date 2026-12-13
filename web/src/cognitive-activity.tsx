@@ -80,7 +80,7 @@ type BinaryDesign = {
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
     length_case?: LengthCase; directional_cue?: DirectionalCue; conditional_counts?: number[][]
     notice_comparison?: NoticeComparison; document_search?: DocumentSearch
-    planned_slots_ms?: [number, number]; finite_plan?: FinitePlan }[]
+    planned_slots_ms?: number[]; finite_plan?: FinitePlan }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -613,7 +613,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         } catch {
           failAudio()
         }
-      } else if (preview?.length === 2 && fixed?.planned_slots_ms && design?.max_slot_deviation_ms) {
+      } else if (preview?.length === 2 && fixed?.planned_slots_ms?.length === 2 && design?.max_slot_deviation_ms) {
         const planned = fixed.planned_slots_ms
         const tolerance = design.max_slot_deviation_ms
         schedule(400, () => {

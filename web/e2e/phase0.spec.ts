@@ -3030,13 +3030,17 @@ test('compara janelas do navegador e registra desvios como interrupção', async
   await task.getByRole('checkbox').check()
   await page.evaluate(() => {
     const original = window.setTimeout.bind(window)
-    window.setTimeout = (callback, delay, ...args) => {
-      if (delay === 800) {
-        window.setTimeout = original
-        return original(callback, 1100, ...args)
-      }
-      return original(callback, delay, ...args)
-    }
+    Object.defineProperty(window, 'setTimeout', {
+      configurable: true,
+      writable: true,
+      value: (callback: TimerHandler, delay?: number, ...args: unknown[]) => {
+        if (delay === 800) {
+          window.setTimeout = original
+          return original(callback, 1100, ...args)
+        }
+        return original(callback, delay, ...args)
+      },
+    })
   })
   await start.click()
   await expect(task.getByText('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')).toBeVisible()
