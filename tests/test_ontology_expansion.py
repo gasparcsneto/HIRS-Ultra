@@ -330,6 +330,26 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(facet.startswith("ab5c-") and not before.get(facet) for facet in selected_facets))
         self.assertTrue(all(link["source_ids"] == ["ipip-ab5c-preliminar"] for link in batch["relations"]))
 
+    def test_obo_operations_keep_language_capabilities_and_appraisals_distinct(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-obo-operations-and-appraisal-batch.json")
+        sheet = catalog / "sources/hio-operacoes-comunicacao-e-avaliacao-obo.tsv"
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(sum(node["kind"] == "subdominio" for node in batch["nodes"]), 10)
+        self.assertEqual(sum(node["kind"] == "indicador" for node in batch["nodes"]), 26)
+        classifications = classes.overrides(sheet)
+        _, parents, observations = current_graph(release)
+        self.assertEqual(parents["obo-mf-0000090"], {"obo-mf-0000086"})
+        self.assertEqual(parents["obo-mf-0000087"], {"obo-mf-0000089"})
+        self.assertEqual(classifications["obo-mf-0000051"], (1, "capacidade_cognitiva"))
+        self.assertEqual(classifications["obo-mf-0000046"], (1, "indeterminado"))
+        self.assertEqual(classifications["obo-mfoem-000082"], (1, "crenca"))
+        self.assertEqual(set(observations["obo-mfoem-000059"]), {"hirs126-pista-precedente-e-previsibilidade-declarada"})
+        self.assertEqual(set(observations["obo-mfoem-000060"]), {"hirs126-expectativa-previa-e-evento-registrado"})
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1289,6 +1309,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-situados-ab5c.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-comunicacao-e-avaliacao-obo.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

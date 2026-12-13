@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.125.0",
+  "ontology_release": "0.126.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6067,6 +6067,162 @@
       "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
       "window": "Após leitura de uma proposta autoral de baixo risco.",
       "limitation": "Número de consequências não indica profundidade pessoal. O encadeamento depende de informação disponível e conhecimento do tema."
+    },
+    "hirs126-contagem-com-regras-e-pontos-de-interrupcao": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "De uma instrução inicial até a resposta da mesma tentativa.",
+      "limitation": "O resultado não confirma a estratégia interna. Dificuldade, familiaridade e modalidade de resposta podem variar."
+    },
+    "hirs126-resultado-e-estrategia-relatada-em-calculo-mental": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após a resposta e antes de revelar o resultado de referência.",
+      "limitation": "Uma solução correta pode envolver estratégias diferentes. Apoio não observado e diferenças de experiência limitam a comparação."
+    },
+    "hirs126-rule-e-solucao-em-problema-matematico": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após um problema completo com domínio de números e critérios fixados.",
+      "limitation": "A regra relatada pode divergir do procedimento efetivo. Dificuldade dos requisitos e conhecimentos prévios condicionam o resultado."
+    },
+    "hirs126-estrategia-visual-e-resposta-com-referencia": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após uma tentativa com estímulo próprio apresentado sob condições conhecidas.",
+      "limitation": "Uma resposta não identifica a estratégia mental. Tamanho da apresentação, tempo e familiaridade também afetam a execução."
+    },
+    "hirs126-passo-e-restricao-linguistica-na-solucao": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Depois de responder e antes de receber uma solução externa.",
+      "limitation": "Vocabulário, interpretação da regra e memória podem influir. O resultado descreve a tarefa em uma língua especificada."
+    },
+    "hirs126-instrucao-da-partitura-e-interpretacao-declarada": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após leitura de um trecho curto delimitado e antes de consultar outra interpretação.",
+      "limitation": "Exposição à notação, familiaridade e relação entre leitura e execução variam. Um trecho não mede capacidade musical geral."
+    },
+    "hirs126-leitura-de-trecho-e-unidade-textual-identificada": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Uma leitura de trecho com língua e formato registrados.",
+      "limitation": "Identificar uma unidade escrita difere de compreender o texto. Formato, acessibilidade e experiência com a língua condicionam a observação."
+    },
+    "hirs126-instrucao-linguistica-parafrase-e-parte-incerta": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após a primeira leitura ou escuta, antes do esclarecimento.",
+      "limitation": "A paráfrase também depende da produção expressiva. Registre língua e forma de apresentação, sem transformar a resposta em medida geral."
+    },
+    "hirs126-finalidade-e-recepcao-de-mensagem-escrita": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Entre o envio declarado e a primeira confirmação acessível.",
+      "limitation": "Ler ou receber uma mensagem difere de interpretá-la. Sem confirmação, a disponibilidade fica indeterminada."
+    },
+    "hirs126-unidade-linguistica-sinalizada-com-contexto-referido": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Uma ocasião voluntária de comunicação em uma língua de sinais identificada pela pessoa.",
+      "limitation": "Línguas de sinais têm unidades linguísticas. A classificação não permite inferir competência, equivalência com fala ou compreensão de terceiros."
+    },
+    "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Durante uma comunicação por gesto em uma situação delimitada.",
+      "limitation": "A resposta observada não confirma intenção ou compreensão alheia. Manter separadas unidades de uma língua de sinais."
+    },
+    "hirs126-inicio-referido-e-velocidade-percebida-do-acontecimento": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após delimitar a primeira etapa de um acontecimento próprio ou fictício.",
+      "limitation": "Início súbito difere de evento inesperado. A origem temporal e o acesso à ocasião devem permanecer explícitos."
+    },
+    "hirs126-contato-anterior-referido-e-familiaridade-percebida": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após a apresentação ou no primeiro relato de uma situação neutra.",
+      "limitation": "Relato de familiaridade pode ocorrer sem origem identificada. Informação posterior pode mudar como a pessoa interpreta a sensação."
+    },
+    "hirs126-pista-precedente-e-previsibilidade-declarada": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Antes da revelação da ocorrência, ou com ordem conhecida em uma narrativa autoral.",
+      "limitation": "Previsibilidade atribuída difere da expectativa efetivamente registrada. Saber o que ocorreu pode influir no relato retrospectivo."
+    },
+    "hirs126-expectativa-previa-e-evento-registrado": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Do registro anterior à confirmação ou ausência do acontecimento.",
+      "limitation": "Expectativa não documentada pode ser reconstruída retrospectivamente. Registro faltante não equivale a surpresa."
+    },
+    "hirs126-meta-declarada-e-importancia-atribuida-ao-evento": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Em seguida à situação e com fonte de meta anterior conhecida ou indeterminada.",
+      "limitation": "A relevância atribuída pode mudar com o contexto. Não implica que o evento causou progresso ou prejuízo."
+    },
+    "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Depois de ler a narrativa, antes de consultar outra interpretação.",
+      "limitation": "Uma atribuição é uma crença declarada. Indícios podem apoiar hipóteses concorrentes sem demonstrar causalidade."
+    },
+    "hirs126-intencao-atribuida-e-apoio-textual-em-cena": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após uma cena autoral com consequências descritas.",
+      "limitation": "Consequência e intenção são diferentes. Inferir intenção não estabelece o estado da personagem ou de terceiros."
+    },
+    "hirs126-prazo-e-urgencia-percebida-para-responder": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Antes da primeira ação ou em ordem explícita de uma cena autoral.",
+      "limitation": "Prazo, urgência percebida e ação imediata não são equivalentes. Fadiga e alternativas podem influir."
+    },
+    "hirs126-criterio-e-justica-atribuida-ao-tratamento": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após o tratamento explicitado na cena autoral.",
+      "limitation": "Critérios de justiça podem divergir. A atividade documenta uma interpretação situada sem estabelecer correção moral."
+    },
+    "hirs126-frequencia-cardiaca-disponivel-e-origem": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Comparar uma referência declarada e uma ocasião escolhida, com ordem conhecida.",
+      "limitation": "A posição corporal, atividade, dispositivo e qualidade do registro podem influir. Um valor não identifica emoção, condição clínica ou processamento psicológico."
+    },
+    "hirs126-ritmo-respiratorio-referido-e-condicoes-da-ocasiao": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Uma janela breve de cuidado pessoal sem exercício induzido.",
+      "limitation": "Respiração percebida e medida diferem. Atividade e ambiente afetam ambas. Sem finalidade diagnóstica."
+    },
+    "hirs126-pressao-propria-dos-labios-percebida-na-ocasiao": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Um episódio próprio delimitado, sem câmera ou imagem de terceiros.",
+      "limitation": "A lembrança do movimento é parcial e sua ocorrência não informa o estado afetivo. Não combinar com sorriso ou expressão de terceiros por semelhança visual."
+    },
+    "hirs126-prazer-referido-e-modalidade-sensorial-declarada": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após apresentação própria, cotidiana e facultativa.",
+      "limitation": "O objeto e o contexto podem influir conjuntamente. Uma ocorrência não estima sensibilidade geral."
+    },
+    "hirs126-prazer-em-dominio-e-etapa-da-atividade": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após uma etapa voluntária de aprendizagem ou execução.",
+      "limitation": "Prazer e percepção de domínio podem coexistir sem equivalência. Feedback, dificuldade e expectativa condicionam o relato."
+    },
+    "hirs126-prazer-estetico-referido-e-objeto-descrito": {
+      "method": "registro descritivo situado de uma ocasião ou tarefa autorizada de baixo risco",
+      "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
+      "window": "Após contato escolhido pela pessoa em uma ocasião delimitada.",
+      "limitation": "As referências estéticas podem mudar com experiência, contexto ou modo de apresentação. O relato não indica gosto universal."
     }
   }
 }

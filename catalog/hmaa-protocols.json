@@ -1,5 +1,5 @@
 {
-  "version": "1.39.0",
+  "version": "1.40.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -15368,6 +15368,411 @@
               "id": "qualificar",
               "prompt": "Havia tempo documentado? Indique origem, dispositivo ou ausência sem deduzir o tempo da impressão.",
               "observable": "Tempo e procedência ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_regras_e_apoio_na_contagem",
+      "title": "Registrar regra e apoio em uma contagem",
+      "instruction": "Escolha uma contagem autoral e curta. Defina início, passo e limite. Registre o último número e como conduziu a tarefa.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000008",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o resultado, a regra, as interrupções e a estratégia relatada.",
+        "completion": "Guardar a regra e o resultado ou omissão, com as condições de execução.",
+        "limitation": "Um resultado não confirma o procedimento mental. Incluir apoio escrito ou oral no registro, quando usado.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar regra e apoio em uma contagem». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-contagem-com-regras-e-pontos-de-interrupcao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs126-contagem-com-regras-e-pontos-de-interrupcao, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o primeiro número, o passo e o limite?",
+              "observable": "Regra da contagem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual número foi alcançado? Usou apoio escrito, oral ou relatou contagem mental?",
+              "observable": "Resultado e método relatado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A contagem foi interrompida ou mudou de regra? Indique quando ou deixe em aberto.",
+              "observable": "Condições e interrupção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_solucao_visual_e_estrategia_relatada",
+      "title": "Separar solução visual e estratégia relatada",
+      "instruction": "Selecione um pequeno problema visual de sua autoria ou autorizado. Registre a resposta antes de consultar a referência e evite reproduzir material protegido.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000071",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir resposta, referência e estratégia visual relatada.",
+        "completion": "Guardar consulta e resposta em categorias gerais, com estratégia ou incerteza.",
+        "limitation": "A estratégia relatada pode divergir da usada na tarefa. O contexto, a visualização e as instruções condicionam a resposta.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar solução visual e estratégia relatada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-estrategia-visual-e-resposta-com-referencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs126-estrategia-visual-e-resposta-com-referencia, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que relação visual era relevante, e em que condições viu a tarefa?",
+              "observable": "Condição e natureza da relação visual"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que solução escolheu antes de consultar a referência?",
+              "observable": "Solução inicial e eventual ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Usou posição, forma ou outra pista, segundo seu relato? Indique a dúvida ou alternativa.",
+              "observable": "Estratégia relatada ou indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_instrucao_e_leitura_da_partitura",
+      "title": "Descrever uma instrução lida em partitura",
+      "instruction": "Selecione um trecho de partitura próprio ou autorizado que consiga ler. Anote apenas o tipo de instrução que interpretou e a leitura que fez, sem copiar o trecho.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000044",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a representação musical e a interpretação referida.",
+        "completion": "Guardar modalidade, instrução, interpretação e informação ausente.",
+        "limitation": "Familiaridade com notação e possibilidade de execução variam. Uma leitura situada não mede a capacidade musical geral.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma instrução lida em partitura». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-instrucao-da-partitura-e-interpretacao-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs126-instrucao-da-partitura-e-interpretacao-declarada, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de notação e de instrução estava presente?",
+              "observable": "Notação e classe de instrução"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que interpretação fez antes de ouvir qualquer comparação?",
+              "observable": "Interpretação declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve execução, incerteza ou necessidade de consulta externa?",
+              "observable": "Execução, dúvida ou consulta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "parafrasear_instrucao_e_identificar_parte_incerta",
+      "title": "Parafrasear uma instrução e indicar a parte incerta",
+      "instruction": "Use a instrução autoral: reserve dois espaços na folha e deixe o espaço final livre. Descreva o que entendeu antes de pedir esclarecimento.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000050",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o conteúdo interpretado da parte que admite mais de uma leitura.",
+        "completion": "Guardar paráfrase breve, alternativa e ponto de incerteza.",
+        "limitation": "A explicação oral ou escrita também depende da expressão. A instrução curta admite dúvidas de referência espacial.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Parafrasear uma instrução e indicar a parte incerta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-instrucao-linguistica-parafrase-e-parte-incerta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs126-instrucao-linguistica-parafrase-e-parte-incerta, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Como reescreveria a instrução com suas palavras?",
+              "observable": "Paráfrase"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual espaço é o final? Indique a informação que precisaria para decidir se houver dúvida.",
+              "observable": "Parte incerta e alternativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A dúvida surgiu da palavra, da ordem ou de uma condição que a instrução não explicou?",
+              "observable": "Tipo de lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_modalidade_sinalizada_e_contexto",
+      "title": "Registrar uma comunicação em língua de sinais",
+      "instruction": "Se conhece uma língua de sinais, escolha uma interação voluntária que consiga descrever sem gravar imagens ou nomear pessoas. Caso contrário, deixe a atividade em aberto.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000086",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar modalidade linguística, contexto e compreensão declarada de uma unidade.",
+        "completion": "Guardar contexto e língua, ou registrar que a informação está indisponível.",
+        "limitation": "Língua de sinais tem unidades linguísticas. A observação não avalia fluência nem compreensão alheia.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma comunicação em língua de sinais». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-unidade-linguistica-sinalizada-com-contexto-referido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs126-unidade-linguistica-sinalizada-com-contexto-referido, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que língua de sinais usou, se quiser informar? Em que tipo de contexto?",
+              "observable": "Língua e contexto facultativos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A unidade em foco ficou compreensível, indeterminada ou sem registro?",
+              "observable": "Compreensão declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição afetou a interpretação ou a decisão de não registrar?",
+              "observable": "Condição de comunicação ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_pista_anterior_e_previsibilidade",
+      "title": "Distinguir pista anterior e previsibilidade",
+      "instruction": "Considere uma cena fictícia. Um aviso na porta diz que o encontro mudou de sala antes de a equipe chegar. Descreva quais sinais estavam disponíveis antes da chegada.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir pista anterior, possibilidade percebida de antecipar e o acontecimento confirmado.",
+        "completion": "Guardar ordem, pista, leitura e possibilidade de abstenção.",
+        "limitation": "Uma pista disponível pode não ter sido vista. Previsibilidade não confirma a expectativa de quem chegou.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir pista anterior e previsibilidade». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-pista-precedente-e-previsibilidade-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs126-pista-precedente-e-previsibilidade-declarada, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a pista e quando estava disponível?",
+              "observable": "Pista e ordem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que acontecimento ela permitiria antecipar, se compreendida?",
+              "observable": "Previsibilidade atribuída"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação falta sobre acesso à pista? Deixe em aberto se necessário.",
+              "observable": "Lacuna e limite da leitura"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "guardar_expectativa_antes_da_ocorrencia",
+      "title": "Guardar uma expectativa antes da ocorrência",
+      "instruction": "Escolha uma ocorrência futura cotidiana de baixo risco e que possa acompanhar. Registre a expectativa antes e complete o registro da ocorrência quando houver informação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a expectativa registrada antes da ocorrência e o desfecho que ficou disponível.",
+        "completion": "Guardar registros de momentos distintos ou indicar ausência de confirmação.",
+        "limitation": "Se a primeira anotação foi feita depois, classifique-a como retrospectiva. A confirmação do evento não qualifica a precisão geral da pessoa.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Guardar uma expectativa antes da ocorrência». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-expectativa-previa-e-evento-registrado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs126-expectativa-previa-e-evento-registrado, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ocorrência selecionou e em que momento registrou sua expectativa?",
+              "observable": "Expectativa e registro anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois, que ocorrência conseguiu confirmar e com que informação?",
+              "observable": "Ocorrência e origem da informação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve dados ausentes ou mudança de contexto entre os momentos?",
+              "observable": "Lacuna ou mudança contextual"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_urgencia_e_prazo_de_resposta",
+      "title": "Situar urgência percebida e prazo de resposta",
+      "instruction": "Escolha uma ocasião neutra em que percebeu urgência para responder. Registre o prazo disponível e sua reação, sem identificar outras pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o prazo disponível, a urgência percebida e a resposta eventual.",
+        "completion": "Guardar o contexto, prazo e ação ou ausência de algum dado.",
+        "limitation": "Prazo e urgência podem divergir. Alternativas e contexto afetam a resposta.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar urgência percebida e prazo de resposta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-prazo-e-urgencia-percebida-para-responder",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs126-prazo-e-urgencia-percebida-para-responder, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Havia um prazo explícito? Indique o momento conhecido ou que o prazo ficou indeterminado.",
+              "observable": "Prazo, ausência ou incerteza"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como percebeu a urgência antes de agir, se lembra?",
+              "observable": "Urgência percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que fez a seguir? Havia alternativas disponíveis?",
+              "observable": "Resposta e condições da ação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_dominio_declarado_e_prazer_na_atividade",
+      "title": "Separar domínio declarado e prazer na atividade",
+      "instruction": "Escolha uma etapa de uma atividade voluntária. Descreva a percepção de domínio e qualquer prazer que queira relatar, mantendo o resultado em campo separado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000035",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar prazer, domínio percebido e resultado em uma etapa descrita.",
+        "completion": "Guardar campos de percepção e resultado ou sua ausência.",
+        "limitation": "Uma etapa não mede capacidade nem confirma estado de fluxo. Dificuldade, esforço e retorno podem mudar a experiência.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar domínio declarado e prazer na atividade». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs126-prazer-em-dominio-e-etapa-da-atividade, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a etapa e que resultado foi registrado?",
+              "observable": "Etapa e resultado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como percebeu seu domínio nessa etapa, se quiser informar?",
+              "observable": "Domínio percebido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve prazer, outra experiência ou ausência? Pode omitir.",
+              "observable": "Experiência facultativa"
             }
           ]
         }

@@ -406,3 +406,24 @@ O lote aditivo foi revisado sobre a edição 0.124.0 com o digest
 `ffc950b0554cae243f33f83c17705ee8b1d89971659b86938bb61d012f934dc1`.
 A tabela de proveniência e o guia de cada indicador registram condições,
 janela e limitações. [Fonte já catalogada no Atlas](https://ipip.ori.org/newAB5CTable.htm)
+
+### Operações, comunicação e avaliação nas ontologias OBO
+
+O Atlas 0.126.0 acrescenta dez agrupamentos, 42 características
+candidatas e 26 indicadores propostos com base nas edições CC BY 3.0
+já registradas da MF e da MFOEM. A folha de curadoria preserva a IRI,
+a origem do vínculo e se a fonte fornecia definição textual. Quando
+fornecia somente rótulo e posição, a ficha apresenta uma descrição
+limitada ao que essa estrutura permite. Os grupos distribuem o recorte
+entre operações cognitivas, resolução de problemas, música, linguagem,
+comunicação e experiência afetiva.
+
+As fichas distinguem comunicação em uma língua de sinais e gestos
+não linguísticos. Capacidades musicais que dependem de execução e
+coordenação ficam com classe transversal em revisão. As avaliações
+de causalidade e intenção são crenças declaradas nas fichas. Os
+registros corporais conservam suas condições, fonte e eventuais
+lacunas e não identificam o estado emocional. O lote passou pela
+revisão aditiva na base 0.125.0 com o digest
+`70e6da61c16952ba9193db59f784d996f9393c72de22b15fa9a618ef82c3adba`.
+[MF](https://purl.obolibrary.org/obo/mf.owl) · [MFOEM](https://purl.obolibrary.org/obo/mfoem.owl) · [Licença](https://creativecommons.org/licenses/by/3.0/)

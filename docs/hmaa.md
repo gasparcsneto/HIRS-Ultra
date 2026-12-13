@@ -1079,3 +1079,16 @@ tarefas, revisão após um critério já satisfeito, primeira decisão diante
 de um obstáculo ou prontidão percebida com tempo registrado à parte.
 Cada roteiro preserva sua finalidade, consentimento, procedência e
 possibilidade de abstenção. [Curadoria dos indicadores](revisao-ontologia.md#operacionalização-de-facetas-do-ab5c)
+
+### Resolução, comunicação e avaliação de situações
+
+O catálogo 1.40.0 disponibiliza nove roteiros próprios entre Standard,
+Advanced e Deep. Eles guardam separadamente resultado e estratégia
+referida na contagem ou solução visual, instrução e interpretação
+musical, paráfrase e dúvida, e modalidade de uma comunicação em língua
+de sinais. Os roteiros afetivos separam pista, expectativa, prazo,
+urgência e prazer associado a uma atividade.
+
+Cada coleta possui finalidade e consentimento próprios, admite
+abstenção e conserva informações de terceiros fora do registro.
+[Revisão das fontes e dos indicadores](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo)

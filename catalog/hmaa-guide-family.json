@@ -8313,6 +8313,357 @@
           "observable": "Tempo e procedência ou ausência"
         }
       ]
+    },
+    {
+      "id": "registrar_regras_e_apoio_na_contagem",
+      "edition": "1.0.0",
+      "title": "Registrar regra e apoio em uma contagem",
+      "scope": "obo-mf-0000008",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-contagem-com-regras-e-pontos-de-interrupcao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000004",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Escolha uma contagem autoral e curta. Defina início, passo e limite. Registre o último número e como conduziu a tarefa.",
+      "purpose": "Separar o resultado, a regra, as interrupções e a estratégia relatada.",
+      "completion": "Guardar a regra e o resultado ou omissão, com as condições de execução.",
+      "limitation": "Um resultado não confirma o procedimento mental. Incluir apoio escrito ou oral no registro, quando usado.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar regra e apoio em uma contagem». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era o primeiro número, o passo e o limite?",
+          "observable": "Regra da contagem"
+        },
+        {
+          "prompt": "Qual número foi alcançado? Usou apoio escrito, oral ou relatou contagem mental?",
+          "observable": "Resultado e método relatado"
+        },
+        {
+          "prompt": "A contagem foi interrompida ou mudou de regra? Indique quando ou deixe em aberto.",
+          "observable": "Condições e interrupção"
+        }
+      ]
+    },
+    {
+      "id": "separar_solucao_visual_e_estrategia_relatada",
+      "edition": "1.0.0",
+      "title": "Separar solução visual e estratégia relatada",
+      "scope": "obo-mf-0000071",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-estrategia-visual-e-resposta-com-referencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000011",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Selecione um pequeno problema visual de sua autoria ou autorizado. Registre a resposta antes de consultar a referência e evite reproduzir material protegido.",
+      "purpose": "Distinguir resposta, referência e estratégia visual relatada.",
+      "completion": "Guardar consulta e resposta em categorias gerais, com estratégia ou incerteza.",
+      "limitation": "A estratégia relatada pode divergir da usada na tarefa. O contexto, a visualização e as instruções condicionam a resposta.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar solução visual e estratégia relatada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que relação visual era relevante, e em que condições viu a tarefa?",
+          "observable": "Condição e natureza da relação visual"
+        },
+        {
+          "prompt": "Que solução escolheu antes de consultar a referência?",
+          "observable": "Solução inicial e eventual ausência"
+        },
+        {
+          "prompt": "Usou posição, forma ou outra pista, segundo seu relato? Indique a dúvida ou alternativa.",
+          "observable": "Estratégia relatada ou indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_instrucao_e_leitura_da_partitura",
+      "edition": "1.0.0",
+      "title": "Descrever uma instrução lida em partitura",
+      "scope": "obo-mf-0000044",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-instrucao-da-partitura-e-interpretacao-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000053",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Selecione um trecho de partitura próprio ou autorizado que consiga ler. Anote apenas o tipo de instrução que interpretou e a leitura que fez, sem copiar o trecho.",
+      "purpose": "Distinguir a representação musical e a interpretação referida.",
+      "completion": "Guardar modalidade, instrução, interpretação e informação ausente.",
+      "limitation": "Familiaridade com notação e possibilidade de execução variam. Uma leitura situada não mede a capacidade musical geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma instrução lida em partitura». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de notação e de instrução estava presente?",
+          "observable": "Notação e classe de instrução"
+        },
+        {
+          "prompt": "Que interpretação fez antes de ouvir qualquer comparação?",
+          "observable": "Interpretação declarada"
+        },
+        {
+          "prompt": "Houve execução, incerteza ou necessidade de consulta externa?",
+          "observable": "Execução, dúvida ou consulta"
+        }
+      ]
+    },
+    {
+      "id": "parafrasear_instrucao_e_identificar_parte_incerta",
+      "edition": "1.0.0",
+      "title": "Parafrasear uma instrução e indicar a parte incerta",
+      "scope": "obo-mf-0000050",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-instrucao-linguistica-parafrase-e-parte-incerta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000051",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Use a instrução autoral: reserve dois espaços na folha e deixe o espaço final livre. Descreva o que entendeu antes de pedir esclarecimento.",
+      "purpose": "Separar o conteúdo interpretado da parte que admite mais de uma leitura.",
+      "completion": "Guardar paráfrase breve, alternativa e ponto de incerteza.",
+      "limitation": "A explicação oral ou escrita também depende da expressão. A instrução curta admite dúvidas de referência espacial.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Parafrasear uma instrução e indicar a parte incerta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Como reescreveria a instrução com suas palavras?",
+          "observable": "Paráfrase"
+        },
+        {
+          "prompt": "Qual espaço é o final? Indique a informação que precisaria para decidir se houver dúvida.",
+          "observable": "Parte incerta e alternativa"
+        },
+        {
+          "prompt": "A dúvida surgiu da palavra, da ordem ou de uma condição que a instrução não explicou?",
+          "observable": "Tipo de lacuna"
+        }
+      ]
+    },
+    {
+      "id": "registrar_modalidade_sinalizada_e_contexto",
+      "edition": "1.0.0",
+      "title": "Registrar uma comunicação em língua de sinais",
+      "scope": "obo-mf-0000086",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-unidade-linguistica-sinalizada-com-contexto-referido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000090",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Se conhece uma língua de sinais, escolha uma interação voluntária que consiga descrever sem gravar imagens ou nomear pessoas. Caso contrário, deixe a atividade em aberto.",
+      "purpose": "Guardar modalidade linguística, contexto e compreensão declarada de uma unidade.",
+      "completion": "Guardar contexto e língua, ou registrar que a informação está indisponível.",
+      "limitation": "Língua de sinais tem unidades linguísticas. A observação não avalia fluência nem compreensão alheia.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma comunicação em língua de sinais». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que língua de sinais usou, se quiser informar? Em que tipo de contexto?",
+          "observable": "Língua e contexto facultativos"
+        },
+        {
+          "prompt": "A unidade em foco ficou compreensível, indeterminada ou sem registro?",
+          "observable": "Compreensão declarada"
+        },
+        {
+          "prompt": "Que condição afetou a interpretação ou a decisão de não registrar?",
+          "observable": "Condição de comunicação ou ausência"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_pista_anterior_e_previsibilidade",
+      "edition": "1.0.0",
+      "title": "Distinguir pista anterior e previsibilidade",
+      "scope": "obo-mfoem-000005",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-pista-precedente-e-previsibilidade-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000059",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Considere uma cena fictícia. Um aviso na porta diz que o encontro mudou de sala antes de a equipe chegar. Descreva quais sinais estavam disponíveis antes da chegada.",
+      "purpose": "Distinguir pista anterior, possibilidade percebida de antecipar e o acontecimento confirmado.",
+      "completion": "Guardar ordem, pista, leitura e possibilidade de abstenção.",
+      "limitation": "Uma pista disponível pode não ter sido vista. Previsibilidade não confirma a expectativa de quem chegou.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir pista anterior e previsibilidade». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a pista e quando estava disponível?",
+          "observable": "Pista e ordem"
+        },
+        {
+          "prompt": "Que acontecimento ela permitiria antecipar, se compreendida?",
+          "observable": "Previsibilidade atribuída"
+        },
+        {
+          "prompt": "Que informação falta sobre acesso à pista? Deixe em aberto se necessário.",
+          "observable": "Lacuna e limite da leitura"
+        }
+      ]
+    },
+    {
+      "id": "guardar_expectativa_antes_da_ocorrencia",
+      "edition": "1.0.0",
+      "title": "Guardar uma expectativa antes da ocorrência",
+      "scope": "obo-mfoem-000005",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-expectativa-previa-e-evento-registrado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000060",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Escolha uma ocorrência futura cotidiana de baixo risco e que possa acompanhar. Registre a expectativa antes e complete o registro da ocorrência quando houver informação.",
+      "purpose": "Separar a expectativa registrada antes da ocorrência e o desfecho que ficou disponível.",
+      "completion": "Guardar registros de momentos distintos ou indicar ausência de confirmação.",
+      "limitation": "Se a primeira anotação foi feita depois, classifique-a como retrospectiva. A confirmação do evento não qualifica a precisão geral da pessoa.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Guardar uma expectativa antes da ocorrência». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ocorrência selecionou e em que momento registrou sua expectativa?",
+          "observable": "Expectativa e registro anterior"
+        },
+        {
+          "prompt": "Depois, que ocorrência conseguiu confirmar e com que informação?",
+          "observable": "Ocorrência e origem da informação"
+        },
+        {
+          "prompt": "Houve dados ausentes ou mudança de contexto entre os momentos?",
+          "observable": "Lacuna ou mudança contextual"
+        }
+      ]
+    },
+    {
+      "id": "situar_urgencia_e_prazo_de_resposta",
+      "edition": "1.0.0",
+      "title": "Situar urgência percebida e prazo de resposta",
+      "scope": "obo-mfoem-000005",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-prazo-e-urgencia-percebida-para-responder",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000088",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Escolha uma ocasião neutra em que percebeu urgência para responder. Registre o prazo disponível e sua reação, sem identificar outras pessoas.",
+      "purpose": "Separar o prazo disponível, a urgência percebida e a resposta eventual.",
+      "completion": "Guardar o contexto, prazo e ação ou ausência de algum dado.",
+      "limitation": "Prazo e urgência podem divergir. Alternativas e contexto afetam a resposta.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar urgência percebida e prazo de resposta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Havia um prazo explícito? Indique o momento conhecido ou que o prazo ficou indeterminado.",
+          "observable": "Prazo, ausência ou incerteza"
+        },
+        {
+          "prompt": "Como percebeu a urgência antes de agir, se lembra?",
+          "observable": "Urgência percebida"
+        },
+        {
+          "prompt": "O que fez a seguir? Havia alternativas disponíveis?",
+          "observable": "Resposta e condições da ação"
+        }
+      ]
+    },
+    {
+      "id": "separar_dominio_declarado_e_prazer_na_atividade",
+      "edition": "1.0.0",
+      "title": "Separar domínio declarado e prazer na atividade",
+      "scope": "obo-mfoem-000035",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000037",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Escolha uma etapa de uma atividade voluntária. Descreva a percepção de domínio e qualquer prazer que queira relatar, mantendo o resultado em campo separado.",
+      "purpose": "Situar prazer, domínio percebido e resultado em uma etapa descrita.",
+      "completion": "Guardar campos de percepção e resultado ou sua ausência.",
+      "limitation": "Uma etapa não mede capacidade nem confirma estado de fluxo. Dificuldade, esforço e retorno podem mudar a experiência.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar domínio declarado e prazer na atividade». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a etapa e que resultado foi registrado?",
+          "observable": "Etapa e resultado"
+        },
+        {
+          "prompt": "Como percebeu seu domínio nessa etapa, se quiser informar?",
+          "observable": "Domínio percebido"
+        },
+        {
+          "prompt": "Houve prazer, outra experiência ou ausência? Pode omitir.",
+          "observable": "Experiência facultativa"
+        }
+      ]
     }
   ]
 }
