@@ -104,7 +104,8 @@ function observationLabel(row: Observation) {
   const date = `${observationDateOrigin(row.method)} ${row.observed_at.slice(0, 10).split('-').reverse().join('/')}`
   return [methods[row.method], date, row.context && contexts[row.context]].filter(Boolean).join(' · ')
 }
-const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
+export const normalizeAtlasSearch = (value: string) =>
+  value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
 export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
   const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
@@ -124,20 +125,20 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
     const investigable = new Map(candidates.filter((item) => item.kind !== 'macrodominio')
       .map((item) => [item.id, item.version]))
-    const searchKeys = new Map([...latest].map(([id, item]) => [id, fold(item.label + ' ' + id)]))
+    const searchKeys = new Map([...latest].map(([id, item]) => [id, normalizeAtlasSearch(item.label + ' ' + id)]))
     const byRevision = new Map(nodes.map((item) => [`${item.id}:${item.version}`, item]))
     return { latest, candidates, investigable, searchKeys, byRevision }
   }, [nodes])
   const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
   const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
-  const term = fold(query.trim())
+  const term = normalizeAtlasSearch(query.trim())
   const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
     && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))).slice(0, 30)
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => {
       const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
-      return filter !== 'lacunas' && ((searchKeys.get(row.node_id) ?? fold(row.node_id)).includes(term)
-        || (recorded && fold(recorded.label).includes(term)))
+      return filter !== 'lacunas' && ((searchKeys.get(row.node_id) ?? normalizeAtlasSearch(row.node_id)).includes(term)
+        || (recorded && normalizeAtlasSearch(recorded.label).includes(term)))
     })
   const olderRevisions = dossier ? [...new Set(dossier.links.map((link) => link.node_version))]
     .filter((version) => version !== dossier.node.version)

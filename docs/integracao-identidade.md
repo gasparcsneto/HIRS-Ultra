@@ -181,3 +181,12 @@ Quando um registro sustenta mais de um vínculo no dossiê, a
 perspectiva integrativa apresenta as duas contagens. Métodos e
 registros distintos podem compartilhar participante, ocasião
 ou instrumento. A independência permanece indeterminada.
+
+A busca de macrodomínios reaproveita o índice da edição carregada.
+O catálogo detalhado é materializado ao abrir a seção e mantém a
+seleção quando o filtro de macrodomínios muda. Em um ensaio Node
+24 do Atlas 0.122.0, com 3.061 linhas de revisão e 50 macrodomínios,
+sete consultas retornaram os mesmos identificadores. A mediana
+do cálculo isolado passou de 0,343 ms para 0,0011 ms por consulta
+com o índice pronto. O ensaio não inclui renderização, rede ou
+medições em dispositivo físico.

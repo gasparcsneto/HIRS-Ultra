@@ -1,10 +1,10 @@
-import { EvidenceIntegration } from './evidence-integration'
+import { atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
 import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
@@ -348,16 +348,24 @@ function Atlas({ foundation }: { foundation: Foundation }) {
     window.addEventListener('hashchange', refresh)
     return () => window.removeEventListener('hashchange', refresh)
   }, [])
-  const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
-  const currentNodes = [...latestOntologyNodes(foundation.ontology.nodes).values()]
-    .filter(({ status }) => status !== 'descontinuado')
-  const macros = currentNodes.filter(({ kind }) => kind === 'macrodominio')
-  const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
+  const { macros, candidateNodes } = useMemo(() => {
+    const current = [...latestOntologyNodes(foundation.ontology.nodes).values()]
+      .filter(({ status }) => status !== 'descontinuado')
+    return {
+      macros: current.filter(({ kind }) => kind === 'macrodominio')
+        .map(({ id, label }) => ({ id, label, searchKey: normalizeAtlasSearch(label) })),
+      candidateNodes: current.filter(({ kind }) => kind !== 'macrodominio'),
+    }
+  }, [foundation.ontology.nodes])
+  const term = normalizeAtlasSearch(query.trim())
+  const nodes = macros.filter(({ searchKey }) => searchKey.includes(term))
+  const catalogue = useMemo(() => catalogOpen ? <ul>{candidateNodes.map(({ id, label, kind }) =>
+    <li key={id}><a href={atlasHref(id)}>{label}</a> · {kind}</li>
+  )}</ul> : null, [catalogOpen, candidateNodes])
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
   const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
   const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
-  const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
@@ -369,12 +377,10 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           onChange={(event) => setQuery(event.target.value)} />
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
-      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
+      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={atlasHref(id)}>{label}</a></li>)}</ul>
       <details className="card panel" onToggle={(event) => setCatalogOpen(event.currentTarget.open)}>
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
-        {catalogOpen && <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
-          <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
-        )}</ul>}
+        {catalogue}
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>
