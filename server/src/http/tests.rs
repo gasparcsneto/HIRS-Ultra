@@ -841,6 +841,41 @@ fn upgrade_from_version_three_keeps_observations_and_measurement_metadata() {
 }
 
 #[tokio::test]
+async fn foundation_remains_static_and_requires_authentication_after_warmup() {
+    let root = private_test_root();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let router = app(store, &root);
+    let (status, initial) = local(&router, Method::GET, "/api/foundation", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(initial["ontology"]["release"], catalog::ONTOLOGY["release"]);
+
+    let (status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({"alias": "perfil sintetico apos aquecimento", "accepted": true, "consent_version": "1.0.0"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (status, after) = local(&router, Method::GET, "/api/foundation", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(initial, after);
+
+    let response = router
+        .oneshot(
+            Request::builder()
+                .uri("/api/foundation")
+                .header(header::HOST, HOST)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+    assert_eq!(response.headers()[header::CACHE_CONTROL], "no-store");
+}
+
+#[tokio::test]
 async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes() {
     let root = private_test_root();
     let store = Store::open(&root.path().join("data"), &key()).unwrap();

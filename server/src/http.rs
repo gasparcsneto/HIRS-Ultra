@@ -1,10 +1,11 @@
 use std::{
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, LazyLock, Mutex},
 };
 
 use axum::{
     Json, Router,
+    body::Bytes,
     extract::{DefaultBodyLimit, Path, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
@@ -227,8 +228,9 @@ fn payload<T>(body: Result<Json<T>, JsonRejection>) -> Result<T, ApiError> {
         .map_err(|error| ApiError(error.status(), "O corpo da solicitação é inválido."))
 }
 
-async fn foundation() -> Json<Value> {
-    Json(json!({
+// The catalog is fixed for a running build and contains no participant records.
+static FOUNDATION_JSON: LazyLock<Bytes> = LazyLock::new(|| {
+    let snapshot = json!({
         "app_version": env!("CARGO_PKG_VERSION"),
         "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
         "registry": &*catalog::REGISTRY,
@@ -249,7 +251,12 @@ async fn foundation() -> Json<Value> {
         },
         "digital_consent": &*digital::CONSENT,
         "personal_research": personal::protocol()
-    }))
+    });
+    Bytes::from(serde_json::to_vec(&snapshot).expect("O catálogo da edição é serializável"))
+});
+
+async fn foundation() -> impl IntoResponse {
+    ([(header::CONTENT_TYPE, "application/json")], FOUNDATION_JSON.clone())
 }
 
 async fn notebook(State(db): State<Database>) -> Result<Json<personal::Notebook>, ApiError> {
