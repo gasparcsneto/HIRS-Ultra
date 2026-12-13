@@ -384,6 +384,23 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(set(operations[target]), {"hirs128-resposta-a-repeticao-ou-mudanca-de-altura"})
         self.assertTrue(sources[0]["locator"].endswith("#paradigm_203"))
 
+    def test_spi27_catalogues_all_source_factors_and_limits_sensitive_collection(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-sapa-spi27-completion-batch.json")
+        sheet = catalog / "sources/hio-fatores-e-observaveis-spi27.tsv"
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        nodes, parents, observations = current_graph(release)
+        group = {identifier for identifier, values in parents.items()
+                 if "sapa-fatores-estreitos" in values and nodes[identifier]["kind"] == "faceta"}
+        self.assertEqual(len(group), 27)
+        self.assertEqual(len([node for node in batch["nodes"] if node["kind"] == "indicador"]), 19)
+        self.assertFalse(observations.get("sapa-spi27-orientacao-conservadora"))
+        self.assertFalse(observations.get("sapa-spi27-autoritarismo"))
+        self.assertEqual(set(observations["sapa-spi27-criatividade"]), {"hirs129-alternativa-produzida-e-criterio-local-de-novidade"})
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1346,6 +1363,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-comunicacao-e-avaliacao-obo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-discriminacao-auditiva-pareada-rdoc.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-fatores-e-observaveis-spi27.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

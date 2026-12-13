@@ -459,3 +459,21 @@ limiares ou capacidade auditiva clínica. O digest do lote sobre a
 edição 0.127.0 é
 `29e62ce84ff5304986d0d75954a7b300326b8610cd9dde3ea367307d737123d3`.
 [Proveniência RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203)
+
+### Facetas e candidatos do SPI-27
+
+O Atlas 0.129.0 completa a cobertura documental dos 27 rótulos da
+Tabela 25 do manuscrito de Condon. O lote preserva as seis facetas já
+catalogadas e acrescenta 21 registros candidatos. A folha conserva a
+referência de cada fator, 19 operacionalizações próprias e dez relações
+de sobreposição candidata. Sobreposição entre taxonomias mantém a
+identidade de cada faceta e sua procedência. Os dois referentes de
+posições sensíveis ficam catalogados sem indicador de coleta.
+
+O recorte usa rótulos e descrições descritivas próprias. A versão
+instrumental, os itens, as chaves de pontuação e as normas permanecem
+fora dos roteiros. A captura do PDF tem SHA-256
+`8f7a7a4fed3c1ede8c2daad73fa9ef4d51d95e7fb899d78e0b0914986544f5da`.
+O digest do lote aditivo na base 0.128.0 é
+`b289b515e155546a5c2589c35e1363ff015b0fb837d923ddaed55d4ef9fe782a`.
+[Condon, preprint](https://doi.org/10.31234/osf.io/sc4p9) · [Documentação do projeto SAPA](https://www.sapa-project.org/research/SPI/)

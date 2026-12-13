@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.128.0",
+  "ontology_release": "0.129.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6331,6 +6331,120 @@
       "context": "Tons locais sintetizados. A audibilidade depende da saída de som e a pessoa pode interromper ou omitir.",
       "window": "Uma resposta por par após a reprodução programada e a consulta visual.",
       "limitation": "Igualdade e diferença são respostas da tarefa. Falta de audibilidade, omissão e interrupção ficam separadas. Sem inferência de limiar ou capacidade auditiva clínica."
+    },
+    "hirs129-apoio-considerado-apos-dificuldade-mencionada": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Após a leitura de uma situação autoral, antes de discutir outra interpretação.",
+      "limitation": "Conhecer a dificuldade não implica preocupação. Uma ação imaginada não mostra o que a pessoa faria."
+    },
+    "hirs129-irritacao-referida-e-perturbacao-delimitada": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Após um episódio facultativo de baixo risco.",
+      "limitation": "O episódio depende de circunstâncias e momento. A ocorrência isolada não informa frequência ou traço."
+    },
+    "hirs129-escolha-de-iniciar-contato-em-ocasiao": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Uma ocasião recente e delimitada de contato facultativo.",
+      "limitation": "Ações dependem de disponibilidade, papel social e finalidade. A preferência autorrelatada não decorre automaticamente da escolha."
+    },
+    "hirs129-condicao-favoravel-e-apreciacao-ampla-declaradas": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Em período delimitado escolhido pela própria pessoa.",
+      "limitation": "Uma condição e uma apreciação situada não equivalem a bem-estar global, e podem compartilhar a mesma fonte."
+    },
+    "hirs129-preocupacao-referida-e-desfecho-que-permanece-incerto": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Antes da confirmação ou em relato posterior identificado.",
+      "limitation": "O contexto afeta a preocupação. O relato não oferece triagem clínica nem medida de ansiedade persistente."
+    },
+    "hirs129-dado-comunicado-e-conhecimento-disponivel-na-ocasiao": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "No ato comunicativo descrito em uma vinheta original.",
+      "limitation": "Erro, incerteza e omissão têm explicações possíveis distintas. Um relato não demonstra motivo ou honestidade como traço."
+    },
+    "hirs129-etapas-previstas-e-realizadas-em-compromisso": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Da definição das etapas até o encerramento descrito.",
+      "limitation": "Recursos e oportunidade condicionam execução. Cumprimento do plano e esforço declarado são informações diferentes."
+    },
+    "hirs129-escolha-de-explorar-uma-ideia-e-justificativa": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Antes ou durante a exploração, com procedência temporal indicada.",
+      "limitation": "Interesse e atividade relatada dependem de oportunidade e tema. O registro é independente de desempenho intelectual validado."
+    },
+    "hirs129-alternativa-produzida-e-criterio-local-de-novidade": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Após a elaboração, antes de consultar alternativas alheias.",
+      "limitation": "Novidade depende da referência e do contexto. Uma alternativa não mede criatividade geral."
+    },
+    "hirs129-ordem-entre-acao-e-consideracao-de-alternativas": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Registro breve após uma ocasião voluntária ou com ordem explícita em cena autoral.",
+      "limitation": "Um relato de ordem pode ser incompleto. Agir primeiro pode ser adequado ao contexto e não demonstra um traço."
+    },
+    "hirs129-regra-de-ordenacao-e-arranjo-inicial": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Preparação ou revisão de uma atividade cotidiana.",
+      "limitation": "Requisitos de tarefa e ferramentas podem determinar a ordem. Regra declarada e manutenção do arranjo são distintos."
+    },
+    "hirs129-criterio-para-confiar-e-verificacao-disponivel": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Antes da revelação do desfecho de uma cena original.",
+      "limitation": "Confiar em uma situação não demonstra confiança generalizada. Falta de confirmação não identifica a sinceridade da personagem."
+    },
+    "hirs129-ato-humoristico-referido-e-finalidade-declarada": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Depois de uma ocasião neutra e delimitada.",
+      "limitation": "Finalidade relatada e efeito observável são diferentes. Humor depende de contexto e repertório compartilhado."
+    },
+    "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Durante ou após uma escolha facultativa de contato artístico.",
+      "limitation": "Oferta, experiências e contexto influem na escolha. A categoria não estabelece competência ou gosto universal."
+    },
+    "hirs129-momento-de-reflexao-e-alvo-interno-declarado": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Em uma ocasião de reflexão voluntária com começo e fim conhecidos ou referidos.",
+      "limitation": "Relato retrospectivo pode ser incompleto. A presença de atenção interna não qualifica a reflexão ou estado clínico."
+    },
+    "hirs129-criterio-mais-exigente-e-requisito-independente": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Antes de executar ou revisar uma tarefa que já planejava.",
+      "limitation": "Um critério adicional pode decorrer de preferência ou nova exigência. Não há inferência de perfeccionismo a partir de uma ocasião."
+    },
+    "hirs129-limite-escolhido-e-resposta-diante-de-alternativa": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Do registro do próprio limite até a primeira decisão sob alternativa.",
+      "limitation": "Mudança de objetivo e impossibilidade de observar devem ser descritas. Uma decisão isolada não mede autocontrole."
+    },
+    "hirs129-ritmo-declarado-e-pressao-externa-referida": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Antes ou depois de atividade rotineira, com momento declarado.",
+      "limitation": "Tempo efetivo e ritmo preferido são dados distintos. Uma escolha pode depender de prazo ou disponibilidade."
+    },
+    "hirs129-categorias-afetivas-referidas-em-dois-momentos": {
+      "method": "relato situado ou registro original de observação",
+      "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
+      "window": "Do momento anterior identificado até um registro posterior descrito.",
+      "limitation": "Categorias autorrelatadas não medem estabilidade. Circunstâncias e instrumentos de coleta devem permanecer documentados."
     }
   }
 }

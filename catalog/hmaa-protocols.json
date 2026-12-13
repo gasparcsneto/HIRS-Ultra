@@ -1,5 +1,5 @@
 {
-  "version": "1.44.0",
+  "version": "1.45.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -16823,6 +16823,366 @@
               "id": "qualificar",
               "prompt": "Que informação ainda falta para distinguir as interpretações?",
               "observable": "Evidência insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_dificuldade_preocupacao_e_apoio_imaginado",
+      "title": "Separar dificuldade, preocupação e apoio imaginado",
+      "instruction": "Numa oficina fictícia, uma pessoa diz que não encontrou o material de que precisa. A cena termina antes de alguém responder. Indique o que está descrito e que resposta consideraria.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir dificuldade expressa de preocupação e ação imaginada.",
+        "completion": "Guardar o que a cena declara, a interpretação opcional e uma ação imaginada ou ausência.",
+        "limitation": "Considerar uma resposta em uma cena é diferente de adotá-la numa situação real.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar dificuldade, preocupação e apoio imaginado». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-apoio-considerado-apos-dificuldade-mencionada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs129-apoio-considerado-apos-dificuldade-mencionada, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que dificuldade a pessoa fictícia mencionou?",
+              "observable": "Dificuldade explicitada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Surgiu alguma preocupação que queira registrar? Pode indicar dúvida ou ausência.",
+              "observable": "Preocupação facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que tipo de apoio imaginou, se algum?",
+              "observable": "Ação imaginada ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_irritacao_referida_e_perturbacao",
+      "title": "Situar irritação referida e uma perturbação",
+      "instruction": "Use uma ocasião de baixo risco ou uma cena fictícia. Registre a perturbação em termos gerais e se quer relatar irritação associada à ocasião.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar ocasião, categoria afetiva declarada e momento do registro.",
+        "completion": "Guardar os campos escolhidos ou sua ausência.",
+        "limitation": "Uma categoria em uma ocasião não informa a frequência de irritação ou disposição geral.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar irritação referida e uma perturbação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-irritacao-referida-e-perturbacao-delimitada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs129-irritacao-referida-e-perturbacao-delimitada, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a perturbação descrita?",
+              "observable": "Perturbação em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A categoria irritação se aplica ao que deseja registrar?",
+              "observable": "Categoria facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A categoria foi indicada na ocasião ou depois?",
+              "observable": "Momento do relato"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_uma_ideia_escolhida_para_explorar",
+      "title": "Registrar uma ideia escolhida para explorar",
+      "instruction": "Escolha uma ocasião em que havia alguma ideia para explorar voluntariamente. Registre interesse e ação em campos separados.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir interesse referido, oportunidade e ação de exploração.",
+        "completion": "Guardar tema geral, oportunidade e ação ou falta de informação.",
+        "limitation": "Oportunidade, tempo e finalidade influenciam a escolha. O registro descreve exploração situada.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma ideia escolhida para explorar». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-escolha-de-explorar-uma-ideia-e-justificativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs129-escolha-de-explorar-uma-ideia-e-justificativa, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ideia ou tema estava disponível para exploração?",
+              "observable": "Ideia e oportunidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que despertou seu interesse, se quiser indicar?",
+              "observable": "Interesse declarado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que fez ou pretendeu fazer? Distingua ação de intenção.",
+              "observable": "Ação, intenção ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_novidade_de_uma_alternativa_autoral",
+      "title": "Situar a novidade de uma alternativa autoral",
+      "instruction": "Imagine uma forma diferente de sinalizar vagas de um espaço coletivo fictício. Indique a referência em relação à qual sua alternativa parece nova.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar alternativa produzida, referência da comparação e critério de novidade.",
+        "completion": "Guardar a alternativa e o critério ou registrar que não havia referência comparável.",
+        "limitation": "A novidade depende da referência e da finalidade. Uma proposta não estabelece competência criativa geral.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar a novidade de uma alternativa autoral». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-alternativa-produzida-e-criterio-local-de-novidade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs129-alternativa-produzida-e-criterio-local-de-novidade, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual alternativa elaborou para esse espaço?",
+              "observable": "Alternativa autoral"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em relação a qual prática ela parece nova?",
+              "observable": "Referência de comparação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que mudança concreta sustenta a diferença ou onde persiste dúvida?",
+              "observable": "Critério ou indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_indicio_e_verificacao_antes_de_confiar",
+      "title": "Relatar indício e verificação antes de confiar",
+      "instruction": "Em uma biblioteca fictícia, uma pessoa afirma que devolverá um material na sexta. Há um registro anterior de devolução e nenhum resultado para o pedido atual. Descreva o que sustentaria sua decisão.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir indício disponível, critério de confiança e verificação futura.",
+        "completion": "Guardar a evidência, o critério declarado e o que permanece em aberto.",
+        "limitation": "Confiar numa situação não demonstra a sinceridade da personagem ou uma disposição geral da pessoa.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Relatar indício e verificação antes de confiar». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-criterio-para-confiar-e-verificacao-disponivel",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs129-criterio-para-confiar-e-verificacao-disponivel, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que indício já existe na cena?",
+              "observable": "Indício explícito"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que pesa na sua decisão de confiar, aguardar ou abster-se?",
+              "observable": "Critério facultativo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que verificação futura ajudaria a decidir?",
+              "observable": "Verificação disponível ou ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_escolha_de_contato_artistico",
+      "title": "Situar a escolha de um contato artístico",
+      "instruction": "Pense numa ocasião em que havia formas de expressão artística disponíveis. Registre sua escolha e uma razão de interesse em termos gerais, sem anexar obras.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir alternativas disponíveis, contato escolhido e motivo facultativo.",
+        "completion": "Guardar contexto, categoria geral de expressão e razão ou recusa.",
+        "limitation": "Disponibilidade e história de contato podem influenciar a escolha. Uma ocasião não informa gosto universal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar a escolha de um contato artístico». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais categorias de expressão estavam disponíveis?",
+              "observable": "Alternativas acessíveis"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual delas escolheu explorar?",
+              "observable": "Categoria escolhida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que motivo deseja registrar, se algum?",
+              "observable": "Motivo facultativo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_limite_pessoal_e_alternativa",
+      "title": "Registrar limite pessoal e uma alternativa",
+      "instruction": "Escolha uma situação cotidiana de baixo risco em que havia um limite pessoal declarado, como a duração de uma atividade recreativa. Registre a alternativa que surgiu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir limite anterior, oferta concorrente e decisão relatada.",
+        "completion": "Guardar os momentos e indicar mudança de objetivo ou lacuna.",
+        "limitation": "Conservar ou alterar um limite pode depender da meta ou de circunstâncias novas. A decisão descreve uma ocasião.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar limite pessoal e uma alternativa». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-limite-escolhido-e-resposta-diante-de-alternativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs129-limite-escolhido-e-resposta-diante-de-alternativa, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o limite escolhido e quando foi registrado?",
+              "observable": "Limite e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que alternativa apareceu e em que momento?",
+              "observable": "Alternativa concorrente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que decidiu fazer? O objetivo mudou?",
+              "observable": "Decisão e condição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_ritmo_preferido_e_prazo_da_atividade",
+      "title": "Separar ritmo preferido e prazo da atividade",
+      "instruction": "Escolha uma etapa habitual. Descreva o ritmo que preferia e se havia um prazo externo no momento, sem tentar mudar sua rotina para o registro.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sapa-fatores-estreitos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar ritmo preferido, condições de tempo e duração disponível.",
+        "completion": "Guardar a etapa, a preferência e as condições ou o que ficou sem registro.",
+        "limitation": "Preferência e tempo efetivo são informações distintas. Prazo, disponibilidade e outras exigências afetam a escolha.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar ritmo preferido e prazo da atividade». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs129-ritmo-declarado-e-pressao-externa-referida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs129-ritmo-declarado-e-pressao-externa-referida, revisão 1. Fonte condon-sapa-spi-preprint-v1. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que etapa estava em foco e que ritmo preferia?",
+              "observable": "Etapa e ritmo preferido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Havia pressão ou prazo externo?",
+              "observable": "Condição temporal ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Havia duração documentada? Anote separadamente ou indique sua ausência.",
+              "observable": "Duração de referência ou ausência"
             }
           ]
         }

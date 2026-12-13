@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 392)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 339)
+        self.assertEqual(len({row["id"] for row in protocols}), 400)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 347)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 181, 3: 116, 4: 47, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 186, 3: 118, 4: 48, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -344,6 +344,10 @@ class CatalogTest(unittest.TestCase):
             "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada", "hirs127-preferencia-de-companhia-e-oportunidade-referida",
             "hirs127-carga-usual-e-apoio-na-acao-registrada", "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
             "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+            "hirs129-apoio-considerado-apos-dificuldade-mencionada", "hirs129-irritacao-referida-e-perturbacao-delimitada",
+            "hirs129-escolha-de-explorar-uma-ideia-e-justificativa", "hirs129-alternativa-produzida-e-criterio-local-de-novidade",
+            "hirs129-criterio-para-confiar-e-verificacao-disponivel", "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse",
+            "hirs129-limite-escolhido-e-resposta-diante-de-alternativa", "hirs129-ritmo-declarado-e-pressao-externa-referida",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

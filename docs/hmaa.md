@@ -1145,3 +1145,14 @@ observado, apreciação e hipótese. As decisões motoras documentam
 atividades já realizadas e preservam a opção de não informar. As cenas
 são originais e os vínculos do Atlas usam as respectivas revisões.
 [AB5C](https://ipip.ori.org/newAB5CTable.htm) · [Ontologias OBO](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo) · [NIH Toolbox](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)
+
+### Atividades situadas a partir das facetas SPI-27
+
+O catálogo 1.45.0 acrescenta oito roteiros originais entre Standard e
+Deep. Os registros distinguem dificuldades e apoio imaginado, uma
+ocasião de irritação, interesse por uma ideia, referência local de
+novidade, indícios para confiar, interesse artístico, um limite
+escolhido e o ritmo preferido sob condições de tempo declaradas.
+Cada fluxo tem consentimento próprio, versão de indicador rastreável
+e possibilidade de recusa ou abstenção.
+[Curadoria SPI-27](revisao-ontologia.md#facetas-e-candidatos-do-spi-27)
