@@ -855,3 +855,16 @@ de baixa intensidade. As relações entre setores e outros construtos
 são documentais e o fluxo preserva os bloqueios instrumentais.
 [Estudo primário](https://doi.org/10.1037/pas0000505) ·
 [Folha de curadoria](../catalog/sources/hio-csip-setores-e-observaveis.tsv)
+
+### Atlas 0.155.0. Estruturas original e brasileira da BIS-11
+
+A proposta original distingue três fatores de segunda ordem e seis
+primários. A análise brasileira de Vasconcelos e colegas encontrou dois
+fatores em uma amostra de conveniência com 897 estudantes. O Atlas
+preserva modelos, referências e agrupamentos próprios. As oito propostas
+de observação são situadas e os quatro roteiros originais distinguem
+o planejamento prévio, a ação, a revisão de regra e a procedência.
+Os rótulos taxonômicos não determinam um escore do participante.
+[Original](https://pubmed.ncbi.nlm.nih.gov/8778124/) ·
+[Análise brasileira](https://doi.org/10.1590/1678-7153.201528111) ·
+[Folha de curadoria](../catalog/sources/hio-bis11-modelos-e-observaveis.tsv)

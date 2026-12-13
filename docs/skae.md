@@ -266,3 +266,16 @@ preservam a identidade independente do IIP-C e mantêm a aplicação
 bloqueada.
 [Estudo original](https://doi.org/10.1037/pas0000505) ·
 [Estudo brasileiro](https://doi.org/10.1027/2698-1866/a000050)
+
+## BIS-11, estruturas e regras por edição
+
+O SIRE reconhece a edição original e a edição brasileira estudada em
+adultos. A análise brasileira de componentes e o estudo com 3.053
+adultos foram mantidos como referências distintas. Neste último, a
+regra alternativa de dois fatores atingiu o critério de consistência
+adotado pelo estudo. A regra original apresentou resultados inferiores
+segundo esse critério. O dossiê registra também o corrigendum publicado.
+Direitos, formulário exato, regra de interpretação, equivalência digital
+e enquadramento seguem pendentes. A aplicação permanece bloqueada.
+[Estudo adulto](https://doi.org/10.1590/1516-4446-2014-1599) ·
+[Corrigendum](https://doi.org/10.1590/1516-4446-2019-0002)

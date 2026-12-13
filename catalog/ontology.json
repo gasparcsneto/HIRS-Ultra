@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.154.0",
+  "release": "0.155.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -46935,6 +46935,266 @@
         "boudreaux-et-al-csip-2018"
       ],
       "operationalization": "Numa cena fictícia, registrar a intervenção ocorrida, a informação de limite disponível e se houve continuação, pausa ou dúvida após o limite."
+    },
+    {
+      "id": "bis11-recorte-original",
+      "kind": "subdominio",
+      "label": "Estrutura exploratória original da BIS-11",
+      "definition": "Agrupamento editorial dos três fatores de segunda ordem e seis fatores primários propostos para a BIS-11 no estudo de 1995.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "id": "bis11-analise-brasileira",
+      "kind": "subdominio",
+      "label": "Estrutura de dois fatores na análise brasileira da BIS-11",
+      "definition": "Agrupamento editorial dos dois fatores encontrados na amostra brasileira de conveniência. Representa uma solução de dois fatores e preserva a distinção da estrutura original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "id": "bis11-original-atencional",
+      "kind": "construto",
+      "label": "Impulsividade atencional no modelo original da BIS-11",
+      "definition": "Dimensão proposta de segunda ordem relativa a dificuldades de manter atenção ou estabilidade cognitiva durante a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "id": "bis11-original-motora",
+      "kind": "construto",
+      "label": "Impulsividade motora no modelo original da BIS-11",
+      "definition": "Dimensão proposta de segunda ordem relativa a agir de imediato e ao aspecto de perseverança identificado na organização original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "id": "bis11-original-nao-planejamento",
+      "kind": "construto",
+      "label": "Impulsividade por não planejamento no modelo original da BIS-11",
+      "definition": "Dimensão proposta de segunda ordem acerca da consideração antecipada de consequências e de outros aspectos de planejamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "id": "bis11-foco-atencional",
+      "kind": "faceta",
+      "label": "Foco atencional no recorte primário da BIS-11",
+      "definition": "Faceta descrita na organização original ligada a manter foco na atividade em curso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-instabilidade-cognitiva",
+      "kind": "faceta",
+      "label": "Instabilidade do foco cognitivo no recorte primário da BIS-11",
+      "definition": "Faceta que descreve mudanças ou descontinuidades percebidas no conteúdo mental durante uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-acao-motora",
+      "kind": "faceta",
+      "label": "Ação motora imediata no recorte primário da BIS-11",
+      "definition": "Faceta associada a iniciar uma ação antes de ponderar informação adicional, no agrupamento motor da organização original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-perseveranca",
+      "kind": "faceta",
+      "label": "Continuidade da ação no recorte primário da BIS-11",
+      "definition": "Faceta denominada perseverança na organização original, situada entre os componentes de segunda ordem de impulsividade motora.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-autocontrole",
+      "kind": "faceta",
+      "label": "Autocontrole na preparação de decisões na BIS-11",
+      "definition": "Faceta de consideração prévia de passos ou consequências ao organizar uma ação, no recorte de não planejamento da edição original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-complexidade-cognitiva",
+      "kind": "faceta",
+      "label": "Complexidade cognitiva autorrelatada no recorte da BIS-11",
+      "definition": "Faceta da organização original ligada à disposição de se envolver com alternativas ou tarefas mentalmente elaboradas. A capacidade cognitiva é investigada por outros métodos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "id": "bis11-br-dificuldade-planejamento",
+      "kind": "construto",
+      "label": "Dificuldade de planejamento na solução brasileira da BIS-11",
+      "definition": "Dimensão de dificuldade de planejar na solução de dois fatores encontrada por Vasconcelos e colegas. A correspondência com o fator original permanece uma questão empírica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "id": "bis11-br-controle-inibitorio",
+      "kind": "construto",
+      "label": "Controle inibitório na solução brasileira da BIS-11",
+      "definition": "Dimensão de controle inibitório na solução brasileira. A interpretação se restringe ao recorte dos itens estudados e não substitui tarefa cognitiva de inibição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "id": "hirs155-passagem-consultada-depois-de-reler",
+      "kind": "indicador",
+      "label": "Retomada do foco em uma passagem curta",
+      "definition": "Registrar qual passagem de um texto brevemente relido exigiu procurar novamente a informação relevante, com indicação facultativa do que orientou a busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Registrar qual passagem de um texto brevemente relido exigiu procurar novamente a informação relevante, com indicação facultativa do que orientou a busca."
+    },
+    {
+      "id": "hirs155-mudanca-de-assunto-interno-lembrada",
+      "kind": "indicador",
+      "label": "Mudança de assunto lembrada durante uma tarefa",
+      "definition": "Descrever se o conteúdo do pensamento mudou enquanto a tarefa permaneceu a mesma, separando mudança espontânea, interrupção externa e informação indisponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Descrever se o conteúdo do pensamento mudou enquanto a tarefa permaneceu a mesma, separando mudança espontânea, interrupção externa e informação indisponível."
+    },
+    {
+      "id": "hirs155-inicio-de-acao-antes-de-ultimo-aviso",
+      "kind": "indicador",
+      "label": "Início de ação e disponibilidade do último aviso",
+      "definition": "Registrar se uma ação ocorreu antes ou depois de a última instrução estar disponível numa tarefa de baixa consequência, marcando como desconhecida uma ordem sem documentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Registrar se uma ação ocorreu antes ou depois de a última instrução estar disponível numa tarefa de baixa consequência, marcando como desconhecida uma ordem sem documentação."
+    },
+    {
+      "id": "hirs155-retomada-do-mesmo-procedimento-por-criterio",
+      "kind": "indicador",
+      "label": "Retomada ou troca de procedimento após pausa",
+      "definition": "Registrar se uma tarefa retomada após pausa continuou pelo mesmo procedimento, passou a outra estratégia ou ficou sem registro, separando a pausa e o critério relatado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Registrar se uma tarefa retomada após pausa continuou pelo mesmo procedimento, passou a outra estratégia ou ficou sem registro, separando a pausa e o critério relatado."
+    },
+    {
+      "id": "hirs155-condicao-checada-antes-da-resposta",
+      "kind": "indicador",
+      "label": "Condição conferida antes de responder",
+      "definition": "Registrar uma condição de que dependia uma decisão, se foi conferida antes da resposta e que caminho foi escolhido depois.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Registrar uma condição de que dependia uma decisão, se foi conferida antes da resposta e que caminho foi escolhido depois."
+    },
+    {
+      "id": "hirs155-alternativa-elaborada-que-pessoa-escolheu-considerar",
+      "kind": "indicador",
+      "label": "Alternativa elaborada que foi escolhida para análise",
+      "definition": "Registrar qual entre duas alternativas fictícias de complexidade declarada a pessoa escolheu examinar e qual razão apresentou, sem exigir executar a solução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ],
+      "operationalization": "Registrar qual entre duas alternativas fictícias de complexidade declarada a pessoa escolheu examinar e qual razão apresentou, sem exigir executar a solução."
+    },
+    {
+      "id": "hirs155-dependencia-prevista-em-sequencia-de-acoes",
+      "kind": "indicador",
+      "label": "Dependência prevista entre etapas da tarefa",
+      "definition": "Comparar uma anotação prévia com a execução de uma tarefa e registrar se uma dependência entre dois passos foi antecipada, percebida durante a ação ou ficou desconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ],
+      "operationalization": "Comparar uma anotação prévia com a execução de uma tarefa e registrar se uma dependência entre dois passos foi antecipada, percebida durante a ação ou ficou desconhecida."
+    },
+    {
+      "id": "hirs155-resposta-retida-diante-de-alteracao-de-regra",
+      "kind": "indicador",
+      "label": "Resposta inicialmente preparada e alteração de regra",
+      "definition": "Registrar numa atividade fictícia se uma resposta já estava preparada, se a regra mudou antes de respondê-la e se a pessoa relata tê-la mantido, retido ou substituído.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ],
+      "operationalization": "Registrar numa atividade fictícia se uma resposta já estava preparada, se a regra mudou antes de respondê-la e se a pessoa relata tê-la mantido, retido ou substituído."
     }
   ],
   "relations": [
@@ -104418,6 +104678,450 @@
       "source_ids": [
         "boudreaux-et-al-csip-2018"
       ]
+    },
+    {
+      "from": {
+        "id": "bis11-recorte-original",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-analise-brasileira",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-02",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-analise-brasileira",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-recorte-original",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015",
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-original-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-recorte-original",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-original-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-original-motora",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-recorte-original",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-original-motora",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-original-nao-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-recorte-original",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-foco-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-atencional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-foco-atencional",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "lau-et-al-bis11-2022",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-instabilidade-cognitiva",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-atencional",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-instabilidade-cognitiva",
+        "version": 1
+      },
+      "to": {
+        "id": "mente-pensamento-alheio",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "lau-et-al-bis11-2022",
+        "smallwood-schooler-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-acao-motora",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-perseveranca",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-motora",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-perseveranca",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ps2",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "lau-et-al-bis11-2022",
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-autocontrole",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-nao-planejamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-autocontrole",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "lau-et-al-bis11-2022",
+        "tci-cloninger-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-complexidade-cognitiva",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-nao-planejamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-br-dificuldade-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-analise-brasileira",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-br-dificuldade-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-nao-planejamento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015",
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-br-controle-inibitorio",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-analise-brasileira",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-br-controle-inibitorio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "bis11-br-controle-inibitorio",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-original-motora",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015",
+        "patton-stanford-barratt-bis11-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-passagem-consultada-depois-de-reler",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-foco-atencional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-mudanca-de-assunto-interno-lembrada",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-instabilidade-cognitiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-inicio-de-acao-antes-de-ultimo-aviso",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-acao-motora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-retomada-do-mesmo-procedimento-por-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-perseveranca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-condicao-checada-antes-da-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-autocontrole",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-alternativa-elaborada-que-pessoa-escolheu-considerar",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-complexidade-cognitiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lau-et-al-bis11-2022"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-dependencia-prevista-em-sequencia-de-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-br-dificuldade-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs155-resposta-retida-diante-de-alteracao-de-regra",
+        "version": 1
+      },
+      "to": {
+        "id": "bis11-br-controle-inibitorio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vasconcelos-et-al-bis11-br-2015"
+      ]
     }
   ],
   "sources": [
@@ -105535,6 +106239,24 @@
       "id": "boudreaux-et-al-csip-2018",
       "citation": "Boudreaux, Ozer, Oltmanns e Wright (2018). Development and validation of the Circumplex Scales of Interpersonal Problems. Psychological Assessment 30(5), 594–609. DOI 10.1037/pas0000505. Manuscrito PMC6042649, SHA-256 4900eedf4e827d2595068f2ef023f804b3eaaf8f19e60401d9251e9ddd0d313d. Setores e códigos confirmados na discussão e nas tabelas. Descrições próprias em português.",
       "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6042649/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "patton-stanford-barratt-bis11-1995",
+      "citation": "Patton, Stanford e Barratt (1995). Factor structure of the Barratt impulsiveness scale. J Clin Psychol 51(6), 768–774. PMID 8778124. Estrutura exploratória original com seis fatores primários e três de segunda ordem. O resumo público identifica as três dimensões de segunda ordem.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/8778124/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "lau-et-al-bis11-2022",
+      "citation": "Lau et al. (2022). The factor structure of the Barratt Impulsiveness Scale (BIS-11) and correlates of impulsivity among outpatients with schizophrenia and other psychotic disorders in Singapore. BMC Psychiatry 22:226. DOI 10.1186/s12888-022-03870-x. A introdução nomeia os seis fatores originais. Os resultados são de outra amostra e encontraram solução diferente. SHA-256 do manuscrito PMC 3010b1ebbcbc4d7f49c3b6c816c6f923a57809a6c6c2cc29493154ae6c6a5555.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8968701/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "vasconcelos-et-al-bis11-br-2015",
+      "citation": "Vasconcelos, Teodoro, Malloy-Diniz e Corrêa (2015). Impulsivity components measured by the Brazilian version of the Barratt Impulsiveness Scale (BIS-11). Psicologia: Reflexão e Crítica 28(1). DOI 10.1590/1678-7153.201528111. Estudo primário com 897 estudantes em amostra de conveniência. Identificação documental das duas dimensões da análise brasileira. SHA-256 da página SciELO 6fde911c13442ba6387acc6c6133f0a44ca13012b629380a2a32234dc5d3e21f.",
+      "locator": "https://doi.org/10.1590/1678-7153.201528111",
       "accessed_on": "2026-12-13"
     }
   ]

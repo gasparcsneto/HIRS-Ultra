@@ -626,6 +626,26 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(brazilian["reproduction"]["status"], "pendente")
         self.assertEqual(brazilian["application"]["status"], "restrito")
 
+    def test_bis11_keeps_original_and_brazilian_factor_structures_distinct(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"
+        sources = review.load(catalog / "sources/hio-bis11-modelos-fontes.json")
+        batch = review.load(catalog / "ontology-bis11-edition-specific-factor-structures-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        dimensions = [row for row in rows if row["natureza"] == "dimensao_documentada"]
+        self.assertEqual(sum(row["parent"] == "bis11-recorte-original" for row in dimensions), 3)
+        self.assertEqual(sum(row["parent"] == "bis11-analise-brasileira" for row in dimensions), 2)
+        self.assertEqual(sum(row["natureza"] == "faceta_documentada" for row in rows), 6)
+        dossiers = review.load(catalog / "sire.json")["dossiers"]
+        br = next(row for row in dossiers if row["id"] == "bis11-ptbr-adultos-2015")
+        self.assertEqual(br["fields"]["application"]["status"], "restrito")
+        self.assertIn("10.1590/1516-4446-2019-0002", {ref["doi"] for ref in br["references"]})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1785,6 +1805,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-maia2-dimensoes-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-csip-setores-e-observaveis.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

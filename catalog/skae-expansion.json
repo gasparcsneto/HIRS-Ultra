@@ -1,5 +1,5 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1629,6 +1629,35 @@
         "csip-jk",
         "csip-lm",
         "csip-no"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "bis11-en-1995",
+      "title": "BIS-11, edição original de 1995",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "language": "en",
+      "publication_year": 1995,
+      "kind": "instrumento",
+      "construct_ids": [
+        "bis11-original-atencional",
+        "bis11-original-motora",
+        "bis11-original-nao-planejamento"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "title": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "language": "pt-BR",
+      "publication_year": 2015,
+      "kind": "versao",
+      "construct_ids": [
+        "bis11-br-dificuldade-planejamento",
+        "bis11-br-controle-inibitorio"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

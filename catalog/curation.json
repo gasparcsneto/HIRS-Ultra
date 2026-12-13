@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -555,6 +555,39 @@
         "csip-lm",
         "csip-no"
       ]
+    },
+    {
+      "id": "bis11-en-1995",
+      "name": "BIS-11, edição original de 1995",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "rights_source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "bis11-original-atencional",
+        "bis11-original-motora",
+        "bis11-original-nao-planejamento"
+      ],
+      "note": "A estrutura de 1995 tem três fatores de segunda ordem. O Atlas distingue a análise brasileira com dois fatores."
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "name": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "rights_source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "bis11-br-dificuldade-planejamento",
+        "bis11-br-controle-inibitorio"
+      ],
+      "note": "Forma brasileira identificada em estudos adultos. Aplicação e interpretação no HIRS dependem da edição, chave, direitos e revisão profissional."
     }
   ]
 }

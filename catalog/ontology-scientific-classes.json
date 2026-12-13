@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.154.0",
+  "ontology_release": "0.155.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3820,6 +3820,27 @@
     "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs154-pedido-e-limite-declarado-em-escolha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs154-preferencia-formulada-e-direcao-da-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "bis11-acao-motora": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-analise-brasileira": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bis11-autocontrole": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-br-controle-inibitorio": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "bis11-br-dificuldade-planejamento": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "bis11-complexidade-cognitiva": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-foco-atencional": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-instabilidade-cognitiva": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-original-atencional": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "bis11-original-motora": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "bis11-original-nao-planejamento": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "bis11-perseveranca": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "bis11-recorte-original": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs155-alternativa-elaborada-que-pessoa-escolheu-considerar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-condicao-checada-antes-da-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-dependencia-prevista-em-sequencia-de-acoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-inicio-de-acao-antes-de-ultimo-aviso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-mudanca-de-assunto-interno-lembrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-passagem-consultada-depois-de-reler": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-resposta-retida-diante-de-alteracao-de-regra": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs155-retomada-do-mesmo-procedimento-por-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.70.0",
+  "version": "1.71.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -21668,6 +21668,186 @@
               "id": "qualificar",
               "prompt": "O que acontece depois? Qual intenção permanece desconhecida?",
               "observable": "Resposta observada e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "cotejar_horario_de_aviso_com_inicio_de_acao",
+      "title": "Conferir ordem entre um aviso e o começo da tarefa",
+      "instruction": "Escolha uma tarefa simples que já aconteceu. Consulte, se disponíveis, anotações próprias do aviso e de quando começou. Use apenas a ordem dos acontecimentos, sem reproduzir mensagens.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bis11-recorte-original",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Preservar a sequência documentada, a fonte ou a informação indisponível.",
+        "completion": "Guardar os campos disponíveis e indicar procedência, omissão ou informação insuficiente.",
+        "limitation": "Um início antecipado pode ser intencional ou depender da comunicação. Ordem sem registro fica indeterminada.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Conferir ordem entre um aviso e o começo da tarefa» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs155-inicio-de-acao-antes-de-ultimo-aviso",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs155-inicio-de-acao-antes-de-ultimo-aviso, revisão 1. Fonte lau-et-al-bis11-2022. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que informação precisava estar disponível antes da tarefa?",
+              "observable": "Condição informada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Há anotação de quando chegou o aviso e de quando começou?",
+              "observable": "Fontes da ordem temporal"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A ação veio antes, depois ou a ordem não é conhecida?",
+              "observable": "Ordem registrada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_condicao_conferida_em_uma_escolha",
+      "title": "Descrever o que foi conferido antes de responder",
+      "instruction": "Considere uma escolha simples já feita, como confirmar um horário. Você pode usar uma situação fictícia. Informe somente a condição que importava para decidir.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bis11-recorte-original",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar condição pertinente, checagem e resposta efetiva ou planejada.",
+        "completion": "Guardar os campos disponíveis e indicar procedência, omissão ou informação insuficiente.",
+        "limitation": "A condição pode ter sido escolhida por conveniência. A checagem isolada não determina autocontrole.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Descrever o que foi conferido antes de responder» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs155-condicao-checada-antes-da-resposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs155-condicao-checada-antes-da-resposta, revisão 1. Fonte lau-et-al-bis11-2022. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que resposta estava em questão? A cena é lembrada ou inventada?",
+              "observable": "Decisão e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição precisava ser conferida? Você tinha como conferi-la?",
+              "observable": "Condição e oportunidade"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quando conferiu, se conferiu, e que resposta deu?",
+              "observable": "Ordem da checagem e da resposta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_dependencia_em_plano_e_execucao",
+      "title": "Conferir a dependência entre dois passos de um plano",
+      "instruction": "Use uma anotação própria feita antes de uma atividade comum, como preparar uma lista de materiais. Compare dois passos e confira o que aconteceu. Se não houver anotação anterior, registre que falta esse documento.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bis11-analise-brasileira",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir dependência escrita antes, percebida depois ou indisponível.",
+        "completion": "Guardar os campos disponíveis e indicar procedência, omissão ou informação insuficiente.",
+        "limitation": "Ausência no plano não determina que a pessoa esqueceu a condição. Sem documento anterior, o contraste fica indisponível.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Conferir a dependência entre dois passos de um plano» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs155-dependencia-prevista-em-sequencia-de-acoes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs155-dependencia-prevista-em-sequencia-de-acoes, revisão 1. Fonte vasconcelos-et-al-bis11-br-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a ordem registrada antes da atividade?",
+              "observable": "Plano e origem da anotação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Um passo dependia de outro? Quando essa dependência apareceu no registro?",
+              "observable": "Dependência e momento documentado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A execução seguiu a ordem prevista? Qual parte ficou desconhecida?",
+              "observable": "Ordem realizada e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_resposta_quando_regra_ficticia_muda",
+      "title": "Revisar uma resposta ao mudar a regra",
+      "instruction": "Imagine que uma oficina deve guardar cartões na caixa azul. Antes de começar, chega um aviso para usar primeiro a caixa branca. As duas caixas estão disponíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bis11-analise-brasileira",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a resposta preparada, a condição modificada e a escolha relatada.",
+        "completion": "Guardar os campos disponíveis e indicar procedência, omissão ou informação insuficiente.",
+        "limitation": "A resposta declarada se refere à cena. Não fornece medida experimental de inibição ou desempenho clínico.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Revisar uma resposta ao mudar a regra» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs155-resposta-retida-diante-de-alteracao-de-regra",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs155-resposta-retida-diante-de-alteracao-de-regra, revisão 1. Fonte vasconcelos-et-al-bis11-br-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual ação estava prevista antes do segundo aviso?",
+              "observable": "Resposta inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual parte da instrução mudou?",
+              "observable": "Alteração da regra"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual ação escolheria depois do aviso? Existe informação que ainda falta?",
+              "observable": "Resposta posterior e lacuna"
             }
           ]
         }

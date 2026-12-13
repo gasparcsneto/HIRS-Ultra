@@ -1,6 +1,6 @@
 {
-  "version": "1.60.0",
-  "ontology_release": "0.154.0",
+  "version": "1.61.0",
+  "ontology_release": "0.155.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7777,6 +7777,54 @@
       "context": "Conversa ficcional de baixa intensidade.",
       "window": "Do primeiro comentário à resposta após indicação de limite.",
       "limitation": "A descrição da cena não caracteriza intenção invasiva ou traço de uma pessoa real."
+    },
+    "hirs155-passagem-consultada-depois-de-reler": {
+      "method": "Registro descritivo de retomada durante a leitura.",
+      "context": "Trecho próprio ou de acesso autorizado, descrito sem reproduzir seu conteúdo.",
+      "window": "Da primeira leitura à localização posterior na mesma atividade.",
+      "limitation": "A releitura pode responder à dificuldade do texto ou à escolha de conferir, sem inferir desatenção."
+    },
+    "hirs155-mudanca-de-assunto-interno-lembrada": {
+      "method": "Autorrelato de mudança de conteúdo mental, sem indução e com possibilidade de omitir.",
+      "context": "Tarefa comum já encerrada, como leitura ou organização de um material próprio.",
+      "window": "Durante uma etapa indicada da tarefa, com retorno facultativamente relatado.",
+      "limitation": "A lembrança da mudança pode ser incompleta. O dado não indica instabilidade clínica."
+    },
+    "hirs155-inicio-de-acao-antes-de-ultimo-aviso": {
+      "method": "Observação de ordem temporal entre um aviso documentado e uma ação.",
+      "context": "Tarefa simples e já ocorrida, sem dados identificáveis nem necessidade de expor a situação.",
+      "window": "Do primeiro aviso ao início da ação e à última informação disponível.",
+      "limitation": "Um início antecipado pode ser intencional ou depender da comunicação. Ordem sem registro fica indeterminada."
+    },
+    "hirs155-retomada-do-mesmo-procedimento-por-criterio": {
+      "method": "Descrição de procedimento antes e depois de uma pausa já ocorrida.",
+      "context": "Atividade cotidiana escolhida, sem obrigação de retomar agora.",
+      "window": "Da última etapa registrada antes da pausa à primeira etapa posterior.",
+      "limitation": "Troca ou manutenção do método podem ser escolhas adequadas à tarefa. Uma ocasião não caracteriza perseverança geral."
+    },
+    "hirs155-condicao-checada-antes-da-resposta": {
+      "method": "Autorreflexão ou anotação documental antes e depois de uma decisão simples.",
+      "context": "Escolha de tempo ou organização de material, sem implicações clínicas ou financeiras.",
+      "window": "Da percepção da condição à primeira resposta dada.",
+      "limitation": "A condição pode ter sido escolhida por conveniência. A checagem isolada não determina autocontrole."
+    },
+    "hirs155-alternativa-elaborada-que-pessoa-escolheu-considerar": {
+      "method": "Escolha declarada de alternativa para análise em cenário original fictício.",
+      "context": "Duas maneiras de organizar materiais com quantidades de passos descritas.",
+      "window": "Da leitura das alternativas à escolha declarada.",
+      "limitation": "Preferência de examinar uma alternativa não mede capacidade de executá-la."
+    },
+    "hirs155-dependencia-prevista-em-sequencia-de-acoes": {
+      "method": "Comparação de uma anotação prévia própria e do registro de execução.",
+      "context": "Preparação de atividade cotidiana simples, com dois passos dependentes.",
+      "window": "Do plano escrito ao primeiro registro após executar a tarefa.",
+      "limitation": "Ausência no plano não determina que a pessoa esqueceu a condição. Sem documento anterior, o contraste fica indisponível."
+    },
+    "hirs155-resposta-retida-diante-de-alteracao-de-regra": {
+      "method": "Autorreflexão em cenário ficcional sobre resposta preparada e regra posterior.",
+      "context": "Alteração neutra de ordem de materiais numa atividade fictícia.",
+      "window": "Da preparação da resposta à leitura da regra alterada e à decisão.",
+      "limitation": "A resposta declarada se refere à cena. Não fornece medida experimental de inibição ou desempenho clínico."
     }
   }
 }

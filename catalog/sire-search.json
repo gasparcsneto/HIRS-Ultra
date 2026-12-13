@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -187,6 +187,21 @@
       "query": "\"Psychometric Properties of the Brazilian Portuguese Version of the Circumplex Scales of Interpersonal Problems (CSIP)\"",
       "doi": [
         "10.1027/2698-1866/a000050"
+      ]
+    },
+    "bis11-en-1995": {
+      "query": "\"Factor structure of the Barratt impulsiveness scale\"",
+      "doi": [
+        "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1",
+        "10.1186/s12888-022-03870-x"
+      ]
+    },
+    "bis11-ptbr-adultos-2015": {
+      "query": "\"Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults\"",
+      "doi": [
+        "10.1590/1516-4446-2014-1599",
+        "10.1590/1678-7153.201528111",
+        "10.1590/1516-4446-2019-0002"
       ]
     }
   }

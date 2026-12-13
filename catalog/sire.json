@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -1958,6 +1958,147 @@
           "title": "Development and validation of the Circumplex Scales of Interpersonal Problems",
           "url": "https://doi.org/10.1037/pas0000505",
           "doi": "10.1037/pas0000505"
+        }
+      ]
+    },
+    {
+      "id": "bis11-en-1995",
+      "edition": "BIS-11, edição original de 1995",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Estudo com 3.053 adultos em oito estados descreve a forma em português brasileiro. A correspondência entre formulários e regras para o HIRS deve ser verificada.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identidade bibliográfica ou a disponibilidade do artigo não comprovam licença para incorporar integralmente formulário e regras no software.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo de 1995 propõe três fatores de segunda ordem. Confirmar a chave original da versão, inversões e tratamento de respostas ausentes.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A análise de 1995 propôs seis fatores primários e três de segunda ordem. A estrutura não se repetiu em todas as amostras de aplicação posteriores.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A consistência interna total foi examinada no estudo original. A interpretação individual por faceta requer revisão científica.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma norma da amostra original é incorporada ao HIRS.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada. Finalidade, direitos, edição, chave, condições de aplicação e enquadramento devem ser revisados.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A situação da edição e as restrições do uso proposto exigem revisão conforme o enquadramento aplicável.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Examinar modo de administração primário e equivalência da apresentação, instruções e regra de pontuação na aplicação digital.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A interpretação em finalidade individual deve passar por revisão científica e profissional da edição e modalidade adequadas.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Factor structure of the Barratt impulsiveness scale",
+          "url": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+          "doi": "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1"
+        },
+        {
+          "title": "The factor structure of the Barratt Impulsiveness Scale (BIS-11) and correlates of impulsivity among outpatients with schizophrenia and other psychotic disorders in Singapore",
+          "url": "https://doi.org/10.1186/s12888-022-03870-x",
+          "doi": "10.1186/s12888-022-03870-x"
+        }
+      ]
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "edition": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Estudo com 3.053 adultos em oito estados descreve a forma em português brasileiro. A correspondência entre formulários e regras para o HIRS deve ser verificada.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identidade bibliográfica ou a disponibilidade do artigo não comprovam licença para incorporar integralmente formulário e regras no software.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Os estudos brasileiros distinguem a regra original e a alternativa de dois fatores. As regras não podem ser combinadas em um mesmo resultado sem modelo apropriado.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A análise de 897 estudantes em amostra de conveniência encontrou dificuldade de planejamento e controle inibitório. O resultado difere da decomposição original de três fatores e precisa ser revisto para o uso pretendido.",
+          "source": "https://doi.org/10.1590/1678-7153.201528111"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "No estudo adulto, apenas a regra de dois fatores atingiu o critério de consistência interna declarado pelos autores. Revisar precisão e finalidade por escore.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O estudo adulto brasileiro e o corrigendum publicado são registrados. Nenhum percentil, limiar ou interpretação normativa foi incorporado.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada. Finalidade, direitos, edição, chave, condições de aplicação e enquadramento devem ser revisados.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A situação da edição e as restrições do uso proposto exigem revisão conforme o enquadramento aplicável.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Examinar modo de administração primário e equivalência da apresentação, instruções e regra de pontuação na aplicação digital.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A interpretação em finalidade individual deve passar por revisão científica e profissional da edição e modalidade adequadas.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults",
+          "url": "https://doi.org/10.1590/1516-4446-2014-1599",
+          "doi": "10.1590/1516-4446-2014-1599"
+        },
+        {
+          "title": "Impulsivity components measured by the Brazilian version of the Barratt Impulsiveness Scale (BIS-11)",
+          "url": "https://doi.org/10.1590/1678-7153.201528111",
+          "doi": "10.1590/1678-7153.201528111"
+        },
+        {
+          "title": "Corrigendum: Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults",
+          "url": "https://doi.org/10.1590/1516-4446-2019-0002",
+          "doi": "10.1590/1516-4446-2019-0002"
         }
       ]
     }
