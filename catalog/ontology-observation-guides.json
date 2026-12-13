@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.120.0",
+  "ontology_release": "0.121.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5707,6 +5707,72 @@
       "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
       "window": "No planejamento, com registro posterior das condições da janela",
       "limitation": "Reservar tempo não garante proteção efetiva nem realização da ação. Condições de horários distintos podem não ser comparáveis."
+    },
+    "hirs121-origem-reportada-da-meta-atribuida": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Quando a pessoa recebe a meta ou em relato posterior identificado",
+      "limitation": "Receber uma meta não demonstra adesão nem cumprimento. Excluir nomes e mensagens de terceiros."
+    },
+    "hirs121-aceitacao-de-meta-atribuida-e-compromisso-declarado": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Da comunicação da meta à ocasião em que a pessoa descreve sua posição",
+      "limitation": "A declaração de compromisso não demonstra execução. Mudanças de posição precisam de nova janela e registro."
+    },
+    "hirs121-acao-relatada-atualmente-dirigida-a-meta": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "No período em que a pessoa considera a meta em execução",
+      "limitation": "Ação isolada ou intenção não permite determinar prioridade habitual. Outros propósitos podem coexistir."
+    },
+    "hirs121-meta-documentada-sem-busca-no-periodo": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Em consulta à meta e ao período delimitado",
+      "limitation": "Falta de registro de ação não permite inferir que a pessoa deixou de buscar a meta."
+    },
+    "hirs121-alinhamento-de-meta-a-norma-declarada": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Quando a meta e a norma são enunciadas, com origens separadas",
+      "limitation": "A percepção da norma não confirma consenso, aprovação real ou motivação para obedecer."
+    },
+    "hirs121-criterio-observavel-de-conclusao-da-meta": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Ao definir ou revisar a meta",
+      "limitation": "Um critério enunciado pode ser alterado ou exigir evidência ainda indisponível. Descrever critério não comprova atingimento."
+    },
+    "hirs121-participacao-relatada-na-formulacao-de-meta": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Na formulação ou em relato posterior com data e origem",
+      "limitation": "Participar do processo não comprova que todos fizeram a mesma interpretação ou assumiram o mesmo compromisso."
+    },
+    "hirs121-aprovacao-esperada-relatada-como-motivo": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Antes da ação ou retrospectivamente com origem indicada",
+      "limitation": "A aprovação é uma expectativa da pessoa. A descrição não verifica a reação futura nem uma propensão a conformar-se."
+    },
+    "hirs121-posicao-contraria-a-aprovacao-esperada-motivo": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "No momento da decisão ou em relato identificado posteriormente",
+      "limitation": "Agir diferente por outros motivos não demonstra motivação de contrariar. A reação de terceiros permanece em aberto."
+    },
+    "hirs121-interesse-ou-valor-proprio-referido-na-motivacao": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Ao considerar a ação ou ao registrar sua realização",
+      "limitation": "Motivos próprios e pressões externas podem coexistir. Um episódio não identifica um tipo estável de motivação."
+    },
+    "hirs121-condicao-de-apoio-contextual-percebida-e-disponibilidade": {
+      "method": "registro voluntário situado com origem da informação, relato próprio e omissão possível",
+      "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
+      "window": "Na ocasião em que o apoio seria relevante",
+      "limitation": "Apoio percebido, acesso efetivo, uso e benefício precisam de evidências próprias."
     }
   }
 }

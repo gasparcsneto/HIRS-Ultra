@@ -217,6 +217,34 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertEqual(operational[row["parent"]][identifier], {sources[0]["id"]})
                 self.assertTrue(all(guide[identifier][field].strip() for field in ("method", "context", "window", "limitation")))
 
+    def test_bcio_moa_referents_keep_goals_motives_and_contexts_distinct(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"
+        sources = review.load(catalog / "sources/hio-referentes-bcio-moa-v20261110-fontes.json")
+        batch = review.load(catalog / "ontology-bcio-moa-referents-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        classes_by_id = classes.overrides(sheet)
+        self.assertEqual(classes_by_id["bcio-moa-050787"], (1, "contexto"))
+        self.assertEqual(classes_by_id["bcio-moa-050574"], (1, "faceta"))
+        self.assertEqual(classes_by_id["bcio-moa-050947"], (1, "faceta"))
+        nodes, parents, operational = current_graph(release)
+        for identifier in ("comb21-automatica", "comb21-reflexiva", "sdt-regulacoes-externa"):
+            self.assertIn(identifier, nodes)
+        for identifier in ("bcio-moa-006134", "bcio-moa-050318", "bcio-moa-006307"):
+            self.assertNotIn(identifier, nodes)
+        for identifier, parent, indicator in (
+            ("050574", "006049", "meta-documentada-sem-busca-no-periodo"),
+            ("050947", "006133", "posicao-contraria-a-aprovacao-esperada-motivo"),
+            ("050787", "006001", "condicao-de-apoio-contextual-percebida-e-disponibilidade"),
+        ):
+            node = f"bcio-moa-{identifier}"
+            self.assertEqual(parents[node], {f"bcio-moa-{parent}"})
+            self.assertEqual(operational[node], {f"hirs121-{indicator}": {sources[0]["id"]}})
+        self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1171,6 +1199,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-metodos-bcto-v20261110.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

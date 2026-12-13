@@ -299,3 +299,33 @@ ou aplicação instrumental. Eficácia, validade de medidas e
 comparabilidade individual permanecem questões empíricas.
 [Fichas de origem](../catalog/sources/hio-metodos-bcto-v20261110.tsv) ·
 [Lote versionado](../catalog/ontology-bcto-methods-batch.json)
+
+## Metas, motivação e ambiente social no BCIO
+
+O Atlas 0.121.0 acrescenta três agrupamentos, 25 referentes e
+11 indicadores candidatos a partir de um recorte da Mechanism of
+Action Ontology do Human Behaviour Change Project. A versão
+v2026-11-10 do arquivo tem Git blob
+`994d0012e3020416fe17a8fb019ea5bf3e9bd7e3` e SHA-256
+`61e53a6d3908cd16be20058cdfd2de2ac8785a89834cc2bbca1dddf889f1ab4e`.
+As descrições em português são adaptações próprias sob atribuição
+ao projeto, com os IRIs de origem e o vínculo ao agrupamento
+referido. [Artefato da ontologia](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/MechanismOfAction/bcio_moa.owl) · [Licença CC BY 4.0](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/LICENSE)
+
+A curadoria mantém metas atribuídas separadas de metas aceitas,
+metas em busca ativa separadas das que ficam em segundo plano,
+e motivações declaradas separadas do ambiente social. Os sistemas
+sociais selecionados têm classificação de contexto. Os conceitos
+de motivação automática e reflexiva e de regulação externa já
+têm representantes no Atlas, que permanecem em uso. Esses termos
+próximos do arquivo BCIO foram mantidos fora deste lote para evitar
+duplicação antes de estudar suas correspondências.
+
+As operacionalizações do HIRS especificam a fonte do relato, a
+janela e os limites da observação. A classificação da fonte como
+ontologia de mecanismos situa o trabalho científico de origem.
+Uma relação do Atlas, um relato ou uma sequência temporal não
+identifica o mecanismo responsável por uma mudança.
+[Fichas de origem](../catalog/sources/hio-referentes-bcio-moa-v20261110.tsv) ·
+[Lote versionado](../catalog/ontology-bcio-moa-referents-batch.json) ·
+[Estudo de ligação entre técnicas e mecanismos](https://doi.org/10.12688/wellcomeopenres.23879.2)

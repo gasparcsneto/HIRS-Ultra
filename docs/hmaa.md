@@ -957,3 +957,18 @@ consentimento próprio, procedência temporal e possibilidade de
 omissão. As atividades descrevem episódios voluntários e preservam
 a ausência de evidência de eficácia ou de precisão psicométrica.
 [Curadoria e licença da BCTO](revisao-ontologia.md#técnicas-de-mudança-comportamental-na-bcto)
+
+### Critérios de meta, participação e aprovação esperada
+
+Quatro roteiros do Standard, Advanced e Deep complementam o recorte
+do BCIO. A pessoa pode registrar uma meta que ficou em segundo plano,
+formular um critério observável de conclusão, distinguir contribuições
+à formulação de uma meta conjunta ou descrever a expectativa de
+aprovação em uma decisão de baixo risco.
+
+Os roteiros permitem indicar falta de informação, separar o relato
+contemporâneo de sua reconstrução e preservar a descrição própria
+sem identificar terceiros. Expectativa e motivo são declarações da
+pessoa. Uso, desempenho, mudança de comportamento e concordância
+precisam de evidências próprias.
+[Curadoria do BCIO](revisao-ontologia.md#metas-motivação-e-ambiente-social-no-bcio)

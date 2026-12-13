@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.120.0",
+  "release": "0.121.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -36978,6 +36978,485 @@
         "bcto-hbcp-2026-11-10"
       ],
       "operationalization": "Período reservado, concorrência de outras atividades e interrupções, quando perceptíveis durante a janela."
+    },
+    {
+      "id": "bcio-moa-006049",
+      "kind": "subdominio",
+      "label": "Tipos de metas no BCIO",
+      "definition": "Representações de resultados aos quais se busca chegar, diferenciadas por origem, atividade atual, horizonte, conteúdo e precisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006133",
+      "kind": "subdominio",
+      "label": "Processos de motivação comportamental no BCIO",
+      "definition": "Processos que mobilizam e orientam a ação, descritos aqui segundo suas fontes ou motivos possíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006001",
+      "kind": "subdominio",
+      "label": "Sistemas sociais do ambiente no BCIO",
+      "definition": "Arranjos de pessoas, grupos, instituições e processos sociais e culturais que constituem o contexto em que um comportamento ocorre.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050560",
+      "kind": "faceta",
+      "label": "Meta atribuída que a pessoa aceitou",
+      "definition": "Meta formulada por outra pessoa para a qual o participante demonstra algum compromisso declarado ou observável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050562",
+      "kind": "faceta",
+      "label": "Meta atualmente perseguida",
+      "definition": "Meta para a qual a pessoa está dirigindo atividade no período de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050569",
+      "kind": "faceta",
+      "label": "Meta formulada por outra pessoa",
+      "definition": "Meta que outra pessoa definiu para o participante, independentemente da eventual adoção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050574",
+      "kind": "faceta",
+      "label": "Meta mantida em segundo plano",
+      "definition": "Meta ainda considerada, porém fora daquilo que a pessoa está tentando realizar no período de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050668",
+      "kind": "faceta",
+      "label": "Meta sobre recursos próprios",
+      "definition": "Meta voltada a manter ou ampliar recursos que a pessoa considera seus ou disponíveis para sua ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050726",
+      "kind": "faceta",
+      "label": "Meta compatível com norma de um grupo",
+      "definition": "Meta que coincide com uma norma percebida ou declarada como vigente no grupo de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050746",
+      "kind": "faceta",
+      "label": "Meta voltada ao futuro próximo",
+      "definition": "Meta cujo estado pretendido se situa em um horizonte considerado próximo para a atividade em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050766",
+      "kind": "faceta",
+      "label": "Meta iniciada pela própria pessoa",
+      "definition": "Meta estabelecida pela própria pessoa para si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050796",
+      "kind": "faceta",
+      "label": "Meta com critério de realização explícito",
+      "definition": "Meta descrita com detalhe suficiente para permitir reconhecer se o objetivo foi atingido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050937",
+      "kind": "faceta",
+      "label": "Meta que tem um comportamento como alvo",
+      "definition": "Meta cujo estado pretendido é a execução de um comportamento ou de um padrão comportamental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050939",
+      "kind": "faceta",
+      "label": "Meta formulada em conjunto",
+      "definition": "Meta definida em colaboração entre a pessoa a quem a meta se refere e pelo menos outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050941",
+      "kind": "faceta",
+      "label": "Meta voltada ao futuro distante",
+      "definition": "Meta cujo resultado esperado se situa em um horizonte distante em relação à atividade em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050945",
+      "kind": "faceta",
+      "label": "Meta que tem aprendizagem como alvo",
+      "definition": "Meta voltada a adquirir habilidades ou conhecimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006059",
+      "kind": "faceta",
+      "label": "Motivação para agir conforme aprovação esperada",
+      "definition": "Mobilização para agir de maneira que a pessoa antecipa ser aprovada por outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006302",
+      "kind": "faceta",
+      "label": "Motivação autônoma para o comportamento no BCIO",
+      "definition": "Motivação baseada no valor ou no interesse que a própria pessoa atribui ao comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050713",
+      "kind": "faceta",
+      "label": "Motivação para reduzir dano",
+      "definition": "Mobilização para agir com o propósito de reduzir dano percebido ou previsto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050767",
+      "kind": "faceta",
+      "label": "Motivo derivado da identidade que a pessoa atribui a si",
+      "definition": "Motivação para agir ligada à maneira como a pessoa identifica a si própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050947",
+      "kind": "faceta",
+      "label": "Motivação para agir contra aprovação esperada",
+      "definition": "Mobilização para agir em direção contrária àquilo que a pessoa antecipa que outras pessoas aprovariam.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006002",
+      "kind": "faceta",
+      "label": "Sistema social familiar no BCIO",
+      "definition": "Contexto social formado por vínculos familiares ou domésticos reconhecidos, inclusive relações entre grupos domésticos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006003",
+      "kind": "faceta",
+      "label": "Rede de amizade como ambiente social",
+      "definition": "Contexto social de pessoas ligadas por afeto mútuo e que mantêm comunicação ou contato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050213",
+      "kind": "faceta",
+      "label": "Rede profissional como ambiente social",
+      "definition": "Contexto social de contatos ou comunicação entre pessoas que compartilham interesses relacionados a papéis profissionais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050723",
+      "kind": "faceta",
+      "label": "Ambiente social percebido como aversivo ou prejudicial",
+      "definition": "Recorte de ambiente social cujas condições são descritas como desagradáveis ou prejudiciais para a pessoa em dada situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050727",
+      "kind": "faceta",
+      "label": "Ambiente social relacionado a normas e valores",
+      "definition": "Pessoas, instituições e processos sociais e culturais que contribuem para o contexto de normas e valores de um grupo ou pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050740",
+      "kind": "faceta",
+      "label": "Ambiente social percebido como agradável ou benéfico",
+      "definition": "Recorte de ambiente social descrito como agradável, satisfatório ou benéfico para a pessoa na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050787",
+      "kind": "faceta",
+      "label": "Ambiente social de apoio no BCIO",
+      "definition": "Recorte de ambiente social caracterizado por condições de apoio ligadas a experiências, ações ou modos de pensar da pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs121-origem-reportada-da-meta-atribuida",
+      "kind": "indicador",
+      "label": "Origem relatada de uma meta atribuída",
+      "definition": "Registro da pessoa sobre quem formulou a meta em termos de papel ou vínculo genérico, e em que ocasião ela tomou conhecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registro da pessoa sobre quem formulou a meta em termos de papel ou vínculo genérico, e em que ocasião ela tomou conhecimento."
+    },
+    {
+      "id": "hirs121-aceitacao-de-meta-atribuida-e-compromisso-declarado",
+      "kind": "indicador",
+      "label": "Aceitação de meta atribuída e compromisso declarado",
+      "definition": "Registro voluntário que distingue origem da meta, aceitação ou recusa e sinal de compromisso indicado pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registro voluntário que distingue origem da meta, aceitação ou recusa e sinal de compromisso indicado pela pessoa."
+    },
+    {
+      "id": "hirs121-acao-relatada-atualmente-dirigida-a-meta",
+      "kind": "indicador",
+      "label": "Ação descrita como parte da busca de uma meta",
+      "definition": "Ação registrada e propósito declarado de contribuir para a meta em um período identificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Ação registrada e propósito declarado de contribuir para a meta em um período identificado."
+    },
+    {
+      "id": "hirs121-meta-documentada-sem-busca-no-periodo",
+      "kind": "indicador",
+      "label": "Meta documentada sem busca declarada no período",
+      "definition": "Identificação de uma meta existente e declaração de que ela não está sendo perseguida no período especificado, com possibilidade de incerteza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificação de uma meta existente e declaração de que ela não está sendo perseguida no período especificado, com possibilidade de incerteza."
+    },
+    {
+      "id": "hirs121-alinhamento-de-meta-a-norma-declarada",
+      "kind": "indicador",
+      "label": "Compatibilidade relatada entre meta e norma de grupo",
+      "definition": "Relato da meta e da norma percebida com indicação do ponto em que coincidem ou se distanciam.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Relato da meta e da norma percebida com indicação do ponto em que coincidem ou se distanciam."
+    },
+    {
+      "id": "hirs121-criterio-observavel-de-conclusao-da-meta",
+      "kind": "indicador",
+      "label": "Critério de conclusão explicitado para uma meta",
+      "definition": "Critério descrito em termos observáveis e condições em que a pessoa consideraria a meta realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Critério descrito em termos observáveis e condições em que a pessoa consideraria a meta realizada."
+    },
+    {
+      "id": "hirs121-participacao-relatada-na-formulacao-de-meta",
+      "kind": "indicador",
+      "label": "Participação relatada ao formular uma meta em conjunto",
+      "definition": "Descrição da contribuição da própria pessoa e da participação atribuída a papéis genéricos na formulação da meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição da contribuição da própria pessoa e da participação atribuída a papéis genéricos na formulação da meta."
+    },
+    {
+      "id": "hirs121-aprovacao-esperada-relatada-como-motivo",
+      "kind": "indicador",
+      "label": "Aprovação esperada relatada como motivo de agir",
+      "definition": "Descrição da reação que a pessoa antecipou em termos gerais e de como essa expectativa entrou nos motivos declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição da reação que a pessoa antecipou em termos gerais e de como essa expectativa entrou nos motivos declarados."
+    },
+    {
+      "id": "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
+      "kind": "indicador",
+      "label": "Afastamento da aprovação esperada relatado como motivo",
+      "definition": "Descrição da direção que a pessoa antecipa que seria aprovada e de eventual motivo declarado para escolher uma direção diferente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição da direção que a pessoa antecipa que seria aprovada e de eventual motivo declarado para escolher uma direção diferente."
+    },
+    {
+      "id": "hirs121-interesse-ou-valor-proprio-referido-na-motivacao",
+      "kind": "indicador",
+      "label": "Interesse ou valor próprio referido como motivo",
+      "definition": "Descrição do aspecto interessante ou da importância pessoal que a pessoa apresentou como motivo para se engajar no comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição do aspecto interessante ou da importância pessoal que a pessoa apresentou como motivo para se engajar no comportamento."
+    },
+    {
+      "id": "hirs121-condicao-de-apoio-contextual-percebida-e-disponibilidade",
+      "kind": "indicador",
+      "label": "Condição contextual de apoio e disponibilidade relatada",
+      "definition": "Descrição de uma condição de apoio no ambiente e de quando a pessoa a percebeu disponível ou a usou, sem identificar terceiros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição de uma condição de apoio no ambiente e de quando a pessoa a percebeu disponível ou a usou, sem identificar terceiros."
     }
   ],
   "relations": [
@@ -81921,6 +82400,672 @@
       "source_ids": [
         "bcto-hbcp-2026-11-10"
       ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050560",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050562",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050569",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050574",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050668",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050726",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050726",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050746",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050766",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050796",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050937",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050939",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050941",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050945",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006049",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050945",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006059",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006059",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006302",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006302",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-intrinseca",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006302",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-identificada",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050713",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050767",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050767",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-compromisso",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050947",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050947",
+        "version": 1
+      },
+      "to": {
+        "id": "tpb-crenca-normativa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ajzen-planejado-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006002",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006003",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050213",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050723",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050727",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050740",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050787",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050787",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-social",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-origem-reportada-da-meta-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050569",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-aceitacao-de-meta-atribuida-e-compromisso-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050560",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-acao-relatada-atualmente-dirigida-a-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050562",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-meta-documentada-sem-busca-no-periodo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050574",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-alinhamento-de-meta-a-norma-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050726",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-criterio-observavel-de-conclusao-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050796",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-participacao-relatada-na-formulacao-de-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050939",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-aprovacao-esperada-relatada-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006059",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050947",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-interesse-ou-valor-proprio-referido-na-motivacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006302",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs121-condicao-de-apoio-contextual-percebida-e-disponibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050787",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
     }
   ],
   "sources": [
@@ -82870,6 +84015,12 @@
       "id": "bcto-hbcp-2026-11-10",
       "citation": "Human Behaviour Change Project. Behaviour Change Technique Ontology, BCIO v2026-11-10. Arquivo bcto.owl, CC BY 4.0. Seleção, tradução descritiva e operacionalizações próprias do HIRS. SHA-256 764eec11410da13f3013678db201e7ebeb93367d5cb67a60cce04da822ded206.",
       "locator": "https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/BehaviourChangeTechniques/bcto.owl",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "bcio-moa-hbcp-2026-11-10",
+      "citation": "Human Behaviour Change Project. Mechanism of Action Ontology, BCIO v2026-11-10. Arquivo bcio_moa.owl, CC BY 4.0. Seleção e tradução descritiva do HIRS. SHA-256 61e53a6d3908cd16be20058cdfd2de2ac8785a89834cc2bbca1dddf889f1ab4e.",
+      "locator": "https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/MechanismOfAction/bcio_moa.owl",
       "accessed_on": "2026-12-13"
     }
   ]

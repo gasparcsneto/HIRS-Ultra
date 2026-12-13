@@ -13662,6 +13662,186 @@
           ]
         }
       }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_meta_em_segundo_plano",
+      "title": "Situar uma meta que ficou em segundo plano",
+      "instruction": "Escolha uma meta cotidiana que você ainda identifica e um período específico. Pode declarar que segue trabalhando nela, que não estava buscando realizá-la ou que não consegue dizer.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006049",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a existência de uma meta e a busca declarada durante um período.",
+        "completion": "Guardar meta, intervalo e informação disponível sobre a busca nesse intervalo.",
+        "limitation": "Ausência de anotação não demonstra ausência de esforço. A conclusão vale para o período descrito e depende da origem do relato.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar uma meta que ficou em segundo plano». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs121-meta-documentada-sem-busca-no-periodo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs121-meta-documentada-sem-busca-no-periodo, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual meta ainda identifica e em qual período quer descrevê-la?",
+              "observable": "Meta e período identificados"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Nesse período você dirigiu alguma ação à meta, deixou-a em segundo plano ou não consegue confirmar?",
+              "observable": "Busca declarada, ausência ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que permite distinguir a busca de uma eventual falta de registro? Indique se recuperou por anotação ou lembrança.",
+              "observable": "Procedência e lacuna de registro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "explicitar_criterio_de_conclusao_da_meta",
+      "title": "Explicitar o critério de conclusão de uma meta",
+      "instruction": "Escolha uma meta própria de baixo risco e diga como reconheceria que a concluiu. Pode indicar que ainda não tem critério.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006049",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a meta, o que serviria como sinal observável e as informações que faltam para aplicar o critério.",
+        "completion": "Guardar meta, critério ou ausência e condição da observação proposta.",
+        "limitation": "Definir um critério não comprova que ele foi satisfeito nem estabelece que seja uma medida válida para outras metas.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Explicitar o critério de conclusão de uma meta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs121-criterio-observavel-de-conclusao-da-meta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs121-criterio-observavel-de-conclusao-da-meta, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que objetivo próprio pretende alcançar?",
+              "observable": "Meta descrita"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição poderia observar para saber se concluiu? Pode responder que ainda não há critério.",
+              "observable": "Critério observável ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em quais condições conseguiria verificar esse critério? Ele já está em uso ou foi formulado agora?",
+              "observable": "Condições e origem do critério"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "descrever_contribuicoes_ao_formular_meta_conjunta",
+      "title": "Descrever contribuições à formulação de uma meta conjunta",
+      "instruction": "Se desejar, escolha uma meta cotidiana formulada com outra pessoa. Descreva somente a própria participação e a referência geral aos papéis, sem copiar mensagens, falas ou nomes.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006049",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a meta que ficou formulada, a contribuição observada e o que permaneceu em aberto.",
+        "completion": "Guardar a formulação disponível, a própria contribuição e uma indicação de autoria conjunta ou de incerteza.",
+        "limitation": "O relato exprime a perspectiva da pessoa. Participar da formulação não garante acordo sobre significado, responsabilidades ou resultado.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever contribuições à formulação de uma meta conjunta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs121-participacao-relatada-na-formulacao-de-meta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs121-participacao-relatada-na-formulacao-de-meta, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que atividade surgiu a meta? Pode indicar que não sabe se ela chegou a ser conjunta.",
+              "observable": "Contexto e meta em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual foi a sua contribuição e que outra participação você percebeu? Use papéis genéricos.",
+              "observable": "Contribuição própria e referência a outros papéis"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou definido e o que ficou em aberto? Não presuma o que outras pessoas aceitaram.",
+              "observable": "Formulação percebida e limites do relato"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_motivo_e_aprovacao_esperada",
+      "title": "Registrar um motivo diante de aprovação esperada",
+      "instruction": "Escolha uma decisão cotidiana de baixo risco em que percebeu uma opção como mais aprovada e considerou outra. Pode usar uma situação fictícia e indicar essa origem.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006133",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a expectativa sobre aprovação, o que a pessoa considerou fazer e a parte que a expectativa teve no motivo declarado.",
+        "completion": "Guardar expectativa, opção considerada e relevância declarada ou incerta da aprovação.",
+        "limitation": "Escolher algo distinto pode ocorrer por muitas razões. A reação imaginada não demonstra a opinião de terceiros nem uma tendência própria.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um motivo diante de aprovação esperada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs121-posicao-contraria-a-aprovacao-esperada-motivo, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Havia algo que você esperava que outras pessoas aprovassem? Use termos gerais ou indique que não havia.",
+              "observable": "Expectativa de aprovação declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que opção diferente considerou? O que entrou em seus motivos, se deseja responder?",
+              "observable": "Opção e motivo declarados"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Sua escolha foi feita em relação à expectativa de aprovação, por outra razão ou não consegue separar? Indique se a cena é fictícia.",
+              "observable": "Papel da expectativa e procedência"
+            }
+          ]
+        }
+      }
     }
   ]
 }

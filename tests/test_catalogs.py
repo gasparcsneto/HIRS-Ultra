@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 320)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 272)
+        self.assertEqual(len({row["id"] for row in protocols}), 324)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 276)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 136, 3: 102, 4: 34, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 138, 3: 103, 4: 35, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -307,6 +307,8 @@ class CatalogTest(unittest.TestCase):
             "hirs120-detalhes-de-plano-narrados", "hirs120-distancia-descrita-entre-acao-e-meta",
             "hirs120-desfecho-proprio-registrado-em-janela", "hirs120-apoio-organizado-com-condicao-descrita",
             "hirs120-janela-reservada-para-acao-e-interrupcoes",
+            "hirs121-meta-documentada-sem-busca-no-periodo", "hirs121-criterio-observavel-de-conclusao-da-meta",
+            "hirs121-participacao-relatada-na-formulacao-de-meta", "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
