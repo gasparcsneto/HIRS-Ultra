@@ -698,3 +698,14 @@ Os componentes de armazenamento fonológico, grafêmico e da leitura
 sublexical permanecem conceitos teóricos no catálogo. Estudos futuros
 requerem desenhos que distingam esses mecanismos de alternativas
 observacionalmente próximas.
+
+### Atlas 0.145.0. Observação complementar a roteiros de autorreflexão
+
+A busca por alternativas, a correferência e o planejamento de texto
+ganham roteiros de observação de artefatos. Cada roteiro tem indicador
+e consentimento próprios. Os participantes podem usar material de
+demonstração e guardar os artefatos localmente. O laboratório registra
+ordem, elementos observados e procedência por meio das respostas
+autorizadas. O relato reflexivo continua associado ao seu indicador.
+Uma comparação entre as duas formas de investigação exige avaliar
+a origem, o contexto e a comparabilidade dos registros. [Folha de curadoria](../catalog/sources/hio-artefatos-e-observacao-complementar.tsv)

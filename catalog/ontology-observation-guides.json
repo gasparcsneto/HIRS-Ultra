@@ -1,6 +1,6 @@
 {
-  "version": "1.50.0",
-  "ontology_release": "0.144.0",
+  "version": "1.51.0",
+  "ontology_release": "0.145.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7213,6 +7213,24 @@
       "context": "Ocasião cotidiana escolhida e concluída, sem solicitação de detalhes íntimos.",
       "window": "Um momento lembrado, com data de registro separada da ocasião.",
       "limitation": "A lembrança e o modo de perguntar influenciam o relato. A categoria não identifica frequência habitual de fala interna."
+    },
+    "hirs145-ordem-anotada-de-passos-de-busca": {
+      "method": "Observação de uma sequência de ações em registro próprio.",
+      "context": "Busca em espaço ou lista local preparada para a atividade, sem guardar nomes, locais ou dados de terceiros.",
+      "window": "Da primeira opção examinada ao encerramento.",
+      "limitation": "A disponibilidade de uma anotação condiciona o registro. Regras declaradas e sequência executada podem divergir e são mantidas separadas."
+    },
+    "hirs145-referencia-explicita-em-passagens-pareadas": {
+      "method": "Observação de elementos presentes em artefato textual autoral de demonstração.",
+      "context": "Par de passagens originais em português brasileiro com adição ou substituição textual controlada.",
+      "window": "Uma inspeção dos dois trechos apresentados na atividade.",
+      "limitation": "O elemento explícito integra o material observado. Inferências sobre compreensão espontânea exigem outra tarefa e controle da exposição."
+    },
+    "hirs145-etapas-presentes-em-esboco-e-produto": {
+      "method": "Inspeção descritiva de dois artefatos de autoria própria.",
+      "context": "Texto neutro ou de demonstração sem dados de terceiros, com o esboço conservado localmente pelo participante.",
+      "window": "Entre a versão do esboço e a versão posterior identificada.",
+      "limitation": "Comparar artefatos não revela a intenção original ou a razão da mudança. Os registros permanecem ao lado da autorreflexão, com procedência própria."
     }
   }
 }

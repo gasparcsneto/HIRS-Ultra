@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.144.0",
+  "ontology_release": "0.145.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3592,6 +3592,9 @@
     "hirs144-referente-atribuido-a-segunda-expressao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs144-relato-de-forma-verbal-do-pensamento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs144-resposta-a-rotacao-e-reflexao-de-padrao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs144-transferencia-de-regularidade-e-regra-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs144-transferencia-de-regularidade-e-regra-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs145-etapas-presentes-em-esboco-e-produto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs145-ordem-anotada-de-passos-de-busca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs145-referencia-explicita-em-passagens-pareadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

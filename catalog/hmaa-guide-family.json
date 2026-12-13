@@ -11823,6 +11823,123 @@
           "observable": "Mudança declarada e lacuna"
         }
       ]
+    },
+    {
+      "id": "anotar_caminho_real_de_uma_busca_curta",
+      "title": "Anotar o caminho de uma busca curta",
+      "instruction": "Escolha três ou quatro caixas ou categorias fictícias e um objetivo simples. Marque, em um rascunho local ou papel, as opções na ordem em que realmente as examinar. Evite nomes de arquivos e lugares.",
+      "purpose": "Guardar a sequência executada, a pertinência da anotação e o encerramento da busca.",
+      "completion": "Guardar ordem observada, fonte da anotação e situação do objetivo.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "method": "observacao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "A disponibilidade de uma anotação condiciona o registro. Regras declaradas e sequência executada podem divergir e são mantidas separadas.",
+      "template": {
+        "id": "testar_regra_com_caso_proprio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs145-ordem-anotada-de-passos-de-busca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0a4be",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Anotar o caminho de uma busca curta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de objetivo você procurou e como organizou as opções?",
+          "observable": "Objetivo e contexto da busca"
+        },
+        {
+          "prompt": "O que o rascunho mostra sobre a ordem em que examinou as opções?",
+          "observable": "Ordem conferida na anotação"
+        },
+        {
+          "prompt": "Em que ordem encerrou? Encontrou o objetivo ou ficou em aberto?",
+          "observable": "Ponto de parada e resultado observado"
+        }
+      ]
+    },
+    {
+      "id": "verificar_referencia_explicita_em_dois_trechos",
+      "title": "Verificar uma referência que ficou explícita",
+      "instruction": "Compare as duas versões originais. Na primeira, O mapa ficou ao lado do folheto. Ele tinha uma rota marcada. Na segunda, O mapa ficou ao lado do folheto. O folheto tinha uma rota marcada.",
+      "purpose": "Registrar o elemento textual que modifica a referência e as leituras possíveis que restam na primeira versão.",
+      "completion": "Guardar elemento alterado, referente marcado e trecho ambíguo.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "method": "observacao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "O elemento explícito integra o material observado. Inferências sobre compreensão espontânea exigem outra tarefa e controle da exposição.",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs145-referencia-explicita-em-passagens-pareadas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d09f1e",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar uma referência que ficou explícita». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que expressão foi repetida na segunda versão?",
+          "observable": "Expressão presente no artefato"
+        },
+        {
+          "prompt": "A qual objeto a segunda versão atribui a rota? Qual é a pista textual?",
+          "observable": "Objeto referenciado e pista explícita"
+        },
+        {
+          "prompt": "Que alternativas a primeira versão permite? Diferencie o que o trecho declara da sua leitura.",
+          "observable": "Ambiguidade no texto e leitura declarada"
+        }
+      ]
+    },
+    {
+      "id": "conferir_etapas_em_esboco_e_versao_final",
+      "title": "Conferir a ordem de duas versões próprias",
+      "instruction": "Escolha um esboço e um texto curto de autoria própria, com conteúdo neutro. Pode produzir um exemplo sobre organizar materiais. Mantenha os dois textos localmente e use apenas rótulos genéricos para as partes.",
+      "purpose": "Observar quais partes estavam presentes e em que ordem em cada artefato.",
+      "completion": "Guardar identificadores genéricos das versões, ordem conferida e diferença observada.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "method": "observacao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Comparar artefatos não revela a intenção original ou a razão da mudança. Os registros permanecem ao lado da autorreflexão, com procedência própria.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs145-etapas-presentes-em-esboco-e-produto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0b6e9",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Conferir a ordem de duas versões próprias». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual versão é o esboço? Que três partes aparecem nela e em que ordem?",
+          "observable": "Procedência e ordem observada no esboço"
+        },
+        {
+          "prompt": "Na versão produzida, que partes correspondem a essas etapas? Qual é a ordem delas?",
+          "observable": "Ordem observada na versão produzida"
+        },
+        {
+          "prompt": "Qual parte mudou, foi incluída ou ficou ausente? Se alguma etapa não pôde ser conferida, registre como indeterminada.",
+          "observable": "Diferença observada e lacuna"
+        }
+      ]
     }
   ]
 }

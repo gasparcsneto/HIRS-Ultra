@@ -1,5 +1,5 @@
 {
-  "version": "1.60.0",
+  "version": "1.61.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -19778,6 +19778,141 @@
               "id": "qualificar",
               "prompt": "Se mudou alguma parte, por quê? Indique quando não for possível lembrar a ordem inicial.",
               "observable": "Mudança declarada e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "anotar_caminho_real_de_uma_busca_curta",
+      "title": "Anotar o caminho de uma busca curta",
+      "instruction": "Escolha três ou quatro caixas ou categorias fictícias e um objetivo simples. Marque, em um rascunho local ou papel, as opções na ordem em que realmente as examinar. Evite nomes de arquivos e lugares.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar a sequência executada, a pertinência da anotação e o encerramento da busca.",
+        "completion": "Guardar ordem observada, fonte da anotação e situação do objetivo.",
+        "limitation": "A disponibilidade de uma anotação condiciona o registro. Regras declaradas e sequência executada podem divergir e são mantidas separadas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Anotar o caminho de uma busca curta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs145-ordem-anotada-de-passos-de-busca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de testar_regra_com_caso_proprio, edição 1.0.0. Indicador hirs145-ordem-anotada-de-passos-de-busca, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de objetivo você procurou e como organizou as opções?",
+              "observable": "Objetivo e contexto da busca"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que o rascunho mostra sobre a ordem em que examinou as opções?",
+              "observable": "Ordem conferida na anotação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que ordem encerrou? Encontrou o objetivo ou ficou em aberto?",
+              "observable": "Ponto de parada e resultado observado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "verificar_referencia_explicita_em_dois_trechos",
+      "title": "Verificar uma referência que ficou explícita",
+      "instruction": "Compare as duas versões originais. Na primeira, O mapa ficou ao lado do folheto. Ele tinha uma rota marcada. Na segunda, O mapa ficou ao lado do folheto. O folheto tinha uma rota marcada.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o elemento textual que modifica a referência e as leituras possíveis que restam na primeira versão.",
+        "completion": "Guardar elemento alterado, referente marcado e trecho ambíguo.",
+        "limitation": "O elemento explícito integra o material observado. Inferências sobre compreensão espontânea exigem outra tarefa e controle da exposição.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar uma referência que ficou explícita». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs145-referencia-explicita-em-passagens-pareadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs145-referencia-explicita-em-passagens-pareadas, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que expressão foi repetida na segunda versão?",
+              "observable": "Expressão presente no artefato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A qual objeto a segunda versão atribui a rota? Qual é a pista textual?",
+              "observable": "Objeto referenciado e pista explícita"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que alternativas a primeira versão permite? Diferencie o que o trecho declara da sua leitura.",
+              "observable": "Ambiguidade no texto e leitura declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "conferir_etapas_em_esboco_e_versao_final",
+      "title": "Conferir a ordem de duas versões próprias",
+      "instruction": "Escolha um esboço e um texto curto de autoria própria, com conteúdo neutro. Pode produzir um exemplo sobre organizar materiais. Mantenha os dois textos localmente e use apenas rótulos genéricos para as partes.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar quais partes estavam presentes e em que ordem em cada artefato.",
+        "completion": "Guardar identificadores genéricos das versões, ordem conferida e diferença observada.",
+        "limitation": "Comparar artefatos não revela a intenção original ou a razão da mudança. Os registros permanecem ao lado da autorreflexão, com procedência própria.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Conferir a ordem de duas versões próprias». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs145-etapas-presentes-em-esboco-e-produto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs145-etapas-presentes-em-esboco-e-produto, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual versão é o esboço? Que três partes aparecem nela e em que ordem?",
+              "observable": "Procedência e ordem observada no esboço"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Na versão produzida, que partes correspondem a essas etapas? Qual é a ordem delas?",
+              "observable": "Ordem observada na versão produzida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual parte mudou, foi incluída ou ficou ausente? Se alguma etapa não pôde ser conferida, registre como indeterminada.",
+              "observable": "Diferença observada e lacuna"
             }
           ]
         }
