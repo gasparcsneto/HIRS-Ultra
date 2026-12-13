@@ -11,7 +11,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import beta, binomtest, chi2, f, fligner, mannwhitneyu, norm, t
+from scipy.stats import beta, binom, binomtest, chi2, f, fligner, mannwhitneyu, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -1130,6 +1130,36 @@ def audit_mixture_frontier_monte_carlo(report):
                 comparisons=comparisons, individual_alpha=alpha, results=results)
 
 
+def joint_validation_power(total, retained, covered_given_retained, minimum_retained, alpha):
+    """Calculate the probability both one-sided lower bounds meet their floors."""
+    minimum_admitted = int(binom.isf(alpha, total, minimum_retained)) + 1
+    admitted = np.arange(minimum_admitted, total + 1)
+    # Conditional on admission, only these opportunities enter the coverage bound.
+    last_failing_cover_count = binom.isf(alpha, admitted, NOMINAL)
+    probability = binom.pmf(admitted, total, retained) * binom.sf(
+        last_failing_cover_count, admitted, covered_given_retained)
+    return float(probability.sum())
+
+
+def validation_count_planning():
+    totals = (128, 256, 512, 1024, 2048, 4096, 8192)
+    target_power = .80
+    results = []
+    for bounds in (2, 432):
+        alpha = .05 / bounds
+        for floor in (.60, .80, .95):
+            for retention_margin, coverage_margin in ((.03, 0.), (.01, .01), (.03, .03)):
+                retention, coverage = floor + retention_margin, NOMINAL + coverage_margin
+                powers = [joint_validation_power(n, retention, coverage, floor, alpha) for n in totals]
+                first_n = next((n for n, power in zip(totals, powers) if power >= target_power), None)
+                results.append(dict(bounds_in_family=bounds, alpha_per_bound=alpha,
+                                    minimum_retained=floor, assumed_retained=retention,
+                                    assumed_coverage_given_admission=coverage,
+                                    powers=powers, first_grid_n_at_target=first_n))
+    return dict(nominal=NOMINAL, target_power=target_power, totals_per_stratum=totals,
+                assumptions="one_fixed_arm_independent_targets_no_mixture_selection", results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -1157,6 +1187,8 @@ def main():
                              help="resolve a faixa de mistura com cobertura e retenção simultâneas")
     study_group.add_argument("--paired-audit-frontier-monte-carlo", type=Path,
                              help="testa a faixa de mistura com limites simultâneos de erro Monte Carlo")
+    study_group.add_argument("--validation-count-planning", action="store_true",
+                             help="calcula o poder exato de retenção e cobertura em um estrato pré-especificado")
     args = parser.parse_args()
     start = perf_counter()
     mixture_analyses = ((args.paired_audit_mixtures, audit_mixture_study),
@@ -1184,6 +1216,8 @@ def main():
     elif args.paired_location_and_scale:
         results = {"gaussian": paired_variance_shift_study(robustness=True, estimate_centers=True),
                    "student_t3": paired_variance_shift_study(robustness=True, estimate_centers=True, tail_degrees=3)}
+    elif args.validation_count_planning:
+        results = validation_count_planning()
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

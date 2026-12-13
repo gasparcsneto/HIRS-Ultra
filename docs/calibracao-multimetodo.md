@@ -728,3 +728,40 @@ de saída foi `31b1961810446587f5968c7fda64323e58fcb697b1379548b9357c55669756a3`
 ```bash
 python3 scripts/compare_multimethod_calibration.py --paired-audit-frontier-monte-carlo /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-fronteira-monte-carlo.json
 ```
+
+### Planejamento da precisão Monte Carlo em um estrato fixo
+
+Para um grupo de validação com `N` alvos independentes, seja `M` o
+número admitido e `C` o número coberto entre os admitidos. Dados
+parâmetros hipotéticos de retenção `r` e cobertura condicional `k`,
+usamos `M ~ Bin(N, r)` e `C | M ~ Bin(M, k)`. O poder é a
+probabilidade de os dois limites inferiores unilaterais atingirem
+os pisos definidos. A função soma a distribuição de `M` acima do
+primeiro limiar e a probabilidade condicional de superar o limiar
+da cobertura, mantendo o denominador observado.
+
+| Piso de retenção | Retenção suposta | Cobertura suposta | Primeiro N na grade com poder de 80%, dois limites | Primeiro N com o α por limite da família de 432 |
+| --- | ---: | ---: | ---: | ---: |
+| 60% | 63% | 93% | 4.096 | 8.192 |
+| 80% | 83% | 93% | 2.048 | 4.096 |
+| 95% | 98% | 93% | 1.024 | 2.048 |
+
+A grade usa 128 a 8.192 repetições em um estrato. Com retenção e
+cobertura verdadeiras apenas um ponto percentual acima de cada piso,
+o desenho de dois limites atinge 80% na grade apenas com piso de
+retenção de 95%. Com o ajuste de 432, nenhum desses três braços atinge
+80% na grade. Se a cobertura verdadeira for exatamente 90%, a chance
+de demonstrar os dois pisos permanece limitada pelo α individual.
+Mais repetições reduzem o erro Monte Carlo e não corrigem subcobertura,
+viés de transferência ou dependência entre alvos.
+
+A tabela não estima amostra de participantes e não resolve a mistura
+de braços. Ela avalia duas condições para um braço e um estrato
+declarados antecipadamente. Usar o α da família de 432 apenas mostra
+o custo do controle mais rigoroso para as mesmas duas condições.
+A certificação de todos os braços e estratos exigiria um desenho
+simultâneo próprio. A auditoria mantém a abstenção anterior.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --validation-count-planning --output /tmp/hirs-contagens-validacao.json
+```
