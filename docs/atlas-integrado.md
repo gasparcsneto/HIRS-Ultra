@@ -233,3 +233,13 @@ todas as solicitações. O teste também confirmou HTTP 401 após
 aquecimento quando a sessão foi omitida. O ensaio mede o servidor
 Cloud aquecido. Rede, primeira solicitação, distribuição de cauda e
 dispositivos físicos exigem medidas próprias.
+
+## Atividades descritivas de métodos distintos
+
+A cobertura por macrodomínio apresenta quantos elementos têm
+indicadores vigentes associados a atividades de observação e de
+autorreflexão. O total global deduplica os alvos de operacionalização.
+Aulas continuam na contagem de estudo. A disponibilidade das duas
+formas de investigação no catálogo não estabelece comparabilidade
+dos registros produzidos, independência entre fontes ou validade
+de medida. [Classificação e cobertura](cobertura-operacional.md)

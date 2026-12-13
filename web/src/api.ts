@@ -23,7 +23,11 @@ export interface Foundation {
   }
   scientific_coverage: {
     version: string; ontology_release: string; labels: Record<string, string>
-    method_coverage: { all: Record<string, number>; macros: Record<string, Record<string, number>> }
+    method_coverage: {
+      all: Record<string, number>
+      macros: Record<string, Record<string, number>>
+      multi_method_targets?: { all: number; macros: Record<string, number> }
+    }
     all: Record<string, CoverageCounts>
     macros: Record<string, Record<string, CoverageCounts>>
   }

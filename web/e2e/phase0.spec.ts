@@ -856,6 +856,7 @@ test('retoma experimento de memória e abre suas evidências no Atlas', async ({
   await controlled.getByLabel('Macrodomínio da cobertura').selectOption('macro-17')
   await verifyWidths(controlled, async () => {
     await expect(controlled.getByText('Capacidades cognitivas', { exact: true })).toBeVisible()
+    await expect(controlled.getByText(/^\d+ elementos? com atividades de observação e autorreflexão/)).toBeVisible()
   })
 })
 

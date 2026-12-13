@@ -352,6 +352,8 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
   const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
+  const multiMethodTargets = coverage.method_coverage.multi_method_targets
+  const descriptivePairs = coverageScope ? multiMethodTargets?.macros[coverageScope] : multiMethodTargets?.all
   const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
   return (
     <>
@@ -387,6 +389,10 @@ function Atlas({ foundation }: { foundation: Foundation }) {
         <p className="muted">Cada indicador conta uma vez no método. A ligação indica uma atividade disponível para investigação descritiva.</p>
         <dl>{Object.entries({ reflexao: 'Autorreflexão', observacao: 'Observação e experimentos', estudo: 'Estudo' }).map(([id, label]) =>
           <div key={id}><dt>{label}</dt><dd>{methodCounts[id] ?? 0}</dd></div>)}</dl>
+        {descriptivePairs !== undefined && <p role="status">
+          {descriptivePairs} {descriptivePairs === 1 ? 'elemento com atividades' : 'elementos com atividades'}
+          {' '}de observação e autorreflexão. A comparação individual depende da compatibilidade dos registros.
+        </p>}
       </details>
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>
