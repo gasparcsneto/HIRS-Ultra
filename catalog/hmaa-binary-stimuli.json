@@ -4555,5 +4555,67 @@
         }
       }
     ]
+  },
+  "classificacao_dado_e_explicacao": {
+    "indicator": "hirs109-postulado-e-dado-classificados-separadamente",
+    "labels": [
+      "Leitura e resumo",
+      "Lembrança e ordem"
+    ],
+    "prompt": "Qual é a função principal da frase?",
+    "legend": "Registro descreve algo anotado na situação. Explicação propõe por que algo ocorreu. Classifique a frase fictícia.",
+    "limit_ms": 22000,
+    "yes": "Explicação proposta",
+    "no": "Registro da situação",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "No caderno de leitura, o resumo inicial tinha três tópicos e o segundo, quatro.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 1,
+        "display": "O espaço vazio decorreu de os nomes parecidos competirem entre si na lembrança.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 0,
+        "display": "O resumo ganhou um tópico porque a segunda leitura dirigiu a atenção ao fim.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 1,
+        "display": "Na rodada de lembrança, a folha de Eva ficou com quatro nomes e um espaço vazio.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 1,
+        "display": "A ficha registra uma troca de ordem na primeira rodada e nenhuma na segunda.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 0,
+        "display": "A marca no fim indicaria que o título deixou de orientar a leitura de Rui.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 1,
+        "display": "A ordem ficou mais estável na segunda rodada porque Eva agrupou mentalmente os nomes.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 0,
+        "display": "Na primeira leitura, Rui marcou o título. Na segunda, marcou a conclusão.",
+        "expected": false,
+        "statement_role": "registro"
+      }
+    ]
   }
 }

@@ -870,3 +870,15 @@ fica visível durante a reflexão e seu uso é autorrelatado. As outras três
 atividades registram experiências voluntárias com condições da ocasião.
 Os roteiros não reproduzem itens nem autorizam aplicar o HEXACO.
 [Descrições das facetas HEXACO](https://hexaco.org/scaledescriptions)
+
+### Registros e explicações propostas em cenas escritas
+
+Uma tarefa original do Advanced usa oito frases fictícias. Em leitura
+e lembrança há duas frases de registro e duas explicações propostas. As
+quatro combinações compartilham a mesma posição média na sequência fixa.
+A chave registra o papel previsto de cada frase no desenho. O retorno
+descritivo conserva respostas, omissões, confiança opcional, interrupções
+e duração de software por contexto. Os indícios da própria formulação
+podem facilitar as escolhas. O desenho não estima capacidade geral nem
+demonstra causalidade.
+[Schraw e Moshman, teorias metacognitivas](https://doi.org/10.1007/BF02212307)

@@ -12627,6 +12627,36 @@
           ]
         }
       }
+    },
+    {
+      "id": "classificacao_dado_e_explicacao",
+      "title": "Distinguir um registro de uma explicação proposta",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 6,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia cada frase fictícia e indique se sua função principal é registrar algo da situação ou propor uma explicação. Você pode pular, pausar ou encerrar.",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-formas-teoria",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Descrever a classificação de enunciados autorais como registros ou explicações propostas nos contextos de leitura e lembrança.",
+        "completion": "Guardar respostas, confiança declarada ou omitida, erros segundo a chave dos enunciados, latências de software e interrupções.",
+        "limitation": "As frases e a chave pertencem a este desenho. A formulação, o vocabulário e as marcas de explicação podem facilitar as escolhas. O resultado não mede capacidade metacognitiva geral, não estabelece causalidade e não mede latência física.",
+        "consent": "Autorizo guardar localmente e de forma cifrada minhas escolhas, omissões, confiança opcional e marcas de tempo de software ao classificar frases fictícias de leitura e lembrança.",
+        "atlas_node": "hirs109-postulado-e-dado-classificados-separadamente",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "reason": "Enunciados autorais em dois contextos. A referência schraw-moshman-teorias-metacognitivas-1995 fundamenta a distinção conceitual.",
+          "steps": [],
+          "experiment": "classificacao_dado_e_explicacao"
+        }
+      }
     }
   ]
 }

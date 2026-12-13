@@ -3039,6 +3039,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("fleming-calibracao", "confianca_logica"),
         ("wason-condicional", "contraexemplo_condicional"),
         ("rdoc-processos-sociais", "direcao_olhar_esquematico"),
+        (
+            "schraw-moshman-formas-teoria",
+            "classificacao_dado_e_explicacao",
+        ),
         ("chc21-gv", "reconhecimento_arranjos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
@@ -3198,6 +3202,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "proporcoes_cartoes"
                 | "contraexemplo_condicional"
                 | "direcao_olhar_esquematico"
+                | "classificacao_dado_e_explicacao"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
