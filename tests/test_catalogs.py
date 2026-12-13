@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 276)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 231)
+        self.assertEqual(len({row["id"] for row in protocols}), 284)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 239)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 104, 3: 93, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 108, 3: 97, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -282,6 +282,10 @@ class CatalogTest(unittest.TestCase):
             "hirs117-vantagem-relativa-invocada-em-alocacao",
             "hirs118-leitura-humoristica-e-pista", "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
             "hirs118-relacao-metaforica-atribuida-em-cena",
+            "hirs42-reconhecimento-e-expressao-agradecimento", "hirs110-retificacao-de-informacao-propria-com-responsabilidade",
+            "hirs110-retomada-descrita-da-atividade-apos-obstaculo", "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
+            "hirs107-reconhecimento-de-destreza-com-criterio-no-artefato", "cope21-acao-registrada",
+            "hirs35-reducao-esforco-diante-dificuldade", "hirs34-objetivo-interrompido-resposta",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -447,6 +451,10 @@ class CatalogTest(unittest.TestCase):
         irony = by_id["comparar_leitura_literal_e_ironica_em_contextos"]
         self.assertIn("Nas duas, a pessoa diz: O aviso chegou no momento certo.", irony["instruction"])
         self.assertIn("Ordem e leitura prévia", irony["protocol"]["limitation"])
+        obstacle = by_id["distinguir_pausa_de_reducao_de_tentativas_em_cena"]
+        self.assertEqual(obstacle["scope"], "cope-breve-estrategias")
+        self.assertIn("Retomada", by_id["identificar_retomada_depois_de_obstaculo_ficticio"]
+                      ["protocol"]["execution"]["steps"][1]["observable"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:

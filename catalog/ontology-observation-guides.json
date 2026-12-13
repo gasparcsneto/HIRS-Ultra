@@ -1,5 +1,5 @@
 {
-  "version": "1.35.0",
+  "version": "1.36.0",
   "ontology_release": "0.118.0",
   "indicators": {
     "chs-inducao-acertos": {
@@ -5557,6 +5557,18 @@
       "context": "Desenho observacional ainda em curadoria, com consentimento específico e ausência de instrução de cópia.",
       "window": "Em torno dos dois movimentos, incluindo o que ocorreu antes do primeiro.",
       "limitation": "Coincidência, planejamento compartilhado e cópia voluntária precisam ser considerados. Os registros podem compartilhar contexto e procedimento."
+    },
+    "hirs35-reducao-esforco-diante-dificuldade": {
+      "method": "Comparação descritiva da quantidade de tentativas antes e depois de uma dificuldade.",
+      "context": "Cena original de classificação com material e oportunidade de continuar declarados.",
+      "window": "Do obstáculo até o fim da sequência apresentada.",
+      "limitation": "Pausa, redução da quantidade e mudança de estratégia têm referentes próprios. A descrição diz respeito à cena e pode compartilhar origem com outras observações daquela sessão."
+    },
+    "hirs34-objetivo-interrompido-resposta": {
+      "method": "Autorrelato situado de objetivo, obstáculo e reação percebida.",
+      "context": "Ocasião anterior de baixo risco escolhida pela própria pessoa.",
+      "window": "Após o objetivo ter sido interrompido, com anotação do momento da reação e do relato.",
+      "limitation": "A lembrança posterior pode reconstruir a reação. Ausência, omissão, incerteza e recusa são informações distintas. O registro não mede estabilidade da reação."
     }
   }
 }

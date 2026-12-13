@@ -820,3 +820,22 @@ duas ocorrências de cada lado. O relatório preserva resposta, confiança
 facultativa, omissão e duração no navegador por formato. As formas
 visuais e a ordem fixa limitam a comparação. Medir a trajetória ocular
 ou o tempo físico exigiria equipamento e calibração próprios.
+
+### Reconhecimento, retomada e ação diante de contratempos
+
+O Standard e o Advanced recebem oito roteiros originais para
+indicadores existentes de valores, enfrentamento e temperamento.
+Cinco exemplificam reconhecimento de benefício, responsabilidade
+pela própria correção, retomada efetiva, passo favorável já realizado
+e reconhecimento de um critério de execução. Nas vinhetas, a pessoa
+descreve o que está na cena e pode indicar informação insuficiente.
+
+Os três demais roteiros separam ação direta diante de contratempo,
+redução de tentativas e reação declarada após interrupção de um
+objetivo. Os registros distinguem pausa, oportunidade, ação e
+resultado. As atividades têm consentimento próprio, situações
+cotidianas ou fictícias e opção de omissão. O uso do VIA, Brief
+COPE ou ATQ permanece submetido à elegibilidade por edição.
+[Classificação VIA](https://www.viacharacter.org/character-strengths) ·
+[Brief COPE](https://pubmed.ncbi.nlm.nih.gov/16250744/) ·
+[Descrição do ATQ](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/)

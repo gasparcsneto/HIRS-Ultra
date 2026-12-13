@@ -5310,6 +5310,318 @@
       "scope": "rdoc-recepcao-pragmatica-em-comunicacao",
       "method": "reflexao",
       "source": "nimh-rdoc-comunicacao-nao-facial-comportamento"
+    },
+    {
+      "id": "situar_agradecimento_com_beneficio_e_oportunidade",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "source": "via-classificacao-2004",
+      "scope": "via-forcas",
+      "indicator": {
+        "id": "hirs42-reconhecimento-e-expressao-agradecimento",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Situar o reconhecimento e a expressão de agradecimento",
+      "instruction": "Escolha, se desejar, uma ocasião comum em que recebeu ajuda ou outra contribuição e percebeu algum benefício. Use apenas papéis genéricos. Considere também a possibilidade de ter reconhecido o benefício sem oportunidade de agradecer.",
+      "purpose": "Distinguir o reconhecimento do benefício, a expressão realizada e a obrigação eventualmente percebida.",
+      "completion": "Guardar a ocasião, benefício reconhecido e expressão ocorrida, ausente ou indeterminada.",
+      "limitation": "A expressão e a ausência de oportunidade são informações distintas. O relato descreve uma ocasião e pode compartilhar procedência com outro roteiro.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre reconhecimento e eventual expressão de agradecimento em uma ocasião cotidiana. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "via24-gratidao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que benefício percebeu e de que ação ele veio? Descreva sem identificar ninguém.",
+          "observable": "Benefício e ação em uma ocasião"
+        },
+        {
+          "prompt": "Você expressou agradecimento? Se não, indique se havia oportunidade ou se a informação ficou incerta.",
+          "observable": "Expressão, oportunidade ou indeterminação"
+        },
+        {
+          "prompt": "Se sentiu alguma obrigação, guarde esse aspecto separadamente. Você pode marcar que prefere não responder.",
+          "observable": "Obrigação percebida e possibilidade de omissão"
+        }
+      ]
+    },
+    {
+      "id": "identificar_retificacao_autoral_de_uma_anotacao",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "source": "via-classificacao-2004",
+      "scope": "via-forcas",
+      "indicator": {
+        "id": "hirs110-retificacao-de-informacao-propria-com-responsabilidade",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Identificar quem corrigiu e assumiu uma anotação",
+      "instruction": "Considere duas cenas fictícias sobre caixas. Na primeira, alguém anotou seis caixas, conferiu que eram quatro, corrigiu a anotação e declarou que tinha registrado o número errado. Na segunda, outra pessoa mudou o número de seis para quatro e o autor da anotação não se manifestou.",
+      "purpose": "Registrar separadamente a correção da própria informação e a atribuição explícita de responsabilidade.",
+      "completion": "Guardar quem fez a anotação, quem corrigiu e se houve reconhecimento expresso do erro.",
+      "limitation": "Corrigir um número e assumir sua autoria são ações distintas. A descrição se refere às cenas, com origem compartilhada entre as comparações.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de correção e responsabilidade nas duas cenas fictícias das caixas. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "via24-honestidade",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "O que foi corrigido em cada cena e por qual papel?",
+          "observable": "Retificação e papel em cada cena"
+        },
+        {
+          "prompt": "Em qual cena a pessoa assumiu expressamente a anotação original? Indique a pista apresentada.",
+          "observable": "Responsabilidade atribuída e pista"
+        },
+        {
+          "prompt": "Que parte do desfecho permanece desconhecida? Você pode omitir sua resposta.",
+          "observable": "Informação indeterminada ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "identificar_retomada_depois_de_obstaculo_ficticio",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "source": "via-classificacao-2004",
+      "scope": "via-forcas",
+      "indicator": {
+        "id": "hirs110-retomada-descrita-da-atividade-apos-obstaculo",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Distinguir retomar uma atividade de planejar a retomada",
+      "instruction": "Leia duas cenas fictícias. Em ambas, faltou uma peça na montagem de um painel. Na primeira, a pessoa encontrou uma peça compatível e voltou a montar o mesmo painel. Na segunda, encontrou uma peça compatível e anotou que pretende montar o painel outro dia.",
+      "purpose": "Identificar o obstáculo e se a execução da mesma atividade foi efetivamente retomada.",
+      "completion": "Guardar a sequência com obstáculo, alternativa e retomada ocorrida ou apenas planejada.",
+      "limitation": "Uma retomada descrita e a intenção de retomar têm referentes diferentes. As duas cenas compartilham uma mesma sessão de registro.",
+      "consent": "Autorizo guardar no laboratório cifrado minha identificação voluntária de retomada ou planejamento em duas cenas fictícias de montagem. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "via24-perseveranca",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual foi o obstáculo comum às duas cenas? Que alternativa apareceu?",
+          "observable": "Obstáculo e alternativa"
+        },
+        {
+          "prompt": "Em qual situação a mesma atividade foi retomada? Indique a ação descrita.",
+          "observable": "Retomada efetiva e atividade focal"
+        },
+        {
+          "prompt": "O que permaneceu planejado, ausente ou desconhecido? Você pode marcar que prefere não responder.",
+          "observable": "Planejamento, ausência ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "separar_possibilidade_favoravel_de_passo_executado",
+      "template": {
+        "id": "descrever_recursos_de_transicao",
+        "edition": "1.0.0"
+      },
+      "source": "via-classificacao-2004",
+      "scope": "via-forcas",
+      "indicator": {
+        "id": "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Separar possibilidade favorável e passo realizado",
+      "instruction": "Considere uma cena fictícia de um grupo de leitura. A sala reservada ficou indisponível. Uma pessoa disse que ainda seria possível reunir o grupo mais tarde e apresentou um pedido de novo horário. O texto termina antes de qualquer resposta ao pedido.",
+      "purpose": "Distinguir a possibilidade favorável descrita, a ação já executada para favorecê-la e sua realização ainda desconhecida.",
+      "completion": "Guardar a possibilidade, o passo relatado e o desfecho disponível ou indeterminado.",
+      "limitation": "Um pedido enviado pode coexistir com um resultado desconhecido. A descrição expressa o conteúdo da cena.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de possibilidade e passo realizado na cena fictícia do grupo de leitura. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "via24-esperanca",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual resultado a pessoa ainda considerava possível? Indique a afirmação apresentada na cena.",
+          "observable": "Possibilidade favorável e sua origem textual"
+        },
+        {
+          "prompt": "Que passo ela já executou? Distinga o pedido de uma intenção de pedir.",
+          "observable": "Passo concretamente realizado"
+        },
+        {
+          "prompt": "A reunião aconteceu? Registre o que ficou desconhecido ou indique se prefere omitir.",
+          "observable": "Desfecho indeterminado ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "reconhecer_criterio_em_artefato_ficticio",
+      "template": {
+        "id": "registro_estetica_episodio",
+        "edition": "1.0.0"
+      },
+      "source": "via-classificacao-2004",
+      "scope": "via-forcas",
+      "indicator": {
+        "id": "hirs107-reconhecimento-de-destreza-com-criterio-no-artefato",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Identificar um aspecto de execução em um artefato fictício",
+      "instruction": "Leia a descrição autoral de uma divisória dobrável. As dobras repetem intervalos iguais e as extremidades se alinham quando ela é fechada. A oficina fictícia tinha mostrado dois critérios de montagem: regularidade dos intervalos e encaixe final.",
+      "purpose": "Registrar um aspecto concreto de execução que a pessoa reconhece em relação ao critério fornecido.",
+      "completion": "Guardar o detalhe citado, o critério correspondente e o que ficou indeterminado pela descrição.",
+      "limitation": "A informação vem do relato sobre o artefato. Preferência, prazer e avaliação de uma pessoa exigem outros referentes.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura voluntária dos critérios de execução em um artefato fictício. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "via24-apreciacao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual detalhe sobre a divisória você destacaria? Indique se ele parece relevante para um dos critérios fornecidos.",
+          "observable": "Detalhe reconhecido e critério"
+        },
+        {
+          "prompt": "Como a descrição apoia sua leitura? Separe o encaixe das extremidades e os intervalos das dobras.",
+          "observable": "Pista correspondente ao critério"
+        },
+        {
+          "prompt": "Que aspecto não é possível conferir pelo texto? Você pode também marcar que prefere não responder.",
+          "observable": "Informação ausente e possibilidade de omissão"
+        }
+      ]
+    },
+    {
+      "id": "descrever_acao_direta_em_contratempo_cotidiano",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "source": "carver-brief-cope-1997",
+      "scope": "cope-breve-estrategias",
+      "indicator": {
+        "id": "cope21-acao-registrada",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Registrar uma ação direta diante de um contratempo",
+      "instruction": "Escolha, se desejar, um contratempo cotidiano de baixo risco já ocorrido, como um material guardado em local diferente do esperado. Identifique a ação que realizou para alterar a situação e se podia agir naquele momento.",
+      "purpose": "Guardar um ato realizado para enfrentar o contratempo, sua finalidade declarada e a oportunidade de agir.",
+      "completion": "Guardar contratempo, possibilidade de ação, ato realizado ou ausência e, se informado, o resultado.",
+      "limitation": "Uma ação tentada, sua intenção e seu resultado têm registros distintos. Uma ocasião de baixo risco sustenta apenas uma descrição situada.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre ação direta diante de um contratempo cotidiano escolhido. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "cope21-ativo",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Que situação escolheu e o que estava ao seu alcance? Descreva em termos gerais.",
+          "observable": "Contratempo e oportunidade de agir"
+        },
+        {
+          "prompt": "Você fez alguma ação para mudar a situação? Descreva o ato realizado ou indique que pensou numa ação que ainda não executou.",
+          "observable": "Ação realizada, intenção ou ausência"
+        },
+        {
+          "prompt": "Qual resultado você pôde observar? Indique se a informação ficou desconhecida ou se prefere omitir.",
+          "observable": "Resultado ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_pausa_de_reducao_de_tentativas_em_cena",
+      "template": {
+        "id": "registrar_o_que_esta_sob_controle",
+        "edition": "1.0.0"
+      },
+      "source": "carver-brief-cope-1997",
+      "scope": "cope-breve-estrategias",
+      "indicator": {
+        "id": "hirs35-reducao-esforco-diante-dificuldade",
+        "version": 1
+      },
+      "method": "observacao",
+      "title": "Distinguir uma pausa da redução de tentativas",
+      "instruction": "Leia uma cena fictícia. Duas pessoas resolvem separar cartões por etiquetas, mas parte delas está apagada. Uma faz uma pausa e retorna com o mesmo número de tentativas planejado. A outra, com tempo e material disponíveis, informa que só fará metade das tentativas e essa redução aparece na sequência descrita.",
+      "purpose": "Descrever a redução do número de tentativas após a dificuldade, distinguindo pausa, retorno e execução relatada.",
+      "completion": "Guardar obstáculo, possibilidade de prosseguir e diferença entre as duas ações apresentadas.",
+      "limitation": "Uma pausa pode apenas mudar o horário. A atividade registra a diferença no caso fictício e não caracteriza um estilo disposicional.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de pausa e redução de tentativas numa cena fictícia de classificação. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "cope21-desengajamento",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "Qual dificuldade afeta as duas pessoas e que recursos continuam disponíveis?",
+          "observable": "Dificuldade e oportunidade descrita"
+        },
+        {
+          "prompt": "Em qual parte houve redução efetiva das tentativas? Separe a pausa e a mudança de quantidade.",
+          "observable": "Redução observável e ação de pausa"
+        },
+        {
+          "prompt": "Que parte da sequência ainda ficou desconhecida? Pode indicar que prefere não responder.",
+          "observable": "Limites da comparação e omissão"
+        }
+      ]
+    },
+    {
+      "id": "situar_reacao_a_interrupcao_de_meta_cotidiana",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "source": "rothbart-atq-temperamento",
+      "scope": "atq-negativo",
+      "indicator": {
+        "id": "hirs34-objetivo-interrompido-resposta",
+        "version": 1
+      },
+      "method": "reflexao",
+      "title": "Situar uma reação após um objetivo cotidiano ser interrompido",
+      "instruction": "Se desejar, escolha uma situação anterior de baixo risco, como precisar interromper uma tarefa simples porque um material faltou. Pode descrever ausência de reação, incerteza ou preferir não registrar a experiência.",
+      "purpose": "Distinguir a ação pretendida, o obstáculo e a reação que a pessoa declara ter percebido na ocasião.",
+      "completion": "Guardar os três elementos disponíveis e a origem temporal do relato.",
+      "limitation": "A reação lembrada expressa a descrição da pessoa no momento do relato. Um episódio não estabelece temperamento ou estabilidade da reação.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário sobre objetivo interrompido e eventual reação percebida em ocasião de baixo risco. Posso declarar que prefiro não responder, pausar ou excluir o registro.",
+      "edition": "1.0.0",
+      "characteristic": {
+        "id": "atq-frustracao",
+        "version": 1
+      },
+      "prompts": [
+        {
+          "prompt": "O que pretendia fazer e qual obstáculo interrompeu essa ação? Use termos gerais.",
+          "observable": "Objetivo e obstáculo descritos"
+        },
+        {
+          "prompt": "Que reação percebeu, se houver, naquele momento? Pode marcar reação ausente, desconhecida ou preferir não responder.",
+          "observable": "Reação declarada, ausência ou omissão"
+        },
+        {
+          "prompt": "O que foi percebido na ocasião e o que interpretou depois? Indique eventual uso da mesma ocasião em outro registro.",
+          "observable": "Origem temporal e possibilidade de dependência"
+        }
+      ]
     }
   ]
 }
