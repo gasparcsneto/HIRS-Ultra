@@ -3064,3 +3064,36 @@ test('compara janelas do navegador e registra desvios como interrupção', async
   await page.reload()
   await expect(task.getByText(/1 de 12 tentativas registradas/)).toBeVisible()
 })
+
+test('carrega os estímulos ao abrir a atividade e isola falha sem interromper o plano', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  let attempts = 0
+  await page.route('**/assets/cognitive-activity-*.js', (route) => {
+    attempts += 1
+    return route.abort()
+  })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  expect(attempts).toBe(0)
+  await page.goto('/#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&protocolo=reconstituir_ordem_palavras&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  const start = page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ })
+  await expect(start).toBeVisible()
+  expect(attempts).toBe(0)
+  await start.click()
+  const failure = page.getByRole('alert').filter({ hasText: 'Não foi possível carregar o experimento.' })
+  await expect(failure).toBeVisible()
+  expect(attempts).toBeGreaterThan(0)
+  await expect(page.getByRole('heading', { name: /Em andamento · Recuperar três palavras/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
+  await openPage(page, 'Visão geral')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  await expect(failure).toHaveCount(0)
+})

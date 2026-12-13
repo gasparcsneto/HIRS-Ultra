@@ -4,14 +4,14 @@ import { ParticipantDashboard } from './participant-dashboard'
 import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
 } from 'lucide-react'
 import { api, latestOntologyNodes, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
-import { PersonalResearch } from './personal'
+import { DeferredView } from './deferred'
 import { DigitalSources } from './digital'
 import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
@@ -20,27 +20,8 @@ import './style.css'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
-function ModelsRoute() {
-  const [loaded, setLoaded] = useState<{ comparison: typeof import('./dchim')['DchimComparison'] } | 'failed'>()
-
-  useEffect(() => {
-    let mounted = true
-    void import('./dchim').then(
-      ({ DchimComparison }) => { if (mounted) setLoaded({ comparison: DchimComparison }) },
-      () => { if (mounted) setLoaded('failed') },
-    )
-    return () => { mounted = false }
-  }, [])
-
-  if (!loaded) return <p role="status">Carregando a comparação de modelos…</p>
-  if (loaded === 'failed') return <>
-    <p role="alert">Não foi possível carregar a comparação de modelos.</p>
-    <button type="button" className="button secondary" onClick={() => location.reload()}>Recarregar página</button>
-  </>
-
-  const Comparison = loaded.comparison
-  return <Comparison />
-}
+const ModelComparison = lazy(() => import('./dchim').then(({ DchimComparison }) => ({ default: DchimComparison })))
+const PersonalResearch = lazy(() => import('./personal').then(({ PersonalResearch }) => ({ default: PersonalResearch })))
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -128,15 +109,21 @@ function App({ logout }: { logout: () => Promise<void> }) {
               {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
-              {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
+              {page === 'pesquisa-pessoal' && <DeferredView pending="Carregando a pesquisa pessoal…" failure="Não foi possível carregar a pesquisa pessoal.">
+                <PersonalResearch protocol={foundation.personal_research} />
+              </DeferredView>}
               {page === 'avaliacoes-modulares' && <ModularAssessment key={route} />}
-              {page === 'historico' && <PersonalResearch protocol={foundation.personal_research} historyOnly />}
+              {page === 'historico' && <DeferredView pending="Carregando o histórico…" failure="Não foi possível carregar o histórico.">
+                <PersonalResearch protocol={foundation.personal_research} historyOnly />
+              </DeferredView>}
               {page === 'biblioteca' && <>
                 <Heading title="Biblioteca de atividades">Consulte os protocolos originais por nível mínimo antes de planejar uma atividade.</Heading>
                 <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
               </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
-              {page === 'modelos' && <ModelsRoute />}
+              {page === 'modelos' && <DeferredView pending="Carregando a comparação de modelos…" failure="Não foi possível carregar a comparação de modelos.">
+                <ModelComparison />
+              </DeferredView>}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
               {page === 'atlas' && <Atlas foundation={foundation} />}

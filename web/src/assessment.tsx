@@ -1,10 +1,13 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { lazy, useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
 import {
   assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions,
   type RecordedProtocolVersions,
 } from './evidence-integration'
-import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
+import type { CognitiveKind, Observation } from './cognitive-activity'
+import { DeferredView } from './deferred'
+
+const CognitiveActivity = lazy(() => import('./cognitive-activity').then(({ CognitiveActivity }) => ({ default: CognitiveActivity })))
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
 type Method = 'reflexao' | 'observacao' | 'estudo'
@@ -470,10 +473,13 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
       execution={running.activity.protocol.execution} consent={running.activity.protocol.consent}
       draft={running.draft} fixedContext={context} disabled={busy || !active}
       validDuration={validDuration} save={saveGuide} finish={() => finishGuide(minutes)} />}
-    {experiment && running.activity.protocol && <CognitiveActivity kind={experiment}
-      saved={running.draft?.answers.observacao_experimental} savedContext={running.draft?.context}
-      fixedContext={context} consent={running.activity.protocol.consent} disabled={busy || !active}
-      save={saveExperiment} validDuration={validDuration} finish={() => finishGuide(minutes)} />}
+    {experiment && running.activity.protocol && <DeferredView key={running.activity.id}
+      pending="Carregando o experimento…" failure="Não foi possível carregar o experimento.">
+      <CognitiveActivity kind={experiment}
+        saved={running.draft?.answers.observacao_experimental} savedContext={running.draft?.context}
+        fixedContext={context} consent={running.activity.protocol.consent} disabled={busy || !active}
+        save={saveExperiment} validDuration={validDuration} finish={() => finishGuide(minutes)} />
+    </DeferredView>}
     {!experiment && running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
