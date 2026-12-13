@@ -1,5 +1,5 @@
 {
-  "version": "1.38.0",
+  "version": "1.39.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -15055,6 +15055,321 @@
           "steps": [],
           "experiment": "localizar_alvo_em_duas_linhas",
           "reason": "Arranjos visuais autorais e consulta de região. A unidade Behavior da percepção visual no RDoC orienta o registro separado da posição e da resposta."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_escolha_de_companhia_em_grupo",
+      "title": "Registrar uma escolha de companhia em grupo",
+      "instruction": "Escolha uma situação de baixo risco em que uma forma de participar em grupo e uma forma individual estavam disponíveis. Descreva sua decisão sem identificar pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a escolha de grupo, a proposta da ocasião e alternativas de participação.",
+        "completion": "Guardar alternativas, decisão e restrições percebidas ou justificação para não comparar.",
+        "limitation": "Agendas, finalidades e disponibilidade afetam a decisão. Uma ocasião não estima gregarismo individual.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma escolha de companhia em grupo». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-convite-grupo-escolhido-entre-oportunidades",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs125-convite-grupo-escolhido-entre-oportunidades, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a finalidade e que opções estavam realmente disponíveis?",
+              "observable": "Finalidade e alternativas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quem propôs a ocasião e que opção você escolheu? Use apenas categorias gerais.",
+              "observable": "Origem da proposta e escolha"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma restrição tornou as opções incomparáveis? Pode deixar a comparação em aberto.",
+              "observable": "Condições ou abstenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_tipo_de_informacao_compartilhada",
+      "title": "Registrar o tipo de informação compartilhada",
+      "instruction": "Pense numa conversa facultativa de baixo risco. Registre apenas a decisão de compartilhar ou omitir informação própria e uma categoria geral. Preserve o conteúdo da conversa.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar presença, ausência de oportunidade ou escolha sobre compartilhar informação própria.",
+        "completion": "Guardar ocasião em termos gerais e decisão ou recusa sem o conteúdo relatado.",
+        "limitation": "Tema, relação e oportunidade afetam a escolha. A recusa é respeitada e não indica uma característica.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar o tipo de informação compartilhada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-tipo-de-informacao-propria-compartilhada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs125-tipo-de-informacao-propria-compartilhada, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Houve oportunidade de compartilhar informação própria? Descreva apenas o tipo de contexto.",
+              "observable": "Contexto e oportunidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Compartilhou, preferiu omitir ou não quer informar? Se quiser, indique uma categoria geral sem detalhes.",
+              "observable": "Decisão e categoria facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que deixou essa decisão específica da ocasião? Pode responder apenas que ficou em aberto.",
+              "observable": "Condição ou incerteza declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_turnos_proprios_em_conversa",
+      "title": "Registrar os próprios turnos em uma conversa",
+      "instruction": "Use uma conversa própria delimitada em que possa contar seus turnos sem gravar ou identificar pessoas. Defina o que será contado e anote o modo de registro.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar turnos próprios, janela observada e tempo de fala se este já estiver disponível.",
+        "completion": "Guardar janela, regra, contagem ou ausência, e condições relevantes da conversa.",
+        "limitation": "Turnos e duração são grandezas diferentes. Oportunidade, tarefa e papéis influenciam o registro.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar os próprios turnos em uma conversa». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-turnos-proprios-em-troca-delimitada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs125-turnos-proprios-em-troca-delimitada, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é a janela e o que conta como um turno próprio?",
+              "observable": "Janela e regra de contagem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quantos turnos ficaram registrados? Se já houver duração, anote separadamente com sua procedência.",
+              "observable": "Turnos, duração disponível e procedência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve interrupção ou diferença de oportunidade que limite a leitura?",
+              "observable": "Condição e limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_arranjo_inicial_de_tarefa",
+      "title": "Descrever o arranjo inicial de uma tarefa",
+      "instruction": "Escolha uma tarefa própria de baixo risco. Antes de começar, anote o estado dos materiais ou etapas e o critério de um arranjo inicial, se houver.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar o arranjo inicial em relação ao estado anterior e às exigências da tarefa.",
+        "completion": "Guardar o estado anterior, o critério e o arranjo ou sua ausência.",
+        "limitation": "A preparação inicial difere de manter o arranjo depois do uso. Requisitos e ferramentas condicionam a organização.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever o arranjo inicial de uma tarefa». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-arranjo-inicial-de-materiais-antes-da-atividade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs125-arranjo-inicial-de-materiais-antes-da-atividade, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tarefa vai iniciar e como os materiais ou etapas estão neste momento?",
+              "observable": "Tarefa e estado anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que arranjo inicial decidiu usar e qual foi o critério?",
+              "observable": "Arranjo inicial e critério declarado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Algum requisito determinou o arranjo? Indique também se preferiu deixar os materiais como estavam.",
+              "observable": "Requisito, ausência de arranjo ou escolha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_revisao_e_criterio_de_conclusao",
+      "title": "Distinguir revisão e critério de conclusão",
+      "instruction": "Consulte uma tarefa que tinha critério de conclusão definido antes. Registre se houve revisão depois de satisfazer esse critério, com motivo facultativo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar revisões adicionais diante de um critério explicitado antes da conclusão.",
+        "completion": "Guardar critério, conclusão, revisão facultativa e motivo ou ausência de registro.",
+        "limitation": "Uma mudança de requisito pode demandar revisão. A atividade descreve o que ocorreu e não mede perfeccionismo.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir revisão e critério de conclusão». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-revisao-apos-atingir-criterio-explicito",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs125-revisao-apos-atingir-criterio-explicito, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o critério inicial e quando ficou satisfeito?",
+              "observable": "Critério registrado e atendimento"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois houve ajustes, revisão ou encerramento imediato? Pode registrar uma contagem se souber.",
+              "observable": "Revisão informada após conclusão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A decisão veio de um novo requisito, de preferência própria ou de algo indeterminado?",
+              "observable": "Origem declarada ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_primeira_decisao_apos_obstaculo",
+      "title": "Registrar a primeira decisão após um obstáculo",
+      "instruction": "Escolha um contratempo cotidiano de baixo risco. Descreva a meta, a estratégia anterior e a primeira decisão após o contratempo em termos gerais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iv",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar manter uma meta, manter o curso de ação e rever a estratégia.",
+        "completion": "Guardar a sequência de decisão e limitações sobre alternativas disponíveis.",
+        "limitation": "As circunstâncias podem justificar manter, mudar ou interromper. O registro da decisão não indica uma disposição emocional.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar a primeira decisão após um obstáculo». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a meta e a estratégia prevista antes do obstáculo?",
+              "observable": "Meta e curso inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual foi sua primeira decisão sobre a ação seguinte? A meta continuou a mesma?",
+              "observable": "Resposta ao obstáculo e situação da meta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que alternativas estavam disponíveis? Pode indicar que sua decisão ficou em aberto.",
+              "observable": "Condições e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_prontidao_percebida_e_registro_de_tempo",
+      "title": "Separar prontidão percebida e registro de tempo",
+      "instruction": "Escolha uma resposta anterior situada. Descreva a prontidão percebida e, apenas se já houver, o registro de tempo e sua fonte, em campos distintos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-v",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Conservar a distinção entre percepção de prontidão e tempo documentado de resposta.",
+        "completion": "Guardar ocasião, percepção, tempo disponível e origem, ou a ausência de cada informação.",
+        "limitation": "Leitura, dispositivo e modo de resposta afetam o tempo. Um registro isolado não avalia velocidade cognitiva.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar prontidão percebida e registro de tempo». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-prontidao-percebida-e-latencia-quando-documentada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs125-prontidao-percebida-e-latencia-quando-documentada, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a situação de compreensão ou resposta?",
+              "observable": "Ocasião delimitada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como percebeu sua prontidão? A impressão surgiu na ocasião ou depois?",
+              "observable": "Prontidão percebida e momento"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Havia tempo documentado? Indique origem, dispositivo ou ausência sem deduzir o tempo da impressão.",
+              "observable": "Tempo e procedência ou ausência"
+            }
+          ]
         }
       }
     }

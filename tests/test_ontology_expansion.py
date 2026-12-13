@@ -314,6 +314,22 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(set(observations[node["id"]]), {node["id"].replace("rdoc-", "hirs124-", 1)})
         self.assertEqual(sum(node["kind"] == "indicador" for node in batch["nodes"]), 8)
 
+    def test_ab5c_gaps_add_candidate_observations_to_existing_facets(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-ab5c-observable-gaps-batch.json")
+        sheet = catalog / "sources/hio-observaveis-situados-ab5c.tsv"
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual({row["kind"] for row in batch["nodes"]}, {"indicador"})
+        self.assertEqual(len(batch["nodes"]), 18)
+        _, _, before = current_graph(base)
+        selected_facets = {edge["to"]["id"] for edge in batch["relations"]}
+        self.assertEqual(len(selected_facets), 18)
+        self.assertTrue(all(facet.startswith("ab5c-") and not before.get(facet) for facet in selected_facets))
+        self.assertTrue(all(link["source_ids"] == ["ipip-ab5c-preliminar"] for link in batch["relations"]))
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1272,6 +1288,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-situados-ab5c.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

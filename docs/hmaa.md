@@ -1069,3 +1069,13 @@ O tamanho do conjunto, a ordem fixa, a visualização e o modo de entrada
 condicionam o resultado. A calibração física e a comparabilidade entre
 maneiras de apresentar os símbolos permanecem em aberto.
 [Percepção visual, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202)
+
+### Observações situadas de facetas do AB5C
+
+O catálogo 1.39.0 disponibiliza sete roteiros próprios entre Standard
+e Deep. A pessoa pode documentar escolha de companhia, tipos gerais de
+informação que compartilhou, turnos próprios, preparação inicial de
+tarefas, revisão após um critério já satisfeito, primeira decisão diante
+de um obstáculo ou prontidão percebida com tempo registrado à parte.
+Cada roteiro preserva sua finalidade, consentimento, procedência e
+possibilidade de abstenção. [Curadoria dos indicadores](revisao-ontologia.md#operacionalização-de-facetas-do-ab5c)

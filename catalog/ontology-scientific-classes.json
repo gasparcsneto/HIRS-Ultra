@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.124.0",
+  "ontology_release": "0.125.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3146,6 +3146,24 @@
     "rdoc-localizacao-auditiva-com-regiao-programada": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hirs124-localizacao-auditiva-com-regiao-programada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "rdoc-resposta-a-presenca-auditiva": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
-    "hirs124-resposta-a-presenca-auditiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs124-resposta-a-presenca-auditiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-convite-grupo-escolhido-entre-oportunidades": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-acolhimento-verbal-no-inicio-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-autocompostura-e-conduta-publica-em-campos-proprios": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-questionamento-dirigido-a-posicao-na-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-tipo-de-informacao-propria-compartilhada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-turnos-proprios-em-troca-delimitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-disponibilidade-declarada-ante-contato-oferecido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-papel-assumido-e-acao-reconhecida-como-dever": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-passo-associado-a-meta-documentada-antes-da-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-arranjo-inicial-de-materiais-antes-da-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-risco-revisto-antes-de-decidir": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-revisao-apos-atingir-criterio-explicito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-conclusao-revisada-apos-informacao-recente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-prontidao-percebida-e-latencia-quando-documentada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-alvo-de-atencao-interna-referido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-situacao-ausente-elaborada-e-referencia-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs125-implicacao-intermediaria-e-condicao-dependente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

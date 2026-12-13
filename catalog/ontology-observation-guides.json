@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.124.0",
+  "ontology_release": "0.125.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5959,6 +5959,114 @@
       "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
       "window": "Janela de resposta por apresentação descrita.",
       "limitation": "Ruído, diferença de volume e antecipação limitam o contraste. O desenho não estima um limiar auditivo clínico."
+    },
+    "hirs125-convite-grupo-escolhido-entre-oportunidades": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Decisão facultativa imediatamente anterior à participação.",
+      "limitation": "Oferta de opções, disponibilidade e finalidade influenciam a decisão. Compare apenas escolhas em que a alternativa individual era real."
+    },
+    "hirs125-acolhimento-verbal-no-inicio-da-troca": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Primeira etapa de uma interação descrita.",
+      "limitation": "Ritual de abertura, proximidade prévia e convenções de contexto condicionam o ato. A impressão global de afabilidade permanece separada."
+    },
+    "hirs125-autocompostura-e-conduta-publica-em-campos-proprios": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Durante ou logo após ocasião voluntária de exposição social.",
+      "limitation": "A ação pode parecer desembaraçada com desconforto declarado. Ocasião, preparação e quantidade de participantes limitam generalização."
+    },
+    "hirs125-questionamento-dirigido-a-posicao-na-troca": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Após uma troca de baixo risco, com etapa definida.",
+      "limitation": "Distinguir questionar posição, solicitar esclarecimento e hostilidade. A resposta alheia fica em registro separado, sem atribuição de intenção."
+    },
+    "hirs125-tipo-de-informacao-propria-compartilhada": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Episódio delimitado de conversa voluntária.",
+      "limitation": "Relacionamento, assunto e oportunidade afetam a escolha. Recusa, ausência de oportunidade e escolha de não compartilhar são possibilidades distintas."
+    },
+    "hirs125-turnos-proprios-em-troca-delimitada": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Janela previamente definida de interação ou transcrição própria permitida.",
+      "limitation": "Quantidade de turnos, duração e oportunidade de fala são grandezas distintas. Interrupções e papéis podem afetar a contagem."
+    },
+    "hirs125-disponibilidade-declarada-ante-contato-oferecido": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Momento da resposta a uma oferta facultativa.",
+      "limitation": "Aceitar disponibilidade em uma ocasião difere de procurar companhia em grupo ou manter vínculos. Restrições de agenda têm registro próprio."
+    },
+    "hirs125-papel-assumido-e-acao-reconhecida-como-dever": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Após prazo de uma oportunidade de cumprir o compromisso.",
+      "limitation": "Distinguir obrigação reconhecida, preferência por cumprir e execução. Impedimentos e efetiva oportunidade condicionam o relato."
+    },
+    "hirs125-passo-associado-a-meta-documentada-antes-da-acao": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Comparar o registro prévio da meta com a ação realizada.",
+      "limitation": "Explicação posterior pode reconstruir o propósito. Alinhamento planejado, ação e sucesso são registros diferentes."
+    },
+    "hirs125-arranjo-inicial-de-materiais-antes-da-atividade": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Antes de iniciar a tarefa ou durante sua preparação.",
+      "limitation": "A formação inicial difere da manutenção após uso. A tarefa, as ferramentas e os requisitos explicam parte das escolhas."
+    },
+    "hirs125-risco-revisto-antes-de-decidir": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Antes de uma decisão voluntária de baixo risco.",
+      "limitation": "Cuidado prévio difere de adiar ou recordar um risco depois. Pressão, informação e reversibilidade limitam a comparação."
+    },
+    "hirs125-revisao-apos-atingir-criterio-explicito": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Entre o atendimento ao critério e o encerramento da tarefa.",
+      "limitation": "Revisar além do mínimo pode atender a preferências, ferramentas ou novas exigências. O registro não sustenta uma inferência de traço."
+    },
+    "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Primeira decisão após um contratempo cotidiano voluntariamente escolhido.",
+      "limitation": "Manter a meta difere de não mudar de estratégia. Intensidade afetiva fica separada e manter uma ação não é necessariamente vantajoso."
+    },
+    "hirs125-conclusao-revisada-apos-informacao-recente": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Primeira revisão depois de ler a informação selecionada.",
+      "limitation": "Uma conclusão revista não garante melhoria, e conservar outra pode ser justificável. A qualidade da informação e a oportunidade de revisão importam."
+    },
+    "hirs125-prontidao-percebida-e-latencia-quando-documentada": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Uma ocasião de resposta situada, imediatamente ou em relato retrospectivo indicado.",
+      "limitation": "Prontidão percebida e tempo de software são grandezas distintas. Leitura, dispositivo e resposta motora podem afetar o tempo."
+    },
+    "hirs125-alvo-de-atencao-interna-referido": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Início e fim declarados de um momento de reflexão facultativo.",
+      "limitation": "A presença de atenção interna não indica qualidade da reflexão, ruminação ou inferência clínica. A memória retrospectiva pode ser incompleta."
+    },
+    "hirs125-situacao-ausente-elaborada-e-referencia-disponivel": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Durante uma breve atividade autoral de cenário alternativo.",
+      "limitation": "Quantidade de detalhes pode depender de tempo e linguagem. O registro descreve a elaboração desta situação, sem escore de imaginação."
+    },
+    "hirs125-implicacao-intermediaria-e-condicao-dependente": {
+      "method": "registro descritivo de uma ocasião delimitada",
+      "context": "Situação cotidiana facultativa ou autoral. Recusa, ausência e impossibilidade de observar ficam em campos separados.",
+      "window": "Após leitura de uma proposta autoral de baixo risco.",
+      "limitation": "Número de consequências não indica profundidade pessoal. O encadeamento depende de informação disponível e conhecimento do tema."
     }
   }
 }

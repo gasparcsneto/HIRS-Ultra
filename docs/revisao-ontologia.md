@@ -391,3 +391,18 @@ com uma fonte física e lateralização em canais são observações
 com condições diferentes. Diferenças entre blocos ou estímulos podem
 refletir dificuldade, ordem, familiaridade ou condições do equipamento.
 [Percepção visual, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202) · [Percepção auditiva, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203)
+
+### Operacionalização de facetas do AB5C
+
+A edição 0.125.0 acrescenta 18 indicadores candidatos para facetas
+já catalogadas que careciam de operacionalização direta. A referência
+AB5C é a tabela de escalas preliminares do IPIP. As operações são
+formulações próprias de coleta descritiva. Conservam separadas escolha,
+oportunidade, duração, autoria, interpretação e ausência de observação.
+A associação a uma faceta indica a pergunta que motivou a proposta.
+As escalas, seus itens e os escores continuam fora dos roteiros.
+
+O lote aditivo foi revisado sobre a edição 0.124.0 com o digest
+`ffc950b0554cae243f33f83c17705ee8b1d89971659b86938bb61d012f934dc1`.
+A tabela de proveniência e o guia de cada indicador registram condições,
+janela e limitações. [Fonte já catalogada no Atlas](https://ipip.ori.org/newAB5CTable.htm)

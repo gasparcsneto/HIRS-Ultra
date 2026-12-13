@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.124.0",
+  "release": "0.125.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -38544,6 +38544,240 @@
         "nimh-rdoc-auditory-perception-behavior-2026"
       ],
       "operationalization": "Registrar a presença programada, a resposta e a omissão em condições com e sem som. Descrever o ruído, a reprodução e o volume preferido, sem guardar gravações."
+    },
+    {
+      "id": "hirs125-convite-grupo-escolhido-entre-oportunidades",
+      "kind": "indicador",
+      "label": "Escolha explicitada de companhia em grupo",
+      "definition": "Registrar se a pessoa escolheu procurar companhia em grupo, permanecendo comparável uma opção individual, e quem propôs a ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se a pessoa escolheu procurar companhia em grupo, permanecendo comparável uma opção individual, e quem propôs a ocasião."
+    },
+    {
+      "id": "hirs125-acolhimento-verbal-no-inicio-da-troca",
+      "kind": "indicador",
+      "label": "Ato verbal de acolhimento no início de uma troca",
+      "definition": "Descrever a categoria de um cumprimento ou acolhimento emitido pela própria pessoa e o contexto em que ocorreu, sem reproduzir falas ou identificar interlocutores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever a categoria de um cumprimento ou acolhimento emitido pela própria pessoa e o contexto em que ocorreu, sem reproduzir falas ou identificar interlocutores."
+    },
+    {
+      "id": "hirs125-autocompostura-e-conduta-publica-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Compostura declarada e ação durante exposição social",
+      "definition": "Descrever separadamente a ação realizada perante outras pessoas e a própria percepção de compostura, admitindo que algum dos dados não esteja disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever separadamente a ação realizada perante outras pessoas e a própria percepção de compostura, admitindo que algum dos dados não esteja disponível."
+    },
+    {
+      "id": "hirs125-questionamento-dirigido-a-posicao-na-troca",
+      "kind": "indicador",
+      "label": "Questionamento que desafia uma posição numa troca",
+      "definition": "Classificar um ato próprio que desafia a posição já apresentada em uma troca, indicando se foi pergunta, contraexemplo ou comentário e se houve resposta observável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Classificar um ato próprio que desafia a posição já apresentada em uma troca, indicando se foi pergunta, contraexemplo ou comentário e se houve resposta observável."
+    },
+    {
+      "id": "hirs125-tipo-de-informacao-propria-compartilhada",
+      "kind": "indicador",
+      "label": "Tipo de informação própria compartilhada por decisão voluntária",
+      "definition": "Indicar somente se e que tipo geral de informação própria foi compartilhada, mantendo o conteúdo do relato fora da coleta e registrando a possibilidade de omitir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Indicar somente se e que tipo geral de informação própria foi compartilhada, mantendo o conteúdo do relato fora da coleta e registrando a possibilidade de omitir."
+    },
+    {
+      "id": "hirs125-turnos-proprios-em-troca-delimitada",
+      "kind": "indicador",
+      "label": "Contagem de turnos próprios em conversa delimitada",
+      "definition": "Registrar turnos próprios sob definição declarada de turno, janela e modalidade. Separar tempo de fala quando houver referência disponível, sem gravar ou descrever terceiros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar turnos próprios sob definição declarada de turno, janela e modalidade. Separar tempo de fala quando houver referência disponível, sem gravar ou descrever terceiros."
+    },
+    {
+      "id": "hirs125-disponibilidade-declarada-ante-contato-oferecido",
+      "kind": "indicador",
+      "label": "Disponibilidade declarada diante de oferta de contato",
+      "definition": "Registrar resposta a uma oferta de contato social, distinguindo disponibilidade, recusa, restrição de agenda e situação indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar resposta a uma oferta de contato social, distinguindo disponibilidade, recusa, restrição de agenda e situação indeterminada."
+    },
+    {
+      "id": "hirs125-papel-assumido-e-acao-reconhecida-como-dever",
+      "kind": "indicador",
+      "label": "Ação e obrigação reconhecida em papel assumido",
+      "definition": "Registrar se uma ação foi realizada ou omitida diante de uma obrigação explicitamente reconhecida e qual papel ou compromisso lhe dava origem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se uma ação foi realizada ou omitida diante de uma obrigação explicitamente reconhecida e qual papel ou compromisso lhe dava origem."
+    },
+    {
+      "id": "hirs125-passo-associado-a-meta-documentada-antes-da-acao",
+      "kind": "indicador",
+      "label": "Passo associado a uma meta documentada antes da ação",
+      "definition": "Relacionar um passo descrito a uma meta registrada antes da execução, com critério declarado e indicação de alteração posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Relacionar um passo descrito a uma meta registrada antes da execução, com critério declarado e indicação de alteração posterior."
+    },
+    {
+      "id": "hirs125-arranjo-inicial-de-materiais-antes-da-atividade",
+      "kind": "indicador",
+      "label": "Formação do arranjo inicial antes de uma atividade",
+      "definition": "Descrever o critério usado para ordenar inicialmente materiais ou etapas de uma tarefa própria, registrando o estado anterior e a razão declarada do arranjo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever o critério usado para ordenar inicialmente materiais ou etapas de uma tarefa própria, registrando o estado anterior e a razão declarada do arranjo."
+    },
+    {
+      "id": "hirs125-risco-revisto-antes-de-decidir",
+      "kind": "indicador",
+      "label": "Revisão de risco registrada antes de uma decisão",
+      "definition": "Declarar uma alternativa e um risco considerado antes de decidir, informando se houve verificação, ajuste ou manutenção da escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Declarar uma alternativa e um risco considerado antes de decidir, informando se houve verificação, ajuste ou manutenção da escolha."
+    },
+    {
+      "id": "hirs125-revisao-apos-atingir-criterio-explicito",
+      "kind": "indicador",
+      "label": "Revisão após atingir um critério explícito de conclusão",
+      "definition": "Registrar se houve nova revisão depois que um critério prévio já estava satisfeito, descrevendo quantidade de ajustes facultativa e o motivo declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se houve nova revisão depois que um critério prévio já estava satisfeito, descrevendo quantidade de ajustes facultativa e o motivo declarado."
+    },
+    {
+      "id": "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo",
+      "kind": "indicador",
+      "label": "Curso de ação mantido ou revisto após um obstáculo",
+      "definition": "Registrar o plano antes de um obstáculo e a primeira decisão depois dele, separando manter a ação, adaptar a estratégia e abandonar a meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar o plano antes de um obstáculo e a primeira decisão depois dele, separando manter a ação, adaptar a estratégia e abandonar a meta."
+    },
+    {
+      "id": "hirs125-conclusao-revisada-apos-informacao-recente",
+      "kind": "indicador",
+      "label": "Conclusão revista após informação recente",
+      "definition": "Registrar uma conclusão anterior, informação nova e decisão de conservar, revisar ou adiar o julgamento, em campos separados com incerteza facultativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar uma conclusão anterior, informação nova e decisão de conservar, revisar ou adiar o julgamento, em campos separados com incerteza facultativa."
+    },
+    {
+      "id": "hirs125-prontidao-percebida-e-latencia-quando-documentada",
+      "kind": "indicador",
+      "label": "Prontidão percebida e latência disponível em campos próprios",
+      "definition": "Descrever prontidão percebida numa compreensão ou resposta e, se já houver, registrar a latência documentada e seu método. Permitir ausência de uma ou ambas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever prontidão percebida numa compreensão ou resposta e, se já houver, registrar a latência documentada e seu método. Permitir ausência de uma ou ambas."
+    },
+    {
+      "id": "hirs125-alvo-de-atencao-interna-referido",
+      "kind": "indicador",
+      "label": "Alvo de atenção interna referido em ocasião delimitada",
+      "definition": "Registrar se o foco relatado dizia respeito a pensamento, sensação, emoção ou outro alvo, preservando conteúdo particular e contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se o foco relatado dizia respeito a pensamento, sensação, emoção ou outro alvo, preservando conteúdo particular e contexto."
+    },
+    {
+      "id": "hirs125-situacao-ausente-elaborada-e-referencia-disponivel",
+      "kind": "indicador",
+      "label": "Situação ausente elaborada com referência inicial descrita",
+      "definition": "Elaborar um cenário não presente a partir de uma situação neutra e separar o ponto de partida, as mudanças imaginadas e as lacunas deixadas em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Elaborar um cenário não presente a partir de uma situação neutra e separar o ponto de partida, as mudanças imaginadas e as lacunas deixadas em aberto."
+    },
+    {
+      "id": "hirs125-implicacao-intermediaria-e-condicao-dependente",
+      "kind": "indicador",
+      "label": "Implicação intermediária e condição dependente de uma proposta",
+      "definition": "Registrar uma consequência imediata e uma consequência posterior condicionada à primeira, com a suposição declarada e possibilidade de se abster.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar uma consequência imediata e uma consequência posterior condicionada à primeira, com a suposição declarada e possibilidade de se abster."
     }
   ],
   "relations": [
@@ -85444,6 +85678,258 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-convite-grupo-escolhido-entre-oportunidades",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-gregarismo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-acolhimento-verbal-no-inicio-da-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-cordialidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-autocompostura-e-conduta-publica-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-desenvoltura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-questionamento-dirigido-a-posicao-na-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-provocacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-tipo-de-informacao-propria-compartilhada",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-abertura-pessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-turnos-proprios-em-troca-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-loquacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-disponibilidade-declarada-ante-contato-oferecido",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-papel-assumido-e-acao-reconhecida-como-dever",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-dever",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-passo-associado-a-meta-documentada-antes-da-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-proposito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-arranjo-inicial-de-materiais-antes-da-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-organizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-risco-revisto-antes-de-decidir",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-cautela",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-revisao-apos-atingir-criterio-explicito",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-perfeccionismo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-firmeza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-conclusao-revisada-apos-informacao-recente",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-reflexao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-prontidao-percebida-e-latencia-quando-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-rapidez",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-alvo-de-atencao-interna-referido",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-introspeccao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-situacao-ausente-elaborada-e-referencia-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-imaginacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs125-implicacao-intermediaria-e-condicao-dependente",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-profundidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
       ]
     }
   ],
