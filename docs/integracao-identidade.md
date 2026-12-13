@@ -196,9 +196,11 @@ consentimento atual e revisão correspondente. O HMAA usa seus
 critérios próprios de reutilização, finalidade, contexto e prazo.
 
 Quando um registro sustenta mais de um vínculo no dossiê, a
-perspectiva integrativa apresenta as duas contagens. Métodos e
-registros distintos podem compartilhar participante, ocasião
-ou instrumento. A independência permanece indeterminada.
+perspectiva integrativa apresenta as duas contagens. A concordância
+declarada inclui os contextos disponíveis e o número de registros
+sem contexto para a mesma revisão. Métodos e registros distintos
+podem compartilhar participante, ocasião ou instrumento. A
+independência permanece indeterminada.
 
 A busca de macrodomínios reaproveita o índice da edição carregada.
 O catálogo detalhado é materializado ao abrir a seção e mantém a

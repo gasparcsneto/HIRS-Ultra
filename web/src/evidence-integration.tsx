@@ -73,7 +73,8 @@ interface Dossier {
   graph: Graph
   atlas_evidence: {
     observations: AtlasObservation[]
-    declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number }[]
+    declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number
+      contexts?: string[]; missing_context?: number }[]
     declared_disagreement: {
       node: string; revision: number; related: DirectionSummary; contrary: DirectionSummary
     }[]
@@ -471,6 +472,10 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       {records.declared_agreement.length ? <ul>{records.declared_agreement.map((group) => <li key={group.node + group.revision}>
         <a href={atlasHref(group.node, 'comportamental', reportScope)}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
+        {group.contexts && <p className="observation-meta">
+          Contextos declarados · {group.contexts.map(observationContext).join(', ') || 'indisponíveis'}
+          {!!group.missing_context && <> · {group.missing_context} {group.missing_context === 1 ? 'registro' : 'registros'} sem contexto</>}
+        </p>}
       </li>)}</ul> : <p>Sem convergência declarada entre registros distintos para a mesma revisão do catálogo.</p>}
       {records.declared_disagreement.length > 0 && <details>
         <summary>Registros com direções opostas</summary>

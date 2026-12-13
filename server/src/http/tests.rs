@@ -4577,7 +4577,8 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
     );
     assert_eq!(
         dossier["atlas_evidence"]["declared_agreement"],
-        json!([{"node":node,"revision":1,"distinct_sources":2,"methods":1}])
+        json!([{"node":node,"revision":1,"distinct_sources":2,"methods":1,
+                "contexts":["estudo"],"missing_context":1}])
     );
     assert_eq!(
         dossier["atlas_evidence"]["independence"],

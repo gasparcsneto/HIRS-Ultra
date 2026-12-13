@@ -1534,6 +1534,7 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
       const integrated = page.getByRole('region', { name: 'Integrativa', exact: true })
       await expect(integrated.getByText(new RegExp(`2 registros distintos com relação declarada na revisão ${target.node_version}.*2 tipos`))).toBeVisible()
+      await expect(integrated.getByText('Contextos declarados · Estudo, Trabalho', { exact: true })).toBeVisible()
       await integrated.getByText('Métodos e possível origem comum', { exact: true }).click()
       await expect(integrated.getByText('Caderno ou entrevista · 2 registros distintos', { exact: true })).toBeVisible()
       await expect(integrated.getByText('Registro descritivo · 2', { exact: true })).toBeVisible()

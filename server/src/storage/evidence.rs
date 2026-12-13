@@ -459,6 +459,8 @@ struct AtlasConvergence {
     revision: i64,
     distinct_sources: usize,
     methods: usize,
+    contexts: BTreeSet<String>,
+    missing_context: usize,
 }
 
 #[derive(Serialize)]
@@ -578,15 +580,14 @@ fn atlas_evidence(
     for ((node, revision), directions) in directions_by_node {
         let related = &directions.related;
         if related.len() >= 2 {
+            let summary = summarize_direction(related);
             declared_agreement.push(AtlasConvergence {
                 node: node.into(),
                 revision,
-                distinct_sources: related.len(),
-                methods: related
-                    .keys()
-                    .map(|(method, _)| method)
-                    .collect::<BTreeSet<_>>()
-                    .len(),
+                distinct_sources: summary.records,
+                methods: summary.methods.len(),
+                contexts: summary.contexts,
+                missing_context: summary.missing_context,
             });
         }
         if !related.is_empty() && !directions.contrary.is_empty() {
@@ -1195,7 +1196,7 @@ impl Store {
             "Confira a redundância. Uma observação em outra ocasião ou por outro método pode ampliar a cobertura."
         };
         Ok(Dossier {
-            version: "1.3.1",
+            version: "1.3.2",
             node,
             sources,
             instruments,
