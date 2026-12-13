@@ -152,6 +152,13 @@ A lista de lacunas representa ausência de vínculo na edição atual.
 Vínculos históricos continuam visíveis com a revisão correspondente.
 A escolha de uma característica abre o dossiê e o planejamento
 autorizado do ASIE. As contagens descrevem cobertura de registro.
+O planejamento pelo dossiê mostra separadamente vínculos vigentes,
+registros distintos, métodos e contextos informados. Se uma fonte
+estiver ligada à característica e a um indicador, suas duas ligações
+contribuem para a contagem de vínculos e a fonte aparece uma vez na
+contagem de registros. As direções contrária e inconclusiva descrevem
+vínculos. A independência e o ganho de informação individual permanecem
+indeterminados.
 
 ## Grafo científico no Atlas
 

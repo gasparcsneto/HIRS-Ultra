@@ -1558,6 +1558,11 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.reload()
       await perspective.selectOption('integrativa')
       await expect(integrated.getByText('4 vínculos em 3 registros distintos.', { exact: true })).toBeVisible()
+      const planner = page.locator('details').filter({ has: page.getByText('Planejar pelo dossiê', { exact: true }) })
+      await planner.getByText('Planejar pelo dossiê', { exact: true }).click()
+      await planner.getByRole('button', { name: 'Propor etapa' }).click()
+      await expect(planner.getByText('Vínculos vigentes 4 · Registros distintos 3 · Métodos 2 · Contextos informados 2')).toBeVisible()
+      await expect(planner.getByText('O ganho de informação individual permanece indeterminado.')).toBeVisible()
       const operationLinks = (await (await request.get(operationPath)).json()).links
       const sharedLink = operationLinks.find(({ node_id, observation }: {
         node_id: string, observation: { method: string, id: string }

@@ -1004,6 +1004,7 @@ pub fn links(conn: &Connection, node_ids: Option<&[&str]>) -> rusqlite::Result<V
 pub struct Focus {
     pub node_id: String,
     pub links: u32,
+    pub distinct_records: u32,
     pub methods: u32,
     pub contexts: u32,
     pub contrary: u32,
@@ -1024,7 +1025,8 @@ pub(super) fn focus(
     Ok(conn.query_row(
         "SELECT count(*), count(DISTINCT s.method), count(DISTINCT s.context),
                 count(*) FILTER (WHERE e.direction='contraria'),
-                count(*) FILTER (WHERE e.direction='inconclusiva')
+                count(*) FILTER (WHERE e.direction='inconclusiva'),
+                count(DISTINCT json_array(s.method, s.id))
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
          WHERE e.consent_version=?1 AND e.consent_accepted_at=?2
          AND EXISTS (SELECT 1 FROM json_each(?3) AS pointer
@@ -1034,6 +1036,7 @@ pub(super) fn focus(
             Ok(Focus {
                 node_id: id.clone(),
                 links: row.get(0)?,
+                distinct_records: row.get(5)?,
                 methods: row.get(1)?,
                 contexts: row.get(2)?,
                 contrary: row.get(3)?,

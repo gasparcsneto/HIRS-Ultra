@@ -1617,6 +1617,7 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     )
     .await;
     assert_eq!(plan["focus"]["contrary"], 1);
+    assert_eq!(plan["focus"]["distinct_records"], 1);
     assert_eq!(plan["proposal"]["kind"], "observacao");
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(export["evidence_links"].as_array().unwrap().len(), 1);
