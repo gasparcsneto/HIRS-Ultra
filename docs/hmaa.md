@@ -1189,3 +1189,13 @@ recalcula a chave a partir dos estímulos publicados. O histórico mantém
 erros, omissões, confiança facultativa, condição e marcas do navegador.
 A extensão da sequência e seu tempo total de exposição covariam. O registro
 é descritivo e não estima a capacidade individual de memória.
+
+#### Episódios cotidianos associados a facetas AB5C
+
+Oito roteiros usam a família de observação justificada. Um roteiro de
+coordenação pede o estado de execução da ação própria. Outro separa a
+interpretação e a emoção possível de uma personagem fictícia. A verificação
+de compromisso registra o critério anterior e a fonte disponível. Os demais
+separam iniciativa, esclarecimento, comparação, pausa e utilidade de
+adaptação. Cada registro se vincula a um indicador próprio, preserva a
+possibilidade de omissão e não produz pontuação de personalidade.

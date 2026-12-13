@@ -1,5 +1,5 @@
 {
-  "version": "1.48.0",
+  "version": "1.49.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -17425,6 +17425,366 @@
           "steps": [],
           "experiment": "conferir_ordem_de_formas",
           "reason": "Estímulos e contrastes originais registrados por tentativa. O RDoC situa detecção de mudança e codificação serial."
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_posicao_em_deliberacao",
+      "title": "Registrar uma posição numa decisão compartilhada",
+      "instruction": "Escolha uma decisão cotidiana compartilhada. Considere a última ocasião em que você pôde expressar posição.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a oportunidade e a apresentação de posição ou omissão.",
+        "completion": "Guardar ocasião, oportunidade, iniciativa e base do registro.",
+        "limitation": "Oportunidade, canal e papel influenciam a fala. O episódio não distingue preferência, capacidade ou efeito sobre a decisão.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma posição numa decisão compartilhada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs133-apresentacao-de-posicao-propria-em-deliberacao, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ocasião e por qual canal você pôde se manifestar?",
+              "observable": "Ocasião e canal"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você chegou a apresentar posição? Tomou a iniciativa ou respondeu a um convite?",
+              "observable": "Ato próprio ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que informação você se baseia? Relate a categoria do ato sem reproduzir falas.",
+              "observable": "Origem ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_esclarecimento_de_uma_perspectiva",
+      "title": "Registrar uma perspectiva antes e depois de esclarecimento",
+      "instruction": "Escolha um episódio em que você tentou explicar um ponto de vista alheio. Omita nomes, citações e conteúdo íntimo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-ii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Conservar separadas a interpretação inicial e sua revisão depois de um esclarecimento.",
+        "completion": "Guardar interpretação inicial, categoria do esclarecimento e decisão de revisar ou não.",
+        "limitation": "Revisar uma descrição não demonstra entendimento exato da outra pessoa.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma perspectiva antes e depois de esclarecimento». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs133-descricao-revista-apos-esclarecimento-de-perspectiva, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi o tipo de interpretação inicial? Descreva-a em termos gerais.",
+              "observable": "Perspectiva inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois de um esclarecimento, você a manteve, a mudou ou a deixou em aberto?",
+              "observable": "Revisão declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Indique se você tem uma ficha contemporânea, recordou o episódio ou não sabe.",
+              "observable": "Origem do registro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_ajuste_para_trabalho_compartilhado",
+      "title": "Registrar um ajuste de tarefa em direção a meta comum",
+      "instruction": "Escolha uma colaboração cotidiana e omita pessoas e organizações identificáveis. Descreva apenas sua parte e a meta que entendeu estar combinada.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-ii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar coordenação de etapas em função de uma meta declaradamente comum.",
+        "completion": "Guardar meta, ajuste, estado de execução e base da descrição.",
+        "limitation": "O registro não avalia a cooperação de terceiros, o efeito do ajuste ou disposição geral de cooperar.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar um ajuste de tarefa em direção a meta comum». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o objetivo combinado e qual etapa estava sob sua responsabilidade?",
+              "observable": "Meta e etapa próprias"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que você ajustou para coordenar a sua etapa com outra? Foi plano, execução ou indeterminação?",
+              "observable": "Ajuste e estado de execução"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Diferencie seu registro anterior, sua lembrança atual ou informação ausente.",
+              "observable": "Origem da descrição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "separar_emocao_e_interpretacao_de_personagem",
+      "title": "Distinguir interpretações e emoções possíveis de uma personagem",
+      "instruction": "Imagine uma personagem que encontrou sua mesa de trabalho em outro local após um aviso ambíguo. Crie duas leituras possíveis, sem usar pessoas ou acontecimentos reais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-ii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar separadamente crenças e emoções possíveis sob evidência ficcional limitada.",
+        "completion": "Guardar duas interpretações, uma emoção possível em cada uma e a pista que faria revisar.",
+        "limitation": "Não há estado mental real a verificar. O relato não mede empatia nem identifica a emoção de outra pessoa.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir interpretações e emoções possíveis de uma personagem». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que a personagem poderia interpretar de duas maneiras?",
+              "observable": "Interpretações possíveis"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que emoção poderia plausivelmente acompanhar cada interpretação? Indique se ficou indeterminada.",
+              "observable": "Emoções possíveis ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação fictícia permitiria preferir uma interpretação?",
+              "observable": "Condição de revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "verificar_criterio_de_entrega_de_compromisso",
+      "title": "Verificar uma entrega diante de critério já declarado",
+      "instruction": "Escolha um compromisso cotidiano e um critério de entrega que já existia. Se houver registros pessoais, consulte apenas o que puder mencionar sem dados sensíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a relação entre critério declarado e informação disponível sobre a entrega.",
+        "completion": "Guardar compromisso, prazo, critério e fonte da verificação ou ausência.",
+        "limitation": "Atraso, responsabilidades concorrentes e evidência incompleta não constituem medida de responsabilidade.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar uma entrega diante de critério já declarado». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-verificacao-de-compromisso-e-entrega",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fim_projeto, edição 1.0.0. Indicador hirs133-verificacao-de-compromisso-e-entrega, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que compromisso você assumiu e qual critério era reconhecível antes do prazo?",
+              "observable": "Compromisso e critério prévios"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que verificação pôde fazer até o prazo? Inclua o que ficou em aberto.",
+              "observable": "Verificação situada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Indique se a informação veio de um registro, lembrança retrospectiva ou não pôde ser conferida.",
+              "observable": "Origem e limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "testar_um_criterio_em_duas_alternativas",
+      "title": "Aplicar o mesmo critério a duas opções",
+      "instruction": "Escolha duas opções cotidianas viáveis. Defina um critério antes de discutir cada opção. Se lembrar uma decisão já concluída, indique que é reconstrução.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a aplicação do mesmo critério em duas opções e a possibilidade de rever a análise.",
+        "completion": "Guardar critério, aplicação às duas opções e condição de revisão.",
+        "limitation": "Não estabelece qualidade geral da decisão ou racionalidade do participante.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Aplicar o mesmo critério a duas opções». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-criterio-aplicado-a-duas-alternativas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de testar_regra_com_caso_proprio, edição 1.0.0. Indicador hirs133-criterio-aplicado-a-duas-alternativas, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que duas opções e que critério você considera?",
+              "observable": "Opções e critério"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como o critério se aplica a cada opção? Aplique a mesma regra às duas.",
+              "observable": "Comparação pelo mesmo critério"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Indique se foi registro anterior ou reconstrução e que dado poderia fazer revisar a conclusão.",
+              "observable": "Origem e condição de revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_impulso_e_resposta_num_episodio",
+      "title": "Distinguir uma reação inicial lembrada da resposta dada",
+      "instruction": "Escolha uma situação cotidiana sem risco na qual se recorda de uma reação inicial. Não procure induzir uma reação para a atividade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iv",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar reação lembrada, intervalo e resposta própria subsequente.",
+        "completion": "Guardar reação, resposta ou omissão e condição interveniente quando conhecida.",
+        "limitation": "Omissão e mudança de ação podem resultar de restrições externas. A reconstrução não mede inibição.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma reação inicial lembrada da resposta dada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_pausa_de_acao, edição 1.0.0. Indicador hirs133-reacao-inicial-declarada-e-resposta-ocorrida, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de reação inicial você se lembra de ter considerado?",
+              "observable": "Reação inicialmente declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que resposta acabou dando? Houve pausa, chegada de informação ou restrição externa?",
+              "observable": "Resposta e condição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual parte se baseia em registro anterior? Marque o que ficou indeterminado.",
+              "observable": "Origem e indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 13,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "explicitar_teste_de_utilidade_de_adaptacao",
+      "title": "Explicitar um teste local de utilidade da adaptação",
+      "instruction": "Escolha uma tarefa cotidiana nova e sem risco. Use recursos já disponíveis e descreva como o arranjo poderia ser verificado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-v",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar restrição, adaptação e teste de utilidade, realizado ou somente planejado.",
+        "completion": "Guardar restrição, arranjo, critério observável e estado de teste.",
+        "limitation": "Utilidade local e novidade percebida não medem engenho ou criatividade em outros contextos.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Explicitar um teste local de utilidade da adaptação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de explorar_restricao_criativa, edição 1.0.0. Indicador hirs133-criterio-de-adaptacao-com-recursos-disponiveis, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que restrição havia e que recursos você considerou?",
+              "observable": "Restrição e recursos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual arranjo propôs ou usou? Como o diferenciaria de outra alternativa?",
+              "observable": "Arranjo e alternativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que acontecimento local contaria como utilidade? Foi registrado ou ainda é hipótese?",
+              "observable": "Critério e estado da verificação"
+            }
+          ]
         }
       }
     }

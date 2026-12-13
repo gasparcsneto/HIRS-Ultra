@@ -515,3 +515,14 @@ com extensão e tipo de alteração programados. A unidade [Paradigms do RDoC](h
 documenta detecção de mudanças e codificação de sequências. Estímulos e
 procedimento foram construídos para o HIRS. O contraste admite efeitos de
 exposição, visão e familiaridade e não oferece medida validada de memória.
+
+### Atlas 0.133.0. Facetas AB5C em episódios delimitados
+
+O recorte usa a edição preliminar do AB5C já registrada como fonte. A
+[folha de curadoria](../catalog/sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv)
+liga 14 registros observáveis inéditos a facetas que ainda não tinham
+indicador direto. Cada linha delimita critérios de observação, e a ficha
+registra janela, contexto, método e limitação. O episódio observado, a
+interpretação retrospectiva e o cenário fictício conservam procedências
+distintas. Os roteiros que acompanham o recorte têm coleta e consentimento
+próprios. O AB5C segue como fonte conceitual sem aplicação instrumental.

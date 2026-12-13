@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 406)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 351)
+        self.assertEqual(len({row["id"] for row in protocols}), 414)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 359)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 190, 3: 120, 4: 48, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 35, 2: 192, 3: 123, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,14 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+            "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+            "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+            "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+            "hirs133-verificacao-de-compromisso-e-entrega",
+            "hirs133-criterio-aplicado-a-duas-alternativas",
+            "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+            "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
             "hirs131-plausibilidade-de-mudanca-social-fixada",
             "hirs131-intervalo-esperado-ate-consequencia",
             "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna",

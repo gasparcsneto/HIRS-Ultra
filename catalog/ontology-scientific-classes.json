@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.132.0",
+  "ontology_release": "0.133.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3349,6 +3349,20 @@
     "hirs131-mudanca-social-esperada-de-uma-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs131-plausibilidade-de-mudanca-emocional-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs131-plausibilidade-de-mudanca-social-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-apresentacao-de-posicao-propria-em-deliberacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-gesto-proprio-de-proximidade-apos-inicio-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-acao-propria-de-apoio-pratico-ante-necessidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-criterio-de-conduta-explicitado-em-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-verificacao-de-compromisso-e-entrega": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-criterio-aplicado-a-duas-alternativas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-reacao-inicial-declarada-e-resposta-ocorrida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-disposicao-positiva-descrita-em-intervalo-curto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-criterio-preservado-durante-prazo-externo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-criterio-de-adaptacao-com-recursos-disponiveis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs133-seguimento-voluntario-de-questao-conceitual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

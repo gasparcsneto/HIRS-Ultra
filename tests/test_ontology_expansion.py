@@ -271,6 +271,28 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertFalse(observations.get(f"bcio-moa-{code}"))
         self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
 
+    def test_ab5c_situated_observations_fill_facet_gaps_with_one_unique_referent(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv"
+        batch = review.load(catalog / "ontology-ab5c-situated-gaps-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        nodes, parents, previous = current_graph(base)
+        _, _, current = current_graph(release)
+        methods = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        self.assertEqual(len(batch["nodes"]), 14)
+        self.assertEqual(len(batch["relations"]), 14)
+        for edge in batch["relations"]:
+            target = edge["to"]["id"]
+            indicator = edge["from"]["id"]
+            self.assertEqual(nodes[target]["kind"], "faceta")
+            self.assertEqual(len(parents[target]), 1)
+            self.assertFalse(previous.get(target))
+            self.assertEqual(current[target], {indicator: {"ipip-ab5c-preliminar"}})
+            self.assertTrue(all(methods[indicator][field].strip() for field in ("method", "context", "window", "limitation")))
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1408,6 +1430,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-previsao-de-simbolos-com-retorno.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-comparacao-de-sequencia-visual-rdoc.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

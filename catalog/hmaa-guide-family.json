@@ -9990,6 +9990,318 @@
           "observable": "Condição associada ou indeterminação"
         }
       ]
+    },
+    {
+      "id": "registrar_posicao_em_deliberacao",
+      "title": "Registrar uma posição numa decisão compartilhada",
+      "instruction": "Escolha uma decisão cotidiana compartilhada. Considere a última ocasião em que você pôde expressar posição.",
+      "purpose": "Descrever a oportunidade e a apresentação de posição ou omissão.",
+      "completion": "Guardar ocasião, oportunidade, iniciativa e base do registro.",
+      "edition": "1.0.0",
+      "scope": "ab5c-i",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Oportunidade, canal e papel influenciam a fala. O episódio não distingue preferência, capacidade ou efeito sobre a decisão.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-i-assertividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma posição numa decisão compartilhada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que ocasião e por qual canal você pôde se manifestar?",
+          "observable": "Ocasião e canal"
+        },
+        {
+          "prompt": "Você chegou a apresentar posição? Tomou a iniciativa ou respondeu a um convite?",
+          "observable": "Ato próprio ou ausência"
+        },
+        {
+          "prompt": "Em que informação você se baseia? Relate a categoria do ato sem reproduzir falas.",
+          "observable": "Origem ou ausência"
+        }
+      ]
+    },
+    {
+      "id": "registrar_esclarecimento_de_uma_perspectiva",
+      "title": "Registrar uma perspectiva antes e depois de esclarecimento",
+      "instruction": "Escolha um episódio em que você tentou explicar um ponto de vista alheio. Omita nomes, citações e conteúdo íntimo.",
+      "purpose": "Conservar separadas a interpretação inicial e sua revisão depois de um esclarecimento.",
+      "completion": "Guardar interpretação inicial, categoria do esclarecimento e decisão de revisar ou não.",
+      "edition": "1.0.0",
+      "scope": "ab5c-ii",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Revisar uma descrição não demonstra entendimento exato da outra pessoa.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-ii-compreensao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma perspectiva antes e depois de esclarecimento». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi o tipo de interpretação inicial? Descreva-a em termos gerais.",
+          "observable": "Perspectiva inicial"
+        },
+        {
+          "prompt": "Depois de um esclarecimento, você a manteve, a mudou ou a deixou em aberto?",
+          "observable": "Revisão declarada"
+        },
+        {
+          "prompt": "Indique se você tem uma ficha contemporânea, recordou o episódio ou não sabe.",
+          "observable": "Origem do registro"
+        }
+      ]
+    },
+    {
+      "id": "registrar_ajuste_para_trabalho_compartilhado",
+      "title": "Registrar um ajuste de tarefa em direção a meta comum",
+      "instruction": "Escolha uma colaboração cotidiana e omita pessoas e organizações identificáveis. Descreva apenas sua parte e a meta que entendeu estar combinada.",
+      "purpose": "Registrar coordenação de etapas em função de uma meta declaradamente comum.",
+      "completion": "Guardar meta, ajuste, estado de execução e base da descrição.",
+      "edition": "1.0.0",
+      "scope": "ab5c-ii",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "O registro não avalia a cooperação de terceiros, o efeito do ajuste ou disposição geral de cooperar.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-ii-cooperacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar um ajuste de tarefa em direção a meta comum». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era o objetivo combinado e qual etapa estava sob sua responsabilidade?",
+          "observable": "Meta e etapa próprias"
+        },
+        {
+          "prompt": "O que você ajustou para coordenar a sua etapa com outra? Foi plano, execução ou indeterminação?",
+          "observable": "Ajuste e estado de execução"
+        },
+        {
+          "prompt": "Diferencie seu registro anterior, sua lembrança atual ou informação ausente.",
+          "observable": "Origem da descrição"
+        }
+      ]
+    },
+    {
+      "id": "separar_emocao_e_interpretacao_de_personagem",
+      "title": "Distinguir interpretações e emoções possíveis de uma personagem",
+      "instruction": "Imagine uma personagem que encontrou sua mesa de trabalho em outro local após um aviso ambíguo. Crie duas leituras possíveis, sem usar pessoas ou acontecimentos reais.",
+      "purpose": "Registrar separadamente crenças e emoções possíveis sob evidência ficcional limitada.",
+      "completion": "Guardar duas interpretações, uma emoção possível em cada uma e a pista que faria revisar.",
+      "edition": "1.0.0",
+      "scope": "ab5c-ii",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Não há estado mental real a verificar. O relato não mede empatia nem identifica a emoção de outra pessoa.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-ii-empatia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir interpretações e emoções possíveis de uma personagem». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que a personagem poderia interpretar de duas maneiras?",
+          "observable": "Interpretações possíveis"
+        },
+        {
+          "prompt": "Que emoção poderia plausivelmente acompanhar cada interpretação? Indique se ficou indeterminada.",
+          "observable": "Emoções possíveis ou ausência"
+        },
+        {
+          "prompt": "Que informação fictícia permitiria preferir uma interpretação?",
+          "observable": "Condição de revisão"
+        }
+      ]
+    },
+    {
+      "id": "verificar_criterio_de_entrega_de_compromisso",
+      "title": "Verificar uma entrega diante de critério já declarado",
+      "instruction": "Escolha um compromisso cotidiano e um critério de entrega que já existia. Se houver registros pessoais, consulte apenas o que puder mencionar sem dados sensíveis.",
+      "purpose": "Descrever a relação entre critério declarado e informação disponível sobre a entrega.",
+      "completion": "Guardar compromisso, prazo, critério e fonte da verificação ou ausência.",
+      "edition": "1.0.0",
+      "scope": "ab5c-iii",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Atraso, responsabilidades concorrentes e evidência incompleta não constituem medida de responsabilidade.",
+      "template": {
+        "id": "registro_fim_projeto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-verificacao-de-compromisso-e-entrega",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-conscienciosidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar uma entrega diante de critério já declarado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que compromisso você assumiu e qual critério era reconhecível antes do prazo?",
+          "observable": "Compromisso e critério prévios"
+        },
+        {
+          "prompt": "Que verificação pôde fazer até o prazo? Inclua o que ficou em aberto.",
+          "observable": "Verificação situada"
+        },
+        {
+          "prompt": "Indique se a informação veio de um registro, lembrança retrospectiva ou não pôde ser conferida.",
+          "observable": "Origem e limitação"
+        }
+      ]
+    },
+    {
+      "id": "testar_um_criterio_em_duas_alternativas",
+      "title": "Aplicar o mesmo critério a duas opções",
+      "instruction": "Escolha duas opções cotidianas viáveis. Defina um critério antes de discutir cada opção. Se lembrar uma decisão já concluída, indique que é reconstrução.",
+      "purpose": "Descrever a aplicação do mesmo critério em duas opções e a possibilidade de rever a análise.",
+      "completion": "Guardar critério, aplicação às duas opções e condição de revisão.",
+      "edition": "1.0.0",
+      "scope": "ab5c-iii",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Não estabelece qualidade geral da decisão ou racionalidade do participante.",
+      "template": {
+        "id": "testar_regra_com_caso_proprio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-criterio-aplicado-a-duas-alternativas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-racionalidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Aplicar o mesmo critério a duas opções». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que duas opções e que critério você considera?",
+          "observable": "Opções e critério"
+        },
+        {
+          "prompt": "Como o critério se aplica a cada opção? Aplique a mesma regra às duas.",
+          "observable": "Comparação pelo mesmo critério"
+        },
+        {
+          "prompt": "Indique se foi registro anterior ou reconstrução e que dado poderia fazer revisar a conclusão.",
+          "observable": "Origem e condição de revisão"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_impulso_e_resposta_num_episodio",
+      "title": "Distinguir uma reação inicial lembrada da resposta dada",
+      "instruction": "Escolha uma situação cotidiana sem risco na qual se recorda de uma reação inicial. Não procure induzir uma reação para a atividade.",
+      "purpose": "Separar reação lembrada, intervalo e resposta própria subsequente.",
+      "completion": "Guardar reação, resposta ou omissão e condição interveniente quando conhecida.",
+      "edition": "1.0.0",
+      "scope": "ab5c-iv",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Omissão e mudança de ação podem resultar de restrições externas. A reconstrução não mede inibição.",
+      "template": {
+        "id": "comparar_pausa_de_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iv-controle-impulso",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma reação inicial lembrada da resposta dada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de reação inicial você se lembra de ter considerado?",
+          "observable": "Reação inicialmente declarada"
+        },
+        {
+          "prompt": "Que resposta acabou dando? Houve pausa, chegada de informação ou restrição externa?",
+          "observable": "Resposta e condição"
+        },
+        {
+          "prompt": "Qual parte se baseia em registro anterior? Marque o que ficou indeterminado.",
+          "observable": "Origem e indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "explicitar_teste_de_utilidade_de_adaptacao",
+      "title": "Explicitar um teste local de utilidade da adaptação",
+      "instruction": "Escolha uma tarefa cotidiana nova e sem risco. Use recursos já disponíveis e descreva como o arranjo poderia ser verificado.",
+      "purpose": "Separar restrição, adaptação e teste de utilidade, realizado ou somente planejado.",
+      "completion": "Guardar restrição, arranjo, critério observável e estado de teste.",
+      "edition": "1.0.0",
+      "scope": "ab5c-v",
+      "method": "reflexao",
+      "source": "ipip-ab5c-preliminar",
+      "limitation": "Utilidade local e novidade percebida não medem engenho ou criatividade em outros contextos.",
+      "template": {
+        "id": "explorar_restricao_criativa",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-v-engenho",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Explicitar um teste local de utilidade da adaptação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que restrição havia e que recursos você considerou?",
+          "observable": "Restrição e recursos"
+        },
+        {
+          "prompt": "Qual arranjo propôs ou usou? Como o diferenciaria de outra alternativa?",
+          "observable": "Arranjo e alternativa"
+        },
+        {
+          "prompt": "Que acontecimento local contaria como utilidade? Foi registrado ou ainda é hipótese?",
+          "observable": "Critério e estado da verificação"
+        }
+      ]
     }
   ]
 }

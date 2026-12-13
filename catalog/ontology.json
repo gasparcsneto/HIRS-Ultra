@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.132.0",
+  "release": "0.133.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -41072,6 +41072,188 @@
         "nimh-rdoc-limited-capacity-paradigms-2026"
       ],
       "operationalization": "Registrar decisão sobre correspondência de ordem e formas após apresentação serial, condição de três ou cinco símbolos, tipo de mudança programada, omissões e confiança facultativa. Latências são marcas do navegador."
+    },
+    {
+      "id": "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+      "kind": "indicador",
+      "label": "Posição própria apresentada em deliberação",
+      "definition": "Registrar se a própria pessoa apresentou uma proposta ou posição em uma decisão compartilhada e se houve oportunidade de manifestação. Identificar se foi iniciativa ou resposta a convite.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se a própria pessoa apresentou uma proposta ou posição em uma decisão compartilhada e se houve oportunidade de manifestação. Identificar se foi iniciativa ou resposta a convite."
+    },
+    {
+      "id": "hirs133-gesto-proprio-de-proximidade-apos-inicio-da-troca",
+      "kind": "indicador",
+      "label": "Gesto próprio de proximidade depois da abertura",
+      "definition": "Registrar categoria de um gesto de aproximação afetiva durante uma interação, após o cumprimento inicial. Omitir detalhes identificáveis e separar intenção declarada de gesto realizado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar categoria de um gesto de aproximação afetiva durante uma interação, após o cumprimento inicial. Omitir detalhes identificáveis e separar intenção declarada de gesto realizado."
+    },
+    {
+      "id": "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+      "kind": "indicador",
+      "label": "Descrição revista após esclarecimento de perspectiva",
+      "definition": "Registrar se uma explicação que a pessoa deu de um ponto de vista foi conservada, revista ou deixada em aberto após esclarecimento disponível. Não guardar as palavras do interlocutor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se uma explicação que a pessoa deu de um ponto de vista foi conservada, revista ou deixada em aberto após esclarecimento disponível. Não guardar as palavras do interlocutor."
+    },
+    {
+      "id": "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+      "kind": "indicador",
+      "label": "Ajuste de tarefa ligado a uma meta compartilhada",
+      "definition": "Registrar um objetivo estabelecido em conjunto e qual etapa a própria pessoa ajustou para coordená-la com outra etapa do trabalho. Indicar se o ajuste foi apenas planejado ou executado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar um objetivo estabelecido em conjunto e qual etapa a própria pessoa ajustou para coordená-la com outra etapa do trabalho. Indicar se o ajuste foi apenas planejado ou executado."
+    },
+    {
+      "id": "hirs133-acao-propria-de-apoio-pratico-ante-necessidade",
+      "kind": "indicador",
+      "label": "Oferta de apoio prático diante de necessidade descrita",
+      "definition": "Registrar se houve oferta ou ação de apoio prático diante de uma necessidade cotidiana. Separar a necessidade percebida, a oferta e a ação própria. Excluir fatos íntimos ou identificáveis de terceiros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se houve oferta ou ação de apoio prático diante de uma necessidade cotidiana. Separar a necessidade percebida, a oferta e a ação própria. Excluir fatos íntimos ou identificáveis de terceiros."
+    },
+    {
+      "id": "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+      "kind": "indicador",
+      "label": "Perspectiva e emoção possível em cenário fictício",
+      "definition": "Num cenário inventado e neutro, registrar separadamente o que a personagem poderia acreditar e o que poderia sentir, assinalando pistas e uma interpretação alternativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Num cenário inventado e neutro, registrar separadamente o que a personagem poderia acreditar e o que poderia sentir, assinalando pistas e uma interpretação alternativa."
+    },
+    {
+      "id": "hirs133-criterio-de-conduta-explicitado-em-cenario",
+      "kind": "indicador",
+      "label": "Critério de conduta em decisão fictícia",
+      "definition": "Comparar duas respostas possíveis em dilema fictício de baixo risco, explicitando um critério de conduta e quando outra regra poderia ocupar sua posição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Comparar duas respostas possíveis em dilema fictício de baixo risco, explicitando um critério de conduta e quando outra regra poderia ocupar sua posição."
+    },
+    {
+      "id": "hirs133-verificacao-de-compromisso-e-entrega",
+      "kind": "indicador",
+      "label": "Compromisso descrito e verificação de entrega",
+      "definition": "Registrar um compromisso cotidiano aceito, seu critério verificável de entrega e o que se pôde conferir no prazo escolhido. Separar entrega documentada, relato e ausência de verificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar um compromisso cotidiano aceito, seu critério verificável de entrega e o que se pôde conferir no prazo escolhido. Separar entrega documentada, relato e ausência de verificação."
+    },
+    {
+      "id": "hirs133-criterio-aplicado-a-duas-alternativas",
+      "kind": "indicador",
+      "label": "Aplicação do mesmo critério a duas alternativas",
+      "definition": "Fixar um critério e registrar como foi aplicado a duas alternativas comparáveis antes da escolha. Identificar condição de revisão e distinguir critérios declarados de consequências observadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Fixar um critério e registrar como foi aplicado a duas alternativas comparáveis antes da escolha. Identificar condição de revisão e distinguir critérios declarados de consequências observadas."
+    },
+    {
+      "id": "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+      "kind": "indicador",
+      "label": "Reação inicial declarada e resposta ocorrida",
+      "definition": "Num episódio cotidiano sem risco, registrar a reação inicial lembrada, a resposta que a pessoa efetivamente relata ter dado e se houve pausa ou informação interveniente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Num episódio cotidiano sem risco, registrar a reação inicial lembrada, a resposta que a pessoa efetivamente relata ter dado e se houve pausa ou informação interveniente."
+    },
+    {
+      "id": "hirs133-disposicao-positiva-descrita-em-intervalo-curto",
+      "kind": "indicador",
+      "label": "Disposição positiva descrita em intervalo escolhido",
+      "definition": "Registrar se a pessoa descreve a própria disposição recente como positiva, mista, neutra ou indeterminada, com referência à ocasião e distinção entre vivência relatada e aparência em público.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar se a pessoa descreve a própria disposição recente como positiva, mista, neutra ou indeterminada, com referência à ocasião e distinção entre vivência relatada e aparência em público."
+    },
+    {
+      "id": "hirs133-criterio-preservado-durante-prazo-externo",
+      "kind": "indicador",
+      "label": "Procedimento escolhido durante um prazo externo",
+      "definition": "Registrar a ordem de etapas e critérios usados durante prazo externo já ocorrido, sem provocar pressão. Anotar se a resposta descrita foi contínua, alterada ou indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar a ordem de etapas e critérios usados durante prazo externo já ocorrido, sem provocar pressão. Anotar se a resposta descrita foi contínua, alterada ou indeterminada."
+    },
+    {
+      "id": "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
+      "kind": "indicador",
+      "label": "Adaptação de recursos a uma tarefa nova",
+      "definition": "Descrever um arranjo de recursos já disponíveis para resolver tarefa cotidiana nova, a restrição relevante e o teste local usado ou proposto para conferir utilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever um arranjo de recursos já disponíveis para resolver tarefa cotidiana nova, a restrição relevante e o teste local usado ou proposto para conferir utilidade."
+    },
+    {
+      "id": "hirs133-seguimento-voluntario-de-questao-conceitual",
+      "kind": "indicador",
+      "label": "Seguimento voluntário de questão conceitual",
+      "definition": "Registrar uma ideia ou questão de raciocínio escolhida voluntariamente, o aprofundamento que a pessoa realizou e o que permaneceu aberto. Separar disponibilidade de oportunidade e interesse declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar uma ideia ou questão de raciocínio escolhida voluntariamente, o aprofundamento que a pessoa realizou e o que permaneceu aberto. Separar disponibilidade de oportunidade e interesse declarado."
     }
   ],
   "relations": [
@@ -91114,6 +91296,202 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "nimh-rdoc-limited-capacity-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-gesto-proprio-de-proximidade-apos-inicio-da-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-calor",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-compreensao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-cooperacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-acao-propria-de-apoio-pratico-ante-necessidade",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-cuidado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-empatia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-criterio-de-conduta-explicitado-em-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-moralidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-verificacao-de-compromisso-e-entrega",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-criterio-aplicado-a-duas-alternativas",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-racionalidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-controle-impulso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-disposicao-positiva-descrita-em-intervalo-curto",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-felicidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-criterio-preservado-durante-prazo-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-sangue-frio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-engenho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs133-seguimento-voluntario-de-questao-conceitual",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-intelecto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
       ]
     }
   ],

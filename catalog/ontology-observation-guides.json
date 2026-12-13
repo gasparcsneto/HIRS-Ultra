@@ -1,6 +1,6 @@
 {
-  "version": "1.38.0",
-  "ontology_release": "0.132.0",
+  "version": "1.39.0",
+  "ontology_release": "0.133.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6511,6 +6511,90 @@
       "context": "Mesmo navegador e método de entrada, em estudo, trabalho ou cotidiano, com ambiente escolhido pelo participante.",
       "window": "Uma execução voluntária. As 12 tentativas alternam seis condições de extensão e mudança.",
       "limitation": "As marcas do navegador não calibram duração física. Extensão e tempo total de apresentação covariam. Discriminação das formas e familiarização podem afetar respostas. Não estima capacidade de memória."
+    },
+    "hirs133-apresentacao-de-posicao-propria-em-deliberacao": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Da abertura da oportunidade à apresentação da posição.",
+      "limitation": "Oportunidade, canal e papel influenciam a fala. O episódio não distingue preferência, capacidade ou efeito sobre a decisão."
+    },
+    "hirs133-gesto-proprio-de-proximidade-apos-inicio-da-troca": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Durante uma interação delimitada, após o início.",
+      "limitation": "O gesto pode ter convenções locais ou interpretação diferente. A disposição afetiva e a reação do interlocutor ficam indeterminadas."
+    },
+    "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Antes e depois do esclarecimento voluntariamente disponível.",
+      "limitation": "Revisar uma descrição não demonstra entendimento exato da outra pessoa."
+    },
+    "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Entre a definição do objetivo comum e uma etapa de coordenação.",
+      "limitation": "O registro não avalia a cooperação de terceiros, o efeito do ajuste ou disposição geral de cooperar."
+    },
+    "hirs133-acao-propria-de-apoio-pratico-ante-necessidade": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Entre perceber a situação e realizar ou deixar de realizar a ajuda.",
+      "limitation": "Uma oferta ou ação não demonstra necessidade real, aceitação ou benefício; esses dados podem permanecer desconhecidos."
+    },
+    "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Após a leitura ou criação do cenário, antes de conhecer qualquer desfecho.",
+      "limitation": "Não há estado mental real a verificar. O relato não mede empatia nem identifica a emoção de outra pessoa."
+    },
+    "hirs133-criterio-de-conduta-explicitado-em-cenario": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Uma leitura do cenário com duas alternativas viáveis.",
+      "limitation": "O registro descreve justificativa situada, sem classificar conduta, valores de terceiros ou caráter moral."
+    },
+    "hirs133-verificacao-de-compromisso-e-entrega": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Do compromisso até a janela de verificação escolhida.",
+      "limitation": "Atraso, responsabilidades concorrentes e evidência incompleta não constituem medida de responsabilidade."
+    },
+    "hirs133-criterio-aplicado-a-duas-alternativas": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Antes da escolha ou reconstrução explicitamente marcada.",
+      "limitation": "Não estabelece qualidade geral da decisão ou racionalidade do participante."
+    },
+    "hirs133-reacao-inicial-declarada-e-resposta-ocorrida": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Entre o primeiro impulso lembrado e a resposta ou omissão da ação.",
+      "limitation": "Omissão e mudança de ação podem resultar de restrições externas. A reconstrução não mede inibição."
+    },
+    "hirs133-disposicao-positiva-descrita-em-intervalo-curto": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Intervalo curto e declarado, referido após a ocasião.",
+      "limitation": "Um estado declarado não estabelece frequência habitual, estabilidade, bem-estar global ou estado clínico."
+    },
+    "hirs133-criterio-preservado-durante-prazo-externo": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Durante uma exigência de tempo que já ocorreu.",
+      "limitation": "Prazo, perícia e recursos disponíveis afetam a ação. O relato não distingue compostura geral de estratégia treinada."
+    },
+    "hirs133-criterio-de-adaptacao-com-recursos-disponiveis": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Entre identificar a restrição e testar ou planejar testar o arranjo.",
+      "limitation": "Utilidade local e novidade percebida não medem engenho ou criatividade em outros contextos."
+    },
+    "hirs133-seguimento-voluntario-de-questao-conceitual": {
+      "method": "Registro voluntário descritivo. Declarar fonte, omissão ou indeterminação.",
+      "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
+      "window": "Escolha inicial e busca de aprofundamento em uma janela definida.",
+      "limitation": "Interesse e atividade relatados não medem conhecimento, inteligência ou alcance da compreensão."
     }
   }
 }
