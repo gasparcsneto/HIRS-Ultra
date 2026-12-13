@@ -743,3 +743,23 @@ fundamenta a citação da publicação. O formulário, a pontuação e a
 reprodução do instrumento continuam sujeitos aos critérios de
 elegibilidade aplicáveis. A aplicação permanece bloqueada. Os valores
 normativos da amostra espanhola ficam fora do catálogo e dos relatórios.
+
+### Atlas 0.148.0. Facetas documentadas da forma breve do MPQ
+
+Sete facetas candidatas mantêm os códigos do MPQ-BF usados nos métodos
+e na Tabela 3 do Estudo 1 de White et al. O agrupamento é editorial. O
+Atlas conserva a precedência da edição de Patrick, Curtin e Tellegen
+e registra sobreposições parciais com outras taxonomias. A comparação
+com as escalas análogas IPIP permanece uma questão de correspondência
+documental e empírica. Os 39 participantes da análise de traços desse
+estudo não sustentam validação brasileira ou equivalência de medidas.
+[Estudo primário](https://doi.org/10.3389/fpsyg.2023.1060877) ·
+[Metadados da edição](https://doi.org/10.1037/1040-3590.14.2.150)
+
+Sete indicadores em redação própria separam, entre outros referentes,
+proposta e adoção de uma coordenação, plano escrito e ação registrada,
+além de envolvimento relatado e interrupção percebida. Três roteiros
+originais preservam a procedência, a recusa e os limites da observação.
+O recorte mantém a identidade instrumental separada de observações
+situadas. Não inclui formulários, pontuação ou liberação de aplicação.
+[Folha de curadoria](../catalog/sources/hio-mpq-bf-facetas-e-observaveis.tsv)

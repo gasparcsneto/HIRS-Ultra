@@ -1,6 +1,6 @@
 {
-  "version": "1.53.0",
-  "ontology_release": "0.147.0",
+  "version": "1.54.0",
+  "ontology_release": "0.148.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7369,6 +7369,48 @@
       "context": "Interação cotidiana segura, sem dados identificáveis de quem recebeu a oferta.",
       "window": "Da oferta ao desfecho declarado disponível.",
       "limitation": "Oferta, intenção de ajudar e benefício para outra pessoa exigem registros próprios. O relato não estima cooperatividade geral."
+    },
+    "hirs148-proposta-de-coordenacao-em-acordo": {
+      "method": "Autorreflexão voluntária sobre episódio ou cena fictícia. Registrar o tipo de fonte.",
+      "context": "Planejamento cooperativo de baixo risco. Omitir nomes, locais e falas identificáveis.",
+      "window": "Da sugestão de divisão dos passos à decisão provisória.",
+      "limitation": "A iniciativa pode depender do papel, da familiaridade e da oportunidade. A adesão do grupo é outro resultado."
+    },
+    "hirs148-relato-de-reacao-a-avaliacao-incerta": {
+      "method": "Registro situado voluntário, com possibilidade de deixar a reação em aberto.",
+      "context": "Retorno sobre tarefa comum, sem detalhes sensíveis nem indução de avaliação.",
+      "window": "Do momento em que percebeu a falta de retorno até a primeira resposta disponível.",
+      "limitation": "A lembrança retrospectiva pode misturar os períodos antes e depois. O registro não estima reatividade ao estresse."
+    },
+    "hirs148-ordem-anotada-e-ordem-usada": {
+      "method": "Observação de uma lista autoral anterior e das etapas efetivamente seguidas.",
+      "context": "Arrumação ou preparação simples sem consequências importantes e com lista própria acessível.",
+      "window": "De uma lista escrita antes do início ao registro no fim da mesma tarefa.",
+      "limitation": "Mudanças podem decorrer de material, interrupções e prioridades. Sem lista anterior, o contraste fica indisponível."
+    },
+    "hirs148-manter-contato-depois-de-tarefa": {
+      "method": "Autorrelato voluntário da continuidade ou do término de uma troca.",
+      "context": "Atividade compartilhada cotidiana. A peça de registro contém apenas a sequência genérica.",
+      "window": "Do encerramento da tarefa ao próximo contato disponível na ocasião.",
+      "limitation": "A disponibilidade das duas pessoas e as regras do ambiente influenciam o contato. Motivos alheios permanecem desconhecidos."
+    },
+    "hirs148-caminho-evitado-por-consequencia-prevista": {
+      "method": "Escolha declarada em cena fictícia, sem exposição física.",
+      "context": "Comparar trajetos imaginários com informação limitada sobre um desvio.",
+      "window": "Da previsão da consequência à decisão e sua condição de revisão.",
+      "limitation": "A interpretação depende da cena. Aceitar ou evitar uma opção não caracteriza risco objetivo ou disposição geral."
+    },
+    "hirs148-imersao-relatada-com-elemento-concreto": {
+      "method": "Relato breve após atividade escolhida espontaneamente.",
+      "context": "Leitura, escuta ou criação de baixo esforço. Guardar somente uma descrição própria.",
+      "window": "Do trecho recordado até a primeira interrupção lembrada ou o encerramento.",
+      "limitation": "Preferência pelo conteúdo e interrupções alteram o episódio. Sem evento recordado, o campo fica em aberto."
+    },
+    "hirs148-hostilidade-declarada-ou-atribuida-em-cena": {
+      "method": "Análise de uma cena ficcional com ação e intenção registradas em campos distintos.",
+      "context": "Cena textual de conflito leve, com recusa possível e sem pedido de relato de agressão real.",
+      "window": "De uma leitura da cena à classificação da informação como mostrada, declarada ou interpretada.",
+      "limitation": "A classificação descreve a cena e a interpretação de quem leu. Não estima agressividade nem permite atribuir intenção real."
     }
   }
 }

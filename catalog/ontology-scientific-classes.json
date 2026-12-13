@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.147.0",
+  "ontology_release": "0.148.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3669,6 +3669,21 @@
     "tci-r-sd5": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "tci-r-st1": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "tci-r-st2": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
-    "tci-r-st3": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
+    "tci-r-st3": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "hirs148-caminho-evitado-por-consequencia-prevista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-hostilidade-declarada-ou-atribuida-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-imersao-relatada-com-elemento-concreto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-manter-contato-depois-de-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-ordem-anotada-e-ordem-usada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-proposta-de-coordenacao-em-acordo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs148-relato-de-reacao-a-avaliacao-incerta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "mpq-bf-abs": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-ag": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-con": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-ha": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-recorte-documentado": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "mpq-bf-sc": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-sp": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "mpq-bf-sr": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
   }
 }

@@ -489,6 +489,23 @@ class OntologyExpansionTest(unittest.TestCase):
             if row["protocol"]["atlas_node"].startswith("hirs147-"):
                 self.assertEqual(row["eligibility"], "protocolo_descritivo_original")
 
+    def test_mpq_bf_preserves_facet_identifiers_and_only_candidate_relationships(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-mpq-bf-facetas-e-observaveis.tsv"
+        sources = review.load(catalog / "sources/hio-mpq-bf-facetas-fontes.json")
+        batch = review.load(catalog / "ontology-mpq-bf-documented-facets-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        facets = {row["source_code"]: row["id"] for row in rows if row["natureza"] == "faceta_identificada_na_edicao"}
+        self.assertEqual(set(facets), {"SP", "SR", "CON", "SC", "HA", "ABS", "AG"})
+        direct = [edge["to"]["id"] for edge in batch["relations"] if edge["predicate"] == "operacionaliza"]
+        self.assertCountEqual(direct, facets.values())
+        self.assertEqual({edge["predicate"] for edge in batch["relations"]}, {"parte_de", "sobrepoe", "operacionaliza"})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1641,6 +1658,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-artefatos-e-observacao-complementar.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-tci-r-facetas-e-observaveis.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-mpq-bf-facetas-e-observaveis.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -12330,6 +12330,123 @@
           "observable": "Verificação proposta e discordância possível"
         }
       ]
+    },
+    {
+      "id": "registrar_contribuicao_em_acordo_cotidiano",
+      "title": "Descrever quem coordenou um acordo simples",
+      "instruction": "Escolha uma ocasião comum em que um grupo precisou combinar poucos passos, ou imagine uma. Diga se é uma lembrança ou uma cena inventada. Use apenas papéis genéricos.",
+      "purpose": "Separar sugestão de coordenação, oportunidade de fazê-la e destino da proposta.",
+      "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+      "edition": "1.0.0",
+      "scope": "mpq-bf-recorte-documentado",
+      "method": "reflexao",
+      "source": "white-et-al-mpq-bf-2023",
+      "limitation": "A iniciativa pode depender do papel, da familiaridade e da oportunidade. A adesão do grupo é outro resultado.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs148-proposta-de-coordenacao-em-acordo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mpq-bf-sp",
+        "version": 1
+      },
+      "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever quem coordenou um acordo simples». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade exigia um acordo? A ocasião foi lembrada ou inventada?",
+          "observable": "Situação e procedência do relato"
+        },
+        {
+          "prompt": "Você sugeriu passos, convidou alguém a escolher ou seguiu uma organização que já existia?",
+          "observable": "Forma de participação relatada"
+        },
+        {
+          "prompt": "O grupo usou a sua sugestão? Que parte do resultado ficou em aberto?",
+          "observable": "Adoção e lacunas do relato"
+        }
+      ]
+    },
+    {
+      "id": "comparar_lista_previa_ao_percurso_realizado",
+      "title": "Comparar lista e ordem seguida",
+      "instruction": "Use uma lista própria escrita antes de uma tarefa comum já encerrada. Consulte a lista e sua anotação das etapas realizadas. Guarde apenas a ordem genérica. Se faltar uma fonte, marque isso.",
+      "purpose": "Comparar etapas previstas e registradas sem depender apenas da lembrança do plano.",
+      "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+      "edition": "1.0.0",
+      "scope": "mpq-bf-recorte-documentado",
+      "method": "observacao",
+      "source": "white-et-al-mpq-bf-2023",
+      "limitation": "Mudanças podem decorrer de material, interrupções e prioridades. Sem lista anterior, o contraste fica indisponível.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs148-ordem-anotada-e-ordem-usada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mpq-bf-con",
+        "version": 1
+      },
+      "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Comparar lista e ordem seguida». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que lista anterior está disponível e que ordem ela previa?",
+          "observable": "Procedência e ordem anterior"
+        },
+        {
+          "prompt": "Que passos da execução estão registrados e em qual ordem?",
+          "observable": "Procedência e ordem registrada"
+        },
+        {
+          "prompt": "Quais passos mudaram, foram acrescentados ou ficaram sem registro?",
+          "observable": "Diferenças e ausência de informação"
+        }
+      ]
+    },
+    {
+      "id": "situar_envolvimento_e_retorno_em_atividade",
+      "title": "Descrever um momento de envolvimento em uma atividade",
+      "instruction": "Considere uma leitura, escuta ou atividade criativa comum que escolheu e já realizou. Descreva o episódio em palavras próprias. Não é necessário informar o título do material.",
+      "purpose": "Registrar um referente concreto do envolvimento e eventual interrupção, com limites de recordação.",
+      "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+      "edition": "1.0.0",
+      "scope": "mpq-bf-recorte-documentado",
+      "method": "reflexao",
+      "source": "white-et-al-mpq-bf-2023",
+      "limitation": "Preferência pelo conteúdo e interrupções alteram o episódio. Sem evento recordado, o campo fica em aberto.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs148-imersao-relatada-com-elemento-concreto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mpq-bf-abs",
+        "version": 1
+      },
+      "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever um momento de envolvimento em uma atividade». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em qual tipo de atividade estava envolvido e o que lembra do trecho?",
+          "observable": "Atividade e elemento recordado"
+        },
+        {
+          "prompt": "Algo interrompeu seu envolvimento? Pode indicar que não percebeu ou não sabe.",
+          "observable": "Interrupção percebida ou desconhecida"
+        },
+        {
+          "prompt": "Retomou a atividade naquela ocasião? Que parte da sequência não recorda?",
+          "observable": "Retomada e limites da lembrança"
+        }
+      ]
     }
   ]
 }

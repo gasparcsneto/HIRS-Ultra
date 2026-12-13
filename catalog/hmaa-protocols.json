@@ -1,5 +1,5 @@
 {
-  "version": "1.63.0",
+  "version": "1.64.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20363,6 +20363,141 @@
               "id": "qualificar",
               "prompt": "Que pergunta ajudaria a confirmar a interpretação? Em que ponto ainda poderiam discordar?",
               "observable": "Verificação proposta e discordância possível"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_contribuicao_em_acordo_cotidiano",
+      "title": "Descrever quem coordenou um acordo simples",
+      "instruction": "Escolha uma ocasião comum em que um grupo precisou combinar poucos passos, ou imagine uma. Diga se é uma lembrança ou uma cena inventada. Use apenas papéis genéricos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "mpq-bf-recorte-documentado",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar sugestão de coordenação, oportunidade de fazê-la e destino da proposta.",
+        "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+        "limitation": "A iniciativa pode depender do papel, da familiaridade e da oportunidade. A adesão do grupo é outro resultado.",
+        "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever quem coordenou um acordo simples». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs148-proposta-de-coordenacao-em-acordo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs148-proposta-de-coordenacao-em-acordo, revisão 1. Fonte white-et-al-mpq-bf-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade exigia um acordo? A ocasião foi lembrada ou inventada?",
+              "observable": "Situação e procedência do relato"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você sugeriu passos, convidou alguém a escolher ou seguiu uma organização que já existia?",
+              "observable": "Forma de participação relatada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O grupo usou a sua sugestão? Que parte do resultado ficou em aberto?",
+              "observable": "Adoção e lacunas do relato"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_lista_previa_ao_percurso_realizado",
+      "title": "Comparar lista e ordem seguida",
+      "instruction": "Use uma lista própria escrita antes de uma tarefa comum já encerrada. Consulte a lista e sua anotação das etapas realizadas. Guarde apenas a ordem genérica. Se faltar uma fonte, marque isso.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "mpq-bf-recorte-documentado",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar etapas previstas e registradas sem depender apenas da lembrança do plano.",
+        "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+        "limitation": "Mudanças podem decorrer de material, interrupções e prioridades. Sem lista anterior, o contraste fica indisponível.",
+        "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Comparar lista e ordem seguida». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs148-ordem-anotada-e-ordem-usada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs148-ordem-anotada-e-ordem-usada, revisão 1. Fonte white-et-al-mpq-bf-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que lista anterior está disponível e que ordem ela previa?",
+              "observable": "Procedência e ordem anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que passos da execução estão registrados e em qual ordem?",
+              "observable": "Procedência e ordem registrada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais passos mudaram, foram acrescentados ou ficaram sem registro?",
+              "observable": "Diferenças e ausência de informação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_envolvimento_e_retorno_em_atividade",
+      "title": "Descrever um momento de envolvimento em uma atividade",
+      "instruction": "Considere uma leitura, escuta ou atividade criativa comum que escolheu e já realizou. Descreva o episódio em palavras próprias. Não é necessário informar o título do material.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "mpq-bf-recorte-documentado",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar um referente concreto do envolvimento e eventual interrupção, com limites de recordação.",
+        "completion": "Salvar as três respostas possíveis. Campo ausente ou omitido pode ser marcado explicitamente.",
+        "limitation": "Preferência pelo conteúdo e interrupções alteram o episódio. Sem evento recordado, o campo fica em aberto.",
+        "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever um momento de envolvimento em uma atividade». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs148-imersao-relatada-com-elemento-concreto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs148-imersao-relatada-com-elemento-concreto, revisão 1. Fonte white-et-al-mpq-bf-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em qual tipo de atividade estava envolvido e o que lembra do trecho?",
+              "observable": "Atividade e elemento recordado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Algo interrompeu seu envolvimento? Pode indicar que não percebeu ou não sabe.",
+              "observable": "Interrupção percebida ou desconhecida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Retomou a atividade naquela ocasião? Que parte da sequência não recorda?",
+              "observable": "Retomada e limites da lembrança"
             }
           ]
         }

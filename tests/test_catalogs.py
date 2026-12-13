@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 474)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 411)
+        self.assertEqual(len({row["id"] for row in protocols}), 477)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 414)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 44, 2: 209, 3: 148, 4: 52, 5: 21}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 46, 2: 209, 3: 149, 4: 52, 5: 21}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,9 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs148-proposta-de-coordenacao-em-acordo",
+            "hirs148-ordem-anotada-e-ordem-usada",
+            "hirs148-imersao-relatada-com-elemento-concreto",
             "hirs147-unidades-usadas-frente-a-limite-planejado",
             "hirs147-informacao-incerta-e-proximo-passo",
             "hirs147-passo-executado-apos-obstaculo-declarado",
