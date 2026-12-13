@@ -1,5 +1,5 @@
 {
-  "version": "2.10.0",
+  "version": "2.11.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -775,6 +775,21 @@
         "mmq183-satisfacao-com-memoria",
         "mmq183-habilidade-memoria-percebida",
         "mmq183-estrategias-memoria-declaradas"
+      ]
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "name": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "rights_source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Adaptação brasileira estudada em 60 pessoas, com sete subescalas. O formulário completo, os direitos específicos e a comparação de modalidades continuam pendentes.",
+      "construct_ids": [
+        "flavell-conhecimento"
       ]
     }
   ]

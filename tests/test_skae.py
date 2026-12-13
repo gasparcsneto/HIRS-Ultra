@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 280)
+        self.assertEqual(len(catalog["plans"]), 282)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -45,8 +45,8 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         manifest = skae.catalog()
         summary = manifest["reconciliation"]
         records = summary["records"]
-        self.assertEqual(summary["distinct_traceable"], 225)
-        self.assertEqual(summary["documented_identities"], 225)
+        self.assertEqual(summary["distinct_traceable"], 226)
+        self.assertEqual(summary["documented_identities"], 226)
         self.assertEqual(summary["provisional_identities"], 0)
         self.assertEqual(records["eros-pt-pt-2023"]["parent"], "eros-en-2011")
         self.assertEqual(records["eros-pt-pt-2023"]["canonical_id"], records["eros-en-2011"]["canonical_id"])
@@ -83,6 +83,12 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
             "mmq183-satisfacao-com-memoria", "mmq183-habilidade-memoria-percebida",
             "mmq183-estrategias-memoria-declaradas",
         ])
+        mia = "mia-ptbr-yassuda-2005"
+        self.assertEqual(records[mia]["parent"], "mia-en-dixon-1988")
+        self.assertEqual(records[mia]["canonical_id"], records["mia-en-dixon-1988"]["canonical_id"])
+        self.assertNotEqual(records[mia]["canonical_id"], records[mmq]["canonical_id"])
+        self.assertEqual(manifest["plans"][mia]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"][mia]["rights"], "pendente")
         self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])

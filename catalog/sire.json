@@ -1,5 +1,5 @@
 {
-  "version": "2.11.0",
+  "version": "2.12.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -2771,6 +2771,73 @@
         "psychologist": {
           "status": "pendente",
           "detail": "A finalidade descritiva e os limites profissionais precisam ser examinados para adultos brasileiros, inclusive quanto ao recorte etário do estudo.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "edition": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "references": [
+        {
+          "title": "Estudo brasileiro de metamemória e autoeficácia",
+          "doi": "10.1590/S0102-79722005000100011",
+          "url": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        {
+          "title": "Publicação de Dixon, Hultsch e Hertzog (1988) · PMID 3249770",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3249770/"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Os autores documentam a tradução para português e uma retrotradução independente do instrumento original. O artigo apresenta a primeira página e informa que a forma completa não foi publicada no artigo.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página SciELO apresenta CC BY-NC 4.0 para o artigo. A autorização e os termos do formulário completo brasileiro, da chave e de sua incorporação em software precisam de confirmação própria.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo descreve 108 questões, sete subescalas e os agrupamentos Conhecimento e Autoeficácia, com Ansiedade analisada em separado. A chave completa, reversões, faltantes e regras de interpretação ainda precisam de verificação.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Estudo preliminar com 33 universitários jovens e 27 pessoas idosas de organizações comunitárias. Houve diferenças entre grupos em algumas subescalas. As associações entre MIA e MSEQ não foram significativas nessa amostra, e o texto destaca o poder estatístico limitado e diferenças de operacionalização.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Alfa total de 0,79, com menor consistência na subescala Controle. No seguimento de três meses, seis subescalas tiveram correlações de Spearman significativas, algumas modestas. Associação temporal e precisão individual exigem interpretações distintas.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A amostra de conveniência com diferenças de escolaridade entre grupos apoia uma investigação preliminar. A finalidade descritiva e a necessidade de referência populacional precisam de revisão.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A edição está bloqueada no HIRS. O formulário completo, a chave, as permissões e a finalidade precisam de confirmação.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Enquadramento da edição e da finalidade, e eventual condição de uso profissional, pendentes de revisão.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O artigo não estabelece equivalência da apresentação autônoma em navegador com a modalidade estudada. A ordem, o suporte e o tratamento de faltantes precisam ser examinados.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada requerida para definir a finalidade, a interpretação de subescalas e as condições profissionais da aplicação.",
           "source": "https://satepsi.cfp.org.br/faq.cfm"
         }
       }

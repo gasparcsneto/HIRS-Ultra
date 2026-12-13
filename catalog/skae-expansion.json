@@ -1,5 +1,5 @@
 {
-  "version": "1.18.0",
+  "version": "1.19.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1823,6 +1823,28 @@
         "mmq183-satisfacao-com-memoria",
         "mmq183-habilidade-memoria-percebida",
         "mmq183-estrategias-memoria-declaradas"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "mia-en-dixon-1988",
+      "title": "Metamemory in Adulthood (MIA) Questionnaire · publicação original de 1988",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/",
+      "construct_ids": [
+        "flavell-conhecimento"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "title": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "construct_ids": [
+        "flavell-conhecimento"
       ],
       "status": "triagem_bibliografica",
       "kind": "versao",

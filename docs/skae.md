@@ -386,3 +386,28 @@ profissional deve cobrir a finalidade, o suporte prestado pelo
 entrevistador, a equivalência da modalidade autônoma, a chave e o
 tratamento de faltantes. O dossiê mantém a aplicação bloqueada.
 [Decisões humanas](../HUMAN_ACTION_REQUIRED.md#ordem-de-trabalho-e-responsabilidades)
+
+## MIA brasileiro de 2005
+
+O questionário MIA tem identidade própria e é a referência de
+metamemória usada no estudo brasileiro para comparar o MMQ. O estudo
+de Yassuda, Lasca e Neri identifica a forma brasileira de 108 questões
+em sete subescalas, com tradução e retrotradução. A publicação mostra
+a primeira página e indica a obtenção da forma integral com a autora.
+O índice do PubMed identifica o artigo original de Dixon, Hultsch e
+Hertzog. [MIA brasileiro](https://doi.org/10.1590/S0102-79722005000100011) · [Artigo original](https://pubmed.ncbi.nlm.nih.gov/3249770/)
+
+A amostra de conveniência reuniu 33 universitários jovens e 27 pessoas
+idosas vinculadas a organizações comunitárias. O alfa total informado
+foi 0,79. A subescala Controle apresentou menor consistência, e as
+correlações teste–reteste de três meses tiveram magnitudes variadas.
+O estudo encontrou diferenças entre grupos em algumas subescalas
+e associações MIA–MSEQ sem significância estatística. Os autores
+discutem tamanho amostral e diferenças de operacionalização.
+[Métodos e resultados](https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt)
+
+A página SciELO apresenta CC BY-NC 4.0 para o artigo. O dossiê
+mantém pendentes os direitos sobre o formulário completo e a chave,
+a equivalência no navegador e a revisão da finalidade. A aplicação
+permanece bloqueada.
+[Licença publicada](https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt)

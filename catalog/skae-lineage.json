@@ -1,5 +1,5 @@
 {
-  "version": "1.18.0",
+  "version": "1.19.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -900,6 +900,10 @@
     "inst-ehring-ptq": {
       "label": "Perseverative Thinking Questionnaire (PTQ)",
       "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+    },
+    "inst-mia-dixon-hultsch": {
+      "label": "Metamemory in Adulthood (MIA) Questionnaire",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/"
     }
   },
   "records": {
@@ -2507,6 +2511,19 @@
       "parent": "troyer-rich-mmq-2002",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
       "note": "O estudo descreve tradução, reconciliação e retrotradução do MMQ original e identifica as três formas usadas na amostra brasileira."
+    },
+    "mia-en-dixon-1988": {
+      "canonical_id": "inst-mia-dixon-hultsch",
+      "relation": "edicao",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/",
+      "note": "Edição documentada no artigo de Dixon, Hultsch e Hertzog de 1988, com PMID 3249770."
+    },
+    "mia-ptbr-yassuda-2005": {
+      "canonical_id": "inst-mia-dixon-hultsch",
+      "relation": "traducao",
+      "parent": "mia-en-dixon-1988",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "note": "O estudo brasileiro descreve uma tradução e retrotradução do MIA inglês. A publicação traz uma primeira página, com forma completa e chave para a aplicação pendentes de verificação."
     }
   }
 }
