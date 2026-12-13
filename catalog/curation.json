@@ -1,5 +1,5 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -759,6 +759,21 @@
         "ptq-ocupacao-mental-percebida"
       ],
       "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "name": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A forma brasileira de 57 itens foi aplicada individualmente, com acompanhamento de entrevistador, em 30 adultos mais velhos. A liberação depende de autorização de reprodução, chave, finalidade, comparabilidade digital e revisão profissional.",
+      "construct_ids": [
+        "flavell-conhecimento"
+      ]
     }
   ]
 }

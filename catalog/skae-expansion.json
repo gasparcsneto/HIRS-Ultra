@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1814,6 +1814,17 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "title": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "construct_ids": [
+        "flavell-conhecimento"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
     }
   ]
 }

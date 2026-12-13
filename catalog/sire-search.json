@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -261,6 +261,13 @@
       "query": "\"The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking\"",
       "doi": [
         "10.1016/j.jbtep.2010.12.003"
+      ]
+    },
+    "mmq-ptbr-simon-2016": {
+      "query": "\"Metamemory and aging: Psychometric properties of the Brazilian version of the Multifactorial Memory Questionnaire for elderly\"",
+      "doi": [
+        "10.1590/s1980-5764-2016dn1002007",
+        "10.1093/geronb/57.1.P19"
       ]
     }
   }

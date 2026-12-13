@@ -29,6 +29,14 @@ brasileira, da avaliação psicométrica da precisão e do tratamento de
 faltantes e do parecer profissional sobre finalidade e modalidade.
 [Dossiê e evidência disponível](docs/skae.md#maia-2-direitos-e-limites-da-edição-original)
 
+O MMQ brasileiro de 2016 é outra frente documental. O curador já
+identificou as três formas anexas ao estudo. O proprietário pode
+designar revisão de direitos e de finalidade. Um profissional
+habilitado deve avaliar a adequação a adultos fora da amostra de
+60 anos ou mais e à apresentação autônoma no navegador. A eventual
+liberação também exige uma chave autorizada e uma regra de faltantes.
+[Dossiê MMQ](docs/skae.md#mmq-brasileiro-de-2016)
+
 1. O proprietário designa os responsáveis, confirma a finalidade descritiva local e identifica onde guardar documentos privados. Em paralelo, encaminha ao curador a obtenção da forma brasileira do WHO-5 e decide se autoriza a consulta sobre o formulário de 50 itens do IPIP. Cada envio depende de decisão própria.
 2. O agente pode conferir identificadores, fontes públicas, licenças publicadas, diferenças documentadas, duplicidades de edição e regras implementadas. Pode comparar a interface com as regras autorizadas e executar testes sintéticos de chave, reversões e faltantes. A identificação do formulário aplicado depende da documentação do autor ou de fonte equivalente.
 3. Titulares delimitam reprodução, tradução, apresentação digital e distribuição. Psicometristas e pesquisadores avaliam erros de medida, validade e equivalência. Psicólogo habilitado documenta o enquadramento, as restrições no Brasil e eventual necessidade de participação profissional. Consulta pública isolada ao SATEPSI não resolve o enquadramento. [CFP/SATEPSI](https://satepsi.cfp.org.br/faq.cfm) · [Aplicação informatizada e on-line](https://site.cfp.org.br/cfp-orienta-psicologas-sobre-o-uso-de-testes-psicologicos-nas-modalidades-informatizada-e-online/)

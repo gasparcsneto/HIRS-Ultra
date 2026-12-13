@@ -360,3 +360,29 @@ do artefato e da finalidade. Permanecem pendentes a confirmação de uma
 edição brasileira, a equivalência digital para o HIRS e a revisão profissional.
 As três entradas desta etapa permanecem bloqueadas para aplicação.
 [Estudo de desenvolvimento, métodos e apêndice](https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/) · [Licença do artigo](https://creativecommons.org/licenses/by/3.0/)
+## MMQ brasileiro de 2016
+
+O estudo de Simon, Ávila, Vieira e Bottino identifica os formulários
+brasileiros resultantes de duas traduções independentes, reconciliação
+e retrotradução. A adaptação acompanha a mesma identidade do MMQ
+original, com edição própria. São 57 itens em três subescalas de
+satisfação, habilidade percebida e estratégias, com cinco categorias
+de resposta e referência às últimas duas semanas. O estudo administrou
+as subescalas em ordem fixa, individualmente e com entrevistador
+disponível. [Estudo brasileiro](https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/) · [Estudo original](https://doi.org/10.1093/geronb/57.1.P19)
+
+A amostra brasileira incluiu 30 pessoas de 60 a 96 anos após triagem.
+Os alfas foram 0,89, 0,87 e 0,75 na ordem das subescalas. As correlações
+de Pearson após três meses foram 0,80, 0,74 e 0,75. O estudo relata
+associações convergentes com subescalas do MIA e ausência de associação
+com os testes cognitivos aplicados. A evidência caracteriza
+metamemória autorrelatada em uma amostra de conveniência. Avaliar
+mudança individual e generalizar a outros adultos exigem evidências
+adicionais. [Métodos e tabelas 1, 3 e 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/#sec10)
+
+A revisão de direitos deve conferir a autorização específica para
+o formulário brasileiro e sua incorporação em software. O exame
+profissional deve cobrir a finalidade, o suporte prestado pelo
+entrevistador, a equivalência da modalidade autônoma, a chave e o
+tratamento de faltantes. O dossiê mantém a aplicação bloqueada.
+[Decisões humanas](../HUMAN_ACTION_REQUIRED.md#ordem-de-trabalho-e-responsabilidades)

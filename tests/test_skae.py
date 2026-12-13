@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 279)
+        self.assertEqual(len(catalog["plans"]), 280)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -73,6 +73,13 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(records["ptq-en-ehring-2011"]["parent"], "ptq-de-ehring-2011")
         self.assertEqual(manifest["plans"]["ptq-de-ehring-2011"]["language"], "de")
         self.assertEqual(manifest["plans"]["ptq-en-ehring-2011"]["rights"], "pendente")
+        mmq = "mmq-ptbr-simon-2016"
+        self.assertEqual(records[mmq]["parent"], "troyer-rich-mmq-2002")
+        self.assertEqual(records[mmq]["canonical_id"], records["troyer-rich-mmq-2002"]["canonical_id"])
+        self.assertEqual(records[mmq]["relation"], "traducao")
+        self.assertEqual(manifest["plans"][mmq]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"][mmq]["rights"], "pendente")
+        self.assertEqual(manifest["plans"][mmq]["construct_ids"], ["flavell-conhecimento"])
         self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])

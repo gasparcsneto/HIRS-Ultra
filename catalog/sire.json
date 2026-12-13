@@ -1,5 +1,5 @@
 {
-  "version": "2.10.0",
+  "version": "2.11.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -2706,6 +2706,74 @@
           "doi": "10.1016/j.jbtep.2010.12.003"
         }
       ]
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "edition": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "references": [
+        {
+          "title": "Estudo brasileiro e formas anexas",
+          "doi": "10.1590/s1980-5764-2016dn1002007",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        {
+          "title": "Estudo primário da edição original em adultos mais velhos",
+          "doi": "10.1093/geronb/57.1.P19",
+          "url": "https://doi.org/10.1093/geronb/57.1.P19"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O estudo descreve duas traduções independentes, consenso e retrotradução. O apêndice identifica as três formas em português usadas na pesquisa.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo disponibiliza os apêndices e informa que a autora da edição original forneceu os formulários. A autorização específica da redação brasileira para reprodução, adaptação e distribuição no HIRS permanece pendente.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Três resultados separados, com 18 itens de satisfação, 20 de habilidade percebida e 19 de estratégia. Cada subescala usa cinco categorias e as instruções se referem às últimas duas semanas. A chave operacional de inversões, faltantes e apresentação digital exige conferência da edição e da documentação autorizada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo incluiu 30 participantes de 60 a 96 anos, sem comprometimento cognitivo segundo a triagem do estudo. Relatou associações convergentes com dimensões do MIA e ausência de correlação com os testes cognitivos aplicados. A interpretação é de metamemória autorrelatada e permanece restrita ao desenho e à população investigada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Para satisfação, habilidade percebida e estratégia, os alfas foram 0,89, 0,87 e 0,75 e as correlações de Pearson após três meses foram 0,80, 0,74 e 0,75. A estabilidade foi avaliada como associação entre medidas. A precisão para acompanhar mudança na mesma pessoa permanece pendente.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A amostra é pequena e de conveniência. As médias publicadas e as comparações entre estudos não são normas populacionais. Uma eventual dispensa de normas depende da finalidade revisada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação no HIRS está bloqueada durante a curadoria. O protocolo do estudo foi individual, em ordem fixa das subescalas e com entrevistador disponível para observar dificuldades.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisão profissional do enquadramento da edição para a finalidade pretendida e conferência regulatória pendentes.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O estudo descreve aplicação individual com entrevistador e ordem fixa. Forma autônoma em navegador, instruções de suporte, ordem e comparabilidade digital ainda exigem verificação.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A finalidade descritiva e os limites profissionais precisam ser examinados para adultos brasileiros, inclusive quanto ao recorte etário do estudo.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -2341,7 +2341,7 @@
       "canonical_id": "inst-troyer-rich-mmq-2002",
       "relation": "edicao",
       "source": "https://doi.org/10.1093/geronb/57.1.P19",
-      "note": "Identidade da edição estudada em adultos mais velhos. Direitos e correspondência de versões brasileiras continuam pendentes."
+      "note": "Edição original estudada em adultos mais velhos. A versão brasileira de 2016 está vinculada por procedência documental. Direitos e comparabilidade por edição permanecem pendentes."
     },
     "gilewski-mfq-1990": {
       "canonical_id": "inst-gilewski-mfq-1990",
@@ -2500,6 +2500,13 @@
       "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
       "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação.",
       "parent": "ptq-de-ehring-2011"
+    },
+    "mmq-ptbr-simon-2016": {
+      "canonical_id": "inst-troyer-rich-mmq-2002",
+      "relation": "traducao",
+      "parent": "troyer-rich-mmq-2002",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "note": "O estudo descreve tradução, reconciliação e retrotradução do MMQ original e identifica as três formas usadas na amostra brasileira."
     }
   }
 }
