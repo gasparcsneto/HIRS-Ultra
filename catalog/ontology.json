@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.140.0",
+  "release": "0.141.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -42994,6 +42994,149 @@
       "source_ids": [
         "obo-mf-2025-07-08"
       ]
+    },
+    {
+      "id": "hirs141-retorno-atencional-apos-pista",
+      "kind": "indicador",
+      "label": "Retorno relatado ao foco escolhido",
+      "definition": "Direção da atenção novamente à etapa que a pessoa pretendia executar, com distinção da pista que antecedeu o retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Registrar a etapa pretendida, o desvio percebido e a pista ou ação que antecedeu a retomada. Marcar retorno não lembrado como ausente."
+    },
+    {
+      "id": "hirs141-resposta-inicial-retida",
+      "kind": "indicador",
+      "label": "Ação cogitada e retida em uma ocasião",
+      "definition": "Aproximação ou resposta inicial declarada que deixou de ser executada em razão de uma condição percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Registrar ação inicial cogitada, condição percebida e ação que efetivamente ocorreu. Distinguir oportunidade ausente de decisão declarada de aguardar."
+    },
+    {
+      "id": "hirs141-ameaca-prevista-em-ocasiao-finda",
+      "kind": "indicador",
+      "label": "Desfecho temido antes de situação encerrada",
+      "definition": "Descrição voluntária da consequência antevista no período anterior a um episódio e da reação relatada nessa fase.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar o que se temia que viesse a acontecer e se a reação foi relatada antes do episódio ou reconstruída depois. Admitir relato sem detalhes do evento."
+    },
+    {
+      "id": "hirs141-desanimo-apos-reves-cotidiano",
+      "kind": "indicador",
+      "label": "Desânimo relatado depois de revés comum",
+      "definition": "Relato de desânimo situado após um revés que a pessoa escolhe descrever.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar se a pessoa relata desânimo após um revés comum, sua relação temporal declarada e quando percebeu a primeira mudança, se souber."
+    },
+    {
+      "id": "hirs141-prazer-em-atividade-delimitada",
+      "kind": "indicador",
+      "label": "Trecho lembrado como prazeroso em atividade",
+      "definition": "Intervalo percebido de prazer dentro de uma atividade particular, com começo e fim declarados quando lembrados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Registrar o momento da atividade percebido como prazeroso e, se disponíveis, marcos do começo ou fim. Manter marcos ausentes sem imputação."
+    },
+    {
+      "id": "hirs141-tonalidade-afetiva-apos-pista-sutil",
+      "kind": "indicador",
+      "label": "Tonalidade afetiva associada a detalhe discreto",
+      "definition": "Mudança afetiva que a pessoa associa a um detalhe perceptivo que descreve como discreto no ambiente cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Distinguir detalhe percebido, tonalidade afetiva descrita e estímulos simultâneos que poderiam ter contribuído para o relato."
+    },
+    {
+      "id": "hirs141-releitura-de-objeto-com-uso-distinto",
+      "kind": "indicador",
+      "label": "Leitura alternativa do mesmo material",
+      "definition": "Interpretação alternativa explicitada para um material constante, mantendo uma restrição do problema escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Guardar interpretação inicial, interpretação alternativa dos mesmos elementos e restrição que continua valendo. Registrar se a alternativa foi imaginada ou tentada."
+    },
+    {
+      "id": "hirs141-aspecto-inesperado-no-encontro-estetico",
+      "kind": "indicador",
+      "label": "Aspecto inesperado na apreciação",
+      "definition": "Detalhe percebido como inesperado em uma ocasião estética, com expectativa anterior e reação descritas quando disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Registrar o que era esperado, o detalhe percebido como inesperado e a reação imediatamente descrita. Permitir indicar surpresa sem classificação de agrado."
+    },
+    {
+      "id": "hirs141-ajuste-inventivo-na-rotina",
+      "kind": "indicador",
+      "label": "Finalidade cotidiana de uma proposta própria",
+      "definition": "Descrição do uso pretendido de uma proposta em circunstância cotidiana escolhida e o aspecto que a pessoa chama de criativo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ],
+      "operationalization": "Registrar finalidade prática, proposta descrita e se o contexto cotidiano foi principal ou coexistiu com outro. Marcar tentativa separadamente de adoção."
+    },
+    {
+      "id": "hirs141-finalidade-de-estudo-de-proposta",
+      "kind": "indicador",
+      "label": "Finalidade de estudo de uma proposta criativa",
+      "definition": "Atividade de estudo à qual a pessoa atribui uma proposta própria e identifica o objetivo acadêmico naquele contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ],
+      "operationalization": "Registrar finalidade de estudo, proposta produzida ou imaginada e evidência pessoal de elaboração, em vez de nota ou comparação com outras pessoas."
+    },
+    {
+      "id": "hirs141-finalidade-expressiva-de-rascunho",
+      "kind": "indicador",
+      "label": "Finalidade expressiva de um rascunho",
+      "definition": "Motivo expressivo declarado para uma composição, escrita ou produção semelhante, com indicação do momento da elaboração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ],
+      "operationalization": "Registrar o meio, a ideia pretendida e se o rascunho foi iniciado, abandonado ou concluído. Manter motivos múltiplos declarados."
     }
   ],
   "relations": [
@@ -95387,6 +95530,160 @@
       "predicate": "parte_de",
       "source_ids": [
         "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-retorno-atencional-apos-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-resposta-inicial-retida",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-ameaca-prevista-em-ocasiao-finda",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-medo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-desanimo-apos-reves-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-tristeza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-prazer-em-atividade-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-tonalidade-afetiva-apos-pista-sutil",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-perceptiva-afetiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-releitura-de-objeto-com-uso-distinto",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-saida-de-roteiro-perceptivo-habitual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-aspecto-inesperado-no-encontro-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-surpresa-em-encontro-estetico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-ajuste-inventivo-na-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-contexto-cotidiano",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-finalidade-de-estudo-de-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-contexto-academico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs141-finalidade-expressiva-de-rascunho",
+        "version": 1
+      },
+      "to": {
+        "id": "kaufman-2012-contexto-expressivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kaufman-dominios-criatividade-2012"
       ]
     }
   ],

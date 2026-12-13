@@ -11199,6 +11199,240 @@
           "observable": "Limite da observação"
         }
       ]
+    },
+    {
+      "id": "registrar_pista_na_retomada_da_atencao",
+      "title": "Reconstruir uma retomada de atenção",
+      "instruction": "Escolha uma atividade curta e já encerrada, como organizar objetos ou ler um texto próprio. Recorde uma ocasião em que percebeu um desvio do foco.",
+      "purpose": "Descrever a etapa retomada e o que antecedeu a retomada em determinada ocasião.",
+      "completion": "Guardar a etapa pretendida, a interrupção percebida e a retomada, se lembrada.",
+      "edition": "1.0.0",
+      "scope": "atq-esforcado",
+      "method": "reflexao",
+      "source": "rothbart-atq-temperamento",
+      "limitation": "Memória da interrupção e saliência da pista podem afetar o relato. A ocasião isolada não permite estimar disposição atencional.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-retorno-atencional-apos-pista",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "atq-atencional",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Reconstruir uma retomada de atenção». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que etapa você pretendia continuar antes de notar o desvio?",
+          "observable": "Etapa pretendida"
+        },
+        {
+          "prompt": "Que interrupção ou pausa percebeu? Pode dizer que não lembra a origem.",
+          "observable": "Desvio percebido"
+        },
+        {
+          "prompt": "Houve retomada? O que aconteceu imediatamente antes que você pudesse perceber?",
+          "observable": "Retomada e pista relatadas"
+        }
+      ]
+    },
+    {
+      "id": "registrar_acao_cogitada_e_retida",
+      "title": "Descrever uma ação que você decidiu adiar",
+      "instruction": "Lembre uma escolha cotidiana de baixo risco, como esperar uma etapa terminar antes de começar outra. Se não houver exemplo confortável, use situação fictícia.",
+      "purpose": "Distinguir a ação inicialmente cogitada, a disponibilidade e a decisão naquela ocasião.",
+      "completion": "Guardar intenção declarada, condição percebida e ação efetiva ou falta de oportunidade.",
+      "edition": "1.0.0",
+      "scope": "atq-esforcado",
+      "method": "reflexao",
+      "source": "rothbart-atq-temperamento",
+      "limitation": "A intenção inicial é autorrelatada. Restrições externas e omissão de oportunidade são explicações alternativas para a ação não realizada.",
+      "template": {
+        "id": "comparar_pausa_de_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-resposta-inicial-retida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "atq-inibitorio",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma ação que você decidiu adiar». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que pensou em fazer primeiro? A situação é lembrada ou fictícia?",
+          "observable": "Ação inicial e procedência"
+        },
+        {
+          "prompt": "O que estava disponível naquele momento? Em que condição considerou esperar?",
+          "observable": "Condições e oportunidade percebidas"
+        },
+        {
+          "prompt": "O que acabou fazendo? Se houve impedimento externo, descreva apenas seu tipo geral.",
+          "observable": "Desfecho e barreira declarados"
+        }
+      ]
+    },
+    {
+      "id": "reler_material_com_outra_finalidade",
+      "title": "Pensar em duas leituras do mesmo material",
+      "instruction": "Imagine um espaço de leitura com uma caixa vazia e dois prendedores. O material deve permanecer o mesmo. Considere duas funções possíveis para ajudar alguém a marcar uma página.",
+      "purpose": "Descrever a leitura inicial, a alternativa e a restrição que continua valendo.",
+      "completion": "Guardar duas interpretações e a restrição com indicação de que são propostas.",
+      "edition": "1.0.0",
+      "scope": "amabile-recortes-processuais-da-criatividade",
+      "method": "reflexao",
+      "source": "amabile-criatividade-componentes-2012",
+      "limitation": "Uma interpretação diferente pode ser inadequada ou já conhecida. O registro não estima originalidade comparativa ou capacidade criativa.",
+      "template": {
+        "id": "explorar_restricao_criativa",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-releitura-de-objeto-com-uso-distinto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "amabile-saida-de-roteiro-perceptivo-habitual",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Pensar em duas leituras do mesmo material». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a primeira função que imaginou para os objetos?",
+          "observable": "Primeira interpretação"
+        },
+        {
+          "prompt": "Que função diferente imaginou usando os mesmos elementos?",
+          "observable": "Interpretação alternativa"
+        },
+        {
+          "prompt": "O que permaneceu como restrição e o que ainda precisaria ser tentado?",
+          "observable": "Restrição e tentativa pendente"
+        }
+      ]
+    },
+    {
+      "id": "descrever_detalhe_inesperado_na_apreciacao",
+      "title": "Descrever um detalhe estético inesperado",
+      "instruction": "Lembre uma ocasião escolhida de contato com uma imagem, som ou cena. Se preferir, imagine uma cena e identifique a origem. Use suas palavras sem anexar a obra.",
+      "purpose": "Registrar o detalhe percebido, o que era esperado e a reação que você atribui àquele momento.",
+      "completion": "Guardar ocasião, detalhe inesperado e reação ou informação ausente.",
+      "edition": "1.0.0",
+      "scope": "estetica-schindler-respostas-epistemicas",
+      "method": "reflexao",
+      "source": "schindler-emocoes-esteticas-2017",
+      "limitation": "A relação entre expectativa e reação é declarada. Intensidade, valência e interesse sustentado exigem descrições próprias.",
+      "template": {
+        "id": "registro_estetica_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-aspecto-inesperado-no-encontro-estetico",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "estetica-schindler-surpresa-em-encontro-estetico",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever um detalhe estético inesperado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de cena ou objeto era? O que você esperava antes do detalhe?",
+          "observable": "Referente e expectativa"
+        },
+        {
+          "prompt": "Que detalhe pareceu inesperado? Pode dizer que não se lembra da expectativa.",
+          "observable": "Detalhe percebido"
+        },
+        {
+          "prompt": "Como descreve a primeira reação? Se quiser, indique separadamente agrado, desagrado ou ausência de julgamento.",
+          "observable": "Reação e valência facultativa"
+        }
+      ]
+    },
+    {
+      "id": "descrever_finalidade_pratica_de_proposta",
+      "title": "Descrever uma proposta própria para a rotina",
+      "instruction": "Escolha uma ocasião segura em que imaginou uma maneira própria de lidar com um pequeno problema cotidiano. Pode usar um exemplo fictício.",
+      "purpose": "Registrar a finalidade cotidiana, o papel de outros contextos e o estado da tentativa.",
+      "completion": "Guardar contexto, finalidade e proposta com estado de tentativa ou adoção.",
+      "edition": "1.0.0",
+      "scope": "kaufman-2012-dominios-autodescricao-criativa",
+      "method": "reflexao",
+      "source": "kaufman-dominios-criatividade-2012",
+      "limitation": "A categoria descreve o contexto informado. Êxito, inovação perante terceiros e qualidade da proposta continuam sem avaliação.",
+      "template": {
+        "id": "registro_proposta_criterio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-ajuste-inventivo-na-rotina",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "kaufman-2012-contexto-cotidiano",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma proposta própria para a rotina». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que situação cotidiana motivou a proposta? Havia outra finalidade, como estudo ou expressão?",
+          "observable": "Finalidade principal e contextos presentes"
+        },
+        {
+          "prompt": "Que caminho diferente você imaginou? Registre o que chamou de novo para si.",
+          "observable": "Proposta e novidade atribuída"
+        },
+        {
+          "prompt": "Foi ideia, tentativa ou solução adotada? Que parte exige confirmação?",
+          "observable": "Estado da tentativa e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "situar_proposta_criativa_em_atividade_de_estudo",
+      "title": "Situar uma proposta em uma atividade de estudo",
+      "instruction": "Lembre uma atividade de aprendizagem escolhida por você. Pode ser informal ou fictícia. Descreva os elementos de uma proposta própria sem anexar trabalhos alheios.",
+      "purpose": "Distinguir o objetivo de estudo da produção imaginada ou elaborada para ele.",
+      "completion": "Guardar finalidade de estudo, proposta própria e fase em que ficou.",
+      "edition": "1.0.0",
+      "scope": "kaufman-2012-dominios-autodescricao-criativa",
+      "method": "reflexao",
+      "source": "kaufman-dominios-criatividade-2012",
+      "limitation": "O relato pode incluir também finalidade artística ou cotidiana. A finalidade nomeada não serve para pontuar criatividade acadêmica.",
+      "template": {
+        "id": "alternativas_em_estudo",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs141-finalidade-de-estudo-de-proposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "kaufman-2012-contexto-academico",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Situar uma proposta em uma atividade de estudo». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era o objetivo de aprendizagem naquela ocasião?",
+          "observable": "Objetivo de estudo"
+        },
+        {
+          "prompt": "Que proposta você elaborou ou imaginou? Onde ficou incerta?",
+          "observable": "Proposta descrita"
+        },
+        {
+          "prompt": "Houve esboço, execução ou só uma ideia? Que outra finalidade estava presente?",
+          "observable": "Estágio e finalidades coexistentes"
+        }
+      ]
     }
   ]
 }

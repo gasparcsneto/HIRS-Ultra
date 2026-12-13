@@ -621,3 +621,20 @@ memória ficam catalogados sem indicador direto neste recorte. Os
 registros sensoriais são voluntários, partem de ocasiões já vividas e
 distinguem pistas concomitantes. Eles não medem limiares sensoriais ou
 função neurológica. [Mental Functioning Ontology](https://purl.obolibrary.org/obo/mf.owl)
+
+### Atlas 0.141.0. Atenção, afeto e criatividade em ocasiões delimitadas
+
+Onze indicadores documentam relatos de episódios, propostas e
+contextos em referentes que já constavam do Atlas. A atenção retomada
+preserva a pista relatada. A ação retida registra se houve oportunidade
+de agir. Antecipação, desânimo, prazer e tonalidade afetiva trazem
+janelas próprias. São observações candidatas. A interpretação de uma
+disposição exige evidências que esses relatos, isoladamente, não fornecem.
+
+Na criatividade, os contextos cotidiano, acadêmico e expressivo podem
+coexistir. A releitura do mesmo material mantém as restrições do
+problema. Na surpresa estética, o detalhe percebido, a expectativa
+e a valência têm campos distintos. Seis roteiros descritivos reaproveitam
+famílias existentes e têm consentimentos próprios. Preservamos o vínculo
+entre energização e o indicador já catalogado, pois as duas descrições de
+vitalidade exigem cotejo conceitual antes de uma nova operação. [Folha de curadoria](../catalog/sources/hio-sinais-situados-de-atencao-criatividade-e-afeto.tsv) · [ATQ](https://doi.org/10.1016/j.jrp.2006.11.002) · [Amabile](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf) · [Kaufman](https://doi.org/10.1037/a0029751) · [Schindler et al.](https://doi.org/10.1371/journal.pone.0178899)

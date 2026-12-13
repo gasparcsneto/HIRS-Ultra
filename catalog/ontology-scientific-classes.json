@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.140.0",
+  "ontology_release": "0.141.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3503,6 +3503,17 @@
     "hirs140-elemento-anterior-citado-ao-ligar-duas-etapas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "obo-mf-0000040": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "hirs140-informacao-propria-enviada-e-confirmacao-separadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "obo-mf-0000058": {"revision": 1, "class": "relacao", "basis": "ficha_de_curadoria"}
+    "obo-mf-0000058": {"revision": 1, "class": "relacao", "basis": "ficha_de_curadoria"},
+    "hirs141-ajuste-inventivo-na-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-ameaca-prevista-em-ocasiao-finda": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-aspecto-inesperado-no-encontro-estetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-desanimo-apos-reves-cotidiano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-finalidade-de-estudo-de-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-finalidade-expressiva-de-rascunho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-prazer-em-atividade-delimitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-releitura-de-objeto-com-uso-distinto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-resposta-inicial-retida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-retorno-atencional-apos-pista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs141-tonalidade-afetiva-apos-pista-sutil": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

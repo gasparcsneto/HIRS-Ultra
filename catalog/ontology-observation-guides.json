@@ -1,6 +1,6 @@
 {
-  "version": "1.46.0",
-  "ontology_release": "0.140.0",
+  "version": "1.47.0",
+  "ontology_release": "0.141.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6955,6 +6955,72 @@
       "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
       "window": "Entre a emissão e o primeiro retorno disponível.",
       "limitation": "Confirmar recebimento não demonstra entendimento, intenção ou aceitação."
+    },
+    "hirs141-retorno-atencional-apos-pista": {
+      "method": "Relato situado da própria ação.",
+      "context": "Atividade cotidiana de baixo risco, como ler ou organizar material.",
+      "window": "Uma ocasião já ocorrida e a sua retomada, se relatada.",
+      "limitation": "Memória da interrupção e saliência da pista podem afetar o relato. A ocasião isolada não permite estimar disposição atencional."
+    },
+    "hirs141-resposta-inicial-retida": {
+      "method": "Relato situado da decisão e de seu desfecho.",
+      "context": "Decisão cotidiana já encerrada de baixo risco.",
+      "window": "Uma oportunidade desde sua percepção até a ação seguinte.",
+      "limitation": "A intenção inicial é autorrelatada. Restrições externas e omissão de oportunidade são explicações alternativas para a ação não realizada."
+    },
+    "hirs141-ameaca-prevista-em-ocasiao-finda": {
+      "method": "Autorrelato retrospectivo voluntário com marca do momento da informação.",
+      "context": "Situação cotidiana já encerrada, escolhida pela própria pessoa.",
+      "window": "Período de antecipação de uma ocasião, informado retrospectivamente.",
+      "limitation": "O desfecho conhecido pode alterar a memória da antecipação. O registro não estabelece risco objetivo, ansiedade clínica ou traço."
+    },
+    "hirs141-desanimo-apos-reves-cotidiano": {
+      "method": "Autorrelato episódico facultativo.",
+      "context": "Contrariedade cotidiana escolhida, com opção de omitir detalhes.",
+      "window": "Uma ocasião passada e o primeiro momento de mudança percebida.",
+      "limitation": "O episódio é selecionado pela pessoa. Duração inferida, estado clínico e propensão ao desânimo ficam indeterminados."
+    },
+    "hirs141-prazer-em-atividade-delimitada": {
+      "method": "Autorrelato situado com marcadores temporais voluntários.",
+      "context": "Atividade cotidiana escolhida e concluída.",
+      "window": "Um trecho de uma ocasião com limites relatados.",
+      "limitation": "Seleção e lembrança podem favorecer episódios salientados. Os marcos declarados não formam uma escala de afeto positivo."
+    },
+    "hirs141-tonalidade-afetiva-apos-pista-sutil": {
+      "method": "Descrição de experiência espontânea, sem nova exposição.",
+      "context": "Ocasião habitual já transcorrida, sem indução de estímulo.",
+      "window": "Uma ocorrência com relação temporal aproximada declarada.",
+      "limitation": "Intensidade física e contribuição do detalhe não foram medidas. A associação percebida não estabelece causa ou limiar perceptivo."
+    },
+    "hirs141-releitura-de-objeto-com-uso-distinto": {
+      "method": "Autorreflexão sobre problema fictício ou análise de artefato próprio.",
+      "context": "Cenário simples de criação com material e restrição declarados.",
+      "window": "Uma passagem entre duas interpretações da mesma situação.",
+      "limitation": "Uma interpretação diferente pode ser inadequada ou já conhecida. O registro não estima originalidade comparativa ou capacidade criativa."
+    },
+    "hirs141-aspecto-inesperado-no-encontro-estetico": {
+      "method": "Relato voluntário de apreciação estética, com o referente declarado.",
+      "context": "Obra, objeto cotidiano ou cena já apreciados, sem guardar o conteúdo original.",
+      "window": "Uma ocasião breve de apreciação.",
+      "limitation": "A relação entre expectativa e reação é declarada. Intensidade, valência e interesse sustentado exigem descrições próprias."
+    },
+    "hirs141-ajuste-inventivo-na-rotina": {
+      "method": "Relato de produção ou tentativa própria.",
+      "context": "Situação pessoal cotidiana, com possibilidade de preservar detalhes privados.",
+      "window": "Uma proposta com ocasião ou período escolhido.",
+      "limitation": "A categoria descreve o contexto informado. Êxito, inovação perante terceiros e qualidade da proposta continuam sem avaliação."
+    },
+    "hirs141-finalidade-de-estudo-de-proposta": {
+      "method": "Relato próprio ou descrição de artefato sem anexar conteúdo.",
+      "context": "Atividade de aprendizagem formal ou informal com objetivo de estudo explicitado.",
+      "window": "Um episódio de produção com fase de estudo informada.",
+      "limitation": "O relato pode incluir também finalidade artística ou cotidiana. A finalidade nomeada não serve para pontuar criatividade acadêmica."
+    },
+    "hirs141-finalidade-expressiva-de-rascunho": {
+      "method": "Descrição de uma escolha expressiva própria sem anexar a obra.",
+      "context": "Produção criativa autorrelatada, como escrita ou música de autoria própria.",
+      "window": "Uma versão identificada de uma produção.",
+      "limitation": "O meio por si só não estabelece a finalidade. Produção concluída e produção valorizada por terceiros são observações distintas."
     }
   }
 }
