@@ -1402,3 +1402,22 @@ de contato. A pessoa pode indicar comparações em aberto. Dois registros
 podem vir da mesma origem. Examinar independência e validade requer
 evidência própria.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-comparacoes-longitudinais-e-fontes.tsv)
+
+### Atlas 0.192.0. Execução observada e condições do delineamento
+
+Vinte e um indicadores candidatos descrevem intervalos de tarefa,
+interferência, atribuição de origem, planos, expressão afetiva,
+julgamento e seleção de alvos. O novo subdomínio de seleção de alvos
+distingue a amplitude e a largura nominal, ambas de delineamento,
+do tempo registrado, da dispersão de pontos finais e das seleções
+fora da região. A relação entre tempo e dificuldade é uma hipótese
+a examinar em condições e modalidades comparáveis.
+[Fitts, 1954](https://doi.org/10.1037/h0055392) · [MacKenzie, 1992, seções 2, 3.3 e 3.4](https://www.yorku.ca/mack/hci1992.html)
+
+Os campos de seleção de alvos descrevem um desenho candidato em
+coordenadas da interface. A instalação atual registra tempos de
+software nas tarefas existentes. Medições físicas exigem instrumentos
+e procedimento de calibração próprios. Dois novos roteiros voluntários
+guardam um plano e sua execução e descrevem informações usadas em
+uma estimativa fictícia. Ambos preservam o consentimento da coleta.
+[Folha de curadoria](../catalog/sources/hio-execucao-e-delineamento-de-tarefas.tsv)

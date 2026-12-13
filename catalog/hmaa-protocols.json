@@ -1,5 +1,5 @@
 {
-  "version": "1.105.0",
+  "version": "1.106.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -29170,6 +29170,96 @@
               "id": "qualificar",
               "prompt": "A informação veio de observação, lembrança, uma anotação ou uma cena fictícia?",
               "observable": "Procedência declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_acao_planejada_e_executada",
+      "title": "Cotejar uma ação planejada com a execução",
+      "instruction": "Escolha uma ação cotidiana leve e uma condição que permita realizá-la. Guarde o plano e volte para registrar a oportunidade e o que observou ou fez.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "gollwitzer-planejamento-contingente",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar em momentos separados uma ação condicional e o que ocorreu quando surgiu a oportunidade.",
+        "completion": "Concluir após guardar o plano e a condição de execução conhecida ou indicar que a oportunidade ainda ficou em aberto.",
+        "limitation": "A correspondência é localizada. A eficácia da formulação do plano exige comparação com outras condições.",
+        "consent": "Autorizo guardar o meu plano e a descrição voluntária da oportunidade e da ação no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs192-acao-planejada-e-execucao-registrada-na-ocasiao, revisão 1. Fonte gollwitzer-intencoes-implementacao-1999. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que condição você espera encontrar e que ação planeja se ela ocorrer?",
+              "observable": "Plano e condição futura"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A condição ocorreu conforme o plano, ocorreu de forma diferente ou ainda não foi possível conferir?",
+              "observable": "Oportunidade conhecida ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual ação foi registrada e de onde vem essa informação?",
+              "observable": "Execução e procedência declaradas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_frequencia_e_semelhanca_em_escolha",
+      "title": "Registrar frequência e semelhança numa estimativa",
+      "instruction": "Imagine dois grupos de peças fictícias com contagens conhecidas. Uma peça é descrita por uma característica simples, como cor ou formato. As informações dos grupos devem estar disponíveis antes da estimativa.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "heuristicas-julgamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar que informação a pessoa menciona ao estimar a origem de uma peça fictícia.",
+        "completion": "Concluir depois de registrar as informações da cena e a justificativa voluntária, com opção de deixar a estimativa em aberto.",
+        "limitation": "O contraste descreve uso aparente de informação sob o enunciado. Estratégias, compreensão e ordem podem explicar padrões semelhantes.",
+        "consent": "Autorizo guardar minha descrição fictícia e a justificativa que eu desejar registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida, revisão 1. Fonte tversky-kahneman-1974. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais são as contagens dos grupos e qual característica da peça é informada?",
+              "observable": "Frequência e pista da cena"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você considera uma das origens mais plausível ou prefere deixar a estimativa em aberto?",
+              "observable": "Estimativa ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da informação sustentou a sua escolha? Pode indicar que os dados são insuficientes.",
+              "observable": "Informação invocada e limite"
             }
           ]
         }

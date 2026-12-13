@@ -19740,6 +19740,84 @@
           "observable": "Procedência declarada"
         }
       ]
+    },
+    {
+      "id": "cotejar_acao_planejada_e_executada",
+      "title": "Cotejar uma ação planejada com a execução",
+      "instruction": "Escolha uma ação cotidiana leve e uma condição que permita realizá-la. Guarde o plano e volte para registrar a oportunidade e o que observou ou fez.",
+      "purpose": "Registrar em momentos separados uma ação condicional e o que ocorreu quando surgiu a oportunidade.",
+      "completion": "Concluir após guardar o plano e a condição de execução conhecida ou indicar que a oportunidade ainda ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-planejamento-contingente",
+      "method": "observacao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "limitation": "A correspondência é localizada. A eficácia da formulação do plano exige comparação com outras condições.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gollwitzer-resposta-planejada",
+        "version": 1
+      },
+      "consent": "Autorizo guardar o meu plano e a descrição voluntária da oportunidade e da ação no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que condição você espera encontrar e que ação planeja se ela ocorrer?",
+          "observable": "Plano e condição futura"
+        },
+        {
+          "prompt": "A condição ocorreu conforme o plano, ocorreu de forma diferente ou ainda não foi possível conferir?",
+          "observable": "Oportunidade conhecida ou lacuna"
+        },
+        {
+          "prompt": "Qual ação foi registrada e de onde vem essa informação?",
+          "observable": "Execução e procedência declaradas"
+        }
+      ]
+    },
+    {
+      "id": "registrar_frequencia_e_semelhanca_em_escolha",
+      "title": "Registrar frequência e semelhança numa estimativa",
+      "instruction": "Imagine dois grupos de peças fictícias com contagens conhecidas. Uma peça é descrita por uma característica simples, como cor ou formato. As informações dos grupos devem estar disponíveis antes da estimativa.",
+      "purpose": "Documentar que informação a pessoa menciona ao estimar a origem de uma peça fictícia.",
+      "completion": "Concluir depois de registrar as informações da cena e a justificativa voluntária, com opção de deixar a estimativa em aberto.",
+      "edition": "1.0.0",
+      "scope": "heuristicas-julgamento",
+      "method": "observacao",
+      "source": "tversky-kahneman-1974",
+      "limitation": "O contraste descreve uso aparente de informação sob o enunciado. Estratégias, compreensão e ordem podem explicar padrões semelhantes.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "hj-representatividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha descrição fictícia e a justificativa que eu desejar registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais são as contagens dos grupos e qual característica da peça é informada?",
+          "observable": "Frequência e pista da cena"
+        },
+        {
+          "prompt": "Você considera uma das origens mais plausível ou prefere deixar a estimativa em aberto?",
+          "observable": "Estimativa ou lacuna"
+        },
+        {
+          "prompt": "Que parte da informação sustentou a sua escolha? Pode indicar que os dados são insuficientes.",
+          "observable": "Informação invocada e limite"
+        }
+      ]
     }
   ]
 }

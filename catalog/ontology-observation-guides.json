@@ -1,6 +1,6 @@
 {
-  "version": "1.97.0",
-  "ontology_release": "0.191.0",
+  "version": "1.98.0",
+  "ontology_release": "0.192.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10795,6 +10795,132 @@
       "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
       "window": "Uma ocasião ou projeto com descrição separada de prioridade e ação.",
       "limitation": "Capacidade de contribuir, compromisso e identificação grupal têm condições diferentes. A origem de cada declaração deve acompanhar o registro. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-amplitude-planejada-em-coordenadas-do-desenho": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Uma tentativa com a geometria disponível antes da execução.",
+      "limitation": "Coordenadas CSS descrevem o estímulo configurado. Distância física e posição real exigem observação própria. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-extensao-de-regiao-valida-projetada-no-eixo": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Uma configuração antes de qualquer aproximação registrada.",
+      "limitation": "A largura nominal caracteriza a configuração. A largura efetiva estimada exige repetição e pressupostos adicionais. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-intervalo-de-software-da-selecao": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Uma tentativa com origem temporal e modalidade de entrada declaradas.",
+      "limitation": "A diferença registra o intervalo operacional. Isolar movimento e latência física exige outra calibração. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-dispersao-dos-pontos-finais-no-eixo-da-tarefa": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Uma série de tentativas comparáveis com coordenadas terminais disponíveis.",
+      "limitation": "A dispersão depende de repetição, precisão da entrada e conjunto incluído. A largura efetiva exige hipótese adicional sobre distribuição. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-acionamento-fora-dos-limites-com-denominador": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Uma condição com região estável e registro de acionamento ou estado de encerramento.",
+      "limitation": "A proporção descreve a configuração e as oportunidades respondidas. Mudanças de precisão exigem comparações planejadas. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-contraste-temporal-em-condicoes-geometricas-pareadas": {
+      "method": "Desenho candidato de seleção de alvo com geometria original e eventos de software documentados.",
+      "context": "Configuração geométrica, modalidade de entrada, oportunidade e limites do dispositivo explicitados.",
+      "window": "Múltiplas condições comparáveis, com configuração nominal e repetição registrada.",
+      "limitation": "Condições diferentes podem alterar estratégia e taxa de erro. O desenho candidato requer calibração e validação próprias. A recusa permanece com observação em aberto. Registros da tarefa podem compartilhar origem."
+    },
+    "hirs192-intervalo-planejado-e-registrado-entre-dois-sinais": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma tentativa com as marcas de dois estímulos e o mesmo relógio de referência.",
+      "limitation": "O intervalo de software descreve o agendamento. Verificar apresentação física e comparar dispositivos exige referência independente. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-latencia-da-segunda-resposta-com-e-sem-sobreposicao": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Condições pareadas, com relógio, ordem e modo de entrada constantes.",
+      "limitation": "O contraste informa o desempenho no desenho. Alternância voluntária, espera imposta e variação do dispositivo podem contribuir. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-item-obsoleto-escolhido-apos-substituicao": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma sequência com mudança definida antes da consulta e alternativas controladas.",
+      "limitation": "A escolha de item retirado pode refletir memória da série, ordem ou estratégia. O processo latente requer outras condições. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-resposta-compativel-com-pista-concorrente-em-conflito": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma série curta com chave divergente em condição registrada.",
+      "limitation": "Compatibilidade descreve uma resposta. O peso da interferência depende da comparação com condições equivalentes e ordem. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-janela-pausa-voluntaria-ou-espera-imposta": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma escolha com início da disponibilidade e condição de espera registrados.",
+      "limitation": "A escolha de esperar pode ter razões distintas. Um intervalo de software descreve a execução e depende da marcação escolhida. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-descricao-de-regra-concorrente-antes-da-resposta": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma resposta com relato anterior à chave ou devolutiva.",
+      "limitation": "A prevalência de uma regra no relato pode refletir compreensão ou recordação. Comparar condições exige preservar ordem e origem. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-origem-interna-reconsiderada-apos-pista-de-contexto": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Duas respostas ordenadas para o mesmo estímulo no desenho.",
+      "limitation": "A mudança pode refletir informação trazida pela pista ou aprendizagem de regra. Evidências sobre a origem real permanecem em outro campo. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma resposta anterior à devolutiva, por condição de apresentação ou imaginação.",
+      "limitation": "O detalhe informa a justificativa da escolha no desenho. A exatidão da origem depende da chave da tarefa. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma janela anterior ao sinal e outra posterior à possível ocorrência.",
+      "limitation": "O plano e a ocorrência podem ter a mesma fonte. Reconhecer a ocasião e executar a ação são eventos com registros próprios. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Antes e depois da ocasião, preservando o contexto e a origem temporal.",
+      "limitation": "A correspondência é localizada. A eficácia da formulação do plano exige comparação com outras condições. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-ocorrencia-de-ocasiao-sob-demanda-e-reconhecimento": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma breve situação planejada e a janela de demanda concorrente descrita.",
+      "limitation": "A presença da demanda e o reconhecimento são informações distintas, com data e procedência próprias. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-dois-afetos-agradaveis-com-criterios-situados": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Duas ocasiões delimitadas com liberdade de escolher termos próprios.",
+      "limitation": "Uma diferença de termos também pode refletir preferência linguística. Avaliar diferenciação requer observar padrões em várias situações. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-descricoes-desagradaveis-semelhantes-e-fatores-distintos": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Duas cenas com observação anterior a uma devolutiva de terminologia.",
+      "limitation": "A distinção depende dos exemplos e da linguagem escolhida. O relato fica circunscrito às cenas usadas. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-ordem-de-lembranca-e-estimativa-em-serie-ficticia": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma estimativa anterior à devolutiva para cada conjunto apresentado.",
+      "limitation": "Lembrança e estimativa também dependem de frequência objetiva e familiaridade. Uma comparação causal exige manipulação específica. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida": {
+      "method": "Comparação situada ou delineamento candidato de tarefa original, conforme o campo operacional.",
+      "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
+      "window": "Uma estimativa por contraste com informações de frequência e pistas disponíveis.",
+      "limitation": "O contraste descreve uso aparente de informação sob o enunciado. Estratégias, compreensão e ordem podem explicar padrões semelhantes. A recusa fica como observação em aberto. Registros podem compartilhar origem."
     }
   }
 }

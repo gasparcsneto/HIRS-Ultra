@@ -2943,6 +2943,35 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_task_design_keeps_parameters_separate_from_behavior_and_software_time(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-task-execution-and-design-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-execucao-e-delineamento-de-tarefas.tsv"
+        sources = review.load(catalog / "sources/hio-execucao-e-delineamento-de-tarefas-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, parents, links = current_graph(release)
+        self.assertEqual({key: after[key] for key in before}, before)
+        added = {key for key in after if key not in before}
+        self.assertEqual(len(added), 28)
+        self.assertEqual(sum(after[key]["kind"] == "indicador" for key in added), 21)
+        self.assertEqual(parents["fitts-selecao-de-alvos"], {"macro-37"})
+        curated = classes.overrides(sheet)
+        self.assertEqual(curated["fitts-amplitude-planejada"], (1, "parametro"))
+        self.assertEqual(curated["fitts-largura-nominal"], (1, "parametro"))
+        self.assertEqual(curated["fitts-tempo-de-selecao"], (1, "comportamento"))
+        self.assertEqual(curated["fitts-relacao-tempo-e-dificuldade"], (1, "relacao"))
+        for edge in batch["relations"]:
+            if edge["predicate"] != "operacionaliza":
+                continue
+            target, indicator = edge["to"]["id"], edge["from"]["id"]
+            prior = old_links.get(target, {})
+            self.assertEqual({key: links[target][key] for key in prior}, prior)
+            self.assertEqual(links[target][indicator], set(edge["source_ids"]))
+
     def test_longitudinal_observables_keep_original_links_and_source_boundaries(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-longitudinal-observation-sources-batch.json")

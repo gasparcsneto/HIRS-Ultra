@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.191.0",
+  "ontology_release": "0.192.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4406,6 +4406,34 @@
     "hirs191-reciprocidade-narrada-com-duas-acoes-identificadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs191-recuperacao-com-intervalos-e-dose-anotados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs191-recurso-indicado-e-alteracao-na-producao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs191-sentido-revisto-com-fonte-nova-nomeada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs191-sentido-revisto-com-fonte-nova-nomeada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "fitts-amplitude-planejada": {"revision": 1, "class": "parametro", "basis": "ficha_de_curadoria"},
+    "fitts-dispersao-de-terminacao": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "fitts-erro-de-selecao": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "fitts-largura-nominal": {"revision": 1, "class": "parametro", "basis": "ficha_de_curadoria"},
+    "fitts-relacao-tempo-e-dificuldade": {"revision": 1, "class": "relacao", "basis": "ficha_de_curadoria"},
+    "fitts-selecao-de-alvos": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "fitts-tempo-de-selecao": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-acionamento-fora-dos-limites-com-denominador": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-amplitude-planejada-em-coordenadas-do-desenho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-contraste-temporal-em-condicoes-geometricas-pareadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-descricao-de-regra-concorrente-antes-da-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-descricoes-desagradaveis-semelhantes-e-fatores-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-dispersao-dos-pontos-finais-no-eixo-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-dois-afetos-agradaveis-com-criterios-situados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-extensao-de-regiao-valida-projetada-no-eixo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-intervalo-de-software-da-selecao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-intervalo-planejado-e-registrado-entre-dois-sinais": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-item-obsoleto-escolhido-apos-substituicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-janela-pausa-voluntaria-ou-espera-imposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-latencia-da-segunda-resposta-com-e-sem-sobreposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-ocorrencia-de-ocasiao-sob-demanda-e-reconhecimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-ordem-de-lembranca-e-estimativa-em-serie-ficticia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-origem-interna-reconsiderada-apos-pista-de-contexto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-resposta-compativel-com-pista-concorrente-em-conflito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

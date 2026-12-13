@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.191.0",
+  "release": "0.192.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -54470,6 +54470,363 @@
         "leach-identificacao-2008"
       ],
       "operationalization": "Usar grupo fictício ou contexto voluntário anonimizado. Registrar como a pessoa descreve prioridade e qual ação seleciona como evidência parcial."
+    },
+    {
+      "id": "fitts-selecao-de-alvos",
+      "kind": "subdominio",
+      "label": "Seleção de alvos e compromisso entre velocidade e precisão",
+      "definition": "Área experimental que relaciona características geométricas da tarefa e medidas de execução na seleção de alvos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "id": "fitts-amplitude-planejada",
+      "kind": "construto",
+      "label": "Amplitude nominal entre início e alvo",
+      "definition": "Distância planejada do ponto de partida até o centro do alvo ao longo do eixo especificado para uma tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "id": "fitts-largura-nominal",
+      "kind": "construto",
+      "label": "Largura nominal do alvo de seleção",
+      "definition": "Extensão geométrica planejada da região válida ao longo do eixo de aproximação definido pelo desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "id": "fitts-tempo-de-selecao",
+      "kind": "construto",
+      "label": "Intervalo registrado durante a seleção de alvo",
+      "definition": "Duração entre eventos operacionais de início e término da tentativa, com registro do método de entrada e da origem do relógio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "id": "fitts-dispersao-de-terminacao",
+      "kind": "construto",
+      "label": "Dispersão dos pontos finais por condição de seleção",
+      "definition": "Variação observada das coordenadas finais no eixo de aproximação em tentativas da mesma configuração e modalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "id": "fitts-erro-de-selecao",
+      "kind": "construto",
+      "label": "Seleção efetiva fora da região válida",
+      "definition": "Seleção registrada cuja coordenada final está fora dos limites do alvo administrado naquela tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "id": "fitts-relacao-tempo-e-dificuldade",
+      "kind": "construto",
+      "label": "Relação entre intervalo de seleção e dificuldade geométrica",
+      "definition": "Relação a investigar entre o tempo registrado e um índice de dificuldade calculado da amplitude e largura, sob condições de entrada especificadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "id": "hirs192-amplitude-planejada-em-coordenadas-do-desenho",
+      "kind": "indicador",
+      "label": "Amplitude planejada em coordenadas da interface",
+      "definition": "Distância registrada entre centro de partida e centro de alvo em unidades da interface antes da tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ],
+      "operationalization": "Guardar os dois centros e o eixo, registrar a unidade declarada e calcular a distância nominal. Preservar zoom e transformação da tela se conhecidos."
+    },
+    {
+      "id": "hirs192-extensao-de-regiao-valida-projetada-no-eixo",
+      "kind": "indicador",
+      "label": "Extensão da região válida projetada no eixo de aproximação",
+      "definition": "Largura nominal da área considerada alvo na direção de aproximação que o desenho estabeleceu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ],
+      "operationalization": "Registrar limites da região de aceitação, orientação, projeção ao longo do eixo e transformações de tela aplicadas. Separar largura nominal e dispersão dos pontos finais."
+    },
+    {
+      "id": "hirs192-intervalo-de-software-da-selecao",
+      "kind": "indicador",
+      "label": "Intervalo de software entre início definido e seleção",
+      "definition": "Diferença entre a marca de início conforme o desenho e a marca de ativação do alvo no mesmo relógio observado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ],
+      "operationalization": "Definir e conservar evento inicial, evento de seleção, modo de entrada, incremento do relógio e interrupções. Distinguir toque, teclado e apontador."
+    },
+    {
+      "id": "hirs192-dispersao-dos-pontos-finais-no-eixo-da-tarefa",
+      "kind": "indicador",
+      "label": "Dispersão dos pontos finais projetados no eixo",
+      "definition": "Desvio-padrão das coordenadas finais projetadas em repetições com mesma geometria e método de entrada, com denominador explícito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ],
+      "operationalization": "Conservar posições de todos os acionamentos válidos para registro, inclusive fora do alvo. Calcular dispersão por configuração e guardar ausências e tamanho do conjunto."
+    },
+    {
+      "id": "hirs192-acionamento-fora-dos-limites-com-denominador",
+      "kind": "indicador",
+      "label": "Acionamentos fora dos limites da região válida",
+      "definition": "Contagem de coordenadas fora do alvo em tentativas com acionamento, separada de ausência de seleção e abandono.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ],
+      "operationalization": "Aplicar a região de aceitação documentada antes da tentativa e guardar a contagem de acionamentos fora, dentro e sem seleção separadamente."
+    },
+    {
+      "id": "hirs192-contraste-temporal-em-condicoes-geometricas-pareadas",
+      "kind": "indicador",
+      "label": "Contraste temporal em condições geométricas pareadas",
+      "definition": "Diferença de duração registrada entre níveis especificados de geometria, conservando desacertos, omissões e modo de entrada em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ],
+      "operationalization": "Contrabalancear alvos com amplitudes e larguras variadas. Documentar índice escolhido, ordem, modo de entrada, tempo por condição e suas incertezas antes de formular inferência."
+    },
+    {
+      "id": "hirs192-intervalo-planejado-e-registrado-entre-dois-sinais",
+      "kind": "indicador",
+      "label": "Intervalo planejado e registrado entre sinais de duas tarefas",
+      "definition": "Diferença entre os dois instantes de apresentação registrados e os intervalos estipulados no desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ],
+      "operationalization": "Em tarefa original candidata, registrar os dois eventos de apresentação pelo mesmo relógio de software, a ordem, o intervalo nominal e as tentativas em que a apresentação não foi verificável."
+    },
+    {
+      "id": "hirs192-latencia-da-segunda-resposta-com-e-sem-sobreposicao",
+      "kind": "indicador",
+      "label": "Latência da segunda resposta com e sem sobreposição",
+      "definition": "Comparação do intervalo de software da segunda tarefa entre sequências com intervalo curto e sequências de referência com intervalo longo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ],
+      "operationalization": "Usar a mesma segunda demanda e contrabalancear ordem, estímulos e resposta. Registrar latências válidas, omissões, erros e número de tentativas em cada condição."
+    },
+    {
+      "id": "hirs192-item-obsoleto-escolhido-apos-substituicao",
+      "kind": "indicador",
+      "label": "Escolhas de itens substituídos depois de uma atualização",
+      "definition": "Respostas que selecionam item anteriormente ativo depois de sua substituição, distinguindo item atual e alternativa alheia à sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Em tarefa candidata original, registrar estado atual, itens retirados e alternativas. Guardar a escolha e a omissão depois de cada atualização."
+    },
+    {
+      "id": "hirs192-resposta-compativel-com-pista-concorrente-em-conflito",
+      "kind": "indicador",
+      "label": "Resposta compatível com a pista concorrente em condição de conflito",
+      "definition": "Respostas compatíveis com pista concorrente em oportunidades em que a pista alvo requer outra resposta na mesma condição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Fixar as chaves previamente e contar compatibilidade com alvo, com concorrente e ausência de resposta. Guardar testes de congruência e oportunidade por condição."
+    },
+    {
+      "id": "hirs192-janela-pausa-voluntaria-ou-espera-imposta",
+      "kind": "indicador",
+      "label": "Pausa escolhida em janela com possibilidade de ação imediata",
+      "definition": "Tempo declarado ou registrado entre opção disponível e escolha voluntária de esperar, separado de espera imposta pelo desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Usar episódio neutro ou vinheta. Identificar quando a opção ficou disponível e marcar se a pausa foi voluntária, imposta ou de origem desconhecida."
+    },
+    {
+      "id": "hirs192-descricao-de-regra-concorrente-antes-da-resposta",
+      "kind": "indicador",
+      "label": "Regra concorrente descrita antes da resposta",
+      "definition": "Regra lembrada espontaneamente antes da escolha, distinguida da regra prevista pelo enunciado atual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ],
+      "operationalization": "Em exercício original opcional, guardar enunciado atual e relato breve da regra lembrada antes do feedback. Identificar se houve conflito e a ação descrita."
+    },
+    {
+      "id": "hirs192-origem-interna-reconsiderada-apos-pista-de-contexto",
+      "kind": "indicador",
+      "label": "Revisão de origem interna após apresentação de pista contextual",
+      "definition": "Revisão ou manutenção declarada da origem escolhida entre duas formas de gerar mentalmente um conteúdo, após pista controlada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Conservar a primeira escolha e sua confiança quando disponíveis. Oferecer uma pista de contexto original e registrar a segunda escolha separadamente, admitindo abstenção."
+    },
+    {
+      "id": "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado",
+      "kind": "indicador",
+      "label": "Detalhe invocado ao distinguir origem percebida ou imaginada",
+      "definition": "Tipo de detalhe que a pessoa declara ter usado para distinguir um conteúdo visto de um conteúdo que imaginou em tarefa controlada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Usar estímulos próprios e instruções conhecidas por condição. Registrar escolha de origem e a categoria de detalhe quando declarada, sem registrar texto pessoal."
+    },
+    {
+      "id": "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado",
+      "kind": "indicador",
+      "label": "Ocasião planejada e ocorrência documentada em outro registro",
+      "definition": "Comparação entre o sinal definido num plano voluntário e a ocasião registrada posteriormente, com procedência explícita de ambos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Conservar a descrição prospectiva da situação, sua data de registro e a descrição posterior de ocorrência quando disponível. Marcar se o vínculo entre as duas foi declarado ou conferido."
+    },
+    {
+      "id": "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao",
+      "kind": "indicador",
+      "label": "Ação condicional planejada e execução registrada quando a ocasião aparece",
+      "definition": "Descrição anterior da ação pretendida e registro posterior da ação feita, adiada ou deixada em aberto na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Guardar plano, oportunidade e ação em registros distintos. Conservar alterações da condição e casos em que a ocasião não pôde ser conferida."
+    },
+    {
+      "id": "hirs192-ocorrencia-de-ocasiao-sob-demanda-e-reconhecimento",
+      "kind": "indicador",
+      "label": "Ocasião sob demanda concorrente e momento de reconhecimento",
+      "definition": "Descrição da presença de sinal e de quando foi reconhecido enquanto outra demanda estava ativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Registrar a tarefa concorrente e a oportunidade prevista. Conservar marcas locais do reconhecimento declarado sem exigir desempenho padronizado."
+    },
+    {
+      "id": "hirs192-dois-afetos-agradaveis-com-criterios-situados",
+      "kind": "indicador",
+      "label": "Duas descrições agradáveis e as condições que as distinguem",
+      "definition": "Distinção entre dois relatos subjetivos agradáveis com condição e momento em que cada um foi descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ],
+      "operationalization": "Em cenas fictícias ou observações leves, guardar as palavras escolhidas e o detalhe que a pessoa indica para distingui-las. Permitir mesma descrição ou falta de informação."
+    },
+    {
+      "id": "hirs192-descricoes-desagradaveis-semelhantes-e-fatores-distintos",
+      "kind": "indicador",
+      "label": "Descrições desagradáveis semelhantes com fatores situados diferentes",
+      "definition": "Condições distintas indicadas pela pessoa mesmo quando usa termos semelhantes para experiências fictícias de baixa intensidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ],
+      "operationalization": "Usar dois episódios fictícios leves e anotar o que se mantém e o que difere na avaliação. Preservar a descrição antes de oferecer qualquer rótulo adicional."
+    },
+    {
+      "id": "hirs192-ordem-de-lembranca-e-estimativa-em-serie-ficticia",
+      "kind": "indicador",
+      "label": "Ordem de recordação declarada e estimativa em séries fictícias",
+      "definition": "Ordem em que exemplos são mencionados antes de estimar a frequência para séries de eventos originais de composição conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ],
+      "operationalization": "Definir séries simples com frequências declaradas apenas depois da estimativa. Registrar sequência mencionada e estimativa, sem inferir causalidade entre ambas."
+    },
+    {
+      "id": "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
+      "kind": "indicador",
+      "label": "Estimativa com semelhança e frequência de base controladas",
+      "definition": "Estimativa em cenas com pistas de semelhança e frequências distintas, cujas condições foram fixadas antes da resposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ],
+      "operationalization": "Apresentar grupos de figuras originais com frequências informadas e pistas controladas. Registrar resposta, menção à base e menção à semelhança em campos distintos."
     }
   ],
   "relations": [
@@ -120632,6 +120989,398 @@
       "source_ids": [
         "leach-identificacao-2008"
       ]
+    },
+    {
+      "from": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-amplitude-planejada",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-largura-nominal",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-tempo-de-selecao",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-dispersao-de-terminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-erro-de-selecao",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "fitts-relacao-tempo-e-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-selecao-de-alvos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-amplitude-planejada-em-coordenadas-do-desenho",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-amplitude-planejada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-extensao-de-regiao-valida-projetada-no-eixo",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-largura-nominal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fitts-amplitude-movimento-1954"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-intervalo-de-software-da-selecao",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-tempo-de-selecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-dispersao-dos-pontos-finais-no-eixo-da-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-dispersao-de-terminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-acionamento-fora-dos-limites-com-denominador",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-erro-de-selecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-contraste-temporal-em-condicoes-geometricas-pareadas",
+        "version": 1
+      },
+      "to": {
+        "id": "fitts-relacao-tempo-e-dificuldade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackenzie-fitts-interacao-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-intervalo-planejado-e-registrado-entre-dois-sinais",
+        "version": 1
+      },
+      "to": {
+        "id": "pt-dual-intervalo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-latencia-da-segunda-resposta-com-e-sem-sobreposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "pt-dual-custo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pashler-interferencia-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-item-obsoleto-escolhido-apos-substituicao",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-resposta-compativel-com-pista-concorrente-em-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-inibicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-janela-pausa-voluntaria-ou-espera-imposta",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-adiamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-descricao-de-regra-concorrente-antes-da-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "diamond-interferencia-interna",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "diamond-executivas-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-origem-interna-reconsiderada-apos-pista-de-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-interna",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-monitoramento-realidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-ocasiao-antecipada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-resposta-planejada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-ocorrencia-de-ocasiao-sob-demanda-e-reconhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-atender-ocasiao-sob-concorrencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-dois-afetos-agradaveis-com-criterios-situados",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-positiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-descricoes-desagradaveis-semelhantes-e-fatores-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-negativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-ordem-de-lembranca-e-estimativa-em-serie-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "hj-disponibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
+        "version": 1
+      },
+      "to": {
+        "id": "hj-representatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "tversky-kahneman-1974"
+      ]
     }
   ],
   "sources": [
@@ -121827,6 +122576,18 @@
       "id": "mia-yassuda-et-al-2005",
       "citation": "Yassuda, Lasca e Neri (2005). Meta-memória e auto-eficácia: um estudo de validação de instrumentos de pesquisa sobre memória e envelhecimento.",
       "locator": "https://doi.org/10.1590/S0102-79722005000100011",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "fitts-amplitude-movimento-1954",
+      "citation": "Fitts PM (1954). The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology 47(6), 381–391. DOI 10.1037/h0055392.",
+      "locator": "https://doi.org/10.1037/h0055392",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "mackenzie-fitts-interacao-1992",
+      "citation": "MacKenzie IS (1992). Fitts' Law as a Research and Design Tool in Human-Computer Interaction. Human–Computer Interaction 7(1), 91–139. Seções 2, 3.3 e 3.4. DOI 10.1207/s15327051hci0701_3.",
+      "locator": "https://www.yorku.ca/mack/hci1992.html",
       "accessed_on": "2026-12-13"
     }
   ]
