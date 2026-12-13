@@ -7377,6 +7377,123 @@
           "observable": "Duração de referência ou ausência"
         }
       ]
+    },
+    {
+      "id": "registrar_contribuicao_de_coordenacao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar uma contribuição de coordenação",
+      "scope": "ab5c-i",
+      "indicator": {
+        "id": "hirs34-coordenacao-ato-declarado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-i-lideranca",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "method": "reflexao",
+      "instruction": "Escolha uma decisão coletiva cotidiana em que participou. Registre somente sua contribuição, sem identificar as outras pessoas.",
+      "purpose": "Situar uma ação própria de coordenação em relação à decisão ou ação coletiva descrita.",
+      "completion": "Guardar a situação, sua ação ou a ausência dela e a etapa da decisão em que ocorreu.",
+      "limitation": "Participar, organizar uma etapa e ocupar um cargo são descrições diferentes. O relato trata de uma situação e não permite avaliar a efetividade de liderança.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma contribuição de coordenação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação ou decisão coletiva estava em andamento? Resuma a situação em termos gerais.",
+          "observable": "Situação e ação coletiva"
+        },
+        {
+          "prompt": "Você organizou alguma parte da ação? Descreva o que fez e quando, ou indique que apenas participou ou que não lembra.",
+          "observable": "Ato próprio e etapa, ausência ou incerteza"
+        },
+        {
+          "prompt": "Que parte da descrição conseguiu observar diretamente e que parte é uma interpretação posterior?",
+          "observable": "Procedência e limite da descrição"
+        }
+      ]
+    },
+    {
+      "id": "comparar_passos_com_objetivo_e_regras_fixos",
+      "edition": "1.0.0",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar passos com objetivo e regras fixos",
+      "scope": "ab5c-iii",
+      "indicator": {
+        "id": "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-eficiencia",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "method": "reflexao",
+      "instruction": "Crie uma situação fictícia e descreva dois percursos para o mesmo resultado. Planeje os critérios antes de contar os passos.",
+      "purpose": "Registrar o número de passos para concluir o mesmo objetivo com requisitos e critérios comuns.",
+      "completion": "Guardar objetivo, critérios, conclusão dos dois percursos e contagens comparáveis ou o motivo da abstenção.",
+      "limitation": "Uma contagem depende da definição de passo. Recursos, duração e qualidade permanecem separados. O contraste não estima eficiência pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar passos com objetivo e regras fixos». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o resultado comum? Defina o que conta como passo e quais requisitos e padrões de qualidade serão iguais.",
+          "observable": "Objetivo, critérios e unidade de contagem"
+        },
+        {
+          "prompt": "Simule os dois percursos. Ambos concluíram o objetivo sob os critérios definidos? Se sim, quantos passos cada um usou?",
+          "observable": "Conclusão e contagem por percurso"
+        },
+        {
+          "prompt": "Algum percurso alterou um requisito ou usou recursos diferentes? Registre esses recursos à parte e deixe o contraste em aberto se os critérios divergirem.",
+          "observable": "Recursos, condição de comparação ou abstenção"
+        }
+      ]
+    },
+    {
+      "id": "registrar_arranjo_apos_dois_usos",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um arranjo após dois usos",
+      "scope": "ab5c-iii",
+      "indicator": {
+        "id": "hirs97-manutencao-de-arranjo-depois-do-uso",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-ordem",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "method": "reflexao",
+      "instruction": "Imagine duas ocasiões com o mesmo arranjo inicial de objetos e a mesma finalidade de uso. Anote como o arranjo fica ao final de cada ocasião.",
+      "purpose": "Diferenciar manter, recompor ou reorganizar um arranjo depois de dois usos descritos.",
+      "completion": "Guardar o arranjo comum, os dois resultados ao final do uso e as limitações da comparação.",
+      "limitation": "Uma cena fictícia descreve a operação imaginada. Ela não identifica preferência por ordem nem estima uma disposição geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um arranjo após dois usos». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o arranjo inicial e para que ele serve nas duas ocasiões?",
+          "observable": "Arranjo inicial e finalidade comum"
+        },
+        {
+          "prompt": "Como os objetos ficaram ao fim de cada uso? Descreva se o arranjo foi mantido, recomposto, reorganizado ou ficou indefinido.",
+          "observable": "Condição final em cada ocasião"
+        },
+        {
+          "prompt": "Houve alguma diferença que inviabilize comparar os usos? Indique a diferença, ausência de informação ou recusa.",
+          "observable": "Limite de comparabilidade"
+        }
+      ]
     }
   ]
 }

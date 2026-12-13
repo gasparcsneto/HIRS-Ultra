@@ -1000,3 +1000,17 @@ comparação quando faltarem referências. Os roteiros de fala
 trabalham com a descrição voluntária da própria experiência.
 A origem das medidas disponíveis permanece separada do relato.
 [Curadoria OBO](revisao-ontologia.md#experiência-afetiva-e-funcionamento-mental-no-obo)
+
+### Registros situados de coordenação, percurso e arranjo
+
+O catálogo 1.34.0 liga três indicadores candidatos do AB5C a roteiros
+originais do Standard e do Advanced. A pessoa pode descrever uma ação
+própria de coordenação, comparar passos sob um objetivo e critérios
+fixos, ou registrar como um arranjo comum ficou após dois usos. Os dois
+últimos roteiros usam situações fictícias. O contraste fica em aberto
+quando os percursos não cumprem os mesmos requisitos ou quando os usos
+são incomparáveis.
+
+A fonte identifica as facetas candidatas. A coleta é descritiva, com
+consentimento separado por roteiro. As escalas preliminares do IPIP
+permanecem em curadoria. [Referência do AB5C](https://ipip.ori.org/newAB5CTable.htm)

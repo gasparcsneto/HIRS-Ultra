@@ -1,5 +1,5 @@
 {
-  "version": "1.33.0",
+  "version": "1.34.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -14228,6 +14228,141 @@
               "id": "qualificar",
               "prompt": "Há duração documentada para esse período? Indique o método, ou registre que essa informação não está disponível.",
               "observable": "Duração de referência ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_contribuicao_de_coordenacao",
+      "title": "Registrar uma contribuição de coordenação",
+      "instruction": "Escolha uma decisão coletiva cotidiana em que participou. Registre somente sua contribuição, sem identificar as outras pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma ação própria de coordenação em relação à decisão ou ação coletiva descrita.",
+        "completion": "Guardar a situação, sua ação ou a ausência dela e a etapa da decisão em que ocorreu.",
+        "limitation": "Participar, organizar uma etapa e ocupar um cargo são descrições diferentes. O relato trata de uma situação e não permite avaliar a efetividade de liderança.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma contribuição de coordenação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs34-coordenacao-ato-declarado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs34-coordenacao-ato-declarado, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual ação ou decisão coletiva estava em andamento? Resuma a situação em termos gerais.",
+              "observable": "Situação e ação coletiva"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você organizou alguma parte da ação? Descreva o que fez e quando, ou indique que apenas participou ou que não lembra.",
+              "observable": "Ato próprio e etapa, ausência ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da descrição conseguiu observar diretamente e que parte é uma interpretação posterior?",
+              "observable": "Procedência e limite da descrição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_passos_com_objetivo_e_regras_fixos",
+      "title": "Comparar passos com objetivo e regras fixos",
+      "instruction": "Crie uma situação fictícia e descreva dois percursos para o mesmo resultado. Planeje os critérios antes de contar os passos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o número de passos para concluir o mesmo objetivo com requisitos e critérios comuns.",
+        "completion": "Guardar objetivo, critérios, conclusão dos dois percursos e contagens comparáveis ou o motivo da abstenção.",
+        "limitation": "Uma contagem depende da definição de passo. Recursos, duração e qualidade permanecem separados. O contraste não estima eficiência pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar passos com objetivo e regras fixos». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs97-passos-para-objetivo-concluido-sob-regra-comum, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o resultado comum? Defina o que conta como passo e quais requisitos e padrões de qualidade serão iguais.",
+              "observable": "Objetivo, critérios e unidade de contagem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Simule os dois percursos. Ambos concluíram o objetivo sob os critérios definidos? Se sim, quantos passos cada um usou?",
+              "observable": "Conclusão e contagem por percurso"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Algum percurso alterou um requisito ou usou recursos diferentes? Registre esses recursos à parte e deixe o contraste em aberto se os critérios divergirem.",
+              "observable": "Recursos, condição de comparação ou abstenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_arranjo_apos_dois_usos",
+      "title": "Registrar um arranjo após dois usos",
+      "instruction": "Imagine duas ocasiões com o mesmo arranjo inicial de objetos e a mesma finalidade de uso. Anote como o arranjo fica ao final de cada ocasião.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Diferenciar manter, recompor ou reorganizar um arranjo depois de dois usos descritos.",
+        "completion": "Guardar o arranjo comum, os dois resultados ao final do uso e as limitações da comparação.",
+        "limitation": "Uma cena fictícia descreve a operação imaginada. Ela não identifica preferência por ordem nem estima uma disposição geral.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um arranjo após dois usos». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs97-manutencao-de-arranjo-depois-do-uso",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs97-manutencao-de-arranjo-depois-do-uso, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o arranjo inicial e para que ele serve nas duas ocasiões?",
+              "observable": "Arranjo inicial e finalidade comum"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como os objetos ficaram ao fim de cada uso? Descreva se o arranjo foi mantido, recomposto, reorganizado ou ficou indefinido.",
+              "observable": "Condição final em cada ocasião"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve alguma diferença que inviabilize comparar os usos? Indique a diferença, ausência de informação ou recusa.",
+              "observable": "Limite de comparabilidade"
             }
           ]
         }
