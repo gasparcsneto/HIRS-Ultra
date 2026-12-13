@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 266)
+        self.assertEqual(len(catalog["plans"]), 268)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -55,6 +55,11 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(manifest["plans"]["eros-pt-pt-2023"]["language"], "pt-PT")
         self.assertEqual(records["maia2-en-2018"]["canonical_id"], "inst-maia")
         self.assertEqual(manifest["plans"]["maia2-en-2018"]["rights"], "confirmado")
+        self.assertEqual(records["csip-ptbr-2023"]["parent"], "csip-en-2018")
+        self.assertEqual(records["csip-en-2018"]["canonical_id"], records["ota-16856"]["canonical_id"])
+        self.assertEqual(records["csip-ptbr-2023"]["canonical_id"], "inst-ota-16856")
+        self.assertEqual(manifest["plans"]["csip-ptbr-2023"]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"]["csip-ptbr-2023"]["rights"], "pendente")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])
         self.assertEqual(records["ota-3094"]["canonical_id"], "inst-delta-9")

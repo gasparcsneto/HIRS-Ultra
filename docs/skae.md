@@ -250,3 +250,19 @@ de ajuste. A edição brasileira, a equivalência digital, a pontuação e
 o enquadramento da finalidade ainda exigem revisão. A consulta ao portal
 institucional retornou HTTP 403. A aplicação segue bloqueada.
 [Artigo primário e resultados confirmatórios](https://doi.org/10.1371/journal.pone.0208034)
+
+## CSIP, edição original e adaptação brasileira
+
+A identidade canônica existente preserva a versão alemã do Open Test
+Archive. Foram incorporadas a edição original e a adaptação brasileira
+do CSIP. O manuscrito original descreve um ajuste próximo ao modelo
+circunplexo, com discrepâncias em algumas correspondências com outras
+medidas. Os autores da adaptação brasileira relatam estrutura
+circunplexa em duas amostras adultas e estabilidade em oito meses.
+A licença CC BY-NC 4.0 consta no registro do artigo brasileiro. A
+incorporação da edição ao software, a pontuação, a equivalência digital
+e o enquadramento profissional permanecem em revisão. Os dossiês
+preservam a identidade independente do IIP-C e mantêm a aplicação
+bloqueada.
+[Estudo original](https://doi.org/10.1037/pas0000505) ·
+[Estudo brasileiro](https://doi.org/10.1027/2698-1866/a000050)

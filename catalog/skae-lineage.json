@@ -1,5 +1,5 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -207,7 +207,7 @@
     },
     "inst-ota-16856": {
       "label": "Circumplex Scales of Interpersonal Problems",
-      "source": "https://doi.org/10.23668/psycharchives.16856"
+      "source": "https://doi.org/10.1037/pas0000505"
     },
     "inst-ota-22406": {
       "label": "Psychotic Symptom Rating Scales",
@@ -2396,6 +2396,19 @@
       "relation": "edicao",
       "source": "https://doi.org/10.1371/journal.pone.0208034",
       "note": "Os autores identificam a revisão de 37 itens de 2018. A edição, as condições de aplicação e a declaração institucional são rastreadas independentemente."
+    },
+    "csip-en-2018": {
+      "canonical_id": "inst-ota-16856",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "note": "Estudo original identifica um instrumento de 64 itens em oito setores. O CSIP mantém identidade distinta do IIP-C."
+    },
+    "csip-ptbr-2023": {
+      "canonical_id": "inst-ota-16856",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "parent": "csip-en-2018",
+      "note": "O estudo primário identifica a versão brasileira e distingue suas amostras e evidências da edição original."
     }
   }
 }

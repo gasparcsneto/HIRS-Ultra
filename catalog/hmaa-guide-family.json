@@ -13305,6 +13305,162 @@
           "observable": "Retorno ou ausência"
         }
       ]
+    },
+    {
+      "id": "comparar_coordenacao_combinada_e_atuacao",
+      "title": "Conferir como uma decisão de grupo foi coordenada",
+      "instruction": "Considere uma tarefa comum que já terminou. Se houver anotações próprias do acordo de papéis, consulte-as. Guarde só as funções gerais e indique a origem de cada informação.",
+      "purpose": "Separar o papel acordado, a mudança observada e o procedimento que levou à decisão.",
+      "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+      "edition": "1.0.0",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "method": "observacao",
+      "source": "boudreaux-et-al-csip-2018",
+      "limitation": "Coordenar, ocupar um papel delegado e controlar em excesso são interpretações diferentes. Um episódio não permite pontuar o setor interpessoal.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "csip-pa",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Conferir como uma decisão de grupo foi coordenada» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que papel de coordenação havia sido combinado, se havia?",
+          "observable": "Acordo e procedência"
+        },
+        {
+          "prompt": "Quem fez a proposta e como a escolha foi realizada? Use papéis sem nomes.",
+          "observable": "Proposta e escolha observadas"
+        },
+        {
+          "prompt": "Há diferença documentada entre o acordo e o que ocorreu? Pode indicar que não sabe.",
+          "observable": "Diferença e informação disponível"
+        }
+      ]
+    },
+    {
+      "id": "situar_oportunidade_de_iniciar_uma_troca",
+      "title": "Descrever uma oportunidade de iniciar conversa",
+      "instruction": "Use uma ocasião comum já terminada ou imagine uma. Descreva se havia espaço para iniciar uma troca e o que aconteceu. Pode escolher uma cena sem incômodo.",
+      "purpose": "Distinguir oportunidade de iniciar, decisão relatada e condição disponível.",
+      "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+      "edition": "1.0.0",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "method": "reflexao",
+      "source": "boudreaux-et-al-csip-2018",
+      "limitation": "A ausência de iniciativa isolada não demonstra inibição persistente.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "csip-fg",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma oportunidade de iniciar conversa» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que oportunidade de iniciar apareceu, se apareceu? A cena é lembrada ou inventada?",
+          "observable": "Oportunidade e procedência"
+        },
+        {
+          "prompt": "Nessa ocasião a pessoa iniciou, esperou ou preferiu não participar?",
+          "observable": "Ação ou escolha descrita"
+        },
+        {
+          "prompt": "Que condição pode ter contribuído para essa escolha? Alguma informação faltou?",
+          "observable": "Contexto e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "descrever_pedido_limite_e_resposta_em_cena_neutra",
+      "title": "Descrever um pedido e a resposta a um limite",
+      "instruction": "Imagine que alguém pediu emprestado um material que você pretende usar no mesmo horário. Considere a forma como a situação foi apresentada, sem precisar contar conflitos reais.",
+      "purpose": "Registrar o pedido, o limite percebido e a resposta imaginada como partes distintas da cena.",
+      "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+      "edition": "1.0.0",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "method": "reflexao",
+      "source": "boudreaux-et-al-csip-2018",
+      "limitation": "Aceitar um pedido pode ser voluntário e adequado. O registro não demonstra exploração por outra pessoa.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs154-pedido-e-limite-declarado-em-escolha",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "csip-jk",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever um pedido e a resposta a um limite» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o pedido e que limite a cena apresenta?",
+          "observable": "Pedido e limite informado"
+        },
+        {
+          "prompt": "Que resposta escolheria nessa cena?",
+          "observable": "Aceitação, recusa ou ajuste"
+        },
+        {
+          "prompt": "Que informação poderia levar a uma resposta diferente?",
+          "observable": "Condição de revisão"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_intervencao_e_limite_em_dialogo_ficticio",
+      "title": "Descrever uma intervenção após um limite expresso",
+      "instruction": "Numa conversa fictícia, uma pessoa comenta o plano de outra. A segunda pede tempo para continuar sozinha. Depois há pausa e o assunto muda. Use a cena para distinguir o que foi dito do que seria interpretação.",
+      "purpose": "Guardar a ordem da intervenção, do limite explícito e da resposta observável.",
+      "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+      "edition": "1.0.0",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "method": "observacao",
+      "source": "boudreaux-et-al-csip-2018",
+      "limitation": "A descrição da cena não caracteriza intenção invasiva ou traço de uma pessoa real.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs154-intervencao-e-limite-explicito-da-troca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "csip-no",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma intervenção após um limite expresso» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que intervenção aparece antes do pedido?",
+          "observable": "Intervenção descrita"
+        },
+        {
+          "prompt": "Que parte da cena formula o limite?",
+          "observable": "Indicação explícita"
+        },
+        {
+          "prompt": "O que acontece depois? Qual intenção permanece desconhecida?",
+          "observable": "Resposta observada e incerteza"
+        }
+      ]
     }
   ]
 }

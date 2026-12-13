@@ -842,3 +842,16 @@ impacto condicional, janela de atividade e apoio percebido ou observado.
 Cada ficha preserva fonte, contexto, janela e limitações. As respostas são
 descritivas e as relações ontológicas se restringem à organização,
 à sobreposição e à operacionalização candidata.
+
+### Atlas 0.154.0. Oito setores de dificuldades interpessoais no CSIP
+
+O Atlas registra os códigos PA, BC, DE, FG, HI, JK, LM e NO da edição
+original do CSIP, sob o referencial de agência e comunhão. As fichas
+descrevem dificuldades candidatas. Observações originais situadas
+separam oportunidade de interação, ação ocorrida, limite expresso,
+efeito relatado e interpretação. Quatro roteiros estão disponíveis
+com consentimento e procedência próprios, incluindo cenas voluntárias
+de baixa intensidade. As relações entre setores e outros construtos
+são documentais e o fluxo preserva os bloqueios instrumentais.
+[Estudo primário](https://doi.org/10.1037/pas0000505) ·
+[Folha de curadoria](../catalog/sources/hio-csip-setores-e-observaveis.tsv)

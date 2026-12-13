@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -510,6 +510,50 @@
         "maia2-autorregulacao-com-atencao-corporal",
         "maia2-escuta-de-sensacao-para-obter-informacao",
         "maia2-confianca-corporal"
+      ]
+    },
+    {
+      "id": "csip-en-2018",
+      "name": "CSIP, edição original de 64 itens",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "rights_source": "https://doi.org/10.1037/pas0000505",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição original e oito setores confirmados no manuscrito dos autores. Uso no HIRS sujeito à revisão.",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ]
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "name": "CSIP, adaptação em português brasileiro de 2023",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "rights_source": "https://doi.org/10.1027/2698-1866/a000050",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A adaptação brasileira tem dois estudos adultos reportados. A revisão da edição e da finalidade não clínicas permanece pendente.",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
       ]
     }
   ]

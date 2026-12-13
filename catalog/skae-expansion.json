@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1589,6 +1589,46 @@
         "maia2-autorregulacao-com-atencao-corporal",
         "maia2-escuta-de-sensacao-para-obter-informacao",
         "maia2-confianca-corporal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "csip-en-2018",
+      "title": "CSIP, edição original de 64 itens",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "title": "CSIP, adaptação em português brasileiro de 2023",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "language": "pt-BR",
+      "publication_year": 2023,
+      "kind": "versao",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

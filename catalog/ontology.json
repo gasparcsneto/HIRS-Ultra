@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.153.0",
+  "release": "0.154.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -46723,6 +46723,218 @@
         "bcio-moa-hbcp-2026-11-10"
       ],
       "operationalization": "Registrar a janela prevista para fazer uma ação, se foi considerada suficiente e o tempo efetivamente disponível quando seu registro existir."
+    },
+    {
+      "id": "csip-setores-dificuldades-interpessoais",
+      "kind": "subdominio",
+      "label": "Setores de dificuldades interpessoais no CSIP",
+      "definition": "Agrupamento editorial das oito escalas de dificuldades interpessoais no CSIP. Preserva os setores e os eixos de agência e comunhão como referencial teórico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-pa",
+      "kind": "construto",
+      "label": "Dificuldade ligada a dirigir interações no CSIP",
+      "definition": "Recorte de problemas interpessoais associados a tomar controle ou dirigir excessivamente decisões que envolvem outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-bc",
+      "kind": "construto",
+      "label": "Dificuldade ligada à centralidade do próprio interesse no CSIP",
+      "definition": "Recorte de problemas interpessoais relativos a priorizar a própria perspectiva em detrimento de necessidades ou efeitos percebidos para outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-de",
+      "kind": "construto",
+      "label": "Dificuldade ligada a manter distância interpessoal no CSIP",
+      "definition": "Recorte de problemas interpessoais relacionados a limitar proximidade ou envolvimento em situações que poderiam comportar troca recíproca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-fg",
+      "kind": "construto",
+      "label": "Dificuldade ligada à inibição social no CSIP",
+      "definition": "Recorte de problemas interpessoais relacionados a hesitar em iniciar ou integrar-se a uma troca social quando há oportunidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-hi",
+      "kind": "construto",
+      "label": "Dificuldade ligada a expor preferências no CSIP",
+      "definition": "Recorte de problemas interpessoais associados a dificuldade de expressar posição, preferências ou limites próprios numa interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-jk",
+      "kind": "construto",
+      "label": "Dificuldade ligada a ceder diante de demandas no CSIP",
+      "definition": "Recorte de problemas interpessoais associados a ceder a pedidos em circunstâncias nas quais a pessoa reconhece incompatibilidade com um limite próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-lm",
+      "kind": "construto",
+      "label": "Dificuldade ligada ao custo próprio de oferecer ajuda no CSIP",
+      "definition": "Recorte de problemas interpessoais associados a prestar apoio em condições nas quais a pessoa relata deixar em segundo plano suas próprias necessidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "csip-no",
+      "kind": "construto",
+      "label": "Dificuldade ligada a ultrapassar limites de interação no CSIP",
+      "definition": "Recorte de problemas interpessoais associados a intervir ou manter participação além do espaço desejado ou combinado na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "id": "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao",
+      "kind": "indicador",
+      "label": "Decisão compartilhada e mudança de coordenação",
+      "definition": "Registrar quem tinha o papel inicialmente combinado para coordenar e se uma escolha foi proposta, decidida em conjunto ou assumida por uma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Registrar quem tinha o papel inicialmente combinado para coordenar e se uma escolha foi proposta, decidida em conjunto ou assumida por uma pessoa."
+    },
+    {
+      "id": "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte",
+      "kind": "indicador",
+      "label": "Preferência própria e efeito referido à outra parte",
+      "definition": "Descrever o objetivo que a pessoa registrou para si e qual consequência para outra parte foi mencionada, indicando se a consequência foi observada ou atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Descrever o objetivo que a pessoa registrou para si e qual consequência para outra parte foi mencionada, indicando se a consequência foi observada ou atribuída."
+    },
+    {
+      "id": "hirs154-convite-para-troca-e-limite-de-envolvimento",
+      "kind": "indicador",
+      "label": "Convite para troca e limite de envolvimento",
+      "definition": "Registrar a oportunidade de conversar, a resposta que ocorreu e a condição de proximidade escolhida ou inferida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Registrar a oportunidade de conversar, a resposta que ocorreu e a condição de proximidade escolhida ou inferida."
+    },
+    {
+      "id": "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao",
+      "kind": "indicador",
+      "label": "Oportunidade de iniciar uma troca e ação registrada",
+      "definition": "Registrar se havia oportunidade concreta de iniciar uma troca, se a pessoa iniciou, aguardou ou preferiu não participar, com a condição declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Registrar se havia oportunidade concreta de iniciar uma troca, se a pessoa iniciou, aguardou ou preferiu não participar, com a condição declarada."
+    },
+    {
+      "id": "hirs154-preferencia-formulada-e-direcao-da-resposta",
+      "kind": "indicador",
+      "label": "Preferência formulada e resposta durante uma escolha",
+      "definition": "Registrar a preferência própria considerada numa escolha em grupo, se foi enunciada e a resposta recebida se houver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Registrar a preferência própria considerada numa escolha em grupo, se foi enunciada e a resposta recebida se houver."
+    },
+    {
+      "id": "hirs154-pedido-e-limite-declarado-em-escolha",
+      "kind": "indicador",
+      "label": "Pedido recebido e limite declarado antes da resposta",
+      "definition": "Descrever um pedido neutro, o limite reconhecido naquele momento e se o pedido foi aceito, recusado ou renegociado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Descrever um pedido neutro, o limite reconhecido naquele momento e se o pedido foi aceito, recusado ou renegociado."
+    },
+    {
+      "id": "hirs154-apoio-oferecido-e-efeito-sobre-tarefa-propria",
+      "kind": "indicador",
+      "label": "Apoio oferecido e efeito observado na tarefa própria",
+      "definition": "Registrar uma ajuda oferecida, o tempo ou a atividade própria afetada e se a pessoa considera que o efeito foi intencional, aceito ou incerto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Registrar uma ajuda oferecida, o tempo ou a atividade própria afetada e se a pessoa considera que o efeito foi intencional, aceito ou incerto."
+    },
+    {
+      "id": "hirs154-intervencao-e-limite-explicito-da-troca",
+      "kind": "indicador",
+      "label": "Intervenção e limite explícito na troca",
+      "definition": "Numa cena fictícia, registrar a intervenção ocorrida, a informação de limite disponível e se houve continuação, pausa ou dúvida após o limite.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ],
+      "operationalization": "Numa cena fictícia, registrar a intervenção ocorrida, a informação de limite disponível e se houve continuação, pausa ou dúvida após o limite."
     }
   ],
   "relations": [
@@ -103923,6 +104135,289 @@
       "source_ids": [
         "bcio-moa-hbcp-2026-11-10"
       ]
+    },
+    {
+      "from": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-pa",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-pa",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018",
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-bc",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-bc",
+        "version": 1
+      },
+      "to": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018",
+        "wiggins-agency-communion-1991"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-de",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-fg",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-hi",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-hi",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018",
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-jk",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-lm",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "csip-no",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-setores-dificuldades-interpessoais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-pa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-bc",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-convite-para-troca-e-limite-de-envolvimento",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-de",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-fg",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-preferencia-formulada-e-direcao-da-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-hi",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-pedido-e-limite-declarado-em-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-jk",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-apoio-oferecido-e-efeito-sobre-tarefa-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-lm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs154-intervencao-e-limite-explicito-da-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "csip-no",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boudreaux-et-al-csip-2018"
+      ]
     }
   ],
   "sources": [
@@ -105034,6 +105529,12 @@
       "id": "mehling-et-al-maia2-2018",
       "citation": "Mehling, Acree, Stewart, Silas e Jones (2018). The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2). PLOS ONE 13(12):e0208034. DOI 10.1371/journal.pone.0208034. Oito dimensões na descrição da versão 2 e resultados da análise confirmatória na segunda metade da amostra. Artigo CC BY. SHA-256 da página pública 44ce5356e2fec49fa875d2a0466caa1fa70a40a0690760c8478a1437d0522880.",
       "locator": "https://doi.org/10.1371/journal.pone.0208034",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "boudreaux-et-al-csip-2018",
+      "citation": "Boudreaux, Ozer, Oltmanns e Wright (2018). Development and validation of the Circumplex Scales of Interpersonal Problems. Psychological Assessment 30(5), 594–609. DOI 10.1037/pas0000505. Manuscrito PMC6042649, SHA-256 4900eedf4e827d2595068f2ef023f804b3eaaf8f19e60401d9251e9ddd0d313d. Setores e códigos confirmados na discussão e nas tabelas. Descrições próprias em português.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6042649/",
       "accessed_on": "2026-12-13"
     }
   ]

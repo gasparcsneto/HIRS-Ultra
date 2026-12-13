@@ -1,5 +1,5 @@
 {
-  "version": "1.69.0",
+  "version": "1.70.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -21488,6 +21488,186 @@
               "id": "qualificar",
               "prompt": "Que resposta foi registrada? Pode marcar que não houve resposta disponível.",
               "observable": "Retorno ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_coordenacao_combinada_e_atuacao",
+      "title": "Conferir como uma decisão de grupo foi coordenada",
+      "instruction": "Considere uma tarefa comum que já terminou. Se houver anotações próprias do acordo de papéis, consulte-as. Guarde só as funções gerais e indique a origem de cada informação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o papel acordado, a mudança observada e o procedimento que levou à decisão.",
+        "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+        "limitation": "Coordenar, ocupar um papel delegado e controlar em excesso são interpretações diferentes. Um episódio não permite pontuar o setor interpessoal.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Conferir como uma decisão de grupo foi coordenada» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs154-decisao-compartilhada-e-mudanca-de-coordenacao, revisão 1. Fonte boudreaux-et-al-csip-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que papel de coordenação havia sido combinado, se havia?",
+              "observable": "Acordo e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quem fez a proposta e como a escolha foi realizada? Use papéis sem nomes.",
+              "observable": "Proposta e escolha observadas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Há diferença documentada entre o acordo e o que ocorreu? Pode indicar que não sabe.",
+              "observable": "Diferença e informação disponível"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_oportunidade_de_iniciar_uma_troca",
+      "title": "Descrever uma oportunidade de iniciar conversa",
+      "instruction": "Use uma ocasião comum já terminada ou imagine uma. Descreva se havia espaço para iniciar uma troca e o que aconteceu. Pode escolher uma cena sem incômodo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir oportunidade de iniciar, decisão relatada e condição disponível.",
+        "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+        "limitation": "A ausência de iniciativa isolada não demonstra inibição persistente.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma oportunidade de iniciar conversa» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao, revisão 1. Fonte boudreaux-et-al-csip-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que oportunidade de iniciar apareceu, se apareceu? A cena é lembrada ou inventada?",
+              "observable": "Oportunidade e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Nessa ocasião a pessoa iniciou, esperou ou preferiu não participar?",
+              "observable": "Ação ou escolha descrita"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição pode ter contribuído para essa escolha? Alguma informação faltou?",
+              "observable": "Contexto e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_pedido_limite_e_resposta_em_cena_neutra",
+      "title": "Descrever um pedido e a resposta a um limite",
+      "instruction": "Imagine que alguém pediu emprestado um material que você pretende usar no mesmo horário. Considere a forma como a situação foi apresentada, sem precisar contar conflitos reais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o pedido, o limite percebido e a resposta imaginada como partes distintas da cena.",
+        "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+        "limitation": "Aceitar um pedido pode ser voluntário e adequado. O registro não demonstra exploração por outra pessoa.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever um pedido e a resposta a um limite» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs154-pedido-e-limite-declarado-em-escolha",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs154-pedido-e-limite-declarado-em-escolha, revisão 1. Fonte boudreaux-et-al-csip-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o pedido e que limite a cena apresenta?",
+              "observable": "Pedido e limite informado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que resposta escolheria nessa cena?",
+              "observable": "Aceitação, recusa ou ajuste"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação poderia levar a uma resposta diferente?",
+              "observable": "Condição de revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_intervencao_e_limite_em_dialogo_ficticio",
+      "title": "Descrever uma intervenção após um limite expresso",
+      "instruction": "Numa conversa fictícia, uma pessoa comenta o plano de outra. A segunda pede tempo para continuar sozinha. Depois há pausa e o assunto muda. Use a cena para distinguir o que foi dito do que seria interpretação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "csip-setores-dificuldades-interpessoais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar a ordem da intervenção, do limite explícito e da resposta observável.",
+        "completion": "Registrar as etapas disponíveis e assinalar dúvida ou omissão quando necessário.",
+        "limitation": "A descrição da cena não caracteriza intenção invasiva ou traço de uma pessoa real.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma intervenção após um limite expresso» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs154-intervencao-e-limite-explicito-da-troca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs154-intervencao-e-limite-explicito-da-troca, revisão 1. Fonte boudreaux-et-al-csip-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que intervenção aparece antes do pedido?",
+              "observable": "Intervenção descrita"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte da cena formula o limite?",
+              "observable": "Indicação explícita"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que acontece depois? Qual intenção permanece desconhecida?",
+              "observable": "Resposta observada e incerteza"
             }
           ]
         }

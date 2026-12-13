@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -175,6 +175,18 @@
       "query": "\"The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)\"",
       "doi": [
         "10.1371/journal.pone.0208034"
+      ]
+    },
+    "csip-en-2018": {
+      "query": "\"Development and validation of the Circumplex Scales of Interpersonal Problems\"",
+      "doi": [
+        "10.1037/pas0000505"
+      ]
+    },
+    "csip-ptbr-2023": {
+      "query": "\"Psychometric Properties of the Brazilian Portuguese Version of the Circumplex Scales of Interpersonal Problems (CSIP)\"",
+      "doi": [
+        "10.1027/2698-1866/a000050"
       ]
     }
   }

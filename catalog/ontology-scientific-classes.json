@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.153.0",
+  "ontology_release": "0.154.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3803,6 +3803,23 @@
     "hirs153-origem-da-mensagem-e-indicio-de-credibilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs153-responsavel-previsto-e-executor-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs153-vulnerabilidade-alheia-atribuida-com-fonte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs153-vulnerabilidade-propria-em-cena-com-restricao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs153-vulnerabilidade-propria-em-cena-com-restricao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "csip-bc": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-de": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-fg": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-hi": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-jk": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-lm": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-no": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-pa": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "csip-setores-dificuldades-interpessoais": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs154-apoio-oferecido-e-efeito-sobre-tarefa-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-convite-para-troca-e-limite-de-envolvimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-intervencao-e-limite-explicito-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-pedido-e-limite-declarado-em-escolha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-preferencia-formulada-e-direcao-da-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

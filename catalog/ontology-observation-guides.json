@@ -1,6 +1,6 @@
 {
-  "version": "1.59.0",
-  "ontology_release": "0.153.0",
+  "version": "1.60.0",
+  "ontology_release": "0.154.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7729,6 +7729,54 @@
       "context": "Tarefa curta com janela que pode mudar por agenda ou interrupção.",
       "window": "Do planejamento prévio ao encerramento ou adiamento da tarefa.",
       "limitation": "Tempo previsto, tempo disponível e duração da execução não são a mesma informação."
+    },
+    "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao": {
+      "method": "Descrição de uma interação passada ou cena inventada, com papéis sem identificação.",
+      "context": "Tarefa compartilhada simples, sem consequência pessoal importante.",
+      "window": "Do acordo de papéis à escolha disponível.",
+      "limitation": "Coordenar, ocupar um papel delegado e controlar em excesso são interpretações diferentes. Um episódio não permite pontuar o setor interpessoal."
+    },
+    "hirs154-preferencia-propria-e-efeito-relatado-a-outra-parte": {
+      "method": "Autorreflexão com fonte da consequência separada da interpretação.",
+      "context": "Planejamento cotidiano em grupo, com possibilidade de cena fictícia.",
+      "window": "Da escolha anunciada ao primeiro retorno disponível.",
+      "limitation": "Um relato não permite atribuir desconsideração, intenção ou traço de personalidade."
+    },
+    "hirs154-convite-para-troca-e-limite-de-envolvimento": {
+      "method": "Observação retrospectiva de um acontecimento de baixo risco.",
+      "context": "Ocasião comum com alternativa de participação.",
+      "window": "De um convite ou oportunidade à resposta registrada.",
+      "limitation": "Manter distância pode expressar preferência legítima, falta de tempo ou outra condição não observada."
+    },
+    "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao": {
+      "method": "Observação situada com distinção entre falta de oportunidade e escolha declarada.",
+      "context": "Interação cotidiana neutra, sem guarda de nomes.",
+      "window": "Da oportunidade observada à ação ou decisão de aguardar.",
+      "limitation": "A ausência de iniciativa isolada não demonstra inibição persistente."
+    },
+    "hirs154-preferencia-formulada-e-direcao-da-resposta": {
+      "method": "Autorreflexão autoral ou descrição de cena fictícia.",
+      "context": "Escolha cotidiana reversível e sem nomes identificáveis.",
+      "window": "Antes da escolha, durante a oportunidade de falar e após uma eventual resposta.",
+      "limitation": "A expressão de preferência depende de oportunidade, regras e objetivos. O registro não é avaliação de assertividade."
+    },
+    "hirs154-pedido-e-limite-declarado-em-escolha": {
+      "method": "Reflexão a partir de situação comum ou inventada.",
+      "context": "Pedido prático de baixo esforço, sem estimular exposição a pressão.",
+      "window": "Da formulação do pedido à resposta lembrada.",
+      "limitation": "Aceitar um pedido pode ser voluntário e adequado. O registro não demonstra exploração por outra pessoa."
+    },
+    "hirs154-apoio-oferecido-e-efeito-sobre-tarefa-propria": {
+      "method": "Descrição de ação já realizada, com campos para efeitos próprios e alheios.",
+      "context": "Apoio cotidiano voluntário sem exigência de sacrifício.",
+      "window": "Da oferta à primeira consequência própria registrada.",
+      "limitation": "A consequência pode ser escolha legítima e não caracteriza um padrão de sacrifício."
+    },
+    "hirs154-intervencao-e-limite-explicito-da-troca": {
+      "method": "Observação de cena com formulação do limite e comportamento em campos diferentes.",
+      "context": "Conversa ficcional de baixa intensidade.",
+      "window": "Do primeiro comentário à resposta após indicação de limite.",
+      "limitation": "A descrição da cena não caracteriza intenção invasiva ou traço de uma pessoa real."
     }
   }
 }

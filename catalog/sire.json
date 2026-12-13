@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -1827,6 +1827,137 @@
           "title": "The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)",
           "url": "https://doi.org/10.1371/journal.pone.0208034",
           "doi": "10.1371/journal.pone.0208034"
+        }
+      ]
+    },
+    {
+      "id": "csip-en-2018",
+      "edition": "CSIP, edição original de 64 itens",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Koehler, Boudreaux e Tokumaru descrevem uma tradução em português brasileiro em estudo primário próprio.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O manuscrito descreve o CSIP como alternativa disponível à pesquisa. A autorização do formulário, da incorporação ao software e da modalidade de uso deve ser rastreada na edição exata.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo usa oito setores. Confirmar a chave da edição, seu tratamento de dados ausentes e a interpretação compatível antes de permitir aplicação.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Desenvolvimento (1.197) e avaliação (757) em amostras universitárias. O modelo aproximou um circunplexo. O artigo relata correspondências imperfeitas com os setores teoricamente equivalentes do IAS-R e do IIP-C.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Consistência interna descrita por setor no artigo original. Examinar precisão e estabilidade para a finalidade descritiva individual.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O catálogo não incorpora normas. Avaliar a interpretação pretendida e a pertinência de referência populacional.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação no HIRS bloqueada enquanto direitos, chave, condições de medida e uso profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar a situação da edição e as condições aplicáveis ao uso proposto no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar apresentação do formulário, modalidade, comparabilidade e condições de registro da edição estudada em relação ao fluxo pretendido.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional é necessária para determinar finalidade, elegibilidade e limites de interpretação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Development and validation of the Circumplex Scales of Interpersonal Problems",
+          "url": "https://doi.org/10.1037/pas0000505",
+          "doi": "10.1037/pas0000505"
+        }
+      ]
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "edition": "CSIP, adaptação em português brasileiro de 2023",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Koehler, Boudreaux e Tokumaru descrevem uma tradução em português brasileiro em estudo primário próprio.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O Crossref registra CC BY-NC 4.0 para o artigo brasileiro. A reprodução do formulário no software, sua origem e as condições aplicáveis ao instrumento exigem confirmação.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo usa oito setores. Confirmar a chave da edição, seu tratamento de dados ausentes e a interpretação compatível antes de permitir aplicação.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O resumo primário descreve representação circunplexa em duas amostras brasileiras adultas e convergência com a Checklist of Interpersonal Transactions – Revised. A revisão metodológica para a finalidade do HIRS permanece pendente.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O resumo relata estabilidade teste–reteste num intervalo de oito meses. Estimativas por setor e adequação para interpretação individual requerem revisão.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O catálogo não incorpora normas. Avaliar a interpretação pretendida e a pertinência de referência populacional.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação no HIRS bloqueada enquanto direitos, chave, condições de medida e uso profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar a situação da edição e as condições aplicáveis ao uso proposto no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar apresentação do formulário, modalidade, comparabilidade e condições de registro da edição estudada em relação ao fluxo pretendido.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional é necessária para determinar finalidade, elegibilidade e limites de interpretação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Psychometric Properties of the Brazilian Portuguese Version of the Circumplex Scales of Interpersonal Problems (CSIP)",
+          "url": "https://doi.org/10.1027/2698-1866/a000050",
+          "doi": "10.1027/2698-1866/a000050"
+        },
+        {
+          "title": "Development and validation of the Circumplex Scales of Interpersonal Problems",
+          "url": "https://doi.org/10.1037/pas0000505",
+          "doi": "10.1037/pas0000505"
         }
       ]
     }
