@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
 import {
-  assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions, type RecordedProtocolVersions,
+  assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions,
+  type RecordedProtocolVersions,
 } from './evidence-integration'
 import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
 
@@ -428,7 +429,7 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
       {task.protocol && <ProtocolDetails protocol={task.protocol} />}
       {task.scope && (chooseScope ? <button type="button" className="button secondary" disabled={!enabled?.(task.scope)}
         onClick={() => chooseScope(task.scope!)}>Usar este foco na configuração</button> :
-        <a className="button secondary" href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: task.scope, protocolo: task.id, preparar: '1' })}>Preparar atividade</a>)}
+        <a className="button secondary" href={assessmentProtocolHref(task.scope, task.id)}>Preparar atividade</a>)}
     </details>)}
   </>
   return chooseScope ? <details className="history" open={highlighted ? true : undefined}>

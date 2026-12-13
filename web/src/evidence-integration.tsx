@@ -34,6 +34,9 @@ export function atlasHref(id: string, perspective: Perspective = 'integrativa', 
 export function assessmentReportHref(scope: string) {
   return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, ir: 'relatorio' }).toString()
 }
+export function assessmentProtocolHref(scope: string, protocol: string) {
+  return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, protocolo: protocol, preparar: '1' }).toString()
+}
 const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
   resultado_externo_declarado: 'Resultado externo com proveniência declarada',
@@ -308,8 +311,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           </li>)}</ul>}
           {dossier.study.protocols.length > 0 && <>
             <h4>Protocolos originais disponíveis na biblioteca</h4>
-            <ul>{dossier.study.protocols.map((protocol) => <li key={protocol.id}>{protocol.title} · nível {protocol.level} · {protocol.minutes} min</li>)}</ul>
-            <p><a href="#avaliacoes-modulares">Abrir avaliações modulares</a></p>
+            <LinkedProtocols protocols={dossier.study.protocols} />
           </>}
         </details>
         {dossier.links.length === 0 && <p>Nenhum vínculo para esta característica.</p>}
@@ -346,6 +348,13 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
 }
 
 
+function LinkedProtocols({ protocols }: { protocols: Dossier['study']['protocols'] }) {
+  return <ul>{protocols.map((protocol) => <li key={protocol.id}>
+    <a href={assessmentProtocolHref(protocol.scope, protocol.id)}>{protocol.title}</a>
+    {' · '}{resultKinds[protocol.result_kind]} · {protocol.minutes} min · Nível de acesso {protocol.level}
+  </li>)}</ul>
+}
+
 function PerspectiveView({ dossier, perspective, label, reportScope }: {
   dossier: Dossier; perspective: Perspective; label: (id: string) => string; reportScope?: string
 }) {
@@ -374,10 +383,8 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
         : <p>Sem relações estruturais disponíveis nesta edição.</p>}
     </>}
     {perspective === 'processual' && <>
-      {study.protocols.length ? <ul>{study.protocols.map((item) => <li key={item.id}>
-        <a href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: item.scope, protocolo: item.id }).toString()}>{item.title}</a>
-        {' · '}{resultKinds[item.result_kind]} · {item.minutes} min · Nível de acesso {item.level}
-      </li>)}</ul> : <p>Sem protocolos ligados diretamente a este registro.</p>}
+      {study.protocols.length ? <LinkedProtocols protocols={study.protocols} />
+        : <p>Sem protocolos ligados diretamente a este registro.</p>}
       {study.indicators.map((item) => <p key={item.id}><a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a> · {item.operation}
         {item.guide && <> · {item.guide.method}. {item.guide.limitation}</>}</p>)}
     </>}

@@ -980,11 +980,21 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   })
   await page.goto('/#atlas?caracteristica=verbal-serie&perspectiva=processual')
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  await page.getByRole('link', { name: 'Recuperar três palavras em ordem' }).click()
+  const initialPlan = await (await request.get('/api/personal/hmaa')).json()
+  const protocolLink = page.getByRole('link', { name: 'Recuperar três palavras em ordem' })
+  const preparedLink = '#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&protocolo=reconstituir_ordem_palavras&preparar=1'
+  await expect(protocolLink).toHaveAttribute('href', preparedLink)
+  await page.getByLabel('Perspectiva científica').selectOption('integrativa')
+  await page.getByText('Operacionalização da característica', { exact: true }).click()
+  await expect(protocolLink).toHaveAttribute('href', preparedLink)
+  await protocolLink.click()
   const protocol = page.locator('details.panel').filter({ has: page.locator('summary', { hasText: 'Recuperar três palavras em ordem' }) })
   await expect(protocol.getByText('Critério de conclusão')).toBeVisible()
   await page.getByLabel('Perfil de profundidade').selectOption('3')
-  await page.getByLabel('Foco do planejamento').selectOption('baddeley-manutencao-verbal')
+  await expect(page.getByLabel('Foco do planejamento')).toHaveValue('baddeley-manutencao-verbal')
+  expect(await (await request.get('/api/personal/hmaa')).json()).toMatchObject({
+    revision: initialPlan.revision, settings: initialPlan.settings, running: null,
+  })
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ }).click()
   let experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
