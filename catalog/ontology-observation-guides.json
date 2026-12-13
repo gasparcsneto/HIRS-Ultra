@@ -1,6 +1,6 @@
 {
-  "version": "1.72.0",
-  "ontology_release": "0.166.0",
+  "version": "1.73.0",
+  "ontology_release": "0.167.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8311,6 +8311,54 @@
       "context": "Condição sem triângulo.",
       "window": "Da apresentação ao prazo de resposta em cada tentativa.",
       "limitation": "Omissões e acionamentos precoces têm marcas separadas. A recusa deixa a ocasião sem observação. Campos que compartilham origem pertencem ao mesmo experimento e não estabelecem capacidade individual."
+    },
+    "hirs167-proporcao-contagem-declarada": {
+      "method": "Em propostas de quantidades como numerador e denominador, registrar o procedimento declarado depois da decisão.",
+      "context": "Atividade original «Comparar proporções de cartões marcados», nas condições declaradas na execução.",
+      "window": "Entre a escolha e o encerramento da tentativa.",
+      "limitation": "A declaração não é uma observação direta da estratégia mental e uma mesma resposta pode resultar de procedimentos distintos. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-proporcao-produtos-incompativeis": {
+      "method": "Comparar os dois números digitados com os produtos correspondentes ao material da tentativa.",
+      "context": "Atividade original «Comparar proporções de cartões marcados», nas condições declaradas na execução.",
+      "window": "Após a escolha, quando os dois resultados numéricos estiverem registrados.",
+      "limitation": "Uma discrepância pode refletir digitação, leitura ou cálculo. A contagem não identifica qual foi a causa. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-proporcao-escolha-divergente-com-produtos": {
+      "method": "Identificar a escolha divergente somente no subconjunto em que as duas multiplicações registradas conferem.",
+      "context": "Atividade original «Comparar proporções de cartões marcados», nas condições declaradas na execução.",
+      "window": "Depois de encerrar a tentativa com procedimento declarado.",
+      "limitation": "É um subconjunto das tentativas com produtos confirmados, não um registro independente delas. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-personagem-informacao-insuficiente": {
+      "method": "Confrontar cada resposta explícita com a condição de acesso apresentada no cenário e registrar a escolha de informação insuficiente.",
+      "context": "Atividade original «Considerar a informação disponível para uma personagem», nas condições declaradas na execução.",
+      "window": "Na janela aberta ao julgamento, por condição de acesso.",
+      "limitation": "Selecionar informação insuficiente pode ser adequado ou não conforme as premissas; recusa e omissão têm códigos distintos. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa": {
+      "method": "Cotejar complete_marked e complete_unmarked na mesma condição, deixando as janelas puladas ou interrompidas fora dessa comparação.",
+      "context": "Atividade original «Classificar cartões e realizar uma ação combinada», nas condições declaradas na execução.",
+      "window": "Entre a apresentação e o encerramento programado da janela.",
+      "limitation": "Presença e ausência de marca compõem o mesmo desfecho condicionado. Marcar um distrator tem interpretação distinta de marcar a pista prevista. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-prospectiva-marca-em-janela-parcial": {
+      "method": "Preservar a marca quando uma janela termina antecipadamente. Manter tentativa, tipo de estímulo e forma de encerramento em campos próprios.",
+      "context": "Atividade original «Classificar cartões e realizar uma ação combinada», nas condições declaradas na execução.",
+      "window": "Do início até a interrupção ou salto, por tipo de estímulo.",
+      "limitation": "O tempo de exposição é variável. Uma janela parcial não é uma oportunidade completa equivalente a outra. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-segmentos-indeterminacao-explicita": {
+      "method": "Contar a opção de indeterminação de forma distinta das três escolhas geométricas, da recusa e do prazo esgotado.",
+      "context": "Atividade original «Comparar comprimentos com e sem contexto visual», nas condições declaradas na execução.",
+      "window": "Durante a avaliação dos segmentos, por presença de elementos periféricos.",
+      "limitation": "Indeterminação é uma resposta explícita sobre o julgamento e não prova incapacidade de discriminação. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs167-verbal-palavra-alvo-em-posicao-diferente": {
+      "method": "Cotejar escolha e ordem com a sequência-alvo e manter separadas as condições de interferência visual e verbal.",
+      "context": "Atividade original «Recordar palavras após estímulos de intervalo», nas condições declaradas na execução.",
+      "window": "Durante a evocação, limitada à tentativa e à condição apresentadas.",
+      "limitation": "A localização incorreta de uma palavra não informa a origem do erro ou uma capacidade verbal estável. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
     }
   }
 }

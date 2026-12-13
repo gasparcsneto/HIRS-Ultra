@@ -213,6 +213,35 @@ class CatalogTest(unittest.TestCase):
              "field": "summary.detection.false_alarms"},
         ])
 
+    def test_experimental_field_catalog_preserves_primary_protocols_and_editions(self):
+        catalogue = read("catalog/hmaa-protocols.json")["activities"]
+        by_id = {item["id"]: item for item in catalogue}
+        expected = {
+            "evocar_ordem_com_interferencia": ("hirs24-recall-verbal", {"summary.serial_recall[].misplaced"}),
+            "proporcoes_cartoes": ("chs-raciocinio-casos", {
+                "summary.proportion_procedure.raw_count_only", "summary.proportion_procedure.arithmetic_discrepancy",
+                "summary.proportion_procedure.incorrect_choice_with_verified_products",
+            }),
+            "acesso_informacao_personagem": ("hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+                                             {"summary.conditions[].information.insufficient_information"}),
+            "classificacao_com_acao_adiada": ("hirs30-evento-execucao", {
+                "summary.conditions[].prospective", "summary.conditions[].prospective.partial_marked",
+            }),
+            "comparacao_segmentos_em_contexto": ("hirs54-julgamento-de-igualdade-com-contexto-visual",
+                                                 {"summary.conditions[].length_dispositions.indeterminate"}),
+        }
+        indicators = set()
+        for activity_id, (primary, fields) in expected.items():
+            activity = by_id[activity_id]
+            protocol = activity["protocol"]
+            self.assertEqual((activity["edition"], protocol["execution"]["version"], protocol["atlas_node"]),
+                             ("1.0.0", "1.0.0", primary))
+            outputs = protocol["observed_outputs"]
+            self.assertEqual({row["field"] for row in outputs}, fields)
+            self.assertTrue(all(row["revision"] == 1 for row in outputs))
+            indicators.update(row["indicator"] for row in outputs)
+        self.assertEqual(len(indicators), 8)
+
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")
         ontology = read("catalog/ontology.json")

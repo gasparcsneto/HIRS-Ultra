@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.166.0",
+  "ontology_release": "0.167.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3978,6 +3978,14 @@
     "hirs165-sinal-de-incentivo-e-destaque-visual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs165-valorizacao-da-realizacao-em-papeis-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs166-resposta-afirmativa-sem-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs166-resposta-negativa-com-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs166-resposta-negativa-com-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-personagem-informacao-insuficiente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-proporcao-contagem-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-proporcao-escolha-divergente-com-produtos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-proporcao-produtos-incompativeis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-prospectiva-marca-em-janela-parcial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-segmentos-indeterminacao-explicita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs167-verbal-palavra-alvo-em-posicao-diferente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

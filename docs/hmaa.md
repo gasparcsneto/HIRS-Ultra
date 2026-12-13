@@ -1327,3 +1327,14 @@ omissões e sinaliza respostas precoces. Os campos adicionais descrevem
 o catálogo e ficam fora da criação automática de vínculos individuais.
 As respostas às condições não estabelecem independência ou precisão
 psicométrica e não produzem escore psicológico.
+
+O Atlas também localiza oito campos de atividades que já existiam.
+As tarefas distinguem procedimento declarado, discrepância de cálculo
+e escolha de proporção com produtos confirmados. A comparação visual
+registra indeterminação explícita. A atribuição à personagem registra a
+escolha de informação insuficiente. Na ação adiada, marca e ausência de
+marca em janelas completas compõem um único desfecho por condição. A
+marca em janela parcial tem campo próprio. A evocação serial separa a
+palavra-alvo fora de posição das demais correspondências. Cada campo
+mantém o protocolo e a fonte de origem.
+[Folha dos campos experimentais](../catalog/sources/hio-campos-experimentais-diferenciados.tsv)

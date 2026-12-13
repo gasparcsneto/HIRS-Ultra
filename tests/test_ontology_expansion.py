@@ -2832,6 +2832,31 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(after[target][key] == {"hautus-deteccao-1995"} for key in added))
         self.assertEqual(dict.fromkeys(added, (1, "indicador")), classes.overrides(sheet))
 
+    def test_experimental_fields_replay_without_revising_existing_indicators(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-differentiated-experiment-fields-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-campos-experimentais-diferenciados.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, _, links = current_graph(release)
+        self.assertEqual({key: after[key] for key in before}, before)
+        targets = {"chs-raciocinio-casos": "chc21-gf-rq",
+                   "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado": "rdoc21-estados-outros",
+                   "hirs30-evento-execucao": "einstein-acao-evento",
+                   "hirs54-julgamento-de-igualdade-com-contexto-visual": "chc21-gv-il",
+                   "hirs24-recall-verbal": "baddeley-fonologico"}
+        added = {row["id"] for row in batch["nodes"]}
+        self.assertEqual(len(added), 8)
+        self.assertEqual(set(after) - set(before), added)
+        self.assertEqual({edge["to"]["id"] for edge in batch["relations"]}, set(targets.values()))
+        for primary, target in targets.items():
+            self.assertEqual({key: links[target][key] for key in old_links[target]}, old_links[target])
+            for indicator in links[target].keys() - old_links[target].keys():
+                self.assertEqual(links[target][indicator], old_links[target][primary])
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")

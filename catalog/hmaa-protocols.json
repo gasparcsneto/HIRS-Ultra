@@ -1,5 +1,5 @@
 {
-  "version": "1.82.0",
+  "version": "1.83.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1747,7 +1747,14 @@
           "reason": "Conserva o controle pareado, a sequência observada e o indicador candidato na revisão vigente.",
           "steps": [],
           "experiment": "evocacao_interferencia_verbal"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs167-verbal-palavra-alvo-em-posicao-diferente",
+            "revision": 1,
+            "field": "summary.serial_recall[].misplaced"
+          }
+        ]
       }
     },
     {
@@ -9982,7 +9989,24 @@
           "reason": "Os casos são autorais. O servidor confere a igualdade pela multiplicação cruzada e mantém o procedimento declarado em campo próprio.",
           "steps": [],
           "experiment": "proporcoes_cartoes"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs167-proporcao-contagem-declarada",
+            "revision": 1,
+            "field": "summary.proportion_procedure.raw_count_only"
+          },
+          {
+            "indicator": "hirs167-proporcao-produtos-incompativeis",
+            "revision": 1,
+            "field": "summary.proportion_procedure.arithmetic_discrepancy"
+          },
+          {
+            "indicator": "hirs167-proporcao-escolha-divergente-com-produtos",
+            "revision": 1,
+            "field": "summary.proportion_procedure.incorrect_choice_with_verified_products"
+          }
+        ]
       }
     },
     {
@@ -10237,7 +10261,14 @@
           "reason": "Experimento autoral sobre acesso desigual a avisos. Indicador hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
           "steps": [],
           "experiment": "acesso_informacao_personagem"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs167-personagem-informacao-insuficiente",
+            "revision": 1,
+            "field": "summary.conditions[].information.insufficient_information"
+          }
+        ]
       }
     },
     {
@@ -10267,7 +10298,19 @@
           "reason": "Cartões e operação autorais, sem reprodução de teste. Indicador hirs30-evento-execucao, revisão 1. Fonte einstein-mcdaniel-prospectiva-1990. Coleta própria.",
           "steps": [],
           "experiment": "classificacao_com_acao_adiada"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa",
+            "revision": 1,
+            "field": "summary.conditions[].prospective"
+          },
+          {
+            "indicator": "hirs167-prospectiva-marca-em-janela-parcial",
+            "revision": 1,
+            "field": "summary.conditions[].prospective.partial_marked"
+          }
+        ]
       }
     },
     {
@@ -10297,7 +10340,14 @@
           "reason": "Quadros autorais sem reprodução de teste. Indicador hirs54-julgamento-de-igualdade-com-contexto-visual, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
           "steps": [],
           "experiment": "comparacao_segmentos_em_contexto"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs167-segmentos-indeterminacao-explicita",
+            "revision": 1,
+            "field": "summary.conditions[].length_dispositions.indeterminate"
+          }
+        ]
       }
     },
     {
