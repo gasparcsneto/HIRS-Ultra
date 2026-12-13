@@ -221,22 +221,30 @@ class CatalogTest(unittest.TestCase):
         catalogue = read("catalog/hmaa-protocols.json")["activities"]
         by_id = {item["id"]: item for item in catalogue}
         expected = {
-            "evocar_ordem_com_interferencia": ("hirs24-recall-verbal", {"summary.serial_recall[].misplaced"}),
+            "evocar_ordem_com_interferencia": ("hirs24-recall-verbal", {
+                "summary.serial_recall[].misplaced", "summary.serial_recall[].intrusions", "summary.serial_recall[].omissions",
+            }),
             "proporcoes_cartoes": ("chs-raciocinio-casos", {
                 "summary.proportion_procedure.raw_count_only", "summary.proportion_procedure.arithmetic_discrepancy",
                 "summary.proportion_procedure.incorrect_choice_with_verified_products",
+                "summary.proportion_procedure.verified_products", "summary.proportion_procedure.undetermined",
             }),
-            "acesso_informacao_personagem": ("hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
-                                             {"summary.conditions[].information.insufficient_information"}),
+            "acesso_informacao_personagem": ("hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado", {
+                "summary.conditions[].information.insufficient_information", "summary.conditions[].information.voluntary_abstentions",
+                "summary.conditions[].information.timed_omissions", "summary.conditions[].information.justifications",
+            }),
             "classificacao_com_acao_adiada": ("hirs30-evento-execucao", {
                 "summary.conditions[].prospective", "summary.conditions[].prospective.partial_marked",
                 "summary.conditions[].prospective.full_classification_omissions",
                 "summary.conditions[].prospective.skipped",
+                "summary.conditions[].prospective.complete_unmarked", "summary.conditions[].prospective.interrupted",
             }),
             "comparacao_segmentos_em_contexto": ("hirs54-julgamento-de-igualdade-com-contexto-visual",
                                                  {"summary.conditions[].length_dispositions.indeterminate",
                                                   "summary.conditions[].length_dispositions.refused"}),
-            "responder_com_regra_variavel": ("hirs30-troca-execucao", {"summary.rule_switch"}),
+            "responder_com_regra_variavel": ("hirs30-troca-execucao", {
+                "summary.rule_switch", "summary.rule_switch.current_only", "summary.rule_switch.prior_only",
+            }),
             "confianca_logica": ("hirs31-probabilidade-acerto", {
                 "summary.confidence_accuracy.stated", "summary.confidence_accuracy.missing_among_answers",
                 "summary.confidence_accuracy.brier",
@@ -246,6 +254,11 @@ class CatalogTest(unittest.TestCase):
             }),
             "reordenacao_espacial": ("chs-manipulacao-ordem", {
                 "summary.spatial_order[].positions.misplaced", "summary.spatial_order[].positions.intrusions",
+                "summary.spatial_order[].timed_out", "summary.spatial_order[].refused", "summary.spatial_order[].interrupted",
+            }),
+            "reconhecer_arranjo_apos_exposicoes": ("hirs122-recuperacao-com-exposicoes-e-janelas-definidas", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
             }),
         }
         indicators = set()
@@ -258,7 +271,7 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual({row["field"] for row in outputs}, fields)
             self.assertTrue(all(row["revision"] == 1 for row in outputs))
             indicators.update(row["indicator"] for row in outputs)
-        self.assertEqual(len(indicators), 19)
+        self.assertEqual(len(indicators), 37)
 
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")

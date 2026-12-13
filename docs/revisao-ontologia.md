@@ -1355,3 +1355,18 @@ lacunas de comparação. O roteiro de duas situações pode usar o
 acompanhamento longitudinal com as permissões e cadência do HMAA.
 Os instrumentos de origem seguem a curadoria de edição e elegibilidade.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-criterios-e-respostas-situadas.tsv)
+
+### Atlas 0.189.0. Desfechos condicionais de experimentos originais
+
+Dezoito indicadores candidatos descrevem campos já registrados em sete
+experimentos. O Atlas vincula a omissão verbal, recusa e interrupção
+espacial, condições da janela prospectiva, os quatro tipos de resposta
+de reconhecimento, abstenção voluntária, justificativas, procedimentos
+aritméticos reportados e escolhas após troca de regra.
+
+As fichas indicam o campo, a edição, a oportunidade de resposta, o
+denominador pertinente e a procedência do dado. Os indicadores
+do mesmo experimento podem compartilhar origem e entram no Atlas
+pessoal por vínculo autorizado. Os registros descrevem a tarefa.
+A medição de características psicológicas exige validação própria.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-desfechos-secundarios-por-condicao.tsv)

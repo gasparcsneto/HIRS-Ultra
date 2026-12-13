@@ -1,5 +1,5 @@
 {
-  "version": "1.102.0",
+  "version": "1.103.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1763,6 +1763,16 @@
             "indicator": "hirs167-verbal-palavra-alvo-em-posicao-diferente",
             "revision": 1,
             "field": "summary.serial_recall[].misplaced"
+          },
+          {
+            "indicator": "hirs189-escolha-fora-da-serie-verbal-apresentada",
+            "revision": 1,
+            "field": "summary.serial_recall[].intrusions"
+          },
+          {
+            "indicator": "hirs189-posicao-verbal-sem-escolha-por-condicao",
+            "revision": 1,
+            "field": "summary.serial_recall[].omissions"
           }
         ]
       }
@@ -4140,6 +4150,16 @@
             "indicator": "hirs173-compatibilidade-com-regra-depois-da-troca",
             "revision": 1,
             "field": "summary.rule_switch"
+          },
+          {
+            "indicator": "hirs189-resposta-de-acordo-apenas-com-regra-atual",
+            "revision": 1,
+            "field": "summary.rule_switch.current_only"
+          },
+          {
+            "indicator": "hirs189-resposta-de-acordo-apenas-com-regra-anterior",
+            "revision": 1,
+            "field": "summary.rule_switch.prior_only"
           }
         ]
       }
@@ -10039,6 +10059,16 @@
             "indicator": "hirs167-proporcao-escolha-divergente-com-produtos",
             "revision": 1,
             "field": "summary.proportion_procedure.incorrect_choice_with_verified_products"
+          },
+          {
+            "indicator": "hirs189-produtos-informados-de-acordo-com-produtos-da-opcao",
+            "revision": 1,
+            "field": "summary.proportion_procedure.verified_products"
+          },
+          {
+            "indicator": "hirs189-procedimento-indeterminado-entre-respostas-comparativas",
+            "revision": 1,
+            "field": "summary.proportion_procedure.undetermined"
           }
         ]
       }
@@ -10301,6 +10331,21 @@
             "indicator": "hirs167-personagem-informacao-insuficiente",
             "revision": 1,
             "field": "summary.conditions[].information.insufficient_information"
+          },
+          {
+            "indicator": "hirs189-abstencao-expressa-por-condicao-de-acesso",
+            "revision": 1,
+            "field": "summary.conditions[].information.voluntary_abstentions"
+          },
+          {
+            "indicator": "hirs189-prazo-sem-resposta-em-cena-de-acesso",
+            "revision": 1,
+            "field": "summary.conditions[].information.timed_omissions"
+          },
+          {
+            "indicator": "hirs189-justificativa-oferecida-em-cena-de-acesso",
+            "revision": 1,
+            "field": "summary.conditions[].information.justifications"
           }
         ]
       }
@@ -10353,6 +10398,16 @@
             "indicator": "hirs182-janelas-puladas-por-opcao-do-participante",
             "revision": 1,
             "field": "summary.conditions[].prospective.skipped"
+          },
+          {
+            "indicator": "hirs189-janela-prospectiva-completa-sem-marca",
+            "revision": 1,
+            "field": "summary.conditions[].prospective.complete_unmarked"
+          },
+          {
+            "indicator": "hirs189-janela-prospectiva-interrompida-por-condicao",
+            "revision": 1,
+            "field": "summary.conditions[].prospective.interrupted"
           }
         ]
       }
@@ -10437,6 +10492,21 @@
             "indicator": "hirs182-posicao-selecionada-fora-de-conjunto",
             "revision": 1,
             "field": "summary.spatial_order[].positions.intrusions"
+          },
+          {
+            "indicator": "hirs189-janela-encerrada-por-tempo-na-reordenacao",
+            "revision": 1,
+            "field": "summary.spatial_order[].timed_out"
+          },
+          {
+            "indicator": "hirs189-recusa-em-reordenacao-separada-de-ausencia",
+            "revision": 1,
+            "field": "summary.spatial_order[].refused"
+          },
+          {
+            "indicator": "hirs189-interrupcao-em-reordenacao-separada-de-prazo",
+            "revision": 1,
+            "field": "summary.spatial_order[].interrupted"
           }
         ]
       }
@@ -14518,7 +14588,29 @@
           "steps": [],
           "experiment": "reconhecer_arranjo_apos_exposicoes",
           "reason": "Arranjos autorais. A unidade Behavior de memória declarativa do RDoC orienta a descrição de exposições e consulta. A resposta é de reconhecimento por escolha."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs189-reconhecimento-afirmativo-em-arranjo-alvo",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.hits"
+          },
+          {
+            "indicator": "hirs189-rejeicao-de-arranjo-nao-apresentado",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.correct_rejections"
+          },
+          {
+            "indicator": "hirs189-rejeicao-de-arranjo-apresentado",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.misses"
+          },
+          {
+            "indicator": "hirs189-reconhecimento-afirmativo-em-arranjo-novo",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.false_alarms"
+          }
+        ]
       }
     },
     {

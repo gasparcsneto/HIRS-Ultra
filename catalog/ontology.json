@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.188.0",
+  "release": "0.189.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -53755,6 +53755,240 @@
         "bcto-hbcp-2026-11-10"
       ],
       "operationalization": "Em planejamento autorizado e sem guardar identificação alheia, registrar acesso oferecido e se ocorreu encontro descrito. Separar interesse, consentimento e presença."
+    },
+    {
+      "id": "hirs189-escolha-fora-da-serie-verbal-apresentada",
+      "kind": "indicador",
+      "label": "Escolhas fora da série verbal apresentada por condição",
+      "definition": "Posições preenchidas com palavra ausente da série alvo na condição de intervalo apresentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Contar escolhas fora do conjunto explícito de alvos por posição. Separar escolha de palavra alvo em posição diferente e posição em branco."
+    },
+    {
+      "id": "hirs189-posicao-verbal-sem-escolha-por-condicao",
+      "kind": "indicador",
+      "label": "Posições sem escolha em evocação serial por condição",
+      "definition": "Posições em branco na resposta registrada para cada condição do intervalo antes da evocação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Contar posições apresentadas sem escolha registrada e conservar o denominador de posições apresentadas por condição."
+    },
+    {
+      "id": "hirs189-janela-encerrada-por-tempo-na-reordenacao",
+      "kind": "indicador",
+      "label": "Janelas encerradas por tempo por regra de reordenação",
+      "definition": "Tentativas em que a janela foi encerrada por tempo na condição de ordem direta ou inversa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar o estado de encerramento por condição e manter escolhas parciais e oportunidades de resposta nos campos respectivos."
+    },
+    {
+      "id": "hirs189-recusa-em-reordenacao-separada-de-ausencia",
+      "kind": "indicador",
+      "label": "Recusas registradas por regra de reordenação",
+      "definition": "Tentativas encerradas por recusa explícita antes de completar a reordenação na regra apresentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar recusas entre as tentativas apresentadas na condição. Tratar as posições sem registro nessas tentativas como indisponíveis para o resumo por posição."
+    },
+    {
+      "id": "hirs189-interrupcao-em-reordenacao-separada-de-prazo",
+      "kind": "indicador",
+      "label": "Interrupções registradas por regra de reordenação",
+      "definition": "Tentativas cujo encerramento registrado foi interrupção na regra direta ou inversa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar as interrupções por regra e conservar a distinção em relação ao término por tempo e à recusa."
+    },
+    {
+      "id": "hirs189-janela-prospectiva-completa-sem-marca",
+      "kind": "indicador",
+      "label": "Janelas prospectivas completas sem marcação por condição",
+      "definition": "Janelas com conclusão registrada e sem acionamento da marca prospectiva, por condição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Contar janelas completas sem ação e conservar a presença da oportunidade e da instrução experimental no relatório de condição."
+    },
+    {
+      "id": "hirs189-janela-prospectiva-interrompida-por-condicao",
+      "kind": "indicador",
+      "label": "Janelas prospectivas interrompidas por condição",
+      "definition": "Janelas que terminam por interrupção na condição de classificação que estava em curso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Contar o motivo de encerramento por condição. Conservar separadamente marca parcial, salto voluntário e omissão em janela completa."
+    },
+    {
+      "id": "hirs189-reconhecimento-afirmativo-em-arranjo-alvo",
+      "kind": "indicador",
+      "label": "Reconhecimentos afirmativos em arranjos alvo",
+      "definition": "Respostas afirmativas quando a chave indica que o arranjo foi apresentado, por condição de exposição e janela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Contar respostas afirmativas entre sondas com alvo da condição. Conservar separadamente a quantidade de sondas sem resposta."
+    },
+    {
+      "id": "hirs189-rejeicao-de-arranjo-nao-apresentado",
+      "kind": "indicador",
+      "label": "Rejeições corretas de arranjos ausentes da exposição",
+      "definition": "Respostas negativas quando a chave indica que o arranjo da sonda estava ausente da exposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Contar respostas negativas nas sondas sem alvo e separar omissões das rejeições. Manter a condição e o conjunto de sondas."
+    },
+    {
+      "id": "hirs189-rejeicao-de-arranjo-apresentado",
+      "kind": "indicador",
+      "label": "Respostas negativas a arranjos apresentados",
+      "definition": "Respostas negativas a sondas que continham arranjo apresentado na condição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Contar respostas negativas entre sondas com alvo, mantendo separado o número de sondas em branco."
+    },
+    {
+      "id": "hirs189-reconhecimento-afirmativo-em-arranjo-novo",
+      "kind": "indicador",
+      "label": "Reconhecimentos afirmativos de arranjos ausentes da exposição",
+      "definition": "Respostas afirmativas quando a chave indica que o arranjo da sonda não constava da exposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Contar respostas afirmativas nas sondas sem alvo e registrar condição, denominador e omissões em seus campos respectivos."
+    },
+    {
+      "id": "hirs189-abstencao-expressa-por-condicao-de-acesso",
+      "kind": "indicador",
+      "label": "Abstenções expressas segundo a informação disponível à personagem",
+      "definition": "Escolhas de abstenção explícita em cenas com condição de acesso à informação identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Contar seleções de abstenção voluntária por condição e conservar separadamente falta de resposta por tempo."
+    },
+    {
+      "id": "hirs189-prazo-sem-resposta-em-cena-de-acesso",
+      "kind": "indicador",
+      "label": "Omissões por prazo em cenas de acesso desigual à informação",
+      "definition": "Tentativas sem escolha que atingiram o estado de omissão por prazo na tarefa de acesso à informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Contar o estado de tempo sem escolha em cada condição e conservar separadamente a abstenção explícita."
+    },
+    {
+      "id": "hirs189-justificativa-oferecida-em-cena-de-acesso",
+      "kind": "indicador",
+      "label": "Justificativas oferecidas segundo a condição de acesso à informação",
+      "definition": "Tentativas cuja resposta inclui a marca estruturada de justificativa na condição de acesso descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Contar presenças de justificativa estruturada, mantendo escolha e condição. Usar categorias previstas no protocolo para conservar a proteção de texto livre."
+    },
+    {
+      "id": "hirs189-produtos-informados-de-acordo-com-produtos-da-opcao",
+      "kind": "indicador",
+      "label": "Produtos informados que coincidem com os produtos da opção escolhida",
+      "definition": "Respostas com relato de dois produtos que conferem com os produtos computados para a opção escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar correspondências exatas de produtos na opção vinculada à resposta. Separar a verificação aritmética da correção da escolha comparativa."
+    },
+    {
+      "id": "hirs189-procedimento-indeterminado-entre-respostas-comparativas",
+      "kind": "indicador",
+      "label": "Procedimentos indeterminados entre escolhas comparativas",
+      "definition": "Respostas comparativas com procedimento indeterminado ou sem os produtos necessários no relato estruturado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar respostas com procedimento indeterminado, usando apenas tentativas com resposta. Conservar o motivo como informação separada quando disponível."
+    },
+    {
+      "id": "hirs189-resposta-de-acordo-apenas-com-regra-atual",
+      "kind": "indicador",
+      "label": "Respostas compatíveis apenas com a regra atual após troca",
+      "definition": "Respostas que concordam com a regra atual quando a regra anterior indicaria outra resposta para o mesmo estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Nas trocas com chaves diferentes, contar respostas previstas pela regra atual e preservar as oportunidades com omissão separadas."
+    },
+    {
+      "id": "hirs189-resposta-de-acordo-apenas-com-regra-anterior",
+      "kind": "indicador",
+      "label": "Respostas compatíveis apenas com a regra anterior após troca",
+      "definition": "Respostas que coincidem com a chave anterior quando a regra atual determina uma resposta diferente para o mesmo estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Nas trocas com chaves diferentes, contar respostas previstas pela chave anterior. Manter as trocas com mesmas chaves em denominador próprio."
     }
   ],
   "relations": [
@@ -119146,6 +119380,258 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-escolha-fora-da-serie-verbal-apresentada",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-posicao-verbal-sem-escolha-por-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-janela-encerrada-por-tempo-na-reordenacao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-wm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-recusa-em-reordenacao-separada-de-ausencia",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-wm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-interrupcao-em-reordenacao-separada-de-prazo",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-wm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-janela-prospectiva-completa-sem-marca",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-janela-prospectiva-interrompida-por-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-reconhecimento-afirmativo-em-arranjo-alvo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-rejeicao-de-arranjo-nao-apresentado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-rejeicao-de-arranjo-apresentado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-reconhecimento-afirmativo-em-arranjo-novo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-abstencao-expressa-por-condicao-de-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-prazo-sem-resposta-em-cena-de-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-justificativa-oferecida-em-cena-de-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-produtos-informados-de-acordo-com-produtos-da-opcao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-procedimento-indeterminado-entre-respostas-comparativas",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-resposta-de-acordo-apenas-com-regra-atual",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs189-resposta-de-acordo-apenas-com-regra-anterior",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
       ]
     }
   ],

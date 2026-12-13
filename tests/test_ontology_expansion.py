@@ -2870,6 +2870,36 @@ class OntologyExpansionTest(unittest.TestCase):
             for indicator in links[target].keys() - old_links[target].keys():
                 self.assertEqual(links[target][indicator], old_links[target][primary])
 
+    def test_conditional_outcomes_preserve_existing_observations_and_protocol_provenance(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-conditional-experiment-outcomes-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-desfechos-secundarios-por-condicao.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, parents, links = current_graph(release)
+        added = {row["id"] for row in batch["nodes"]}
+        self.assertEqual(len(added), 18)
+        self.assertEqual(set(after) - set(before), added)
+        self.assertEqual({key: after[key] for key in before}, before)
+        referenced = set()
+        for activity in review.load(catalog / "hmaa-protocols.json")["activities"]:
+            protocol = activity.get("protocol") or {}
+            for output in protocol.get("observed_outputs", []):
+                indicator = output["indicator"]
+                if indicator not in added:
+                    continue
+                self.assertEqual(protocol["execution"]["mode"], "experimento")
+                target, = parents[protocol["atlas_node"]]
+                self.assertEqual(parents[indicator], {target})
+                self.assertEqual(links[target][indicator], old_links[target][protocol["atlas_node"]])
+                self.assertEqual({key: links[target][key] for key in old_links[target]}, old_links[target])
+                self.assertNotIn(indicator, referenced)
+                referenced.add(indicator)
+        self.assertEqual(referenced, added)
+
     def test_cognitive_report_fields_replay_without_displacing_existing_outputs(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-cognitive-observed-output-fields-batch.json")

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.188.0",
+  "ontology_release": "0.189.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4351,6 +4351,24 @@
     "hirs188-prioridade-de-meta-apos-mudanca-de-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs188-recusa-explicita-de-fato-com-evidencia-da-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs188-regra-de-grupo-com-versao-e-aplicabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs188-responsabilidade-autoatribuida-e-evidencia-da-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs188-responsabilidade-autoatribuida-e-evidencia-da-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-abstencao-expressa-por-condicao-de-acesso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-escolha-fora-da-serie-verbal-apresentada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-interrupcao-em-reordenacao-separada-de-prazo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-janela-encerrada-por-tempo-na-reordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-janela-prospectiva-completa-sem-marca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-janela-prospectiva-interrompida-por-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-justificativa-oferecida-em-cena-de-acesso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-posicao-verbal-sem-escolha-por-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-prazo-sem-resposta-em-cena-de-acesso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-procedimento-indeterminado-entre-respostas-comparativas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-produtos-informados-de-acordo-com-produtos-da-opcao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-reconhecimento-afirmativo-em-arranjo-alvo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-reconhecimento-afirmativo-em-arranjo-novo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-recusa-em-reordenacao-separada-de-ausencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-rejeicao-de-arranjo-apresentado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-rejeicao-de-arranjo-nao-apresentado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-resposta-de-acordo-apenas-com-regra-anterior": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs189-resposta-de-acordo-apenas-com-regra-atual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

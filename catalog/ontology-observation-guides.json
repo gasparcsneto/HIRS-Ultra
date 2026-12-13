@@ -1,6 +1,6 @@
 {
-  "version": "1.94.0",
-  "ontology_release": "0.188.0",
+  "version": "1.95.0",
+  "ontology_release": "0.189.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10465,6 +10465,114 @@
       "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
       "window": "Uma oportunidade delimitada com confirmação posterior quando disponível.",
       "limitation": "Encontro e transmissão dependem de evidências próprias. A procedência de cada informação deve acompanhar o registro. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs189-escolha-fora-da-serie-verbal-apresentada": {
+      "method": "Tarefa original Recordar palavras após estímulos de intervalo, edição 1.0.0. Campo registrado summary.serial_recall[].intrusions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma série por condição, com conjunto de alvos e alternativas definidos antes da resposta.",
+      "limitation": "A contagem depende das alternativas oferecidas e admite estratégias diferentes. Intrusão aqui é uma classe de resposta no material utilizado. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-posicao-verbal-sem-escolha-por-condicao": {
+      "method": "Tarefa original Recordar palavras após estímulos de intervalo, edição 1.0.0. Campo registrado summary.serial_recall[].omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma série por condição com número de posições registrado.",
+      "limitation": "Uma posição em branco pode refletir interrupção, decisão ou falta de recordação. A informação disponível é o preenchimento da posição. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-janela-encerrada-por-tempo-na-reordenacao": {
+      "method": "Tarefa original Reordenar posições após uma instrução, edição 1.0.0. Campo registrado summary.spatial_order[].timed_out.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma tentativa por regra com janela registrada no software.",
+      "limitation": "O estado de tempo depende do navegador e do desenho. Conclusões sobre capacidade requerem critérios e calibração adicionais. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-recusa-em-reordenacao-separada-de-ausencia": {
+      "method": "Tarefa original Reordenar posições após uma instrução, edição 1.0.0. Campo registrado summary.spatial_order[].refused.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma tentativa apresentada com estado de encerramento identificado.",
+      "limitation": "Recusa expressa registra uma escolha do participante. Os motivos podem permanecer privados. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-interrupcao-em-reordenacao-separada-de-prazo": {
+      "method": "Tarefa original Reordenar posições após uma instrução, edição 1.0.0. Campo registrado summary.spatial_order[].interrupted.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma janela de reordenação com tipo de encerramento registrado.",
+      "limitation": "A categoria registra a condição de execução. A origem da interrupção pode depender de informação adicional. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-janela-prospectiva-completa-sem-marca": {
+      "method": "Tarefa original Classificar cartões e realizar uma ação combinada, edição 1.0.0. Campo registrado summary.conditions[].prospective.complete_unmarked.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma janela completa dentro de cada condição prevista.",
+      "limitation": "A ausência da marca é observável. Distinguir estratégia, lembrança e escolha exige medidas adicionais. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-janela-prospectiva-interrompida-por-condicao": {
+      "method": "Tarefa original Classificar cartões e realizar uma ação combinada, edição 1.0.0. Campo registrado summary.conditions[].prospective.interrupted.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma tentativa apresentada com informação sobre fim de janela.",
+      "limitation": "Uma interrupção altera a oportunidade de marcar. A comparação entre condições deve levar em conta os denominadores e janelas efetivas. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-reconhecimento-afirmativo-em-arranjo-alvo": {
+      "method": "Tarefa original Reconhecer arranjos após exposições breves, edição 1.0.0. Campo registrado summary.conditions[].recognition.hits.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "As sondas de reconhecimento de cada condição codificada.",
+      "limitation": "A escolha depende do desenho e do critério de resposta. Comparações precisam considerar acertos e falsos reconhecimentos conjuntamente. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-rejeicao-de-arranjo-nao-apresentado": {
+      "method": "Tarefa original Reconhecer arranjos após exposições breves, edição 1.0.0. Campo registrado summary.conditions[].recognition.correct_rejections.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "As sondas sem alvo em cada condição apresentada.",
+      "limitation": "A amostra de sondas e o critério de resposta restringem a interpretação. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-rejeicao-de-arranjo-apresentado": {
+      "method": "Tarefa original Reconhecer arranjos após exposições breves, edição 1.0.0. Campo registrado summary.conditions[].recognition.misses.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Cada condição de reconhecimento com arranjos alvo e chave disponíveis.",
+      "limitation": "Uma escolha negativa constitui um erro da tarefa. Dificuldade perceptiva, critério e retenção podem contribuir. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-reconhecimento-afirmativo-em-arranjo-novo": {
+      "method": "Tarefa original Reconhecer arranjos após exposições breves, edição 1.0.0. Campo registrado summary.conditions[].recognition.false_alarms.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "As sondas sem alvo em cada condição de exposição.",
+      "limitation": "Semelhança entre arranjos e disposição a responder podem contribuir. A interpretação exige examinar ambas as classes de sonda. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-abstencao-expressa-por-condicao-de-acesso": {
+      "method": "Tarefa original Considerar a informação disponível para uma personagem, edição 1.0.0. Campo registrado summary.conditions[].information.voluntary_abstentions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma série de cenas com estado de acesso e resposta definidos.",
+      "limitation": "A escolha informa que a pessoa decidiu se abster. O motivo depende de justificativa que ela tenha autorizado. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-prazo-sem-resposta-em-cena-de-acesso": {
+      "method": "Tarefa original Considerar a informação disponível para uma personagem, edição 1.0.0. Campo registrado summary.conditions[].information.timed_omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma cena com condição de acesso e prazo registrados no navegador.",
+      "limitation": "A medida descreve a oportunidade registrada pelo software. Consequências cognitivas dependem de desenho e calibração. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-justificativa-oferecida-em-cena-de-acesso": {
+      "method": "Tarefa original Considerar a informação disponível para uma personagem, edição 1.0.0. Campo registrado summary.conditions[].information.justifications.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma série de escolhas com opção de justificativa disponível.",
+      "limitation": "A presença de justificativa informa uso da opção. A adequação da justificativa requer critérios próprios. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-produtos-informados-de-acordo-com-produtos-da-opcao": {
+      "method": "Tarefa original Comparar proporções de cartões marcados, edição 1.0.0. Campo registrado summary.proportion_procedure.verified_products.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma série com procedimento opcional e resposta comparativa registrada.",
+      "limitation": "O dado verifica o cálculo informado. A estratégia efetivamente utilizada e a compreensão da razão exigem outros dados. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-procedimento-indeterminado-entre-respostas-comparativas": {
+      "method": "Tarefa original Comparar proporções de cartões marcados, edição 1.0.0. Campo registrado summary.proportion_procedure.undetermined.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma oportunidade respondida com coleta voluntária da estratégia.",
+      "limitation": "A ausência de procedimento verificável informa a procedência do dado. A tarefa permite concluir sem declarar o cálculo. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-resposta-de-acordo-apenas-com-regra-atual": {
+      "method": "Tarefa original Responder com regras numéricas que mudam, edição 1.0.0. Campo registrado summary.rule_switch.current_only.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma transição de regra com ambas as chaves disponíveis.",
+      "limitation": "Acerto nessa condição define compatibilidade com a regra. O mecanismo utilizado requer desenhos que separem estratégias alternativas. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs189-resposta-de-acordo-apenas-com-regra-anterior": {
+      "method": "Tarefa original Responder com regras numéricas que mudam, edição 1.0.0. Campo registrado summary.rule_switch.prior_only.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Uma troca de regra em que as duas chaves sejam diferentes.",
+      "limitation": "A compatibilidade com a chave anterior informa um padrão da tarefa. O acaso e outras estratégias podem produzir a mesma escolha. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
     }
   }
 }

@@ -2367,6 +2367,15 @@ test('relata quando a resposta distingue duas regras na pesquisa sintética', as
   })
   const dossier = await (await request.get('/api/personal/evidence/hirs173-compatibilidade-com-regra-depois-da-troca')).json()
   expect(dossier.atlas_evidence.observations).toEqual([])
+  for (const [indicator, field] of [
+    ['hirs189-resposta-de-acordo-apenas-com-regra-atual', 'summary.rule_switch.current_only'],
+    ['hirs189-resposta-de-acordo-apenas-com-regra-anterior', 'summary.rule_switch.prior_only'],
+  ]) {
+    const secondary = await (await request.get('/api/personal/evidence/' + indicator)).json()
+    const protocol = secondary.study.protocols.find(({ id }: { id: string }) => id === 'responder_com_regra_variavel')
+    expect(protocol?.matched_outputs).toEqual([expect.objectContaining({ indicator, field, revision: 1 })])
+    expect(secondary.atlas_evidence.observations).toEqual([])
+  }
 })
 
 test('atribuição de fonte oculta a origem antes da escolha e preserva o rascunho', async ({ page, request, baseURL }) => {
