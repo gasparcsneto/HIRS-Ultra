@@ -14,7 +14,10 @@ use axum::{
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
-use tower_http::services::ServeDir;
+use tower_http::{
+    compression::{CompressionLayer, CompressionLevel},
+    services::ServeDir,
+};
 use url::Url;
 use uuid::Uuid;
 
@@ -56,7 +59,10 @@ impl Origin {
 
 pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) -> Router {
     let api = Router::new()
-        .route("/foundation", get(foundation))
+        .route(
+            "/foundation",
+            get(foundation).layer(CompressionLayer::new().quality(CompressionLevel::Fastest)),
+        )
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/calibration-demo", get(calibration_demo))
         .route(

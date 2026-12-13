@@ -234,6 +234,20 @@ aquecimento quando a sessão foi omitida. O ensaio mede o servidor
 Cloud aquecido. Rede, primeira solicitação, distribuição de cauda e
 dispositivos físicos exigem medidas próprias.
 
+O catálogo estático aceita gzip após autenticação. O servidor negocia
+o formato com `Accept-Encoding` e mantém `Cache-Control: no-store`.
+A compressão está restrita à rota `GET /api/foundation`. As rotas de
+registros pessoais e exportação usam respostas sem essa compressão.
+
+Em oito pares alternados no loopback Linux, com o Atlas 0.160.0
+e o servidor em perfil de depuração, as representações coincidiram
+byte a byte depois de descomprimir. A transferência caiu de 3.600.129
+para 883.026 bytes com a configuração rápida, redução de 75,5%.
+O tempo total mediano subiu de 4,7 para 137,6 ms nesse ensaio local.
+A configuração padrão obteve 570.935 bytes em 304,1 ms. A opção rápida
+foi escolhida para limitar o trabalho a cada requisição. A latência
+nos dispositivos físicos ainda exige medição.
+
 ## Atividades descritivas de métodos distintos
 
 A cobertura por macrodomínio apresenta quantos elementos têm

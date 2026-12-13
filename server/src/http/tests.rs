@@ -883,6 +883,92 @@ async fn foundation_remains_static_and_requires_authentication_after_warmup() {
 }
 
 #[tokio::test]
+async fn negotiates_gzip_only_for_the_authenticated_static_catalog() {
+    let root = private_test_root();
+    let store = Store::open(&root.path().join("data"), &key()).unwrap();
+    let router = app(store, &root);
+    let request = |path, encoding, authenticated| {
+        let mut builder = Request::builder()
+            .uri(path)
+            .header(header::HOST, HOST)
+            .header(header::ACCEPT_ENCODING, encoding);
+        if authenticated {
+            builder = builder.header(
+                header::COOKIE,
+                format!("hirs_session={}", auth::test_token()),
+            );
+        }
+        builder.body(Body::empty()).unwrap()
+    };
+    let gzip = router
+        .clone()
+        .oneshot(request("/api/foundation", "gzip", true))
+        .await
+        .unwrap();
+    assert_eq!(gzip.status(), StatusCode::OK);
+    assert_eq!(gzip.headers()[header::CONTENT_ENCODING], "gzip");
+    assert_eq!(gzip.headers()[header::CACHE_CONTROL], "no-store");
+    assert_eq!(gzip.headers()[header::VARY], "accept-encoding");
+    let encoded = to_bytes(gzip.into_body(), usize::MAX).await.unwrap();
+    assert!(encoded.starts_with(&[0x1f, 0x8b]));
+
+    let identity = router
+        .clone()
+        .oneshot(request("/api/foundation", "gzip;q=0, identity;q=1", true))
+        .await
+        .unwrap();
+    assert_eq!(identity.status(), StatusCode::OK);
+    assert!(!identity.headers().contains_key(header::CONTENT_ENCODING));
+    assert_eq!(identity.headers()[header::CACHE_CONTROL], "no-store");
+    assert_eq!(
+        to_bytes(identity.into_body(), usize::MAX).await.unwrap(),
+        *FOUNDATION_JSON
+    );
+
+    let (status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({"alias": "perfil sintetico", "accepted": true, "consent_version": "1.0.0"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/entries",
+        json!({"id": "96166ac2-66ea-4ef6-a132-07278738a8b5", "activity_id": "trajetoria",
+               "activity_version": "1.0.0", "context": "estudo", "narrative": "Texto sintético. ".repeat(96)}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+
+    for (path, authenticated, status) in [
+        ("/api/foundation", false, StatusCode::UNAUTHORIZED),
+        ("/api/personal", true, StatusCode::OK),
+        ("/api/export", true, StatusCode::OK),
+    ] {
+        let response = router
+            .clone()
+            .oneshot(request(path, "gzip", authenticated))
+            .await
+            .unwrap();
+        assert_eq!(response.status(), status);
+        assert!(!response.headers().contains_key(header::CONTENT_ENCODING));
+        assert_eq!(response.headers()[header::CACHE_CONTROL], "no-store");
+        if authenticated {
+            assert!(
+                to_bytes(response.into_body(), usize::MAX)
+                    .await
+                    .unwrap()
+                    .len()
+                    > 1024
+            );
+        }
+    }
+}
+
+#[tokio::test]
 async fn private_https_origin_preserves_host_and_rejects_wrong_origin_on_writes() {
     let root = private_test_root();
     let store = Store::open(&root.path().join("data"), &key()).unwrap();
