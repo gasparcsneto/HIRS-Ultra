@@ -585,7 +585,19 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   expect((await request.post('/api/personal/evidence', { headers, data: {
     node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: source, method: 'dpe', direction: 'relacionada', accepted: true,
   } })).status()).toBe(204)
-  await page.getByLabel('Foco do planejamento').selectOption(scope)
+  const focusSearch = page.getByLabel('Buscar área do plano')
+  const planningFocus = page.getByLabel('Foco do planejamento')
+  const initialRevision = (await (await request.get('/api/personal/hmaa')).json()).revision
+  await focusSearch.fill('CONTROLE COGNITIVO')
+  await expect(planningFocus.locator(`option[value="${scope}"]`)).toHaveCount(1)
+  await expect(planningFocus.locator('option[value="baddeley-manutencao-verbal"]')).toHaveCount(0)
+  await focusSearch.press('Enter')
+  expect((await (await request.get('/api/personal/hmaa')).json()).revision).toBe(initialRevision)
+  await planningFocus.selectOption(scope)
+  await focusSearch.fill('área sintética sem correspondência')
+  await expect(page.getByText('Nenhuma área corresponde à busca.', { exact: true })).toBeVisible()
+  await expect(planningFocus).toHaveValue(scope)
+  await focusSearch.clear()
   await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
   await page.getByLabel('Tempo por sessão em minutos').fill('12')
   await page.getByLabel('Fuso do orçamento diário').selectOption('-180')

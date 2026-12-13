@@ -117,6 +117,9 @@ filtra vínculos elegíveis para conclusão e reaproveitamento.
 Os relatórios mostram vínculos autorizados da área para preservar
 a distinção entre restrições do plano e cobertura de registros.
 
+Na configuração, a busca filtra os nomes ou identificadores das áreas
+do plano. A seleção atual fica disponível ao explorar outros resultados.
+
 Quando a investigação pontual tem um foco definido, o plano sinaliza
 quais roteiros estão ligados a um indicador sem vínculo vigente.
 O contexto é considerado se foi selecionado no plano. Em caso de

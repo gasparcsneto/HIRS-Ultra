@@ -1,7 +1,7 @@
-import { lazy, useEffect, useState, type FormEvent } from 'react'
+import { lazy, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { api, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
-  assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions, resultKinds,
+  assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
   type RecordedProtocolVersions,
 } from './evidence-integration'
 import type { CognitiveKind, Observation } from './cognitive-activity'
@@ -159,14 +159,14 @@ function scopeOptions(scopes: Scope[], isDisabled?: (id: string) => boolean) {
   ))
 }
 
-function disabledScope(id: string, scopes: Scope[], overrides: Settings['overrides']) {
+function disabledScope(id: string, scopes: ReadonlyMap<string, Scope>, overrides: Settings['overrides']) {
   const pending = [id]
   const visited = new Set<string>()
   for (const entry of pending) {
     if (visited.has(entry)) continue
     if (overrides[entry] === 0) return true
     visited.add(entry)
-    pending.push(...(scopes.find((scope) => scope.id === entry)?.parents ?? []))
+    pending.push(...(scopes.get(entry)?.parents ?? []))
   }
   return false
 }
@@ -179,12 +179,21 @@ export function ModularAssessment() {
   const jumpToReport = route.get('ir') === 'relatorio'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
+  const [focusSearch, setFocusSearch] = useState('')
   const [editScope, setEditScope] = useState('')
   const [reportScope, setReportScope] = useState('')
   const [evidence, setEvidence] = useState('')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const scopeById = useMemo(() => new Map(snapshot?.scopes.map((scope) => [scope.id, scope])), [snapshot?.scopes])
+  const normalizedFocusSearch = normalizeAtlasSearch(focusSearch.trim())
+  const matchingFocus = useMemo(() => [...scopeById.values()].filter((scope) =>
+    !normalizedFocusSearch || normalizeAtlasSearch(scope.label).includes(normalizedFocusSearch)
+      || scope.id.includes(normalizedFocusSearch),
+  ), [scopeById, normalizedFocusSearch])
+  const selectedFocus = scopeById.get(draft?.focus ?? '')
+  const shownFocus = selectedFocus && !matchingFocus.includes(selectedFocus) ? [selectedFocus, ...matchingFocus] : matchingFocus
 
   async function perform(task: () => Promise<void>) {
     setBusy(true)
@@ -209,7 +218,7 @@ export function ModularAssessment() {
     setEditScope((current) => current || result.report.scope)
     if (resetDraft) {
       const ready = prepareFocus && result.protocols.some((item) => item.id === protocolId && item.scope === scope)
-        && !disabledScope(scope, result.scopes, result.settings.overrides)
+        && !disabledScope(scope, new Map(result.scopes.map((item) => [item.id, item])), result.settings.overrides)
       setDraft(ready ? { ...result.settings, focus: scope } : result.settings)
       setEvidence('')
     }
@@ -316,8 +325,17 @@ export function ModularAssessment() {
                 <option value={0}>Nenhuma</option><option value={1}>Baixa</option>
                 <option value={2}>Moderada</option><option value={3}>Alta</option>
               </select></label>
-              <label>Foco do planejamento<select value={draft.focus ?? ''} onChange={(event) => update({ focus: event.target.value || null })}>
-                <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
+              <label>Buscar área do plano<input type="search" value={focusSearch} aria-controls="hmaa-planning-focus"
+                onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault() }}
+                onChange={(event) => setFocusSearch(event.target.value)} />
+                {normalizedFocusSearch && <small role="status">{matchingFocus.length === 0 ? 'Nenhuma área corresponde à busca.'
+                  : `${matchingFocus.length} ${matchingFocus.length === 1 ? 'área encontrada' : 'áreas encontradas'}.`}</small>}
+              </label>
+              <label>Foco do planejamento<select id="hmaa-planning-focus" value={draft.focus ?? ''} onChange={(event) => {
+                update({ focus: event.target.value || null })
+                setFocusSearch('')
+              }}>
+                <option value="">Todos os escopos ativos</option>{scopeOptions(shownFocus, (id) => disabledScope(id, scopeById, draft.overrides))}
               </select><small>Escolha uma área para incluir os protocolos originais ligados a ela.</small></label>
               <label>Temporalidade<select value={draft.temporality.mode}
                 aria-describedby={draft.temporality.mode === 'multimetodo' ? 'hmaa-multimethod-help' : undefined}
@@ -358,7 +376,7 @@ export function ModularAssessment() {
                 const overrides = { ...draft.overrides }
                 if (event.target.value === '') delete overrides[editScope]
                 else overrides[editScope] = Number(event.target.value)
-                const focus = draft.focus && disabledScope(draft.focus, snapshot.scopes, overrides) ? null : draft.focus
+                const focus = draft.focus && disabledScope(draft.focus, scopeById, overrides) ? null : draft.focus
                 update({ overrides, focus })
               }}>
                 <option value="">Herdar profundidade</option><option value={0}>Desativar área</option>
@@ -417,8 +435,8 @@ export function ModularAssessment() {
         </ul>}
         <p><a href={'#planejamento?' + new URLSearchParams({ relatorio: reportScope })}>Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
         <ProtocolLibrary protocolId={protocolId} activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
-          chooseScope={(scope) => update({ focus: scope })}
-          enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />
+          chooseScope={(scope) => { update({ focus: scope }); setFocusSearch('') }}
+          enabled={(scope) => !disabledScope(scope, scopeById, draft.overrides)} />
       </section>
       <section className="card panel" aria-labelledby="hmaa-report">
         <label className="hmaa-report-select">Área do relatório<select value={reportScope} disabled={busy}
