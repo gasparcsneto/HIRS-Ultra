@@ -1,6 +1,6 @@
 {
-  "version": "1.74.0",
-  "ontology_release": "0.168.0",
+  "version": "1.75.0",
+  "ontology_release": "0.169.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8473,6 +8473,54 @@
       "context": "Leitura voluntária de material próprio, sem armazenar áudio ou texto.",
       "window": "Da primeira à segunda leitura, com redação mantida.",
       "limitation": "Ênfase pretendida e percebida podem divergir. Sem instrumentação acústica, o relato não mede duração, frequência ou intensidade física. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs169-escalares-unicode": {
+      "method": "Contar os valores retornados pelo iterador de caracteres do extrator 1.5.0 após a preparação do canal.",
+      "context": "Uma fonte textual disponível na representação local processada.",
+      "window": "Uma ingestão voluntária por fonte.",
+      "limitation": "Composição Unicode, espaços e quebras afetam a contagem. A medida não equivale a bytes, grafemas percebidos ou habilidades. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-tokens-alfanumericos": {
+      "method": "Contar os elementos após a segmentação por caracteres que não sejam letras ou números no extrator.",
+      "context": "Texto disponível, com idioma, gênero e canal não presumidos.",
+      "window": "Do início ao fim da representação processada.",
+      "limitation": "Não é análise linguística morfológica. Números podem contar como unidades e sinais internos podem dividir uma palavra de uso corrente. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-tipos-com-caixa-original": {
+      "method": "Formar o conjunto de sequências originais, preservando maiúsculas, minúsculas e marcas presentes na representação.",
+      "context": "Texto disponível por fonte processada na mesma versão.",
+      "window": "Uma fonte e uma regra de segmentação.",
+      "limitation": "Variações de caixa e grafia podem contar separadamente. A medida depende da extensão, do gênero e do canal. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-mattr-20": {
+      "method": "Mover uma janela de vinte sequências por uma posição de cada vez. Em cada uma, dividir o total distinto por vinte e calcular a média das proporções.",
+      "context": "Texto disponível com pelo menos vinte sequências na regra do extrator.",
+      "window": "Todas as janelas sobrepostas dentro da mesma fonte.",
+      "limitation": "Janelas sobrepostas compartilham material. Textos curtos ficam sem valor e a medida não fornece pontuação psicológica. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-linhas-nao-vazias": {
+      "method": "Separar em linhas e contar as que conservam conteúdo depois de remover espaços periféricos.",
+      "context": "Inclui mudanças de linha declaradas no arquivo e separadores inseridos pelo importador, quando aplicável.",
+      "window": "Uma fonte processada.",
+      "limitation": "Quebra de linha é convenção de edição ou importação e não indica complexidade textual. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-blocos-separados-por-linhas-vazias": {
+      "method": "Iniciar novo bloco quando uma linha não vazia aparece no início ou após uma linha vazia.",
+      "context": "Uma fonte, com a disposição da representação processada preservada dentro dos limites do canal.",
+      "window": "Do início ao fim das linhas disponíveis.",
+      "limitation": "Um bloco não é necessariamente um parágrafo semântico. A junção entre registros pode inserir só uma quebra, sem criar dois blocos. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-marcas-da-lista-de-pontuacao": {
+      "method": "Contar apenas os sete valores escalares definidos na versão 1.5.0. Sequências de três pontos contêm três ocorrências e o símbolo único de reticências contém uma.",
+      "context": "Uma fonte textual e a lista fechada de marcas do extrator.",
+      "window": "Uma ingestão disponível.",
+      "limitation": "Ficam fora sinais não enumerados e a contagem não mede gramática ou legibilidade. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs169-unidades-textuais-por-canal": {
+      "method": "Para JSON ou CSV, contar entradas textuais válidas antes de concatenar a representação. Para TXT ou colagem, registrar uma unidade por fonte disponível.",
+      "context": "Canal declarado e consentimento válido por fonte.",
+      "window": "Durante a leitura e aceitação da fonte.",
+      "limitation": "Unidades de canais diferentes têm definições distintas e não equivalem a palavras, documentos independentes ou comprimento equivalente. Fontes revogadas ou indisponíveis permanecem sem essa medida."
     }
   }
 }

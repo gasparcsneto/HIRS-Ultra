@@ -470,6 +470,14 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   expect(data.digital_sources[0].punctuation_marks).toBe(1)
   expect(data.digital_sources[0].paragraph_blocks).toBe(1)
   expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
+  const words = page.getByRole('link', { name: 'Palavras', exact: true })
+  await expect(words).toHaveAttribute('href', '#atlas?caracteristica=hirs169-tokens-alfanumericos&perspectiva=processual')
+  await expect(page.getByRole('link', { name: 'Diversidade lexical em janelas de 20 palavras' })).toHaveCount(0)
+  await words.click()
+  await expect(page.getByText(/Contar os elementos após a segmentação por caracteres/)).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('alert')).toHaveText('É necessário consentimento ativo.')
+  await expect(page.getByRole('region', { name: 'Processual', exact: true })).toHaveCount(0)
 })
 
 test('compara escolhas de planejamento e abstenção na calibração', async ({ page }) => {

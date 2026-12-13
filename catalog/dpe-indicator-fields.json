@@ -1,0 +1,13 @@
+{
+  "extractor_version": "1.5.0",
+  "fields": {
+    "characters": "hirs169-escalares-unicode",
+    "words": "hirs169-tokens-alfanumericos",
+    "distinct_words": "hirs169-tipos-com-caixa-original",
+    "mattr20": "hirs169-mattr-20",
+    "nonempty_lines": "hirs169-linhas-nao-vazias",
+    "paragraph_blocks": "hirs169-blocos-separados-por-linhas-vazias",
+    "punctuation_marks": "hirs169-marcas-da-lista-de-pontuacao",
+    "document_units": "hirs169-unidades-textuais-por-canal"
+  }
+}

@@ -36,7 +36,7 @@ export interface Foundation {
   }
   ontology: {
     release: string
-    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string }[]
+    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string; operationalization?: string }[]
     relations: { predicate: string; from: { id: string; version: number }; to: { id: string; version: number } }[]
   }
   skae: {

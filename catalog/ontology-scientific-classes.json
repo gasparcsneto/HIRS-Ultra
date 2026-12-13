@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.168.0",
+  "ontology_release": "0.169.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4005,6 +4005,19 @@
     "hirs168-repeticoes-com-pausas-anotadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs168-resultado-de-aprendizagem-buscado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs168-sentido-atribuido-na-narrativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs168-sequencia-narrativa-com-desfecho-desfavoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs168-sequencia-narrativa-com-desfecho-desfavoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "dpe169-diversidade-de-formas": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "dpe169-extensao-textual": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "dpe169-organizacao-formal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "dpe169-representacao-textual-processada": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "dpe169-unidades-por-canal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs169-blocos-separados-por-linhas-vazias": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-escalares-unicode": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-linhas-nao-vazias": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-marcas-da-lista-de-pontuacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-mattr-20": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-tipos-com-caixa-original": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-tokens-alfanumericos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs169-unidades-textuais-por-canal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -2867,6 +2867,28 @@ class OntologyExpansionTest(unittest.TestCase):
              "panadero-revisao-srl-2017-pintrich"},
         )
 
+    def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-observaveis-do-extrator-dpe.tsv"
+        sources = review.load(catalog / "sources/hio-observaveis-do-extrator-dpe-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        active, parents, links = current_graph(release)
+        fields = review.load(catalog / "dpe-indicator-fields.json")["fields"]
+        expected = {"dpe169-extensao-textual": {"characters", "words"},
+                    "dpe169-diversidade-de-formas": {"distinct_words", "mattr20"},
+                    "dpe169-organizacao-formal": {"nonempty_lines", "paragraph_blocks", "punctuation_marks"},
+                    "dpe169-unidades-por-canal": {"document_units"}}
+        self.assertEqual(len(set(fields.values())), 8)
+        for target, keys in expected.items():
+            self.assertEqual(set(links[target]), {fields[key] for key in keys})
+            self.assertEqual(parents[target], {"dpe169-representacao-textual-processada"})
+            self.assertEqual(classes.overrides(sheet)[target], (1, "agrupamento"))
+        self.assertTrue(all(active[indicator]["kind"] == "indicador" for indicator in fields.values()))
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")

@@ -373,6 +373,28 @@ mod block_tests {
     use super::{count_blocks, mattr};
 
     #[test]
+    fn atlas_field_catalogue_matches_the_versioned_extractor() {
+        let catalogue: serde_json::Value =
+            serde_json::from_str(include_str!("../../../catalog/dpe-indicator-fields.json"))
+                .unwrap();
+        assert_eq!(catalogue["extractor_version"], super::EXTRACTOR_VERSION);
+        let fields = catalogue["fields"].as_object().unwrap();
+        assert_eq!(fields.len(), 8);
+        for field in [
+            "characters",
+            "words",
+            "distinct_words",
+            "nonempty_lines",
+            "document_units",
+            "punctuation_marks",
+            "paragraph_blocks",
+            "mattr20",
+        ] {
+            assert!(fields[field].is_string(), "{field}");
+        }
+    }
+
+    #[test]
     fn lexical_window_handles_short_and_repeated_forms() {
         assert_eq!(mattr("curto"), None);
         assert_eq!(mattr(&"Lua LUA lua ".repeat(7)), Some(0.05));

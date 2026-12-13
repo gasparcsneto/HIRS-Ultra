@@ -288,6 +288,7 @@ export function EvidenceIntegration({ nodes, relations, initialNode, classLabels
         {visibleResults.length < matches.length && <button type="button" className="button secondary"
           onClick={() => setResultLimit((previous) => previous + atlasSearchPageSize)}>Mostrar mais resultados da busca</button>}
         {selected?.definition && <p>{selected.definition}</p>}
+        {selected?.kind === 'indicador' && selected.operationalization && !dossier && <p>{selected.operationalization}</p>}
         <button className="button secondary" disabled={!selected} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
       </fieldset>
       {error && <p role="alert" className="alert">{error}</p>}

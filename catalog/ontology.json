@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.168.0",
+  "release": "0.169.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -49271,6 +49271,170 @@
         "cogatlas-concepts-2026-12-13"
       ],
       "operationalization": "Se desejar, leia duas vezes um enunciado neutro de sua autoria, realçando uma palavra diferente em cada leitura. Guarde somente a posição relativa enfatizada e o que quis realçar."
+    },
+    {
+      "id": "dpe169-representacao-textual-processada",
+      "kind": "subdominio",
+      "label": "Representação textual processada pelo DPE",
+      "definition": "Caracterização descritiva da forma e da organização de uma fonte textual preparada pelo extrator local.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "id": "dpe169-extensao-textual",
+      "kind": "faceta",
+      "label": "Extensão da representação textual no DPE",
+      "definition": "Dimensão do texto processado em unidades da regra local de caracteres ou segmentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "id": "dpe169-diversidade-de-formas",
+      "kind": "faceta",
+      "label": "Diversidade de formas no texto processado",
+      "definition": "Variação ou recorrência de formas textuais segundo uma regra de segmentação, normalização e janela declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "id": "dpe169-organizacao-formal",
+      "kind": "faceta",
+      "label": "Organização formal da representação importada",
+      "definition": "Conjunto de marcas gráficas e quebras presentes na representação do texto após a preparação da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "id": "dpe169-unidades-por-canal",
+      "kind": "faceta",
+      "label": "Unidades estruturais da fonte no DPE",
+      "definition": "Unidades que o importador aceitou antes de produzir a representação textual processada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "id": "hirs169-escalares-unicode",
+      "kind": "indicador",
+      "label": "Escalares Unicode no texto processado",
+      "definition": "Número de valores escalares Unicode da representação textual processada, incluindo espaços e quebras de linha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Contar os valores retornados pelo iterador de caracteres do extrator 1.5.0 após a preparação do canal."
+    },
+    {
+      "id": "hirs169-tokens-alfanumericos",
+      "kind": "indicador",
+      "label": "Sequências alfanuméricas no texto processado",
+      "definition": "Número de sequências não vazias separadas por caracteres que o extrator considera não alfanuméricos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Contar os elementos após a segmentação por caracteres que não sejam letras ou números no extrator."
+    },
+    {
+      "id": "hirs169-tipos-com-caixa-original",
+      "kind": "indicador",
+      "label": "Formas alfanuméricas distintas com maiúsculas preservadas",
+      "definition": "Número de sequências segmentadas diferentes entre si pela igualdade exata de texto no extrator.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Formar o conjunto de sequências originais, preservando maiúsculas, minúsculas e marcas presentes na representação."
+    },
+    {
+      "id": "hirs169-mattr-20",
+      "kind": "indicador",
+      "label": "Média de diversidade em janelas de vinte sequências",
+      "definition": "Média das proporções de sequências distintas em janelas consecutivas de vinte unidades alfanuméricas, após converter o texto para minúsculas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "covington-mcfall-mattr-2010"
+      ],
+      "operationalization": "Mover uma janela de vinte sequências por uma posição de cada vez. Em cada uma, dividir o total distinto por vinte e calcular a média das proporções."
+    },
+    {
+      "id": "hirs169-linhas-nao-vazias",
+      "kind": "indicador",
+      "label": "Linhas não vazias na representação processada",
+      "definition": "Número de linhas com conteúdo que permanece após desconsiderar o espaço ao redor da linha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Separar em linhas e contar as que conservam conteúdo depois de remover espaços periféricos."
+    },
+    {
+      "id": "hirs169-blocos-separados-por-linhas-vazias",
+      "kind": "indicador",
+      "label": "Blocos de linhas delimitados por linhas vazias",
+      "definition": "Contagem de sequências contíguas de linhas não vazias, separadas por pelo menos uma linha vazia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Iniciar novo bloco quando uma linha não vazia aparece no início ou após uma linha vazia."
+    },
+    {
+      "id": "hirs169-marcas-da-lista-de-pontuacao",
+      "kind": "indicador",
+      "label": "Ocorrências da lista de pontuação do extrator",
+      "definition": "Número de ocorrências de ponto, vírgula, dois pontos, ponto e vírgula, exclamação, interrogação ou reticências tipográficas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Contar apenas os sete valores escalares definidos na versão 1.5.0. Sequências de três pontos contêm três ocorrências e o símbolo único de reticências contém uma."
+    },
+    {
+      "id": "hirs169-unidades-textuais-por-canal",
+      "kind": "indicador",
+      "label": "Unidades textuais aceitas pelo canal de importação",
+      "definition": "Número de linhas de dados CSV ou de objetos JSON aceitos, com uma unidade para TXT ou texto colado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ],
+      "operationalization": "Para JSON ou CSV, contar entradas textuais válidas antes de concatenar a representação. Para TXT ou colagem, registrar uma unidade por fonte disponível."
     }
   ],
   "relations": [
@@ -109774,6 +109938,188 @@
       "source_ids": [
         "cogatlas-concepts-2026-12-13"
       ]
+    },
+    {
+      "from": {
+        "id": "dpe169-representacao-textual-processada",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "dpe169-extensao-textual",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-representacao-textual-processada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "dpe169-diversidade-de-formas",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-representacao-textual-processada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "dpe169-organizacao-formal",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-representacao-textual-processada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "dpe169-unidades-por-canal",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-representacao-textual-processada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-escalares-unicode",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-extensao-textual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-tokens-alfanumericos",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-extensao-textual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-tipos-com-caixa-original",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-diversidade-de-formas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-mattr-20",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-diversidade-de-formas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "covington-mcfall-mattr-2010"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-linhas-nao-vazias",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-organizacao-formal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-blocos-separados-por-linhas-vazias",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-organizacao-formal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-marcas-da-lista-de-pontuacao",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-organizacao-formal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs169-unidades-textuais-por-canal",
+        "version": 1
+      },
+      "to": {
+        "id": "dpe169-unidades-por-canal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hirs-dpe-extrator-1-5-0"
+      ]
     }
   ],
   "sources": [
@@ -110945,6 +111291,18 @@
       "id": "jrc-digcomp30-2025",
       "citation": "Cosgrove, J. e Cachia, R. DigComp 3.0: European Digital Competence Framework, 5ª ed., Joint Research Centre e Publications Office of the European Union, 2025. DOI on-line 10.2760/0001149, JRC144121. Áreas 1 a 5 e competências 1.1 a 5.4 conferidas no resumo oficial e confrontadas com a errata vigente. Direitos CC BY 4.0 conforme página de recursos do JRC. Rótulos em português, definições resumidas e indicadores originais de responsabilidade do HIRS Ultra, sem endosso da Comissão Europeia.",
       "locator": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144121",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "hirs-dpe-extrator-1-5-0",
+      "citation": "HIRS Ultra. Extrator DPE 1.5.0, rotina de preparação do canal, segmentação e redução do documento. Implementação fixada em a70d8de7842b3ece3f0db59874e6d713710a76a4, ancestral da referência do PR #33. Campos descritivos de engenharia de observação.",
+      "locator": "https://github.com/gasparcsneto/HIRS-Ultra/blob/a70d8de7842b3ece3f0db59874e6d713710a76a4/server/src/storage/digital.rs",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "covington-mcfall-mattr-2010",
+      "citation": "Covington, M. A. e McFall, J. D. (2010). Cutting the Gordian Knot: The Moving-Average Type–Token Ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100. DOI e metadados conferidos no Crossref. A janela de vinte sequências e a segmentação são especificações locais do DPE 1.5.0.",
+      "locator": "https://doi.org/10.1080/09296171003643098",
       "accessed_on": "2026-12-13"
     }
   ]
