@@ -64,14 +64,14 @@ type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
-    audio_frequencies?: [number, number];
+    audio_frequencies?: number[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
     length_case?: LengthCase; directional_cue?: DirectionalCue }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
-function tonePair(context: AudioContext, frequencies: [number, number], windowMs: number) {
+function tonePair(context: AudioContext, frequencies: readonly number[], windowMs: number) {
   const frames = Math.round(context.sampleRate * windowMs / 1000)
   const buffer = context.createBuffer(1, frequencies.length * frames, context.sampleRate)
   const samples = buffer.getChannelData(0)
@@ -521,6 +521,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           interrupt()
           setMessage('Áudio indisponível para esta tentativa. Confira a saída de som antes de tentar novamente.')
         }
+        if (frequencies.length !== 2) return failAudio()
         try {
           const audio = new AudioContext()
           activeAudio.current = audio
