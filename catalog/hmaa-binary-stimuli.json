@@ -4617,5 +4617,121 @@
         "statement_role": "registro"
       }
     ]
+  },
+  "comparar_padroes_pareados": {
+    "indicator": "hirs80-comparacao-pareada-de-padroes-simples",
+    "labels": [
+      "Três símbolos por linha",
+      "Quatro símbolos por linha"
+    ],
+    "prompt": "As duas linhas têm os mesmos símbolos, na mesma ordem?",
+    "legend": "Compare os dois padrões ao mesmo tempo.",
+    "limit_ms": 10000,
+    "yes": "Iguais",
+    "no": "Diferentes",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "○ △ □ │ ○ △ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇ ○ △ ○ │ ◇ □ △ ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "□ ◇ ○ │ □ △ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "△ ○ ◇ □ │ △ ○ ◇ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ □ △ │ ○ ◇ □ △",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "△ □ ○ │ △ □ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○ △ ○ □ │ ◇ △ ○ □",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇ ○ △ │ ◇ ○ △",
+        "expected": true
+      }
+    ]
+  },
+  "detectar_alvo_com_distrator": {
+    "indicator": "hirs80-alvo-presente-com-distrator-e-sem",
+    "labels": [
+      "Conjunto sem estrela",
+      "Conjunto com estrela"
+    ],
+    "prompt": "Há um triângulo no conjunto de seis símbolos?",
+    "legend": "Indique se encontrou o triângulo.",
+    "limit_ms": 8000,
+    "yes": "Triângulo presente",
+    "no": "Triângulo ausente",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "△ ○ ○ ○ ○ ○",
+        "expected": true,
+        "pair": "a"
+      },
+      {
+        "condition": 1,
+        "display": "○ ○ ✦ ○ ○ ○",
+        "expected": false,
+        "pair": "c"
+      },
+      {
+        "condition": 1,
+        "display": "○ ✦ ○ ○ △ ○",
+        "expected": true,
+        "pair": "b"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ ○ ○",
+        "expected": false,
+        "pair": "d"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ ○ ○",
+        "expected": false,
+        "pair": "c"
+      },
+      {
+        "condition": 1,
+        "display": "△ ○ ○ ○ ✦ ○",
+        "expected": true,
+        "pair": "a"
+      },
+      {
+        "condition": 1,
+        "display": "○ ○ ○ ○ ○ ✦",
+        "expected": false,
+        "pair": "d"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ △ ○",
+        "expected": true,
+        "pair": "b"
+      }
+    ]
   }
 }

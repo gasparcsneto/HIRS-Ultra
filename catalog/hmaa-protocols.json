@@ -13377,6 +13377,66 @@
           ]
         }
       }
+    },
+    {
+      "id": "comparar_padroes_pareados",
+      "title": "Comparar dois padrões visuais apresentados juntos",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 6,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Compare os símbolos dos dois padrões na mesma ordem. Escolha se são iguais ou diferentes. Pode pular, pausar ou encerrar.",
+      "edition": "1.0.0",
+      "scope": "chc21-gs",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Observar decisões de igualdade entre padrões apresentados simultaneamente, com três ou quatro símbolos em cada linha.",
+        "completion": "Guardar escolhas, omissões, confiança facultativa, pausas e latências de software para cada número de símbolos.",
+        "limitation": "São oito pares autorais, com ordem fixa e posições de diferença próprias. A latência inclui leitura visual, apresentação de software e método de entrada. Não estima uma capacidade de velocidade perceptiva.",
+        "consent": "Autorizo guardar cifradas minhas escolhas, omissões, confiança facultativa e marcas de tempo de software na comparação dos dois padrões.",
+        "atlas_node": "hirs80-comparacao-pareada-de-padroes-simples",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_padroes_pareados",
+          "reason": "Estímulos autorais na estrutura binária do HMAA. Operacionalização candidata ligada ao codebook CHC de 2014, com condições específicas de observação."
+        }
+      }
+    },
+    {
+      "id": "detectar_alvo_com_distrator",
+      "title": "Identificar um alvo com e sem um elemento irrelevante",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 6,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Procure o triângulo entre os seis símbolos. A estrela de quatro pontas pode aparecer e é irrelevante para a escolha. Pode pular, pausar ou encerrar.",
+      "edition": "1.0.0",
+      "scope": "chc21-gwm",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Descrever a decisão de presença do triângulo com quantidade fixa de símbolos, quando um círculo é substituído por uma estrela irrelevante.",
+        "completion": "Guardar escolhas, omissões, confiança facultativa, interrupções e duração de software por condição.",
+        "limitation": "A estrela difere dos círculos em forma e contraste percebido. A sequência pequena e fixa admite prática e efeitos de posição. As respostas não estimam controle de atenção geral ou tempos físicos.",
+        "consent": "Autorizo guardar cifradas minhas escolhas, omissões, confiança facultativa e marcas de software nesta busca por um triângulo.",
+        "atlas_node": "hirs80-alvo-presente-com-distrator-e-sem",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "detectar_alvo_com_distrator",
+          "reason": "Estímulos autorais na estrutura binária do HMAA. Operacionalização candidata ligada ao codebook CHC de 2014, com condições específicas de observação."
+        }
+      }
     }
   ]
 }

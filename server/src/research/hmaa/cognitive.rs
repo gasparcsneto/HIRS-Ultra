@@ -335,6 +335,30 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::CompararPadroesPareados {
+            let (first, second) = self.display.split_once(" │ ")?;
+            let size = match self.condition {
+                0 => 3,
+                1 => 4,
+                _ => return None,
+            };
+            let equal = first == second;
+            return (first.split_whitespace().count() == size
+                && second.split_whitespace().count() == size
+                && self.expected == equal)
+                .then_some(equal);
+        }
+        if kind == Kind::DetectarAlvoComDistrator {
+            let symbols = self.display.split_whitespace();
+            let stars = symbols.clone().filter(|symbol| *symbol == "✦").count();
+            let targets = symbols.clone().filter(|symbol| *symbol == "△").count();
+            return (self.condition < 2
+                && symbols.count() == 6
+                && stars == self.condition
+                && targets <= 1
+                && self.expected == (targets == 1))
+                .then_some(targets == 1);
+        }
         if kind == Kind::ClassificacaoDadoEExplicacao {
             let explanation = matches!(self.statement_role.as_ref()?, StatementRole::Explicacao);
             return (self.expected == explanation).then_some(explanation);
@@ -520,6 +544,8 @@ pub enum Kind {
     ContraexemploCondicional,
     DirecaoOlharEsquematico,
     ClassificacaoDadoEExplicacao,
+    CompararPadroesPareados,
+    DetectarAlvoComDistrator,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -816,6 +842,8 @@ pub enum Block {
     ContraexemploCondicional { trials: Vec<Detection> },
     DirecaoOlharEsquematico { trials: Vec<Detection> },
     ClassificacaoDadoEExplicacao { trials: Vec<Detection> },
+    CompararPadroesPareados { trials: Vec<Detection> },
+    DetectarAlvoComDistrator { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1097,6 +1125,8 @@ impl Block {
             Self::ClassificacaoDadoEExplicacao { trials } => {
                 (trials, Kind::ClassificacaoDadoEExplicacao)
             }
+            Self::CompararPadroesPareados { trials } => (trials, Kind::CompararPadroesPareados),
+            Self::DetectarAlvoComDistrator { trials } => (trials, Kind::DetectarAlvoComDistrator),
 
             _ => return None,
         };
@@ -1515,7 +1545,9 @@ impl Submission {
             | Block::ConfiancaLogica { .. }
             | Block::ContraexemploCondicional { .. }
             | Block::DirecaoOlharEsquematico { .. }
-            | Block::ClassificacaoDadoEExplicacao { .. } => {
+            | Block::ClassificacaoDadoEExplicacao { .. }
+            | Block::CompararPadroesPareados { .. }
+            | Block::DetectarAlvoComDistrator { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

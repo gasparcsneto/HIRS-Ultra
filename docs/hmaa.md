@@ -920,3 +920,24 @@ pontuação psicométrica.
 [Fenigstein et al.](https://doi.org/10.1037/h0076760) ·
 [Neff](https://doi.org/10.1080/15298860309032) ·
 [McAdams e McLean](https://doi.org/10.1177/0963721413475622)
+
+### Comparação de padrões e detecção com distrator
+
+Duas tarefas originais do Advanced usam oito tentativas cada e
+reutilizam o fluxo binário. Na primeira, duas linhas aparecem juntas
+com três ou quatro símbolos em cada uma. As respostas registram
+igualdade na ordem apresentada. Os pares diferentes mudam um único
+símbolo.
+
+Na segunda, o conjunto sempre contém seis símbolos. Quatro bases
+aparecem com e sem a substituição de um círculo por uma estrela.
+Presença do triângulo e presença da estrela têm duas observações
+por combinação, com posição média igual na sequência fixa. A instrução
+identifica a estrela como irrelevante para a resposta.
+
+As tarefas registram respostas, omissões, confiança facultativa,
+interrupções e tempo de software. Forma, familiaridade, repetição da
+base, dispositivo e entrada limitam as comparações. Os vínculos ao
+codebook CHC documentam operacionalizações candidatas. Velocidade
+perceptiva e controle geral da atenção continuam indeterminados.
+[Indicadores e revisão no Atlas](../catalog/ontology.json)

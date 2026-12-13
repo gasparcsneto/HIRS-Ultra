@@ -789,9 +789,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               <TransformationBoard label="Grade proposta" rows={fixed.transform.proposed_grid} />
             </div>
           </> : fixed.trace ? <RouteBoard trace={fixed.trace} /> : fixed.proportion
-            ? <CardTable problem={fixed.proportion} /> : kind === 'busca_visual'
+            ? <CardTable problem={fixed.proportion} /> : kind === 'busca_visual' || kind === 'detectar_alvo_com_distrator'
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
+            </div>
+            : kind === 'comparar_padroes_pareados' ? <div aria-label="Dois padrões simultâneos" role="group">
+              {fixed.display.split(' │ ').map((pattern, index) =>
+                <p className="cognitive-cue numerical-stimulus" key={index}>{pattern}</p>)}
             </div>
             : fixed.display && <p className="cognitive-cue numerical-stimulus">{fixed.display}</p>}
         </> : visual ? <>

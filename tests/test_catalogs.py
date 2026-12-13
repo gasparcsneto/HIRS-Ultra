@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 313)
+        self.assertEqual(len({row["id"] for row in protocols}), 315)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 267)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 133, 3: 100, 4: 32, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 133, 3: 102, 4: 32, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -852,7 +852,8 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
+                                    "comparar_padroes_pareados", "detectar_alvo_com_distrator"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -999,6 +1000,36 @@ class CatalogTest(unittest.TestCase):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
                     self.assertEqual(sum(row["expected"] for row in group), positives)
+            elif name in {"comparar_padroes_pareados", "detectar_alvo_com_distrator"}:
+                cells, positions, comparisons = Counter(), Counter(), {}
+                for position, row in enumerate(trials, start=1):
+                    condition = row["condition"]
+                    if name == "comparar_padroes_pareados":
+                        a, b = (line.split() for line in row["display"].split(" │ "))
+                        self.assertEqual(len(a), 3 + condition)
+                        self.assertEqual(len(b), len(a))
+                        differences = sum(symbol_a != symbol_b for symbol_a, symbol_b in zip(a, b))
+                        self.assertIn(differences, (0, 1))
+                        expected = differences == 0
+                    else:
+                        symbols = row["display"].split()
+                        self.assertEqual(len(symbols), 6)
+                        self.assertLessEqual(symbols.count("△"), 1)
+                        self.assertEqual(symbols.count("✦"), condition)
+                        expected = "△" in symbols
+                        base = row["display"].replace("✦", "○")
+                        previous, tested = comparisons.setdefault(row["pair"], (base, []))
+                        self.assertEqual(base, previous)
+                        tested.append(condition)
+                    self.assertEqual(row["expected"], expected)
+                    cell = (condition, expected)
+                    cells[cell] += 1
+                    positions[cell] += position
+                self.assertEqual(cells, {(condition, expected): 2 for condition in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+                if name == "detectar_alvo_com_distrator":
+                    self.assertEqual(len(comparisons), 4)
+                    self.assertTrue(all(sorted(tested) == [0, 1] for _, tested in comparisons.values()))
             elif name == "classificacao_dado_e_explicacao":
                 cells, positions = Counter(), Counter()
                 for position, row in enumerate(trials, start=1):

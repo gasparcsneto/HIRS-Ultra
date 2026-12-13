@@ -2552,3 +2552,57 @@ test('separa registro e explicação e retoma a tarefa em 320 px', async ({ page
   await page.reload()
   await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
 })
+
+for (const design of [
+  {
+    id: 'comparar_padroes_pareados',
+    scope: 'chc21-gs',
+    title: 'Comparar dois padrões visuais apresentados juntos',
+    legend: 'Compare os dois padrões ao mesmo tempo.',
+    option: 'Iguais',
+  },
+  {
+    id: 'detectar_alvo_com_distrator',
+    scope: 'chc21-gwm',
+    title: 'Identificar um alvo com e sem um elemento irrelevante',
+    legend: 'Indique se encontrou o triângulo.',
+    option: 'Triângulo presente',
+  },
+]) {
+  test(`apresenta e retoma o contraste visual ${design.id} em 320 px`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    expect((await request.post('/api/personal/profile', {
+      headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+    })).status()).toBe(204)
+    await page.setViewportSize({ width: 320, height: 740 })
+    const path = new URLSearchParams({ escopo: design.scope, protocolo: design.id, preparar: '1' })
+    await page.goto('/#avaliacoes-modulares?' + path)
+    await page.getByLabel('Perfil de profundidade').selectOption('3')
+    await page.getByLabel('Tempo diário em minutos').fill('60')
+    await page.getByRole('button', { name: /Salvar configuração/ }).click()
+    await page.getByRole('button', { name: `Iniciar ${design.title} em `, exact: false }).click()
+    const task = page.getByRole('group', { name: design.legend, exact: true })
+    await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+    await task.getByRole('checkbox').check()
+    await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    if (design.id === 'comparar_padroes_pareados') {
+      await expect(task.getByRole('group', { name: 'Dois padrões simultâneos' }).locator('p')).toHaveText(['○ △ □', '○ △ □'])
+    } else {
+      await expect(task.getByRole('img', { name: 'Conjunto para busca visual' }).locator('span')).toHaveText(['△', '○', '○', '○', '○', '○'])
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+    await task.getByRole('button', { name: design.option, exact: true }).click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+    const saving = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+      && request.postDataJSON().action === 'salvar_experimento')
+    await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+    const block = (await saving).postDataJSON().observation.block
+    expect(block.kind).toBe(design.id)
+    expect(block.trials).toHaveLength(1)
+    expect(block.trials[0]).toMatchObject({ response: true, confidence: null })
+    await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    await page.reload()
+    await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+  })
+}
