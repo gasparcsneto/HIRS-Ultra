@@ -1,5 +1,5 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1671,6 +1671,99 @@
       "kind": "instrumento",
       "construct_ids": [
         "cse-autoestima-coletiva"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-36-en-gratz-2004",
+      "title": "DERS-36, publicação original em inglês (2004)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "language": "en",
+      "publication_year": 2004,
+      "kind": "instrumento",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-16-bjureberg-2016",
+      "title": "DERS-16, forma breve em inglês publicada por Bjureberg et al. (2016)",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "language": "en",
+      "publication_year": 2016,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-36-ptbr-miguel-2017",
+      "title": "DERS-36 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "language": "pt-BR",
+      "publication_year": 2017,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-16-ptbr-miguel-2017",
+      "title": "DERS-16 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "language": "pt-BR",
+      "publication_year": 2017,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-ptbr-cancian-2019",
+      "title": "Adaptação brasileira da DERS, estudo de Cancian et al. (2019)",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "language": "pt-BR",
+      "publication_year": 2019,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

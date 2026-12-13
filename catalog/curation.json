@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -603,6 +603,109 @@
         "cse-autoestima-coletiva"
       ],
       "note": "O resumo publicado documenta quatro subescalas. Formulário, autorização, pontuação e evidências de uso no HIRS permanecem em investigação."
+    },
+    {
+      "id": "ders-36-en-gratz-2004",
+      "name": "DERS-36, publicação original em inglês (2004)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "rights_source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-16-bjureberg-2016",
+      "name": "DERS-16, forma breve em inglês publicada por Bjureberg et al. (2016)",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "rights_source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-36-ptbr-miguel-2017",
+      "name": "DERS-36 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "rights_source": "https://doi.org/10.1002/jclp.22404",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-16-ptbr-miguel-2017",
+      "name": "DERS-16 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "rights_source": "https://doi.org/10.1002/jclp.22404",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-ptbr-cancian-2019",
+      "name": "Adaptação brasileira da DERS, estudo de Cancian et al. (2019)",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "rights_source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
     }
   ]
 }

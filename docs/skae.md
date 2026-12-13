@@ -289,3 +289,23 @@ eventuais evidências brasileiras e digitais e o enquadramento profissional est�
 pendentes. O dossiê permanece com aplicação restrita. Os roteiros HMAA do Atlas
 coletam registros descritivos originais com consentimento próprio.
 [Publicação primária](https://doi.org/10.1177/0146167292183006)
+
+### DERS-36 e DERS-16
+
+A identidade canônica agrupa a forma longa de 2004, a forma breve de
+Bjureberg e três registros de publicação relativos às aplicações
+brasileiras. O estudo da DERS-16 incluiu amostras na Suécia e nos Estados
+Unidos, com conteúdo de cinco dos seis domínios originais. As duas formas
+brasileiras analisadas por Miguel e colaboradores preservam suas próprias
+ligações de edição. A adaptação relatada por Cancian e colaboradores tem
+registro documental próprio e correspondência de formulário a confirmar.
+[Forma original](https://doi.org/10.1023/b:joba.0000007455.08539.94) · [Forma breve, métodos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4882111/) · [Miguel et al., PMID 27717003](https://pubmed.ncbi.nlm.nih.gov/27717003/) · [Cancian et al., PMID 30234889](https://pubmed.ncbi.nlm.nih.gov/30234889/)
+
+Miguel e colaboradores relatam limitação nos índices de validade e
+confiabilidade do domínio de consciência na forma longa em 725 adultos
+voluntários. Cancian e colaboradores relatam reprodução dos seis fatores
+na sua amostra de conveniência com 377 participantes. Esses achados
+permanecem vinculados aos respectivos desenhos. A licença do artigo
+brasileiro e os direitos sobre o formulário requerem verificação separada.
+As cinco entradas preservam o bloqueio de aplicação.
+[Comparação brasileira das formas](https://doi.org/10.1002/jclp.22404) · [Adaptação brasileira e licença do artigo](https://doi.org/10.1590/2237-6089-2017-0128)

@@ -13695,6 +13695,201 @@
           "observable": "Incerteza sobre a avaliação externa"
         }
       ]
+    },
+    {
+      "id": "registrar_emocao_notada_na_ocasiao",
+      "title": "Situar quando uma emoção foi percebida",
+      "instruction": "Escolha uma ocasião neutra. Você pode indicar se notou uma emoção sem dizer qual foi. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir percepção durante a ocasião de reconhecimento posterior.",
+      "completion": "Guardar o relato com identificação de incerteza, omissão ou ausência de informação.",
+      "edition": "1.0.0",
+      "scope": "gratz-recorte-conceitual-regulacao",
+      "method": "reflexao",
+      "source": "gratz-roemer-regulacao-afetiva-2004",
+      "limitation": "O momento é declarado. Uma sensação física ou uma explicação posterior não estabelece quando a emoção foi percebida.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs103-percepcao-de-experiencia-emocional-na-ocasiao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gratz-recorte-conceitual-regulacao-percepcao-propria",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar quando uma emoção foi percebida» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que momento cotidiano você escolheu, se quiser identificá-lo de modo genérico?",
+          "observable": "Ocasião selecionada"
+        },
+        {
+          "prompt": "Você percebeu alguma emoção naquele momento, só depois, ou a ordem ficou incerta?",
+          "observable": "Momento declarado da percepção"
+        },
+        {
+          "prompt": "O que conseguiu informar sem identificar a emoção ou o episódio?",
+          "observable": "Indeterminação ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "comparar_duas_leituras_de_emocao",
+      "title": "Distinguir dois nomes possíveis para uma emoção",
+      "instruction": "Use um exemplo fictício ou um incômodo leve que possa descrever em palavras genéricas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Documentar uma distinção ou dúvida entre duas interpretações da experiência.",
+      "completion": "Guardar o relato com identificação de incerteza, omissão ou ausência de informação.",
+      "edition": "1.0.0",
+      "scope": "gratz-recorte-conceitual-regulacao",
+      "method": "reflexao",
+      "source": "gratz-roemer-regulacao-afetiva-2004",
+      "limitation": "Os nomes expressam a interpretação de quem registra. Podem coexistir e sua causa pode permanecer incerta.",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs39-emocao-distincao-relatada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gratz-recorte-conceitual-regulacao-compreensao-propria",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Distinguir dois nomes possíveis para uma emoção» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a ocasião escolhida?",
+          "observable": "Ocasião e natureza fictícia ou recordada"
+        },
+        {
+          "prompt": "Se dois nomes lhe pareceram possíveis, o que ajudou a distingui-los?",
+          "observable": "Indício usado para distinguir as interpretações"
+        },
+        {
+          "prompt": "Que aspecto permaneceu incerto ou admitiu as duas interpretações?",
+          "observable": "Sobreposição ou incerteza referida"
+        }
+      ]
+    },
+    {
+      "id": "separar_admissao_de_emocao_e_fato",
+      "title": "Separar admitir uma emoção de aceitar o fato",
+      "instruction": "Use uma situação fictícia ou de baixo incômodo. Você pode omitir os detalhes da situação e da experiência. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Situar a disposição declarada diante da emoção e do acontecimento.",
+      "completion": "Guardar o relato com identificação de incerteza, omissão ou ausência de informação.",
+      "edition": "1.0.0",
+      "scope": "gratz-recorte-conceitual-regulacao",
+      "method": "reflexao",
+      "source": "gratz-roemer-regulacao-afetiva-2004",
+      "limitation": "O relato é referente a uma ocasião. Admitir a experiência não determina se a pessoa concorda com o que ocorreu.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs39-emocao-aceitacao-episodio",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gratz-recorte-conceitual-regulacao-aceitacao-propria",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Separar admitir uma emoção de aceitar o fato» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ocasião genérica você escolheu?",
+          "observable": "Ocasião sem conteúdo identificável"
+        },
+        {
+          "prompt": "Você pôde admitir que havia uma emoção, quis afastá-la ou ficou incerto?",
+          "observable": "Disposição declarada em relação à emoção"
+        },
+        {
+          "prompt": "A sua posição sobre o acontecimento tinha um alvo diferente?",
+          "observable": "Distinção entre experiência e fato"
+        }
+      ]
+    },
+    {
+      "id": "registrar_acao_pretendida_com_emocao",
+      "title": "Situar uma ação pretendida enquanto havia uma emoção",
+      "instruction": "Escolha uma atividade cotidiana segura e um episódio que possa registrar sem identificar ninguém. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Descrever a sequência entre intenção, experiência relatada e execução.",
+      "completion": "Guardar o relato com identificação de incerteza, omissão ou ausência de informação.",
+      "edition": "1.0.0",
+      "scope": "gratz-recorte-conceitual-regulacao",
+      "method": "reflexao",
+      "source": "gratz-roemer-regulacao-afetiva-2004",
+      "limitation": "A sequência e as condições declaradas podem compartilhar origem. Não atribua uma causa à emoção com base neste relato.",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs39-acao-pretendida-emocao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gratz-recorte-conceitual-regulacao-acao-dirigida",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar uma ação pretendida enquanto havia uma emoção» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação estava prevista antes de começar?",
+          "observable": "Ação pretendida"
+        },
+        {
+          "prompt": "A ação foi iniciada, continuada ou adiada? Em que ponto a emoção foi percebida?",
+          "observable": "Execução e ordem declaradas"
+        },
+        {
+          "prompt": "Havia alguma oportunidade ou restrição externa que coexistiu com o episódio?",
+          "observable": "Contexto e informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_opcao_emocional_disponivel_e_usada",
+      "title": "Distinguir uma opção percebida de uma opção usada",
+      "instruction": "Escolha uma situação fictícia ou de incômodo leve. Você pode indicar que nenhuma opção foi lembrada. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir acesso percebido na ocasião de ação relatada.",
+      "completion": "Guardar o relato com identificação de incerteza, omissão ou ausência de informação.",
+      "edition": "1.0.0",
+      "scope": "ders-estrutura-documental",
+      "method": "reflexao",
+      "source": "bjureberg-et-al-ders16-2016",
+      "limitation": "A disponibilidade e o uso são declarações sobre o episódio. Não estabelecem eficácia, dificuldade estável nem pontuação de instrumento.",
+      "template": {
+        "id": "relatar_barreira_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs157-acesso-percebido-e-uso-de-estrategia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ders-acesso-percebido-a-estrategias",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Distinguir uma opção percebida de uma opção usada» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que situação genérica você está usando?",
+          "observable": "Contexto e natureza fictícia ou recordada"
+        },
+        {
+          "prompt": "Que opção lhe parecia viável naquele momento, se alguma?",
+          "observable": "Disponibilidade percebida de uma opção"
+        },
+        {
+          "prompt": "Você chegou a usar alguma opção ou isso ficou desconhecido?",
+          "observable": "Ação realizada ou informação ausente"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "version": "1.62.0",
-  "ontology_release": "0.156.0",
+  "version": "1.63.0",
+  "ontology_release": "0.157.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7837,6 +7837,12 @@
       "context": "Avaliação externa em situação real anonimizada ou fictícia, conforme declarado.",
       "window": "Uma ocasião explicitamente delimitada.",
       "limitation": "O registro documenta a interpretação e a procedência relatadas. É insuficiente para concluir o que terceiros pensam ou para estimar autoestima coletiva."
+    },
+    "hirs157-acesso-percebido-e-uso-de-estrategia": {
+      "method": "Autorreflexão com campos separados para a opção percebida e eventual uso.",
+      "context": "Uma situação fictícia ou de incômodo leve escolhida pelo participante.",
+      "window": "Durante a situação conforme descrição posterior. A ordem pode ser desconhecida.",
+      "limitation": "A disponibilidade e o uso são declarações sobre o episódio. Não estabelecem eficácia, dificuldade estável nem pontuação de instrumento."
     }
   }
 }

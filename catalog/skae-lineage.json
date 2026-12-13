@@ -1,5 +1,5 @@
 {
-  "version": "1.15.0",
+  "version": "1.16.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -888,6 +888,10 @@
     "inst-luhtanen-crocker-cse": {
       "label": "Collective Self-Esteem Scale (CSE)",
       "source": "https://doi.org/10.1177/0146167292183006"
+    },
+    "inst-gratz-roemer-ders": {
+      "label": "Difficulties in Emotion Regulation Scale (DERS)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
     }
   },
   "records": {
@@ -2436,6 +2440,40 @@
       "relation": "edicao",
       "source": "https://doi.org/10.1177/0146167292183006",
       "note": "Publicação primária que apresenta as quatro subescalas para a identidade social. O registro preserva a edição original e seus limites documentais."
+    },
+    "ders-36-en-gratz-2004": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "note": "A publicação descreve o desenvolvimento e a avaliação inicial. O artigo da DERS-16 documenta os seis domínios da forma longa."
+    },
+    "ders-16-bjureberg-2016": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "note": "O estudo utilizou uma amostra clínica na Suécia e duas comunitárias nos Estados Unidos e reteve conteúdo de cinco domínios. Consciência emocional ficou fora da forma curta.",
+      "parent": "ders-36-en-gratz-2004"
+    },
+    "ders-36-ptbr-miguel-2017": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "note": "A comparação brasileira incluiu 725 adultos voluntários, 82,3% mulheres. Os índices de validade do fator consciência emocional ficaram aquém dos esperados.",
+      "parent": "ders-36-en-gratz-2004"
+    },
+    "ders-16-ptbr-miguel-2017": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "note": "A análise brasileira avaliou a forma de 16 itens na amostra adulta voluntária. Os autores observam associações com psicopatologia e ausência de associações significativas com as medidas cognitivas estudadas.",
+      "parent": "ders-16-bjureberg-2016"
+    },
+    "ders-ptbr-cancian-2019": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "note": "O estudo relata replicação da estrutura de seis fatores e adequação de um modelo hierárquico em 377 participantes de conveniência. A correspondência do formulário com o estudo de Miguel permanece pendente.",
+      "parent": "ders-36-en-gratz-2004"
     }
   }
 }

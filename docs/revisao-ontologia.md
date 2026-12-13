@@ -885,3 +885,19 @@ uma comunicação diretamente percebida. É possível declarar que a fonte ou a
 avaliação é desconhecida. Cada roteiro tem consentimento próprio. A evidência
 produzida é descritiva, situada e de fonte declarada pela própria pessoa.
 [Folha de curadoria e operações](../catalog/sources/hio-identificacao-e-autoestima-grupais.tsv)
+
+### Atlas 0.157.0. Forma longa e breve de dificuldades de regulação emocional
+
+A descrição dos métodos da DERS-16 documenta seis domínios na forma de
+36 itens e explica a retirada do domínio de consciência emocional na forma
+breve. Os sete nós conceituais documentam esse recorte e as sobreposições
+candidatas com a formulação teórica já catalogada. A ausência de um domínio
+na edição breve precisa ser considerada antes de comparar resultados.
+[Gratz e Roemer](https://doi.org/10.1023/b:joba.0000007455.08539.94) · [Bjureberg et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4882111/)
+
+Quatro roteiros materializam operações já catalogadas para percepção,
+distinção, aceitação de uma experiência e realização de uma ação pretendida.
+Um novo indicador separa a opção percebida como disponível de seu uso
+relatado. Os cinco roteiros são originais, com consentimento próprio e
+possibilidade de omissão. Os registros se referem à ocasião descrita.
+[Folha de curadoria](../catalog/sources/hio-ders-edicoes-e-episodios.tsv)

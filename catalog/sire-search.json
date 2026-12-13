@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -208,6 +208,41 @@
       "query": "\"A Collective Self-Esteem Scale\" \"Luhtanen\" \"Crocker\"",
       "doi": [
         "10.1177/0146167292183006"
+      ]
+    },
+    "ders-36-en-gratz-2004": {
+      "query": "\"Multidimensional Assessment of Emotion Regulation and Dysregulation: Development, Factor Structure, and Initial Validation of the Difficulties in Emotion Regulation Scale\"",
+      "doi": [
+        "10.1023/B:JOBA.0000007455.08539.94",
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-16-bjureberg-2016": {
+      "query": "\"Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16\"",
+      "doi": [
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-36-ptbr-miguel-2017": {
+      "query": "\"A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales\"",
+      "doi": [
+        "10.1002/jclp.22404",
+        "10.1023/B:JOBA.0000007455.08539.94"
+      ]
+    },
+    "ders-16-ptbr-miguel-2017": {
+      "query": "\"A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales\"",
+      "doi": [
+        "10.1002/jclp.22404",
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-ptbr-cancian-2019": {
+      "query": "\"Psychometric properties of the Brazilian version of the Difficulties in Emotion Regulation Scale (DERS)\"",
+      "doi": [
+        "10.1590/2237-6089-2017-0128",
+        "10.1023/B:JOBA.0000007455.08539.94",
+        "10.1002/jclp.22404"
       ]
     }
   }

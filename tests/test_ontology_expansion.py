@@ -675,6 +675,28 @@ class OntologyExpansionTest(unittest.TestCase):
                          {"hirs156-expectativa-sobre-avaliacao-externa"})
         self.assertNotIn("cse-importancia-para-identidade", observations)
 
+    def test_ders_preserves_conceptual_observations_and_distinguishes_editions(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-ders-edicoes-e-episodios.tsv"
+        sources = review.load(catalog / "sources/hio-ders-edicoes-e-episodios-fontes.json")
+        batch = review.load(catalog / "ontology-ders-edition-specific-facets-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        awareness = "ders-dificuldade-de-consciencia"
+        records = {entry["id"]: set(entry["construct_ids"])
+                   for entry in review.load(catalog / "curation.json")["candidates"]}
+        for suffix in ("-en-gratz-2004", "-ptbr-miguel-2017"):
+            self.assertIn(awareness, records["ders-36" + suffix])
+        for key in ("ders-16-bjureberg-2016", "ders-16-ptbr-miguel-2017"):
+            self.assertEqual(records[key], records["ders-36-en-gratz-2004"] - {awareness})
+        self.assertFalse(any(edge["predicate"] == "operacionaliza"
+                             and edge["to"]["id"] == awareness for edge in batch["relations"]))
+        extra = [item for item in review.load(catalog / "sire.json")["dossiers"] if item["id"].startswith("ders-")]
+        self.assertEqual(len(extra), 5)
+        self.assertTrue(all(item["fields"]["application"]["status"] == "restrito" for item in extra))
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1836,6 +1858,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-csip-setores-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-ders-edicoes-e-episodios.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

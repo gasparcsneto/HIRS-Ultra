@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.156.0",
+  "ontology_release": "0.157.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3851,6 +3851,15 @@
     "hirs156-autoavaliacao-do-papel-em-episodio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs156-expectativa-sobre-avaliacao-externa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "leach-autodefinicao-nivel-grupal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
-    "leach-investimento-nivel-grupal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"}
+    "leach-investimento-nivel-grupal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ders-acesso-percebido-a-estrategias": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ders-dificuldade-de-agir-por-meta": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ders-dificuldade-de-clareza": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ders-dificuldade-de-consciencia": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ders-dificuldade-de-controlar-impulso": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ders-dificuldades-de-regulacao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ders-estrutura-documental": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ders-nao-aceitacao-de-afeto-negativo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "hirs157-acesso-percebido-e-uso-de-estrategia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }
