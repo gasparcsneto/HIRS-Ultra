@@ -1,6 +1,6 @@
 {
-  "version": "1.52.0",
-  "ontology_release": "0.146.0",
+  "version": "1.53.0",
+  "ontology_release": "0.147.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7297,6 +7297,78 @@
       "context": "Contexto de cuidado em termos gerais, sem identificação ou condição clínica de terceiros.",
       "window": "Uma atividade ou período declarado de responsabilidade.",
       "limitation": "O relato não caracteriza saúde, dependência ou qualidade do cuidado prestado."
+    },
+    "hirs147-opcao-nova-explorada-em-uma-ocasiao": {
+      "method": "Relato contextual de exploração observada ou lembrada.",
+      "context": "Escolha cotidiana simples entre alternativas familiares e pouco familiares.",
+      "window": "Uma ocasião de escolha até a exploração ou seu encerramento.",
+      "limitation": "Disponibilidade, familiaridade prévia e tempo disponível influenciam a busca. O registro não estima uma predisposição geral."
+    },
+    "hirs147-unidades-usadas-frente-a-limite-planejado": {
+      "method": "Decisão descrita em cenário com recursos simbólicos.",
+      "context": "Escolha fictícia com unidades neutras, sem informação financeira real.",
+      "window": "Da escolha inicial do limite à alocação final.",
+      "limitation": "A escolha depende do valor e da regra do cenário. As unidades são fictícias e não caracterizam comportamento financeiro."
+    },
+    "hirs147-informacao-incerta-e-proximo-passo": {
+      "method": "Autorreflexão situada ou resposta a vinheta.",
+      "context": "Incerteza cotidiana de baixo risco ou exemplo fictício.",
+      "window": "Após identificar a lacuna e antes de saber o desfecho, ou em lembrança marcada.",
+      "limitation": "Estratégia, custo e informação disponível influenciam o próximo passo. A escolha não identifica ansiedade ou risco objetivo."
+    },
+    "hirs147-contato-com-pessoa-pouco-familiar": {
+      "method": "Autorrelato breve de uma interação escolhida.",
+      "context": "Contexto cotidiano sem nomes, endereços ou detalhes de terceiros.",
+      "window": "Uma ocasião de interação já ocorrida ou exemplo fictício rotulado.",
+      "limitation": "Familiaridade, segurança e normas da situação influenciam a ação. O relato não classifica sociabilidade ou timidez estável."
+    },
+    "hirs147-fadiga-declarada-ao-longo-de-atividade-comum": {
+      "method": "Autorrelato temporal facultativo sem indução de esforço.",
+      "context": "Atividade comum já ocorrida, sem necessidade de mencionar histórico clínico.",
+      "window": "Dois momentos da mesma ocasião, com duração aproximada declarada.",
+      "limitation": "Sono, esforço e contexto podem influenciar a percepção. O relato não identifica causa fisiológica ou condição clínica."
+    },
+    "hirs147-disposicao-de-partilhar-em-contexto-declarado": {
+      "method": "Relato voluntário, sem transcrição da conversa.",
+      "context": "Interação cotidiana escolhida ou fictícia, sem conteúdo íntimo obrigatório.",
+      "window": "Uma oportunidade de troca afetiva.",
+      "limitation": "Abertura declarada e comportamento realizado são distintos. A oportunidade pode depender do contexto ou do interlocutor."
+    },
+    "hirs147-retorno-alheio-esperado-antes-da-escolha": {
+      "method": "Reconstrução descritiva de uma decisão voluntária.",
+      "context": "Escolha comum de baixo risco ou vinheta original com dependências explicitadas.",
+      "window": "Da expectativa de retorno até a decisão, quando conhecida.",
+      "limitation": "Pedir informação pode ser apropriado à tarefa. O registro não estima dependência interpessoal geral."
+    },
+    "hirs147-passo-executado-apos-obstaculo-declarado": {
+      "method": "Observação descrita de uma sequência já encerrada.",
+      "context": "Atividade cotidiana voluntária, sem induzir sobrecarga ou frustração.",
+      "window": "Entre perceber o obstáculo e a próxima resposta observável.",
+      "limitation": "Mudar ou terminar pode ser apropriado. O relato registra uma decisão situada, sem pontuar mérito ou persistência geral."
+    },
+    "hirs147-finalidades-nomeadas-em-situacoes-distintas": {
+      "method": "Entrevista breve de comparação contextual descritiva.",
+      "context": "Duas situações de baixo risco ou cenas fictícias claramente rotuladas.",
+      "window": "Duas ocasiões com origem e datas aproximadas declaradas.",
+      "limitation": "Coerência percebida ao lembrar não prova que os propósitos tinham a mesma função nas duas situações."
+    },
+    "hirs147-meio-encontrado-depois-de-um-entrave": {
+      "method": "Relato situado de resolução de uma dificuldade prática.",
+      "context": "Problema cotidiano leve com alternativa de usar um cenário fictício.",
+      "window": "Uma passagem entre perceber a dificuldade e propor ou experimentar um recurso.",
+      "limitation": "A utilidade depende do ambiente e da oportunidade. Uma resposta isolada não mede autodireção."
+    },
+    "hirs147-perspectiva-diferente-reconhecida-em-interacao": {
+      "method": "Autorreflexão sobre interação fictícia ou de baixo risco.",
+      "context": "Diferença simples de preferências ou estratégia, sem reproduzir falas de terceiros.",
+      "window": "Uma ocasião e, quando disponível, uma confirmação posterior da perspectiva.",
+      "limitation": "Reconhecer uma perspectiva, concordar e confirmar sua interpretação são eventos distintos. O relato não pontua aceitação social."
+    },
+    "hirs147-ajuda-oferecida-e-destino-da-oferta": {
+      "method": "Observação voluntária de uma ação realizada ou cenário explicitamente fictício.",
+      "context": "Interação cotidiana segura, sem dados identificáveis de quem recebeu a oferta.",
+      "window": "Da oferta ao desfecho declarado disponível.",
+      "limitation": "Oferta, intenção de ajudar e benefício para outra pessoa exigem registros próprios. O relato não estima cooperatividade geral."
     }
   }
 }

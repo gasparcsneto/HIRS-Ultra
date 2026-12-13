@@ -725,3 +725,21 @@ a uma meta, emoção prevista e papel assumido. A previsão e o desfecho
 recebem procedências temporais próprias. Motivos declarados não
 confirmam um mecanismo causal. As atividades sobre interação solicitam
 papéis gerais ou cenários fictícios e preservam a privacidade de terceiros.
+
+### Atlas 0.147.0. Facetas candidatas documentadas do TCI-R
+
+As 29 facetas candidatas foram identificadas pelo código e pela
+denominação da Tabela 1 do estudo espanhol de Gutiérrez-Zotes e
+colaboradores. Os códigos preservam a identidade da edição TCI-R e
+as descrições próprias em português servem à organização do Atlas.
+As sete famílias já catalogadas têm vínculos de organização
+conceitual com essas facetas. O catálogo mantém separadas identidade,
+estrutura proposta e evidência psicométrica. [Artigo e Tabela 1](https://doi.org/10.7717/peerj.1481) · [Folha de curadoria](../catalog/sources/hio-tci-r-facetas-e-observaveis.tsv)
+
+Doze observáveis são propostas de registro situado. Quatro roteiros
+originais abordam alocação fictícia, informação incerta, ações após
+um obstáculo e perspectivas diferentes. A licença CC BY 4.0 do artigo
+fundamenta a citação da publicação. O formulário, a pontuação e a
+reprodução do instrumento continuam sujeitos aos critérios de
+elegibilidade aplicáveis. A aplicação permanece bloqueada. Os valores
+normativos da amostra espanhola ficam fora do catálogo e dos relatórios.

@@ -1,5 +1,5 @@
 {
-  "version": "1.62.0",
+  "version": "1.63.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20183,6 +20183,186 @@
               "id": "qualificar",
               "prompt": "A expectativa mudou durante a ocasião? Que parte não é possível afirmar?",
               "observable": "Mudança relatada e dúvida preservada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_alocacao_simbolica_frente_a_limite",
+      "title": "Planejar a alocação de unidades fictícias",
+      "instruction": "Imagine que você tem dez fichas simbólicas. Pode guardar parte para decidir depois ou distribuir fichas agora entre duas atividades recreativas fictícias. Escolha um limite antes da distribuição.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "tci-temperamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar limite inicial, distribuição pretendida e eventual revisão na mesma ocasião.",
+        "completion": "Guardar unidades previstas e distribuídas simbolicamente, condição e critério declarado de parada.",
+        "limitation": "A escolha depende do valor e da regra do cenário. As unidades são fictícias e não caracterizam comportamento financeiro.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Planejar a alocação de unidades fictícias». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs147-unidades-usadas-frente-a-limite-planejado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs147-unidades-usadas-frente-a-limite-planejado, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quantas fichas decidiu usar antes da distribuição? Que critério adotou?",
+              "observable": "Limite inicial e critério declarado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como distribuiu as fichas simbólicas? Quantas deixou em reserva?",
+              "observable": "Distribuição no cenário e reserva"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Manteve ou revisou o limite? Se revisou, em que condição?",
+              "observable": "Mudança ou manutenção do limite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_uma_lacuna_antes_de_escolher_o_proximo_passo",
+      "title": "Escolher um passo quando falta informação",
+      "instruction": "Imagine que pretende usar uma sala de leitura em um horário livre, mas o horário de abertura para hoje não aparece no aviso. Considere opções de baixo risco para descobrir ou contornar a falta de informação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "tci-temperamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a informação que falta, a preocupação declarada e o próximo passo escolhido.",
+        "completion": "Guardar lacuna, decisão simulada e condição que mudaria a decisão.",
+        "limitation": "Estratégia, custo e informação disponível influenciam o próximo passo. A escolha não identifica ansiedade ou risco objetivo.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Escolher um passo quando falta informação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs147-informacao-incerta-e-proximo-passo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de revisar_decisao_com_nova_informacao, edição 1.0.0. Indicador hirs147-informacao-incerta-e-proximo-passo, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual informação falta para decidir nessa cena?",
+              "observable": "Informação ausente"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que essa ausência muda na sua escolha ou preocupação, se algo mudar?",
+              "observable": "Condição e reação declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você buscaria informação, prosseguiria com uma alternativa ou esperaria? O que faria rever a escolha?",
+              "observable": "Próximo passo e critério de revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_primeira_acao_depois_de_obstaculo_comum",
+      "title": "Registrar o primeiro passo depois de um obstáculo",
+      "instruction": "Escolha uma atividade cotidiana e segura que já terminou. Descreva um obstáculo simples, a primeira ação depois dele e se decidiu continuar, mudar ou parar. Pode usar situação fictícia e indicar isso.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "tci-temperamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar a ordem entre obstáculo, nova ação e decisão de continuidade.",
+        "completion": "Guardar o obstáculo, a primeira ação e o desfecho ou a informação que falta.",
+        "limitation": "Mudar ou terminar pode ser apropriado. O relato registra uma decisão situada, sem pontuar mérito ou persistência geral.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar o primeiro passo depois de um obstáculo». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs147-passo-executado-apos-obstaculo-declarado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs147-passo-executado-apos-obstaculo-declarado, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a atividade e que obstáculo apareceu?",
+              "observable": "Atividade e obstáculo situados"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação ocorreu primeiro depois do obstáculo? Algo no contexto mudou ao mesmo tempo?",
+              "observable": "Primeira ação e alteração do contexto"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve continuação, mudança, pausa ou encerramento? Como ficou a tarefa?",
+              "observable": "Situação de continuidade e desfecho"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_perspectiva_diferente_em_escolha_comum",
+      "title": "Descrever uma perspectiva diferente da sua",
+      "instruction": "Imagine dois leitores que precisam escolher onde guardar livros usados. Um quer facilitar o acesso e o outro quer deixar passagem livre. Descreva as perspectivas da cena em suas palavras.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "tci-carater",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma perspectiva diferente, o que está explícito e o que ainda é interpretação.",
+        "completion": "Guardar a diferença de prioridades e o que exigiria esclarecimento.",
+        "limitation": "Reconhecer uma perspectiva, concordar e confirmar sua interpretação são eventos distintos. O relato não pontua aceitação social.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma perspectiva diferente da sua». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs147-perspectiva-diferente-reconhecida-em-interacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs147-perspectiva-diferente-reconhecida-em-interacao, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais prioridades a cena apresenta para cada leitor?",
+              "observable": "Perspectivas apresentadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte você precisou interpretar para compreender a diferença?",
+              "observable": "Atribuição e sua base"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que pergunta ajudaria a confirmar a interpretação? Em que ponto ainda poderiam discordar?",
+              "observable": "Verificação proposta e discordância possível"
             }
           ]
         }

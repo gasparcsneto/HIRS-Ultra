@@ -470,6 +470,25 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertNotEqual(observations["bcio-moa-006114"], observations["bcio-moa-006096"])
         self.assertEqual(sum(edge["predicate"] == "operacionaliza" for edge in batch["relations"]), 11)
 
+    def test_tci_r_catalogues_documented_facets_with_descriptive_observations(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-tci-r-facetas-e-observaveis.tsv"
+        sources = review.load(catalog / "sources/hio-tci-r-facetas-fontes.json")
+        batch = review.load(catalog / "ontology-tci-r-facets-and-observations-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        codes = {row["source_code"] for row in rows if row["natureza"] == "faceta_identificada_na_edicao"}
+        limits = {"NS":4, "HA":4, "RD":4, "PS":4, "SD":5, "CO":5, "ST":3}
+        self.assertEqual(codes, {f"{prefix}{item}" for prefix, limit in limits.items() for item in range(1, limit + 1)})
+        self.assertEqual(sum(edge["predicate"] == "operacionaliza" for edge in batch["relations"]), 12)
+        for row in review.load(catalog / "hmaa-protocols.json")["activities"]:
+            if row["protocol"]["atlas_node"].startswith("hirs147-"):
+                self.assertEqual(row["eligibility"], "protocolo_descritivo_original")
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1621,6 +1640,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-cognitive-atlas-memoria-linguagem-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-artefatos-e-observacao-complementar.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-tci-r-facetas-e-observaveis.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
