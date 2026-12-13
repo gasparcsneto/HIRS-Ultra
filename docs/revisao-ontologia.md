@@ -1233,6 +1233,22 @@ propostas de desenho com controles explícitos. As versões instrumentais
 continuam sujeitas às verificações de direitos, evidência e finalidade.
 [Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-reconhecimento-e-preferencias.tsv)
 
+### Atlas 0.181.0. Estratégias e condições de resposta
+
+Dezenove indicadores em sete macrodomínios documentam requisitos para
+agir, juízos situados, distinções afetivas, estratégias de estudo e
+respostas em desenhos candidatos de memória e decisão. A curadoria
+preserva a diferença entre requisito, apoio, intenção e ação. Os
+contrastes de memória indicam condições de apresentação, recuperação
+e exposição, que devem ser consideradas antes de interpretar diferenças.
+A primeira resposta e uma revisão posterior são eventos distintos.
+
+Cinco atividades originais preservam consentimento próprio e reutilizam o
+fluxo guiado. Os exemplos fictícios evitam recolher relatos sensíveis
+para ilustrar dificuldades. DERS, CRT e A-DMC são referências conceituais,
+com a aplicação e a pontuação dos instrumentos fora dessas atividades.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-observacao-de-estrategias.tsv)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

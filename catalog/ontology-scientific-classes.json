@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.180.0",
+  "ontology_release": "0.181.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4211,6 +4211,25 @@
     "hirs180-questao-de-raciocinio-escolhida-para-explorar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs180-reconhecimento-por-relacao-de-significado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs180-resposta-apos-pareamento-e-controle": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs180-resposta-exploratoria-a-representacao-sensorial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs180-resposta-exploratoria-a-representacao-sensorial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-acao-preferida-e-acao-ocorrida-sob-incomodo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-chance-declarada-e-valor-em-escolha-incerta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-criterio-conferido-para-produto-de-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-criterio-para-rever-estrategia-ja-usada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-desagrado-dirigido-a-experiencia-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-descricoes-alternativas-de-um-afeto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-detalhe-descrito-apos-apresentacao-de-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-distincao-de-desagrados-entre-episodios": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-estrategia-nomeada-e-condicao-que-ela-serve": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-etapa-adiada-durante-incomodo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-expectativa-atribuida-e-referencia-normativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-momento-notado-e-momento-referido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-permanencia-de-relacao-espacial-apos-intervalo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-plano-justificado-para-acao-habitual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-primeira-resposta-e-resposta-revista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-prioridade-entre-duas-acoes-simultaneas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-requisito-de-conhecimento-e-preparacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-requisito-fisico-e-apoio-no-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs181-retencao-relatada-com-duas-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

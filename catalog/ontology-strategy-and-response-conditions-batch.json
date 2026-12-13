@@ -1,0 +1,522 @@
+{
+  "base_release": "0.180.0",
+  "release": "0.181.0",
+  "nodes": [
+    {
+      "id": "hirs181-expectativa-atribuida-e-referencia-normativa",
+      "kind": "indicador",
+      "label": "Expectativa atribuída ao grupo e referência declarada",
+      "definition": "Julgamento sobre o que um grupo fictício espera, com registro separado da fonte da expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Usar um grupo hipotético com instrução própria, registrar a expectativa atribuída e se ela vem de regra escrita, de relato ou de suposição."
+    },
+    {
+      "id": "hirs181-prioridade-entre-duas-acoes-simultaneas",
+      "kind": "indicador",
+      "label": "Prioridade adotada entre duas ações simultâneas",
+      "definition": "Ação selecionada como prioritária diante de duas exigências simultâneas com regra explícita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Em um protocolo original com classificação de símbolos e manutenção de ordem, registrar a prioridade instruída e os resultados observados de cada ação."
+    },
+    {
+      "id": "hirs181-permanencia-de-relacao-espacial-apos-intervalo",
+      "kind": "indicador",
+      "label": "Relação espacial reproduzida depois de intervalo",
+      "definition": "Parte de um arranjo original reproduzida em uma grade após ocultação do estímulo, com separação entre posição e ordem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Apresentar um arranjo original autorizado, registrar pares de posições reproduzidas e o que ficou ausente depois de pausa declarada."
+    },
+    {
+      "id": "hirs181-distincao-de-desagrados-entre-episodios",
+      "kind": "indicador",
+      "label": "Distinção declarada de experiências desagradáveis entre episódios",
+      "definition": "Descrições de experiências desagradáveis leves em episódios diferentes, conservando semelhanças, diferenças e incerteza de nomenclatura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ],
+      "operationalization": "Em dois episódios inventados, registrar em palavras próprias como cada experiência foi descrita e se os motivos indicados permitem distingui-las."
+    },
+    {
+      "id": "hirs181-requisito-fisico-e-apoio-no-cenario",
+      "kind": "indicador",
+      "label": "Requisito físico e apoio disponível no cenário",
+      "definition": "Demanda física de uma ação hipotética e apoio que poderia facilitar sua realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "michie-com-b-2011"
+      ],
+      "operationalization": "Num exemplo inventado e seguro, descrever qual requisito físico a ação exige e qual adaptação ou recurso está disponível, com possibilidade de dizer que não sabe."
+    },
+    {
+      "id": "hirs181-requisito-de-conhecimento-e-preparacao",
+      "kind": "indicador",
+      "label": "Conhecimento requerido e preparação declarada para agir",
+      "definition": "Descrição do conhecimento requerido por ação particular e da preparação ou orientação disponível para satisfazê-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "michie-com-b-2011"
+      ],
+      "operationalization": "Selecionar uma ação fictícia e explicitar o conhecimento necessário, a fonte que poderia fornecê-lo e o que permanece ausente."
+    },
+    {
+      "id": "hirs181-plano-justificado-para-acao-habitual",
+      "kind": "indicador",
+      "label": "Plano deliberado e motivo explícito de uma ação",
+      "definition": "Registro de uma alternativa escolhida deliberadamente e do motivo explícito de mantê-la ou modificá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "michie-com-b-2011"
+      ],
+      "operationalization": "Em cenário fictício de mudança de rotina, registrar a ação planejada, a alternativa avaliada e a razão voluntariamente indicada."
+    },
+    {
+      "id": "hirs181-etapa-adiada-durante-incomodo",
+      "kind": "indicador",
+      "label": "Etapa de uma meta adiada durante incômodo descrito",
+      "definition": "Oportunidade concreta em que uma etapa de uma meta foi adiada enquanto a personagem relatava incômodo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Em cena inventada leve, indicar qual meta estava em curso, qual etapa foi adiada e que explicações seguem possíveis."
+    },
+    {
+      "id": "hirs181-descricoes-alternativas-de-um-afeto",
+      "kind": "indicador",
+      "label": "Descrições alternativas de um afeto em uma ocasião",
+      "definition": "Duas designações consideradas para a experiência afetiva de uma personagem ou indicação de que nenhuma foi considerada clara.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Descrever uma cena leve inventada, registrar as opções consideradas para nomear o afeto e o sinal que dificultou a escolha."
+    },
+    {
+      "id": "hirs181-momento-notado-e-momento-referido",
+      "kind": "indicador",
+      "label": "Momento em que um afeto foi notado e início atribuído",
+      "definition": "Descrição ordenada do instante em que uma personagem diz ter percebido um afeto e do instante a que depois atribui o começo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Em episódio fictício simples, registrar quando a personagem diz ter notado o afeto e se atribui um início anterior, posterior ou desconhecido."
+    },
+    {
+      "id": "hirs181-acao-preferida-e-acao-ocorrida-sob-incomodo",
+      "kind": "indicador",
+      "label": "Impulso declarado, intenção e ação observada sob incômodo",
+      "definition": "Registro de três elementos diferentes de uma ação em situação leve, impulso descrito, intenção e ação ocorrida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Em vinheta fictícia, identificar a reação imediata mencionada, o que a personagem pretendia fazer e o que o relato diz que ocorreu."
+    },
+    {
+      "id": "hirs181-desagrado-dirigido-a-experiencia-propria",
+      "kind": "indicador",
+      "label": "Avaliação da experiência afetiva já descrita",
+      "definition": "Julgamento secundário que a personagem explicita sobre sentir a emoção que ela própria relata.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Indicar o afeto nomeado no episódio fictício e registrar, em campo próprio, o julgamento que a personagem fez sobre ter esse afeto."
+    },
+    {
+      "id": "hirs181-primeira-resposta-e-resposta-revista",
+      "kind": "indicador",
+      "label": "Primeira resposta registrada e eventual revisão",
+      "definition": "Resposta emitida antes de autorização para revisar e comparação com a resposta posterior ao mesmo problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "frederick-crt-2005"
+      ],
+      "operationalization": "Usar problema original, guardar a primeira resposta antes da revisão e registrar se uma justificativa nova mudou a resposta."
+    },
+    {
+      "id": "hirs181-detalhe-descrito-apos-apresentacao-de-cena",
+      "kind": "indicador",
+      "label": "Detalhe descrito após apresentação de cena original",
+      "definition": "Dado de uma cena fictícia reportado logo depois da apresentação, com registro da condição de exposição e de apoio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Apresentar uma cena curta própria e solicitar descrição livre de um detalhe, guardando a condição, a resposta e uma omissão separada."
+    },
+    {
+      "id": "hirs181-retencao-relatada-com-duas-janelas",
+      "kind": "indicador",
+      "label": "Detalhes disponíveis em duas janelas após uma cena",
+      "definition": "Comparação de detalhes lembrados da mesma cena original em dois momentos separados, com indicação de reexposição entre eles.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em desenho prévio, registrar quais detalhes foram recuperados logo após a cena e mais tarde e se ocorreu reexposição ou ensaio."
+    },
+    {
+      "id": "hirs181-chance-declarada-e-valor-em-escolha-incerta",
+      "kind": "indicador",
+      "label": "Chance e valor explícitos antes de uma escolha incerta",
+      "definition": "Probabilidade e valor apresentados ou declarados em dois campos da mesma escolha e separados da opção efetivamente escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Em cenário próprio com benefícios simbólicos, registrar a chance, o valor e a escolha, deixando chance desconhecida explícita quando aplicável."
+    },
+    {
+      "id": "hirs181-criterio-para-rever-estrategia-ja-usada",
+      "kind": "indicador",
+      "label": "Critério retrospectivo para revisar estratégia de estudo",
+      "definition": "Avaliação posterior da estratégia usada com critério e possível modificação explicitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Após estudar material próprio, registrar a estratégia, o critério que usou para avaliá-la e uma mudança possível."
+    },
+    {
+      "id": "hirs181-criterio-conferido-para-produto-de-estudo",
+      "kind": "indicador",
+      "label": "Avaliação de um produto de estudo contra critério explícito",
+      "definition": "Juízo sobre um resultado de aprendizagem acompanhado pelo critério e por um exemplo limitado de conferência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Escolher um resumo, solução ou produto próprio, definir como pretende conferi-lo e anotar um ponto conferido e outro incerto."
+    },
+    {
+      "id": "hirs181-estrategia-nomeada-e-condicao-que-ela-serve",
+      "kind": "indicador",
+      "label": "Conhecimento declarado de uma estratégia e sua finalidade",
+      "definition": "Designação espontânea de uma estratégia cognitiva com explicação de quando e para que seria usada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Em uma situação de estudo fictícia, nomear uma estratégia e descrever o que ela faria e em qual condição poderia falhar."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs181-expectativa-atribuida-e-referencia-normativa",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-normas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-prioridade-entre-duas-acoes-simultaneas",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-executivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-permanencia-de-relacao-espacial-apos-intervalo",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-visuoespacial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-distincao-de-desagrados-entre-episodios",
+        "version": 1
+      },
+      "to": {
+        "id": "barrett-diferenciacao-negativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "barrett-diferenciacao-emocional-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-requisito-fisico-e-apoio-no-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-fisica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-requisito-de-conhecimento-e-preparacao",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-psicologica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-plano-justificado-para-acao-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-reflexiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-etapa-adiada-durante-incomodo",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldade-de-agir-por-meta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-descricoes-alternativas-de-um-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldade-de-clareza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-momento-notado-e-momento-referido",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldade-de-consciencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-acao-preferida-e-acao-ocorrida-sob-incomodo",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldade-de-controlar-impulso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-desagrado-dirigido-a-experiencia-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-nao-aceitacao-de-afeto-negativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-primeira-resposta-e-resposta-revista",
+        "version": 1
+      },
+      "to": {
+        "id": "frederick21-resposta-intuitiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "frederick-crt-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-detalhe-descrito-apos-apresentacao-de-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-codificacao-declarativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-retencao-relatada-com-duas-janelas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-consolidacao-declarativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-chance-declarada-e-valor-em-escolha-incerta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-probabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-criterio-para-rever-estrategia-ja-usada",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-apreciar-processo-de-regulacao-usado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-criterio-conferido-para-produto-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-apreciar-produto-aprendido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs181-estrategia-nomeada-e-condicao-que-ela-serve",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-conhecimento-declarativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "sources": []
+}

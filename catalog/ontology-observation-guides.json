@@ -1,6 +1,6 @@
 {
-  "version": "1.86.0",
-  "ontology_release": "0.180.0",
+  "version": "1.87.0",
+  "ontology_release": "0.181.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9679,6 +9679,120 @@
       "context": "Experimento candidato com ordem contrabalançada e separação de relação semântica prévia.",
       "window": "Uma sessão com fase de exposição e fase de resposta.",
       "limitation": "Exposição, familiaridade e estratégia consciente podem explicar diferenças. O indicador não estabelece um mecanismo automático. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-expectativa-atribuida-e-referencia-normativa": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cenário original de coordenação, com grupo e alternativas fictícios.",
+      "window": "Uma decisão e seu grupo de referência.",
+      "limitation": "Julgamento situado não determina conhecimento normativo geral, conformidade ou desempenho no A-DMC. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-prioridade-entre-duas-acoes-simultaneas": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Atividade original com regra e ordem registradas, com condições separadas como referência.",
+      "window": "Uma série com dois requisitos de tarefa.",
+      "limitation": "Acertos podem depender de compreensão, velocidade e memória. O contraste depende de desenho e não identifica o executivo central por si. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-permanencia-de-relacao-espacial-apos-intervalo": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Experimento candidato com controle de exposição, visibilidade e condições de resposta.",
+      "window": "Uma apresentação e uma reprodução.",
+      "limitation": "A resposta também depende de atenção, estratégia de recodificação e entrada. A relação observada não identifica um sistema de memória. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-distincao-de-desagrados-entre-episodios": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cenas fictícias de baixa intensidade e resposta opcional.",
+      "window": "Dois episódios distinguidos na mesma sessão.",
+      "limitation": "Uma descrição voluntária não estima a diferenciação emocional ao longo do tempo nem confirma estado afetivo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-requisito-fisico-e-apoio-no-cenario": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cenário original com ação cotidiana, sem solicitação de esforço ou dados de saúde.",
+      "window": "Preparação da ação em uma condição declarada.",
+      "limitation": "Uma demanda descrita e seu apoio disponível não estabelecem a capacidade física da pessoa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-requisito-de-conhecimento-e-preparacao": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Atividade de baixo risco com orientação original ou autorizada.",
+      "window": "Antes de uma tentativa.",
+      "limitation": "Preparação disponível não comprova compreensão, competência geral ou execução. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-plano-justificado-para-acao-habitual": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cena fictícia com duas opções factíveis.",
+      "window": "Antes da ocasião prevista.",
+      "limitation": "O plano descreve uma motivação articulada. Não demonstra execução, efeito ou contribuição única da motivação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-etapa-adiada-durante-incomodo": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cena cotidiana fictícia sem uso de itens do DERS.",
+      "window": "Uma etapa em uma ocasião definida.",
+      "limitation": "A coexistência de incômodo e adiamento não estabelece causalidade, dificuldade clínica ou escore de regulação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-descricoes-alternativas-de-um-afeto": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Reflexão sobre personagem fictícia com omissão permitida.",
+      "window": "Um momento e as descrições alternativas consideradas.",
+      "limitation": "Ambiguidade de linguagem ou pouco contexto podem explicar a dificuldade. A observação não estima clareza emocional. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-momento-notado-e-momento-referido": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Cena cotidiana inventada com sequência explícita.",
+      "window": "Um relato em dois marcos de tempo.",
+      "limitation": "O início atribuído retrospectivamente não é verificação objetiva e a diferença não estima consciência emocional. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-acao-preferida-e-acao-ocorrida-sob-incomodo": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Situação cotidiana inventada, sem indução de desconforto.",
+      "window": "Uma oportunidade com ação ou ausência de ação declarada.",
+      "limitation": "O relato e a ocorrência não confirmam controle inibitório, causa emocional ou medida clínica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-desagrado-dirigido-a-experiencia-propria": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Situação leve inventada sem solicitar histórico psicológico.",
+      "window": "Dois juízos ordenados na mesma ocasião.",
+      "limitation": "A avaliação secundária não mede aceitação geral, saúde ou adaptação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-primeira-resposta-e-resposta-revista": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Demonstração fictícia própria, sem itens do CRT.",
+      "window": "Uma tentativa em duas fases separadas.",
+      "limitation": "Revisão depende de instrução, tempo e informação. A primeira resposta não identifica processo intuitivo pela ordem apenas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-detalhe-descrito-apos-apresentacao-de-cena": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Experimento candidato com cena original e acesso comparável.",
+      "window": "Uma exposição seguida de descrição imediata.",
+      "limitation": "A descrição depende de atenção, percepção e estratégia. Não isola codificação de recuperação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-retencao-relatada-com-duas-janelas": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Experimento candidato com mesmo conteúdo, condições de recuperação e realização voluntária.",
+      "window": "Uma janela inicial e uma tardia previamente definidas.",
+      "limitation": "Desempenho tardio também depende de recuperação, ensaio, interferência e sono. O desenho não identifica consolidação isoladamente. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-chance-declarada-e-valor-em-escolha-incerta": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Tarefa fictícia original sem dinheiro ou obrigação real.",
+      "window": "Antes do desfecho de uma escolha.",
+      "limitation": "Uma escolha não revela utilidade estável e depende de compreensão e descrição do enunciado. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-criterio-para-rever-estrategia-ja-usada": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Revisão curta de prática voluntária de aprendizagem.",
+      "window": "Depois de uma atividade de estudo identificável.",
+      "limitation": "Uma interpretação posterior pode mudar com memória e informação nova. Ela não mede efeito causal da estratégia. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-criterio-conferido-para-produto-de-estudo": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Estudo voluntário com resultado próprio e material de referência autorizado.",
+      "window": "Depois de um produto concluído ou interrompido.",
+      "limitation": "Uma conferência avalia o produto escolhido e o critério informado. Ela não comprova retenção futura. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs181-estrategia-nomeada-e-condicao-que-ela-serve": {
+      "method": "Registro voluntário de escolha, condição ou ação descrita. Para contrastes experimentais, registrar a condição de cada resposta, com controle prévio da exposição.",
+      "context": "Entrevista breve original com escolha voluntária de exemplo.",
+      "window": "Antes de uma aplicação em situação específica.",
+      "limitation": "Descrever a estratégia não demonstra execução eficaz, transferência ou uso habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

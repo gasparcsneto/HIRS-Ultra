@@ -2962,6 +2962,16 @@ class OntologyExpansionTest(unittest.TestCase):
              "ipip-bfas", "lang-carstensen-horizonte-metas-2002", "oms-cif-capitulo-d8"},
         )
 
+    def test_strategy_and_response_conditions_replay_with_direct_sources(self):
+        self.assert_new_direct_observations(
+            "ontology-strategy-and-response-conditions-batch.json",
+            "hio-observaveis-de-observacao-de-estrategias.tsv", 19,
+            {"macro-03", "macro-04", "macro-06", "macro-14", "macro-17", "macro-22", "macro-38"},
+            {"baddeley-buffer-2000", "barrett-diferenciacao-emocional-2001", "bjureberg-et-al-ders16-2016",
+             "bruine-de-bruin-admc", "frederick-crt-2005", "michie-com-b-2011", "nimh-rdoc-definitions",
+             "nimh-rdoc-matriz-definicoes", "schraw-moshman-teorias-metacognitivas-1995"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

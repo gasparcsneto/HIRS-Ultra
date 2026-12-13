@@ -18765,6 +18765,201 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "separar_expectativa_de_regra_explicita",
+      "title": "Separar expectativa de uma regra explícita",
+      "instruction": "Usar um grupo hipotético com instrução própria, registrar a expectativa atribuída e se ela vem de regra escrita, de relato ou de suposição. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Julgamento sobre o que um grupo fictício espera, com registro separado da fonte da expectativa.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "admc-regras-normas",
+      "method": "reflexao",
+      "source": "bruine-de-bruin-admc",
+      "limitation": "Julgamento situado não determina conhecimento normativo geral, conformidade ou desempenho no A-DMC.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs181-expectativa-atribuida-e-referencia-normativa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "admc-normas",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar expectativa de uma regra explícita». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o grupo fictício e qual decisão precisa tomar?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que expectativa você atribui ao grupo e de que fonte ela viria?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual ponto ainda depende de suposição?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_preparacao_para_uma_acao_ficticia",
+      "title": "Registrar a preparação para uma ação fictícia",
+      "instruction": "Selecionar uma ação fictícia e explicitar o conhecimento necessário, a fonte que poderia fornecê-lo e o que permanece ausente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Descrição do conhecimento requerido por ação particular e da preparação ou orientação disponível para satisfazê-lo.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "comb21-capacidade",
+      "method": "reflexao",
+      "source": "michie-com-b-2011",
+      "limitation": "Preparação disponível não comprova compreensão, competência geral ou execução.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs181-requisito-de-conhecimento-e-preparacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "comb21-psicologica",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar a preparação para uma ação fictícia». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação está em vista no exemplo?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que conhecimento a ação requer e em que fonte ele estaria disponível?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual requisito ainda não pode ser conferido?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "indicar_opcoes_de_descricao_afetiva_ficticia",
+      "title": "Indicar opções de descrição afetiva fictícia",
+      "instruction": "Descrever uma cena leve inventada, registrar as opções consideradas para nomear o afeto e o sinal que dificultou a escolha. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Duas designações consideradas para a experiência afetiva de uma personagem ou indicação de que nenhuma foi considerada clara.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "ders-estrutura-documental",
+      "method": "reflexao",
+      "source": "bjureberg-et-al-ders16-2016",
+      "limitation": "Ambiguidade de linguagem ou pouco contexto podem explicar a dificuldade. A observação não estima clareza emocional.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs181-descricoes-alternativas-de-um-afeto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ders-dificuldade-de-clareza",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Indicar opções de descrição afetiva fictícia». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Escolha um exemplo inventado e leve. Quais condições aparecem na cena?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que nomes para a experiência da personagem são possíveis?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual informação faria diferença para escolher uma descrição?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "rever_criterio_de_uma_estrategia_usada",
+      "title": "Rever o critério de uma estratégia usada",
+      "instruction": "Após estudar material próprio, registrar a estratégia, o critério que usou para avaliá-la e uma mudança possível. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Avaliação posterior da estratégia usada com critério e possível modificação explicitados.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "method": "reflexao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "limitation": "Uma interpretação posterior pode mudar com memória e informação nova. Ela não mede efeito causal da estratégia.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs181-criterio-para-rever-estrategia-ja-usada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "schraw-apreciar-processo-de-regulacao-usado",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Rever o critério de uma estratégia usada». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que estratégia você usou em uma atividade de estudo voluntária?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que exemplo mostra como ela funcionou naquela ocasião?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que mudança você faria e o que permanece incerto?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "conferir_um_produto_de_estudo",
+      "title": "Conferir um produto de estudo próprio",
+      "instruction": "Escolher um resumo, solução ou produto próprio, definir como pretende conferi-lo e anotar um ponto conferido e outro incerto. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Juízo sobre um resultado de aprendizagem acompanhado pelo critério e por um exemplo limitado de conferência.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "method": "observacao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "limitation": "Uma conferência avalia o produto escolhido e o critério informado. Ela não comprova retenção futura.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs181-criterio-conferido-para-produto-de-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "schraw-apreciar-produto-aprendido",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Conferir um produto de estudo próprio». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que produto próprio você pode examinar?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual critério você aplicou e que parte pôde conferir?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que não foi possível verificar e por quê?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }
