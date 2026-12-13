@@ -1,5 +1,5 @@
 {
-  "version": "1.104.0",
+  "version": "1.105.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28990,6 +28990,186 @@
               "id": "qualificar",
               "prompt": "Que parte do relato é lembrança, documentação disponível ou situação fictícia?",
               "observable": "Procedência informada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "situar_mudanca_de_sentido_em_cena",
+      "title": "Situar mudança de sentido em uma história curta",
+      "instruction": "Use uma história fictícia simples, como uma apresentação bem recebida seguida de um problema logístico. Escreva como a personagem descreve cada momento.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "narrativa-identidade",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir sequência de acontecimentos e mudança do sentido atribuída pela personagem.",
+        "completion": "Concluir depois de registrar as duas passagens ou indicar quais informações da história ficaram em aberto.",
+        "limitation": "Uma sequência narrativa descreve a interpretação situada. A repetição do padrão e seus correlatos requerem outros episódios.",
+        "consent": "Autorizo guardar minha construção fictícia e a interpretação que desejar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs191-mudanca-de-sentido-favoravel-para-desfavoravel, revisão 1. Fonte mcadams-mclean-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que situação inicialmente favorável aparece na história?",
+              "observable": "Descrição inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que fato posterior muda as condições da situação, se houver?",
+              "observable": "Ocorrência posterior ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A personagem diz que o primeiro episódio passou a ter outro sentido? Que parte da história sustenta essa leitura?",
+              "observable": "Mudança atribuída e origem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_resumo_e_fonte_propria",
+      "title": "Cotejar um resumo com a posição na fonte",
+      "instruction": "Use uma fonte própria ou de uso permitido. Escolha uma ideia central, registre-a com palavras próprias e anote uma referência de localização sem copiar o texto.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "dunlosky-apoio-leitura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar quais ideias de um resumo remetem ao material e quais derivam de interpretação da pessoa.",
+        "completion": "Concluir após guardar a ideia, a referência disponível e a informação que ainda precisa verificar.",
+        "limitation": "Correspondência com a fonte trata de um produto específico. Avaliar aprendizagem exige observação adicional de recuperação ou transferência.",
+        "consent": "Autorizo guardar o meu resumo e a referência de localização escolhida no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs191-ideia-resumida-e-posicao-na-fonte-propria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs191-ideia-resumida-e-posicao-na-fonte-propria, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a ideia central registrada com palavras próprias?",
+              "observable": "Ideia resumida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que posição na fonte própria pode ser consultada para conferir a ideia?",
+              "observable": "Posição disponível na fonte"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte é uma interpretação sua ou ainda ficou sem referência?",
+              "observable": "Interpretação declarada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_criterio_e_checagem_de_solucao",
+      "title": "Registrar o critério e a checagem de uma solução",
+      "instruction": "Escolha uma solução própria de baixo impacto, como organizar uma caixa de papéis. Declare o critério antes de experimentar e guarde resultado e condições em separado.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "amabile-funcoes-no-processo-de-solucao-criativa",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar critério, oportunidade de checagem e resultado observável de uma solução autoral.",
+        "completion": "Concluir depois de registrar critério e resultado que estiver disponível, ou marcar a verificação como pendente.",
+        "limitation": "Uma checagem depende das condições e do critério. Generalizar a viabilidade requer outras condições e repetições.",
+        "consent": "Autorizo guardar o critério voluntário e a descrição da checagem da minha solução no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs191-criterio-previo-e-resultado-de-checagem-da-solucao, revisão 1. Fonte amabile-criatividade-componentes-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que solução você deseja examinar e que critério teria de satisfazer?",
+              "observable": "Solução e critério anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual foi ou seria a condição de checagem?",
+              "observable": "Condição testada ou planejada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual resultado foi observado para aquele critério? Indique se a checagem ainda não ocorreu.",
+              "observable": "Resultado ou ausência de verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_janela_de_contato_e_ocorrencia",
+      "title": "Cotejar oportunidade de conversa e contato registrado",
+      "instruction": "Escolha uma janela fictícia ou um intervalo real de baixo impacto, sem identificar outras pessoas. A situação pode conter uma oportunidade que não chegou a ser usada.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "diamonds",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a disponibilidade contextual de conversar e a ocorrência descrita do contato.",
+        "completion": "Concluir após guardar as informações voluntárias da oportunidade e do contato, marcando o que ficou em aberto.",
+        "limitation": "Uma oportunidade pode ficar sem uso por escolha, acesso ou outra condição. O registro não estima sociabilidade pessoal.",
+        "consent": "Autorizo guardar a descrição geral da oportunidade e do contato que eu quiser registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs191-janela-de-conversa-disponivel-e-contato-realizado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs191-janela-de-conversa-disponivel-e-contato-realizado, revisão 1. Fonte rauthmann-diamonds-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quando a oportunidade surgiu e que condição tornava a conversa possível?",
+              "observable": "Janela e condição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Foi possível saber se alguém conversou? Registre apenas o que deseja informar.",
+              "observable": "Contato descrito ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A informação veio de observação, lembrança, uma anotação ou uma cena fictícia?",
+              "observable": "Procedência declarada"
             }
           ]
         }

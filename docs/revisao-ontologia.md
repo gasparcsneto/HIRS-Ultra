@@ -1385,3 +1385,20 @@ registrar a oferta e o uso de apoio de pares e situar uma etapa de
 trabalho. O relato preserva contexto, proveniência, consentimento
 e opção de omitir detalhes pessoais.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-condicoes-de-apoio-e-recompensa.tsv)
+
+### Atlas 0.191.0. Comparações longitudinais e fontes
+
+Dezenove observáveis candidatos permitem cotejar versões de narrativas,
+fontes de estudo, condições de criatividade e oportunidades de contato.
+Dois conceitos recebem seu primeiro indicador. As demais fichas
+complementam operações existentes com registros de execução, critérios
+prévios, documentos ou ocasiões adicionais. O desenho de cada comparação
+delimita o que se pode observar e de onde vem a informação.
+
+Quatro roteiros permitem registrar mudança de sentido em uma história
+fictícia, cotejar resumo e localização na fonte, registrar critério e
+checagem de solução e comparar oportunidade de conversa e ocorrência
+de contato. A pessoa pode indicar comparações em aberto. Dois registros
+podem vir da mesma origem. Examinar independência e validade requer
+evidência própria.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-comparacoes-longitudinais-e-fontes.tsv)

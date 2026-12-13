@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.190.0",
+  "ontology_release": "0.191.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4387,6 +4387,25 @@
     "hirs190-preferencia-declarada-com-esforco-e-espera-anotados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs190-sequencia-de-escolhas-e-retornos-observados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs190-tarefa-familiar-compartilhada-e-papeis-descritos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs190-vigilancia-descrita-antes-de-desfecho-incerto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs190-vigilancia-descrita-antes-de-desfecho-incerto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-acao-narrada-e-registro-situado-da-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-condicao-desagradavel-atribuida-e-curso-da-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-exposicoes-efetivas-e-referencia-de-estudo-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-fluencia-relatada-e-previsao-antes-da-recuperacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-ideia-resumida-e-posicao-na-fonte-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-janela-de-conversa-disponivel-e-contato-realizado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-material-percebido-familiar-antes-da-exposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-mensagem-proposta-e-reformulacao-apos-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-obrigacao-percebida-e-instrucao-vigente-conferida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-obstaculo-percebido-e-fase-da-tarefa-afetada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-parte-revisitada-e-duracao-de-acesso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-prazo-comunicado-e-janela-de-ideias-registrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-prioridade-de-contribuicao-e-participacao-grupal-descrita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-reciprocidade-narrada-com-duas-acoes-identificadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-recuperacao-com-intervalos-e-dose-anotados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-recurso-indicado-e-alteracao-na-producao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs191-sentido-revisto-com-fonte-nova-nomeada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

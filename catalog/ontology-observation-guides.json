@@ -10681,6 +10681,120 @@
       "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
       "window": "Uma cena com resposta por aspecto temporal e espacial.",
       "limitation": "A resposta depende da compreensão do material e do acesso às pistas. Avaliar função de orientação exige procedimentos e evidências adequados. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-acao-narrada-e-registro-situado-da-execucao": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas fontes vinculadas à mesma ocasião com datas e tipo de fonte declarados.",
+      "limitation": "O registro da execução informa o que ocorreu na situação. Autoria percebida e interpretação da experiência exigem declarações próprias. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-reciprocidade-narrada-com-duas-acoes-identificadas": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma sequência relatada de interação com papéis identificados apenas por categoria.",
+      "limitation": "Os dois relatos podem vir da mesma pessoa. Reciprocidade referida e perspectivas independentes têm bases diferentes. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas passagens da narrativa com ordenação explícita e mesmo referente.",
+      "limitation": "Uma sequência narrativa descreve a interpretação situada. A repetição do padrão e seus correlatos requerem outros episódios. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-sentido-revisto-com-fonte-nova-nomeada": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas versões datadas de uma mesma história, com origem de cada data.",
+      "limitation": "Revisar sentido e corrigir um fato são operações distintas. A procedência da informação pode continuar inconclusiva. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-obrigacao-percebida-e-instrucao-vigente-conferida": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma situação com declaração e referência vigentes ou com falta de referência marcada.",
+      "limitation": "A obrigação percebida conserva sua procedência mesmo se a instrução estiver indisponível. Correspondência e legitimidade são questões distintas. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-obstaculo-percebido-e-fase-da-tarefa-afetada": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma transição entre plano e realização com os dois momentos conhecidos quando possível.",
+      "limitation": "Um obstáculo pode ter explicações concorrentes. O registro conserva o momento e o efeito percebido na tarefa. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-condicao-desagradavel-atribuida-e-curso-da-atividade": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma janela curta com avaliação da situação e descrição do curso.",
+      "limitation": "A ação pode ter sido influenciada por outras condições. Desagrado atribuído e efeitos observados não se confundem. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-janela-de-conversa-disponivel-e-contato-realizado": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma janela delimitada com disponibilidade avaliada em separado do contato.",
+      "limitation": "Uma oportunidade pode ficar sem uso por escolha, acesso ou outra condição. O registro não estima sociabilidade pessoal. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-material-percebido-familiar-antes-da-exposicao": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma resposta prospectiva antes da atividade, com material e condições constantes.",
+      "limitation": "Familiaridade prévia é autorrelatada. Acertos posteriores e exposições anteriores não registradas precisam de evidenciação própria. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-exposicoes-efetivas-e-referencia-de-estudo-declarada": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma sequência de estudo com previsão antes da recuperação.",
+      "limitation": "Exposições registradas e informação lembrada sobre o estudo podem divergir. O desenho deve registrar tempo em tarefa e oportunidades reais de exposição. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-fluencia-relatada-e-previsao-antes-da-recuperacao": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas fases, antes e depois da recuperação, com ordem explícita.",
+      "limitation": "A facilidade momentânea pode estar associada à familiaridade. Uma pista declarada não mede desempenho ou calibração generalizada. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-recuperacao-com-intervalos-e-dose-anotados": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas séries de estudo com tempo comparável e recuperação depois de um intervalo conhecido.",
+      "limitation": "Diferenças podem refletir material, ordem e doses efetivas. A comparação depende de delineamento e exposição registrados. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-ideia-resumida-e-posicao-na-fonte-propria": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma revisão posterior a uma primeira versão do resumo guardada separadamente.",
+      "limitation": "Correspondência com a fonte trata de um produto específico. Avaliar aprendizagem exige observação adicional de recuperação ou transferência. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-parte-revisitada-e-duracao-de-acesso": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas consultas ordenadas a um mesmo recorte com procedência conhecida.",
+      "limitation": "Um intervalo de acesso pode conter pausas e não informa a leitura efetiva. A memória de tempo e a marca de software são fontes diferentes. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-recurso-indicado-e-alteracao-na-producao": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas versões de um mesmo produto e a ocasião de consulta ao recurso.",
+      "limitation": "A alteração pode resultar de outras intervenções. A relação declarada com o recurso informa a revisão, com causa em aberto. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Plano anterior e observação posterior em registros separados da mesma solução.",
+      "limitation": "Uma checagem depende das condições e do critério. Generalizar a viabilidade requer outras condições e repetições. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-mensagem-proposta-e-reformulacao-apos-retorno": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma apresentação e sua reformulação, com momentos e origem discriminados.",
+      "limitation": "Uma versão modificada diz respeito à comunicação do artefato. A qualidade da solução e a aceitação efetiva exigem dados distintos. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-prazo-comunicado-e-janela-de-ideias-registrada": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma fase de criação com data de comunicação e período de execução delimitados.",
+      "limitation": "Prazo e pressão são dimensões diferentes. Atribuir mudança de desempenho à pressão exige desenho comparativo. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs191-prioridade-de-contribuicao-e-participacao-grupal-descrita": {
+      "method": "Comparação documentada em registros voluntários, vinhetas ou tarefas originais, com a procedência prevista na ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma ocasião ou projeto com descrição separada de prioridade e ação.",
+      "limitation": "Capacidade de contribuir, compromisso e identificação grupal têm condições diferentes. A origem de cada declaração deve acompanhar o registro. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
     }
   }
 }

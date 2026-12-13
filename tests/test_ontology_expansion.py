@@ -2943,6 +2943,32 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_longitudinal_observables_keep_original_links_and_source_boundaries(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-longitudinal-observation-sources-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-comparacoes-longitudinais-e-fontes.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, _, links = current_graph(release)
+        added = {row["id"] for row in batch["nodes"]}
+        self.assertEqual(len(added), 19)
+        self.assertEqual(set(after) - set(before), added)
+        self.assertEqual({key: after[key] for key in before}, before)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        first_observables = set()
+        for relation in batch["relations"]:
+            source, target = relation["from"]["id"], relation["to"]["id"]
+            prior = old_links.get(target, {})
+            if not prior:
+                first_observables.add(target)
+            self.assertEqual({key: links[target][key] for key in prior}, prior)
+            self.assertEqual(links[target][source], set(before[target]["source_ids"]))
+            self.assertIn("podem compartilhar origem", guides[source]["limitation"])
+        self.assertEqual(first_observables, {"narrativa-identidade-contaminacao", "leach-investimento-nivel-grupal"})
+
     def test_support_and_reward_conditions_preserve_distinct_opportunities(self):
         self.assert_new_direct_observations(
             "ontology-support-and-reward-conditions-batch.json",

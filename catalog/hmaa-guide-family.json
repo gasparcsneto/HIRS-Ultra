@@ -19584,6 +19584,162 @@
           "observable": "Procedência informada"
         }
       ]
+    },
+    {
+      "id": "situar_mudanca_de_sentido_em_cena",
+      "title": "Situar mudança de sentido em uma história curta",
+      "instruction": "Use uma história fictícia simples, como uma apresentação bem recebida seguida de um problema logístico. Escreva como a personagem descreve cada momento.",
+      "purpose": "Distinguir sequência de acontecimentos e mudança do sentido atribuída pela personagem.",
+      "completion": "Concluir depois de registrar as duas passagens ou indicar quais informações da história ficaram em aberto.",
+      "edition": "1.0.0",
+      "scope": "narrativa-identidade",
+      "method": "observacao",
+      "source": "mcadams-mclean-2013",
+      "limitation": "Uma sequência narrativa descreve a interpretação situada. A repetição do padrão e seus correlatos requerem outros episódios.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "narrativa-identidade-contaminacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha construção fictícia e a interpretação que desejar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que situação inicialmente favorável aparece na história?",
+          "observable": "Descrição inicial"
+        },
+        {
+          "prompt": "Que fato posterior muda as condições da situação, se houver?",
+          "observable": "Ocorrência posterior ou lacuna"
+        },
+        {
+          "prompt": "A personagem diz que o primeiro episódio passou a ter outro sentido? Que parte da história sustenta essa leitura?",
+          "observable": "Mudança atribuída e origem"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_resumo_e_fonte_propria",
+      "title": "Cotejar um resumo com a posição na fonte",
+      "instruction": "Use uma fonte própria ou de uso permitido. Escolha uma ideia central, registre-a com palavras próprias e anote uma referência de localização sem copiar o texto.",
+      "purpose": "Registrar quais ideias de um resumo remetem ao material e quais derivam de interpretação da pessoa.",
+      "completion": "Concluir após guardar a ideia, a referência disponível e a informação que ainda precisa verificar.",
+      "edition": "1.0.0",
+      "scope": "dunlosky-apoio-leitura",
+      "method": "observacao",
+      "source": "dunlosky-aprendizagem-2013",
+      "limitation": "Correspondência com a fonte trata de um produto específico. Avaliar aprendizagem exige observação adicional de recuperação ou transferência.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs191-ideia-resumida-e-posicao-na-fonte-propria",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "dun-resumo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar o meu resumo e a referência de localização escolhida no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual foi a ideia central registrada com palavras próprias?",
+          "observable": "Ideia resumida"
+        },
+        {
+          "prompt": "Que posição na fonte própria pode ser consultada para conferir a ideia?",
+          "observable": "Posição disponível na fonte"
+        },
+        {
+          "prompt": "Que parte é uma interpretação sua ou ainda ficou sem referência?",
+          "observable": "Interpretação declarada ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "registrar_criterio_e_checagem_de_solucao",
+      "title": "Registrar o critério e a checagem de uma solução",
+      "instruction": "Escolha uma solução própria de baixo impacto, como organizar uma caixa de papéis. Declare o critério antes de experimentar e guarde resultado e condições em separado.",
+      "purpose": "Documentar critério, oportunidade de checagem e resultado observável de uma solução autoral.",
+      "completion": "Concluir depois de registrar critério e resultado que estiver disponível, ou marcar a verificação como pendente.",
+      "edition": "1.0.0",
+      "scope": "amabile-funcoes-no-processo-de-solucao-criativa",
+      "method": "observacao",
+      "source": "amabile-criatividade-componentes-2012",
+      "limitation": "Uma checagem depende das condições e do critério. Generalizar a viabilidade requer outras condições e repetições.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "amabile-teste-de-viabilidade-da-solucao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar o critério voluntário e a descrição da checagem da minha solução no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que solução você deseja examinar e que critério teria de satisfazer?",
+          "observable": "Solução e critério anterior"
+        },
+        {
+          "prompt": "Qual foi ou seria a condição de checagem?",
+          "observable": "Condição testada ou planejada"
+        },
+        {
+          "prompt": "Qual resultado foi observado para aquele critério? Indique se a checagem ainda não ocorreu.",
+          "observable": "Resultado ou ausência de verificação"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_janela_de_contato_e_ocorrencia",
+      "title": "Cotejar oportunidade de conversa e contato registrado",
+      "instruction": "Escolha uma janela fictícia ou um intervalo real de baixo impacto, sem identificar outras pessoas. A situação pode conter uma oportunidade que não chegou a ser usada.",
+      "purpose": "Distinguir a disponibilidade contextual de conversar e a ocorrência descrita do contato.",
+      "completion": "Concluir após guardar as informações voluntárias da oportunidade e do contato, marcando o que ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "diamonds",
+      "method": "observacao",
+      "source": "rauthmann-diamonds-2014",
+      "limitation": "Uma oportunidade pode ficar sem uso por escolha, acesso ou outra condição. O registro não estima sociabilidade pessoal.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs191-janela-de-conversa-disponivel-e-contato-realizado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "diamonds-sociabilidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar a descrição geral da oportunidade e do contato que eu quiser registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quando a oportunidade surgiu e que condição tornava a conversa possível?",
+          "observable": "Janela e condição"
+        },
+        {
+          "prompt": "Foi possível saber se alguém conversou? Registre apenas o que deseja informar.",
+          "observable": "Contato descrito ou lacuna"
+        },
+        {
+          "prompt": "A informação veio de observação, lembrança, uma anotação ou uma cena fictícia?",
+          "observable": "Procedência declarada"
+        }
+      ]
     }
   ]
 }
