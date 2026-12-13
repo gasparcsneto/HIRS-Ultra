@@ -5153,5 +5153,164 @@
         "expected": false
       }
     ]
+  },
+  "prever_simbolos_em_tres_trechos": {
+    "indicator": "hirs130-previsao-de-simbolos-em-trechos-recorrentes",
+    "labels": [
+      "Primeiro trecho",
+      "Segundo trecho",
+      "Terceiro trecho"
+    ],
+    "legend": "Previsão original em três trechos",
+    "prompt": "Qual figura você espera que apareça?",
+    "yes": "Círculo",
+    "no": "Quadrado",
+    "limit_ms": 6000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      }
+    ]
   }
 }

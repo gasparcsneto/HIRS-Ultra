@@ -3060,6 +3060,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "rdoc-percepcao-modalidades",
             "comparar_se_a_altura_sonora_mudou",
         ),
+        ("rdoc-valencia-positiva", "prever_simbolos_em_tres_trechos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3228,6 +3229,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "localizar_alvo_em_duas_linhas"
                 | "classificar_contorno_sonoro"
                 | "comparar_se_a_altura_sonora_mudou"
+                | "prever_simbolos_em_tres_trechos"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3344,6 +3346,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if kind == "prever_simbolos_em_tres_trechos" {
+            assert_eq!(summary["trials"], 24);
+            assert_eq!(summary["exact"], 23);
+            assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
+            assert_eq!(summary["conditions"][1]["counts"]["trials"], 8);
+            assert_eq!(summary["conditions"][2]["counts"]["trials"], 8);
+        }
         if kind == "reconhecer_arranjo_apos_exposicoes" {
             assert_eq!(summary["trials"], 8);
             assert_eq!(summary["exact"], 7);

@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.129.0",
+  "ontology_release": "0.130.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6445,6 +6445,12 @@
       "context": "Ocasião facultativa de baixo risco ou situação fictícia. Material instrumental, identificação de terceiros e temas sensíveis ficam fora da coleta.",
       "window": "Do momento anterior identificado até um registro posterior descrito.",
       "limitation": "Categorias autorrelatadas não medem estabilidade. Circunstâncias e instrumentos de coleta devem permanecer documentados."
+    },
+    "hirs130-previsao-de-simbolos-em-trechos-recorrentes": {
+      "method": "tarefa original descritiva de previsão com retorno revelado ao final da tentativa",
+      "context": "Sequência autoral sem efeito da resposta sobre o retorno, com condições programadas de frequência.",
+      "window": "Vinte e quatro tentativas em três trechos consecutivos, com início a pedido da pessoa.",
+      "limitation": "Ordem, prática, fadiga e consciência da distribuição podem afetar as respostas. O registro não mede aprendizagem geral nem identifica uma taxa individual."
     }
   }
 }

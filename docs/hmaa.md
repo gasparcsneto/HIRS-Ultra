@@ -1156,3 +1156,17 @@ escolhido e o ritmo preferido sob condições de tempo declaradas.
 Cada fluxo tem consentimento próprio, versão de indicador rastreável
 e possibilidade de recusa ou abstenção.
 [Curadoria SPI-27](revisao-ontologia.md#facetas-e-candidatos-do-spi-27)
+
+### Previsão com retorno variável entre trechos
+
+O catálogo 1.46.0 inclui uma sequência original de 24 tentativas.
+Nos três trechos, o círculo aparece seis, duas e seis vezes,
+respectivamente. O quadrado ocupa as posições restantes. As
+transições e os símbolos são programados e a resposta da pessoa
+fica registrada antes do retorno. A pessoa pode omitir a previsão,
+pausar, retomar e consultar as contagens descritivas por trecho.
+
+A ordem fixa, a experiência acumulada e o conhecimento incidental
+podem influenciar a resposta. O registro situa previsões e retornos
+sem atribuir taxa de aprendizagem ou característica individual.
+[Paradigmas de aprendizagem probabilística no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474)

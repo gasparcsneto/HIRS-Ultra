@@ -51,6 +51,14 @@ struct BinaryStimulus {
     conditional_case: Option<ConditionalCase>,
     directional_cue: Option<DirectionalCue>,
     statement_role: Option<StatementRole>,
+    outcome_shape: Option<OutcomeShape>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum OutcomeShape {
+    Circulo,
+    Quadrado,
 }
 
 #[derive(Deserialize)]
@@ -342,6 +350,11 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::PreverSimbolosEmTresTrechos {
+            let circle = matches!(self.outcome_shape.as_ref()?, OutcomeShape::Circulo);
+            return (self.condition < 3 && self.expected == circle && self.display.is_empty())
+                .then_some(circle);
+        }
         if matches!(
             kind,
             Kind::ClassificarContornoSonoro | Kind::CompararSeAAlturaSonoraMudou
@@ -626,6 +639,7 @@ pub enum Kind {
     LocalizarAlvoEmDuasLinhas,
     ClassificarContornoSonoro,
     CompararSeAAlturaSonoraMudou,
+    PreverSimbolosEmTresTrechos,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -929,6 +943,7 @@ pub enum Block {
     LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
     ClassificarContornoSonoro { trials: Vec<Detection> },
     CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
+    PreverSimbolosEmTresTrechos { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1220,6 +1235,9 @@ impl Block {
             Self::ClassificarContornoSonoro { trials } => (trials, Kind::ClassificarContornoSonoro),
             Self::CompararSeAAlturaSonoraMudou { trials } => {
                 (trials, Kind::CompararSeAAlturaSonoraMudou)
+            }
+            Self::PreverSimbolosEmTresTrechos { trials } => {
+                (trials, Kind::PreverSimbolosEmTresTrechos)
             }
 
             _ => return None,
@@ -1647,7 +1665,8 @@ impl Submission {
             | Block::ReconhecerArranjoAposExposicoes { .. }
             | Block::LocalizarAlvoEmDuasLinhas { .. }
             | Block::ClassificarContornoSonoro { .. }
-            | Block::CompararSeAAlturaSonoraMudou { .. } => {
+            | Block::CompararSeAAlturaSonoraMudou { .. }
+            | Block::PreverSimbolosEmTresTrechos { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

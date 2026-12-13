@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 400)
+        self.assertEqual(len({row["id"] for row in protocols}), 401)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 347)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 186, 3: 118, 4: 48, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 186, 3: 119, 4: 48, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -899,7 +899,8 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
                                     "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
                                     "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
-                                    "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou"})
+                                    "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
+                                    "prever_simbolos_em_tres_trechos"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1057,6 +1058,19 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "prever_simbolos_em_tres_trechos":
+                self.assertEqual([row["condition"] for row in trials], [0]*8 + [1]*8 + [2]*8)
+                for block, count in enumerate((6, 2, 6)):
+                    phase = trials[block*8:(block+1)*8]
+                    self.assertTrue(all(not row["display"] and not row.get("preview") for row in phase))
+                    for row in phase:
+                        self.assertIn(row["outcome_shape"], ("circulo", "quadrado"))
+                        self.assertEqual(row["expected"], row["outcome_shape"] == "circulo")
+                    self.assertEqual(sum(row["expected"] for row in phase), count)
+                    self.assertEqual(sum(index for index, row in enumerate(phase, 1)
+                                         if row["expected"] == (block == 1)), 9)
+                self.assertNotEqual([row["expected"] for row in trials[:8]],
+                                    [row["expected"] for row in trials[-8:]])
             elif name in {"classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou"}:
                 self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (350, 500))
                 pairs = [[330, 495], [440, 660]]

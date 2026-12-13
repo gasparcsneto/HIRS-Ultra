@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.129.0",
+  "ontology_release": "0.130.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3322,6 +3322,7 @@
     "hirs129-criterio-mais-exigente-e-requisito-independente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs129-limite-escolhido-e-resposta-diante-de-alternativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs129-ritmo-declarado-e-pressao-externa-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs129-categorias-afetivas-referidas-em-dois-momentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs129-categorias-afetivas-referidas-em-dois-momentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs130-previsao-de-simbolos-em-trechos-recorrentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

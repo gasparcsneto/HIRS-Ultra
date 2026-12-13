@@ -477,3 +477,15 @@ fora dos roteiros. A captura do PDF tem SHA-256
 O digest do lote aditivo na base 0.128.0 é
 `b289b515e155546a5c2589c35e1363ff015b0fb837d923ddaed55d4ef9fe782a`.
 [Condon, preprint](https://doi.org/10.31234/osf.io/sc4p9) · [Documentação do projeto SAPA](https://www.sapa-project.org/research/SPI/)
+
+### Previsões em sequências com frequência recorrente
+
+O Atlas 0.130.0 liga o indicador de previsões e retornos em três
+trechos ao referente já catalogado de aprendizagem probabilística.
+A unidade Paradigms do RDoC registra métodos com retorno que varia
+no tempo. A sequência de símbolos do HIRS é autoral e fornece
+retornos programados independentes das respostas. O registro
+separa a previsão da figura exibida, com omissões e condições da
+execução. O digest da revisão aditiva na base 0.129.0 foi
+`2ea4684aeb10ad3a5eca1306af246faf103125fdf383bc62e6ddc68daca94555`.
+[Proveniência RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474)

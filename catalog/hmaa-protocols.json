@@ -1,5 +1,5 @@
 {
-  "version": "1.45.0",
+  "version": "1.46.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -17185,6 +17185,36 @@
               "observable": "Duração de referência ou ausência"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "prever_simbolos_em_tres_trechos",
+      "title": "Prever símbolos ao longo de três trechos",
+      "scope": "rdoc-valencia-positiva",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 9,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Em cada tentativa, indique se espera um círculo ou um quadrado. O símbolo que apareceu será mostrado depois. Suas escolhas não alteram os símbolos da sequência.",
+      "protocol": {
+        "purpose": "Descrever previsões e retornos antes, durante e depois de uma mudança programada na frequência dos símbolos.",
+        "completion": "Guardar previsões, retornos programados, omissões, confiança facultativa, interrupções e marcas de software em 24 tentativas.",
+        "limitation": "Ordem e transições são fixas. A frequência pode ser percebida de formas diferentes. A tarefa não estima taxa de aprendizagem ou característica individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas previsões, omissões, confiança facultativa, interrupções e marcas da sequência original. Posso pausar ou encerrar.",
+        "atlas_node": "hirs130-previsao-de-simbolos-em-trechos-recorrentes",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "prever_simbolos_em_tres_trechos",
+          "reason": "Sequência simbólica autoral de retorno exógeno com frequência recorrente. A unidade Paradigms de aprendizagem probabilística no RDoC situa a tarefa."
         }
       }
     }

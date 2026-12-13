@@ -320,6 +320,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const lengthTrial = kind === 'comparacao_segmentos_em_contexto'
   const informationTrial = kind === 'acesso_informacao_personagem'
   const deferredTask = kind === 'classificacao_com_acao_adiada'
+  const predictionFeedback = kind === 'previsao_com_retorno' || kind === 'prever_simbolos_em_tres_trechos'
   const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
   const [observation, setObservation] = useState(() => initial(kind, saved))
@@ -805,7 +806,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit(kind)} />
       <p role="status">{total} de {trialLimit(kind)} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
       {screen.view === 'aguarde' && !silentWait && <p>Aguarde o sinal.</p>}
-      {kind === 'previsao_com_retorno' && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
+      {predictionFeedback && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
         <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
       {regionFrames && (screen.view === 'antecedente' || screen.view === 'aguarde') &&
         <pre className="cognitive-cue numerical-stimulus" aria-hidden="true"
