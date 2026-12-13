@@ -36,6 +36,40 @@ O intervalo observado inclui espera de agendamento e atrasos desconhecidos de v�
 
 LBA, modelos de corrida, IRT de tempo de resposta, HMM e modelos velocidade–acurácia permanecem em investigação. A comparação independente dos métodos desta etapa usa `scripts/compare_cognitive_processes.py` sobre a exportação sintética de `/api/research/hpcl-demo`.
 
+### Sensibilidade da difusão a atrasos de registro
+
+O ensaio soma aos momentos do tempo de treino a média e a variância
+de um atraso sintético independente do tempo de decisão. As escolhas
+e as sementes são as mesmas. Na estimação por momentos, um atraso
+constante e o aumento do tempo não decisório geram os mesmos momentos
+e probabilidades de escolha. Um atraso variável aumenta a variância.
+A fronteira estimada cresce com a quarta raiz da razão de variâncias,
+e a deriva é reescalada para preservar a probabilidade de escolha.
+A integração numérica da sobrevivência confirmou a expressão analítica
+nos seis ajustes com suporte. Os três casos com poucas respostas em
+uma das opções preservaram a abstenção em todos os cenários.
+
+O atraso constante hipotético de 80 ms mudou apenas o tempo não
+decisório, pelo mesmo valor a menos de erro numérico. A condição
+equiprovável de 40 e 120 ms tinha a mesma média. Nela, a fronteira
+aumentou de 0,0007 a 0,0017 e o tempo não decisório aumentou de
+77,6 a 78,7 ms. A mistura de estresse de 20 e 480 ms aumentou a
+fronteira de 0,0231 a 0,0497 e o tempo não decisório de 177 a 207 ms.
+Os ajustes densos permaneceram dentro dos limites do estimador. A
+admissibilidade numérica deixa indeterminada a origem do atraso.
+
+Esses atrasos são valores de sensibilidade. A análise usa momentos
+e assume independência entre atraso e decisão. Para interpretar
+tempos de navegador como medida de processo, é preciso calibrar a
+latência de registro e avaliar dependência da tarefa, dispositivo e
+modalidade de resposta. A investigação individual usa os intervalos
+observáveis do software e mantém essa incerteza. A saída sintética
+reproduziu o SHA-256 `1b3f4ad9127fbbcfe10d05b9e5454999eafca6463db8c3ace9808f88bfb557cd`.
+
+```bash
+python3 scripts/compare_cognitive_processes.py /tmp/hirs-hpcl-demo.json --latency-sensitivity /tmp/hirs-sensibilidade-atraso.json
+```
+
 ## Viabilidade de CAT e MCAT
 
 Os 24 cenários anteriores permanecem como referência, assim como os dez resultados negativos do compromisso de montagem sombra. O relatório de viabilidade acrescenta 12 condições pareadas com 128 pessoas sintéticas por condição. Compara formas fixas, informação de Fisher e montagem sombra em comprimentos de 4, 8, 12 e 20, com cotas iguais nos dois eixos. Varia largura de dificuldade, discriminação, prior, perturbação de itens e redução de banco por eixo. Todos os braços recebem as mesmas respostas potenciais na respectiva condição. O efeito das perturbações mede erro quando os parâmetros nominais são usados como conhecidos.

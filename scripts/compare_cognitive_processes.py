@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare synthetic cognitive-process results with SciPy and NumPy."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -62,13 +63,59 @@ def learning_reference(row):
                      loss(stationary)[cut:].mean(), loss(np.full(total, .5))[cut:].mean()])
 
 
+def diffusion_latency_sensitivity(data):
+    """Perturb synthetic training moments by a delay independent of decision time."""
+    scenarios = {
+        "constant_80ms": (0.08, 0.0),
+        "balanced_40_and_120ms": (0.08, 0.04),
+        "balanced_20_and_180ms": (0.10, 0.08),
+        "balanced_20_and_480ms": (0.25, 0.23),
+    }
+    settings = ("drift", "half_boundary", "nondecision_seconds")
+    results = []
+    for row in data:
+        for scenario, (delay_mean, delay_sd) in scenarios.items():
+            training = row["training"]
+            record = dict(seed=row["seed"], training_observations=training["observations"],
+                          generating_parameters=row["generated"], scenario=scenario,
+                          delay_mean_seconds=delay_mean, delay_sd_seconds=delay_sd)
+            if row["estimated"] is None:
+                results.append({**record, "abstention": row["abstention"]})
+                continue
+            contaminated = dict(training, duration_mean=training["duration_mean"] + delay_mean,
+                                duration_variance=training["duration_variance"] + delay_sd**2)
+            before = np.array([row["estimated"][key] for key in settings])
+            after = diffusion_reference({"training": contaminated})
+
+            # Independent check with the analytic scaling of the moment estimator.
+            factor = (contaminated["duration_variance"] / training["duration_variance"])**0.25
+            decision_mean = training["duration_mean"] - before[2]
+            scale_check = np.array([before[0] / factor, before[1] * factor,
+                                    before[2] + delay_mean - decision_mean * (factor**2 - 1.)])
+            np.testing.assert_allclose(after, scale_check, rtol=0., atol=1e-7)
+            np.testing.assert_allclose(after[0] * after[1], before[0] * before[1], rtol=0., atol=1e-9)
+            results.append({**record, "baseline": dict(zip(settings, before.tolist())),
+                            "with_delay": dict(zip(settings, after.tolist())),
+                            "change": dict(zip(settings, (after - before).tolist())),
+                            "abstention": ("parametros_fora_do_desenho" if not (
+                                0.15 <= after[1] <= 2. and 0. <= after[2] <= 1.) else None)})
+    return dict(evidence="sensibilidade_em_momentos_sinteticos", delay_assumption="independente_do_tempo_de_decisao",
+                results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--latency-sensitivity", type=Path, help="salva a sensibilidade a atraso sintético do DDM")
     args = parser.parse_args()
-    data = json.loads(args.report.read_text()).get("cognitive_processes", {})
+    source = args.report.read_bytes()
+    data = json.loads(source).get("cognitive_processes", {})
     if data.get("evidence") != "simulacao_exclusiva":
         parser.error("use o relatório sintético com processos cognitivos")
+    if args.latency_sensitivity:
+        sensitivity = diffusion_latency_sensitivity(data["diffusion"])
+        sensitivity["simulation_sha256"] = sha256(source).hexdigest()
+        args.latency_sensitivity.write_text(json.dumps(sensitivity, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     deviations = [
         ("DDM", max(np.max(np.abs(diffusion_reference(row) -
                                   [row["estimated"][key] for key in ("drift", "half_boundary", "nondecision_seconds")]))
