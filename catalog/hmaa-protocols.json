@@ -1,5 +1,5 @@
 {
-  "version": "1.109.0",
+  "version": "1.110.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -29470,6 +29470,96 @@
               "id": "qualificar",
               "prompt": "O que parece cooperação, competição ou situação ainda incerta em cada cena?",
               "observable": "Interpretação situada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_nota_anterior_e_leitura_de_um_sinal",
+      "title": "Comparar uma nota anterior com a leitura posterior de um sinal",
+      "instruction": "Escolha um evento cotidiano leve, como encontrar ou não um material num local visitado. Anote uma pista disponível antes do evento e volte depois para registrar como a interpretou.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "luhmann-caracteristicas-eventos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar uma pista guardada com sua leitura posterior, preservando a nota de origem e a data quando conhecida.",
+        "completion": "Concluir depois de registrar a nota anterior e a leitura posterior ou deixar explícita a informação que ficou em aberto.",
+        "limitation": "Conhecer o resultado pode afetar a interpretação posterior. Comparar notas não fornece probabilidade calibrada.",
+        "consent": "Autorizo guardar no laboratório cifrado as duas notas voluntárias sobre o evento escolhido. Posso deixar campos em aberto, pausar ou excluir.",
+        "atlas_node": "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal, revisão 1. Fonte luhmann-eventos-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual pista estava disponível e quando você a observou ou registrou?",
+              "observable": "Pista e data da primeira nota"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual parte do evento ficou conhecida depois e de onde veio essa informação?",
+              "observable": "Descrição posterior e procedência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como você lê agora a pista? Que informação não pôde conferir?",
+              "observable": "Releitura situada e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_alternativa_de_acesso_a_uma_atividade",
+      "title": "Descrever uma alternativa de acesso a uma atividade de convivência",
+      "instruction": "Escolha uma atividade leve ou inventada. Descreva uma forma de participar, uma eventual dificuldade de acesso e uma alternativa. Deixe em aberto o que ainda não sabe.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "allen-pertencimento-contextos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar como a oportunidade, a dificuldade e a alternativa foram conhecidas em uma ocasião situada.",
+        "completion": "Concluir após descrever a oportunidade e registrar a alternativa, a ausência declarada de alternativa ou uma lacuna.",
+        "limitation": "A opção proposta pode não ser utilizável. A ficha não mede pertencimento.",
+        "consent": "Autorizo guardar no laboratório cifrado minha nota voluntária sobre a ocasião e formas de acesso. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs196-rota-de-participacao-alternativa-apos-barreira",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs196-rota-de-participacao-alternativa-apos-barreira, revisão 1. Fonte allen-quadro-pertencimento-2021. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a atividade e qual forma de acesso parecia disponível?",
+              "observable": "Atividade e acesso inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que dificuldade apareceu ou foi prevista? Como foi conhecida?",
+              "observable": "Dificuldade de acesso e procedência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual alternativa chegou a ficar disponível ou que parte continua em aberto?",
+              "observable": "Alternativa confirmada ou lacuna"
             }
           ]
         }

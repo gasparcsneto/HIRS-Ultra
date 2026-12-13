@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.195.0",
+  "release": "0.196.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -55334,6 +55334,318 @@
         "vignoles-motivos-identidade-2006"
       ],
       "operationalization": "Registrar comentários em campos distintos e o contexto que lhes dá sentido. Permitir recusar qualquer campo."
+    },
+    {
+      "id": "hirs196-resposta-social-posterior-a-humor-em-cena-ficticia",
+      "kind": "indicador",
+      "label": "Resposta social após humor em conversa fictícia",
+      "definition": "Ação da outra personagem após a fala humorística, separada da intenção que a pessoa atribui à fala.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Em diálogo fictício original, anotar a ordem da fala e da resposta. Registrar aproximação, mudança de assunto ou reação ainda desconhecida sem citar fala real."
+    },
+    {
+      "id": "hirs196-reenquadramentos-anotados-antes-e-depois-de-formular-humor",
+      "kind": "indicador",
+      "label": "Duas leituras de um imprevisto antes e depois de formular humor",
+      "definition": "Descrições voluntárias de um imprevisto leve em dois momentos, uma delas depois de uma formulação humorística escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Usar situação fictícia. Registrar em separado a primeira leitura, formulação escolhida e leitura posterior ou campo em aberto."
+    },
+    {
+      "id": "hirs196-mudanca-na-justificativa-quando-varia-margem-de-escolha",
+      "kind": "indicador",
+      "label": "Justificativa de escolha sob diferentes margens de decisão",
+      "definition": "Razão descrita para escolhas pareadas, com distinção entre opção escolhida e liberdade prevista na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ],
+      "operationalization": "Em duas cenas leves, manter finalidade e consequências disponíveis e variar a margem de decisão. Registrar o que a pessoa considerou opcional."
+    },
+    {
+      "id": "hirs196-limite-seguido-ou-questionado-apos-mudanca-de-regra",
+      "kind": "indicador",
+      "label": "Resposta descrita quando uma regra coletiva muda",
+      "definition": "Ação ou alternativa levantada depois de uma regra fictícia mudar, com distinção de regra compreendida, restrição e justificativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-values-2012"
+      ],
+      "operationalization": "Apresentar duas versões de uma condição coletiva não sensível. Conservar versão, resposta, regra compreendida e limites à comparação."
+    },
+    {
+      "id": "hirs196-condicao-esperada-e-execucao-sob-apoio-declarado",
+      "kind": "indicador",
+      "label": "Capacidade antecipada e tentativa com condição de apoio documentada",
+      "definition": "Previsão de conseguir executar a ação e relato separado da tentativa em uma condição de apoio conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ],
+      "operationalization": "Antes da tentativa, anotar a capacidade prevista e o apoio esperado. Depois, registrar o apoio encontrado, o que ocorreu e a fonte da informação."
+    },
+    {
+      "id": "hirs196-resultado-esperado-com-acoes-iguais-e-recursos-distintos",
+      "kind": "indicador",
+      "label": "Consequência esperada da mesma ação sob recursos distintos",
+      "definition": "Previsão qualitativa do resultado com a mesma ação estipulada, em duas condições fictícias com recursos diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ],
+      "operationalization": "Definir uma ação cotidiana e dois cenários de recursos. Registrar a consequência prevista e, separadamente, as dúvidas ou outra opção."
+    },
+    {
+      "id": "hirs196-razao-em-escolhas-de-texto-pareado-e-checagem-de-equivalencia",
+      "kind": "indicador",
+      "label": "Justificativas e reconhecimento de equivalência em enunciados próprios",
+      "definition": "Interpretação voluntária das diferenças entre dois textos de escolha, acompanhada da escolha feita em cada apresentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Usar cenários próprios com números e consequências equivalentes. Perguntar sobre a equivalência só depois de registrar as duas escolhas."
+    },
+    {
+      "id": "hirs196-alternativa-futura-com-ou-sem-esforco-passado",
+      "kind": "indicador",
+      "label": "Alternativa futura com e sem referência a esforço anterior",
+      "definition": "Escolhas realizadas em cenários pareados com mesmas opções futuras, uma vez com e outra sem menção ao esforço já investido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ],
+      "operationalization": "Preparar as duas cenas voluntárias e conservar o texto próprio, opções, respostas e motivos facultativos sem pontuar a pessoa."
+    },
+    {
+      "id": "hirs196-posicao-expressa-sobre-acesso-a-atividade-cultural-em-vinheta",
+      "kind": "indicador",
+      "label": "Posição expressa de um profissional sobre acesso cultural em uma cena",
+      "definition": "Declaração fictícia que facilita, limita ou deixa em aberto a participação em uma atividade cultural.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Usar profissional e atividade inventados. Anotar condições antes e depois da posição descrita e a origem ficcional de cada informação."
+    },
+    {
+      "id": "hirs196-ajuda-pratica-oportuna-ou-disponivel-tardiamente",
+      "kind": "indicador",
+      "label": "Ajuda prática disponível durante ou depois da oportunidade",
+      "definition": "Distinção entre apoio oferecido a tempo para uma tarefa, apoio posterior e apoio de prazo desconhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Registrar a janela em que a ajuda seria pertinente e o momento informado do oferecimento. Anotar uso e dispensa separadamente, sem identificar quem ofereceu."
+    },
+    {
+      "id": "hirs196-total-conjunto-invocado-apesar-de-uma-diferenca-entre-partes",
+      "kind": "indicador",
+      "label": "Total conjunto citado quando as parcelas diferem",
+      "definition": "Referência ao total distribuído, separada da referência à desigualdade, numa justificativa sobre duas alocações fictícias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Usar opções autorais simbólicas sem pagamento ou material licenciado. Registrar total, diferença, contexto e justificativa, admitindo abstenção."
+    },
+    {
+      "id": "hirs196-diferenca-de-parcelas-com-total-constante-em-cena",
+      "kind": "indicador",
+      "label": "Escolha sobre diferenças entre parcelas mantendo o total",
+      "definition": "Alternativa descrita ou escolhida em uma cena em que as parcelas variam e o total permanece igual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Preparar distribuições fictícias simples e anotar total e disparidade das opções, posição e resposta declarada ou em aberto."
+    },
+    {
+      "id": "hirs196-rota-de-participacao-alternativa-apos-barreira",
+      "kind": "indicador",
+      "label": "Alternativa descrita após uma barreira à participação",
+      "definition": "Oportunidade de acesso inicial, barreira percebida ou observada e opção substituta, quando apresentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ],
+      "operationalization": "Usar evento leve ou ficcional. Anotar janela de acesso, barreira, alternativa e condição da qual depende, sem identificar terceiros."
+    },
+    {
+      "id": "hirs196-condicao-situada-de-encaixe-e-uma-excecao-declarada",
+      "kind": "indicador",
+      "label": "Condição de encaixe percebido e uma exceção no mesmo ambiente",
+      "definition": "Comparação entre duas ocasiões do mesmo ambiente em que a pessoa descreve participação facilitada e mais difícil ou desconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ],
+      "operationalization": "Permitir cenas neutras e fictícias. Guardar o aspecto percebido, condição da ocasião, descrição de exceção e procedência."
+    },
+    {
+      "id": "hirs196-elemento-mantido-ou-omitido-ao-combinar-duas-origens",
+      "kind": "indicador",
+      "label": "Elementos mantidos ou omitidos em uma combinação autoral",
+      "definition": "Identificação voluntária do que veio de cada ponto de partida e do que foi deixado de fora na combinação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Usar materiais próprios simples. Registrar origem ou lacuna de cada elemento e o resultado provisório sem exigir julgamento de criatividade."
+    },
+    {
+      "id": "hirs196-restricao-modificada-e-possibilidades-sondadas",
+      "kind": "indicador",
+      "label": "Restrição modificada e possibilidades exploradas depois da mudança",
+      "definition": "Comparação entre as possibilidades registradas antes e depois da decisão de alterar uma restrição numa produção própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "boden-espacos-1998"
+      ],
+      "operationalization": "Em problema original breve, anotar regra inicial, alteração, motivo e exemplos de possibilidade. Classificar ausência de exemplo como lacuna de coleta."
+    },
+    {
+      "id": "hirs196-rotina-quando-pista-habitual-deixa-de-estar-disponivel",
+      "kind": "indicador",
+      "label": "Início de uma rotina quando a pista habitual está ausente",
+      "definition": "Registro de ocasião com pista disponível e de ocasião em que a pista não estava presente, com as ações ou resultados em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em rotina leve, anotar oportunidade, presença da pista e início relatado, sem provocar omissão de cuidados ou atividades necessárias."
+    },
+    {
+      "id": "hirs196-revisao-da-explicacao-apos-encontrar-lacuna-em-exemplo",
+      "kind": "indicador",
+      "label": "Revisão de autoexplicação após lacuna em exemplo próprio",
+      "definition": "Edição da explicação de um procedimento motivada por uma etapa incerta encontrada ao examinar outro exemplo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Produzir dois exemplos autorais breves. Guardar a primeira explicação, a lacuna percebida em outro exemplo e a revisão ou sua ausência informada."
+    },
+    {
+      "id": "hirs196-prazer-relatado-antes-e-depois-de-mudar-tarefa",
+      "kind": "indicador",
+      "label": "Prazer relatado em duas fases de uma atividade de estudo",
+      "definition": "Descrição subjetiva situada de prazer ou ausência declarada em duas fases de uma atividade sob condições conhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Escolher uma atividade leve. Guardar descrição depois de cada fase, condição selecionada e ausência de informação em campo independente."
+    },
+    {
+      "id": "hirs196-passo-marcado-antes-e-passo-retomado-depois-de-interrupcao",
+      "kind": "indicador",
+      "label": "Passo anterior e passo retomado após aviso em tarefa própria",
+      "definition": "Comparação entre a etapa explicitamente anotada antes de um aviso simulado e a etapa escolhida ao retomar a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ],
+      "operationalization": "Usar tarefa leve e aviso de laboratório sem mensagem real. Registrar as etapas e breve condição da interrupção, conservando casos sem retorno."
+    },
+    {
+      "id": "hirs196-destino-alterado-apos-rever-permissao-em-cena",
+      "kind": "indicador",
+      "label": "Alvo de compartilhamento revisto após conferir autorização",
+      "definition": "Decisão em cena fictícia de manter, limitar ou abandonar o compartilhamento após consultar a autorização descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Utilizar conteúdo e destinatários fictícios sem enviar nada. Guardar a intenção inicial, a autorização conhecida e a decisão posterior."
+    },
+    {
+      "id": "hirs196-recurso-acessivel-durante-a-janela-necessaria",
+      "kind": "indicador",
+      "label": "Recurso acessível ou indisponível na janela necessária",
+      "definition": "Existência de recurso físico e disponibilidade no intervalo em que uma atividade seria viável, anotadas em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "michie-com-b-2011"
+      ],
+      "operationalization": "Escolher atividade leve. Registrar janela, presença, possibilidade de acesso e alternativa. Distinguir recurso confirmado, recurso previsto e situação desconhecida."
+    },
+    {
+      "id": "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal",
+      "kind": "indicador",
+      "label": "Registro anterior e leitura retrospectiva da pista de um evento",
+      "definition": "Comparação entre uma indicação feita antes do evento e a relevância que a pessoa atribui depois à mesma indicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Partir de um evento cotidiano leve ou cenário inventado. Preservar a nota anterior separada da leitura posterior e admitir que uma das duas falte."
+    },
+    {
+      "id": "hirs196-efeito-antecipado-e-efeito-observado-em-janelas-distintas",
+      "kind": "indicador",
+      "label": "Consequência antecipada e observada em janelas distintas",
+      "definition": "Descrições ordenadas de uma possível consequência e de sua ocorrência, ausência ou condição ainda não conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ],
+      "operationalization": "Em evento leve, anotar o que se espera antes da janela e voltar para indicar a fonte da informação após o prazo. Não exigir detalhes pessoais."
     }
   ],
   "relations": [
@@ -122433,6 +122745,342 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-resposta-social-posterior-a-humor-em-cena-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-afiliativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-reenquadramentos-anotados-antes-e-depois-de-formular-humor",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-autoaprimoramento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-mudanca-na-justificativa-quando-varia-margem-de-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores-autodirecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-limite-seguido-ou-questionado-apos-mudanca-de-regra",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz-valores-conformidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-values-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-condicao-esperada-e-execucao-sob-apoio-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-resultado-esperado-com-acoes-iguais-e-recursos-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-distincao-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-razao-em-escolhas-de-texto-pareado-e-checagem-de-equivalencia",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-enquadrar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-alternativa-futura-com-ou-sem-esforco-passado",
+        "version": 1
+      },
+      "to": {
+        "id": "admc-custo-irrecuperavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bruine-de-bruin-admc"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-posicao-expressa-sobre-acesso-a-atividade-cultural-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e455",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-ajuda-pratica-oportuna-ou-disponivel-tardiamente",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-material",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-total-conjunto-invocado-apesar-de-uma-diferenca-entre-partes",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-privilegiar-resultado-conjunto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-diferenca-de-parcelas-com-total-constante-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-reduzir-diferenca-na-distribuicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-rota-de-participacao-alternativa-apos-barreira",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-acesso-contexto-de-convivencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-condicao-situada-de-encaixe-e-uma-excecao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "allen-encaixe-percebido-em-ambiente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "allen-quadro-pertencimento-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-elemento-mantido-ou-omitido-ao-combinar-duas-origens",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-combinatoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-restricao-modificada-e-possibilidades-sondadas",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-transformacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-rotina-quando-pista-habitual-deixa-de-estar-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pista-ambiental-de-rotina-habitual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-revisao-da-explicacao-apos-encontrar-lacuna-em-exemplo",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-autoexplica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-prazer-relatado-antes-e-depois-de-mudar-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atividade-prazer",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-passo-marcado-antes-e-passo-retomado-depois-de-interrupcao",
+        "version": 1
+      },
+      "to": {
+        "id": "notificacao-retomada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "stothart-notificacao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-destino-alterado-apos-rever-permissao-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-compartilhamento-responsavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-recurso-acessivel-durante-a-janela-necessaria",
+        "version": 1
+      },
+      "to": {
+        "id": "comb21-exterior",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "michie-com-b-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-previsibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs196-efeito-antecipado-e-efeito-observado-em-janelas-distintas",
+        "version": 1
+      },
+      "to": {
+        "id": "luhmann-impacto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhmann-eventos-2021"
       ]
     }
   ],

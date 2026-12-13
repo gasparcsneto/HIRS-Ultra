@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.195.0",
+  "ontology_release": "0.196.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4473,6 +4473,30 @@
     "hirs195-relevancia-em-duas-situacoes-antes-de-conclusao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs195-resultado-conhecido-e-capacidade-atribuida-a-equipe": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs195-revisao-de-frase-com-sujeito-e-outro-nome-cruzados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-ajuda-pratica-oportuna-ou-disponivel-tardiamente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-alternativa-futura-com-ou-sem-esforco-passado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-condicao-esperada-e-execucao-sob-apoio-declarado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-condicao-situada-de-encaixe-e-uma-excecao-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-destino-alterado-apos-rever-permissao-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-diferenca-de-parcelas-com-total-constante-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-efeito-antecipado-e-efeito-observado-em-janelas-distintas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-elemento-mantido-ou-omitido-ao-combinar-duas-origens": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-limite-seguido-ou-questionado-apos-mudanca-de-regra": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-mudanca-na-justificativa-quando-varia-margem-de-escolha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-passo-marcado-antes-e-passo-retomado-depois-de-interrupcao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-posicao-expressa-sobre-acesso-a-atividade-cultural-em-vinheta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-prazer-relatado-antes-e-depois-de-mudar-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-razao-em-escolhas-de-texto-pareado-e-checagem-de-equivalencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-recurso-acessivel-durante-a-janela-necessaria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-reenquadramentos-anotados-antes-e-depois-de-formular-humor": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-resposta-social-posterior-a-humor-em-cena-ficticia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-restricao-modificada-e-possibilidades-sondadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-resultado-esperado-com-acoes-iguais-e-recursos-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-revisao-da-explicacao-apos-encontrar-lacuna-em-exemplo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-rota-de-participacao-alternativa-apos-barreira": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-rotina-quando-pista-habitual-deixa-de-estar-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs196-total-conjunto-invocado-apesar-de-uma-diferenca-entre-partes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -2984,6 +2984,11 @@ class OntologyExpansionTest(unittest.TestCase):
              "wagers-efeito-de-atracao-ante-violacao"},
         )
 
+    def test_situated_change_indicators_extend_ancestors_and_sources(self):
+        self.assert_candidate_observations_extend_ancestors_and_sources(
+            "ontology-situated-context-and-change-batch.json", "hio-contexto-e-mudanca.tsv", 24, {"cif-e455"},
+        )
+
     def test_task_design_keeps_parameters_separate_from_behavior_and_software_time(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-task-execution-and-design-batch.json")

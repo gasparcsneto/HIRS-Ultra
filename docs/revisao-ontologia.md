@@ -1453,3 +1453,19 @@ um plano em dois momentos e a interpretação de condições fictícias de
 acesso a um recurso. As fichas preservam incerteza e lacunas e não
 classificam a identidade, a competência ou a motivação da pessoa.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-condicoes-cognitivas-e-identidade.tsv)
+
+### Atlas 0.196.0. Contexto, alternativas e mudança observada
+
+Vinte e quatro indicadores candidatos descrevem condições de acesso,
+recursos, regras de escolha, interrupções, revisões de entendimento e
+mudanças contextuais em mais de dez macrodomínios. Preservam a origem e
+as oportunidades que ficaram em aberto. Um novo vínculo direto enquadra
+uma posição fictícia de profissional sobre participação cultural na CIF
+sem converter a observação em medida funcional.
+
+Dois roteiros originais com consentimento próprio situam uma releitura
+após um evento e a descrição de uma alternativa de acesso a atividades
+de convivência. O registro prospectivo e a lembrança posterior têm
+procedências distintas. A mesma pessoa e o mesmo episódio podem
+produzir registros dependentes.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-contexto-e-mudanca.tsv)
