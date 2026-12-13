@@ -315,3 +315,37 @@ abstenção estabelecidas anteriormente.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-bounds --output /tmp/hirs-limites-referencia.json
 ```
+
+### Limite polinomial da variância
+
+A variância da previsão afim é um polinômio de grau até quatro no
+inverso da inclinação. Avaliações em cinco pontos igualmente espaçados
+nesse inverso determinam seus coeficientes na base de Bernstein. Como
+os pesos dessa base são positivos ou zero e somam um dentro do
+intervalo, o maior coeficiente fornece um limite superior de variância.
+O cálculo adiciona uma margem numérica e conserva a meia amplitude dos
+centros e a regra de inclinação mínima. O intervalo continua condicionado
+à faixa de covariâncias e à aproximação de incerteza do ajuste afim.
+
+Os 96 braços anteriores foram preservados. O ensaio incluiu 48 braços
+do novo limite sob as condições anteriores e 72 braços de confirmação,
+com quatro sementes adicionais que não foram usadas no piloto. A
+checagem numérica compara os limites com 41 ajustes condicionais por
+três valores de alvo, verifica o limite zero e exige abstenção sem
+sinal suficiente ou sem inclinação admissível.
+
+Nos 12 braços confirmatórios com limite de 0,65, a largura média caiu
+entre 17,6% e 19,1% em relação ao envelope anterior. Entre os braços
+retidos, a menor cobertura marginal foi 90,9% e a menor cobertura de
+cauda foi 90,3%. Houve cobertura de cauda de 87,1% na etapa de
+desenvolvimento sob esse mesmo limite. No cenário confirmatório com
+correlação geradora de +0,60 e limite assumido de 0,30, a cobertura da
+cauda superior foi 87,9% para a ponte de desvio 0,60 e 128 pares.
+O limite assumido excluía a correlação geradora nesse cenário. Os
+resultados sustentam a comparação sintética de largura e cobertura.
+A identificação da dependência e a abstenção seguem determinantes na
+avaliação de uma possível transferência individual.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-bernstein --output /tmp/hirs-limite-bernstein.json
+```
