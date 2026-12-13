@@ -1131,3 +1131,17 @@ A consulta usa a mesma janela de software da tarefa de classificação
 de direção. Os resultados permanecem separados por finalidade e
 protocolo. Falha da reprodução interrompe a tentativa e não produz
 uma resposta. [Paradigmas da percepção auditiva](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203)
+
+### Atividades para indicadores já catalogados
+
+O catálogo 1.44.0 disponibiliza 15 roteiros para indicadores vigentes
+que ainda não tinham atividade própria. As coletas vão do Standard ao
+Deep e incluem interação, compromisso, revisão de decisões, avaliação
+afetiva, condições de vida e registros motores cotidianos.
+
+Cada roteiro conserva sua fonte e janela, coletando somente os campos
+necessários à ocasião escolhida. Os registros distinguem relato, ato
+observado, apreciação e hipótese. As decisões motoras documentam
+atividades já realizadas e preservam a opção de não informar. As cenas
+são originais e os vínculos do Atlas usam as respectivas revisões.
+[AB5C](https://ipip.ori.org/newAB5CTable.htm) · [Ontologias OBO](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo) · [NIH Toolbox](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)

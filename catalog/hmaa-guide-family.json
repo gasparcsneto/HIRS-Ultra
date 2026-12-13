@@ -8937,6 +8937,591 @@
           "observable": "Motivo declarado ou incerteza"
         }
       ]
+    },
+    {
+      "id": "situar_um_cumprimento_no_inicio_da_troca",
+      "title": "Situar um cumprimento no início da troca",
+      "edition": "1.0.0",
+      "scope": "ab5c-i",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-acolhimento-verbal-no-inicio-da-troca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-i-cordialidade",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Escolha a abertura de uma conversa neutra. Descreva a categoria geral de um ato seu de acolhimento ou cumprimento, sem transcrever fala ou nomear pessoas.",
+      "purpose": "Situar um ato de abertura da conversa.",
+      "completion": "Guardar contexto, etapa e ato ou ausência.",
+      "limitation": "Formas de cumprimento dependem de relação e convenções. A descrição se refere à abertura de uma troca.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar um cumprimento no início da troca». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de situação a conversa começou?",
+          "observable": "Contexto social em termos gerais"
+        },
+        {
+          "prompt": "Que tipo de cumprimento ou acolhimento você ofereceu, se houve?",
+          "observable": "Categoria do ato de abertura"
+        },
+        {
+          "prompt": "Alguma convenção ou meio usado influenciou a abertura?",
+          "observable": "Condição da interação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_um_questionamento_em_troca",
+      "title": "Registrar um questionamento em uma troca",
+      "edition": "1.0.0",
+      "scope": "ab5c-i",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-questionamento-dirigido-a-posicao-na-troca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-i-provocacao",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Use uma situação fictícia ou conversa neutra. Registre uma pergunta ou contraposição, sem transcrever fala, e se houve resposta observável.",
+      "purpose": "Distinguir questionamento de posição, pedido de esclarecimento e reação observada.",
+      "completion": "Guardar o tipo de ato, posição retomada de modo geral e resposta disponível.",
+      "limitation": "O ato não demonstra intenção hostil. A resposta visível não revela como outra pessoa o interpretou.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um questionamento em uma troca». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "A qual posição o ato respondeu em termos gerais?",
+          "observable": "Posição em discussão"
+        },
+        {
+          "prompt": "O ato foi pergunta, contraexemplo, pedido de esclarecimento ou outro?",
+          "observable": "Categoria do ato"
+        },
+        {
+          "prompt": "Houve uma resposta observável ou a informação ficou em aberto?",
+          "observable": "Resposta ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "relatar_acao_diante_de_obrigacao_reconhecida",
+      "title": "Relatar uma ação diante de uma obrigação reconhecida",
+      "edition": "1.0.0",
+      "scope": "ab5c-iii",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-papel-assumido-e-acao-reconhecida-como-dever",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-dever",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Considere um compromisso cotidiano de baixo risco. Registre o que reconheceu como obrigação e se houve oportunidade de agir.",
+      "purpose": "Separar obrigação, oportunidade e ação.",
+      "completion": "Guardar compromisso em termos gerais e ação ou omissão.",
+      "limitation": "Cumprimento depende de condições e oportunidade. Uma obrigação apenas percebida não estabelece dever jurídico ou traço pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Relatar uma ação diante de uma obrigação reconhecida». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual compromisso considerou uma obrigação, e de que papel ele veio?",
+          "observable": "Origem declarada da obrigação"
+        },
+        {
+          "prompt": "Havia oportunidade de agir dentro do prazo?",
+          "observable": "Oportunidade ou impedimento"
+        },
+        {
+          "prompt": "O que foi feito ou ficou sem registro?",
+          "observable": "Ação, ausência ou recusa"
+        }
+      ]
+    },
+    {
+      "id": "documentar_risco_antes_da_escolha",
+      "title": "Documentar um risco antes da escolha",
+      "edition": "1.0.0",
+      "scope": "ab5c-iii",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-risco-revisto-antes-de-decidir",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-iii-cautela",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Selecione uma decisão cotidiana reversível e de baixo risco. Anote uma alternativa, um risco considerado antes da escolha e a ação que seguiu.",
+      "purpose": "Situar alternativas e riscos na ordem da decisão.",
+      "completion": "Guardar risco prévio, verificação e escolha ou incerteza.",
+      "limitation": "O relato retrospectivo pode reconstruir a ordem. Uma precaução situada não mede cautela geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Documentar um risco antes da escolha». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que alternativa e risco você considerou antes de decidir?",
+          "observable": "Alternativa e risco anterior"
+        },
+        {
+          "prompt": "Verificou algo sobre o risco? Pode dizer que não tinha informação.",
+          "observable": "Verificação ou lacuna"
+        },
+        {
+          "prompt": "A decisão foi ajustada, mantida ou adiada?",
+          "observable": "Resultado da deliberação"
+        }
+      ]
+    },
+    {
+      "id": "conservar_conclusao_antes_e_depois_de_informacao",
+      "title": "Conservar a conclusão antes e depois de uma informação",
+      "edition": "1.0.0",
+      "scope": "ab5c-v",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-conclusao-revisada-apos-informacao-recente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-v-reflexao",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Use uma conclusão provisória sobre uma situação neutra. Registre a conclusão original e uma informação nova, com suas respectivas origens.",
+      "purpose": "Distinguir conclusão, notícia nova e decisão de revisão.",
+      "completion": "Guardar os momentos ou declarar que o primeiro ficou sem registro.",
+      "limitation": "Revisar ou manter uma conclusão pode ser justificável. O registro não avalia a qualidade geral do julgamento.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Conservar a conclusão antes e depois de uma informação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a conclusão original e quando foi registrada?",
+          "observable": "Conclusão e procedência inicial"
+        },
+        {
+          "prompt": "Que informação chegou depois?",
+          "observable": "Informação nova e fonte"
+        },
+        {
+          "prompt": "Conservou, reviu ou adiou a conclusão? Em que se baseou?",
+          "observable": "Decisão e fundamento"
+        }
+      ]
+    },
+    {
+      "id": "explicitar_consequencia_e_condicao_intermediaria",
+      "title": "Explicitar consequência e condição intermediária",
+      "edition": "1.0.0",
+      "scope": "ab5c-v",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs125-implicacao-intermediaria-e-condicao-dependente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ab5c-v-profundidade",
+        "version": 1
+      },
+      "source": "ipip-ab5c-preliminar",
+      "instruction": "Imagine que uma equipe fictícia passe a reservar uma sala comum por horário. Registre uma consequência imediata e outra que dependeria da primeira, quando houver uma justificativa.",
+      "purpose": "Distinguir consequência imediata, suposição e consequência posterior.",
+      "completion": "Guardar os dois momentos e a condição que sustenta a relação.",
+      "limitation": "Uma sequência proposta é hipotética. A quantidade de implicações não mede profundidade pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Explicitar consequência e condição intermediária». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual consequência poderia ocorrer logo após a mudança?",
+          "observable": "Consequência imediata proposta"
+        },
+        {
+          "prompt": "Que efeito posterior dependeria dela, se ocorrer?",
+          "observable": "Consequência posterior proposta"
+        },
+        {
+          "prompt": "Que condição precisa ser satisfeita para relacionar as duas?",
+          "observable": "Condição ou indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "relatar_gesto_e_referencia_em_interacao",
+      "title": "Relatar um gesto e sua referência em uma interação",
+      "edition": "1.0.0",
+      "scope": "obo-mf-0000089",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000087",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "instruction": "Selecione um gesto não linguístico próprio, como apontar para um objeto, em uma cena voluntária ou fictícia. Registre seu referente sem nomear pessoas.",
+      "purpose": "Distinguir gesto, referente e resposta disponível.",
+      "completion": "Guardar a categoria do gesto e os limites de compreensão observada.",
+      "limitation": "Uma resposta visível não demonstra a compreensão alheia. Unidades de línguas de sinais ficam em registros próprios.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Relatar um gesto e sua referência em uma interação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de gesto foi realizado e em qual contexto?",
+          "observable": "Categoria e contexto"
+        },
+        {
+          "prompt": "A que objeto ou lugar o gesto se referia?",
+          "observable": "Referente em termos gerais"
+        },
+        {
+          "prompt": "Que resposta observou ou que informação ficou indisponível?",
+          "observable": "Resposta ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_causa_proposta_e_evidencia_da_cena",
+      "title": "Distinguir causa proposta e evidência da cena",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000005",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Em uma sala fictícia, um cartaz caiu depois de a janela abrir. A cena também informa que uma fita se soltou, sem dizer o que veio primeiro. Declare as interpretações possíveis.",
+      "purpose": "Distinguir causa proposta, indício e alternativa compatível.",
+      "completion": "Guardar hipóteses e o que permite ou impede escolher entre elas.",
+      "limitation": "A ordem observada pode ficar ambígua. Uma hipótese da pessoa não demonstra causalidade.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir causa proposta e evidência da cena». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que fatos aparecem na cena?",
+          "observable": "Indícios explícitos"
+        },
+        {
+          "prompt": "Qual causa considera possível? Há mais de uma leitura?",
+          "observable": "Hipótese e hipótese concorrente"
+        },
+        {
+          "prompt": "Que informação ainda seria necessária para resolver a dúvida?",
+          "observable": "Evidência ausente"
+        }
+      ]
+    },
+    {
+      "id": "situar_importancia_de_evento_para_meta",
+      "title": "Situar a importância de um acontecimento para uma meta",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000005",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs126-meta-declarada-e-importancia-atribuida-ao-evento",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000072",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Escolha um acontecimento neutro e uma meta que pudesse estar registrada antes. Descreva quando a meta foi declarada e que importância atribuiu ao acontecimento.",
+      "purpose": "Separar uma meta, o acontecimento e sua importância declarada.",
+      "completion": "Guardar origem da meta, ocasião e apreciação ou falta de registro.",
+      "limitation": "Importância percebida pode mudar. Ela não estabelece progresso, prejuízo ou efeito causal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar a importância de um acontecimento para uma meta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual meta estava em foco e quando surgiu em registro?",
+          "observable": "Meta e origem"
+        },
+        {
+          "prompt": "Que acontecimento ocorreu e que relação você percebeu com a meta?",
+          "observable": "Acontecimento e importância atribuída"
+        },
+        {
+          "prompt": "Essa leitura foi feita antes ou depois do acontecimento?",
+          "observable": "Momento da apreciação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ocorrencia_de_prazer_estetico",
+      "title": "Descrever uma ocorrência de prazer estético",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000035",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs126-prazer-estetico-referido-e-objeto-descrito",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000039",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "instruction": "Considere um contato voluntário com uma obra própria, uma paisagem ou um objeto cotidiano. Descreva o tipo de contato e qualquer experiência que queira relatar.",
+      "purpose": "Situar prazer referido, objeto em categoria geral e condição do contato.",
+      "completion": "Guardar o contexto e a descrição afetiva opcional.",
+      "limitation": "O contexto e experiências anteriores podem influenciar a resposta. Uma ocasião não demonstra preferência estável.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma ocorrência de prazer estético». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo geral de objeto ou situação estava em foco?",
+          "observable": "Referente e contexto"
+        },
+        {
+          "prompt": "Deseja relatar prazer, outra experiência ou ausência de informação?",
+          "observable": "Experiência facultativa"
+        },
+        {
+          "prompt": "Quanto ao momento, a experiência foi relatada durante ou depois?",
+          "observable": "Momento de relato"
+        }
+      ]
+    },
+    {
+      "id": "delimitar_apreciacao_de_condicao_de_vida",
+      "title": "Delimitar a apreciação de uma condição de vida",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-bem-estar-psicologico",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-satisfacao-vida",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Escolha uma condição cotidiana que possa mencionar de modo geral. Especifique o período em consideração e deixe a apreciação em aberto se preferir.",
+      "purpose": "Situar uma apreciação de satisfação em condição e período descritos.",
+      "completion": "Guardar a condição, o período e a apreciação facultativa.",
+      "limitation": "Condições e períodos diferentes podem produzir avaliações distintas. Este registro tem escopo localizado.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Delimitar a apreciação de uma condição de vida». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que condição geral escolheu considerar?",
+          "observable": "Condição escolhida"
+        },
+        {
+          "prompt": "Qual período está em foco?",
+          "observable": "Período de referência"
+        },
+        {
+          "prompt": "Como aprecia essa condição no período, se quiser registrar?",
+          "observable": "Apreciação ou recusa"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_companhia_desejada_e_disponivel",
+      "title": "Distinguir companhia desejada e disponível",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-relacoes-sociais",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-companhia",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Escolha uma ocasião de contato social facultativa. Registre se queria companhia e se havia uma oportunidade de contato, sem identificar outras pessoas.",
+      "purpose": "Separar preferência situada, oportunidade e contato que ocorreu.",
+      "completion": "Guardar os campos ou sua indisponibilidade.",
+      "limitation": "A falta de contato pode resultar de escolha ou restrição. A oportunidade percebida não estabelece a experiência alheia.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir companhia desejada e disponível». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Desejava companhia naquela ocasião, se quiser informar?",
+          "observable": "Companhia desejada"
+        },
+        {
+          "prompt": "Que oportunidade de contato estava disponível?",
+          "observable": "Oportunidade percebida"
+        },
+        {
+          "prompt": "Houve contato efetivo ou a informação ficou em aberto?",
+          "observable": "Contato ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "registrar_carga_habitual_e_apoio_utilizado",
+      "title": "Registrar uma carga habitual e o apoio utilizado",
+      "edition": "1.0.0",
+      "scope": "nih-tbm-forca",
+      "method": "reflexao",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-carga-usual-e-apoio-na-acao-registrada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbm-forca",
+        "version": 1
+      },
+      "source": "nih-toolbox-motor-development-2013",
+      "instruction": "Descreva uma atividade cotidiana que já realizou com carga habitual. Registre apenas a categoria da carga, o apoio e a condição da ocasião. Não refaça a ação para medir desempenho.",
+      "purpose": "Situar carga e apoio em uma atividade já realizada.",
+      "completion": "Guardar a descrição do objeto em termos gerais, apoio e interrupção ou ausência.",
+      "limitation": "Carga descrita e força máxima são grandezas distintas. A atividade registra uma ocasião sem teste físico.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma carga habitual e o apoio utilizado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação já foi realizada e que tipo de carga estava presente?",
+          "observable": "Ação e categoria da carga"
+        },
+        {
+          "prompt": "Usou apoio, ferramenta ou ajuda, ou essa informação ficou ausente?",
+          "observable": "Apoio e procedência"
+        },
+        {
+          "prompt": "Uma interrupção ou diferença da situação precisa ser considerada?",
+          "observable": "Interrupção ou condição"
+        }
+      ]
+    },
+    {
+      "id": "registrar_apoio_postural_em_atividade_realizada",
+      "title": "Registrar apoio postural em atividade já realizada",
+      "edition": "1.0.0",
+      "scope": "nih-tbm-equilibrio",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbm-equilibrio",
+        "version": 1
+      },
+      "source": "nih-toolbox-motor-development-2013",
+      "instruction": "Pense em uma atividade cotidiana segura já realizada. Descreva apoios usados, postura e superfície, sem repetir a ação ou provocar instabilidade.",
+      "purpose": "Distinguir postura, superfície e uso de apoio em uma ocasião.",
+      "completion": "Guardar condição e apoio ou registrar ausência de informação.",
+      "limitation": "Superfície, tarefa e ambiente podem alterar as necessidades de apoio. O registro descreve a condição referida.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar apoio postural em atividade já realizada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade, postura e superfície estavam presentes?",
+          "observable": "Atividade e condições posturais"
+        },
+        {
+          "prompt": "Qual apoio foi usado, se houver informação?",
+          "observable": "Apoio referido ou ausência"
+        },
+        {
+          "prompt": "A postura ou o apoio mudou durante a ação?",
+          "observable": "Mudança ou indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_ato_social_e_leitura_de_rejeicao",
+      "title": "Distinguir ato social e leitura de rejeição",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-relacoes-sociais",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-dificuldade-social",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Em um encontro fictício, uma mensagem não recebeu resposta. A narrativa não informa se ela foi vista. Descreva apenas o ato registrado e as interpretações possíveis.",
+      "purpose": "Separar ausência observada, interpretação de rejeição e lacuna informacional.",
+      "completion": "Guardar ato, leitura facultativa e evidência ausente.",
+      "limitation": "Silêncio não demonstra hostilidade. Leituras diferentes podem permanecer plausíveis com o mesmo registro.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir ato social e leitura de rejeição». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ato ou ausência consta explicitamente na cena?",
+          "observable": "Ato observado na narrativa"
+        },
+        {
+          "prompt": "Que interpretação social seria possível? Há outras?",
+          "observable": "Interpretação e alternativa"
+        },
+        {
+          "prompt": "Que informação ainda falta para distinguir as interpretações?",
+          "observable": "Evidência insuficiente"
+        }
+      ]
     }
   ]
 }

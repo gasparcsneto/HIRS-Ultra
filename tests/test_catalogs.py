@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 377)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 324)
+        self.assertEqual(len({row["id"] for row in protocols}), 392)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 339)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 172, 3: 113, 4: 44, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 181, 3: 116, 4: 47, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -336,6 +336,14 @@ class CatalogTest(unittest.TestCase):
             "hirs127-confianca-previa-acao-e-execucao-registrada", "hirs127-apoio-percebido-solicitado-e-recebido",
             "hirs127-objeto-usual-manuseado-e-ajustes-observados", "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
             "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+            "hirs125-acolhimento-verbal-no-inicio-da-troca", "hirs125-questionamento-dirigido-a-posicao-na-troca",
+            "hirs125-papel-assumido-e-acao-reconhecida-como-dever", "hirs125-risco-revisto-antes-de-decidir",
+            "hirs125-conclusao-revisada-apos-informacao-recente", "hirs125-implicacao-intermediaria-e-condicao-dependente",
+            "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta", "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+            "hirs126-meta-declarada-e-importancia-atribuida-ao-evento", "hirs126-prazer-estetico-referido-e-objeto-descrito",
+            "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada", "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+            "hirs127-carga-usual-e-apoio-na-acao-registrada", "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+            "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

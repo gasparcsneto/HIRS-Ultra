@@ -1,5 +1,5 @@
 {
-  "version": "1.43.0",
+  "version": "1.44.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -16150,6 +16150,681 @@
           "steps": [],
           "experiment": "comparar_se_a_altura_sonora_mudou",
           "reason": "Sequências sonoras autorais com pares de mesma altura e de mudança. A unidade Paradigms da percepção auditiva do RDoC registra a família igual/diferente."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_um_cumprimento_no_inicio_da_troca",
+      "title": "Situar um cumprimento no início da troca",
+      "instruction": "Escolha a abertura de uma conversa neutra. Descreva a categoria geral de um ato seu de acolhimento ou cumprimento, sem transcrever fala ou nomear pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar um ato de abertura da conversa.",
+        "completion": "Guardar contexto, etapa e ato ou ausência.",
+        "limitation": "Formas de cumprimento dependem de relação e convenções. A descrição se refere à abertura de uma troca.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar um cumprimento no início da troca». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-acolhimento-verbal-no-inicio-da-troca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs125-acolhimento-verbal-no-inicio-da-troca, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de situação a conversa começou?",
+              "observable": "Contexto social em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que tipo de cumprimento ou acolhimento você ofereceu, se houve?",
+              "observable": "Categoria do ato de abertura"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma convenção ou meio usado influenciou a abertura?",
+              "observable": "Condição da interação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_um_questionamento_em_troca",
+      "title": "Registrar um questionamento em uma troca",
+      "instruction": "Use uma situação fictícia ou conversa neutra. Registre uma pergunta ou contraposição, sem transcrever fala, e se houve resposta observável.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-i",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir questionamento de posição, pedido de esclarecimento e reação observada.",
+        "completion": "Guardar o tipo de ato, posição retomada de modo geral e resposta disponível.",
+        "limitation": "O ato não demonstra intenção hostil. A resposta visível não revela como outra pessoa o interpretou.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um questionamento em uma troca». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-questionamento-dirigido-a-posicao-na-troca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs125-questionamento-dirigido-a-posicao-na-troca, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "A qual posição o ato respondeu em termos gerais?",
+              "observable": "Posição em discussão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O ato foi pergunta, contraexemplo, pedido de esclarecimento ou outro?",
+              "observable": "Categoria do ato"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve uma resposta observável ou a informação ficou em aberto?",
+              "observable": "Resposta ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_acao_diante_de_obrigacao_reconhecida",
+      "title": "Relatar uma ação diante de uma obrigação reconhecida",
+      "instruction": "Considere um compromisso cotidiano de baixo risco. Registre o que reconheceu como obrigação e se houve oportunidade de agir.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar obrigação, oportunidade e ação.",
+        "completion": "Guardar compromisso em termos gerais e ação ou omissão.",
+        "limitation": "Cumprimento depende de condições e oportunidade. Uma obrigação apenas percebida não estabelece dever jurídico ou traço pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Relatar uma ação diante de uma obrigação reconhecida». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-papel-assumido-e-acao-reconhecida-como-dever",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs125-papel-assumido-e-acao-reconhecida-como-dever, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual compromisso considerou uma obrigação, e de que papel ele veio?",
+              "observable": "Origem declarada da obrigação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Havia oportunidade de agir dentro do prazo?",
+              "observable": "Oportunidade ou impedimento"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que foi feito ou ficou sem registro?",
+              "observable": "Ação, ausência ou recusa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "documentar_risco_antes_da_escolha",
+      "title": "Documentar um risco antes da escolha",
+      "instruction": "Selecione uma decisão cotidiana reversível e de baixo risco. Anote uma alternativa, um risco considerado antes da escolha e a ação que seguiu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-iii",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar alternativas e riscos na ordem da decisão.",
+        "completion": "Guardar risco prévio, verificação e escolha ou incerteza.",
+        "limitation": "O relato retrospectivo pode reconstruir a ordem. Uma precaução situada não mede cautela geral.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Documentar um risco antes da escolha». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-risco-revisto-antes-de-decidir",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs125-risco-revisto-antes-de-decidir, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que alternativa e risco você considerou antes de decidir?",
+              "observable": "Alternativa e risco anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Verificou algo sobre o risco? Pode dizer que não tinha informação.",
+              "observable": "Verificação ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A decisão foi ajustada, mantida ou adiada?",
+              "observable": "Resultado da deliberação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conservar_conclusao_antes_e_depois_de_informacao",
+      "title": "Conservar a conclusão antes e depois de uma informação",
+      "instruction": "Use uma conclusão provisória sobre uma situação neutra. Registre a conclusão original e uma informação nova, com suas respectivas origens.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-v",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir conclusão, notícia nova e decisão de revisão.",
+        "completion": "Guardar os momentos ou declarar que o primeiro ficou sem registro.",
+        "limitation": "Revisar ou manter uma conclusão pode ser justificável. O registro não avalia a qualidade geral do julgamento.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Conservar a conclusão antes e depois de uma informação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-conclusao-revisada-apos-informacao-recente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs125-conclusao-revisada-apos-informacao-recente, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a conclusão original e quando foi registrada?",
+              "observable": "Conclusão e procedência inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que informação chegou depois?",
+              "observable": "Informação nova e fonte"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Conservou, reviu ou adiou a conclusão? Em que se baseou?",
+              "observable": "Decisão e fundamento"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "explicitar_consequencia_e_condicao_intermediaria",
+      "title": "Explicitar consequência e condição intermediária",
+      "instruction": "Imagine que uma equipe fictícia passe a reservar uma sala comum por horário. Registre uma consequência imediata e outra que dependeria da primeira, quando houver uma justificativa.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ab5c-v",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir consequência imediata, suposição e consequência posterior.",
+        "completion": "Guardar os dois momentos e a condição que sustenta a relação.",
+        "limitation": "Uma sequência proposta é hipotética. A quantidade de implicações não mede profundidade pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Explicitar consequência e condição intermediária». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs125-implicacao-intermediaria-e-condicao-dependente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs125-implicacao-intermediaria-e-condicao-dependente, revisão 1. Fonte ipip-ab5c-preliminar. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual consequência poderia ocorrer logo após a mudança?",
+              "observable": "Consequência imediata proposta"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que efeito posterior dependeria dela, se ocorrer?",
+              "observable": "Consequência posterior proposta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição precisa ser satisfeita para relacionar as duas?",
+              "observable": "Condição ou indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "relatar_gesto_e_referencia_em_interacao",
+      "title": "Relatar um gesto e sua referência em uma interação",
+      "instruction": "Selecione um gesto não linguístico próprio, como apontar para um objeto, em uma cena voluntária ou fictícia. Registre seu referente sem nomear pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000089",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir gesto, referente e resposta disponível.",
+        "completion": "Guardar a categoria do gesto e os limites de compreensão observada.",
+        "limitation": "Uma resposta visível não demonstra a compreensão alheia. Unidades de línguas de sinais ficam em registros próprios.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Relatar um gesto e sua referência em uma interação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de gesto foi realizado e em qual contexto?",
+              "observable": "Categoria e contexto"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A que objeto ou lugar o gesto se referia?",
+              "observable": "Referente em termos gerais"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que resposta observou ou que informação ficou indisponível?",
+              "observable": "Resposta ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_causa_proposta_e_evidencia_da_cena",
+      "title": "Distinguir causa proposta e evidência da cena",
+      "instruction": "Em uma sala fictícia, um cartaz caiu depois de a janela abrir. A cena também informa que uma fita se soltou, sem dizer o que veio primeiro. Declare as interpretações possíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir causa proposta, indício e alternativa compatível.",
+        "completion": "Guardar hipóteses e o que permite ou impede escolher entre elas.",
+        "limitation": "A ordem observada pode ficar ambígua. Uma hipótese da pessoa não demonstra causalidade.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir causa proposta e evidência da cena». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que fatos aparecem na cena?",
+              "observable": "Indícios explícitos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual causa considera possível? Há mais de uma leitura?",
+              "observable": "Hipótese e hipótese concorrente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação ainda seria necessária para resolver a dúvida?",
+              "observable": "Evidência ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_importancia_de_evento_para_meta",
+      "title": "Situar a importância de um acontecimento para uma meta",
+      "instruction": "Escolha um acontecimento neutro e uma meta que pudesse estar registrada antes. Descreva quando a meta foi declarada e que importância atribuiu ao acontecimento.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar uma meta, o acontecimento e sua importância declarada.",
+        "completion": "Guardar origem da meta, ocasião e apreciação ou falta de registro.",
+        "limitation": "Importância percebida pode mudar. Ela não estabelece progresso, prejuízo ou efeito causal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar a importância de um acontecimento para uma meta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-meta-declarada-e-importancia-atribuida-ao-evento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs126-meta-declarada-e-importancia-atribuida-ao-evento, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual meta estava em foco e quando surgiu em registro?",
+              "observable": "Meta e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que acontecimento ocorreu e que relação você percebeu com a meta?",
+              "observable": "Acontecimento e importância atribuída"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Essa leitura foi feita antes ou depois do acontecimento?",
+              "observable": "Momento da apreciação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ocorrencia_de_prazer_estetico",
+      "title": "Descrever uma ocorrência de prazer estético",
+      "instruction": "Considere um contato voluntário com uma obra própria, uma paisagem ou um objeto cotidiano. Descreva o tipo de contato e qualquer experiência que queira relatar.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000035",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar prazer referido, objeto em categoria geral e condição do contato.",
+        "completion": "Guardar o contexto e a descrição afetiva opcional.",
+        "limitation": "O contexto e experiências anteriores podem influenciar a resposta. Uma ocasião não demonstra preferência estável.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma ocorrência de prazer estético». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs126-prazer-estetico-referido-e-objeto-descrito",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs126-prazer-estetico-referido-e-objeto-descrito, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo geral de objeto ou situação estava em foco?",
+              "observable": "Referente e contexto"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Deseja relatar prazer, outra experiência ou ausência de informação?",
+              "observable": "Experiência facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quanto ao momento, a experiência foi relatada durante ou depois?",
+              "observable": "Momento de relato"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "delimitar_apreciacao_de_condicao_de_vida",
+      "title": "Delimitar a apreciação de uma condição de vida",
+      "instruction": "Escolha uma condição cotidiana que possa mencionar de modo geral. Especifique o período em consideração e deixe a apreciação em aberto se preferir.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "nih-tbe-bem-estar-psicologico",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma apreciação de satisfação em condição e período descritos.",
+        "completion": "Guardar a condição, o período e a apreciação facultativa.",
+        "limitation": "Condições e períodos diferentes podem produzir avaliações distintas. Este registro tem escopo localizado.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Delimitar a apreciação de uma condição de vida». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada, revisão 1. Fonte nih-toolbox-emotion-domain-index-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que condição geral escolheu considerar?",
+              "observable": "Condição escolhida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual período está em foco?",
+              "observable": "Período de referência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como aprecia essa condição no período, se quiser registrar?",
+              "observable": "Apreciação ou recusa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_companhia_desejada_e_disponivel",
+      "title": "Distinguir companhia desejada e disponível",
+      "instruction": "Escolha uma ocasião de contato social facultativa. Registre se queria companhia e se havia uma oportunidade de contato, sem identificar outras pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "nih-tbe-relacoes-sociais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar preferência situada, oportunidade e contato que ocorreu.",
+        "completion": "Guardar os campos ou sua indisponibilidade.",
+        "limitation": "A falta de contato pode resultar de escolha ou restrição. A oportunidade percebida não estabelece a experiência alheia.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir companhia desejada e disponível». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs127-preferencia-de-companhia-e-oportunidade-referida, revisão 1. Fonte nih-toolbox-emotion-domain-index-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Desejava companhia naquela ocasião, se quiser informar?",
+              "observable": "Companhia desejada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que oportunidade de contato estava disponível?",
+              "observable": "Oportunidade percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve contato efetivo ou a informação ficou em aberto?",
+              "observable": "Contato ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_carga_habitual_e_apoio_utilizado",
+      "title": "Registrar uma carga habitual e o apoio utilizado",
+      "instruction": "Descreva uma atividade cotidiana que já realizou com carga habitual. Registre apenas a categoria da carga, o apoio e a condição da ocasião. Não refaça a ação para medir desempenho.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "nih-tbm-forca",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar carga e apoio em uma atividade já realizada.",
+        "completion": "Guardar a descrição do objeto em termos gerais, apoio e interrupção ou ausência.",
+        "limitation": "Carga descrita e força máxima são grandezas distintas. A atividade registra uma ocasião sem teste físico.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar uma carga habitual e o apoio utilizado». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs127-carga-usual-e-apoio-na-acao-registrada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs127-carga-usual-e-apoio-na-acao-registrada, revisão 1. Fonte nih-toolbox-motor-development-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação já foi realizada e que tipo de carga estava presente?",
+              "observable": "Ação e categoria da carga"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Usou apoio, ferramenta ou ajuda, ou essa informação ficou ausente?",
+              "observable": "Apoio e procedência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Uma interrupção ou diferença da situação precisa ser considerada?",
+              "observable": "Interrupção ou condição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_apoio_postural_em_atividade_realizada",
+      "title": "Registrar apoio postural em atividade já realizada",
+      "instruction": "Pense em uma atividade cotidiana segura já realizada. Descreva apoios usados, postura e superfície, sem repetir a ação ou provocar instabilidade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "nih-tbm-equilibrio",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir postura, superfície e uso de apoio em uma ocasião.",
+        "completion": "Guardar condição e apoio ou registrar ausência de informação.",
+        "limitation": "Superfície, tarefa e ambiente podem alterar as necessidades de apoio. O registro descreve a condição referida.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar apoio postural em atividade já realizada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao, revisão 1. Fonte nih-toolbox-motor-development-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade, postura e superfície estavam presentes?",
+              "observable": "Atividade e condições posturais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual apoio foi usado, se houver informação?",
+              "observable": "Apoio referido ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A postura ou o apoio mudou durante a ação?",
+              "observable": "Mudança ou indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_ato_social_e_leitura_de_rejeicao",
+      "title": "Distinguir ato social e leitura de rejeição",
+      "instruction": "Em um encontro fictício, uma mensagem não recebeu resposta. A narrativa não informa se ela foi vista. Descreva apenas o ato registrado e as interpretações possíveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "nih-tbe-relacoes-sociais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar ausência observada, interpretação de rejeição e lacuna informacional.",
+        "completion": "Guardar ato, leitura facultativa e evidência ausente.",
+        "limitation": "Silêncio não demonstra hostilidade. Leituras diferentes podem permanecer plausíveis com o mesmo registro.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir ato social e leitura de rejeição». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs127-ato-explicito-e-rejeicao-interpretada-em-cena, revisão 1. Fonte nih-toolbox-emotion-domain-index-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ato ou ausência consta explicitamente na cena?",
+              "observable": "Ato observado na narrativa"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que interpretação social seria possível? Há outras?",
+              "observable": "Interpretação e alternativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação ainda falta para distinguir as interpretações?",
+              "observable": "Evidência insuficiente"
+            }
+          ]
         }
       }
     }
