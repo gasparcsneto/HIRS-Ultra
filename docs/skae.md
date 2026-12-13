@@ -411,3 +411,40 @@ mantém pendentes os direitos sobre o formulário completo e a chave,
 a equivalência no navegador e a revisão da finalidade. A aplicação
 permanece bloqueada.
 [Licença publicada](https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt)
+
+### Duas publicações brasileiras da PSS-10
+
+O SKAE preserva a implementação PhenX e identifica o capítulo de Cohen
+e Williamson de 1988 como referência da forma de 10 itens. As fichas
+de Reis, Hino e Añez, de 2010, e da forma reduzida de Luft e colegas,
+de 2007, ficam na mesma identidade instrumental com edições separadas.
+A publicação de Luft também examina a forma completa de 14 questões.
+[Capítulo de origem](https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf) · [PhenX](https://phenxtoolkit.org/protocols/view/180801)
+
+Reis e colegas analisaram 793 docentes de universidades federais do
+sul do Brasil, com questionários por correio. Reportaram alfa total
+de 0,87 e reteste de 0,86 após sete dias em 24 participantes. Nas duas
+metades da amostra, a análise exploratória por componentes principais
+e a confirmação comparam uma solução de dois fatores e uma de segunda
+ordem. A Tabela 3 registra CFI de 0,88 e 0,92 respectivamente. O método
+apresenta códigos de resposta de 1 a 5 e faixa total de 0 a 40. A
+codificação aplicada e a regra de faltantes devem ser conferidas na
+edição autorizada. [Estudo primário de Reis, Hino e Añez](https://doi.org/10.1177/1359105309346343)
+
+Luft e colegas entrevistaram 76 pessoas de 60 a 84 anos. Reportaram
+alfa de 0,83 para a forma de dez questões e de 0,82 para a de quatorze,
+com um e dois fatores na análise exploratória, respectivamente. A
+publicação descreve cinco categorias codificadas de 0 a 4 na forma
+completa e procedimentos de confirmação durante a entrevista. A
+forma reduzida continua dependente de conferência de chave e de
+comparabilidade com uma aplicação autônoma no navegador.
+[Estudo primário de Luft e colegas](https://doi.org/10.1590/S0034-89102007000400015)
+
+O laboratório da escala direciona pedidos de permissão ao ePROVIDE
+e orienta consultar os tradutores para autorizações das traduções.
+A documentação do estudo e a disponibilidade da fonte permitem
+identificar cada edição. A aplicação privada no HIRS depende da
+correspondência do formulário, dos direitos específicos, da evidência
+de modalidade e da avaliação profissional. Os 285 planos preservam
+226 identidades documentadas. As duas novas fichas permanecem bloqueadas.
+[Procedimento institucional de solicitação](https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html)

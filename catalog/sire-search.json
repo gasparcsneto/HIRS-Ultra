@@ -1,5 +1,5 @@
 {
-  "version": "2.11.0",
+  "version": "2.12.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -274,6 +274,18 @@
       "query": "\"Meta-memória e auto-eficácia\" \"Yassuda\" \"Lasca\" \"Neri\"",
       "doi": [
         "10.1590/s0102-79722005000100011"
+      ]
+    },
+    "pss10-ptbr-reis-2010": {
+      "query": "\"Perceived Stress Scale\" \"Reis\" \"Hino\" \"Añez\"",
+      "doi": [
+        "10.1177/1359105309346343"
+      ]
+    },
+    "pss10-ptbr-luft-2007": {
+      "query": "\"Versão brasileira da Escala de Estresse Percebido\" \"Luft\"",
+      "doi": [
+        "10.1590/s0034-89102007000400015"
       ]
     }
   }

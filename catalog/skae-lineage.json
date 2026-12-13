@@ -1,5 +1,5 @@
 {
-  "version": "1.19.0",
+  "version": "1.20.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -478,8 +478,8 @@
       "source": "https://phenxtoolkit.org/protocols/view/150901"
     },
     "inst-phenx-180801": {
-      "label": "Perceived Stress Scale · PSS-10 da PhenX",
-      "source": "https://phenxtoolkit.org/protocols/view/180801"
+      "label": "Perceived Stress Scale · PSS-10",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
     },
     "inst-phenx-181001": {
       "label": "UCLA Loneliness Scale · forma de 20 itens da PhenX",
@@ -1770,7 +1770,8 @@
       "canonical_id": "inst-phenx-180801",
       "relation": "implementacao",
       "source": "https://phenxtoolkit.org/protocols/view/180801",
-      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada.",
+      "parent": "pss10-en-cohen-williamson-1988"
     },
     "phenx-181001": {
       "canonical_id": "inst-phenx-181001",
@@ -2524,6 +2525,26 @@
       "parent": "mia-en-dixon-1988",
       "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
       "note": "O estudo brasileiro descreve uma tradução e retrotradução do MIA inglês. A publicação traz uma primeira página, com forma completa e chave para a aplicação pendentes de verificação."
+    },
+    "pss10-en-cohen-williamson-1988": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "edicao",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf",
+      "note": "Capítulo de Cohen e Williamson de 1988 com a edição de 10 itens citada por Reis e colegas. O catálogo distingue a obra de origem e a implementação documentada pela PhenX."
+    },
+    "pss10-ptbr-reis-2010": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "traducao",
+      "parent": "pss10-en-cohen-williamson-1988",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf",
+      "note": "Adaptação própria estudada por Reis, Hino e Añez, publicada em 2010. A correspondência textual com outras traduções permanece em revisão."
+    },
+    "pss10-ptbr-luft-2007": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "traducao",
+      "parent": "pss10-en-cohen-williamson-1988",
+      "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt",
+      "note": "Forma reduzida de 10 questões avaliada por entrevista com idosos ao lado da forma completa de 14. Distingue-se a publicação de Luft e colegas da tradução estudada por Reis e colegas."
     }
   }
 }

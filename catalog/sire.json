@@ -1,5 +1,5 @@
 {
-  "version": "2.12.0",
+  "version": "2.13.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -2838,6 +2838,148 @@
         "psychologist": {
           "status": "pendente",
           "detail": "Revisão qualificada requerida para definir a finalidade, a interpretação de subescalas e as condições profissionais da aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "pss10-ptbr-reis-2010",
+      "edition": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+      "references": [
+        {
+          "title": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+          "doi": "10.1177/1359105309346343",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        {
+          "title": "Cohen e Williamson (1988), fonte da forma reduzida",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
+        },
+        {
+          "title": "Procedimento de solicitação de permissões da PSS e das traduções",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo relata tradução, retrotradução, reconciliação semântica e revisão por comitê para português brasileiro. As figuras do apêndice mostram modelos fatoriais. A vinculação do formulário integral à aplicação depende da versão fornecida pelos responsáveis.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O método descreve quatro reversões e soma, mas relata categorias codificadas de 1 a 5 e total de 0 a 40. A codificação, a chave autorizada e o procedimento para dados faltantes exigem confirmação.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Em 793 docentes do sul do Brasil, as duas metades da amostra foram usadas para componentes principais com rotação varimax e confirmação. CFI de 0,88 no primeiro modelo e 0,92 no de segunda ordem. A transferência para outros adultos e finalidades exige evidência própria.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Alfas de 0,83 e 0,77 por fator e 0,87 para o total. Reteste em 24 participantes após sete dias, com coeficientes intraclasse reportados de 0,83, 0,68 e 0,86, respectivamente. A precisão para uma investigação descritiva individual deve ser examinada.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O método descreve questionários enviados por correio e reteste em subamostra. A equivalência com a autoaplicação privada no navegador requer documentação e comparação próprias.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página do laboratório remete a pedidos da escala original pelo ePROVIDE e aos tradutores para permissões das traduções. A finalidade privada, a reprodução de itens no navegador e a distribuição do software exigem autorização com escopo definido.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A finalidade candidata é descritiva e privada. Comparações normativas, limiares e classificação individual exigem justificativa de uso e evidência específica para a edição e população.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A eventual aplicação autônoma continua condicionada à identificação da forma, aos direitos de uso e reprodução, à verificação da pontuação, ao parecer sobre a finalidade e à modalidade digital.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Documentar avaliação profissional da edição, da finalidade e da modalidade conforme as regras aplicáveis no Brasil.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Solicitar parecer de profissional habilitado sobre a modalidade, as restrições e o papel profissional aplicável ao uso pretendido.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "pss10-ptbr-luft-2007",
+      "edition": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+      "references": [
+        {
+          "title": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+          "doi": "10.1590/S0034-89102007000400015",
+          "url": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        {
+          "title": "Cohen e Williamson (1988), fonte da forma reduzida",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
+        },
+        {
+          "title": "Procedimento de solicitação de permissões da PSS e das traduções",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A versão brasileira foi produzida por tradução, retrotradução e revisão em comitê. O artigo descreve as formas de 14 e 10 questões em idosos. A comparação com outras edições brasileiras deve vincular artefatos autorizados.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O artigo descreve cinco categorias codificadas de 0 a 4, recodificação e soma na forma completa. Verificar a chave da seleção exata de dez questões e as regras para faltantes antes de propor uma aplicação.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Foram entrevistados 76 idosos de 60 a 84 anos. A análise exploratória relatou um fator para a forma reduzida e dois para a completa. A amostra e a modalidade delimitam a evidência para outros adultos e outros usos.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Consistência interna relatada de 0,83 para dez questões e 0,82 para quatorze. Buscar estabilidade e precisão individual para a modalidade e população pretendidas.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A coleta foi conduzida por entrevista. O artigo orienta confirmação da compreensão do período, repetição das categorias e conferência da resposta. Avaliar equivalência antes da autoaplicação digital.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página do laboratório remete a pedidos da escala original pelo ePROVIDE e aos tradutores para permissões das traduções. A finalidade privada, a reprodução de itens no navegador e a distribuição do software exigem autorização com escopo definido.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A finalidade candidata é descritiva e privada. Comparações normativas, limiares e classificação individual exigem justificativa de uso e evidência específica para a edição e população.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A eventual aplicação autônoma continua condicionada à identificação da forma, aos direitos de uso e reprodução, à verificação da pontuação, ao parecer sobre a finalidade e à modalidade digital.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Documentar avaliação profissional da edição, da finalidade e da modalidade conforme as regras aplicáveis no Brasil.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Solicitar parecer de profissional habilitado sobre a modalidade, as restrições e o papel profissional aplicável ao uso pretendido.",
           "source": "https://satepsi.cfp.org.br/faq.cfm"
         }
       }

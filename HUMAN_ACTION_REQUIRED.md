@@ -37,6 +37,15 @@ habilitado deve avaliar a adequação a adultos fora da amostra de
 liberação também exige uma chave autorizada e uma regra de faltantes.
 [Dossiê MMQ](docs/skae.md#mmq-brasileiro-de-2016)
 
+A PSS-10 oferece duas publicações brasileiras com modalidades e
+amostras diferentes. Se o proprietário a priorizar, deve indicar
+a edição a investigar e autorizar separadamente qualquer pedido
+de permissão da escala e da tradução. O curador solicitará também
+o formulário aplicado e a codificação que reconcilia o intervalo de
+escore descrito por Reis e colegas. A revisão profissional deve
+considerar o uso descritivo privado e a equivalência no navegador.
+[Dossiê PSS-10](docs/skae.md#duas-publicações-brasileiras-da-pss-10)
+
 1. O proprietário designa os responsáveis, confirma a finalidade descritiva local e identifica onde guardar documentos privados. Em paralelo, encaminha ao curador a obtenção da forma brasileira do WHO-5 e decide se autoriza a consulta sobre o formulário de 50 itens do IPIP. Cada envio depende de decisão própria.
 2. O agente pode conferir identificadores, fontes públicas, licenças publicadas, diferenças documentadas, duplicidades de edição e regras implementadas. Pode comparar a interface com as regras autorizadas e executar testes sintéticos de chave, reversões e faltantes. A identificação do formulário aplicado depende da documentação do autor ou de fonte equivalente.
 3. Titulares delimitam reprodução, tradução, apresentação digital e distribuição. Psicometristas e pesquisadores avaliam erros de medida, validade e equivalência. Psicólogo habilitado documenta o enquadramento, as restrições no Brasil e eventual necessidade de participação profissional. Consulta pública isolada ao SATEPSI não resolve o enquadramento. [CFP/SATEPSI](https://satepsi.cfp.org.br/faq.cfm) · [Aplicação informatizada e on-line](https://site.cfp.org.br/cfp-orienta-psicologas-sobre-o-uso-de-testes-psicologicos-nas-modalidades-informatizada-e-online/)

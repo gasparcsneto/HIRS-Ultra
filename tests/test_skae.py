@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 282)
+        self.assertEqual(len(catalog["plans"]), 285)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -94,6 +94,19 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
             "mia185-importancia-de-meta-da-memoria", "mia185-preocupacao-em-situacao-de-memoria",
             "mia185-conhecimento-de-exigencias-da-memoria",
         ])
+        original_pss = "pss10-en-cohen-williamson-1988"
+        search_plans = sire_search.load(skae.ROOT / "catalog/sire-search.json")["plans"]
+        self.assertEqual(records["phenx-180801"]["parent"], original_pss)
+        self.assertEqual(records[original_pss]["canonical_id"], records["phenx-180801"]["canonical_id"])
+        for pss, doi in (("pss10-ptbr-reis-2010", "10.1177/1359105309346343"),
+                         ("pss10-ptbr-luft-2007", "10.1590/s0034-89102007000400015")):
+            self.assertEqual(records[pss]["parent"], original_pss)
+            self.assertEqual(records[pss]["canonical_id"], records[original_pss]["canonical_id"])
+            self.assertEqual(records[pss]["relation"], "traducao")
+            self.assertEqual(manifest["plans"][pss]["language"], "pt-BR")
+            self.assertEqual(manifest["plans"][pss]["rights"], "pendente")
+            self.assertTrue(manifest["plans"][pss]["dossier"])
+            self.assertEqual(search_plans[pss]["doi"], [doi])
         self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])

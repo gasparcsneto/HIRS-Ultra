@@ -1,5 +1,5 @@
 {
-  "version": "1.20.0",
+  "version": "1.21.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1850,6 +1850,35 @@
         "mia185-preocupacao-em-situacao-de-memoria",
         "mia185-conhecimento-de-exigencias-da-memoria"
       ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "pss10-en-cohen-williamson-1988",
+      "title": "Perceived Stress Scale de 10 itens · Cohen e Williamson, 1988",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "pss10-ptbr-reis-2010",
+      "title": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "pss10-ptbr-luft-2007",
+      "title": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+      "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt",
+      "construct_ids": [],
       "status": "triagem_bibliografica",
       "kind": "versao",
       "language": "pt-BR"
