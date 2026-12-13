@@ -1028,10 +1028,9 @@
     },
     "scs-sf-ptbr": {
       "canonical_id": "inst-scs",
-      "relation": "traducao_de_forma_curta",
-      "source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
-      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
-      "parent": "ota-22434"
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
+      "note": "Recorte de 12 respostas à forma longa brasileira. As posições correspondem à forma breve original, com aplicação autônoma ainda pendente de documentação."
     },
     "bpnsfs-portugal": {
       "canonical_id": "inst-bpnsfs",

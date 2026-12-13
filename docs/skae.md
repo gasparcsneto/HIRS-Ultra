@@ -260,6 +260,29 @@ enquadramento da finalidade ainda exigem revisão. A aplicação segue
 bloqueada.
 [Artigo primário e resultados confirmatórios](https://doi.org/10.1371/journal.pone.0208034) · [Formulário e instruções originais S1](https://doi.org/10.1371/journal.pone.0208034.s001)
 
+## SCS-SF, evidência brasileira extraída da forma longa
+
+Rocha, Pereira e Peluso analisaram 334 universitários brasileiros que
+responderam on-line à SCS de 26 itens de Souza e Hutz. Os autores
+selecionaram 12 respostas para a análise da forma breve. As posições
+informadas no artigo correspondem aos seis pares das chaves
+publicadas. A correlação de 0,97 entre os totais tem sobreposição de
+itens e participantes. A análise exploratória favoreceu um fator, e
+a confirmatória favoreceu o bifator entre os modelos testados. O alfa
+foi 0,87 no total e variou de 0,56 a 0,75 nos fatores específicos.
+Os autores recomendam o total da forma breve. A precisão para
+acompanhar mudança individual permanece indeterminada.
+[Estudo primário brasileiro](https://doi.org/10.34019/1982-1247.2022.v16.31549) · [Publicação original da SCS-SF](https://doi.org/10.1002/cpp.702)
+
+A documentação da autora permite uso da forma curta original e
+tradução sob as condições publicadas. Ela descreve seis inversões e
+média para o total, enquanto a publicação original usou soma. Essa
+documentação não resolve a reprodução da redação brasileira no
+software, a regra de faltantes ou a equivalência de uma aplicação
+autônoma de 12 itens. A descrição da escala preserva a decisão de
+elegibilidade em revisão e os materiais permanecem fora do repositório.
+[Chave e permissões da forma curta](https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf) · [Forma longa brasileira](https://self-compassion.org/wp-content/uploads/2018/05/BrazilianPortugueseSCS.pdf)
+
 ## CSIP, edição original e adaptação brasileira
 
 A identidade canônica existente preserva a versão alemã do Open Test

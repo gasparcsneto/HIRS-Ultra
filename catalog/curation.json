@@ -143,7 +143,7 @@
     },
     {
       "id": "scs-sf-ptbr",
-      "name": "Self-Compassion Scale – Short Form · versão brasileira",
+      "name": "Self-Compassion Scale – Short Form · recorte brasileiro da forma longa",
       "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
       "rights_source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
       "rights": "pendente",
@@ -151,7 +151,7 @@
       "scoring": "pendente",
       "validation": "pendente",
       "regulatory": "pendente",
-      "note": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+      "note": "O estudo brasileiro analisou 12 respostas extraídas da forma longa on-line. A correspondência das posições e da chave por domínio está documentada. Aplicação autônoma, direitos da redação brasileira e uso individual permanecem pendentes.",
       "construct_ids": [
         "scs-autocompaixao"
       ]

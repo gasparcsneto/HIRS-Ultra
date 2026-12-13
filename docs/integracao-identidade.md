@@ -57,10 +57,11 @@ Os 100 registros do PR #12 permanecem intactos. A nova camada de descoberta
 traz sete candidatos adicionais do Open Test Archive e dois registros de
 versões brasileiras com fontes primárias. O inventário de 146 entradas
 inclui sobreposições, famílias, edições e 11 dossiês SIRE. Os dois novos
-dossiês cobrem a SCS-SF brasileira e a CFS brasileira, distinta do CFI.
-O portal da autora da SCS distingue a permissão para pesquisa dos
-demais usos. A aplicação HIRS permanece bloqueada enquanto direitos,
-edições, situação regulatória e finalidade estiverem em revisão.
+dossiês cobrem o recorte de 12 respostas da SCS brasileira e a CFS
+brasileira, distinta do CFI. A autora da SCS-SF publica permissão de uso
+da forma original e tradução sob condições. A redação brasileira, a
+administração em formato breve e a incorporação digital têm revisão
+própria. A aplicação HIRS permanece bloqueada.
 [Estudo brasileiro da SCS-SF](https://doi.org/10.34019/1982-1247.2022.v16.31549) · [Estudo brasileiro da CFS](https://doi.org/10.21500/20112084.7717) · [Direitos e condições da SCS](https://self-compassion.org/faqs-for-researchers/)
 
 `python3 scripts/skae.py prioritize --interest macro-12` abre a fila

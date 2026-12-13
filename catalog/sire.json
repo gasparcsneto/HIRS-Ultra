@@ -585,10 +585,10 @@
     },
     {
       "id": "scs-sf-ptbr",
-      "edition": "SCS-SF de 12 itens, versão brasileira do estudo de 2022",
+      "edition": "SCS-SF de 12 itens derivados das respostas à SCS brasileira de 26 itens no estudo de 2022",
       "references": [
         {
-          "title": "Estudo primário da versão brasileira",
+          "title": "Estudo brasileiro com as 12 respostas selecionadas da forma longa",
           "doi": "10.34019/1982-1247.2022.v16.31549",
           "url": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
@@ -596,32 +596,40 @@
           "title": "Publicação da versão original",
           "doi": "10.1002/cpp.702",
           "url": "https://doi.org/10.1002/cpp.702"
+        },
+        {
+          "title": "Permissões e chave da SCS-SF original publicadas pela autora",
+          "url": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
+        },
+        {
+          "title": "Forma longa brasileira de Souza e Hutz de 2016, hospedada pela autora da escala original",
+          "url": "https://self-compassion.org/wp-content/uploads/2018/05/BrazilianPortugueseSCS.pdf"
         }
       ],
       "fields": {
         "pt_br": {
           "status": "confirmado",
-          "detail": "A referência primária identifica uma versão brasileira.",
+          "detail": "A publicação identifica a forma longa brasileira de 26 itens e enumera as 12 posições extraídas. O cotejo das chaves publicadas confirmou a correspondência dos seis pares por domínio. O estudo não administrou um formulário curto autônomo.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "reproduction": {
           "status": "pendente",
-          "detail": "Direitos para tradução, redistribuição e reprodução no HIRS dependem de confirmação por edição e finalidade.",
-          "source": "https://self-compassion.org/self-compassion-scales-for-researchers/"
+          "detail": "A autora permite uso da forma curta original e tradução sob as condições publicadas. A autorização específica para reproduzir a redação brasileira derivada no software e distribuí-la continua pendente.",
+          "source": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
         },
         "scoring": {
           "status": "pendente",
-          "detail": "A versão curta exige conferir a chave de pontuação e o uso do total ou das subescalas com o estudo brasileiro e o manual.",
-          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+          "detail": "A documentação da autora indica seis inversões em categorias de 1 a 5 e média das seis médias para um total. O artigo original somava respostas e o estudo brasileiro recomenda uso do total. Permanecem pendentes a regra de faltantes e a revisão da interpretação para a edição pretendida.",
+          "source": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
         },
         "validity": {
           "status": "pendente",
-          "detail": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+          "detail": "A análise de 334 universitários brasileiros extraiu 12 respostas da forma longa. A EFA favoreceu um fator e a CFA favoreceu o bifator entre os modelos testados. A correlação de 0,97 entre os totais compartilha respostas e não estabelece equivalência de administrações independentes.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Conferir precisão, população e restrições para acompanhamento individual.",
+          "detail": "O estudo brasileiro relatou alfa 0,87 para o total e 0,56 a 0,75 para os fatores específicos. Os autores recomendam somente o total da forma breve. A precisão para acompanhar mudanças individuais permanece indeterminada.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "population_norms": {
@@ -641,8 +649,8 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "Verificar equivalência para os dispositivos e a administração implementada.",
-          "source": null
+          "detail": "A coleta via questionário on-line foi da forma de 26 itens. A equivalência da apresentação digital em 12 itens, inclusive ordem, contexto e dispositivos, ainda exige evidência.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "psychologist": {
           "status": "pendente",
