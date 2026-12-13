@@ -1,4 +1,7 @@
 import csv
+from copy import deepcopy
+from functools import cache
+from hashlib import sha256
 import unittest
 from unittest.mock import patch
 
@@ -13,20 +16,56 @@ def preceding(release, batch):
     })
 
 
+@cache
+def atlas_fixtures(catalog):
+    published = review.load(catalog / "ontology.json")
+    files = list(catalog.glob("ontology-*-batch.json"))
+    extensions = {batch["release"]: batch for batch in map(review.load, files)}
+    if len(files) != len(extensions):
+        raise ValueError("O histórico contém lotes com a mesma edição.")
+    return published, extensions
+
+
+def fixture_digest(value):
+    return sha256(review.canonical(value).encode("utf-8")).hexdigest()
+
+
 class OntologyExpansionTest(unittest.TestCase):
     def atlas_release(self, catalog, target):
-        published = review.load(catalog / "ontology.json")
-        extensions = {
-            batch["release"]: batch
-            for batch in map(review.load, catalog.glob("ontology-*-batch.json"))
-        }
+        published, available = atlas_fixtures(catalog)
+        extensions = available.copy()
         while published["release"] != target:
             extension = extensions.pop(published["release"])
+            archive = None
+            if published["release"] == "0.8.0":
+                archive = review.load(catalog / "sources/hio-0.8-legacy-onet-history.json")
+                self.assertEqual(fixture_digest(published), archive["release_sha256"])
+                sizes = archive["supplement"]["tail_counts"]
+                tail = {key: published[key][-length:] for key, length in sizes.items()}
+                self.assertEqual(fixture_digest(tail), archive["supplement"]["sha256"])
+                published = dict(published, **{key: published[key][:-length] for key, length in sizes.items()})
             for key in ("nodes", "relations", "sources"):
                 if extension[key]:
                     self.assertEqual(published[key][-len(extension[key]):], extension[key])
             published = preceding(published, extension)
-        return published
+            if archive:
+                self.assertEqual(published["release"], archive["base_release"])
+                self.assertEqual(fixture_digest(published), archive["base_sha256"])
+        return deepcopy(published)
+
+    def test_legacy_atlas_replay_distinguishes_reviewed_and_onet_additions(self):
+        catalog = review.ROOT / "catalog"
+        base = self.atlas_release(catalog, "0.7.0")
+        published = self.atlas_release(catalog, "0.8.0")
+        archive = review.load(catalog / "sources/hio-0.8-legacy-onet-history.json")
+        self.assertEqual(fixture_digest(base), archive["base_sha256"])
+        self.assertEqual(fixture_digest(published), archive["release_sha256"])
+        self.assertFalse(any(node["id"].startswith("onet-") for node in base["nodes"]))
+        reviewed = review.load(catalog / "ontology-reviewed-batch.json")
+        head = review.expand_batch(base, reviewed)
+        for key, length in archive["supplement"]["tail_counts"].items():
+            self.assertEqual(published[key][:-length], head[key])
+        self.assertEqual(published["sources"][-1]["id"], archive["supplement"]["source_id"])
 
     def multimethod_base(self, catalog):
         batch = review.load(catalog / "ontology-multimethod-batch.json")

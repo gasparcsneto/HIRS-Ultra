@@ -901,3 +901,13 @@ Um novo indicador separa a opção percebida como disponível de seu uso
 relatado. Os cinco roteiros são originais, com consentimento próprio e
 possibilidade de omissão. Os registros se referem à ocasião descrita.
 [Folha de curadoria](../catalog/sources/hio-ders-edicoes-e-episodios.tsv)
+
+### Reprodução histórica do Atlas 0.8.0
+
+A edição publicada em `cfa54df` acrescentou o lote revisado e a importação
+O*NET 30.3 na mesma publicação. O lote revisado isolado não contém a cauda
+ocupacional de 161 nós, 164 relações e uma fonte. A regressão verifica os
+resumos SHA-256 do catálogo publicado, do suplemento e da base 0.7.0.
+A reconstrução mantém os nós originais e os descritores ocupacionais em
+conjuntos rastreáveis, sem duplicar os registros no repositório.
+[Manifesto de reprodução](../catalog/sources/hio-0.8-legacy-onet-history.json) · [Publicação histórica](https://github.com/gasparcsneto/HIRS-Ultra/commit/cfa54dfa9c49c607268da30fada405ae294a590e)

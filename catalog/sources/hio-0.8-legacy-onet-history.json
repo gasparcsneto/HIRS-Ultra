@@ -1,0 +1,13 @@
+{
+  "base_release": "0.7.0",
+  "release": "0.8.0",
+  "base_commit": "221ad5fe9370ac5eb5993f4decb78d77370eb7b7",
+  "release_commit": "cfa54dfa9c49c607268da30fada405ae294a590e",
+  "base_sha256": "0ded8faf4a260a2ce262cbc6c07d9eb290d98c3abdae6946bf9e810d945cc823",
+  "release_sha256": "f7d1ff3ea8551b52f6284555cfdecd8ceae8081ca8085b7a57d671018a56a3c2",
+  "supplement": {
+    "source_id": "onet-content-30-3",
+    "tail_counts": {"nodes": 161, "relations": 164, "sources": 1},
+    "sha256": "f51b18cb4cc395227ec09876fe4827c7aec486e371098492deba7793d8769f29"
+  }
+}
