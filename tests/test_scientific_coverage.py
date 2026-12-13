@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.audit_scientific_coverage import candidate_queue, gaps, indicator_overlap, rows
+from scripts.audit_scientific_coverage import active_protocol_targets, candidate_queue, gaps, indicator_overlap, rows
 
 
 def counts(total, indicators, activities, psychometrics=0):
@@ -29,6 +29,23 @@ def snapshot():
 
 
 class CoverageGapsTest(unittest.TestCase):
+    def test_protocol_fields_require_a_live_indicator_and_matching_revision(self):
+        nodes = {
+            "primary": {"kind": "indicador", "version": 1},
+            "conditional": {"kind": "indicador", "version": 2},
+            "old-revision": {"kind": "indicador", "version": 3},
+            "not-an-indicator": {"kind": "faceta", "version": 1},
+        }
+        protocol = {"atlas_node": "primary", "observed_outputs": [
+            {"indicator": "conditional", "revision": 2},
+            {"indicator": "old-revision", "revision": 2},
+            {"indicator": "not-an-indicator", "revision": 1},
+            {"indicator": "removed", "revision": 1},
+        ]}
+        self.assertEqual(list(active_protocol_targets(protocol, nodes)), ["primary", "conditional"])
+        del nodes["primary"]
+        self.assertEqual(list(active_protocol_targets(protocol, nodes)), [])
+
     def test_ranks_the_two_gaps_independently(self):
         report = gaps(snapshot())
         indicator, activity = report["sem_indicador_direto"], report["sem_atividade_associada"]

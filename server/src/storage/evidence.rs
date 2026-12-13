@@ -151,6 +151,14 @@ struct StudyRelation {
 }
 
 #[derive(Serialize)]
+struct ProtocolOutputReference {
+    indicator: &'static str,
+    revision: i64,
+    field: &'static str,
+    label: &'static Value,
+}
+
+#[derive(Serialize)]
 struct ProtocolReference {
     id: &'static str,
     title: &'static str,
@@ -161,6 +169,8 @@ struct ProtocolReference {
     method: crate::research::hmaa::Method,
     result_kind: &'static str,
     atlas_node: &'static str,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    matched_outputs: Vec<ProtocolOutputReference>,
 }
 
 #[derive(Serialize)]
@@ -213,22 +223,37 @@ fn study(selected: &'static Value) -> Study {
         .iter()
         .filter_map(|item| {
             let protocol = item.protocol.as_ref()?;
-            (protocol.atlas_node == selected["id"]
-                || indicators.iter().any(|node| node.id == protocol.atlas_node))
-            .then(|| ProtocolReference {
-                id: item.id,
-                title: item.title,
-                level: item.level,
-                minutes: item.minutes,
-                scope: item.scope.expect("área de protocolo"),
-                edition: item.edition,
-                method: item.method,
-                result_kind: if item.eligibility == "experimento_original_descritivo" {
-                    "experimento_original"
-                } else {
-                    "observacao_descritiva"
-                },
-                atlas_node: protocol.atlas_node,
+            let contains = |id| id == selected["id"] || indicators.iter().any(|node| node.id == id);
+            let matched_outputs = protocol
+                .current_outputs()
+                .filter(|output| contains(output.indicator))
+                .filter_map(|output| {
+                    let node = latest_node(output.indicator, Some(output.revision))?;
+                    Some(ProtocolOutputReference {
+                        indicator: output.indicator,
+                        revision: output.revision,
+                        field: output.field,
+                        label: &node["label"],
+                    })
+                })
+                .collect::<Vec<_>>();
+            (contains(protocol.atlas_node) || !matched_outputs.is_empty()).then(|| {
+                ProtocolReference {
+                    id: item.id,
+                    title: item.title,
+                    level: item.level,
+                    minutes: item.minutes,
+                    scope: item.scope.expect("área de protocolo"),
+                    edition: item.edition,
+                    method: item.method,
+                    result_kind: if item.eligibility == "experimento_original_descritivo" {
+                        "experimento_original"
+                    } else {
+                        "observacao_descritiva"
+                    },
+                    atlas_node: protocol.atlas_node,
+                    matched_outputs,
+                }
             })
         })
         .collect();
@@ -690,6 +715,19 @@ fn scientific_graph(
             vec![item.id.into()],
             "protocolo_original",
         );
+        for output in &item.matched_outputs {
+            let Some(node) = latest_node(output.indicator, Some(output.revision)) else {
+                continue;
+            };
+            let target = graph.ontology_node(node);
+            graph.attach(
+                &vertex,
+                &target,
+                "protocolo_campo_descritivo",
+                vec![item.id.into(), output.field.into()],
+                "catalogo",
+            );
+        }
         graph.attach(
             &vertex,
             &method,

@@ -200,6 +200,19 @@ class CatalogTest(unittest.TestCase):
         self.assertGreater(own[0], relative[0])
         self.assertLess(own[0] - own[1], relative[0] - relative[1])
 
+    def test_visual_detection_catalog_keeps_secondary_fields_under_one_protocol(self):
+        catalogue = read("catalog/hmaa-protocols.json")["activities"]
+        activity = next(item for item in catalogue if item["id"] == "detectar_forma_original")
+        protocol = activity["protocol"]
+        self.assertEqual((activity["edition"], protocol["execution"]["version"], protocol["atlas_node"]),
+                         ("1.0.0", "1.0.0", "hirs24-deteccao-resposta"))
+        self.assertEqual(protocol["observed_outputs"], [
+            {"indicator": "hirs166-resposta-negativa-com-sinal", "revision": 1,
+             "field": "summary.detection.misses"},
+            {"indicator": "hirs166-resposta-afirmativa-sem-sinal", "revision": 1,
+             "field": "summary.detection.false_alarms"},
+        ])
+
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")
         ontology = read("catalog/ontology.json")

@@ -127,13 +127,24 @@ def containing_macros(identifier, macros, parents):
     return sorted(seen & macros)
 
 
+def active_protocol_targets(protocol, nodes):
+    if not protocol or protocol["atlas_node"] not in nodes:
+        return
+    yield protocol["atlas_node"]
+    for output in protocol.get("observed_outputs", ()):
+        node = nodes.get(output["indicator"])
+        if node and node["kind"] == "indicador" and node["version"] == output["revision"]:
+            yield output["indicator"]
+
+
 def indicator_overlap(foundation):
     """Surface repeated catalog descriptions for manual scientific review."""
     ontology = foundation["ontology"]
     nodes, _, indicators = current_graph(ontology)
     activity_by_node = defaultdict(list)
     for activity in foundation["hmaa_library"]["protocols"]:
-        activity_by_node[activity["protocol"]["atlas_node"]].append(activity["id"])
+        for node in active_protocol_targets(activity["protocol"], nodes):
+            activity_by_node[node].append(activity["id"])
     targets_by_indicator = defaultdict(list)
     for target, links in indicators.items():
         for identifier, source_ids in links.items():
@@ -192,8 +203,8 @@ def candidate_queue(foundation, classification, *, macro=None, scientific_class=
     if records.keys() != nodes.keys():
         raise ValueError("A classificação deve cobrir exatamente os nós vigentes.")
 
-    protocol_targets = {item["protocol"]["atlas_node"] for item in foundation["hmaa_library"]["protocols"]
-                        if item["protocol"] and item["protocol"]["atlas_node"] in nodes}
+    protocol_targets = {node for item in foundation["hmaa_library"]["protocols"]
+                        for node in active_protocol_targets(item["protocol"], nodes)}
     totals = defaultdict(lambda: defaultdict(Counter))
     output = {"atlas": ontology["release"], "versao_cobertura": coverage["version"],
               "selecao": {"macrodominio_id": macro, "classe_id": scientific_class},

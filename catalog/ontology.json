@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.165.0",
+  "release": "0.166.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -48894,6 +48894,32 @@
         "obo-mfoem-2025-07-31"
       ],
       "operationalization": "Em uma narrativa fictícia de regra comunitária rompida, marcar se descreveu aversão, reprovação moral, ambas ou indeterminação. Não inclua pessoas ou ocorrências identificáveis. Declare se a reação foi percebida em si durante a leitura ou atribuída à narrativa."
+    },
+    {
+      "id": "hirs166-resposta-negativa-com-sinal",
+      "kind": "indicador",
+      "label": "Respostas negativas com o sinal presente",
+      "definition": "Contagem das tentativas com triângulo nas quais a pessoa indicou explicitamente que não o viu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Consultar o campo misses da detecção visual original. Contar respostas negativas quando houve apresentação do triângulo. Preservar separadamente tentativas sem resposta e acionamentos precoces."
+    },
+    {
+      "id": "hirs166-resposta-afirmativa-sem-sinal",
+      "kind": "indicador",
+      "label": "Respostas afirmativas na ausência do sinal",
+      "definition": "Contagem das tentativas sem triângulo nas quais a pessoa indicou explicitamente que o viu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Consultar o campo false_alarms da detecção visual original. Contar respostas afirmativas quando o triângulo estava ausente. Preservar separadamente tentativas sem resposta e acionamentos precoces."
     }
   ],
   "relations": [
@@ -108990,6 +109016,34 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs166-resposta-negativa-com-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs166-resposta-afirmativa-sem-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
       ]
     }
   ],

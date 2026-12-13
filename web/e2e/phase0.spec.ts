@@ -933,7 +933,8 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
   for (let index = 0; index < 8; index++) {
     await start.click()
-    const response = experiment.getByRole('button', { name: index < 4 ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
+    const affirmative = index < 4 ? index !== 1 : index === 5
+    const response = experiment.getByRole('button', { name: affirmative ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
     await response.waitFor()
     if (index === 7) {
       await expect(experiment.getByText(/8 de 8 tentativas/)).toBeVisible({ timeout: 6500 })
@@ -963,16 +964,25 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   const entry = exported.personal_research.entries[0]
   const { draft, summary } = entry.experiment
   expect(summary.omissions).toBe(1)
-  expect(summary.detection).toMatchObject({ hits: 4, correct_rejections: 3, confidence_responses: 1 })
+  expect(summary.detection).toMatchObject({ hits: 3, correct_rejections: 2, misses: 1, false_alarms: 1, confidence_responses: 1 })
   expect(draft.interruption_events[0].reason).toBe('pagina_oculta')
   expect(draft.block.trials[0].response_ms).toBeGreaterThan(draft.block.trials[0].onset_ms)
   await visit(page, 'Pesquisa pessoal')
   await page.getByText(/Identificar um triângulo entre formas · /).click()
-  await expect(page.getByText(/4 detecções/)).toBeVisible()
+  await expect(page.getByText(/3 detecções/)).toBeVisible()
   await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
   await page.getByText('Grafo científico da característica', { exact: true }).click()
   await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  await page.goto('/#atlas?caracteristica=hirs166-resposta-negativa-com-sinal&perspectiva=processual')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const process = page.getByRole('region', { name: 'Processual', exact: true })
+  await expect(process.getByRole('link', { name: 'Identificar um triângulo entre formas' })).toBeVisible()
+  await expect(process.getByText(/Campos descritivos da mesma atividade.*Respostas negativas/)).toBeVisible()
+  await page.goto('/#atlas?caracteristica=hirs166-resposta-negativa-com-sinal&perspectiva=comportamental')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('region', { name: 'Comportamental', exact: true })
+    .getByText(/Sem vínculos vigentes/)).toBeVisible()
   const target = 'hirs24-deteccao-resposta'
   const diary = crypto.randomUUID()
   const privateText = 'Anotação sintética reservada para a cronologia.'

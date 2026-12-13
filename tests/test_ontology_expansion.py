@@ -2815,6 +2815,23 @@ class OntologyExpansionTest(unittest.TestCase):
              "nimh-rdoc-definitions", "obo-mfoem-2025-07-31"},
         )
 
+    def test_detection_outcomes_preserve_the_primary_indicator_and_source(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-detection-observed-fields-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-campos-da-deteccao-visual.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, _, before = current_graph(base)
+        _, _, after = current_graph(release)
+        target = "deteccao-discriminacao"
+        self.assertEqual(before[target]["hirs24-deteccao-resposta"], after[target]["hirs24-deteccao-resposta"])
+        added = {"hirs166-resposta-negativa-com-sinal", "hirs166-resposta-afirmativa-sem-sinal"}
+        self.assertEqual(set(after[target]) - set(before[target]), added)
+        self.assertTrue(all(after[target][key] == {"hautus-deteccao-1995"} for key in added))
+        self.assertEqual(dict.fromkeys(added, (1, "indicador")), classes.overrides(sheet))
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")

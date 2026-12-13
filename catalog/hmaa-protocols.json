@@ -1,5 +1,5 @@
 {
-  "version": "1.81.0",
+  "version": "1.82.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1225,7 +1225,19 @@
           "reason": "Fluxo voluntário com registros de uma ocorrência, vinculados ao indicador.",
           "steps": [],
           "experiment": "deteccao_visual"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs166-resposta-negativa-com-sinal",
+            "revision": 1,
+            "field": "summary.detection.misses"
+          },
+          {
+            "indicator": "hirs166-resposta-afirmativa-sem-sinal",
+            "revision": 1,
+            "field": "summary.detection.false_alarms"
+          }
+        ]
       }
     },
     {

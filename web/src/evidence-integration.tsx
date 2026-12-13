@@ -63,7 +63,10 @@ interface Dossier {
   study: {
     indicators: StudyNode[]
     related: { predicate: string; direction: string; node: StudyNode }[]
-    protocols: { id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string; method: string; result_kind: string }[]
+    protocols: {
+      id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string; method: string; result_kind: string
+      matched_outputs?: { indicator: string; revision: number; label: string }[]
+    }[]
   }
   graph: Graph
   atlas_evidence: {
@@ -378,6 +381,9 @@ function LinkedProtocols({ protocols }: { protocols: Dossier['study']['protocols
   return <ul>{protocols.map((protocol) => <li key={protocol.id}>
     <a href={assessmentProtocolHref(protocol.scope, protocol.id)}>{protocol.title}</a>
     {' · '}{resultKinds[protocol.result_kind]} · {protocol.minutes} min · Nível de acesso {protocol.level}
+    {protocol.matched_outputs?.length ? <div className="observation-meta">
+      Campos descritivos da mesma atividade{' · '}{protocol.matched_outputs.map((output) => output.label).join(' · ')}
+    </div> : null}
   </li>)}</ul>
 }
 
@@ -537,7 +543,8 @@ const relationshipLabels: Record<string, string> = {
   equivalencia_candidata: 'Equivalência candidata', operacionaliza: 'Operacionalização candidata',
   cita: 'Cita a fonte', adaptacao_em_curadoria: 'Adaptação em curadoria', propoe_metodo: 'Método proposto', propoe_contexto: 'Contexto proposto',
   propoe_janela: 'Janela proposta', instrumento_candidato: 'Instrumento candidato',
-  protocolo_observa: 'Protocolo registra', usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
+  protocolo_observa: 'Protocolo registra', protocolo_campo_descritivo: 'Campo descritivo do protocolo',
+  usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
   registrada_em: 'Data de registro', contexto_declarado: 'Contexto declarado', ...directions,
 }
 

@@ -1,6 +1,6 @@
 {
-  "version": "1.71.0",
-  "ontology_release": "0.165.0",
+  "version": "1.72.0",
+  "ontology_release": "0.166.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8299,6 +8299,18 @@
       "context": "Narrativa neutra criada para comparar linguagem de reação e de julgamento moral.",
       "window": "Após considerar a quebra de norma fictícia.",
       "limitation": "A classificação do relato não demonstra intensidade de uma emoção pessoal ou a legitimidade da norma citada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs166-resposta-negativa-com-sinal": {
+      "method": "Contagem de respostas explícitas na tarefa visual original em uma única execução.",
+      "context": "Condição com triângulo apresentado.",
+      "window": "Da apresentação ao prazo de resposta em cada tentativa.",
+      "limitation": "Omissões e acionamentos precoces têm marcas separadas. A recusa deixa a ocasião sem observação. Campos que compartilham origem pertencem ao mesmo experimento e não estabelecem capacidade individual."
+    },
+    "hirs166-resposta-afirmativa-sem-sinal": {
+      "method": "Contagem de respostas explícitas na tarefa visual original em uma única execução.",
+      "context": "Condição sem triângulo.",
+      "window": "Da apresentação ao prazo de resposta em cada tentativa.",
+      "limitation": "Omissões e acionamentos precoces têm marcas separadas. A recusa deixa a ocasião sem observação. Campos que compartilham origem pertencem ao mesmo experimento e não estabelecem capacidade individual."
     }
   }
 }

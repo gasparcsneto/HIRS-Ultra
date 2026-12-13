@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.165.0",
+  "ontology_release": "0.166.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3976,6 +3976,8 @@
     "hirs165-reduzir-prejuizo-razao-expressa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs165-revisao-de-juizo-apos-razao-nova": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs165-sinal-de-incentivo-e-destaque-visual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs165-valorizacao-da-realizacao-em-papeis-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs165-valorizacao-da-realizacao-em-papeis-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs166-resposta-afirmativa-sem-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs166-resposta-negativa-com-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

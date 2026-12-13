@@ -87,6 +87,13 @@ pub struct Execution {
 }
 
 #[derive(Deserialize, Serialize)]
+pub struct ProtocolOutput {
+    pub indicator: &'static str,
+    pub revision: i64,
+    pub field: &'static str,
+}
+
+#[derive(Deserialize, Serialize)]
 pub struct Protocol {
     pub atlas_node: &'static str,
     pub purpose: &'static str,
@@ -94,8 +101,21 @@ pub struct Protocol {
     pub limitation: &'static str,
     pub consent: &'static str,
     pub execution: Execution,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub observed_outputs: Vec<ProtocolOutput>,
     #[serde(default, skip_serializing)]
     pub require_diary: bool,
+}
+
+impl Protocol {
+    pub fn current_outputs(&self) -> impl Iterator<Item = &ProtocolOutput> {
+        let primary_is_current = INDEX.revision(self.atlas_node).is_some();
+        self.observed_outputs.iter().filter(move |output| {
+            primary_is_current
+                && INDEX.is_indicator(output.indicator)
+                && INDEX.revision(output.indicator) == Some(output.revision)
+        })
+    }
 }
 
 #[derive(Deserialize, Serialize)]
@@ -263,10 +283,9 @@ fn method_indicators() -> BTreeMap<Method, BTreeSet<&'static str>> {
         let Some(protocol) = &item.protocol else {
             continue;
         };
-        methods
-            .entry(item.method)
-            .or_default()
-            .insert(protocol.atlas_node);
+        let indicators = methods.entry(item.method).or_default();
+        indicators.insert(protocol.atlas_node);
+        indicators.extend(protocol.current_outputs().map(|output| output.indicator));
     }
     methods
 }
@@ -295,14 +314,16 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
         .map(|&(_, construct)| construct)
         .collect();
     let protocol_coverage = |eligible: fn(&Activity, &Protocol) -> bool| {
-        let targets: BTreeSet<_> = ACTIVITIES
-            .iter()
-            .filter_map(|activity| {
-                let protocol = activity.protocol.as_ref()?;
-                (eligible(activity, protocol) && INDEX.revision(protocol.atlas_node).is_some())
-                    .then_some(protocol.atlas_node)
-            })
-            .collect();
+        let mut targets = BTreeSet::new();
+        for activity in ACTIVITIES.iter() {
+            let Some(protocol) = activity.protocol.as_ref() else {
+                continue;
+            };
+            if eligible(activity, protocol) && INDEX.revision(protocol.atlas_node).is_some() {
+                targets.insert(protocol.atlas_node);
+                targets.extend(protocol.current_outputs().map(|output| output.indicator));
+            }
+        }
         operational_edges
             .iter()
             .filter(|(indicator, _)| targets.contains(indicator))

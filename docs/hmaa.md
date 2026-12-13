@@ -1311,3 +1311,19 @@ admite leitura assistida e o participante pode interromper. Comparações
 entre métodos de entrada, recursos de acessibilidade ou dispositivos
 exigem desenho e calibração independentes. Ocorrências isoladas não
 fornecem medida individual de velocidade cognitiva.
+
+#### Campos observados em uma única atividade
+
+O catálogo registra quais campos do resumo de detecção visual
+correspondem às respostas negativas com o sinal presente e às
+respostas afirmativas na ausência do sinal. A versão do indicador
+precisa corresponder à revisão vigente do Atlas. A perspectiva
+processual mostra o protocolo compartilhado por esses campos e aponta
+para a atividade original. O indicador primário de resposta sobre a
+presença do sinal, a edição do roteiro e o consentimento permanecem.
+
+As contagens provêm das mesmas oito tentativas. A tarefa também registra
+omissões e sinaliza respostas precoces. Os campos adicionais descrevem
+o catálogo e ficam fora da criação automática de vínculos individuais.
+As respostas às condições não estabelecem independência ou precisão
+psicométrica e não produzem escore psicológico.
