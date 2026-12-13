@@ -245,6 +245,29 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(operational[node], {f"hirs121-{indicator}": {sources[0]["id"]}})
         self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
 
+    def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
+        sources = review.load(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior-fontes.json")
+        batch = review.load(catalog / "ontology-rdoc-cognitive-behavior-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual({source["locator"].rsplit("#", 1)[-1] for source in sources},
+                         {"behavior_200", "behavior_205", "behavior_282"})
+        _, parents, observations = current_graph(release)
+        classifications = classes.overrides(sheet)
+        self.assertEqual(classifications["rdoc-atencao-lapso-percebido-na-tarefa"], (1, "estado"))
+        self.assertEqual(classifications["rdoc-atencao-continuidade-de-deteccao"], (1, "comportamento"))
+        for node, target, indicator in (
+            ("rdoc-atencao-continuidade-de-deteccao", "rdoc21-atencao", "hirs122-respostas-a-alvos-e-ausencias-em-blocos"),
+            ("rdoc-memoria-familiaridade-percebida", "rdoc20-memoria-declarativa", "hirs122-familiaridade-relatada-com-origem-separada"),
+            ("rdoc-meta-acao-concorrente-referida", "rdoc-operacoes-de-controle-da-meta", "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios"),
+        ):
+            self.assertEqual(parents[node], {target})
+            self.assertEqual(set(observations[node]), {indicator})
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1200,6 +1223,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-metodos-bcto-v20261110.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

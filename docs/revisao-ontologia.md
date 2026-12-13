@@ -329,3 +329,24 @@ identifica o mecanismo responsável por uma mudança.
 [Fichas de origem](../catalog/sources/hio-referentes-bcio-moa-v20261110.tsv) ·
 [Lote versionado](../catalog/ontology-bcio-moa-referents-batch.json) ·
 [Estudo de ligação entre técnicas e mecanismos](https://doi.org/10.12688/wellcomeopenres.23879.2)
+
+## Unidades comportamentais de atenção e memória no RDoC
+
+O Atlas 0.122.0 agrega sete facetas e sete indicadores candidatos
+a partir das unidades Behavior de atenção, memória declarativa
+e seleção, atualização, representação e manutenção de metas.
+As definições e os procedimentos de registro são elaboração
+do HIRS com vínculo às unidades de origem. A lista de exemplos
+do NIMH contém métodos e tarefas. A disponibilidade da lista
+não autoriza reproduzir instrumentos ou inferir capacidade a
+partir de um único resultado.
+[Atenção](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/attention#behavior_200) ·
+[Memória declarativa](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/declarative-memory#behavior_205) ·
+[Operações sobre metas](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/goal-selection-updating-representation-and-maintenance#behavior_282)
+
+As fichas separam relato de lapso, resposta em blocos, propriedade
+solicitada, familiaridade e recuperação de origem, exposições e
+evocação, e ação concorrente sob meta vigente. A classificação
+transversal distingue estado, comportamento e faceta.
+[Fichas de origem](../catalog/sources/hio-observacoes-cognitivas-rdoc-behavior.tsv) ·
+[Lote](../catalog/ontology-rdoc-cognitive-behavior-batch.json)

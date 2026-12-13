@@ -2621,3 +2621,35 @@ for (const design of [
     await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
   })
 }
+
+test('a primeira série de detecção guarda tentativa e mantém o total na retomada', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc21-atencao&protocolo=detectar_alvo_em_duas_series&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Detectar um alvo em duas séries curtas/ }).click()
+  const task = page.getByRole('group', { name: 'Detecção de alvo em duas séries curtas', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText('Primeira série', { exact: true })).toBeVisible()
+  await expect(task.getByText('○', { exact: true })).toBeVisible()
+  await task.getByRole('button', { name: 'Alvo presente', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+    && request.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('detectar_alvo_em_duas_series')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+})

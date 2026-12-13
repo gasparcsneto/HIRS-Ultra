@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.121.0",
+  "ontology_release": "0.122.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5773,6 +5773,48 @@
       "context": "Meta, ocasião ou ambiente escolhido pela pessoa, sem nomes, falas nem outros dados identificáveis de terceiros",
       "window": "Na ocasião em que o apoio seria relevante",
       "limitation": "Apoio percebido, acesso efetivo, uso e benefício precisam de evidências próprias."
+    },
+    "hirs122-lapso-percebido-e-resposta-visivel-no-momento": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "No marco descrito ou em anotação retrospectiva identificada",
+      "limitation": "Omissão, demora ou erro podem ter outras origens. Um relato de lapso é uma descrição da experiência, com origem temporal declarada."
+    },
+    "hirs122-respostas-a-alvos-e-ausencias-em-blocos": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "Dois ou mais blocos definidos da mesma tarefa",
+      "limitation": "Prática, posição, contexto, dispositivo e visibilidade podem alterar as respostas. Os contadores de uma tarefa curta não estimam atenção geral."
+    },
+    "hirs122-resposta-com-objeto-ou-propriedade-declarada": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "Da instrução antes da seleção à resposta",
+      "limitation": "As condições precisam de comparabilidade de material e relevância. A resposta isolada não estabelece a estratégia efetivamente usada."
+    },
+    "hirs122-familiaridade-relatada-com-origem-separada": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "Na primeira consulta após a exposição ou no relato com origem conhecida",
+      "limitation": "Familiaridade declarada e recuperação de detalhe podem divergir. Relatar familiaridade não prova exposição anterior."
+    },
+    "hirs122-recuperacao-com-exposicoes-e-janelas-definidas": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "Da primeira exposição à última consulta considerada",
+      "limitation": "Mudanças de estímulo, pistas, prática prévia e ajuda podem afetar a comparação. Resultado e aprendizado latente permanecem distinguíveis."
+    },
+    "hirs122-unidade-evocada-e-pista-disponivel": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "No momento da recuperação em relação ao intervalo de exposição",
+      "limitation": "O resultado depende de pistas, ordem, material e intervalo. Uma recuperação isolada não estima memória ou condição clínica."
+    },
+    "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios": {
+      "method": "observação estruturada de uma tarefa com condições e proveniência disponíveis",
+      "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
+      "window": "Durante a execução sob a meta que se quer investigar",
+      "limitation": "Uma ação alternativa pode ser uma mudança de objetivo apropriada. A descrição precisa de contexto antes de classificá-la como alheia à tarefa."
     }
   }
 }

@@ -4733,5 +4733,99 @@
         "pair": "b"
       }
     ]
+  },
+  "detectar_alvo_em_duas_series": {
+    "indicator": "hirs122-respostas-a-alvos-e-ausencias-em-blocos",
+    "labels": [
+      "Primeira série",
+      "Segunda série"
+    ],
+    "prompt": "O símbolo é um círculo?",
+    "legend": "Detecção de alvo em duas séries curtas",
+    "limit_ms": 3000,
+    "yes": "Alvo presente",
+    "no": "Alvo ausente",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      }
+    ]
   }
 }

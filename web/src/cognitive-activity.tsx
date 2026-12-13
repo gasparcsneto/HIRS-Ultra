@@ -765,6 +765,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       </>}
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
+          {kind === 'detectar_alvo_em_duas_series' && <p>{design.labels[fixed.condition]}</p>}
           <p>{design.prompt}</p>
           {card ? screen.ready && <div role="img"
             aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}

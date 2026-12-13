@@ -13842,6 +13842,171 @@
           ]
         }
       }
+    },
+    {
+      "id": "detectar_alvo_em_duas_series",
+      "title": "Detectar um alvo em duas séries curtas",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Inicie cada tentativa quando estiver pronto. Marque se o símbolo é um círculo. Há duas séries de oito tentativas. Pode pular a confiança, pausar ou encerrar.",
+      "edition": "1.0.0",
+      "scope": "rdoc21-atencao",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Descrever acertos, falsos alarmes e omissões sob a mesma regra em duas séries curtas de detecção iniciadas pela pessoa.",
+        "completion": "Guardar respostas e omissões por série, confiança facultativa, interrupções e marcas de tempo de software.",
+        "limitation": "O ritmo é iniciado pela pessoa e a ordem é fixa. Diferenças entre as séries podem refletir prática, pausa ou contexto. A tarefa não estima vigilância contínua, capacidade geral ou latência física.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas de software nessas séries originais.",
+        "atlas_node": "hirs122-respostas-a-alvos-e-ausencias-em-blocos",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "detectar_alvo_em_duas_series",
+          "reason": "Sequências autorais com a mesma regra. Unidade Behavior da atenção no RDoC orienta a descrição desagregada. A execução com início manual delimita o que pode ser observado."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_lapso_percebido_em_tarefa",
+      "title": "Descrever um lapso percebido durante uma tarefa",
+      "instruction": "Se quiser, escolha uma tarefa cotidiana em que percebeu ter deixado de acompanhá-la por um momento. Pode indicar que só notou uma omissão ou que não sabe se houve lapso.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc21-atencao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a experiência percebida e a informação disponível sobre a resposta nesse marco.",
+        "completion": "Guardar o ponto da tarefa, a experiência ou sua ausência e a resposta observada ou desconhecida.",
+        "limitation": "Uma resposta ausente ou lenta pode ter outras origens. A percepção retrospectiva não identifica a duração da experiência.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever um lapso percebido durante uma tarefa». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs122-lapso-percebido-e-resposta-visivel-no-momento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs122-lapso-percebido-e-resposta-visivel-no-momento, revisão 1. Fonte nimh-rdoc-attention-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ponto estava a tarefa quando percebeu a dificuldade de acompanhar, se houve?",
+              "observable": "Ponto da tarefa e condição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que percebeu a respeito do acompanhamento? Que resposta nesse marco conseguiu registrar, se alguma?",
+              "observable": "Lapso percebido e resposta em campos distintos"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você anotou essa impressão ali ou a reconstruiu depois? Pode indicar que não consegue confirmar.",
+              "observable": "Origem temporal e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_familiaridade_e_recuperacao_de_origem",
+      "title": "Distinguir familiaridade e recuperação da origem",
+      "instruction": "Escolha um elemento próprio ou de uso permitido que lhe pareceu conhecido em ocasião recente. Descreva em termos gerais e dispense o conteúdo original de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc20-memoria-declarativa",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o que parece familiar do que a pessoa consegue recuperar sobre ocasião, fonte ou detalhe.",
+        "completion": "Guardar consulta, experiência de familiaridade e recuperação ou incerteza sobre a origem.",
+        "limitation": "Familiaridade e detalhe lembrado podem divergir. A origem proposta continua dependente do relato e das fontes disponíveis.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir familiaridade e recuperação da origem». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs122-familiaridade-relatada-com-origem-separada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs122-familiaridade-relatada-com-origem-separada, revisão 1. Fonte nimh-rdoc-declarative-memory-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em qual ocasião consultou o elemento? Pode descrevê-lo sem reproduzir material alheio?",
+              "observable": "Contexto e elemento em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O elemento lhe pareceu familiar? Você recuperou algum detalhe da ocasião anterior ou a origem ficou aberta?",
+              "observable": "Familiaridade descrita e detalhe em campos distintos"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual parte foi lembrada na consulta e qual foi inferida depois? Pode declarar que não separa as duas.",
+              "observable": "Procedência e incerteza do detalhe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_acao_concorrente_e_meta_vigente",
+      "title": "Situar uma ação concorrente diante da meta vigente",
+      "instruction": "Se quiser, escolha um ponto de uma tarefa cotidiana em que fez outra ação ou considerou mudar de objetivo. Pode indicar que a alternativa ainda servia à mesma meta.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc-operacoes-de-controle-da-meta",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a meta então vigente, a ação concorrente e a relação que a pessoa atribui entre ambas.",
+        "completion": "Guardar o marco, a meta e a ação, com indicação de mudança apropriada, concorrência ou relação desconhecida.",
+        "limitation": "Uma ação distinta pode fazer parte da tarefa, atender a outra meta ou ser uma pausa. Sua relação depende do contexto e da intenção disponíveis.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar uma ação concorrente diante da meta vigente». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios, revisão 1. Fonte nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que ponto da tarefa estava e qual meta orientava sua ação naquele momento?",
+              "observable": "Marco e meta vigente declarados"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que outra ação aconteceu? Ela já estava prevista, surgiu por nova condição ou não consegue dizer?",
+              "observable": "Ação concorrente e condição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A alternativa serviu à mesma meta, mudou a meta ou ficou sem interpretação? Indique se o registro é contemporâneo.",
+              "observable": "Relação declarada e origem temporal"
+            }
+          ]
+        }
+      }
     }
   ]
 }

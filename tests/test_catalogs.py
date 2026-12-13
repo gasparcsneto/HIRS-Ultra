@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 324)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 276)
+        self.assertEqual(len({row["id"] for row in protocols}), 328)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 279)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 138, 3: 103, 4: 35, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 140, 3: 104, 4: 36, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -309,6 +309,8 @@ class CatalogTest(unittest.TestCase):
             "hirs120-janela-reservada-para-acao-e-interrupcoes",
             "hirs121-meta-documentada-sem-busca-no-periodo", "hirs121-criterio-observavel-de-conclusao-da-meta",
             "hirs121-participacao-relatada-na-formulacao-de-meta", "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
+            "hirs122-lapso-percebido-e-resposta-visivel-no-momento", "hirs122-familiaridade-relatada-com-origem-separada",
+            "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -858,7 +860,7 @@ class CatalogTest(unittest.TestCase):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
         self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
-                                    "comparar_padroes_pareados", "detectar_alvo_com_distrator"})
+                                    "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1005,6 +1007,17 @@ class CatalogTest(unittest.TestCase):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
                     self.assertEqual(sum(row["expected"] for row in group), positives)
+            elif name == "detectar_alvo_em_duas_series":
+                self.assertEqual([row["condition"] for row in trials], [0] * 8 + [1] * 8)
+                positions = [[], []]
+                for position, row in enumerate(trials):
+                    self.assertIn(row["display"], ("○", "◇"))
+                    self.assertEqual(row["expected"], row["display"] == "○")
+                    if row["expected"]:
+                        positions[row["condition"]].append(position % 8 + 1)
+                self.assertEqual([len(p) for p in positions], [3, 3])
+                self.assertEqual(list(map(sum, positions)), [15, 15])
+                self.assertNotEqual(positions[0], positions[1])
             elif name in {"comparar_padroes_pareados", "detectar_alvo_com_distrator"}:
                 cells, positions, comparisons = Counter(), Counter(), {}
                 for position, row in enumerate(trials, start=1):

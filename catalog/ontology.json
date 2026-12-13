@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.121.0",
+  "release": "0.122.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -37457,6 +37457,181 @@
         "bcio-moa-hbcp-2026-11-10"
       ],
       "operationalization": "Descrição de uma condição de apoio no ambiente e de quando a pessoa a percebeu disponível ou a usou, sem identificar terceiros."
+    },
+    {
+      "id": "rdoc-atencao-lapso-percebido-na-tarefa",
+      "kind": "faceta",
+      "label": "Lapso percebido de atenção durante uma tarefa",
+      "definition": "Episódio em que a própria pessoa relata ter deixado temporariamente de acompanhar a informação ou a ação em curso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-lapso-percebido-e-resposta-visivel-no-momento",
+      "kind": "indicador",
+      "label": "Lapso percebido em conjunto com resposta descrita",
+      "definition": "Indicação facultativa de lapso, ponto em que foi percebido e resposta registrada ou informação indisponível na mesma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ],
+      "operationalization": "Indicação facultativa de lapso, ponto em que foi percebido e resposta registrada ou informação indisponível na mesma situação."
+    },
+    {
+      "id": "rdoc-atencao-continuidade-de-deteccao",
+      "kind": "faceta",
+      "label": "Continuidade da detecção numa tarefa com janela definida",
+      "definition": "Manutenção observável das respostas a ocorrências de um alvo enquanto se repete a mesma regra de seleção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-respostas-a-alvos-e-ausencias-em-blocos",
+      "kind": "indicador",
+      "label": "Respostas a alvos e ausências em blocos descritos",
+      "definition": "Contagens separadas de detecção, falso alarme e omissão em blocos com regra, entrada e duração de software registradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ],
+      "operationalization": "Contagens separadas de detecção, falso alarme e omissão em blocos com regra, entrada e duração de software registradas."
+    },
+    {
+      "id": "rdoc-atencao-objeto-e-propriedade-solicitada",
+      "kind": "faceta",
+      "label": "Seleção informada por objeto ou por propriedade",
+      "definition": "Direcionamento da seleção por um objeto definido ou por uma característica especificada de elementos apresentados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-resposta-com-objeto-ou-propriedade-declarada",
+      "kind": "indicador",
+      "label": "Resposta com objeto ou propriedade especificada",
+      "definition": "Registro da instrução que define o objeto ou a propriedade relevante e da decisão nas condições em que a instrução é aplicável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ],
+      "operationalization": "Registro da instrução que define o objeto ou a propriedade relevante e da decisão nas condições em que a instrução é aplicável."
+    },
+    {
+      "id": "rdoc-memoria-familiaridade-percebida",
+      "kind": "faceta",
+      "label": "Experiência de familiaridade na consulta de memória",
+      "definition": "Experiência de que um elemento parece conhecido quando consultado, com a possível origem ou episódio mantidos em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-familiaridade-relatada-com-origem-separada",
+      "kind": "indicador",
+      "label": "Familiaridade relatada e origem descrita em separado",
+      "definition": "Resposta facultativa sobre se o elemento parece conhecido e descrição separada sobre se recupera a ocasião, fonte ou detalhe relacionado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Resposta facultativa sobre se o elemento parece conhecido e descrição separada sobre se recupera a ocasião, fonte ou detalhe relacionado."
+    },
+    {
+      "id": "rdoc-memoria-aquisicao-em-exposicoes",
+      "kind": "faceta",
+      "label": "Variação da recuperação após exposições a material",
+      "definition": "Aspecto de aprendizagem investigável por mudanças nas respostas ao material quando oportunidades de estudo ou contato são descritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-recuperacao-com-exposicoes-e-janelas-definidas",
+      "kind": "indicador",
+      "label": "Recuperação com exposições e intervalos descritos",
+      "definition": "Respostas de recuperação em duas ou mais ocasiões com quantidade, duração e intervalo das exposições e condições de consulta disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Respostas de recuperação em duas ou mais ocasiões com quantidade, duração e intervalo das exposições e condições de consulta disponíveis."
+    },
+    {
+      "id": "rdoc-memoria-evocacao-em-consulta",
+      "kind": "faceta",
+      "label": "Evocação de material numa consulta de memória",
+      "definition": "Recuperação em resposta a uma solicitação, com descrição das pistas fornecidas e da informação que a consulta deixou a cargo da pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-unidade-evocada-e-pista-disponivel",
+      "kind": "indicador",
+      "label": "Unidade evocada e pista disponível na consulta",
+      "definition": "Unidades relatadas em resposta à consulta, referência autoral da exposição e pistas disponíveis, com omissões ou substituições registradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ],
+      "operationalization": "Unidades relatadas em resposta à consulta, referência autoral da exposição e pistas disponíveis, com omissões ou substituições registradas."
+    },
+    {
+      "id": "rdoc-meta-acao-concorrente-referida",
+      "kind": "faceta",
+      "label": "Ação concorrente referida durante execução com meta vigente",
+      "definition": "Ação descrita enquanto havia uma meta em execução e cuja relação com essa meta pode ser examinada pelo contexto e pelas instruções vigentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Ação concorrente e meta vigente no mesmo marco",
+      "definition": "Meta em vigor, ação observada e condição da tarefa no ponto em que sua relação ou desvio foi registrado, com alternativa de incerteza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
+      ],
+      "operationalization": "Meta em vigor, ação observada e condição da tarefa no ponto em que sua relação ou desvio foi registrado, com alternativa de incerteza."
     }
   ],
   "relations": [
@@ -83066,6 +83241,202 @@
       "source_ids": [
         "bcio-moa-hbcp-2026-11-10"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atencao-lapso-percebido-na-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-atencao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-lapso-percebido-e-resposta-visivel-no-momento",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atencao-lapso-percebido-na-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atencao-continuidade-de-deteccao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-atencao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-respostas-a-alvos-e-ausencias-em-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atencao-continuidade-de-deteccao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atencao-objeto-e-propriedade-solicitada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-atencao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-resposta-com-objeto-ou-propriedade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-atencao-objeto-e-propriedade-solicitada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-attention-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-memoria-familiaridade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-familiaridade-relatada-com-origem-separada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-familiaridade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-recuperacao-com-exposicoes-e-janelas-definidas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-aquisicao-em-exposicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-memoria-evocacao-em-consulta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-declarativa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-unidade-evocada-e-pista-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-memoria-evocacao-em-consulta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-declarative-memory-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-meta-acao-concorrente-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-meta-acao-concorrente-referida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
+      ]
     }
   ],
   "sources": [
@@ -84021,6 +84392,24 @@
       "id": "bcio-moa-hbcp-2026-11-10",
       "citation": "Human Behaviour Change Project. Mechanism of Action Ontology, BCIO v2026-11-10. Arquivo bcio_moa.owl, CC BY 4.0. Seleção e tradução descritiva do HIRS. SHA-256 61e53a6d3908cd16be20058cdfd2de2ac8785a89834cc2bbca1dddf889f1ab4e.",
       "locator": "https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/MechanismOfAction/bcio_moa.owl",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-attention-behavior-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Attention, unidade Behavior. Exemplos da fonte e elaboração operacional própria do HIRS. Captura SHA-256 9ac62d6806789b83edb1b389e31209df6bde34c27b1a2278fe12e2ec6d571eb6.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/attention#behavior_200",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-declarative-memory-behavior-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Declarative Memory, unidade Behavior. Exemplos da fonte e elaboração operacional própria do HIRS. Captura SHA-256 e72f8892b4246c317d04cc97504b38395b302ba6065c82c92f462e908105e1e0.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/declarative-memory#behavior_205",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Goal Selection, Updating, Representation and Maintenance, unidade Behavior. Exemplos da fonte e elaboração operacional própria do HIRS. Captura SHA-256 81ee5fd075a38a2d3eec00680d1b5a48e004877c0480dc75c8479677cc83a2af.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/goal-selection-updating-representation-and-maintenance#behavior_282",
       "accessed_on": "2026-12-13"
     }
   ]

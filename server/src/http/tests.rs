@@ -3046,6 +3046,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gv", "reconhecimento_arranjos"),
         ("chc21-gs", "comparar_padroes_pareados"),
         ("chc21-gwm", "detectar_alvo_com_distrator"),
+        ("rdoc21-atencao", "detectar_alvo_em_duas_series"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3207,6 +3208,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "classificacao_dado_e_explicacao"
                 | "comparar_padroes_pareados"
                 | "detectar_alvo_com_distrator"
+                | "detectar_alvo_em_duas_series"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];

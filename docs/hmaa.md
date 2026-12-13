@@ -972,3 +972,20 @@ sem identificar terceiros. Expectativa e motivo são declarações da
 pessoa. Uso, desempenho, mudança de comportamento e concordância
 precisam de evidências próprias.
 [Curadoria do BCIO](revisao-ontologia.md#metas-motivação-e-ambiente-social-no-bcio)
+
+### Detecção em séries e registros de atenção e memória
+
+Uma tarefa Advanced apresenta dois blocos de oito decisões sobre
+a presença de um círculo. Há três alvos em cada bloco e a posição
+média dos alvos foi igualada. Como a pessoa inicia cada tentativa,
+as marcas de software e as interrupções registradas ajudam a
+situar as respostas por bloco. O desenho admite efeitos de prática
+e contexto.
+A vigilância contínua e a precisão temporal física permanecem fora
+da interpretação.
+
+Três roteiros complementares registram lapsos percebidos,
+familiaridade com origem separada e ações concorrentes sob meta
+vigente. Essas descrições distinguem experiência, resposta e
+incerteza e ficam condicionadas ao consentimento de cada coleta.
+[Curadoria cognitiva no RDoC](revisao-ontologia.md#unidades-comportamentais-de-atenção-e-memória-no-rdoc)

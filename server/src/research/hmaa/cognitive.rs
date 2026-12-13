@@ -335,6 +335,14 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::DetectarAlvoEmDuasSeries {
+            let target = match self.display.as_str() {
+                "○" => true,
+                "◇" => false,
+                _ => return None,
+            };
+            return (self.condition < 2 && self.expected == target).then_some(target);
+        }
         if kind == Kind::CompararPadroesPareados {
             let (first, second) = self.display.split_once(" │ ")?;
             let size = match self.condition {
@@ -546,6 +554,7 @@ pub enum Kind {
     ClassificacaoDadoEExplicacao,
     CompararPadroesPareados,
     DetectarAlvoComDistrator,
+    DetectarAlvoEmDuasSeries,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -844,6 +853,7 @@ pub enum Block {
     ClassificacaoDadoEExplicacao { trials: Vec<Detection> },
     CompararPadroesPareados { trials: Vec<Detection> },
     DetectarAlvoComDistrator { trials: Vec<Detection> },
+    DetectarAlvoEmDuasSeries { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1127,6 +1137,7 @@ impl Block {
             }
             Self::CompararPadroesPareados { trials } => (trials, Kind::CompararPadroesPareados),
             Self::DetectarAlvoComDistrator { trials } => (trials, Kind::DetectarAlvoComDistrator),
+            Self::DetectarAlvoEmDuasSeries { trials } => (trials, Kind::DetectarAlvoEmDuasSeries),
 
             _ => return None,
         };
@@ -1547,7 +1558,8 @@ impl Submission {
             | Block::DirecaoOlharEsquematico { .. }
             | Block::ClassificacaoDadoEExplicacao { .. }
             | Block::CompararPadroesPareados { .. }
-            | Block::DetectarAlvoComDistrator { .. } => {
+            | Block::DetectarAlvoComDistrator { .. }
+            | Block::DetectarAlvoEmDuasSeries { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

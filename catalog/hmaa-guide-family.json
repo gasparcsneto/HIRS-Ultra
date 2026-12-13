@@ -7065,6 +7065,123 @@
           "observable": "Papel da expectativa e procedência"
         }
       ]
+    },
+    {
+      "id": "descrever_lapso_percebido_em_tarefa",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever um lapso percebido durante uma tarefa",
+      "scope": "rdoc21-atencao",
+      "indicator": {
+        "id": "hirs122-lapso-percebido-e-resposta-visivel-no-momento",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-atencao-lapso-percebido-na-tarefa",
+        "version": 1
+      },
+      "source": "nimh-rdoc-attention-behavior-2026",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha uma tarefa cotidiana em que percebeu ter deixado de acompanhá-la por um momento. Pode indicar que só notou uma omissão ou que não sabe se houve lapso.",
+      "purpose": "Registrar a experiência percebida e a informação disponível sobre a resposta nesse marco.",
+      "completion": "Guardar o ponto da tarefa, a experiência ou sua ausência e a resposta observada ou desconhecida.",
+      "limitation": "Uma resposta ausente ou lenta pode ter outras origens. A percepção retrospectiva não identifica a duração da experiência.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever um lapso percebido durante uma tarefa». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que ponto estava a tarefa quando percebeu a dificuldade de acompanhar, se houve?",
+          "observable": "Ponto da tarefa e condição"
+        },
+        {
+          "prompt": "O que percebeu a respeito do acompanhamento? Que resposta nesse marco conseguiu registrar, se alguma?",
+          "observable": "Lapso percebido e resposta em campos distintos"
+        },
+        {
+          "prompt": "Você anotou essa impressão ali ou a reconstruiu depois? Pode indicar que não consegue confirmar.",
+          "observable": "Origem temporal e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_familiaridade_e_recuperacao_de_origem",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "title": "Distinguir familiaridade e recuperação da origem",
+      "scope": "rdoc20-memoria-declarativa",
+      "indicator": {
+        "id": "hirs122-familiaridade-relatada-com-origem-separada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-memoria-familiaridade-percebida",
+        "version": 1
+      },
+      "source": "nimh-rdoc-declarative-memory-behavior-2026",
+      "method": "reflexao",
+      "instruction": "Escolha um elemento próprio ou de uso permitido que lhe pareceu conhecido em ocasião recente. Descreva em termos gerais e dispense o conteúdo original de terceiros.",
+      "purpose": "Distinguir o que parece familiar do que a pessoa consegue recuperar sobre ocasião, fonte ou detalhe.",
+      "completion": "Guardar consulta, experiência de familiaridade e recuperação ou incerteza sobre a origem.",
+      "limitation": "Familiaridade e detalhe lembrado podem divergir. A origem proposta continua dependente do relato e das fontes disponíveis.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir familiaridade e recuperação da origem». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em qual ocasião consultou o elemento? Pode descrevê-lo sem reproduzir material alheio?",
+          "observable": "Contexto e elemento em termos gerais"
+        },
+        {
+          "prompt": "O elemento lhe pareceu familiar? Você recuperou algum detalhe da ocasião anterior ou a origem ficou aberta?",
+          "observable": "Familiaridade descrita e detalhe em campos distintos"
+        },
+        {
+          "prompt": "Qual parte foi lembrada na consulta e qual foi inferida depois? Pode declarar que não separa as duas.",
+          "observable": "Procedência e incerteza do detalhe"
+        }
+      ]
+    },
+    {
+      "id": "situar_acao_concorrente_e_meta_vigente",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar uma ação concorrente diante da meta vigente",
+      "scope": "rdoc-operacoes-de-controle-da-meta",
+      "indicator": {
+        "id": "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-meta-acao-concorrente-referida",
+        "version": 1
+      },
+      "source": "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha um ponto de uma tarefa cotidiana em que fez outra ação ou considerou mudar de objetivo. Pode indicar que a alternativa ainda servia à mesma meta.",
+      "purpose": "Separar a meta então vigente, a ação concorrente e a relação que a pessoa atribui entre ambas.",
+      "completion": "Guardar o marco, a meta e a ação, com indicação de mudança apropriada, concorrência ou relação desconhecida.",
+      "limitation": "Uma ação distinta pode fazer parte da tarefa, atender a outra meta ou ser uma pausa. Sua relação depende do contexto e da intenção disponíveis.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar uma ação concorrente diante da meta vigente». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que ponto da tarefa estava e qual meta orientava sua ação naquele momento?",
+          "observable": "Marco e meta vigente declarados"
+        },
+        {
+          "prompt": "Que outra ação aconteceu? Ela já estava prevista, surgiu por nova condição ou não consegue dizer?",
+          "observable": "Ação concorrente e condição"
+        },
+        {
+          "prompt": "A alternativa serviu à mesma meta, mudou a meta ou ficou sem interpretação? Indique se o registro é contemporâneo.",
+          "observable": "Relação declarada e origem temporal"
+        }
+      ]
     }
   ]
 }
