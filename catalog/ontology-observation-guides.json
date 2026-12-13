@@ -1,6 +1,6 @@
 {
-  "version": "1.41.0",
-  "ontology_release": "0.135.0",
+  "version": "1.42.0",
+  "ontology_release": "0.136.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6715,6 +6715,18 @@
       "context": "Cenários fictícios, sem dados pessoais e sem realizar a ação no mundo físico.",
       "window": "Uma execução voluntária em 12 tentativas de duas condições programadas.",
       "limitation": "Só se registra o julgamento final. Leitura, memória do estado inicial e interpretação do aviso contribuem para o resultado, sem observação de ação real."
+    },
+    "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado": {
+      "method": "Experimento descritivo HIRS com escolha discreta.",
+      "context": "Cenário fictício. Sem material de instrumentos e sem dados identificáveis.",
+      "window": "Uma execução voluntária de 12 tentativas nas condições programadas.",
+      "limitation": "Leitura de tabelas, interpretação de maioria e repetição podem afetar a escolha. O resultado descreve o cenário e não estima raciocínio probabilístico individual."
+    },
+    "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos": {
+      "method": "Experimento descritivo HIRS com escolha discreta.",
+      "context": "Cenário fictício. Sem material de instrumentos e sem dados identificáveis.",
+      "window": "Uma execução voluntária de 12 tentativas nas condições programadas.",
+      "limitation": "Os avisos só informam dias e horários fictícios. Um conflito textual não identifica qual fonte é verdadeira nem mede letramento."
     }
   }
 }

@@ -1219,3 +1219,14 @@ sobre a mesma rota ou sobre outra rota. Cada protocolo registra
 condição, respostas, omissões, confiança facultativa e interrupções.
 As marcas temporais são do navegador. Familiaridade, leitura e
 memória podem influenciar as respostas.
+
+#### Maiorias condicionais e conflito de avisos
+
+Um experimento mantém a tabela e alterna a pergunta sobre as peças
+redondas ou sobre as peças marcadas. A chave usa apenas o total
+pertinente à pergunta, e empate fica sem maioria. Outro experimento
+cruza dias e horários iguais ou diferentes em dois avisos fictícios.
+O conflito exige que ambos os avisos descrevam o mesmo dia e deem
+horários diferentes. Os resultados preservam condição, resposta,
+omissão, confiança facultativa e marcas do software. A atividade não
+atribui nível de proficiência.

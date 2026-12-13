@@ -1458,6 +1458,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-competencias-adultas-piaac-c2.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-experimentos-de-medidas-e-avisos-piaac.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-experimentos-condicao-e-conflito-piaac.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

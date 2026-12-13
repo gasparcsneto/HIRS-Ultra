@@ -1,5 +1,5 @@
 {
-  "version": "1.51.0",
+  "version": "1.52.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18205,6 +18205,66 @@
           "steps": [],
           "experiment": "julgar_rota_apos_aviso",
           "reason": "Os cenários são originais. A atualização só altera o estado da rota que ela nomeia. A fonte PIAAC situa a regulação após mudanças."
+        }
+      }
+    },
+    {
+      "id": "comparar_frequencia_por_condicao",
+      "title": "Comparar maiorias quando muda o conjunto de referência",
+      "scope": "piaac-c2-numeracia",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe uma tabela de peças. Responda sobre o conjunto mencionado na pergunta. Empate conta como ausência de maioria.",
+      "protocol": {
+        "purpose": "Descrever escolhas diante do mesmo cruzamento de contagens com duas referências condicionais.",
+        "completion": "Guardar condições, respostas, omissões, confiança facultativa, interrupções e marcas do navegador em 12 tentativas.",
+        "limitation": "Leitura de tabelas, interpretação de maioria e repetição podem afetar a escolha. O resultado descreve o cenário e não estima raciocínio probabilístico individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas da tarefa original sobre maiorias. Posso pausar ou encerrar.",
+        "atlas_node": "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_frequencia_por_condicao",
+          "reason": "Os quadros são originais e pareados. Para cada pergunta, o servidor compara as duas categorias dentro do conjunto citado."
+        }
+      }
+    },
+    {
+      "id": "detectar_conflito_entre_avisos",
+      "title": "Verificar conflito de horário entre dois avisos",
+      "scope": "piaac-c2-leitura",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia dois avisos fictícios sobre a abertura do mesmo espaço. Compare o dia e o horário de cada aviso. Informe se são incompatíveis sobre o mesmo dia.",
+      "protocol": {
+        "purpose": "Observar se o julgamento distingue horários diferentes para o mesmo dia de horários relativos a dias diferentes.",
+        "completion": "Guardar condições, respostas, omissões, confiança facultativa, interrupções e marcas do navegador em 12 tentativas.",
+        "limitation": "Os avisos só informam dias e horários fictícios. Um conflito textual não identifica qual fonte é verdadeira nem mede letramento.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas desta tarefa original de comparação de avisos. Posso pausar ou encerrar.",
+        "atlas_node": "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "detectar_conflito_entre_avisos",
+          "reason": "Os avisos são originais. Horários diferentes entram em conflito apenas quando o dia é o mesmo."
         }
       }
     }

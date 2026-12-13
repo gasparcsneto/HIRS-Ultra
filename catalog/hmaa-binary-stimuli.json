@@ -5842,5 +5842,393 @@
         }
       }
     ]
+  },
+  "comparar_frequencia_por_condicao": {
+    "labels": [
+      "Condicionamento pela forma",
+      "Condicionamento pela marca"
+    ],
+    "indicator": "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado",
+    "legend": "Comparação original de maiorias condicionais",
+    "prompt": "Há uma maioria no conjunto perguntado?",
+    "yes": "Sim, há maioria",
+    "no": "Não há maioria",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            3,
+            7
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            3,
+            7
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "detectar_conflito_entre_avisos": {
+    "labels": [
+      "Avisos sobre o mesmo dia",
+      "Avisos sobre dias diferentes"
+    ],
+    "indicator": "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos",
+    "legend": "Comparação original de dois avisos",
+    "prompt": "Os dois avisos entram em conflito sobre o horário de abertura do mesmo dia?",
+    "yes": "Os avisos entram em conflito",
+    "no": "Os avisos não entram em conflito",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 9
+          },
+          "second": {
+            "day": 0,
+            "hour": 9
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 11
+          },
+          "second": {
+            "day": 1,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 14
+          },
+          "second": {
+            "day": 1,
+            "hour": 15
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 10
+          },
+          "second": {
+            "day": 0,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 12
+          },
+          "second": {
+            "day": 1,
+            "hour": 12
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 16
+          },
+          "second": {
+            "day": 0,
+            "hour": 15
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 9
+          },
+          "second": {
+            "day": 1,
+            "hour": 9
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 11
+          },
+          "second": {
+            "day": 0,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 14
+          },
+          "second": {
+            "day": 0,
+            "hour": 14
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 10
+          },
+          "second": {
+            "day": 1,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 12
+          },
+          "second": {
+            "day": 1,
+            "hour": 13
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 16
+          },
+          "second": {
+            "day": 0,
+            "hour": 15
+          }
+        }
+      }
+    ]
   }
 }

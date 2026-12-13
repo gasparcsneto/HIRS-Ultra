@@ -557,3 +557,13 @@ chaves verificadas no servidor e referências conceituais separadas.
 O julgamento de rota não registra uma decisão anterior nem uma mudança
 de ação real. Nenhuma conclusão sobre proficiência ou traço deriva das
 respostas isoladas. [Quadro conceitual da OCDE](https://doi.org/10.1787/4bc2342d-en)
+
+### Atlas 0.136.0. Condição da contagem e escopo da afirmação
+
+Dois indicadores experimentais distinguem a condição que define a
+maioria e o dia que torna comparáveis os avisos. Os materiais são
+originais. O servidor verifica as chaves usando as contagens e os
+campos de cada aviso. A mesma tabela pode sustentar respostas
+diferentes quando a pergunta muda. Uma incompatibilidade textual
+tampouco decide qual fonte está correta. As relações do Atlas
+continuam candidatas e circunscritas às operações descritas.

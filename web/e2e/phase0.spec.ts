@@ -2922,13 +2922,25 @@ for (const experimental of [
   {
     scope: 'piaac-c2-numeracia', kind: 'comparar_medidas_de_regua',
     title: 'Comparar o comprimento de uma régua', legend: 'Comparação original de medidas',
-    choice: 'Cabe no espaço', preview: null, presented: 'Régua 129 cm · espaço 200 cm',
+    choice: 'Cabe no espaço', expected: true, preview: null, presented: 'Régua 129 cm · espaço 200 cm',
   },
   {
     scope: 'piaac-c2-metacognicao', kind: 'julgar_rota_apos_aviso',
     title: 'Julgar se a rota do plano', legend: 'Julgamento original após aviso de rota',
-    choice: 'A rota do plano está aberta', preview: 'Plano pela rota A · inicialmente aberta',
+    choice: 'A rota do plano está aberta', expected: true, preview: 'Plano pela rota A · inicialmente aberta',
     presented: 'Aviso · rota B fechada',
+  },
+  {
+    scope: 'piaac-c2-numeracia', kind: 'comparar_frequencia_por_condicao',
+    title: 'Comparar maiorias quando muda', legend: 'Comparação original de maiorias condicionais',
+    choice: 'Sim, há maioria', expected: true, preview: null,
+    presented: 'Entre os círculos, a maioria das peças tem marca?',
+  },
+  {
+    scope: 'piaac-c2-leitura', kind: 'detectar_conflito_entre_avisos',
+    title: 'Verificar conflito de horário', legend: 'Comparação original de dois avisos',
+    choice: 'Os avisos não entram em conflito', expected: false, preview: null,
+    presented: 'Os dois avisos entram em conflito sobre o horário de abertura do mesmo dia?',
   },
 ]) {
   test(`coleta uma tentativa do protocolo original ${experimental.kind} em 320 px`, async ({ page, request, baseURL }) => {
@@ -2957,6 +2969,13 @@ for (const experimental of [
       await expect(answer).toHaveCount(0)
     }
     await expect(task.getByText(experimental.presented, { exact: true })).toBeVisible()
+    if (experimental.kind === 'comparar_frequencia_por_condicao') {
+      await expect(task.getByRole('table', { name: 'Contagem de peças' })).toBeVisible()
+    }
+    if (experimental.kind === 'detectar_conflito_entre_avisos') {
+      await expect(task.getByText('Abertura na segunda-feira às 9h.', { exact: true })).toHaveCount(2)
+    }
+    expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(320)
     await answer.click()
     await task.getByRole('button', { name: 'Prefiro pular' }).click()
     const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
@@ -2965,7 +2984,7 @@ for (const experimental of [
     const block = (await saved).postDataJSON().observation.block
     expect(block.kind).toBe(experimental.kind)
     expect(block.trials).toHaveLength(1)
-    expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+    expect(block.trials[0]).toMatchObject({ signal_present: experimental.expected, response: experimental.expected, confidence: null })
     if (experimental.preview) expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(2100)
     await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
     await page.reload()

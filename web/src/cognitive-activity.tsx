@@ -60,6 +60,8 @@ type ProspectiveWindow = { end: 'completa' | 'pulada' | 'interrompida'; ended_ms
 type ProspectiveCounts = { complete_marked: number; complete_unmarked: number; partial_marked: number
   skipped: number; interrupted: number; full_classification_omissions: number }
 type DirectionalCue = { right: boolean; symbolic: boolean }
+type Notice = { day: number; hour: number }
+type NoticeComparison = { first: Notice; second: Notice }
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
@@ -67,7 +69,8 @@ type BinaryDesign = {
     audio_frequencies?: number[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
-    length_case?: LengthCase; directional_cue?: DirectionalCue }[]
+    length_case?: LengthCase; directional_cue?: DirectionalCue; conditional_counts?: number[][]
+    notice_comparison?: NoticeComparison }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -308,6 +311,26 @@ function CardTable({ problem }: { problem: ProportionCase }) {
     <tbody>{[problem.reference, ...problem.options].map((row, index) =>
       <tr key={labels[index]}><th scope="row">{labels[index]}</th><td>{row.marked}</td><td>{row.total}</td></tr>)}</tbody>
   </table>
+}
+
+function ConditionalFrequencyTable({ counts }: { counts: number[][] }) {
+  const forms = ['Círculos', 'Quadrados']
+  return <table>
+    <caption>Contagem de peças</caption>
+    <thead><tr><th scope="col">Forma</th><th scope="col">Com marca</th><th scope="col">Sem marca</th></tr></thead>
+    <tbody>{counts.map((row, index) => <tr key={forms[index]}>
+      <th scope="row">{forms[index]}</th><td>{row[0]}</td><td>{row[1]}</td>
+    </tr>)}</tbody>
+  </table>
+}
+
+function NoticePair({ notices }: { notices: NoticeComparison }) {
+  const labels = ['segunda-feira', 'terça-feira']
+  const statement = ({ day, hour }: Notice) => `Abertura na ${labels[day]} às ${hour}h.`
+  return <dl>
+    <dt>Aviso A</dt><dd>{statement(notices.first)}</dd>
+    <dt>Aviso B</dt><dd>{statement(notices.second)}</dd>
+  </dl>
 }
 
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
@@ -762,6 +785,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   const total = observation.block.trials.length
   const fixed = design?.trials[total]
+  const frequencyPrompt = fixed?.condition === 0 ? 'Entre os círculos, a maioria das peças tem marca?'
+    : 'Entre as peças com marca, a maioria é de círculos?'
   const length = fixed?.length_case
   const information = fixed?.information_case
   const card = fixed?.prospective_case
@@ -835,7 +860,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           {kind === 'detectar_alvo_em_duas_series' && <p>{design.labels[fixed.condition]}</p>}
-          <p>{design.prompt}</p>
+          <p>{fixed.conditional_counts ? frequencyPrompt : design.prompt}</p>
+          {fixed.conditional_counts && <ConditionalFrequencyTable counts={fixed.conditional_counts} />}
+          {fixed.notice_comparison && <NoticePair notices={fixed.notice_comparison} />}
           {card ? screen.ready && <div role="img"
             aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}
             style={{ border: '3px ' + (card.stroke === 'continua' ? 'solid' : 'dashed'),

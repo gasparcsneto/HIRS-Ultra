@@ -3064,6 +3064,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("rdoc20-memoria-trabalho", "conferir_ordem_de_formas"),
         ("piaac-c2-numeracia", "comparar_medidas_de_regua"),
         ("piaac-c2-metacognicao", "julgar_rota_apos_aviso"),
+        ("piaac-c2-numeracia", "comparar_frequencia_por_condicao"),
+        ("piaac-c2-leitura", "detectar_conflito_entre_avisos"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3245,6 +3247,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "conferir_ordem_de_formas"
                 | "comparar_medidas_de_regua"
                 | "julgar_rota_apos_aviso"
+                | "comparar_frequencia_por_condicao"
+                | "detectar_conflito_entre_avisos"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3384,7 +3388,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 1500
             );
         }
-        if matches!(kind, "comparar_medidas_de_regua" | "julgar_rota_apos_aviso") {
+        if matches!(
+            kind,
+            "comparar_medidas_de_regua"
+                | "julgar_rota_apos_aviso"
+                | "comparar_frequencia_por_condicao"
+                | "detectar_conflito_entre_avisos"
+        ) {
             assert_eq!(summary["trials"], 12);
             assert_eq!(summary["exact"], 11);
             assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);

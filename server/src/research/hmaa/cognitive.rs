@@ -57,6 +57,8 @@ struct BinaryStimulus {
     outcome_shape: Option<OutcomeShape>,
     length_fit: Option<LengthFit>,
     route_update: Option<RouteUpdate>,
+    conditional_counts: Option<[[u8; 2]; 2]>,
+    notice_comparison: Option<NoticeComparison>,
 }
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
@@ -94,6 +96,18 @@ impl LengthMeasure {
 struct LengthFit {
     ruler: LengthMeasure,
     space: LengthMeasure,
+}
+
+#[derive(Deserialize)]
+struct Notice {
+    day: u8,
+    hour: u8,
+}
+
+#[derive(Deserialize)]
+struct NoticeComparison {
+    first: Notice,
+    second: Notice,
 }
 
 #[derive(Deserialize)]
@@ -436,6 +450,37 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::CompararFrequenciaPorCondicao {
+            let counts = self.conditional_counts?;
+            let [[marked_round, plain_round], [marked_square, _]] = counts;
+            let other = match self.condition {
+                0 => plain_round,
+                1 => marked_square,
+                _ => return None,
+            };
+            let answer = marked_round > other;
+            return (counts
+                .iter()
+                .flatten()
+                .all(|count| (1..=12).contains(count))
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::DetectarConflitoEntreAvisos {
+            let notices = self.notice_comparison.as_ref()?;
+            let same_day = notices.first.day == notices.second.day;
+            let answer = same_day && notices.first.hour != notices.second.hour;
+            return ([&notices.first, &notices.second]
+                .iter()
+                .all(|notice| notice.day <= 1 && (8..=18).contains(&notice.hour))
+                && self.condition == usize::from(!same_day)
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
         if kind == Kind::CompararMedidasDeRegua {
             let fit = self.length_fit.as_ref()?;
             let ruler = fit.ruler.centimetres();
@@ -772,6 +817,8 @@ pub enum Kind {
     ConferirOrdemDeFormas,
     CompararMedidasDeRegua,
     JulgarRotaAposAviso,
+    CompararFrequenciaPorCondicao,
+    DetectarConflitoEntreAvisos,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -1079,6 +1126,8 @@ pub enum Block {
     ConferirOrdemDeFormas { trials: Vec<Detection> },
     CompararMedidasDeRegua { trials: Vec<Detection> },
     JulgarRotaAposAviso { trials: Vec<Detection> },
+    CompararFrequenciaPorCondicao { trials: Vec<Detection> },
+    DetectarConflitoEntreAvisos { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1377,6 +1426,12 @@ impl Block {
             Self::ConferirOrdemDeFormas { trials } => (trials, Kind::ConferirOrdemDeFormas),
             Self::CompararMedidasDeRegua { trials } => (trials, Kind::CompararMedidasDeRegua),
             Self::JulgarRotaAposAviso { trials } => (trials, Kind::JulgarRotaAposAviso),
+            Self::CompararFrequenciaPorCondicao { trials } => {
+                (trials, Kind::CompararFrequenciaPorCondicao)
+            }
+            Self::DetectarConflitoEntreAvisos { trials } => {
+                (trials, Kind::DetectarConflitoEntreAvisos)
+            }
 
             _ => return None,
         };
@@ -1807,7 +1862,9 @@ impl Submission {
             | Block::PreverSimbolosEmTresTrechos { .. }
             | Block::ConferirOrdemDeFormas { .. }
             | Block::CompararMedidasDeRegua { .. }
-            | Block::JulgarRotaAposAviso { .. } => {
+            | Block::JulgarRotaAposAviso { .. }
+            | Block::CompararFrequenciaPorCondicao { .. }
+            | Block::DetectarConflitoEntreAvisos { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

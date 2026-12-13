@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 424)
+        self.assertEqual(len({row["id"] for row in protocols}), 426)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 130, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 132, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -921,7 +921,8 @@ class CatalogTest(unittest.TestCase):
                                     "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
                                     "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
                                     "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
-                                    "comparar_medidas_de_regua", "julgar_rota_apos_aviso"})
+                                    "comparar_medidas_de_regua", "julgar_rota_apos_aviso",
+                                    "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1079,6 +1080,35 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "comparar_frequencia_por_condicao":
+                groups = Counter()
+                tables = {}
+                for index, row in enumerate(trials, 1):
+                    matrix = row["conditional_counts"]
+                    self.assertEqual([len(group) for group in matrix], [2, 2])
+                    self.assertTrue(all(1 <= value <= 12 for group in matrix for value in group))
+                    scope = row["condition"]
+                    a, b = matrix[0]
+                    c, _ = matrix[1]
+                    selected = b if scope == 0 else c
+                    self.assertEqual(row["expected"], 2 * a > a + selected)
+                    groups[scope, row["expected"]] += 1
+                    tables.setdefault(tuple(map(tuple, matrix)), {})[scope] = index
+                self.assertEqual(groups, {(i, yes): 3 for i in (0, 1) for yes in (False, True)})
+                self.assertEqual(len(tables), 6)
+                self.assertTrue(all(len(order) == 2 and abs(order[0] - order[1]) >= 3
+                                    for order in tables.values()))
+            elif name == "detectar_conflito_entre_avisos":
+                contrast = Counter()
+                for row in trials:
+                    case = row["notice_comparison"]
+                    first, second = case["first"], case["second"]
+                    same_day = first["day"] == second["day"]
+                    same_hour = first["hour"] == second["hour"]
+                    self.assertEqual(row["condition"], int(not same_day))
+                    self.assertEqual(row["expected"], same_day and not same_hour)
+                    contrast[same_day, same_hour] += 1
+                self.assertEqual(contrast, {(a, b): 3 for a in (False, True) for b in (False, True)})
             elif name == "comparar_medidas_de_regua":
                 matched = {}
                 position_sums = Counter()
