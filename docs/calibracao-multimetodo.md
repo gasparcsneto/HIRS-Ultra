@@ -349,3 +349,39 @@ avaliação de uma possível transferência individual.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-bernstein --output /tmp/hirs-limite-bernstein.json
 ```
+
+### Variância heterogênea no alvo da transferência
+
+O ensaio usa duas sementes de desenvolvimento e quatro de validação.
+Em cada braço, a calibração, a ponte, a auditoria independente e a
+avaliação têm fluxos de sorteio separados. Os braços pareados conservam
+o alvo, os erros gaussianos de base e os dados da ponte. Variam somente
+a distribuição do erro no alvo. A correlação de referência é 0,60,
+dentro do limite assumido de 0,65.
+
+O contraste usa erros normais, mistura Student com cinco graus de
+liberdade padronizada para manter a variância e erros normais
+condicionais com desvio-padrão 1,80 vezes maior nas regiões extremas.
+No caso condicional, o desvio-padrão na região central é multiplicado
+por aproximadamente 0,809 para conservar a variância marginal. O
+comparador oracular usa o fator gerador da variância e serve para
+diagnosticar a diferença de cobertura. O fator é desconhecido em uma
+avaliação individual.
+
+Na validação, com 2.043 alvos retidos por braço e 133 e 141 alvos
+retidos nas duas caudas, a variância nominal no cenário heterogêneo
+produziu cobertura marginal de 93,2% a 95,2%. A cobertura nas caudas
+ficou entre 69,5% e 81,2%. A variância oracular elevou a cobertura
+das caudas para 91,5% a 97,0%. A largura média dos intervalos nas
+caudas passou de 0,819–1,036 para 1,382–1,586 na escala simulada.
+O erro do ponto central e a retenção foram iguais entre esses dois
+braços pareados. Com erros Student e variância nominal, a menor
+cobertura de cauda foi 90,8% nesses cenários. A auditoria da referência
+tem outro alvo estatístico e pode aprovar mesmo sob heterogeneidade
+de erro na população alvo. A transferência individual continua
+condicionada a uma calibração aplicável ao alvo e à abstenção diante
+de incerteza incompatível com a finalidade.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-target-variance --output /tmp/hirs-variancia-alvo.json
+```

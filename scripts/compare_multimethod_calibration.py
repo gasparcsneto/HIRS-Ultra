@@ -539,6 +539,76 @@ def reference_dependence_study(*, include_covariance_bounds=False, include_polyn
     return report
 
 
+
+def target_distribution_study():
+    """Paired target-only variance shifts with untouched bridge and audit samples."""
+    seeds_by_phase = {"development": (25013, 25031), "validation": (26003, 26017, 26029, 26041)}
+    correlation = .60
+    bound = .65
+    degrees_of_freedom = 5
+    tail_scale = 1.80
+    probability_tail = 2 * norm.sf(TAIL)
+    center_variance = (1 - probability_tail * tail_scale**2) / (1 - probability_tail)
+    assert 0 < center_variance < 1
+    np.testing.assert_allclose(
+        probability_tail * tail_scale**2 + (1 - probability_tail) * center_variance, 1,
+    )
+    covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
+    reference_variance = SCALE_REFERENCE_SD**2
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    sizes = (64, 128)
+    spreads = (.6, 1.)
+    verify_reference_covariance_envelope(polynomial=True)
+    results = []
+    for phase, seeds in seeds_by_phase.items():
+        (anchor, operator, variance, paired, method_noise, independent_noise,
+         truth, gaussian, audit_truth, audit_noise) = [
+            np.concatenate(column) for column in zip(*scale_draws(seeds))]
+        mixtures = [
+            np.random.default_rng(np.random.SeedSequence(seed).spawn(5)[4])
+            .chisquare(degrees_of_freedom, size=REPLICATES)
+            for seed in seeds
+        ]
+        noise_scales = (
+            ("normal", np.ones_like(truth)),
+            ("student_t_standardized", np.sqrt((degrees_of_freedom - 2) / np.concatenate(mixtures))),
+            ("higher_variance_in_latent_tails", np.where(np.abs(truth) > TAIL, tail_scale, np.sqrt(center_variance))),
+        )
+        audit_passes = anchor_equivalence(audit_truth, audit_truth + audit_noise)
+        covariance_per_correlation = (SCALE_REFERENCE_SD / METHOD_SD[0]) * (operator @ covariance[:, 0])
+        shared = correlation * SCALE_REFERENCE_SD / METHOD_SD[0]
+        targets = truth[:, None] * LOADS + INTERCEPTS - anchor
+        for spread in spreads:
+            bridge = spread * paired
+            projected = np.sum(
+                operator[:, None, :] * (bridge[..., None] * LOADS + INTERCEPTS + method_noise - anchor[:, None, :]),
+                axis=-1,
+            )
+            reference = bridge + shared * method_noise[..., 0] + np.sqrt(1 - correlation**2) * independent_noise
+            for n in sizes:
+                for distribution, scale in noise_scales:
+                    observed = np.sum(operator * (targets + scale[:, None] * gaussian), axis=-1)
+                    for model, target_variance in (
+                        ("nominal_variance", variance),
+                        ("oracle_target_variance", variance * scale**2),
+                    ):
+                        midpoint, radius, estimable = reference_covariance_envelope(
+                            reference[:, :n], projected[:, :n], observed, target_variance, reference_variance,
+                            bound * covariance_per_correlation, critical, polynomial=True,
+                        )
+                        results.append(dict(
+                            phase=phase, bridge_spread=spread, pairs=n, target_noise=distribution, model=model,
+                            marginal_audit_passes=int(audit_passes.sum()),
+                            interval_statistics=statistics(truth, midpoint, radius, audit_passes, estimable),
+                        ))
+    return dict(
+        nominal=NOMINAL, tail=TAIL, calibration_n=CALIBRATION_N, replicates_per_seed=REPLICATES,
+        seeds=seeds_by_phase, paired_sizes=sizes, bridge_spreads=spreads,
+        true_reference_error_rho=correlation, assumed_abs_rho_max=bound,
+        student_t_degrees_of_freedom=degrees_of_freedom,
+        extreme_noise_scale=tail_scale, central_noise_scale=np.sqrt(center_variance), results=results,
+    )
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -548,11 +618,14 @@ def main():
     study_group.add_argument("--reference-dependence", action="store_true", help="simula o erro da referência dependente do método")
     study_group.add_argument("--reference-bounds", action="store_true", help="compara envelopes para dependência desconhecida")
     study_group.add_argument("--reference-bernstein", action="store_true", help="valida um limite polinomial para a dependência")
+    study_group.add_argument("--reference-target-variance", action="store_true", help="testa distribuição de erros e variância no alvo sintético")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
         results = reference_dependence_study(include_covariance_bounds=args.reference_bounds,
                                              include_polynomial_envelope=args.reference_bernstein)
+    elif args.reference_target_variance:
+        results = target_distribution_study()
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:
