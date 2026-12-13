@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -143,7 +143,8 @@
     "tci-r-ptbr-2010": {
       "query": "\"Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised\"",
       "doi": [
-        "10.1016/j.jad.2009.11.007"
+        "10.1016/j.jad.2009.11.007",
+        "10.7717/peerj.1481"
       ]
     },
     "imi-teq-ptbr-2024": {

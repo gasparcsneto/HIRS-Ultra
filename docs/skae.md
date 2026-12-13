@@ -215,3 +215,12 @@ TPAE acompanha as duas adaptações em curadoria. O pacote IPIP e
 as formas bloqueadas continuam sujeitos aos mesmos critérios
 de aplicação.
 [TCI-R brasileiro](https://doi.org/10.1016/j.jad.2009.11.007) · [IMI-Teq Br](https://doi.org/10.5753/jbcs.2024.4305)
+
+O protocolo bibliográfico do TCI-R brasileiro agora inclui o estudo
+espanhol que apresenta separadamente a forma revisada completa e
+a forma abreviada TCI-140. A Tabela 1 identifica as facetas usadas
+na curadoria do Atlas. A consistência insuficiente relatada em parte
+das facetas motiva revisão por edição e nível de análise. A aplicação
+brasileira permanece bloqueada enquanto direitos, precisão individual,
+modalidade digital e enquadramento profissional aguardam confirmação.
+[TCI-R e TCI-140](https://doi.org/10.7717/peerj.1481) · [Estudo brasileiro](https://doi.org/10.1016/j.jad.2009.11.007)

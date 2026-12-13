@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "reviewed_on": "2026-12-06",
   "dossiers": [
     {
@@ -1473,7 +1473,7 @@
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Os coeficientes alfa foram superiores a 0,70 nas dimensões relatadas. Revisar incerteza, facetas e precisão para o uso individual pretendido.",
+          "detail": "O estudo brasileiro informa alfa superior a 0,70 nas dimensões relatadas. No estudo espanhol, algumas facetas tiveram alfa insuficiente e o TCI-140 abreviado teve resultados próprios. A precisão individual permanece em revisão por edição e nível de análise.",
           "source": "https://doi.org/10.1016/j.jad.2009.11.007"
         },
         "population_norms": {
@@ -1507,6 +1507,11 @@
           "title": "Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19942293/",
           "doi": "10.1016/j.jad.2009.11.007"
+        },
+        {
+          "title": "The revised Temperament and Character Inventory: normative data by sex and age from a Spanish normal randomized sample",
+          "url": "https://doi.org/10.7717/peerj.1481",
+          "doi": "10.7717/peerj.1481"
         }
       ]
     },
