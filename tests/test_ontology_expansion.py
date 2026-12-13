@@ -2870,6 +2870,27 @@ class OntologyExpansionTest(unittest.TestCase):
             for indicator in links[target].keys() - old_links[target].keys():
                 self.assertEqual(links[target][indicator], old_links[target][primary])
 
+    def test_cognitive_report_fields_replay_without_displacing_existing_outputs(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-cognitive-observed-output-fields-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-campos-cognitivos-observaveis.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, _, links = current_graph(release)
+        added = {row["id"] for row in batch["nodes"]}
+        self.assertEqual(len(added), 12)
+        self.assertEqual(set(after) - set(before), added)
+        self.assertEqual({key: after[key] for key in before}, before)
+        for edge in batch["relations"]:
+            target, source = edge["to"]["id"], edge["from"]["id"]
+            self.assertTrue(old_links[target])
+            self.assertNotIn(source, old_links[target])
+            self.assertEqual({key: links[target][key] for key in old_links[target]}, old_links[target])
+            self.assertEqual(links[target][source], set(before[target]["source_ids"]))
+
     def test_experience_and_learning_observables_add_distinct_first_links(self):
         self.assert_new_direct_observations(
             "ontology-experience-and-learning-observables-batch.json",

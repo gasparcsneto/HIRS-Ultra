@@ -1,5 +1,5 @@
 {
-  "version": "1.96.0",
+  "version": "1.97.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -1236,6 +1236,16 @@
             "indicator": "hirs166-resposta-afirmativa-sem-sinal",
             "revision": 1,
             "field": "summary.detection.false_alarms"
+          },
+          {
+            "indicator": "hirs182-resposta-afirmativa-com-sinal",
+            "revision": 1,
+            "field": "summary.detection.hits"
+          },
+          {
+            "indicator": "hirs182-resposta-negativa-sem-sinal",
+            "revision": 1,
+            "field": "summary.detection.correct_rejections"
           }
         ]
       }
@@ -5106,7 +5116,24 @@
           "reason": "Registro descritivo das condições e respostas previstas.",
           "steps": [],
           "experiment": "confianca_logica"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs182-confianca-com-resposta",
+            "revision": 1,
+            "field": "summary.confidence_accuracy.stated"
+          },
+          {
+            "indicator": "hirs182-resposta-sem-probabilidade",
+            "revision": 1,
+            "field": "summary.confidence_accuracy.missing_among_answers"
+          },
+          {
+            "indicator": "hirs182-erro-quadratico-probabilistico",
+            "revision": 1,
+            "field": "summary.confidence_accuracy.brier"
+          }
+        ]
       }
     },
     {
@@ -10316,6 +10343,16 @@
             "indicator": "hirs167-prospectiva-marca-em-janela-parcial",
             "revision": 1,
             "field": "summary.conditions[].prospective.partial_marked"
+          },
+          {
+            "indicator": "hirs182-classificacao-ausente-em-janela-completa",
+            "revision": 1,
+            "field": "summary.conditions[].prospective.full_classification_omissions"
+          },
+          {
+            "indicator": "hirs182-janelas-puladas-por-opcao-do-participante",
+            "revision": 1,
+            "field": "summary.conditions[].prospective.skipped"
           }
         ]
       }
@@ -10353,6 +10390,11 @@
             "indicator": "hirs167-segmentos-indeterminacao-explicita",
             "revision": 1,
             "field": "summary.conditions[].length_dispositions.indeterminate"
+          },
+          {
+            "indicator": "hirs182-recusa-explicita-na-comparacao",
+            "revision": 1,
+            "field": "summary.conditions[].length_dispositions.refused"
           }
         ]
       }
@@ -10384,7 +10426,19 @@
           "reason": "Sequências de grade autorais sem reprodução de teste. Indicador chs-manipulacao-ordem, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
           "steps": [],
           "experiment": "reordenacao_espacial"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs182-posicao-alvo-retida-em-ordem-divergente",
+            "revision": 1,
+            "field": "summary.spatial_order[].positions.misplaced"
+          },
+          {
+            "indicator": "hirs182-posicao-selecionada-fora-de-conjunto",
+            "revision": 1,
+            "field": "summary.spatial_order[].positions.intrusions"
+          }
+        ]
       }
     },
     {
@@ -23389,7 +23443,19 @@
           "reason": "Tarefa original com um estímulo esperado, uma resposta e espera programada variável.",
           "steps": [],
           "experiment": "sinal_visual_unico"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs182-acionamento-precoce-em-relacao-ao-sinal",
+            "revision": 1,
+            "field": "summary.early"
+          },
+          {
+            "indicator": "hirs182-quadros-acima-de-limiar-de-software",
+            "revision": 1,
+            "field": "summary.long_frames"
+          }
+        ]
       }
     },
     {

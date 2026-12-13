@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.181.0",
+  "ontology_release": "0.182.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4230,6 +4230,18 @@
     "hirs181-prioridade-entre-duas-acoes-simultaneas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs181-requisito-de-conhecimento-e-preparacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs181-requisito-fisico-e-apoio-no-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs181-retencao-relatada-com-duas-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs181-retencao-relatada-com-duas-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-acionamento-precoce-em-relacao-ao-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-classificacao-ausente-em-janela-completa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-confianca-com-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-erro-quadratico-probabilistico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-janelas-puladas-por-opcao-do-participante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-posicao-alvo-retida-em-ordem-divergente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-posicao-selecionada-fora-de-conjunto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-quadros-acima-de-limiar-de-software": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-recusa-explicita-na-comparacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-resposta-afirmativa-com-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-resposta-negativa-sem-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs182-resposta-sem-probabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.181.0",
+  "release": "0.182.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -52191,6 +52191,162 @@
         "schraw-moshman-teorias-metacognitivas-1995"
       ],
       "operationalization": "Em uma situação de estudo fictícia, nomear uma estratégia e descrever o que ela faria e em qual condição poderia falhar."
+    },
+    {
+      "id": "hirs182-confianca-com-resposta",
+      "kind": "indicador",
+      "label": "Respostas lógicas com confiança probabilística declarada",
+      "definition": "Quantidade de escolhas lógicas com uma probabilidade de acerto registrada antes do retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Consultar summary.confidence_accuracy.stated para saber quantas respostas participaram do cálculo do erro probabilístico."
+    },
+    {
+      "id": "hirs182-resposta-sem-probabilidade",
+      "kind": "indicador",
+      "label": "Respostas lógicas sem probabilidade de acerto declarada",
+      "definition": "Quantidade de escolhas emitidas nas quais a pessoa não registrou probabilidade de acerto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Consultar summary.confidence_accuracy.missing_among_answers e distinguir escolha sem confiança de tentativa sem escolha."
+    },
+    {
+      "id": "hirs182-erro-quadratico-probabilistico",
+      "kind": "indicador",
+      "label": "Média do erro quadrático da probabilidade de acerto",
+      "definition": "Média dos quadrados das diferenças entre as probabilidades de acerto declaradas e os resultados binários das respostas correspondentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fleming-lau-2014"
+      ],
+      "operationalization": "Consultar summary.confidence_accuracy.brier somente quando houver resposta com probabilidade. A chave define acerto como um e erro como zero."
+    },
+    {
+      "id": "hirs182-resposta-afirmativa-com-sinal",
+      "kind": "indicador",
+      "label": "Respostas afirmativas quando a forma-alvo foi apresentada",
+      "definition": "Quantidade de tentativas com triângulo em que a pessoa respondeu que ele estava presente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Consultar summary.detection.hits, usando apenas respostas afirmativas em apresentações do triângulo."
+    },
+    {
+      "id": "hirs182-resposta-negativa-sem-sinal",
+      "kind": "indicador",
+      "label": "Respostas negativas quando a forma-alvo estava ausente",
+      "definition": "Quantidade de tentativas sem triângulo em que a pessoa registrou explicitamente sua ausência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ],
+      "operationalization": "Consultar summary.detection.correct_rejections, preservando a diferença entre resposta de ausência e nenhuma resposta."
+    },
+    {
+      "id": "hirs182-acionamento-precoce-em-relacao-ao-sinal",
+      "kind": "indicador",
+      "label": "Acionamentos precoces em relação à apresentação de software",
+      "definition": "Contagem dos acionamentos anteriores à apresentação registrada ou abaixo de 100 ms após essa apresentação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Consultar summary.early, que reúne acionamentos anteriores ao sinal registrado e respostas com latência de software inferior a 100 ms."
+    },
+    {
+      "id": "hirs182-quadros-acima-de-limiar-de-software",
+      "kind": "indicador",
+      "label": "Quadros de apresentação acima de 50 ms no registro do navegador",
+      "definition": "Contagem das tentativas com quadro registrado em que a duração medida excedeu 50 ms.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Consultar summary.long_frames para registrar o limiar de qualidade do evento medido e o total de tentativas."
+    },
+    {
+      "id": "hirs182-posicao-alvo-retida-em-ordem-divergente",
+      "kind": "indicador",
+      "label": "Posição apresentada selecionada em ordem divergente da regra",
+      "definition": "Quantidade de posições selecionadas que pertencem ao conjunto apresentado, mas ocupam um índice diferente do esperado pela regra em vigor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Consultar summary.spatial_order[].positions.misplaced, separando as condições de ordem original e ordem invertida."
+    },
+    {
+      "id": "hirs182-posicao-selecionada-fora-de-conjunto",
+      "kind": "indicador",
+      "label": "Posição não apresentada selecionada na grade",
+      "definition": "Quantidade de posições registradas em uma resposta que estavam fora do conjunto apresentado naquela tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Consultar summary.spatial_order[].positions.intrusions, por condição de regra, mantendo omissões fora dessa contagem."
+    },
+    {
+      "id": "hirs182-recusa-explicita-na-comparacao",
+      "kind": "indicador",
+      "label": "Recusas explícitas em comparação de segmentos",
+      "definition": "Quantidade de oportunidades encerradas pela opção de recusar na tarefa de comprimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Consultar summary.conditions[].length_dispositions.refused em cada condição, preservando indeterminação, escolha geométrica e prazo esgotado."
+    },
+    {
+      "id": "hirs182-classificacao-ausente-em-janela-completa",
+      "kind": "indicador",
+      "label": "Classificação ausente em janela concluída",
+      "definition": "Quantidade de janelas completas em que não houve registro de classificação antes do término.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Consultar summary.conditions[].prospective.full_classification_omissions por condição, preservando separadamente a presença de marca."
+    },
+    {
+      "id": "hirs182-janelas-puladas-por-opcao-do-participante",
+      "kind": "indicador",
+      "label": "Janelas puladas na tarefa de classificação e ação",
+      "definition": "Quantidade de janelas encerradas pela opção de pular, mesmo que uma ação já estivesse registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Consultar summary.conditions[].prospective.skipped e manter o campo de marca parcial independente para janelas com ação anterior."
     }
   ],
   "relations": [
@@ -115843,6 +115999,174 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-confianca-com-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-resposta-sem-probabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-erro-quadratico-probabilistico",
+        "version": 1
+      },
+      "to": {
+        "id": "meta-ajuste-calibracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fleming-lau-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-resposta-afirmativa-com-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-resposta-negativa-sem-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "deteccao-discriminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hautus-deteccao-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-acionamento-precoce-em-relacao-ao-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-r1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-quadros-acima-de-limiar-de-software",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-r1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-posicao-alvo-retida-em-ordem-divergente",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-wm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-posicao-selecionada-fora-de-conjunto",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gwm-wm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-recusa-explicita-na-comparacao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-il",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-classificacao-ausente-em-janela-completa",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs182-janelas-puladas-por-opcao-do-participante",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
       ]
     }
   ],

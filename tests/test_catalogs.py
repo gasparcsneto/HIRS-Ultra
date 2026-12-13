@@ -211,6 +211,10 @@ class CatalogTest(unittest.TestCase):
              "field": "summary.detection.misses"},
             {"indicator": "hirs166-resposta-afirmativa-sem-sinal", "revision": 1,
              "field": "summary.detection.false_alarms"},
+            {"indicator": "hirs182-resposta-afirmativa-com-sinal", "revision": 1,
+             "field": "summary.detection.hits"},
+            {"indicator": "hirs182-resposta-negativa-sem-sinal", "revision": 1,
+             "field": "summary.detection.correct_rejections"},
         ])
 
     def test_experimental_field_catalog_preserves_primary_protocols_and_editions(self):
@@ -226,10 +230,23 @@ class CatalogTest(unittest.TestCase):
                                              {"summary.conditions[].information.insufficient_information"}),
             "classificacao_com_acao_adiada": ("hirs30-evento-execucao", {
                 "summary.conditions[].prospective", "summary.conditions[].prospective.partial_marked",
+                "summary.conditions[].prospective.full_classification_omissions",
+                "summary.conditions[].prospective.skipped",
             }),
             "comparacao_segmentos_em_contexto": ("hirs54-julgamento-de-igualdade-com-contexto-visual",
-                                                 {"summary.conditions[].length_dispositions.indeterminate"}),
+                                                 {"summary.conditions[].length_dispositions.indeterminate",
+                                                  "summary.conditions[].length_dispositions.refused"}),
             "responder_com_regra_variavel": ("hirs30-troca-execucao", {"summary.rule_switch"}),
+            "confianca_logica": ("hirs31-probabilidade-acerto", {
+                "summary.confidence_accuracy.stated", "summary.confidence_accuracy.missing_among_answers",
+                "summary.confidence_accuracy.brier",
+            }),
+            "acionar_ao_sinal_visual_unico": ("hirs162-sinal-unico-acionamento-e-tempo", {
+                "summary.early", "summary.long_frames",
+            }),
+            "reordenacao_espacial": ("chs-manipulacao-ordem", {
+                "summary.spatial_order[].positions.misplaced", "summary.spatial_order[].positions.intrusions",
+            }),
         }
         indicators = set()
         for activity_id, (primary, fields) in expected.items():
@@ -241,7 +258,7 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual({row["field"] for row in outputs}, fields)
             self.assertTrue(all(row["revision"] == 1 for row in outputs))
             indicators.update(row["indicator"] for row in outputs)
-        self.assertEqual(len(indicators), 9)
+        self.assertEqual(len(indicators), 19)
 
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")

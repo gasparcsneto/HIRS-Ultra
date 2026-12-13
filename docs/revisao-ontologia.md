@@ -1249,6 +1249,18 @@ para ilustrar dificuldades. DERS, CRT e A-DMC são referências conceituais,
 com a aplicação e a pontuação dos instrumentos fora dessas atividades.
 [Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-observacao-de-estrategias.tsv)
 
+### Atlas 0.182.0. Campos de relatórios cognitivos
+
+Doze indicadores têm proveniência nos relatórios já produzidos por seis
+protocolos originais. As operações descrevem janelas concluídas ou
+puladas, uma recusa explícita, tipos de resposta visual, erros de posição,
+as condições técnicas do quadro e da latência, e a disponibilidade e o
+erro quadrático das declarações de confiança. As janelas e os
+denominadores acompanham cada campo. Os campos adicionais são vínculos
+catalogados no Atlas. Um vínculo de evidência individual exige seu fluxo
+de consentimento, que permanece distinto da disponibilidade do campo.
+[Folha de curadoria e referências](../catalog/sources/hio-campos-cognitivos-observaveis.tsv)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

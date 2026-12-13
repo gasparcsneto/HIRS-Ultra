@@ -4102,6 +4102,20 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(confidence["missing_among_answers"], 1);
             assert_eq!(confidence["stated"], 6);
             assert!((confidence["brier"].as_f64().unwrap() - 0.09).abs() < 1e-12);
+            let (status, field) = local(
+                &router,
+                Method::GET,
+                "/api/personal/evidence/hirs182-erro-quadratico-probabilistico",
+                Value::Null,
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK);
+            assert_eq!(field["study"]["protocols"][0]["id"], "confianca_logica");
+            assert_eq!(
+                field["study"]["protocols"][0]["matched_outputs"][0]["field"],
+                "summary.confidence_accuracy.brier"
+            );
+            assert_eq!(field["atlas_evidence"]["observations"], json!([]));
         } else {
             assert!(summary.get("confidence_accuracy").is_none());
         }

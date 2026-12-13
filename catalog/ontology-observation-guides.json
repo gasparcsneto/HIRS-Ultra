@@ -1,6 +1,6 @@
 {
-  "version": "1.87.0",
-  "ontology_release": "0.181.0",
+  "version": "1.88.0",
+  "ontology_release": "0.182.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9793,6 +9793,78 @@
       "context": "Entrevista breve original com escolha voluntária de exemplo.",
       "window": "Antes de uma aplicação em situação específica.",
       "limitation": "Descrever a estratégia não demonstra execução eficaz, transferência ou uso habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs182-confianca-com-resposta": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "A condição usa as três probabilidades declaradas no protocolo original.",
+      "window": "Uma conclusão da tarefa.",
+      "limitation": "A contagem indica disponibilidade de registros e depende do conjunto de tentativas respondidas."
+    },
+    "hirs182-resposta-sem-probabilidade": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Protocolo original de confiança com probabilidade opcional.",
+      "window": "Uma conclusão da tarefa.",
+      "limitation": "A ausência não expressa confiança baixa. O motivo da ausência pode permanecer desconhecido."
+    },
+    "hirs182-erro-quadratico-probabilistico": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Protocolo original de confiança com opções de 50%, 70% e 90%.",
+      "window": "Uma conclusão da tarefa, com denominador de respostas com probabilidade.",
+      "limitation": "A medida descreve previsão nesse conjunto pequeno. Comparações entre sessões exigem itens e condições compatíveis."
+    },
+    "hirs182-resposta-afirmativa-com-sinal": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Protocolo original de detecção visual.",
+      "window": "Uma série de tentativas com o desenho registrado.",
+      "limitation": "A interpretação depende do total de apresentações e da qualidade visual. Omissões são registradas separadamente."
+    },
+    "hirs182-resposta-negativa-sem-sinal": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Protocolo original de detecção visual.",
+      "window": "Uma série de tentativas com o desenho registrado.",
+      "limitation": "A contagem depende do número de apresentações sem alvo e permanece descritiva."
+    },
+    "hirs182-acionamento-precoce-em-relacao-ao-sinal": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original de sinal visual único, com intervalo de espera variável.",
+      "window": "Uma série no mesmo dispositivo e método de entrada.",
+      "limitation": "O limiar é operacional e se refere ao software. O registro não estima impulsividade ou latência física."
+    },
+    "hirs182-quadros-acima-de-limiar-de-software": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original de sinal visual único sob temporização do navegador.",
+      "window": "Uma série no mesmo ambiente de execução.",
+      "limitation": "O valor indica uma condição técnica. O atraso físico da tela exige medição independente."
+    },
+    "hirs182-posicao-alvo-retida-em-ordem-divergente": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original de reprodução espacial com regra revelada depois da exposição.",
+      "window": "Uma série de tentativas, por condição de regra. Inclui janelas completas e encerradas por tempo, com recusas e interrupções nas suas próprias contagens.",
+      "limitation": "O resultado observado depende de apresentação, recuperação e compreensão. A categoria não estabelece causa do erro."
+    },
+    "hirs182-posicao-selecionada-fora-de-conjunto": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original com grade de posições e ordem de resposta.",
+      "window": "Uma série por condição de regra. Inclui janelas completas e encerradas por tempo, com recusas e interrupções nas suas próprias contagens.",
+      "limitation": "Intrusão no registro não identifica mecanismo de memória ou percepção."
+    },
+    "hirs182-recusa-explicita-na-comparacao": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Comparação original de segmentos com contexto visual.",
+      "window": "Uma série por condição.",
+      "limitation": "A recusa é uma escolha permitida e seu motivo pode permanecer desconhecido."
+    },
+    "hirs182-classificacao-ausente-em-janela-completa": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original que separa classificar e agir.",
+      "window": "Uma série, limitando a contagem às janelas concluídas.",
+      "limitation": "A ausência de classificação não equivale à ausência de ação; as duas respostas podem divergir."
+    },
+    "hirs182-janelas-puladas-por-opcao-do-participante": {
+      "method": "Campo descritivo do relatório já produzido pela edição do protocolo indicada no Atlas.",
+      "context": "Tarefa original de classificação e ação em janelas.",
+      "window": "Uma série por tipo de estímulo.",
+      "limitation": "O encerramento voluntário é distinto de interrupção técnica, prazo completo e ação omitida."
     }
   }
 }
