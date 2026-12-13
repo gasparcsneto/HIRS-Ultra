@@ -1,5 +1,5 @@
 {
-  "version": "1.74.0",
+  "version": "1.75.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -22523,6 +22523,276 @@
               "id": "qualificar",
               "prompt": "Havia outra interrupção ou condição e o que permaneceu desconhecido?",
               "observable": "Condições concorrentes e limites"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "contar_respostas_distintas_a_uma_proposta",
+      "title": "Contar respostas distintas para uma proposta original",
+      "instruction": "Em uma cena fictícia, um aviso deve lembrar quanto tempo falta para uma reunião. Os exemplos são um toque de campainha e um ponteiro que muda de cor. Durante um intervalo curto escolhido, pense em outras soluções e anote a duração efetiva. Use um relógio, se disponível. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-glr-recuperar",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a quantidade de respostas e as distinções percebidas em relação aos exemplos.",
+        "completion": "Guardar a descrição disponível, com tempo, condição ou contagem indisponíveis quando houver.",
+        "limitation": "Num único ensaio, a originalidade é comparada somente aos exemplos fornecidos e às respostas da própria pessoa.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Contar respostas distintas para uma proposta original» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-respostas-distintas-em-janela-conhecida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-respostas-distintas-em-janela-conhecida, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "De quanto tempo você dispôs? Indique se o valor foi cronometrado ou estimado.",
+              "observable": "Duração e origem da medida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quantas soluções diferentes você produziu e quantas considerou coincidentes com um exemplo?",
+              "observable": "Contagens declaradas de soluções e coincidências"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que regra usou para decidir se duas respostas eram diferentes? Houve alguma interrupção?",
+              "observable": "Regra de distinção e interrupção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "observar_leitura_de_formas_inventadas",
+      "title": "Observar tentativas de leitura de formas inventadas",
+      "instruction": "Escolha leitura silenciosa ou em voz alta. Considere as formas inventadas «lunefa», «sotalim» e «norepa». Guarde apenas as tentativas que puder descrever. Áudio e pronúncia não precisam ser registrados. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-grw",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar tentativas e releituras em formas novas.",
+        "completion": "Guardar a descrição disponível, com tempo, condição ou contagem indisponíveis quando houver.",
+        "limitation": "O relato não tem chave de pronúncia, controle de exposição ou critérios de alfabetização. Releituras podem refletir familiaridade com padrões de escrita.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Observar tentativas de leitura de formas inventadas» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-releituras-em-formas-inventadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-releituras-em-formas-inventadas, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual modalidade escolheu e quantas formas tentou ler?",
+              "observable": "Modalidade e formas tentadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em quantas formas você percebeu que leu novamente um trecho?",
+              "observable": "Releituras percebidas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma tentativa ficou incompleta? Indique se já tinha visto as formas antes.",
+              "observable": "Tentativas incompletas e exposição anterior"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "conferir_grafia_antes_e_depois_de_consulta",
+      "title": "Conferir uma grafia antes e depois de consultar",
+      "instruction": "Escreva uma frase original sobre uma tarefa neutra. Se identificar alguma dúvida de grafia, marque o termo separadamente antes de consultar uma fonte de sua preferência. Guarde a contagem no roteiro e omita a frase. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-grw",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a escolha inicial da conferência realizada com uma fonte indicada.",
+        "completion": "Guardar a descrição disponível, com tempo, condição ou contagem indisponíveis quando houver.",
+        "limitation": "O registro depende do vocabulário, da variante escrita, da fonte e do corretor utilizado. A contagem vale apenas para a frase escolhida.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Conferir uma grafia antes e depois de consultar» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-grafia-previa-e-fonte-de-revisao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-grafia-previa-e-fonte-de-revisao, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quantas grafias você resolveu conferir? O corretor estava ativo enquanto escreveu?",
+              "observable": "Escolhas iniciais e condição de escrita"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que fonte conseguiu consultar e quantas escolhas foram mantidas ou revistas?",
+              "observable": "Fonte e resultado da verificação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais dúvidas permaneceram sem conferência?",
+              "observable": "Lacunas na verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_elementos_previstos_com_texto_escrito",
+      "title": "Cotejar o que foi planejado com o texto escrito",
+      "instruction": "Imagine uma oficina que mudou de sala. Planeje um recado original para orientar quem chega, depois escreva o recado e confira se ele contém os elementos planejados. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-grw",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar elementos previstos, presentes e acrescentados em um texto.",
+        "completion": "Guardar a descrição disponível, com tempo, condição ou contagem indisponíveis quando houver.",
+        "limitation": "O critério foi declarado pela própria pessoa para esse recado. A presença de elementos não mede a qualidade geral da escrita.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Cotejar o que foi planejado com o texto escrito» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-elementos-planejados-e-incluidos-no-texto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-elementos-planejados-e-incluidos-no-texto, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais elementos precisavam aparecer, segundo o seu plano?",
+              "observable": "Elementos previstos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais ficaram no recado e em que ordem?",
+              "observable": "Elementos localizados e ordem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que acrescentou ou deixou de fora em relação ao plano?",
+              "observable": "Diferenças entre plano e texto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "contar_palavras_num_periodo_de_escrita",
+      "title": "Contar palavras completas num período de escrita",
+      "instruction": "Se tiver um relógio, escreva até 90 segundos sobre como reorganizar uma mesa fictícia. Cronometre do início ao fim, anote interrupções e conte as palavras completas separadas por espaços. Guarde somente o tempo, a contagem e as condições. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-grw",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar produções escritas em relação ao tempo observado e às condições de registro.",
+        "completion": "Guardar a descrição disponível, com tempo, condição ou contagem indisponíveis quando houver.",
+        "limitation": "Mudar o meio de escrita, o tema, a regra de contagem ou as interrupções reduz a comparabilidade. O tempo depende do relógio utilizado.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Contar palavras completas num período de escrita» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-unidades-escritas-em-intervalo-registrado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-unidades-escritas-em-intervalo-registrado, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quanto tempo foi registrado? A escrita foi manual ou por digitação?",
+              "observable": "Duração, fonte e meio de escrita"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quantas palavras completas foram produzidas? O corretor estava ativo?",
+              "observable": "Contagem e uso de corretor"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve alguma interrupção ou alteração na regra de contagem?",
+              "observable": "Interrupção ou condição modificada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_orientacao_em_referenciais_distintos",
+      "title": "Descrever para onde aponta uma seta ao girar o cartão",
+      "instruction": "Se tiver papel e lápis, marque uma borda do papel e desenhe uma seta apontando para essa borda. Alinhe o papel a uma borda da mesa. Compare a direção da seta em relação a essa marca e a uma borda da mesa. Gire apenas o papel um quarto de volta e compare novamente. Se não puder realizar o giro ou alguma direção ficar desconhecida, você pode registrar isso.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "mf-referenciais-de-orientacao-visual",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar a orientação descrita antes e depois do giro com referências declaradas.",
+        "completion": "Guardar as direções declaradas ou marcar a informação omitida e desconhecida.",
+        "limitation": "O registro descreve um julgamento individual e as referências usadas. A execução manual não fornece tempo de reação ou uma medida psicométrica espacial.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Descrever para onde aponta uma seta ao girar o cartão» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs159-orientacao-com-dois-referenciais",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs159-orientacao-com-dois-referenciais, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Antes do giro, para onde a seta apontava em relação à marca e à borda escolhida da mesa?",
+              "observable": "Orientação inicial por referência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois do giro do papel, o que mudou em relação à marca e em relação à mesa?",
+              "observable": "Orientação depois do giro por referência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você conseguiu manter a mesa como referência? O que ficou desconhecido ou interrompeu a atividade?",
+              "observable": "Referência preservada, interrupção e incerteza"
             }
           ]
         }

@@ -928,3 +928,20 @@ roteiros originais solicitam apenas condições genéricas ou categorias
 declaradas e dispensam o conteúdo dos pensamentos. Cada atividade tem
 consentimento próprio. Os relatos são situados, facultativos e descritivos.
 [Ehring et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/) · [Folha de curadoria](../catalog/sources/hio-orientacoes-motivacionais-e-perseveracao.tsv)
+
+### Atlas 0.159.0. Leitura, escrita e orientação visual
+
+Cinco características CHC já catalogadas recebem suas primeiras operações
+diretas. Os roteiros registram respostas diferentes em uma janela temporal,
+tentativas de leitura de formas inventadas, grafia antes e depois de consulta,
+elementos de um texto cotejados com o plano e produção escrita por tempo
+registrado. Contagens, material, interrupções, fontes e condições declaradas
+permanecem separadas. Cada resultado descreve a atividade realizada.
+[Folha de curadoria e procedência](../catalog/sources/hio-observaveis-leitura-escrita-e-orientacao.tsv) · [Quadro CHC de McGrew](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+A classe MF:0000009 contribui com a definição de determinação da orientação
+de um objeto. O roteiro original separa uma referência solidária ao objeto
+de outra fixa no ambiente, antes e depois de um giro. Esse recorte é um
+processo de julgamento, classificado como atividade. O registro conserva
+a referência utilizada e a possibilidade de declarar incerteza.
+[Mental Functioning Ontology](https://purl.obolibrary.org/obo/mf.owl)

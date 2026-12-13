@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.158.0",
+  "release": "0.159.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47674,6 +47674,108 @@
         "ehring-et-al-ptq-2011"
       ],
       "operationalization": "Registrar o comportamento da tarefa concorrente em termos genéricos e a interferência que a pessoa percebeu, sem estimar capacidade mental ou causalidade."
+    },
+    {
+      "id": "hirs159-respostas-distintas-em-janela-conhecida",
+      "kind": "indicador",
+      "label": "Respostas distintas da mesma pessoa em uma janela conhecida",
+      "definition": "Quantidade registrada de respostas distintas produzidas para uma proposta original em uma janela declarada, com comparação explícita com as opções já apresentadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar duração, quantidade de respostas diferentes entre si e quais coincidências foram percebidas em relação aos exemplos apresentados."
+    },
+    {
+      "id": "hirs159-releituras-em-formas-inventadas",
+      "kind": "indicador",
+      "label": "Releituras declaradas durante leitura de formas escritas inventadas",
+      "definition": "Registro do primeiro contato com formas escritas inventadas, distinguindo leitura seguida, retomada de segmentos e tentativa inconclusiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar quais formas foram tentadas, quais segmentos a pessoa declarou ter relido e quais ficaram sem tentativa. Preservar a modalidade de leitura escolhida."
+    },
+    {
+      "id": "hirs159-grafia-previa-e-fonte-de-revisao",
+      "kind": "indicador",
+      "label": "Grafias escolhidas antes e depois de uma consulta",
+      "definition": "Registro de decisões ortográficas revistas após consulta a uma fonte definida, distinguindo a produção inicial da confirmação informada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em frase própria simples, separar as escolhas de grafia feitas inicialmente das confirmadas ou revistas após consulta. Registrar corretor, fonte e variante quando conhecidos."
+    },
+    {
+      "id": "hirs159-elementos-planejados-e-incluidos-no-texto",
+      "kind": "indicador",
+      "label": "Elementos planejados e sua presença no texto escrito",
+      "definition": "Registro dos elementos que a pessoa pretendia comunicar e dos elementos identificados no texto que escreveu segundo critérios declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em um pequeno texto original, listar os elementos antes de escrever e, depois, conferir sua presença e a ordem. Diferenciar o que foi planejado do que foi acrescentado."
+    },
+    {
+      "id": "hirs159-unidades-escritas-em-intervalo-registrado",
+      "kind": "indicador",
+      "label": "Unidades escritas em um intervalo registrado",
+      "definition": "Contagem de unidades escritas segundo regra declarada num intervalo registrado, combinada com indicação de meio de escrita e interrupções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar duração, contagem, regra de segmentação, meio de escrita, uso de corretor e interrupções. Preservar quantidade e duração em campos próprios para comparações descritivas."
+    },
+    {
+      "id": "mf-referenciais-de-orientacao-visual",
+      "kind": "subdominio",
+      "label": "Referenciais para orientação de objetos",
+      "definition": "Agrupamento editorial de julgamentos de orientação visual relativos a uma referência explicitamente indicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000009",
+      "kind": "construto",
+      "label": "Determinação da orientação de um objeto (MF)",
+      "definition": "Processo de julgar a orientação de um objeto percebido. A referência espacial usada para descrever o resultado pode ser indicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs159-orientacao-com-dois-referenciais",
+      "kind": "indicador",
+      "label": "Orientação declarada do mesmo objeto em dois referenciais",
+      "definition": "Registro de orientação antes e depois de girar um cartão em que um referencial gira com o cartão e o outro permanece no ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar a descrição da direção da seta em relação à borda marcada do cartão e à borda da mesa, antes e depois do giro. Diferenciar giro realizado, direção desconhecida e mudança da referência."
     }
   ],
   "relations": [
@@ -106426,6 +106528,118 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-respostas-distintas-em-janela-conhecida",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-fo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-releituras-em-formas-inventadas",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-rd",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-grafia-previa-e-fonte-de-revisao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-sg",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-elementos-planejados-e-incluidos-no-texto",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-wa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-unidades-escritas-em-intervalo-registrado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-ws",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "mf-referenciais-de-orientacao-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000009",
+        "version": 1
+      },
+      "to": {
+        "id": "mf-referenciais-de-orientacao-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs159-orientacao-com-dois-referenciais",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000009",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
       ]
     }
   ],

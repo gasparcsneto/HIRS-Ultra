@@ -757,6 +757,32 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(len(entries), 3)
         self.assertTrue(all(x["fields"]["application"]["status"] == "restrito" for x in entries))
 
+    def test_reading_and_writing_keep_distinct_operations_and_orientation_references(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"
+        batch = review.load(catalog / "ontology-reading-writing-and-orientation-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        expected = {
+            "chc21-glr-recuperar-fo": "respostas-distintas-em-janela-conhecida",
+            "chc21-grw-rd": "releituras-em-formas-inventadas",
+            "chc21-grw-sg": "grafia-previa-e-fonte-de-revisao",
+            "chc21-grw-wa": "elementos-planejados-e-incluidos-no-texto",
+            "chc21-grw-ws": "unidades-escritas-em-intervalo-registrado",
+        }
+        for target, detail in expected.items():
+            self.assertEqual(observations[target], {f"hirs159-{detail}": {"mcgrew-chc-codebook-2014"}})
+        self.assertEqual(parents["obo-mf-0000009"], {"mf-referenciais-de-orientacao-visual"})
+        self.assertEqual(observations["obo-mf-0000009"], {
+            "hirs159-orientacao-com-dois-referenciais": {"obo-mf-2025-07-08"},
+        })
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        self.assertIn("borda da mesa", guides["hirs159-orientacao-com-dois-referenciais"]["context"])
+        self.assertIn("meio de escrita", guides["hirs159-unidades-escritas-em-intervalo-registrado"]["limitation"])
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1920,6 +1946,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-ders-edicoes-e-episodios.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

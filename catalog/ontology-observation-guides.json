@@ -1,6 +1,6 @@
 {
-  "version": "1.64.0",
-  "ontology_release": "0.158.0",
+  "version": "1.65.0",
+  "ontology_release": "0.159.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7891,6 +7891,42 @@
       "context": "Escolha, se desejar, uma tarefa cotidiana de baixo esforço e descreva apenas condições genéricas.",
       "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
       "limitation": "O relato guarda a atribuição de quem registra. Fadiga, interrupções e condições externas podem coexistir."
+    },
+    "hirs159-respostas-distintas-em-janela-conhecida": {
+      "method": "Registrar a quantidade de respostas e as distinções percebidas em relação aos exemplos.",
+      "context": "Em uma cena fictícia, um aviso deve lembrar quanto tempo falta para uma reunião. Os exemplos são um toque de campainha e um ponteiro que muda de cor. Durante um intervalo curto escolhido, pense em outras soluções e anote a duração efetiva. Use um relógio, se disponível.",
+      "window": "Uma única ocasião delimitada. Anotar tempo quando estiver disponível e registrar a origem da medida.",
+      "limitation": "Num único ensaio, a originalidade é comparada somente aos exemplos fornecidos e às respostas da própria pessoa."
+    },
+    "hirs159-releituras-em-formas-inventadas": {
+      "method": "Registrar tentativas e releituras em formas novas.",
+      "context": "Escolha leitura silenciosa ou em voz alta. Considere as formas inventadas «lunefa», «sotalim» e «norepa». Guarde apenas as tentativas que puder descrever. Áudio e pronúncia não precisam ser registrados.",
+      "window": "Uma única ocasião delimitada. Anotar tempo quando estiver disponível e registrar a origem da medida.",
+      "limitation": "O relato não tem chave de pronúncia, controle de exposição ou critérios de alfabetização. Releituras podem refletir familiaridade com padrões de escrita."
+    },
+    "hirs159-grafia-previa-e-fonte-de-revisao": {
+      "method": "Separar a escolha inicial da conferência realizada com uma fonte indicada.",
+      "context": "Escreva uma frase original sobre uma tarefa neutra. Se identificar alguma dúvida de grafia, marque o termo separadamente antes de consultar uma fonte de sua preferência. Guarde a contagem no roteiro e omita a frase.",
+      "window": "Uma única ocasião delimitada. Anotar tempo quando estiver disponível e registrar a origem da medida.",
+      "limitation": "O registro depende do vocabulário, da variante escrita, da fonte e do corretor utilizado. A contagem vale apenas para a frase escolhida."
+    },
+    "hirs159-elementos-planejados-e-incluidos-no-texto": {
+      "method": "Identificar elementos previstos, presentes e acrescentados em um texto.",
+      "context": "Imagine uma oficina que mudou de sala. Planeje um recado original para orientar quem chega, depois escreva o recado e confira se ele contém os elementos planejados.",
+      "window": "Uma única ocasião delimitada. Anotar tempo quando estiver disponível e registrar a origem da medida.",
+      "limitation": "O critério foi declarado pela própria pessoa para esse recado. A presença de elementos não mede a qualidade geral da escrita."
+    },
+    "hirs159-unidades-escritas-em-intervalo-registrado": {
+      "method": "Situar produções escritas em relação ao tempo observado e às condições de registro.",
+      "context": "Se tiver um relógio, escreva até 90 segundos sobre como reorganizar uma mesa fictícia. Cronometre do início ao fim, anote interrupções e conte as palavras completas separadas por espaços. Guarde somente o tempo, a contagem e as condições.",
+      "window": "Uma única ocasião delimitada. Anotar tempo quando estiver disponível e registrar a origem da medida.",
+      "limitation": "Mudar o meio de escrita, o tema, a regra de contagem ou as interrupções reduz a comparabilidade. O tempo depende do relógio utilizado."
+    },
+    "hirs159-orientacao-com-dois-referenciais": {
+      "method": "Comparar a orientação descrita antes e depois do giro com referências declaradas.",
+      "context": "Se tiver papel e lápis, marque uma borda do papel e desenhe uma seta apontando para essa borda. Alinhe o papel a uma borda da mesa. Compare a direção da seta em relação a essa marca e a uma borda da mesa. Gire apenas o papel um quarto de volta e compare novamente.",
+      "window": "Antes e depois de um único giro declarado do cartão.",
+      "limitation": "O registro descreve um julgamento individual e as referências usadas. A execução manual não fornece tempo de reação ou uma medida psicométrica espacial."
     }
   }
 }
