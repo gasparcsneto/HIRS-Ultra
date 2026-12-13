@@ -162,6 +162,16 @@ em diretórios privados distintos e exige um cabeçalho cifrado em cada
 banco. A matriz de permissões continua exercitando as migrações em
 processos novos sob `0000`, `0022` e `0077`.
 
+## Verificação de janelas breves no navegador
+
+No preflight do SHA `5a69dc2`, o Chromium chegou à fase de resposta
+do experimento de reordenação espacial, e a consulta do teste perdeu
+a janela intermediária de 500 ms. O contexto da falha registrou a regra
+e as opções de resposta visíveis. A verificação preventiva observa
+as transições do DOM desde o início da tentativa e exige a sequência
+completa de posições, o intervalo e a regra na ordem prevista pelo
+protocolo.
+
 ### Dossiê e perspectiva durante navegação no Atlas
 
 O preflight local de `8d65912` executou 153 de 156 casos de navegador

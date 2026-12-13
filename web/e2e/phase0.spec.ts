@@ -2710,11 +2710,33 @@ test('revela a regra depois da sequência espacial e conserva seleções parciai
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
   await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
+  const capture = await task.evaluateHandle((element) => {
+    const phases: string[] = []
+    const observer = new MutationObserver(() => {
+      const grid = element.querySelector('.cognitive-grid')
+      const instruction = grid?.previousElementSibling?.textContent?.trim()
+      if (!instruction) return
+      const position = grid?.querySelector('[aria-label^="Posição apresentada "]')?.getAttribute('aria-label')
+      const phase = position ? `${instruction} ${position}` : instruction
+      if (phases.at(-1) !== phase) phases.push(phase)
+    })
+    observer.observe(element, { childList: true, subtree: true, attributes: true, characterData: true })
+    return { phases, observer }
+  })
   await start.click()
-  await expect(task.locator('[aria-label="Posição apresentada 1"]')).toBeVisible()
-  await expect(direct).toHaveCount(0)
-  await expect(task.getByText('Aguarde a regra.', { exact: true })).toBeVisible()
   await expect(direct).toBeVisible()
+  const phases = await capture.evaluate(({ phases, observer }) => {
+    observer.disconnect()
+    return phases
+  })
+  await capture.dispose()
+  expect(phases).toEqual([
+    'Observe as posições. Posição apresentada 1',
+    'Observe as posições. Posição apresentada 6',
+    'Observe as posições. Posição apresentada 5',
+    'Aguarde a regra.',
+    'Na ordem em que apareceram.',
+  ])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   await task.getByRole('button', { name: 'Posição 1', exact: true }).click()
   await expect(task.getByRole('button', { name: 'Posição 1', exact: true })).toBeDisabled()
