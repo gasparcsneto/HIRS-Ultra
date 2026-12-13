@@ -107,6 +107,8 @@ function observationLabel(row: Observation) {
 export const normalizeAtlasSearch = (value: string) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
+const atlasSearchPageSize = 30
+
 export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
   const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
   const [perspective, setPerspective] = useState<Perspective>(() => {
@@ -120,6 +122,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
+  const [resultLimit, setResultLimit] = useState(atlasSearchPageSize)
   const { latest, candidates, investigable, searchKeys, byRevision } = useMemo(() => {
     const latest = latestOntologyNodes(nodes)
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
@@ -132,8 +135,13 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
   const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
   const term = normalizeAtlasSearch(query.trim())
-  const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
-    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))).slice(0, 30)
+  const matches = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
+    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id))))
+  const visibleResults = matches.slice(0, resultLimit)
+  const selected = candidates.find((item) => item.id === node)
+  const options = selected && !visibleResults.some((item) => item.id === node)
+    ? [selected, ...visibleResults]
+    : visibleResults
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => {
       const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
@@ -143,7 +151,6 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const olderRevisions = dossier ? [...new Set(dossier.links.map((link) => link.node_version))]
     .filter((version) => version !== dossier.node.version)
     .sort((a, b) => b - a) : []
-  const selected = candidates.find((item) => item.id === node)
   const returnScope = candidates.find(({ id, kind }) => id === requestedReport &&
     (kind === 'macrodominio' || kind === 'subdominio'))
 
@@ -205,7 +212,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         <h3>Cobertura da investigação</h3>
         <p>{covered.size} {covered.size === 1 ? 'elemento' : 'elementos'} com vínculos na edição atual · {investigable.size - covered.size} lacunas de registro</p>
         <label>Filtrar cobertura<select value={filter} onChange={(event) => {
-          setFilter(event.target.value); setNode(''); setDossier(undefined)
+          setFilter(event.target.value); setResultLimit(atlasSearchPageSize); setNode(''); setDossier(undefined)
         }}>
           <option value="todas">Todas as características</option>
           <option value="discordancias">Histórico com discordância</option>
@@ -237,11 +244,17 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
       <fieldset className="digital-fields" disabled={busy}>
         <legend>Escolha uma característica para consultar</legend>
         <label>Buscar característica ou identificador<input type="search" value={query}
-          onChange={(event) => { setQuery(event.target.value); setNode(''); setDossier(undefined); setError('') }} /></label>
+          onChange={(event) => {
+            setQuery(event.target.value); setResultLimit(atlasSearchPageSize); setNode(''); setDossier(undefined); setError('')
+          }} /></label>
+        <p aria-live="polite">{matches.length === 0 ? 'Nenhum resultado no catálogo.'
+          : `${visibleResults.length} de ${matches.length} resultados da busca no catálogo.`}</p>
         <label>Característica<select value={node} onChange={(event) => { setNode(event.target.value); setDossier(undefined); setError('') }}>
           <option value="">Selecione um resultado</option>
-          {results.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          {options.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
         </select></label>
+        {visibleResults.length < matches.length && <button type="button" className="button secondary"
+          onClick={() => setResultLimit((previous) => previous + atlasSearchPageSize)}>Mostrar mais resultados da busca</button>}
         {selected?.definition && <p>{selected.definition}</p>}
         <button className="button secondary" disabled={!selected} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
       </fieldset>

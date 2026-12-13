@@ -2877,3 +2877,28 @@ test('comparação de formas só abre resposta após a sequência e retoma o reg
   await page.reload()
   await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
 })
+
+test('busca no Atlas amplia resultados do catálogo sem consultar registros pessoais', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  const dossierCalls: string[] = []
+  page.on('request', (call) => {
+    const path = new URL(call.url()).pathname
+    if (path.startsWith('/api/personal/evidence/')) dossierCalls.push(path)
+  })
+  await page.goto('/#atlas')
+  const select = page.getByRole('combobox', { name: 'Característica', exact: true })
+  const search = page.getByLabel('Buscar característica ou identificador')
+  const more = page.getByRole('button', { name: 'Mostrar mais resultados da busca' })
+  await expect(select.locator('option')).toHaveCount(31)
+  await expect(page.getByText(/^30 de \d+ resultados da busca no catálogo\.$/)).toBeVisible()
+  await more.click()
+  await expect(select.locator('option')).toHaveCount(61)
+  await expect(page.getByText(/^60 de \d+ resultados da busca no catálogo\.$/)).toBeVisible()
+  await search.fill('hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes')
+  await expect(select.locator('option')).toHaveCount(2)
+  await expect(more).toHaveCount(0)
+  await search.fill('nenhuma correspondência xj19zz')
+  await expect(page.getByText('Nenhum resultado no catálogo.')).toBeVisible()
+  await expect(select.locator('option')).toHaveCount(1)
+  expect(dossierCalls).toEqual([])
+})
