@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 582)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 518)
+        self.assertEqual(len({row["id"] for row in protocols}), 590)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 526)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 253, 3: 179, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 258, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -261,6 +261,14 @@ class CatalogTest(unittest.TestCase):
             "hirs168-sentido-atribuido-na-narrativa",
             "hirs168-meios-disponiveis-com-finalidade-fixa",
             "hirs168-enfase-relatada-em-duas-leituras",
+            "hirs170-proposta-iniciada-em-coordenacao",
+            "hirs170-retomada-apos-pausa-da-tarefa",
+            "hirs170-regra-de-ordem-escolhida",
+            "hirs170-limite-reconhecido-na-resposta",
+            "hirs170-ajuste-proposto-apos-mudanca",
+            "hirs170-ajuste-de-acao-efetivamente-relatado",
+            "hirs170-contingencia-versus-sucessao-simples",
+            "hirs170-mudanca-percebida-para-foco-interno",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

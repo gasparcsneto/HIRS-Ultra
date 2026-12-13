@@ -1050,3 +1050,19 @@ admitem indeterminação e dispensam gravações, endereços ou nomes de
 outras pessoas. O catálogo guarda datas e contextos declarados quando
 fazem parte da observação. As ocorrências não fornecem diagnóstico,
 escore psicométrico ou confirmação de uma característica individual.
+
+### Atlas 0.170.0. Traços, metas e interação em situação
+
+Dezesseis características de seis macrodomínios recebem um primeiro
+indicador direto. A curadoria usa as definições dos aspectos BFAS,
+os termos de metas e flexibilidade da BCIO e as referências registradas
+para perspectiva, atenção e percepção de ação contingente. O catálogo
+mantém a aplicação formal do BFAS bloqueada. Os indicadores usam
+situações originais e dispensam itens, escalas e pontuação do instrumento.
+[Folha de curadoria e referências por indicador](../catalog/sources/hio-observaveis-de-tracos-metas-e-interacao.tsv)
+
+Oito roteiros preservam consentimento, recusa e indicação da origem.
+O ajuste proposto em um cenário e a ação efetivamente relatada ocupam
+campos e atividades distintos. Frequência, estabilidade entre contextos
+e validade de medida exigem evidência adicional. Um episódio relatado
+ou uma resposta hipotética descrevem somente o contexto registrado.

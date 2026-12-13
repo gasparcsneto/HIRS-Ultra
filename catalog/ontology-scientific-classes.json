@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.169.0",
+  "ontology_release": "0.170.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4018,6 +4018,22 @@
     "hirs169-mattr-20": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs169-tipos-com-caixa-original": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs169-tokens-alfanumericos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs169-unidades-textuais-por-canal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs169-unidades-textuais-por-canal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-acao-declarada-como-alvo-da-meta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-afastamento-referido-apos-estimulo-desagradavel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-ajuste-de-acao-efetivamente-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-ajuste-proposto-apos-mudanca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-aprendizagem-especificada-como-alvo-da-meta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-contingencia-versus-sucessao-simples": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-encerramento-do-ajuste-por-plausibilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-horizonte-distante-e-etapa-intermediaria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-horizonte-proximo-da-meta-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-limite-expresso-depois-de-humor-depreciativo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-limite-reconhecido-na-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-mudanca-percebida-para-foco-interno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-necessidade-percebida-e-apoio-proposto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-proposta-iniciada-em-coordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-regra-de-ordem-escolhida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs170-retomada-apos-pausa-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

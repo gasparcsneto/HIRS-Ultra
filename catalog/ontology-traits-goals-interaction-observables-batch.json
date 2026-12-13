@@ -1,0 +1,441 @@
+{
+  "base_release": "0.169.0",
+  "release": "0.170.0",
+  "nodes": [
+    {
+      "id": "hirs170-proposta-iniciada-em-coordenacao",
+      "kind": "indicador",
+      "label": "Iniciativa expressa para propor um passo numa atividade conjunta",
+      "definition": "Registro de uma proposta que a pessoa relatou ter introduzido, com indicação da oportunidade de fala e da reação observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Escolher uma troca neutra ou fictícia e separar o passo que a pessoa propôs por iniciativa própria do que foi solicitado por outra pessoa. Não identificar participantes."
+    },
+    {
+      "id": "hirs170-necessidade-percebida-e-apoio-proposto",
+      "kind": "indicador",
+      "label": "Necessidade percebida e resposta de apoio descritas separadamente",
+      "definition": "Registro de uma necessidade atribuída a outra pessoa, da pista que a tornou perceptível e da resposta de apoio eventualmente oferecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Em cena neutra e fictícia de organização de materiais, marcar que necessidade pareceu existir e que ajuda seria oferecida, solicitada ou deixada em aberto."
+    },
+    {
+      "id": "hirs170-retomada-apos-pausa-da-tarefa",
+      "kind": "indicador",
+      "label": "Continuação de uma tarefa depois de uma interrupção",
+      "definition": "Registro da ação retomada, do tempo disponível e do passo efetivamente concluído depois de uma pausa declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Em uma tarefa neutra escolhida, indicar se foi retomada depois de uma interrupção, que passo completou ou o que decidiu deixar pendente."
+    },
+    {
+      "id": "hirs170-regra-de-ordem-escolhida",
+      "kind": "indicador",
+      "label": "Regra de organização escolhida antes de ordenar materiais",
+      "definition": "Registro de uma regra de organização escolhida voluntariamente e da sequência ou disposição que ela produziria em materiais neutros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Imagine organizar poucas fichas em uma mesa fictícia. Declare se preferiria uma disposição regular, qual regra adotaria e como trataria uma ficha excepcional."
+    },
+    {
+      "id": "hirs170-limite-reconhecido-na-resposta",
+      "kind": "indicador",
+      "label": "Limite interpessoal reconhecido e ajuste da resposta proposto",
+      "definition": "Registro de um limite comunicado no cenário e do ajuste que a pessoa propõe, preservando o teor do desacordo quando existir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Em um diálogo fictício sobre materiais compartilhados, registre a condição expressa pela outra pessoa e como ajustaria sua resposta a essa condição."
+    },
+    {
+      "id": "hirs170-afastamento-referido-apos-estimulo-desagradavel",
+      "kind": "indicador",
+      "label": "Afastamento declarado em relação a um estímulo desagradável",
+      "definition": "Registro de interrupção ou afastamento voluntário de uma atividade após a percepção de uma condição desagradável, com condição e ação em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Considere uma ocasião neutra em que um ruído de trabalho incomodou. Indique se houve mudança de lugar, pausa ou continuação e se a razão pôde ser determinada."
+    },
+    {
+      "id": "hirs170-ajuste-proposto-apos-mudanca",
+      "kind": "indicador",
+      "label": "Ajuste comportamental proposto quando uma condição muda",
+      "definition": "Registro de uma alternativa selecionada quando se altera uma condição do mesmo objetivo em uma situação fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Diante de dois horários fictícios para uma tarefa neutra, escolha como manteria seu objetivo se o primeiro horário se tornasse indisponível e indique a alternativa."
+    },
+    {
+      "id": "hirs170-ajuste-de-acao-efetivamente-relatado",
+      "kind": "indicador",
+      "label": "Mudança efetiva referida no modo ou na frequência de agir",
+      "definition": "Registro da ação inicial e do aspecto que a pessoa relata ter efetivamente mudado durante a ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Escolher uma ação neutra que já estava em andamento e marcar se mudou o modo, a frequência ou nada. Diferenciar um ajuste praticado de uma intenção ainda não executada."
+    },
+    {
+      "id": "hirs170-horizonte-proximo-da-meta-declarada",
+      "kind": "indicador",
+      "label": "Meta declarada dentro de um horizonte percebido como próximo",
+      "definition": "Registro do prazo ou da janela referida como próxima para um objetivo naquela atividade, com o evento que marcaria seu alcance.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever um objetivo neutro e o momento em que espera alcançá-lo. Dizer se considera esse momento próximo para aquele trabalho e por quê."
+    },
+    {
+      "id": "hirs170-horizonte-distante-e-etapa-intermediaria",
+      "kind": "indicador",
+      "label": "Meta declarada com horizonte distante em relação à atividade",
+      "definition": "Registro do resultado esperado e da janela que a pessoa descreve como distante, com referência ao calendário ou a etapas intermediárias quando houver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever um objetivo neutro que considera distante. Registrar o horizonte que tem em mente e qual entrega intermediária poderia separar o presente do resultado esperado."
+    },
+    {
+      "id": "hirs170-acao-declarada-como-alvo-da-meta",
+      "kind": "indicador",
+      "label": "Meta formulada em termos de fazer uma ação observável",
+      "definition": "Registro da ação que a pessoa pretende realizar, descrita separadamente do resultado que espera obter depois dela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um plano neutro, distinguir a ação planejada, o contexto de execução e um efeito desejado. Identificar se a própria ação já constitui a meta."
+    },
+    {
+      "id": "hirs170-aprendizagem-especificada-como-alvo-da-meta",
+      "kind": "indicador",
+      "label": "Conhecimento ou habilidade explicitado como alvo da meta",
+      "definition": "Registro do conteúdo a aprender e de um critério pelo qual a pessoa reconheceria tê-lo aprendido, sem tomar a presença na tarefa como resultado suficiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Escolher uma habilidade neutra e indicar o que gostaria de conseguir demonstrar depois da prática. Separar essa demonstração do tempo que planeja dedicar."
+    },
+    {
+      "id": "hirs170-encerramento-do-ajuste-por-plausibilidade",
+      "kind": "indicador",
+      "label": "Momento de parar uma estimativa por parecer plausível",
+      "definition": "Registro da estimativa inicial, da revisão e do critério declarado para interromper ajustes ainda possíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ],
+      "operationalization": "Diante de uma cena fictícia com informação limitada, indique o que a personagem pode saber, que alternativa revisou e se parou por evidência, por plausibilidade ou por informação insuficiente."
+    },
+    {
+      "id": "hirs170-contingencia-versus-sucessao-simples",
+      "kind": "indicador",
+      "label": "Resposta contingente separada de acontecimento posterior",
+      "definition": "Registro da relação temporal descrita entre um comando e um movimento recorrente, comparada a outro movimento apenas posterior no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em dois cenários fictícios de formas, uma muda sempre após a aproximação de outra e outra muda em intervalos fixos. Registre que pista diferencia os cenários sem concluir que uma forma esteja viva."
+    },
+    {
+      "id": "hirs170-limite-expresso-depois-de-humor-depreciativo",
+      "kind": "indicador",
+      "label": "Efeito depreciativo atribuído a uso de humor em cenário neutro",
+      "definition": "Registro de uso relatado de humor e de um indício explícito de que a fala atingiu um limite interpessoal, preservando a distinção entre efeito e intenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ],
+      "operationalization": "Em um diálogo fictício, a outra pessoa pede que cesse uma brincadeira a respeito de seu trabalho. Registre o pedido, a fala como categoria geral e o que permanece incerto sobre a intenção."
+    },
+    {
+      "id": "hirs170-mudanca-percebida-para-foco-interno",
+      "kind": "indicador",
+      "label": "Momento percebido de mudança para conteúdo interno",
+      "definition": "Registro do momento aproximado em que a pessoa relata passar de uma tarefa externa para acompanhar um pensamento interno sem conservar o conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ],
+      "operationalization": "Durante uma leitura neutra voluntária, se perceber uma mudança de foco, marque a parte do texto onde aconteceu e se percebeu retornar à tarefa. Não registre o conteúdo do pensamento."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs170-proposta-iniciada-em-coordenacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-necessidade-percebida-e-apoio-proposto",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-compaixao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-retomada-apos-pausa-da-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-regra-de-ordem-escolhida",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-ordem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-limite-reconhecido-na-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-polidez",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-afastamento-referido-apos-estimulo-desagradavel",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-retraimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-ajuste-proposto-apos-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006006",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-ajuste-de-acao-efetivamente-relatado",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-horizonte-proximo-da-meta-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050746",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-horizonte-distante-e-etapa-intermediaria",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050941",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-acao-declarada-como-alvo-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050937",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-aprendizagem-especificada-como-alvo-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050945",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-encerramento-do-ajuste-por-plausibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "epley-encerrar-por-plausibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "epley-keysar-perspectiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-contingencia-versus-sucessao-simples",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-animacidade-referencia-a-contingencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-limite-expresso-depois-de-humor-depreciativo",
+        "version": 1
+      },
+      "to": {
+        "id": "humor-agressivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "martin-usos-humor-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs170-mudanca-percebida-para-foco-interno",
+        "version": 1
+      },
+      "to": {
+        "id": "mente-foco-interno",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "smallwood-schooler-2006"
+      ]
+    }
+  ],
+  "sources": []
+}

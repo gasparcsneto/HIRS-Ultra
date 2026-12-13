@@ -16503,6 +16503,318 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "registrar_proposta_iniciada_em_troca",
+      "title": "Registrar uma proposta iniciada durante uma troca",
+      "instruction": "Escolher uma troca neutra ou fictícia e separar o passo que a pessoa propôs por iniciativa própria do que foi solicitado por outra pessoa. Não identificar participantes. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma proposta que a pessoa relatou ter introduzido, com indicação da oportunidade de fala e da reação observada.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bfas-aspectos",
+      "method": "reflexao",
+      "source": "ipip-bfas",
+      "limitation": "Uma iniciativa pontual não demonstra assertividade estável; papéis, oportunidade e regras da troca afetam a ação.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-proposta-iniciada-em-coordenacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar uma proposta iniciada durante uma troca». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que situação neutra ou fictícia oferecia oportunidade de contribuir?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que proposta foi feita e você a identifica como iniciativa própria, solicitada ou incerta?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que reação observou ou imaginou? Separe o que ocorreu do que esperava.",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_retomada_com_passo_realizado",
+      "title": "Cotejar retomada e passo realizado numa tarefa",
+      "instruction": "Em uma tarefa neutra escolhida, indicar se foi retomada depois de uma interrupção, que passo completou ou o que decidiu deixar pendente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da ação retomada, do tempo disponível e do passo efetivamente concluído depois de uma pausa declarada.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bfas-aspectos",
+      "method": "observacao",
+      "source": "ipip-bfas",
+      "limitation": "Condições, recursos e prioridade também influenciam a continuação. A ocorrência não estima diligência individual.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-retomada-apos-pausa-da-tarefa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar retomada e passo realizado numa tarefa». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tarefa estava em andamento e onde ocorreu a pausa?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que passo retomou ou resolveu deixar pendente depois da pausa?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que condição afetou o que conseguiu continuar?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "declarar_regra_para_ordenar_fichas",
+      "title": "Declarar uma regra para organizar fichas fictícias",
+      "instruction": "Imagine organizar poucas fichas em uma mesa fictícia. Declare se preferiria uma disposição regular, qual regra adotaria e como trataria uma ficha excepcional. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma regra de organização escolhida voluntariamente e da sequência ou disposição que ela produziria em materiais neutros.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bfas-aspectos",
+      "method": "reflexao",
+      "source": "ipip-bfas",
+      "limitation": "A escolha reflete o objetivo e a situação. Ela não mede necessidade de ordem ou cumprimento habitual.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-regra-de-ordem-escolhida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfas-ordem",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Declarar uma regra para organizar fichas fictícias». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que finalidade teria o arranjo das fichas fictícias?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual regra de disposição escolheria, se alguma?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que ficha fora da regra seria importante distinguir e como faria isso?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "ajustar_resposta_a_um_limite_declarado",
+      "title": "Ajustar uma resposta a um limite declarado",
+      "instruction": "Em um diálogo fictício sobre materiais compartilhados, registre a condição expressa pela outra pessoa e como ajustaria sua resposta a essa condição. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de um limite comunicado no cenário e do ajuste que a pessoa propõe, preservando o teor do desacordo quando existir.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bfas-aspectos",
+      "method": "reflexao",
+      "source": "ipip-bfas",
+      "limitation": "A adequação depende do contexto. Uma formulação hipotética não confirma como a pessoa se comportaria.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-limite-reconhecido-na-resposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfas-polidez",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ajustar uma resposta a um limite declarado». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine duas pessoas querendo usar o mesmo material. Uma informa que precisa devolvê-lo antes de sair. Que limite foi comunicado?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Como formularia uma resposta que mantenha explícito o desacordo, se existir, e considere a condição?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação deixaria em aberto em vez de atribuí-la à intenção da outra pessoa?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "planejar_resposta_a_mudanca_de_condicao",
+      "title": "Planejar uma resposta a uma mudança de condição",
+      "instruction": "Diante de dois horários fictícios para uma tarefa neutra, escolha como manteria seu objetivo se o primeiro horário se tornasse indisponível e indique a alternativa. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma alternativa selecionada quando se altera uma condição do mesmo objetivo em uma situação fictícia.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-006005",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "A alternativa informa como a pessoa planejou a ação no cenário. Não confirma execução ou capacidade geral.",
+      "template": {
+        "id": "entrevista_meta",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-ajuste-proposto-apos-mudanca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006006",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Planejar uma resposta a uma mudança de condição». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine organizar um arquivo às 15h e descobrir que esse horário não está disponível. Qual era o objetivo e o que mudou?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que alternativa preservaria o objetivo, se alguma?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Como poderia observar depois se essa alternativa funcionou?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "identificar_ajuste_efetivo_de_uma_acao",
+      "title": "Identificar um ajuste efetivo numa ação cotidiana",
+      "instruction": "Escolher uma ação neutra que já estava em andamento e marcar se mudou o modo, a frequência ou nada. Diferenciar um ajuste praticado de uma intenção ainda não executada. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da ação inicial e do aspecto que a pessoa relata ter efetivamente mudado durante a ocasião.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-050268",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "A ocorrência documenta a modificação relatada. A duração do efeito e o mecanismo precisam de outras fontes.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-ajuste-de-acao-efetivamente-relatado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar um ajuste efetivo numa ação cotidiana». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação neutra estava em andamento?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "O modo ou a frequência mudou na prática, permaneceu igual ou foi apenas cogitado um ajuste?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que condição ou intervalo ajuda a situar essa observação?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "comparar_movimento_contingente_e_sucessivo",
+      "title": "Comparar movimento contingente e mera sucessão",
+      "instruction": "Em dois cenários fictícios de formas, uma muda sempre após a aproximação de outra e outra muda em intervalos fixos. Registre que pista diferencia os cenários sem concluir que uma forma esteja viva. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da relação temporal descrita entre um comando e um movimento recorrente, comparada a outro movimento apenas posterior no cenário.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc-processos-sociais",
+      "method": "reflexao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "Contingência percebida é uma pista possível. Ela não demonstra vida ou intencionalidade.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-contingencia-versus-sucessao-simples",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-animacidade-referencia-a-contingencia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Comparar movimento contingente e mera sucessão». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em uma cena fictícia a figura se move sempre após a outra se aproximar. Em outra, ela se move em tempos fixos. Que movimentos foram descritos?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que relação diferencia resposta repetida por aproximação e movimento apenas posterior?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que esses cenários não informam sobre quem ou o que controla o movimento?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "anotar_mudanca_de_foco_em_leitura",
+      "title": "Anotar uma mudança percebida de foco na leitura",
+      "instruction": "Durante uma leitura neutra voluntária, se perceber uma mudança de foco, marque a parte do texto onde aconteceu e se percebeu retornar à tarefa. Não registre o conteúdo do pensamento. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro do momento aproximado em que a pessoa relata passar de uma tarefa externa para acompanhar um pensamento interno sem conservar o conteúdo.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "atencao-tarefa-interna",
+      "method": "observacao",
+      "source": "smallwood-schooler-2006",
+      "limitation": "O momento relatado depende da consciência e da memória. A observação não estabelece ausência de atenção ou condição clínica.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs170-mudanca-percebida-para-foco-interno",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mente-foco-interno",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Anotar uma mudança percebida de foco na leitura». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que trecho neutro e próprio você leu? Não guarde o texto.",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Em qual parte percebeu mudança de foco, se percebeu alguma? Não registre o conteúdo do pensamento.",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Houve retorno à leitura, fim da tarefa ou informação insuficiente sobre a ordem?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

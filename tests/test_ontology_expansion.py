@@ -2867,6 +2867,15 @@ class OntologyExpansionTest(unittest.TestCase):
              "panadero-revisao-srl-2017-pintrich"},
         )
 
+    def test_traits_and_goal_observations_keep_hypothetical_and_real_actions_distinct(self):
+        self.assert_new_direct_observations(
+            "ontology-traits-goals-interaction-observables-batch.json",
+            "hio-observaveis-de-tracos-metas-e-interacao.tsv", 16,
+            {"macro-01", "macro-05", "macro-09", "macro-15", "macro-19", "macro-26"},
+            {"ipip-bfas", "bcio-moa-hbcp-2026-11-10", "epley-keysar-perspectiva-2004",
+             "nimh-rdoc-definitions", "martin-usos-humor-2003", "smallwood-schooler-2006"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

@@ -1,6 +1,6 @@
 {
-  "version": "1.75.0",
-  "ontology_release": "0.169.0",
+  "version": "1.76.0",
+  "ontology_release": "0.170.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8521,6 +8521,102 @@
       "context": "Canal declarado e consentimento válido por fonte.",
       "window": "Durante a leitura e aceitação da fonte.",
       "limitation": "Unidades de canais diferentes têm definições distintas e não equivalem a palavras, documentos independentes ou comprimento equivalente. Fontes revogadas ou indisponíveis permanecem sem essa medida."
+    },
+    "hirs170-proposta-iniciada-em-coordenacao": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Situação de coordenação com oportunidade de contribuir.",
+      "window": "Da abertura da oportunidade à proposta ou ao encerramento da troca.",
+      "limitation": "Uma iniciativa pontual não demonstra assertividade estável; papéis, oportunidade e regras da troca afetam a ação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-necessidade-percebida-e-apoio-proposto": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Hipótese de necessidade em situação fictícia de baixo risco.",
+      "window": "Da percepção da pista à indicação de uma resposta possível.",
+      "limitation": "A necessidade percebida não confirma a experiência do outro e a resposta hipotética não estabelece compaixão como disposição. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-retomada-apos-pausa-da-tarefa": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Atividade voluntária com objetivo concreto e uma pausa recordada.",
+      "window": "Desde a retomada até a próxima interrupção ou fim da etapa.",
+      "limitation": "Condições, recursos e prioridade também influenciam a continuação. A ocorrência não estima diligência individual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-regra-de-ordem-escolhida": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Escolha voluntária de arranjo, sem exigir uma ordem considerada correta.",
+      "window": "Antes de iniciar a organização, com o arranjo proposto declarado.",
+      "limitation": "A escolha reflete o objetivo e a situação. Ela não mede necessidade de ordem ou cumprimento habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-limite-reconhecido-na-resposta": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Interação fictícia com limites explícitos e um desacordo neutro.",
+      "window": "Ao responder depois de reconhecer a condição.",
+      "limitation": "A adequação depende do contexto. Uma formulação hipotética não confirma como a pessoa se comportaria. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-afastamento-referido-apos-estimulo-desagradavel": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Estímulo ambiental cotidiano relatado, sem exposição induzida no laboratório.",
+      "window": "Da percepção da condição à próxima ação registrada.",
+      "limitation": "O afastamento pode ser uma estratégia apropriada de cuidado. O registro não mede medo, sensibilidade ou retraimento como traço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-ajuste-proposto-apos-mudanca": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Cenário de planejamento com mudança explícita de condição e objetivo fixo.",
+      "window": "Entre a apresentação da mudança e a escolha proposta.",
+      "limitation": "A alternativa informa como a pessoa planejou a ação no cenário. Não confirma execução ou capacidade geral. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-ajuste-de-acao-efetivamente-relatado": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Episódio voluntário e delimitado de atividade cotidiana.",
+      "window": "Da ação inicial ao ponto em que uma mudança foi ou não observada.",
+      "limitation": "A ocorrência documenta a modificação relatada. A duração do efeito e o mecanismo precisam de outras fontes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-horizonte-proximo-da-meta-declarada": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Planejamento voluntário de tarefa delimitada com horizonte declarado.",
+      "window": "Antes da ação, no momento em que o horizonte é escolhido.",
+      "limitation": "Próximo é uma qualificação situada, sem corte universal em dias. Registro de uma meta não confirma conclusão. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-horizonte-distante-e-etapa-intermediaria": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Planejamento facultativo com prazo relativo à atividade.",
+      "window": "Da formulação da meta à declaração do horizonte.",
+      "limitation": "Um horizonte declarado pode mudar. Ele não informa motivação, planejamento futuro efetivo ou validade de um prazo padrão. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-acao-declarada-como-alvo-da-meta": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Plano individual com comportamento e resultado explicitáveis.",
+      "window": "Antes da primeira execução planejada.",
+      "limitation": "A formulação não comprova que a ação ocorreu nem estabelece efeito causal. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-aprendizagem-especificada-como-alvo-da-meta": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Planejamento voluntário de aprendizagem, sem avaliação instrumental.",
+      "window": "Antes da prática ou de qualquer devolutiva.",
+      "limitation": "Um critério declarado descreve a meta e exige uma observação posterior para examinar aprendizagem. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-encerramento-do-ajuste-por-plausibilidade": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Narrativa original com acesso incompleto a pistas sobre outra pessoa.",
+      "window": "Da primeira hipótese à decisão de parar a revisão.",
+      "limitation": "Plausibilidade subjetiva e correspondência com o estado de outra pessoa são propriedades distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-contingencia-versus-sucessao-simples": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Cenário original de movimento esquemático com regras diferentes.",
+      "window": "Após comparar as duas regras, antes de qualquer atribuição de agência.",
+      "limitation": "Contingência percebida é uma pista possível. Ela não demonstra vida ou intencionalidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-limite-expresso-depois-de-humor-depreciativo": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Cena fictícia breve, sem reproduzir insultos ou identificar pessoas.",
+      "window": "Da fala relatada ao pedido de interrupção explícito.",
+      "limitation": "A descrição de um limite situacional não identifica hostilidade como traço nem estabelece a intenção de quem falou. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs170-mudanca-percebida-para-foco-interno": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Leitura breve de material próprio, com possibilidade de não observar a mudança.",
+      "window": "Do trecho da tarefa até o momento percebido de retorno ou fim da leitura.",
+      "limitation": "O momento relatado depende da consciência e da memória. A observação não estabelece ausência de atenção ou condição clínica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }
