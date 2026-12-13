@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.audit_scientific_coverage import candidate_queue, gaps, rows
+from scripts.audit_scientific_coverage import candidate_queue, gaps, indicator_overlap, rows
 
 
 def counts(total, indicators, activities, psychometrics=0):
@@ -165,3 +165,26 @@ class CandidateQueueTest(unittest.TestCase):
         report = candidate_queue(*graph_snapshot(), scientific_class="indicador")
         annotated = {entry["id"]: entry["com_atividade"] for entry in report["sem_indicador_direto"]}
         self.assertEqual(annotated, {"i": False, "j": True})
+
+
+class IndicatorOverlapTest(unittest.TestCase):
+    def test_groups_repeated_fields_without_merging_active_indicators(self):
+        data, _ = graph_snapshot()
+        nodes = {node["id"]: node for node in data["ontology"]["nodes"]}
+        data["hmaa_library"]["protocols"][0]["id"] = "roteiro-j"
+        nodes["i"].update(definition="Proposta descritiva", operationalization="Registrar Ação")
+        nodes["j"].update(definition="Proposta descritiva", operationalization=" registrar   ação ")
+        nodes["antigo"].update(operationalization="Registrar ação")
+        data["ontology"]["nodes"].append(nodes["j"] | {"version": 0})
+        result = indicator_overlap(data)
+        self.assertEqual(result["indicadores_vigentes_examinados"], 2)
+        matches = result["repeticoes_textuais_para_revisao"]
+        self.assertEqual(matches["rotulo"], [])
+        self.assertEqual(len(matches["definicao"]), 1)
+        first, second = matches["operacao"][0]
+        self.assertEqual((first["id"], second["id"], second["revisao"]), ("i", "j", 1))
+        self.assertEqual(first["alvos_vigentes"], [
+            {"id": "x", "revisao": 2, "fontes_do_vinculo": ["fonte-vinculo"]},
+        ])
+        self.assertEqual(second["atividades_no_indicador"], ["roteiro-j"])
+        self.assertEqual(second["texto"], " registrar   ação ")

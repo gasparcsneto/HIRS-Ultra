@@ -17,6 +17,19 @@ auditoria recebe uma cópia local de uma resposta autenticada de
 identificadores, rótulos e contadores de catálogo.
 [Auditoria em CSV](auditoria-cobertura-atlas.csv) · [Gerador](../scripts/audit_scientific_coverage.py)
 
+Para revisar possíveis sobreposições, execute
+`python3 scripts/audit_scientific_coverage.py fundacao.json --sobreposicoes`.
+O relatório agrupa os rótulos, definições e descrições operacionais
+repetidos entre indicadores vigentes, ignorando caixa e espaços. Cada
+entrada inclui revisão, procedência, alvos e atividades ligados
+diretamente ao indicador. Um formulário comum pode registrar fenômenos
+distintos. Use os agrupamentos para revisar o observável, o contexto,
+o método e a fonte antes de propor uma revisão da ontologia.
+Na sonda autenticada do Atlas 0.140.0, entre 1.254 indicadores
+vigentes, nenhum rótulo se repetiu. Dez grupos compartilham uma
+definição textual e cinco grupos, com 44 indicadores, compartilham
+uma descrição operacional. A triagem preserva as edições e os vínculos.
+
 | Medida | Atlas 0.23.0 | Atlas 0.24.0 | Próximo marco |
 | --- | ---: | ---: | ---: |
 | Macrodomínios | 50 | 50 | 50 |

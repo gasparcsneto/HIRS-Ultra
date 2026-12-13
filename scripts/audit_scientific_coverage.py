@@ -127,6 +127,43 @@ def containing_macros(identifier, macros, parents):
     return sorted(seen & macros)
 
 
+def indicator_overlap(foundation):
+    """Surface repeated catalog descriptions for manual scientific review."""
+    ontology = foundation["ontology"]
+    nodes, _, indicators = current_graph(ontology)
+    activity_by_node = defaultdict(list)
+    for activity in foundation["hmaa_library"]["protocols"]:
+        activity_by_node[activity["protocol"]["atlas_node"]].append(activity["id"])
+    targets_by_indicator = defaultdict(list)
+    for target, links in indicators.items():
+        for identifier, source_ids in links.items():
+            targets_by_indicator[identifier].append({
+                "id": target, "revisao": nodes[target]["version"], "fontes_do_vinculo": sorted(source_ids),
+            })
+
+    fields = {"rotulo": "label", "definicao": "definition", "operacao": "operationalization"}
+    groups = {name: defaultdict(list) for name in fields}
+    examined = 0
+    for identifier, node in sorted(nodes.items()):
+        if node["kind"] != "indicador":
+            continue
+        examined += 1
+        item = {"id": identifier, "revisao": node["version"], "rotulo": node["label"],
+                "fontes": sorted(node["source_ids"]),
+                "alvos_vigentes": sorted(targets_by_indicator[identifier], key=lambda target: target["id"]),
+                "atividades_no_indicador": sorted(activity_by_node[identifier])}
+        for name, key in fields.items():
+            value = node.get(key, "")
+            normalized = " ".join(value.casefold().split())
+            if normalized:
+                groups[name][normalized].append(item | {"texto": value})
+    return {"atlas": ontology["release"], "indicadores_vigentes_examinados": examined,
+            "repeticoes_textuais_para_revisao": {
+                name: [group for _, group in sorted(matches.items()) if len(group) > 1]
+                for name, matches in groups.items()
+            }}
+
+
 def verify_reconstruction(totals, coverage):
     for scope, classes in [("all", coverage["all"]), *coverage["macros"].items()]:
         for name in totals[scope].keys() | classes.keys():
@@ -206,19 +243,22 @@ def main():
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--lacunas", action="store_true", help="emite lacunas priorizadas em JSON")
     view.add_argument("--fila", type=Path, metavar="CLASSES", help="emite a fila por nó e revisão em JSON")
+    view.add_argument("--sobreposicoes", action="store_true", help="emite descrições de indicadores repetidas para revisão")
     parser.add_argument("--macrodominio", help="filtra a fila por identificador de macrodomínio")
     parser.add_argument("--classe", help="filtra a fila por identificador de classe científica")
     args = parser.parse_args()
     if (args.macrodominio is not None or args.classe is not None) and args.fila is None:
         parser.error("Os filtros de macrodomínio e classe exigem --fila.")
     data = json.loads(args.foundation.read_text(encoding="utf-8"))
-    if args.lacunas or args.fila:
+    if args.lacunas or args.fila or args.sobreposicoes:
         try:
             if args.fila:
                 classes = json.loads(args.fila.read_text(encoding="utf-8"))
                 report = candidate_queue(data, classes, macro=args.macrodominio, scientific_class=args.classe)
-            else:
+            elif args.lacunas:
                 report = gaps(data)
+            else:
+                report = indicator_overlap(data)
         except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
             parser.error(f"Retrato de cobertura incompatível. {error}")
         print(json.dumps(report, indent=2, ensure_ascii=False))
