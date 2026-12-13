@@ -426,6 +426,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     <h4>{perspectives[perspective]}</h4>
     {perspective === 'estrutural' && <>
       {dossier.node.definition && <p>{dossier.node.definition}</p>}
+      {dossier.node.kind === 'indicador' && dossier.node.operationalization && <dl>
+        <dt>Como observar</dt><dd>{dossier.node.operationalization}</dd>
+      </dl>}
       <p>Tipo no catálogo {dossier.node.kind}. As relações indicam hierarquia, associação, sobreposição ou operacionalização candidata.</p>
       {study.related.length ? <ul>{study.related.map(({ node, predicate, direction }) =>
         <li key={node.id + predicate + direction}><a href={atlasHref(node.id, perspective, reportScope)}>{node.label}</a>

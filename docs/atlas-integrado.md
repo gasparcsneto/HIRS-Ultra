@@ -44,6 +44,10 @@ vigentes do HMAA para consentimento, protocolo, revisão, contexto e intervalo.
 
 A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
 
+A perspectiva estrutural conserva a regra de observação do indicador
+quando o dossiê é aberto. A regra vem da mesma revisão da definição
+exibida.
+
 ## Margem da jornada Deep em WebKit
 
 Na revisão `4b097d9`, quatro execuções locais sintéticas repetiram a
@@ -179,6 +183,15 @@ correspondência no catálogo formam a opção de protocolo indisponível,
 com as versões guardadas ainda visíveis em cada linha. O filtro pode ser
 combinado com contexto, método e datas. A demonstração de equivalência
 entre medições exige evidência própria.
+
+Na auditoria estática, `scripts/audit_scientific_coverage.py --sobreposicoes`
+preserva as repetições textuais e apresenta separadamente rótulos que,
+após normalizar caixa, acentos e pontuação, coincidem entre indicadores
+ligados ao mesmo alvo e revisão vigentes. Na edição 0.181.0 foram
+examinados 1.727 indicadores. A triagem encontrou dez grupos com
+definição repetida e cinco com operação repetida, sem rótulos repetidos
+nessa vizinhança. Os grupos são candidatos à revisão conceitual, com
+fontes, vínculos, versões e atividades preservados.
 
 Uma convergência declarada conta registros distintos vinculados à mesma
 revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.

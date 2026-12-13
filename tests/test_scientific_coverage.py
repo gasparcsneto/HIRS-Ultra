@@ -122,7 +122,7 @@ def graph_snapshot():
     }
     foundation = {
         "ontology": {"release": "0.1-fixture", "nodes": nodes, "relations": relations},
-        "hmaa_library": {"protocols": [{"protocol": {"atlas_node": "j"}}]},
+        "hmaa_library": {"protocols": [{"id": "roteiro-j", "protocol": {"atlas_node": "j"}}]},
         "scientific_coverage": {
             "ontology_release": "0.1-fixture", "version": "1.0.0", "labels": labels,
             "all": {"agrupamento": counts(2, 0, 0), "capacidade": counts(3, 2, 1), "indicador": counts(2, 0, 1)},
@@ -188,7 +188,6 @@ class IndicatorOverlapTest(unittest.TestCase):
     def test_groups_repeated_fields_without_merging_active_indicators(self):
         data, _ = graph_snapshot()
         nodes = {node["id"]: node for node in data["ontology"]["nodes"]}
-        data["hmaa_library"]["protocols"][0]["id"] = "roteiro-j"
         nodes["i"].update(definition="Proposta descritiva", operationalization="Registrar Ação")
         nodes["j"].update(definition="Proposta descritiva", operationalization=" registrar   ação ")
         nodes["antigo"].update(operationalization="Registrar ação")
@@ -205,3 +204,20 @@ class IndicatorOverlapTest(unittest.TestCase):
         ])
         self.assertEqual(second["atividades_no_indicador"], ["roteiro-j"])
         self.assertEqual(second["texto"], " registrar   ação ")
+
+    def test_normalizes_labels_only_with_the_same_live_target(self):
+        data, _ = graph_snapshot()
+        nodes = {node["id"]: node for node in data["ontology"]["nodes"]}
+        nodes["i"]["label"] = "Ação—de escolha"
+        nodes["j"]["label"] = " ACAO DE ESCOLHA "
+        nodes["antigo"]["label"] = "Ação de escolha"
+        self.assertEqual(indicator_overlap(data)["rotulos_normalizados_no_mesmo_alvo"], [])
+        data["ontology"]["relations"].append({
+            "from": {"id": "j", "version": 1}, "to": {"id": "x", "version": 2},
+            "predicate": "operacionaliza", "source_ids": ["fonte-secundaria"],
+        })
+        report = indicator_overlap(data)
+        match, = report["rotulos_normalizados_no_mesmo_alvo"]
+        self.assertEqual((match["alvo"], match["revisao"], match["rotulo_normalizado"]), ("x", 2, "acao de escolha"))
+        self.assertEqual([item["id"] for item in match["indicadores"]], ["i", "j"])
+        self.assertEqual(report["repeticoes_textuais_para_revisao"]["rotulo"], [])

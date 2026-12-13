@@ -1470,7 +1470,8 @@ for (const [index, journey] of participantJourneys.entries()) {
       }
       const scopedReport = '/api/personal/hmaa?scope=' + encodeURIComponent(report.scope)
       const latest = (await (await request.get(scopedReport)).json()).report.provenance
-      const observations = (await (await request.get(dossierPath)).json()).atlas_evidence.observations
+      const dossier = await (await request.get(dossierPath)).json()
+      const observations = dossier.atlas_evidence.observations
       expect(latest).toHaveLength(3)
       expect(observations).toHaveLength(3)
       for (const rows of [latest, observations]) {
@@ -1569,6 +1570,11 @@ for (const [index, journey] of participantJourneys.entries()) {
       await indicatorLink.click()
       await expect(page).toHaveURL(atlasPath(journey.node, 'processual'))
       await expect(perspective).toHaveValue('processual')
+      await perspective.selectOption('estrutural')
+      const structural = page.getByRole('region', { name: 'Estrutural', exact: true })
+      await expect(structural.getByText('Como observar', { exact: true })).toBeVisible()
+      expect(dossier.node.operationalization).toBeTruthy()
+      await expect(structural.getByText(dossier.node.operationalization, { exact: true })).toBeVisible()
       await returnToReport.click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)

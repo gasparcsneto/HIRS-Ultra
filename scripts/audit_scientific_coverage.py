@@ -5,7 +5,9 @@ from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
+import re
 import sys
+import unicodedata
 
 COUNTS = ("catalogued", "operationalized", "with_activity", "with_experiment",
           "with_automated_experiment", "documented_psychometrics")
@@ -154,6 +156,7 @@ def indicator_overlap(foundation):
 
     fields = {"rotulo": "label", "definicao": "definition", "operacao": "operationalization"}
     groups = {name: defaultdict(list) for name in fields}
+    label_groups = defaultdict(list)
     examined = 0
     for identifier, node in sorted(nodes.items()):
         if node["kind"] != "indicador":
@@ -163,6 +166,12 @@ def indicator_overlap(foundation):
                 "fontes": sorted(node["source_ids"]),
                 "alvos_vigentes": sorted(targets_by_indicator[identifier], key=lambda target: target["id"]),
                 "atividades_no_indicador": sorted(activity_by_node[identifier])}
+        decomposed = unicodedata.normalize("NFKD", node["label"].casefold())
+        plain = "".join(char for char in decomposed if not unicodedata.combining(char))
+        normalized_label = " ".join(re.findall(r"[^\W_]+", plain))
+        if normalized_label:
+            for target in item["alvos_vigentes"]:
+                label_groups[target["id"], target["revisao"], normalized_label].append(item)
         for name, key in fields.items():
             value = node.get(key, "")
             normalized = " ".join(value.casefold().split())
@@ -172,7 +181,11 @@ def indicator_overlap(foundation):
             "repeticoes_textuais_para_revisao": {
                 name: [group for _, group in sorted(matches.items()) if len(group) > 1]
                 for name, matches in groups.items()
-            }}
+            },
+            "rotulos_normalizados_no_mesmo_alvo": [
+                {"alvo": target, "revisao": revision, "rotulo_normalizado": label, "indicadores": items}
+                for (target, revision, label), items in sorted(label_groups.items()) if len(items) > 1
+            ]}
 
 
 def verify_reconstruction(totals, coverage):
