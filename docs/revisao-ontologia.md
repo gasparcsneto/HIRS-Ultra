@@ -661,3 +661,22 @@ função de um material. Os observáveis temporizados são propostas de
 desenho sujeitas a verificação de temporização e apresentação. A
 reconsolidação, a rivalidade binocular e o pós-efeito de movimento
 permanecem no catálogo conceitual. [Lacuna atencional](https://doi.org/10.1037/0096-1523.18.3.849) · [Detecção de mudança](https://doi.org/10.1111/j.1467-9280.1997.tb00427.x) · [Análise sintática](https://doi.org/10.1016/0010-0285(82)90008-1) · [Incubação](https://doi.org/10.1037/a0014212)
+
+### Atlas 0.143.0. Apoio relatado, regulação e reconciliação narrativa
+
+Oito indicadores operacionais candidatos distinguem revisão de
+significado, alteração de uma resposta em curso, atenção durante
+uma dificuldade, modalidades de apoio, demanda e expectativa. Os
+quatro roteiros reutilizam famílias existentes. Cada coleta preserva
+sua finalidade, limitações e consentimento. As observações de apoio
+guardam separadamente disponibilidade percebida, pedido e recebimento.
+[Folha de curadoria](../catalog/sources/hio-regulacao-apoio-e-contexto-narrativo.tsv)
+
+O mesmo artigo fundamenta duas representações da sequência de
+contaminação narrativa. O grafo registra equivalência candidata
+dessa sequência e sobreposição para redenção e elaboração de
+significado, cujos recortes diferem. Os vínculos conservam as
+revisões e a procedência. Abrir um conceito vizinho mantém os
+registros individuais no nó ao qual foram vinculados. Relações
+conceituais ficam fora das contagens de operacionalização direta e
+das regras de reutilização de evidências. [Identidade narrativa](https://doi.org/10.1177/0963721413475622)

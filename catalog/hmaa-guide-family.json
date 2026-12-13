@@ -11550,6 +11550,162 @@
           "observable": "Função alternativa e condição pendente"
         }
       ]
+    },
+    {
+      "id": "registrar_duas_interpretacoes_apos_informacao",
+      "title": "Revisitar a interpretação de uma situação",
+      "instruction": "Escolha um episódio comum de que se lembra ou use um cenário fictício. Pense em um detalhe que só ficou conhecido depois da primeira interpretação.",
+      "purpose": "Descrever o significado atribuído antes e depois de considerar o detalhe.",
+      "completion": "Guardar a interpretação inicial, a informação nova e a interpretação seguinte ou indeterminada.",
+      "edition": "1.0.0",
+      "scope": "gross-processos",
+      "method": "reflexao",
+      "source": "gross-process-1998",
+      "limitation": "A reconstrução retrospectiva pode alterar a ordem lembrada. A diferença descrita não demonstra eficácia emocional.",
+      "template": {
+        "id": "revisar_decisao_com_nova_informacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs143-mudanca-de-significado-com-informacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gross-processos-mudanca",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Revisitar a interpretação de uma situação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que pensou que estava acontecendo? Diga se lembra ou está imaginando.",
+          "observable": "Interpretação inicial e procedência"
+        },
+        {
+          "prompt": "Que detalhe você considerou depois? Em que momento o conheceu?",
+          "observable": "Informação considerada e momento"
+        },
+        {
+          "prompt": "O que interpretou em seguida? Se não houve mudança, registre isso.",
+          "observable": "Interpretação seguinte ou manutenção"
+        }
+      ]
+    },
+    {
+      "id": "descrever_mudanca_de_resposta_ja_iniciada",
+      "title": "Descrever uma reação que mudou em andamento",
+      "instruction": "Lembre uma interação cotidiana de baixo risco em que ajustou uma ação que já tinha começado. Se preferir, use uma cena fictícia e indique isso.",
+      "purpose": "Situar uma mudança na ação ou expressão depois que a resposta havia começado.",
+      "completion": "Guardar a expressão inicial, a mudança percebida e a origem do exemplo.",
+      "edition": "1.0.0",
+      "scope": "gross-processos",
+      "method": "reflexao",
+      "source": "gross-process-1998",
+      "limitation": "A expressão observada e a experiência emocional podem variar de forma distinta. O relato não mede intensidade emocional.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs143-alteracao-da-expressao-em-andamento",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gross-processos-modulacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma reação que mudou em andamento». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação ou expressão você já tinha começado? A cena é lembrada ou fictícia?",
+          "observable": "Resposta inicial e procedência"
+        },
+        {
+          "prompt": "O que percebeu no momento em que decidiu alterar a resposta?",
+          "observable": "Momento percebido da decisão"
+        },
+        {
+          "prompt": "O que ocorreu em seguida com sua ação? A ordem pode ficar indeterminada.",
+          "observable": "Expressão seguinte e ordem percebida"
+        }
+      ]
+    },
+    {
+      "id": "separar_ajuda_pratica_percebida_de_ajuda_recebida",
+      "title": "Distinguir ajuda possível de ajuda recebida",
+      "instruction": "Lembre uma necessidade prática comum, como montar algo ou encontrar um material. Descreva só tipos de ajuda, sem nomes ou detalhes sobre outras pessoas.",
+      "purpose": "Reconstruir separadamente oportunidade, pedido e recebimento de ajuda prática.",
+      "completion": "Guardar tipo de necessidade, ajuda percebida e o que aconteceu com pedido e recebimento.",
+      "edition": "1.0.0",
+      "scope": "phenx-suporte-interpessoal",
+      "method": "reflexao",
+      "source": "phenx-protocols",
+      "limitation": "Disponibilidade percebida, pedido e recebimento indicam eventos distintos. O relato não mede tamanho ou qualidade da rede social.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs143-ajuda-pratica-disponivel-e-recebida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "phenx-suporte-material",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir ajuda possível de ajuda recebida». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era o tipo de necessidade prática?",
+          "observable": "Necessidade relatada"
+        },
+        {
+          "prompt": "Que ajuda parecia possível? Pode dizer que não sabia se havia ajuda disponível.",
+          "observable": "Disponibilidade percebida"
+        },
+        {
+          "prompt": "Houve pedido? O que chegou a ser recebido, se algo foi recebido?",
+          "observable": "Pedido e recebimento declarados"
+        }
+      ]
+    },
+    {
+      "id": "revisitar_demanda_e_tensao_em_duas_passagens",
+      "title": "Revisitar duas passagens de uma demanda comum",
+      "instruction": "Lembre uma demanda de baixo risco já concluída. Escolha dois momentos em que pode descrever, em termos gerais, o que era exigido e como se sentiu.",
+      "purpose": "Distinguir mudanças na demanda e na tensão relatada ao longo da ocasião.",
+      "completion": "Guardar os dois momentos, a ordem aproximada e outras mudanças declaradas.",
+      "edition": "1.0.0",
+      "scope": "sses-regulacao",
+      "method": "reflexao",
+      "source": "ocde-sses-2023",
+      "limitation": "Mudanças podem coincidir com descanso, apoio ou término da demanda. O registro não estima resistência geral nem resposta fisiológica.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs143-demanda-e-tensao-em-dois-momentos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-resistencia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Revisitar duas passagens de uma demanda comum». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "No primeiro momento, o que era exigido e que tensão, se alguma, você lembra?",
+          "observable": "Demanda e tensão na primeira passagem"
+        },
+        {
+          "prompt": "Quanto tempo aproximado passou até o segundo momento? O que mudou na demanda e na tensão?",
+          "observable": "Intervalo e segunda passagem"
+        },
+        {
+          "prompt": "Houve descanso, apoio ou outra mudança? O que não é possível situar no tempo?",
+          "observable": "Condições concomitantes e informação ausente"
+        }
+      ]
     }
   ]
 }

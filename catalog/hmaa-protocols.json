@@ -1,5 +1,5 @@
 {
-  "version": "1.58.0",
+  "version": "1.59.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -19463,6 +19463,186 @@
               "id": "qualificar",
               "prompt": "Que outra função imaginou para a situação? O que exigiria uma tentativa para confirmar que funciona?",
               "observable": "Função alternativa e condição pendente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_duas_interpretacoes_apos_informacao",
+      "title": "Revisitar a interpretação de uma situação",
+      "instruction": "Escolha um episódio comum de que se lembra ou use um cenário fictício. Pense em um detalhe que só ficou conhecido depois da primeira interpretação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "gross-processos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o significado atribuído antes e depois de considerar o detalhe.",
+        "completion": "Guardar a interpretação inicial, a informação nova e a interpretação seguinte ou indeterminada.",
+        "limitation": "A reconstrução retrospectiva pode alterar a ordem lembrada. A diferença descrita não demonstra eficácia emocional.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Revisitar a interpretação de uma situação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs143-mudanca-de-significado-com-informacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de revisar_decisao_com_nova_informacao, edição 1.0.0. Indicador hirs143-mudanca-de-significado-com-informacao, revisão 1. Fonte gross-process-1998. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que pensou que estava acontecendo? Diga se lembra ou está imaginando.",
+              "observable": "Interpretação inicial e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que detalhe você considerou depois? Em que momento o conheceu?",
+              "observable": "Informação considerada e momento"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que interpretou em seguida? Se não houve mudança, registre isso.",
+              "observable": "Interpretação seguinte ou manutenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_mudanca_de_resposta_ja_iniciada",
+      "title": "Descrever uma reação que mudou em andamento",
+      "instruction": "Lembre uma interação cotidiana de baixo risco em que ajustou uma ação que já tinha começado. Se preferir, use uma cena fictícia e indique isso.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "gross-processos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma mudança na ação ou expressão depois que a resposta havia começado.",
+        "completion": "Guardar a expressão inicial, a mudança percebida e a origem do exemplo.",
+        "limitation": "A expressão observada e a experiência emocional podem variar de forma distinta. O relato não mede intensidade emocional.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma reação que mudou em andamento». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs143-alteracao-da-expressao-em-andamento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs143-alteracao-da-expressao-em-andamento, revisão 1. Fonte gross-process-1998. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação ou expressão você já tinha começado? A cena é lembrada ou fictícia?",
+              "observable": "Resposta inicial e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que percebeu no momento em que decidiu alterar a resposta?",
+              "observable": "Momento percebido da decisão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ocorreu em seguida com sua ação? A ordem pode ficar indeterminada.",
+              "observable": "Expressão seguinte e ordem percebida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_ajuda_pratica_percebida_de_ajuda_recebida",
+      "title": "Distinguir ajuda possível de ajuda recebida",
+      "instruction": "Lembre uma necessidade prática comum, como montar algo ou encontrar um material. Descreva só tipos de ajuda, sem nomes ou detalhes sobre outras pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "phenx-suporte-interpessoal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Reconstruir separadamente oportunidade, pedido e recebimento de ajuda prática.",
+        "completion": "Guardar tipo de necessidade, ajuda percebida e o que aconteceu com pedido e recebimento.",
+        "limitation": "Disponibilidade percebida, pedido e recebimento indicam eventos distintos. O relato não mede tamanho ou qualidade da rede social.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir ajuda possível de ajuda recebida». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs143-ajuda-pratica-disponivel-e-recebida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs143-ajuda-pratica-disponivel-e-recebida, revisão 1. Fonte phenx-protocols. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o tipo de necessidade prática?",
+              "observable": "Necessidade relatada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ajuda parecia possível? Pode dizer que não sabia se havia ajuda disponível.",
+              "observable": "Disponibilidade percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve pedido? O que chegou a ser recebido, se algo foi recebido?",
+              "observable": "Pedido e recebimento declarados"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "revisitar_demanda_e_tensao_em_duas_passagens",
+      "title": "Revisitar duas passagens de uma demanda comum",
+      "instruction": "Lembre uma demanda de baixo risco já concluída. Escolha dois momentos em que pode descrever, em termos gerais, o que era exigido e como se sentiu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sses-regulacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir mudanças na demanda e na tensão relatada ao longo da ocasião.",
+        "completion": "Guardar os dois momentos, a ordem aproximada e outras mudanças declaradas.",
+        "limitation": "Mudanças podem coincidir com descanso, apoio ou término da demanda. O registro não estima resistência geral nem resposta fisiológica.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Revisitar duas passagens de uma demanda comum». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs143-demanda-e-tensao-em-dois-momentos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs143-demanda-e-tensao-em-dois-momentos, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "No primeiro momento, o que era exigido e que tensão, se alguma, você lembra?",
+              "observable": "Demanda e tensão na primeira passagem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quanto tempo aproximado passou até o segundo momento? O que mudou na demanda e na tensão?",
+              "observable": "Intervalo e segunda passagem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve descanso, apoio ou outra mudança? O que não é possível situar no tempo?",
+              "observable": "Condições concomitantes e informação ausente"
             }
           ]
         }

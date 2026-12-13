@@ -1,6 +1,6 @@
 {
-  "version": "1.48.0",
-  "ontology_release": "0.142.0",
+  "version": "1.49.0",
+  "ontology_release": "0.143.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7087,6 +7087,54 @@
       "context": "Dois problemas originais comparáveis, com pausa escolhida ou programada.",
       "window": "Uma primeira tentativa, intervalo e tentativa posterior.",
       "limitation": "Prática, descanso e mudança de estratégia explicam diferenças possíveis. O protocolo não identifica processamento inconsciente."
+    },
+    "hirs143-mudanca-de-significado-com-informacao": {
+      "method": "Relato situado de interpretação antes e depois de uma informação.",
+      "context": "Ocasião de baixo risco já encerrada ou vinheta declarada fictícia.",
+      "window": "Uma passagem identificada entre as duas interpretações.",
+      "limitation": "A reconstrução retrospectiva pode alterar a ordem lembrada. A diferença descrita não demonstra eficácia emocional."
+    },
+    "hirs143-alteracao-da-expressao-em-andamento": {
+      "method": "Autorrelato voluntário de uma sequência de resposta.",
+      "context": "Interação de baixo risco, sem guardar nomes ou o conteúdo da fala de terceiros.",
+      "window": "Uma sequência curta após a resposta inicial declarada.",
+      "limitation": "A expressão observada e a experiência emocional podem variar de forma distinta. O relato não mede intensidade emocional."
+    },
+    "hirs143-foco-restrito-diante-de-dificuldade": {
+      "method": "Autorreflexão facultativa sobre uma ocasião escolhida.",
+      "context": "Dificuldade comum, sem necessidade de descrever eventos íntimos.",
+      "window": "Um episódio breve e o momento lembrado de mudança do foco.",
+      "limitation": "Escolha retrospectiva e informação disponível afetam o foco relatado. A observação não identifica ruminação clínica ou disposição estável."
+    },
+    "hirs143-ajuda-pratica-disponivel-e-recebida": {
+      "method": "Registro voluntário de uma necessidade e das opções percebidas.",
+      "context": "Atividade cotidiana em que recurso ou ajuda prática teria sido pertinente, sem identificar pessoas.",
+      "window": "Da percepção da necessidade à ocasião em que ela terminou.",
+      "limitation": "Disponibilidade percebida, pedido e recebimento indicam eventos distintos. O relato não mede tamanho ou qualidade da rede social."
+    },
+    "hirs143-escuta-e-informacao-percebidas": {
+      "method": "Autorrelato contextual de opções de apoio.",
+      "context": "Ocasião cotidiana escolhida, sem citar nomes ou registrar falas de terceiros.",
+      "window": "Entre perceber uma necessidade e decidir como lidar com ela.",
+      "limitation": "As duas modalidades podem compartilhar a mesma origem. A coexistência relatada não constitui evidência independente nem pontua suporte."
+    },
+    "hirs143-convivencia-agradavel-prevista-e-realizada": {
+      "method": "Relato sobre uma possibilidade de convivência e seu desfecho.",
+      "context": "Uma atividade cotidiana voluntária, sem guardar identificação de acompanhantes.",
+      "window": "Uma oportunidade percebida e seu desfecho conhecido.",
+      "limitation": "Disponibilidade de companhia e experiência agradável dependem de circunstâncias próprias. O registro não estima sociabilidade geral."
+    },
+    "hirs143-demanda-e-tensao-em-dois-momentos": {
+      "method": "Relato longitudinal descritivo, com indicação de lembrança retrospectiva.",
+      "context": "Demanda cotidiana já transcorrida, sem induzir estresse.",
+      "window": "Dois momentos declarados no mesmo episódio, com intervalo aproximado.",
+      "limitation": "Mudanças podem coincidir com descanso, apoio ou término da demanda. O registro não estima resistência geral nem resposta fisiológica."
+    },
+    "hirs143-desfecho-favoravel-esperado-e-revisto": {
+      "method": "Diário de expectativa com retorno voluntário ou relato retrospectivo marcado.",
+      "context": "Ocasião de baixo risco com desfecho observável, como conclusão de uma tarefa simples.",
+      "window": "Antes e depois da informação do desfecho ou lembrança retrospectiva rotulada.",
+      "limitation": "Expectativa favorável pode refletir pistas disponíveis e objetivos. A comparação isolada não estima estilo disposicional ou calibração probabilística."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.142.0",
+  "release": "0.143.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -43556,6 +43556,110 @@
         "cogatlas-concepts-2026-12-13"
       ],
       "operationalization": "Registrar tentativas e requisitos satisfeitos antes e após uma pausa de duração e atividade anotadas. Identificar se houve condição comparável sem pausa para futura interpretação."
+    },
+    {
+      "id": "hirs143-mudanca-de-significado-com-informacao",
+      "kind": "indicador",
+      "label": "Significado revisto após nova informação",
+      "definition": "Mudança relatada no significado atribuído a uma situação após a pessoa considerar uma informação adicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ],
+      "operationalization": "Guardar em palavras próprias a interpretação inicial, a informação considerada e a interpretação seguinte. Identificar quando cada momento foi lembrado ou observado."
+    },
+    {
+      "id": "hirs143-alteracao-da-expressao-em-andamento",
+      "kind": "indicador",
+      "label": "Alteração relatada de uma expressão iniciada",
+      "definition": "Mudança percebida em expressão ou ação que a pessoa relata já ter iniciado quando decidiu modificá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-process-1998"
+      ],
+      "operationalization": "Distinguir expressão inicial, momento em que a pessoa decidiu alterá-la e expressão seguinte. Registrar quando a ordem não é lembrada."
+    },
+    {
+      "id": "hirs143-foco-restrito-diante-de-dificuldade",
+      "kind": "indicador",
+      "label": "Foco descrito durante uma dificuldade cotidiana",
+      "definition": "Atenção que a pessoa relata ter ficado concentrada em uma parte de uma dificuldade, com eventual retomada de outras informações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ],
+      "operationalization": "Registrar a parte da situação que dominou a atenção e outra informação percebida na ocasião ou depois. Preservar a possibilidade de informar que a atenção não mudou."
+    },
+    {
+      "id": "hirs143-ajuda-pratica-disponivel-e-recebida",
+      "kind": "indicador",
+      "label": "Disponibilidade e recebimento de ajuda prática",
+      "definition": "Diferença, em uma necessidade cotidiana, entre ajuda prática considerada disponível e ajuda que a pessoa de fato relata ter recebido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Registrar categoria da necessidade, ajuda considerada possível e se houve pedido e recebimento. Permitir desconhecido em cada etapa."
+    },
+    {
+      "id": "hirs143-escuta-e-informacao-percebidas",
+      "kind": "indicador",
+      "label": "Escuta e informação percebidas como disponíveis",
+      "definition": "Descrição separada de possibilidade de escuta e de possibilidade de obter informação numa ocasião em que a pessoa considerou apoio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Entre as opções percebidas, registrar escuta, informação ou ambas. Separar o que parecia disponível do que foi procurado e recebido."
+    },
+    {
+      "id": "hirs143-convivencia-agradavel-prevista-e-realizada",
+      "kind": "indicador",
+      "label": "Convivência agradável prevista e realizada",
+      "definition": "Possibilidade percebida de compartilhar atividade agradável e descrição de sua realização naquela ocasião, quando ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "phenx-protocols"
+      ],
+      "operationalization": "Registrar o tipo de atividade, a possibilidade percebida de compartilhar e se o encontro ocorreu. Caso tenha ocorrido, permitir descrever o que foi agradável em termos gerais."
+    },
+    {
+      "id": "hirs143-demanda-e-tensao-em-dois-momentos",
+      "kind": "indicador",
+      "label": "Demanda e tensão declaradas em dois momentos",
+      "definition": "Descrição qualitativa de uma demanda percebida e da tensão relatada em dois momentos do mesmo episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Separar mudança na demanda e mudança na tensão no decorrer da ocasião. Informar tempo aproximado e se houve descanso ou apoio relatado."
+    },
+    {
+      "id": "hirs143-desfecho-favoravel-esperado-e-revisto",
+      "kind": "indicador",
+      "label": "Expectativa favorável e revisão após desfecho",
+      "definition": "Consequência favorável que a pessoa esperava para uma ocasião delimitada e revisão que relata após conhecer o resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-sses-2023"
+      ],
+      "operationalization": "Registrar expectativa sobre o desfecho antes de conhecê-lo, se houver anotação contemporânea; caso contrário, indicar que é lembrança. Anotar o que ocorreu e a revisão declarada."
     }
   ],
   "relations": [
@@ -96609,6 +96713,160 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-mudanca-de-significado-com-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-mudanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-alteracao-da-expressao-em-andamento",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-modulacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-foco-restrito-diante-de-dificuldade",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-sobreidentificacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-revisao-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-ajuda-pratica-disponivel-e-recebida",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-material",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-escuta-e-informacao-percebidas",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-suporte-emocional-informacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-convivencia-agradavel-prevista-e-realizada",
+        "version": 1
+      },
+      "to": {
+        "id": "phenx-interacao-positiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "phenx-protocols"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-demanda-e-tensao-em-dois-momentos",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-resistencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs143-desfecho-favoravel-esperado-e-revisto",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-otimismo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-contaminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-contaminacao",
+        "version": 1
+      },
+      "predicate": "equivalencia_candidata",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-redencao",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-redencao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "to": {
+        "id": "ni-significado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mcadams-mclean-2013"
       ]
     }
   ],

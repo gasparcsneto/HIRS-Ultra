@@ -1242,6 +1242,72 @@ async fn professional_batch_rolls_back_when_one_record_has_invalid_fields() {
 }
 
 #[tokio::test]
+async fn candidate_equivalence_does_not_transfer_personal_evidence_between_nodes() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let id = "568086b2-5b62-415a-9f84-b19f61ecbfff";
+    let digital = json!({"id":id,"channel":"texto_colado","context":"cotidiano","accepted":true,
+        "consent_version":"1.0.0","content":{"kind":"texto","text":"Cena sintética com final diferente do esperado."}});
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", digital)
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    let record = json!({"node_id":"narrativa-identidade-contaminacao","node_version":1,"source_id":id,
+        "method":"dpe","direction":"inconclusiva","accepted":true});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/evidence", record)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/ni-contaminacao",
+        Value::Null,
+    )
+    .await;
+    assert!(
+        dossier["study"]["related"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|relation| {
+                relation["predicate"] == "equivalencia_candidata"
+                    && relation["node"]["id"] == "narrativa-identidade-contaminacao"
+            })
+    );
+    assert_eq!(dossier["links"], json!([]));
+    assert!(
+        !dossier["graph"]["coverage"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("observada"))
+    );
+    let (_, original) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/narrativa-identidade-contaminacao",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(original["links"].as_array().unwrap().len(), 1);
+    assert_eq!(original["links"][0]["observation"]["id"], id);
+}
+
+#[tokio::test]
 async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is_revoked() {
     let root = private_test_root();
     let router = app(

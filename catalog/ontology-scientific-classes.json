@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.142.0",
+  "ontology_release": "0.143.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3548,6 +3548,14 @@
     "hirs142-reanalise-de-frase-apos-trecho-desambiguador": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs142-resposta-por-local-avisado-e-intervalo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs142-segmentacao-de-palavra-por-unidade-sonora": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs142-tentativas-antes-e-depois-de-intervalo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs142-tentativas-antes-e-depois-de-intervalo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-ajuda-pratica-disponivel-e-recebida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-alteracao-da-expressao-em-andamento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-convivencia-agradavel-prevista-e-realizada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-demanda-e-tensao-em-dois-momentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-desfecho-favoravel-esperado-e-revisto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-escuta-e-informacao-percebidas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-foco-restrito-diante-de-dificuldade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs143-mudanca-de-significado-com-informacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }
