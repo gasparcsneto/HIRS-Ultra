@@ -1,6 +1,6 @@
 {
-  "version": "1.58.0",
-  "ontology_release": "0.152.0",
+  "version": "1.59.0",
+  "ontology_release": "0.153.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7621,6 +7621,114 @@
       "context": "Situação comum passada, com possibilidade de usar cena fictícia.",
       "window": "Da interpretação inicial ao retorno externo disponível, se houver.",
       "limitation": "Um relato de confiança não demonstra que a interpretação é fisiologicamente precisa."
+    },
+    "hirs153-barreira-prevista-e-oportunidade-depois": {
+      "method": "Diário situado com previsão e observação em campos diferentes.",
+      "context": "Tarefa diária de baixo risco que pode mudar por dependência de material ou horário.",
+      "window": "Da intenção registrada à próxima oportunidade de agir.",
+      "limitation": "A barreira prevista e a dificuldade efetiva podem divergir."
+    },
+    "hirs153-comparacao-com-conduta-do-grupo-referente": {
+      "method": "Autorreflexão com distinção entre experiência própria e frequência atribuída.",
+      "context": "Atividade comum em grupo sem nomes ou perfis identificáveis.",
+      "window": "Uma ocasião delimitada e um referente grupal declarado.",
+      "limitation": "A percepção da frequência não equivale a frequência observada na população."
+    },
+    "hirs153-horizonte-fora-de-controle-e-acao-disponivel": {
+      "method": "Planejamento descritivo de um cenário futuro próximo.",
+      "context": "Exemplo cotidiano não clínico escolhido voluntariamente.",
+      "window": "Antes de uma decisão com horizonte declarado.",
+      "limitation": "Controlabilidade percebida não demonstra controle efetivo."
+    },
+    "hirs153-chance-de-consequencia-condicional": {
+      "method": "Classificação descritiva de caso fictício.",
+      "context": "Cenário neutro de alteração de agenda com duas consequências descritas.",
+      "window": "Antes de qualquer desfecho da cena.",
+      "limitation": "A ordem declarada não representa probabilidades calibradas."
+    },
+    "hirs153-elemento-pertinente-a-uma-escolha": {
+      "method": "Leitura e anotação de mensagem própria ou ficcional.",
+      "context": "Aviso simples relacionado a escolha cotidiana.",
+      "window": "Da leitura à descrição da decisão possível.",
+      "limitation": "Relevância percebida não estabelece veracidade."
+    },
+    "hirs153-gravidade-prevista-sem-chance-equivalente": {
+      "method": "Reflexão guiada em cenário fictício sem exposição.",
+      "context": "Comparação de duas consequências de uma alteração de horário ou tarefa.",
+      "window": "Antes do desfecho narrado.",
+      "limitation": "Julgamento de magnitude e julgamento de probabilidade são registros distintos."
+    },
+    "hirs153-vulnerabilidade-propria-em-cena-com-restricao": {
+      "method": "Cenário ficcional com condições explícitas.",
+      "context": "Atividade simples que pode perder uma oportunidade de acesso ou horário.",
+      "window": "Antes de qualquer decisão sobre como agir.",
+      "limitation": "O registro não mede risco pessoal e depende das condições fornecidas."
+    },
+    "hirs153-opcao-percebida-de-recusa-e-alternativa": {
+      "method": "Autorreflexão autoral sobre escolha comum.",
+      "context": "Escolha de horário, tarefa ou lazer com regra conhecida.",
+      "window": "Da leitura da condição à seleção ou adiamento.",
+      "limitation": "Liberdade percebida não estabelece ausência de restrições objetivas."
+    },
+    "hirs153-expectativa-atribuida-e-base-documental": {
+      "method": "Autorreflexão sem identificação de terceiros.",
+      "context": "Atividade compartilhada inocua com divisão de responsabilidades.",
+      "window": "De uma conversa ou decisão à anotação da expectativa.",
+      "limitation": "Uma expectativa atribuída não estabelece adesão de outras pessoas."
+    },
+    "hirs153-descarte-antes-da-comparacao-de-opcoes": {
+      "method": "Anotação sequencial de alternativas em cenário curto.",
+      "context": "Escolha de materiais fictícios com restrição explícita.",
+      "window": "Da leitura das opções ao conjunto final examinado.",
+      "limitation": "Simplificação e escolha final são eventos diferentes; omitir uma opção pode ter outras explicações."
+    },
+    "hirs153-origem-da-mensagem-e-indicio-de-credibilidade": {
+      "method": "Leitura de artefato fictício com campos para atribuição e verificação possível.",
+      "context": "Aviso sobre atividade comum, sem nomes reais.",
+      "window": "Da leitura à justificativa do julgamento.",
+      "limitation": "O indício percebido não confirma identidade nem correção do conteúdo."
+    },
+    "hirs153-alegacao-e-fonte-de-verificacao-posterior": {
+      "method": "Observação de informações em dois documentos fictícios, com origem declarada.",
+      "context": "Avisos simples com autor e conteúdo variáveis separadamente.",
+      "window": "Da leitura do aviso ao cotejo com a fonte adicional.",
+      "limitation": "A confiabilidade de uma afirmação não se transfere automaticamente para outra."
+    },
+    "hirs153-apoio-antecipado-e-resposta-separada": {
+      "method": "Registros de expectativa e retorno em momentos distintos.",
+      "context": "Interação cotidiana neutra, com possibilidade de usar uma situação fictícia.",
+      "window": "De antes do pedido à primeira resposta disponível.",
+      "limitation": "Ausência de resposta não demonstra recusa ou indisponibilidade permanente."
+    },
+    "hirs153-consequencia-favoravel-e-finalidade-declarada": {
+      "method": "Auto-observação descritiva de escolha hipotética.",
+      "context": "Duas consequências de uma ação de baixo risco.",
+      "window": "Antes de avaliar se o desfecho ocorreu.",
+      "limitation": "A valência para uma finalidade não se generaliza para todas as finalidades."
+    },
+    "hirs153-vulnerabilidade-alheia-atribuida-com-fonte": {
+      "method": "Leitura de cenário com papéis explícitos e informação incompleta.",
+      "context": "Cenário ficcional de alteração de acesso a atividade neutra.",
+      "window": "Da leitura à anotação da fonte da atribuição.",
+      "limitation": "A descrição não estabelece risco ou experiência de uma pessoa real."
+    },
+    "hirs153-responsavel-previsto-e-executor-disponivel": {
+      "method": "Descrição autoral ou ficcional com papéis anônimos.",
+      "context": "Atividade em grupo sem informações identificáveis.",
+      "window": "Da atribuição inicial ao registro de execução, se disponível.",
+      "limitation": "A atribuição pode refletir convenção ou interpretação; não atribui culpa."
+    },
+    "hirs153-arrependimento-previsto-condicional-ao-desfecho": {
+      "method": "Autorreflexão em escolha fictícia de baixo esforço.",
+      "context": "Duas escolhas reversíveis com consequências imaginárias.",
+      "window": "Antes da ocorrência do desfecho no cenário.",
+      "limitation": "O registro prospectivo não mede arrependimento realmente sentido."
+    },
+    "hirs153-janela-prevista-cotejada-com-tempo-disponivel": {
+      "method": "Anotação de planejamento e conferência documental.",
+      "context": "Tarefa curta com janela que pode mudar por agenda ou interrupção.",
+      "window": "Do planejamento prévio ao encerramento ou adiamento da tarefa.",
+      "limitation": "Tempo previsto, tempo disponível e duração da execução não são a mesma informação."
     }
   }
 }

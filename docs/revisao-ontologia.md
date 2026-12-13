@@ -825,3 +825,20 @@ O relato e a precisão de um sinal fisiológico exigem métodos
 distintos. Os roteiros preservam recusa, omissão e limitações.
 [Mehling et al., 2018](https://doi.org/10.1371/journal.pone.0208034) ·
 [Folha de curadoria](../catalog/sources/hio-maia2-dimensoes-e-observaveis.tsv)
+
+### Atlas 0.153.0. Crenças sobre ações, mensagens e consequências
+
+O Atlas acrescenta 20 descritores com identificadores do BCIO, quatro
+agrupamentos editoriais e 18 candidatos a indicadores diretos. O recorte
+preserva as diferenças entre frequência atribuída e expectativa normativa,
+gravidade e chance percebida, alvo próprio e alheio, credibilidade da origem
+e confiabilidade de uma afirmação. Os agrupamentos do Atlas preservam os
+identificadores e pais da ontologia de origem na folha de curadoria.
+[BCIO v2026-11-10](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/MechanismOfAction/bcio_moa.owl) ·
+[Folha de curadoria](../catalog/sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv)
+
+Seis roteiros registram fontes de aviso, alternativas antes da escolha,
+impacto condicional, janela de atividade e apoio percebido ou observado.
+Cada ficha preserva fonte, contexto, janela e limitações. As respostas são
+descritivas e as relações ontológicas se restringem à organização,
+à sobreposição e à operacionalização candidata.

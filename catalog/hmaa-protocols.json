@@ -1,5 +1,5 @@
 {
-  "version": "1.68.0",
+  "version": "1.69.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -21218,6 +21218,276 @@
               "id": "qualificar",
               "prompt": "Que outro elemento ajudou a decidir, como tempo ou condições da tarefa?",
               "observable": "Critérios adicionais"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_indicio_de_origem_em_aviso_ficticio",
+      "title": "Investigar de onde veio um aviso",
+      "instruction": "Dois avisos fictícios relatam o mesmo horário de uma oficina. Um menciona o quadro da oficina. O outro não identifica de onde veio a informação. Compare os indícios de origem disponíveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-crencas-sobre-mensagens",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar a origem declarada e o dado que permitiria verificá-la, sem atribuir veracidade ao horário.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "O indício percebido não confirma identidade nem correção do conteúdo.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Investigar de onde veio um aviso». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs153-origem-da-mensagem-e-indicio-de-credibilidade, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que origem aparece em cada aviso?",
+              "observable": "Origem declarada ou ausente"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte da justificativa vem diretamente do aviso?",
+              "observable": "Indício disponível"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação poderia confirmar a origem? Pode indicar dúvida.",
+              "observable": "Verificação possível"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_afirmacao_com_registro_independente",
+      "title": "Escolher o que poderia confirmar uma afirmação",
+      "instruction": "Um aviso fictício diz que a sala de leitura fecha às seis. Outros documentos mencionam a localização e a agenda atual da sala. Indique qual documento ajudaria a verificar o horário e como.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-crencas-sobre-mensagens",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Relacionar uma afirmação específica a uma possível verificação do conteúdo.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "A confiabilidade de uma afirmação não se transfere automaticamente para outra.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Escolher o que poderia confirmar uma afirmação». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs153-alegacao-e-fonte-de-verificacao-posterior, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual afirmação será conferida?",
+              "observable": "Afirmação em análise"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual documento tem informação pertinente? O que ele permite conferir?",
+              "observable": "Fonte independente proposta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que continuaria desconhecido depois da conferência?",
+              "observable": "Limite da verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_opcoes_antes_e_depois_de_restricao",
+      "title": "Registrar opções consideradas antes de decidir",
+      "instruction": "Imagine três soluções para uma atividade fictícia. Há um cartão grande e uma folha fina disponíveis. O quadro fica numa sala ainda fechada. Anote a lista e o que faria com essa restrição.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-julgamentos-para-agir",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir as alternativas inicialmente disponíveis, o filtro escolhido e o conjunto examinado.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "Simplificação e escolha final são eventos diferentes; omitir uma opção pode ter outras explicações.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Registrar opções consideradas antes de decidir». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-descarte-antes-da-comparacao-de-opcoes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs153-descarte-antes-da-comparacao-de-opcoes, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que alternativas estavam disponíveis ao começar?",
+              "observable": "Lista antes da filtragem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual critério usou para reduzir a lista, se a reduziu?",
+              "observable": "Critério de simplificação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais alternativas ficaram para comparar? Pode explicar se manteve todas.",
+              "observable": "Conjunto examinado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_chance_e_impacto_em_mudanca_de_agenda",
+      "title": "Distinguir chance e impacto de uma mudança",
+      "instruction": "Imagine que uma oficina atrasará talvez dez minutos. Duas consequências possíveis seriam adiar a abertura da sala ou encurtar uma pausa voluntária. Examine o que mudaria caso uma delas ocorresse.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-risco-antecipado",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar impacto condicional em campo distinto da chance atribuída.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "Julgamento de magnitude e julgamento de probabilidade são registros distintos.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Distinguir chance e impacto de uma mudança». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-gravidade-prevista-sem-chance-equivalente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs153-gravidade-prevista-sem-chance-equivalente, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual efeito teria maior impacto na sua programação se ocorresse?",
+              "observable": "Impacto em caso de ocorrência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual efeito parece mais provável com o que a cena diz, se for possível julgar?",
+              "observable": "Chance percebida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação mudaria um dos julgamentos?",
+              "observable": "Informação adicional desejada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_previsao_de_tempo_e_janela_registrada",
+      "title": "Comparar tempo planejado e janela disponível",
+      "instruction": "Escolha uma tarefa simples para a qual já exista uma anotação de tempo previsto. Consulte o registro do período que de fato ficou livre, se foi anotado. Use somente durações aproximadas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-julgamentos-para-agir",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar janela planejada, tempo disponível e duração da execução quando registrados.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "Tempo previsto, tempo disponível e duração da execução não são a mesma informação.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Comparar tempo planejado e janela disponível». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de tempo_de_estudo, edição 1.0.0. Indicador hirs153-janela-prevista-cotejada-com-tempo-disponivel, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quanto tempo foi previsto antes da tarefa e ele parecia suficiente?",
+              "observable": "Previsão e suficiência declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quanto tempo ficou disponível segundo a anotação posterior?",
+              "observable": "Janela documentada ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O registro informa quanto durou a execução? Não é preciso estimar se isso estiver ausente.",
+              "observable": "Duração realizada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_apoio_esperado_e_retorno_disponivel",
+      "title": "Distinguir apoio esperado e retorno recebido",
+      "instruction": "Escolha uma situação de baixo risco em que possa consultar uma anotação da ajuda esperada antes de pedir e, se houver, um registro da resposta. Guarde apenas uma descrição geral e sua procedência.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-normas-e-apoio-percebidos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar expectativa, pedido e resposta com indicação temporal.",
+        "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+        "limitation": "Ausência de resposta não demonstra recusa ou indisponibilidade permanente.",
+        "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Distinguir apoio esperado e retorno recebido». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs153-apoio-antecipado-e-resposta-separada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs153-apoio-antecipado-e-resposta-separada, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que apoio esperava e quando a expectativa foi anotada?",
+              "observable": "Expectativa e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve pedido? Qual informação confirma isso, se disponível?",
+              "observable": "Pedido e base do registro"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que resposta foi registrada? Pode marcar que não houve resposta disponível.",
+              "observable": "Retorno ou ausência"
             }
           ]
         }

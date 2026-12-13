@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 493)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 430)
+        self.assertEqual(len({row["id"] for row in protocols}), 499)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 436)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 52, 2: 213, 3: 154, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 54, 2: 214, 3: 157, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,12 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+            "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+            "hirs153-descarte-antes-da-comparacao-de-opcoes",
+            "hirs153-gravidade-prevista-sem-chance-equivalente",
+            "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+            "hirs153-apoio-antecipado-e-resposta-separada",
             "hirs152-sensacao-notada-em-atividade-neutra",
             "hirs152-sensacao-e-emocao-em-campos-separados",
             "hirs152-sensacao-referida-e-decisao-de-pausa",

@@ -590,6 +590,22 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(fields["application"]["status"], "restrito")
         self.assertEqual(fields["pt_br"]["status"], "pendente")
 
+    def test_bcio_appraisal_distinguishes_source_credibility_from_verified_content(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv"
+        batch = review.load(catalog / "ontology-bcio-action-message-and-risk-appraisals-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, _, observations = current_graph(release)
+        self.assertEqual(set(observations["bcio-moa-006142"]),
+                         {"hirs153-origem-da-mensagem-e-indicio-de-credibilidade"})
+        self.assertEqual(set(observations["bcio-moa-006143"]),
+                         {"hirs153-alegacao-e-fonte-de-verificacao-posterior"})
+        self.assertFalse(observations.get("bcio-moa-006305"))
+        self.assertEqual(sum(edge["predicate"] == "operacionaliza" for edge in batch["relations"]), 18)
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1747,6 +1763,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-mfoem-afetos-e-referentes.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-eros-alvo-e-direcao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-maia2-dimensoes-e-observaveis.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

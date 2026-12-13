@@ -13071,6 +13071,240 @@
           "observable": "Critérios adicionais"
         }
       ]
+    },
+    {
+      "id": "distinguir_indicio_de_origem_em_aviso_ficticio",
+      "title": "Investigar de onde veio um aviso",
+      "instruction": "Dois avisos fictícios relatam o mesmo horário de uma oficina. Um menciona o quadro da oficina. O outro não identifica de onde veio a informação. Compare os indícios de origem disponíveis.",
+      "purpose": "Identificar a origem declarada e o dado que permitiria verificá-la, sem atribuir veracidade ao horário.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-crencas-sobre-mensagens",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "O indício percebido não confirma identidade nem correção do conteúdo.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006142",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Investigar de onde veio um aviso». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que origem aparece em cada aviso?",
+          "observable": "Origem declarada ou ausente"
+        },
+        {
+          "prompt": "Que parte da justificativa vem diretamente do aviso?",
+          "observable": "Indício disponível"
+        },
+        {
+          "prompt": "Que informação poderia confirmar a origem? Pode indicar dúvida.",
+          "observable": "Verificação possível"
+        }
+      ]
+    },
+    {
+      "id": "comparar_afirmacao_com_registro_independente",
+      "title": "Escolher o que poderia confirmar uma afirmação",
+      "instruction": "Um aviso fictício diz que a sala de leitura fecha às seis. Outros documentos mencionam a localização e a agenda atual da sala. Indique qual documento ajudaria a verificar o horário e como.",
+      "purpose": "Relacionar uma afirmação específica a uma possível verificação do conteúdo.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-crencas-sobre-mensagens",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "A confiabilidade de uma afirmação não se transfere automaticamente para outra.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006143",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Escolher o que poderia confirmar uma afirmação». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual afirmação será conferida?",
+          "observable": "Afirmação em análise"
+        },
+        {
+          "prompt": "Qual documento tem informação pertinente? O que ele permite conferir?",
+          "observable": "Fonte independente proposta"
+        },
+        {
+          "prompt": "O que continuaria desconhecido depois da conferência?",
+          "observable": "Limite da verificação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_opcoes_antes_e_depois_de_restricao",
+      "title": "Registrar opções consideradas antes de decidir",
+      "instruction": "Imagine três soluções para uma atividade fictícia. Há um cartão grande e uma folha fina disponíveis. O quadro fica numa sala ainda fechada. Anote a lista e o que faria com essa restrição.",
+      "purpose": "Distinguir as alternativas inicialmente disponíveis, o filtro escolhido e o conjunto examinado.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-julgamentos-para-agir",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Simplificação e escolha final são eventos diferentes; omitir uma opção pode ter outras explicações.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-descarte-antes-da-comparacao-de-opcoes",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006111",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Registrar opções consideradas antes de decidir». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que alternativas estavam disponíveis ao começar?",
+          "observable": "Lista antes da filtragem"
+        },
+        {
+          "prompt": "Qual critério usou para reduzir a lista, se a reduziu?",
+          "observable": "Critério de simplificação"
+        },
+        {
+          "prompt": "Quais alternativas ficaram para comparar? Pode explicar se manteve todas.",
+          "observable": "Conjunto examinado"
+        }
+      ]
+    },
+    {
+      "id": "separar_chance_e_impacto_em_mudanca_de_agenda",
+      "title": "Distinguir chance e impacto de uma mudança",
+      "instruction": "Imagine que uma oficina atrasará talvez dez minutos. Duas consequências possíveis seriam adiar a abertura da sala ou encurtar uma pausa voluntária. Examine o que mudaria caso uma delas ocorresse.",
+      "purpose": "Registrar impacto condicional em campo distinto da chance atribuída.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-risco-antecipado",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Julgamento de magnitude e julgamento de probabilidade são registros distintos.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-gravidade-prevista-sem-chance-equivalente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006030",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Distinguir chance e impacto de uma mudança». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual efeito teria maior impacto na sua programação se ocorresse?",
+          "observable": "Impacto em caso de ocorrência"
+        },
+        {
+          "prompt": "Qual efeito parece mais provável com o que a cena diz, se for possível julgar?",
+          "observable": "Chance percebida"
+        },
+        {
+          "prompt": "Que informação mudaria um dos julgamentos?",
+          "observable": "Informação adicional desejada"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_previsao_de_tempo_e_janela_registrada",
+      "title": "Comparar tempo planejado e janela disponível",
+      "instruction": "Escolha uma tarefa simples para a qual já exista uma anotação de tempo previsto. Consulte o registro do período que de fato ficou livre, se foi anotado. Use somente durações aproximadas.",
+      "purpose": "Separar janela planejada, tempo disponível e duração da execução quando registrados.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-julgamentos-para-agir",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Tempo previsto, tempo disponível e duração da execução não são a mesma informação.",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-050226",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Comparar tempo planejado e janela disponível». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quanto tempo foi previsto antes da tarefa e ele parecia suficiente?",
+          "observable": "Previsão e suficiência declarada"
+        },
+        {
+          "prompt": "Quanto tempo ficou disponível segundo a anotação posterior?",
+          "observable": "Janela documentada ou ausência"
+        },
+        {
+          "prompt": "O registro informa quanto durou a execução? Não é preciso estimar se isso estiver ausente.",
+          "observable": "Duração realizada ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "situar_apoio_esperado_e_retorno_disponivel",
+      "title": "Distinguir apoio esperado e retorno recebido",
+      "instruction": "Escolha uma situação de baixo risco em que possa consultar uma anotação da ajuda esperada antes de pedir e, se houver, um registro da resposta. Guarde apenas uma descrição geral e sua procedência.",
+      "purpose": "Separar expectativa, pedido e resposta com indicação temporal.",
+      "completion": "Guardar respostas disponíveis ou a indicação de omissão ou dúvida.",
+      "edition": "1.0.0",
+      "scope": "bcio-normas-e-apoio-percebidos",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Ausência de resposta não demonstra recusa ou indisponibilidade permanente.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs153-apoio-antecipado-e-resposta-separada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006146",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado as respostas voluntárias a «Distinguir apoio esperado e retorno recebido». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que apoio esperava e quando a expectativa foi anotada?",
+          "observable": "Expectativa e origem"
+        },
+        {
+          "prompt": "Houve pedido? Qual informação confirma isso, se disponível?",
+          "observable": "Pedido e base do registro"
+        },
+        {
+          "prompt": "Que resposta foi registrada? Pode marcar que não houve resposta disponível.",
+          "observable": "Retorno ou ausência"
+        }
+      ]
     }
   ]
 }
