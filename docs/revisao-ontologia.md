@@ -1323,3 +1323,18 @@ contextos de baixo impacto. A referência fundamenta o mapa de facetas.
 A equivalência com itens, escalas ou medidas do BFI-2 exigiria estudos
 próprios. A edição instrumental segue no fluxo de elegibilidade.
 [Folha de curadoria](../catalog/sources/hio-facetas-bfi2-observaveis.tsv) · [Artigo de desenvolvimento do BFI-2](https://doi.org/10.1037/pspp0000096)
+
+### Atlas 0.187.0. Ações observáveis e condições da tarefa
+
+Dezesseis primeiros indicadores cobrem oito macrodomínios. Distinguem
+semelhança sonora, correspondência escrita e som, origem do acionamento,
+execução musical, critérios de criatividade e comportamentos situados.
+Os desenhos de percepção e agência documentam as condições que teriam
+de ser controladas. A temporização nominal pertence ao software e a
+latência física requer calibração independente.
+
+Três roteiros originais registram tentativas após um obstáculo, um padrão
+escolhido antes de agir e a abertura e continuidade de um contato.
+Preservam origem, contexto e as situações em que faltou oportunidade.
+Descrições corporais usam cenas fictícias sem indução de sintomas.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-acoes-em-condicoes-distintas.tsv)

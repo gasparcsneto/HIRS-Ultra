@@ -1,6 +1,6 @@
 {
-  "version": "1.92.0",
-  "ontology_release": "0.186.0",
+  "version": "1.93.0",
+  "ontology_release": "0.187.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10219,6 +10219,102 @@
       "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
       "window": "Uma oportunidade com o mesmo enunciado antes da conclusão.",
       "limitation": "Contagem de propostas não demonstra originalidade normativa, habilidade ou espontaneidade em outro contexto. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs187-erro-de-ordem-por-semelhanca-sonora-prevista": {
+      "method": "Desenho candidato com condições contrastantes e registro de respostas. A operação exige verificação antes de uso.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas condições de sequência curta registradas após cada apresentação.",
+      "limitation": "A manipulação confunde facilidade perceptiva se os sons não forem igualmente distinguíveis. Transposições não isolam armazenamento fonológico. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-correspondencia-grafema-som-em-forma-nova": {
+      "method": "Desenho candidato com condições contrastantes e registro de respostas. A operação exige verificação antes de uso.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma oportunidade de leitura de forma nova antes de devolver exemplos.",
+      "limitation": "Uma correspondência relatada pode refletir analogia, regras concorrentes ou familiaridade. O registro não identifica por si só a rota de leitura. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-intervalo-percebido-e-atraso-programado": {
+      "method": "Desenho candidato com condições contrastantes e registro de respostas. A operação exige verificação antes de uso.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Comparação por bloco com ordem armazenada e configuração do dispositivo.",
+      "limitation": "O atraso programado é diferente da latência física e a comparação depende do controle de expectativas e eventos de entrada. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-intensidade-referida-em-duas-origens-de-sinal": {
+      "method": "Desenho candidato com condições contrastantes e registro de respostas. A operação exige verificação antes de uso.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma comparação pareada com parâmetros e ordenação verificados antes da análise.",
+      "limitation": "A expectativa e diferenças físicas podem produzir o mesmo padrão. Uma comparação isolada não caracteriza atenuação nem senso de agência. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-identificacao-de-personagem-com-pistas-removidas": {
+      "method": "Desenho candidato com condições contrastantes e registro de respostas. A operação exige verificação antes de uso.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma série de oportunidades com conjunto de pistas declarado antes de cada resposta.",
+      "limitation": "Distinguir personagens esquemáticas também depende de memória e percepção e não demonstra reconhecimento de pessoas em ambiente real. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-sequencia-em-teclado-e-notas-ausentes": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Trecho musical autorizado em uma ocasião com condições declaradas.",
+      "limitation": "Disponibilidade do instrumento, afinação e treinamento afetam a coleta. Uma sequência não mede capacidade musical geral. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-sequencia-em-cordas-com-troca-de-corda": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um motivo delimitado e uma tentativa nas condições indicadas pela pessoa.",
+      "limitation": "O registro é inaplicável sem oportunidade. Postura, experiência e arranjo escolhido afetam a interpretação e não sustentam juízo de competência. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-novidade-e-adequacao-julgadas-separadamente": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma proposta com critérios e conjunto de comparação documentados na mesma ocasião.",
+      "limitation": "Juízos podem compartilhar origem e expectativas. A novidade depende do conjunto considerado e não prova criatividade individual. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-tentativas-apos-obstaculo-identificado": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma tarefa do obstáculo até retomada ou encerramento.",
+      "limitation": "Persistir e optar por parar podem ser decisões apropriadas em condições diferentes. A quantidade de tentativas não estabelece traço. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-referencia-de-desempenho-e-criterio-escolhido": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma declaração anterior à ação, com verificação posterior opcional e separada.",
+      "limitation": "Um padrão declarado não informa motivação estável nem indica desempenho alcançado. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-ajuste-emocional-intencional-e-expressao-descrita": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um episódio com informação sobre ordem da escolha e da expressão.",
+      "limitation": "Expressão relatada pode diferir da experiência afetiva e do efeito sobre outras pessoas. O indicador não mede saúde mental. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-contato-iniciado-e-conversa-mantida": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um contato documentado do início conhecido ao encerramento ou à lacuna.",
+      "limitation": "Escolha e oportunidade de contato podem depender de turno, familiaridade e acessibilidade. Número de falas não define sociabilidade. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-participacao-social-e-vigor-declarados": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um trecho de encontro voluntário, anotado posteriormente.",
+      "limitation": "Vigor referido é diferente de movimento, iniciativa ou duração. Uma situação não permite inferir estilo de participação. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-tremor-relatado-e-sequencia-de-ocorrencia": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma cena fictícia, com indicação de momento disponível ou ausente.",
+      "limitation": "Uma descrição não confirma tremor medido, direção causal ou condição clínica. Nenhuma provocação corporal é necessária. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-afastamento-visivel-e-mudanca-de-distancia": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas cenas por desenho em uma interação esquemática.",
+      "limitation": "Enquadramento e perspectiva podem alterar distância aparente. Afastamento descrito não demonstra evitação, crença ou afeto. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs187-tensao-corporal-referida-e-regiao-delimitada": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma cena fictícia com descrição e ordem disponíveis.",
+      "limitation": "Sensação e atividade muscular eletrofisiológica são coisas diferentes. O relato não permite diagnóstico nem atribuição causal. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
     }
   }
 }

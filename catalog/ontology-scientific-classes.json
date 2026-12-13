@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.186.0",
+  "ontology_release": "0.187.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4310,6 +4310,22 @@
     "hirs186-propriedade-sensorial-espontaneamente-destacada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs186-reformulacao-de-frase-apos-objecao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs186-transicao-afetiva-e-referencia-temporal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs186-trechos-concluidos-de-tarefa-planejada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs186-trechos-concluidos-de-tarefa-planejada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-afastamento-visivel-e-mudanca-de-distancia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-ajuste-emocional-intencional-e-expressao-descrita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-contato-iniciado-e-conversa-mantida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-correspondencia-grafema-som-em-forma-nova": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-erro-de-ordem-por-semelhanca-sonora-prevista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-identificacao-de-personagem-com-pistas-removidas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-intensidade-referida-em-duas-origens-de-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-intervalo-percebido-e-atraso-programado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-novidade-e-adequacao-julgadas-separadamente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-participacao-social-e-vigor-declarados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-referencia-de-desempenho-e-criterio-escolhido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-sequencia-em-cordas-com-troca-de-corda": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-sequencia-em-teclado-e-notas-ausentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-tensao-corporal-referida-e-regiao-delimitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-tentativas-apos-obstaculo-identificado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs187-tremor-relatado-e-sequencia-de-ocorrencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

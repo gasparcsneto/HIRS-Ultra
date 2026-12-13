@@ -19194,6 +19194,123 @@
           "observable": "Apreciação opcional"
         }
       ]
+    },
+    {
+      "id": "acompanhar_tentativa_depois_de_obstaculo",
+      "title": "Acompanhar uma tentativa depois de um obstáculo",
+      "instruction": "Escolha uma tarefa simples já prevista. Caso ocorra um obstáculo, anote esse momento e a opção que decidiu seguir, inclusive se preferiu parar.",
+      "purpose": "Documentar tentativas após um obstáculo preservando a opção de encerrar e a falta de oportunidade.",
+      "completion": "Concluir depois de indicar o obstáculo e o que fez ou o que ficou sem observação. Não é preciso provocar um obstáculo.",
+      "edition": "1.0.0",
+      "scope": "sses-tarefas",
+      "method": "observacao",
+      "source": "ocde-sses-2023",
+      "limitation": "Persistir e optar por parar podem ser decisões apropriadas em condições diferentes. A quantidade de tentativas não estabelece traço.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs187-tentativas-apos-obstaculo-identificado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-persistencia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha descrição voluntária do obstáculo e da decisão de continuar ou encerrar, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa estava prevista e em que ponto encontrou um obstáculo, se houve?",
+          "observable": "Tarefa e obstáculo ou falta de oportunidade"
+        },
+        {
+          "prompt": "Você decidiu tentar outro passo, interromper ou deixar a decisão em aberto?",
+          "observable": "Decisão sobre próximo passo"
+        },
+        {
+          "prompt": "Se tentou, o que de fato fez e que condição facilitou ou dificultou o próximo passo?",
+          "observable": "Tentativa feita e condição relatada"
+        }
+      ]
+    },
+    {
+      "id": "declarar_padrao_antes_da_atividade",
+      "title": "Declarar um padrão antes de uma atividade",
+      "instruction": "Antes de uma atividade cotidiana breve, escolha um padrão concreto que possa descrever. Você pode voltar depois e registrar apenas o que souber.",
+      "purpose": "Situar a origem e o significado de um padrão de desempenho adotado em uma tarefa específica.",
+      "completion": "Concluir depois de guardar o padrão e sua origem ou marcar o padrão como pendente. A verificação posterior é opcional.",
+      "edition": "1.0.0",
+      "scope": "sses-tarefas",
+      "method": "observacao",
+      "source": "ocde-sses-2023",
+      "limitation": "Um padrão declarado não informa motivação estável nem indica desempenho alcançado.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs187-referencia-de-desempenho-e-criterio-escolhido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-realizacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar o padrão e a origem que eu indicar para esta atividade no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade você escolheu e que padrão observável deseja usar?",
+          "observable": "Atividade e padrão"
+        },
+        {
+          "prompt": "Você formulou o padrão, recebeu a exigência de outra fonte, ou houve participação de ambas?",
+          "observable": "Origem declarada do padrão"
+        },
+        {
+          "prompt": "Como verificaria o padrão? Se já conferiu, qual informação distinta registrou?",
+          "observable": "Forma de verificação ou resultado conhecido"
+        }
+      ]
+    },
+    {
+      "id": "descrever_abertura_e_seguimento_de_contato",
+      "title": "Descrever a abertura e o seguimento de um contato",
+      "instruction": "Use uma cena fictícia ou uma interação breve de baixo impacto. Omitir nomes, lugares precisos e diálogos de outras pessoas.",
+      "purpose": "Separar oportunidade, início e continuidade de contato em uma ocasião delimitada.",
+      "completion": "Concluir depois de registrar o que sabe sobre oportunidade, início e continuidade. Indique quando o restante ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "sses-interacao",
+      "method": "observacao",
+      "source": "ocde-sses-2023",
+      "limitation": "Escolha e oportunidade de contato podem depender de turno, familiaridade e acessibilidade. Número de falas não define sociabilidade.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs187-contato-iniciado-e-conversa-mantida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-sociabilidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha descrição da oportunidade e do contato em termos gerais, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que oportunidade de contato apareceu e que condição limitava ou facilitava a troca?",
+          "observable": "Oportunidade e condição"
+        },
+        {
+          "prompt": "O que iniciou o contato, se ele chegou a começar?",
+          "observable": "Abertura descrita ou lacuna"
+        },
+        {
+          "prompt": "Que ação deu continuidade ao contato, ou como ele chegou ao fim?",
+          "observable": "Continuidade, encerramento ou lacuna"
+        }
+      ]
     }
   ]
 }

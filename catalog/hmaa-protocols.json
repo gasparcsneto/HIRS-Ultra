@@ -1,5 +1,5 @@
 {
-  "version": "1.100.0",
+  "version": "1.101.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28448,6 +28448,141 @@
               "id": "qualificar",
               "prompt": "Você quer registrar alguma apreciação? É possível deixar essa parte em branco.",
               "observable": "Apreciação opcional"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "acompanhar_tentativa_depois_de_obstaculo",
+      "title": "Acompanhar uma tentativa depois de um obstáculo",
+      "instruction": "Escolha uma tarefa simples já prevista. Caso ocorra um obstáculo, anote esse momento e a opção que decidiu seguir, inclusive se preferiu parar.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "sses-tarefas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar tentativas após um obstáculo preservando a opção de encerrar e a falta de oportunidade.",
+        "completion": "Concluir depois de indicar o obstáculo e o que fez ou o que ficou sem observação. Não é preciso provocar um obstáculo.",
+        "limitation": "Persistir e optar por parar podem ser decisões apropriadas em condições diferentes. A quantidade de tentativas não estabelece traço.",
+        "consent": "Autorizo guardar minha descrição voluntária do obstáculo e da decisão de continuar ou encerrar, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs187-tentativas-apos-obstaculo-identificado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs187-tentativas-apos-obstaculo-identificado, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa estava prevista e em que ponto encontrou um obstáculo, se houve?",
+              "observable": "Tarefa e obstáculo ou falta de oportunidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você decidiu tentar outro passo, interromper ou deixar a decisão em aberto?",
+              "observable": "Decisão sobre próximo passo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se tentou, o que de fato fez e que condição facilitou ou dificultou o próximo passo?",
+              "observable": "Tentativa feita e condição relatada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "declarar_padrao_antes_da_atividade",
+      "title": "Declarar um padrão antes de uma atividade",
+      "instruction": "Antes de uma atividade cotidiana breve, escolha um padrão concreto que possa descrever. Você pode voltar depois e registrar apenas o que souber.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "sses-tarefas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar a origem e o significado de um padrão de desempenho adotado em uma tarefa específica.",
+        "completion": "Concluir depois de guardar o padrão e sua origem ou marcar o padrão como pendente. A verificação posterior é opcional.",
+        "limitation": "Um padrão declarado não informa motivação estável nem indica desempenho alcançado.",
+        "consent": "Autorizo guardar o padrão e a origem que eu indicar para esta atividade no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs187-referencia-de-desempenho-e-criterio-escolhido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs187-referencia-de-desempenho-e-criterio-escolhido, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade você escolheu e que padrão observável deseja usar?",
+              "observable": "Atividade e padrão"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você formulou o padrão, recebeu a exigência de outra fonte, ou houve participação de ambas?",
+              "observable": "Origem declarada do padrão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como verificaria o padrão? Se já conferiu, qual informação distinta registrou?",
+              "observable": "Forma de verificação ou resultado conhecido"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_abertura_e_seguimento_de_contato",
+      "title": "Descrever a abertura e o seguimento de um contato",
+      "instruction": "Use uma cena fictícia ou uma interação breve de baixo impacto. Omitir nomes, lugares precisos e diálogos de outras pessoas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "sses-interacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar oportunidade, início e continuidade de contato em uma ocasião delimitada.",
+        "completion": "Concluir depois de registrar o que sabe sobre oportunidade, início e continuidade. Indique quando o restante ficou em aberto.",
+        "limitation": "Escolha e oportunidade de contato podem depender de turno, familiaridade e acessibilidade. Número de falas não define sociabilidade.",
+        "consent": "Autorizo guardar minha descrição da oportunidade e do contato em termos gerais, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs187-contato-iniciado-e-conversa-mantida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs187-contato-iniciado-e-conversa-mantida, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que oportunidade de contato apareceu e que condição limitava ou facilitava a troca?",
+              "observable": "Oportunidade e condição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que iniciou o contato, se ele chegou a começar?",
+              "observable": "Abertura descrita ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que ação deu continuidade ao contato, ou como ele chegou ao fim?",
+              "observable": "Continuidade, encerramento ou lacuna"
             }
           ]
         }

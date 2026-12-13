@@ -2913,6 +2913,15 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_actions_by_condition_add_situated_first_observables(self):
+        self.assert_new_direct_observations(
+            "ontology-actions-by-condition-batch.json",
+            "hio-acoes-em-condicoes-distintas.tsv", 16,
+            {"macro-04", "macro-08", "macro-09", "macro-24", "macro-26", "macro-27", "macro-35", "macro-37"},
+            {"cogatlas-concepts-2026-12-13", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes",
+             "obo-mf-2025-07-08", "obo-mfoem-2025-07-31", "ocde-sses-2023", "via-classificacao-2004"},
+        )
+
     def test_bfi2_situated_facet_links_preserve_provenance_and_first_observables(self):
         self.assert_new_direct_observations(
             "ontology-bfi2-situated-facets-batch.json",
