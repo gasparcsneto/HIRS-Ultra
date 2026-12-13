@@ -1,6 +1,6 @@
 {
-  "version": "1.88.0",
-  "ontology_release": "0.182.0",
+  "version": "1.89.0",
+  "ontology_release": "0.183.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9865,6 +9865,60 @@
       "context": "Tarefa original de classificação e ação em janelas.",
       "window": "Uma série por tipo de estímulo.",
       "limitation": "O encerramento voluntário é distinto de interrupção técnica, prazo completo e ação omitida."
+    },
+    "hirs183-apreciacao-em-episodio-de-memoria": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Um episódio e sua apreciação situada.",
+      "limitation": "Uma avaliação situada depende da expectativa e do contexto narrados."
+    },
+    "hirs183-variacao-de-apreciacao-entre-contextos": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Dois contextos explicitamente registrados.",
+      "limitation": "Diferenças entre ocasiões podem refletir exigências, oportunidades ou bases de comparação diferentes."
+    },
+    "hirs183-expectativa-e-avaliacao-depois-de-lembrar": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Dois registros em ordem, antes e depois da ocasião.",
+      "limitation": "A mudança de apreciação depende da expectativa expressa e do recorte. Não estima mudança cognitiva."
+    },
+    "hirs183-ocorrencia-de-esquecimento-e-origem": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Uma oportunidade ligada a uma origem de informação declarada.",
+      "limitation": "A fonte pode sustentar uma parte do episódio. A capacidade geral e o mecanismo do esquecimento permanecem indeterminados."
+    },
+    "hirs183-lembranca-antes-ou-apos-uma-pista": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Uma oportunidade com marca temporal relativa a uma pista.",
+      "limitation": "O relato não identifica efeito causal da pista ou capacidade de recuperação."
+    },
+    "hirs183-oportunidades-de-lembrar-e-lacunas": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Janela de diário previamente delimitada.",
+      "limitation": "A disponibilidade de registro e as oportunidades observadas podem variar com contexto e adesão."
+    },
+    "hirs183-recurso-externo-usado-para-lembrar": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Uma ocasião de preparação ou uso de recurso.",
+      "limitation": "Uso declarado e disponibilidade não estabelecem eficácia da estratégia."
+    },
+    "hirs183-estrategia-interna-relatada-por-ocasiao": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Uma ocasião de estratégia, com registro voluntário.",
+      "limitation": "O relato não verifica a execução interna ou seus efeitos."
+    },
+    "hirs183-recurso-planejado-e-execucao": {
+      "method": "Registro original e voluntário da descrição declarada, com origem e contexto próprios.",
+      "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
+      "window": "Um plano e seu seguimento na ocasião pretendida.",
+      "limitation": "O uso relatado não estabelece benefício. Ocasião indisponível permanece uma categoria própria."
     }
   }
 }

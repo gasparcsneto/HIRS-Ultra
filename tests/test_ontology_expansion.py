@@ -2891,6 +2891,28 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual({key: links[target][key] for key in old_links[target]}, old_links[target])
             self.assertEqual(links[target][source], set(before[target]["source_ids"]))
 
+    def test_everyday_metamemory_separates_beliefs_and_strategy_observations(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-everyday-metamemory-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-metamemoria-cotidiana.tsv"
+        sources = review.load(catalog / "sources/hio-metamemoria-cotidiana-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        active, parents, links = current_graph(release)
+        scope = "mmq183-metamemoria-cotidiana"
+        self.assertEqual(parents[scope], {"macro-14"})
+        concepts = {
+            "mmq183-satisfacao-com-memoria", "mmq183-habilidade-memoria-percebida",
+            "mmq183-estrategias-memoria-declaradas",
+        }
+        for key in concepts:
+            self.assertEqual(parents[key], {scope})
+            self.assertEqual(len(links[key]), 3)
+            self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
+        self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
+
     def test_experience_and_learning_observables_add_distinct_first_links(self):
         self.assert_new_direct_observations(
             "ontology-experience-and-learning-observables-batch.json",

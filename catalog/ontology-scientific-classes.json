@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.182.0",
+  "ontology_release": "0.183.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4242,6 +4242,19 @@
     "hirs182-recusa-explicita-na-comparacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs182-resposta-afirmativa-com-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs182-resposta-negativa-sem-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs182-resposta-sem-probabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs182-resposta-sem-probabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-apreciacao-em-episodio-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-estrategia-interna-relatada-por-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-expectativa-e-avaliacao-depois-de-lembrar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-lembranca-antes-ou-apos-uma-pista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-ocorrencia-de-esquecimento-e-origem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-oportunidades-de-lembrar-e-lacunas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-recurso-externo-usado-para-lembrar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-recurso-planejado-e-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs183-variacao-de-apreciacao-entre-contextos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "mmq183-estrategias-memoria-declaradas": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "mmq183-habilidade-memoria-percebida": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"},
+    "mmq183-metamemoria-cotidiana": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "mmq183-satisfacao-com-memoria": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"}
   }
 }

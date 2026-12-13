@@ -1,5 +1,5 @@
 {
-  "version": "1.97.0",
+  "version": "1.98.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28178,6 +28178,51 @@
               "id": "qualificar",
               "prompt": "O que não foi possível verificar e por quê?",
               "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_esquecimento_relatado_e_indicio",
+      "title": "Separar o esquecimento relatado do indício disponível",
+      "instruction": "Imagine uma ocasião cotidiana simples ou escolha uma que você autorizou descrever. Use termos genéricos e preserve os nomes e o conteúdo de documentos. Indique separadamente o que você esperava lembrar, o que foi relatado e a origem do indício.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "mmq183-metamemoria-cotidiana",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a procedência de um esquecimento declarado em uma situação delimitada.",
+        "completion": "Guardar os campos voluntários e deixar explícito se a origem do indício está disponível, é parcial ou permanece desconhecida.",
+        "limitation": "A fonte pode sustentar uma parte do episódio. A capacidade geral e o mecanismo do esquecimento permanecem indeterminados.",
+        "consent": "Autorizo guardar minha descrição voluntária e a origem declarada do indício no laboratório local cifrado. Posso omitir respostas, pausar ou excluir.",
+        "atlas_node": "hirs183-ocorrencia-de-esquecimento-e-origem",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs183-ocorrencia-de-esquecimento-e-origem, revisão 1. Fonte mmq-simon-et-al-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que contexto a pessoa esperava lembrar algo? Descreva a ocasião em termos genéricos.",
+              "observable": "Contexto e oportunidade de lembrar"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que a pessoa relatou ter lembrado ou esquecido, e em que baseia o relato?",
+              "observable": "Descrição e origem do indício"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O indício está disponível, é parcial ou permaneceu desconhecido? Que parte continuou incerta?",
+              "observable": "Disponibilidade e incerteza da fonte"
             }
           ]
         }

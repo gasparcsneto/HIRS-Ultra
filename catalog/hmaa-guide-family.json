@@ -18960,6 +18960,45 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "separar_esquecimento_relatado_e_indicio",
+      "title": "Separar o esquecimento relatado do indício disponível",
+      "instruction": "Imagine uma ocasião cotidiana simples ou escolha uma que você autorizou descrever. Use termos genéricos e preserve os nomes e o conteúdo de documentos. Indique separadamente o que você esperava lembrar, o que foi relatado e a origem do indício.",
+      "purpose": "Registrar a procedência de um esquecimento declarado em uma situação delimitada.",
+      "completion": "Guardar os campos voluntários e deixar explícito se a origem do indício está disponível, é parcial ou permanece desconhecida.",
+      "edition": "1.0.0",
+      "scope": "mmq183-metamemoria-cotidiana",
+      "method": "observacao",
+      "source": "mmq-simon-et-al-2016",
+      "limitation": "A fonte pode sustentar uma parte do episódio. A capacidade geral e o mecanismo do esquecimento permanecem indeterminados.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs183-ocorrencia-de-esquecimento-e-origem",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha descrição voluntária e a origem declarada do indício no laboratório local cifrado. Posso omitir respostas, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que contexto a pessoa esperava lembrar algo? Descreva a ocasião em termos genéricos.",
+          "observable": "Contexto e oportunidade de lembrar"
+        },
+        {
+          "prompt": "O que a pessoa relatou ter lembrado ou esquecido, e em que baseia o relato?",
+          "observable": "Descrição e origem do indício"
+        },
+        {
+          "prompt": "O indício está disponível, é parcial ou permaneceu desconhecido? Que parte continuou incerta?",
+          "observable": "Disponibilidade e incerteza da fonte"
+        }
+      ]
     }
   ]
 }

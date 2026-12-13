@@ -1,5 +1,5 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1820,7 +1820,9 @@
       "title": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
       "construct_ids": [
-        "flavell-conhecimento"
+        "mmq183-satisfacao-com-memoria",
+        "mmq183-habilidade-memoria-percebida",
+        "mmq183-estrategias-memoria-declaradas"
       ],
       "status": "triagem_bibliografica",
       "kind": "versao",

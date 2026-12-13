@@ -1261,6 +1261,18 @@ catalogados no Atlas. Um vínculo de evidência individual exige seu fluxo
 de consentimento, que permanece distinto da disponibilidade do campo.
 [Folha de curadoria e referências](../catalog/sources/hio-campos-cognitivos-observaveis.tsv)
 
+### Atlas 0.183.0. Metamemória cotidiana
+
+O Atlas acrescenta um subdomínio em metacognição, três características
+candidatas e nove indicadores descritivos. A taxonomia documentada
+do MMQ dá procedência a satisfação referida, funcionamento percebido
+e uso declarado de estratégias. O roteiro original permite observar um
+esquecimento relatado e a origem do indício em um cenário voluntário.
+O HIIE mantém a diferença entre autoconceito, ocorrência documentada
+e desempenho em tarefas. O SIRE e o SKAE apontam para as três
+características com a edição brasileira ainda bloqueada.
+[Folha de curadoria](../catalog/sources/hio-metamemoria-cotidiana.tsv) · [Estudo brasileiro](https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

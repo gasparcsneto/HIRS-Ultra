@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -772,7 +772,9 @@
       "regulatory": "pendente",
       "note": "A forma brasileira de 57 itens foi aplicada individualmente, com acompanhamento de entrevistador, em 30 adultos mais velhos. A liberação depende de autorização de reprodução, chave, finalidade, comparabilidade digital e revisão profissional.",
       "construct_ids": [
-        "flavell-conhecimento"
+        "mmq183-satisfacao-com-memoria",
+        "mmq183-habilidade-memoria-percebida",
+        "mmq183-estrategias-memoria-declaradas"
       ]
     }
   ]

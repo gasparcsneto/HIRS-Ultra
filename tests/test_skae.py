@@ -79,7 +79,10 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(records[mmq]["relation"], "traducao")
         self.assertEqual(manifest["plans"][mmq]["language"], "pt-BR")
         self.assertEqual(manifest["plans"][mmq]["rights"], "pendente")
-        self.assertEqual(manifest["plans"][mmq]["construct_ids"], ["flavell-conhecimento"])
+        self.assertEqual(manifest["plans"][mmq]["construct_ids"], [
+            "mmq183-satisfacao-com-memoria", "mmq183-habilidade-memoria-percebida",
+            "mmq183-estrategias-memoria-declaradas",
+        ])
         self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])
