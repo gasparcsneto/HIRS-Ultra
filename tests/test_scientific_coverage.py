@@ -128,12 +128,23 @@ class CandidateQueueTest(unittest.TestCase):
                                                 "fontes_do_vinculo": ["fonte-vinculo"],
                                                 "fontes_do_indicador": ["fonte-no"]}])
         self.assertEqual(report["sem_indicador_direto"][0]["id"], "z")
+        self.assertEqual(report["contagens_por_classe"], {
+            "com_indicador_sem_atividade": {"capacidade": 1},
+            "sem_indicador_direto": {"capacidade": 1},
+        })
+        self.assertEqual(report["atribuicoes_por_macrodominio"], {
+            "com_indicador_sem_atividade": {"a": 1, "b": 1},
+            "sem_indicador_direto": {"a": 1},
+        })
 
     def test_filters_after_reconciling_the_whole_foundation(self):
         foundation, classification = graph_snapshot()
         report = candidate_queue(foundation, classification, macro="b", scientific_class="capacidade")
         self.assertEqual(report["sem_indicador_direto"], [])
         self.assertEqual(report["com_indicador_sem_atividade"][0]["id"], "x")
+        self.assertEqual(report["atribuicoes_por_macrodominio"], {
+            "com_indicador_sem_atividade": {"b": 1}, "sem_indicador_direto": {},
+        })
         foundation["scientific_coverage"]["macros"]["a"]["capacidade"]["with_activity"] = 0
         with self.assertRaisesRegex(ValueError, r"a/capacidade"):
             candidate_queue(foundation, classification, macro="b")

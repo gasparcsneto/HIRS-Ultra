@@ -186,7 +186,17 @@ def candidate_queue(foundation, classification, *, macro=None, scientific_class=
         key = "com_indicador_sem_atividade" if links else "sem_indicador_direto"
         output[key].append(entry)
     verify_reconstruction(totals, coverage)
-    output["totais_na_selecao"] = {key: len(output[key]) for key in ("com_indicador_sem_atividade", "sem_indicador_direto")}
+    selected = {key: output[key] for key in ("com_indicador_sem_atividade", "sem_indicador_direto")}
+    output["totais_na_selecao"] = {key: len(entries) for key, entries in selected.items()}
+    output["contagens_por_classe"] = {
+        key: dict(sorted(Counter(entry["classe_id"] for entry in entries).items()))
+        for key, entries in selected.items()
+    }
+    output["atribuicoes_por_macrodominio"] = {
+        key: dict(sorted(Counter(scope for entry in entries for scope in entry["macrodominios"]
+                                 if macro is None or scope == macro).items()))
+        for key, entries in selected.items()
+    }
     return output
 
 

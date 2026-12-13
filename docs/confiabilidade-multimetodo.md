@@ -79,6 +79,14 @@ confere cada classe, no total deduplicado e em cada macrodomínio.
 As revisões vigentes de ambos os extremos determinam se a relação
 entra na contagem. Filtros limitam a apresentação da fila.
 
+A saída inclui contagens por classe científica e atribuições por
+macrodomínio dentro da seleção. Um registro com dois macrodomínios
+conta uma vez no total e uma vez em cada atribuição. Em uma seleção
+de macrodomínio específico, a contagem cobre o macrodomínio solicitado.
+As classes ajudam a distinguir, por exemplo, indicadores operacionais
+e agrupamentos já catalogados de características que ainda precisam
+de uma ficha de observação.
+
 Na fundação sintética do Atlas 0.25.0, **324 nós** tinham
 indicador direto e careciam de atividade e 1.350 careciam de
 indicador direto. O filtro do exemplo seleciona oito capacidades
