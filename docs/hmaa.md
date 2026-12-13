@@ -839,3 +839,19 @@ COPE ou ATQ permanece submetido à elegibilidade por edição.
 [Classificação VIA](https://www.viacharacter.org/character-strengths) ·
 [Brief COPE](https://pubmed.ncbi.nlm.nih.gov/16250744/) ·
 [Descrição do ATQ](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/)
+
+### Situação, atenção e percepção de necessidades
+
+Seis roteiros voluntários do Standard usam indicadores já catalogados.
+Três registram a expectativa antes de escolher uma situação, o ajuste de
+uma condição externa enquanto a atividade ocorre e os focos de atenção
+declarados no mesmo episódio. Escolha, intenção, tentativa e mudança
+observada ficam em campos distintos. A ordem lembrada e o possível uso
+do mesmo episódio em outros registros precisam ser considerados na revisão.
+
+Os demais distinguem condições de escolha e pressão percebida, demanda
+e avaliação de falha, e interação observada e exclusão percebida. Aceitam
+ausência, ambiguidade ou omissão. São descrições de ocasião, sem itens
+da BPNSFS, pontuação psicométrica ou atribuição de causas.
+[Modelo processual de Gross](https://doi.org/10.1037/1089-2680.2.3.271) ·
+[Distinções conceituais da BPNSFS](https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/)

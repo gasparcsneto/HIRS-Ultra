@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 284)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 239)
+        self.assertEqual(len({row["id"] for row in protocols}), 290)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 245)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 108, 3: 97, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 114, 3: 97, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -286,6 +286,9 @@ class CatalogTest(unittest.TestCase):
             "hirs110-retomada-descrita-da-atividade-apos-obstaculo", "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
             "hirs107-reconhecimento-de-destreza-com-criterio-no-artefato", "cope21-acao-registrada",
             "hirs35-reducao-esforco-diante-dificuldade", "hirs34-objetivo-interrompido-resposta",
+            "hirs26-escolha-situacao", "hirs26-mudanca-situacao", "hirs26-mudanca-foco",
+            "hirs42-pressao-contraria-escolha-percebida", "hirs42-demanda-resultado-e-falha-percebida",
+            "hirs42-exclusao-percebida-em-interacao",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

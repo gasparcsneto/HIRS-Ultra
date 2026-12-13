@@ -5622,6 +5622,240 @@
           "observable": "Origem temporal e possibilidade de dependência"
         }
       ]
+    },
+    {
+      "id": "registrar_escolha_entre_situacoes_cotidianas",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar a escolha entre situações cotidianas",
+      "scope": "gross-processos",
+      "indicator": {
+        "id": "hirs26-escolha-situacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gross-processos-selecao",
+        "version": 1
+      },
+      "source": "gross-process-1998",
+      "method": "reflexao",
+      "instruction": "Use uma ocasião simples em que considerou duas maneiras de participar de uma situação. Pode indicar que não teve uma escolha real.",
+      "purpose": "Distinguir as situações disponíveis, a reação antecipada e a opção efetivamente tomada.",
+      "completion": "Guardar as alternativas conhecidas, a expectativa declarada e o que fez ou deixou de fazer.",
+      "limitation": "A razão lembrada pode ter mudado após a escolha. Uma expectativa declarada não estabelece o efeito de escolher ou evitar a situação.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de alternativas, expectativa e escolha. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais alternativas você reconheceu antes de decidir? Use termos gerais e omita nomes.",
+          "observable": "Alternativas reconhecidas ou ausência de escolha"
+        },
+        {
+          "prompt": "O que, se algo, pensou que sentiria em cada opção na ocasião?",
+          "observable": "Reação esperada declarada, ausência ou incerteza"
+        },
+        {
+          "prompt": "O que fez então? Diga se a expectativa foi anotada na ocasião ou reconstruída depois.",
+          "observable": "Ação ou omissão e origem temporal da expectativa"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ajuste_na_situacao_em_curso",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever um ajuste na situação em curso",
+      "scope": "gross-processos",
+      "indicator": {
+        "id": "hirs26-mudanca-situacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gross-processos-modificacao",
+        "version": 1
+      },
+      "source": "gross-process-1998",
+      "method": "reflexao",
+      "instruction": "Se desejar, escolha uma ocasião simples em que tentou alterar uma condição do ambiente enquanto uma atividade acontecia. Pode ter sido apenas uma tentativa.",
+      "purpose": "Distinguir a condição externa inicial, a tentativa de ajuste e a mudança que pôde observar.",
+      "completion": "Guardar a condição anterior, a ação e o que foi observado depois, incluindo ausência de alteração.",
+      "limitation": "Mudanças externas e mudanças de interpretação podem coexistir. O relato não permite atribuir eventual alteração emocional ao ajuste.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da condição, tentativa e eventual mudança externa. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que condição já estava presente? Escolha algo que possa descrever concretamente, como ruído ou local.",
+          "observable": "Condição externa inicial descrita"
+        },
+        {
+          "prompt": "O que você fez ou tentou fazer em relação a essa condição?",
+          "observable": "Ação, tentativa ou ausência de ação"
+        },
+        {
+          "prompt": "O que pôde verificar depois? Separe ajuste observado, ausência de ajuste e desfecho desconhecido.",
+          "observable": "Mudança externa observada ou incerteza"
+        }
+      ]
+    },
+    {
+      "id": "registrar_do_que_para_o_que_a_atencao_mudou",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar do que para o que a atenção mudou",
+      "scope": "gross-processos",
+      "indicator": {
+        "id": "hirs26-mudanca-foco",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gross-processos-atencao",
+        "version": 1
+      },
+      "source": "gross-process-1998",
+      "method": "reflexao",
+      "instruction": "Escolha uma ocasião de baixo risco e descreva dois aspectos definidos do mesmo episódio que acredita terem recebido sua atenção em momentos diferentes.",
+      "purpose": "Documentar quais aspectos a pessoa percebeu estarem em foco e se a mudança foi deliberada, percebida depois ou incerta.",
+      "completion": "Guardar os dois focos mencionados ou registrar que não consegue distingui-los.",
+      "limitation": "Foco relatado não mede a trajetória dos olhos ou a duração da atenção. O relato pode reconstruir a ordem dos focos.",
+      "consent": "Autorizo guardar no laboratório cifrado meus focos declarados e o contexto dessa ocasião. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em qual situação isso ocorreu? Qual aspecto você percebe ter notado primeiro?",
+          "observable": "Situação e primeiro foco declarado"
+        },
+        {
+          "prompt": "Se notou outro aspecto dessa mesma situação, qual foi? Pode indicar que não sabe se houve mudança.",
+          "observable": "Foco seguinte, ausência de mudança ou incerteza"
+        },
+        {
+          "prompt": "Você procurou mudar o foco, percebeu a mudança depois ou não sabe? Informe se já relatou a ocasião em outra atividade.",
+          "observable": "Modo declarado da mudança e possível dependência"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_opcao_disponivel_e_pressao_percebida",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Distinguir opção disponível e pressão percebida",
+      "scope": "bpnt-frustracao-necessidades",
+      "indicator": {
+        "id": "hirs42-pressao-contraria-escolha-percebida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bpnt-frustracao-autonomia",
+        "version": 1
+      },
+      "source": "sdt-bpnsfs-distincao-descricoes",
+      "method": "reflexao",
+      "instruction": "Use uma decisão cotidiana de baixo risco. Você pode indicar que havia uma regra, que não havia alternativa ou que não sentiu pressão.",
+      "purpose": "Separar uma condição externa descrita de uma experiência própria de pressão contrária à preferência.",
+      "completion": "Guardar opções percebidas, limite conhecido e presença, ausência ou incerteza sobre a pressão.",
+      "limitation": "Uma regra ou poucas opções não mostram por si sós pressão percebida. O registro não estima satisfação da necessidade de autonomia.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária da decisão, de suas condições e da pressão que percebi ou não. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação estava em discussão e quais possibilidades estavam disponíveis, pelo que você sabia?",
+          "observable": "Ação e alternativas percebidas"
+        },
+        {
+          "prompt": "Qual condição externa limitava a decisão, se alguma? O que você gostaria de ter feito?",
+          "observable": "Limite descrito e preferência declarada"
+        },
+        {
+          "prompt": "Você percebeu pressão contrária à sua preferência ou descreve apenas uma condição? Pode indicar que não sabe ou prefere omitir.",
+          "observable": "Pressão declarada, ausência ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "comparar_demanda_resultado_e_percepcao_de_falha",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar demanda, resultado e percepção de falha",
+      "scope": "bpnt-frustracao-necessidades",
+      "indicator": {
+        "id": "hirs42-demanda-resultado-e-falha-percebida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bpnt-frustracao-competencia",
+        "version": 1
+      },
+      "source": "sdt-bpnsfs-distincao-descricoes",
+      "method": "reflexao",
+      "instruction": "Se desejar, pense em uma tarefa cotidiana com um resultado esperado, como montar um objeto simples. O registro também aceita um resultado parcial ou ainda desconhecido.",
+      "purpose": "Distinguir o critério da tarefa, o resultado observável e a eventual avaliação de falha feita pela própria pessoa.",
+      "completion": "Guardar a demanda, o que ficou pronto, o que permaneceu incerto e a avaliação pessoal facultativa.",
+      "limitation": "Percepção de falha não estima capacidade. Ela pode diferir do resultado documentado e do critério adotado por outras pessoas.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário de uma demanda, resultado e eventual avaliação pessoal de falha. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que a tarefa exigia, segundo o critério que você conhecia?",
+          "observable": "Demanda ou critério conhecido"
+        },
+        {
+          "prompt": "Que resultado você pôde verificar? Indique o que ficou parcial ou sem confirmação.",
+          "observable": "Resultado relatado e visibilidade do resultado"
+        },
+        {
+          "prompt": "Você sentiu que falhou, mesmo sem saber todo o resultado, ou não? Pode deixar a sua avaliação em branco.",
+          "observable": "Percepção própria de falha, ausência ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "separar_interacao_e_exclusao_percebida",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Separar a interação e a exclusão percebida",
+      "scope": "bpnt-frustracao-necessidades",
+      "indicator": {
+        "id": "hirs42-exclusao-percebida-em-interacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bpnt-frustracao-vinculo",
+        "version": 1
+      },
+      "source": "sdt-bpnsfs-distincao-descricoes",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha uma interação cotidiana de baixo risco. Use termos amplos. Pode indicar que não percebeu exclusão ou preferir pular o relato.",
+      "purpose": "Separar acontecimentos de uma interação e experiência própria de inclusão, exclusão ou ambiguidade.",
+      "completion": "Guardar um acontecimento da interação, a percepção declarada e se essa percepção é contemporânea ou retrospectiva.",
+      "limitation": "O registro não verifica as intenções de terceiros ou um padrão de exclusão. Estar só e sentir-se excluído descrevem experiências diferentes.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de uma interação e da percepção de inclusão ou exclusão. Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que interação ocorreu ou parou de ocorrer? Evite nomes ou dados de outras pessoas.",
+          "observable": "Acontecimento da interação descrito"
+        },
+        {
+          "prompt": "O que você pôde observar diretamente, como ter recebido um convite ou ter ficado sem resposta?",
+          "observable": "Comportamento ou circunstância relatada"
+        },
+        {
+          "prompt": "Como se sentiu quanto a estar incluído, naquele momento ou ao lembrar? Pode indicar ambiguidade ou omitir.",
+          "observable": "Experiência própria e origem temporal declaradas"
+        }
+      ]
     }
   ]
 }
