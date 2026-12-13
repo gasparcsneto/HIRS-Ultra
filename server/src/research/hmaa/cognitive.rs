@@ -13,6 +13,21 @@ pub const DETECTION_TRIALS: usize = 8;
 const STRUCTURE_LIMIT_MS: u32 = 4_000;
 const STRUCTURE_TRIALS: usize = 8;
 
+#[derive(Deserialize)]
+struct SimpleCueDesign {
+    trials: usize,
+    waits_ms: Vec<u32>,
+    answer_limit_ms: u32,
+    scheduler_slack_ms: u32,
+    early_ms: u32,
+    long_frame_ms: u16,
+}
+
+static SIMPLE_CUE: LazyLock<SimpleCueDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../../catalog/hmaa-simple-cue.json"))
+        .expect("configuração original de sinal único inválida")
+});
+
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum Focus {
@@ -892,6 +907,7 @@ static SPATIAL_ORDER: LazyLock<SpatialOrderDesign> = LazyLock::new(|| {
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
+    SinalVisualUnico,
     MemoriaEspacial,
     ReordenacaoEspacial,
     MemoriaVerbal,
@@ -969,6 +985,61 @@ pub struct Reaction {
     latency_ms: Option<u32>,
     frame_ms: u16,
     input: Option<Input>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SimpleCueTrial {
+    planned_wait_ms: u32,
+    onset_ms: Option<u32>,
+    end_ms: u32,
+    frame_ms: Option<u16>,
+    input: Option<Input>,
+}
+
+impl SimpleCueTrial {
+    fn valid(&self) -> bool {
+        let design = &*SIMPLE_CUE;
+        if !design.waits_ms.contains(&self.planned_wait_ms) {
+            return false;
+        }
+        match (self.onset_ms, self.frame_ms) {
+            (Some(onset), Some(frame)) => {
+                let Some(window) = self.end_ms.checked_sub(onset) else {
+                    return false;
+                };
+                (self.planned_wait_ms..=self.planned_wait_ms + design.scheduler_slack_ms)
+                    .contains(&onset)
+                    && (1..=design.scheduler_slack_ms as u16).contains(&frame)
+                    && if self.input.is_some() {
+                        window <= design.answer_limit_ms
+                    } else {
+                        (design.answer_limit_ms
+                            ..=design.answer_limit_ms + design.scheduler_slack_ms)
+                            .contains(&window)
+                    }
+            }
+            (None, None) => {
+                self.input.is_some()
+                    && self.end_ms <= self.planned_wait_ms + design.scheduler_slack_ms
+            }
+            _ => false,
+        }
+    }
+
+    fn response_latency(&self) -> Option<u32> {
+        self.input?;
+        self.end_ms.checked_sub(self.onset_ms?)
+    }
+}
+
+fn recorded_median(mut latencies: Vec<u32>) -> Option<f64> {
+    if latencies.is_empty() {
+        return None;
+    }
+    latencies.sort_unstable();
+    let count = latencies.len();
+    Some((f64::from(latencies[(count - 1) / 2]) + f64::from(latencies[count / 2])) / 2.0)
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1208,6 +1279,7 @@ impl ProportionProcedure {
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
+    SinalVisualUnico { trials: Vec<SimpleCueTrial> },
     MemoriaEspacial { trials: Vec<Memory> },
     ReordenacaoEspacial { trials: Vec<SpatialOrderTrial> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
@@ -1793,6 +1865,12 @@ impl Submission {
                 });
         }
         match &self.block {
+            Block::SinalVisualUnico { trials } if kind == Kind::SinalVisualUnico => {
+                length(trials.len(), SIMPLE_CUE.trials)
+                    && trials.iter().all(SimpleCueTrial::valid)
+                    && trials.iter().map(|row| u64::from(row.end_ms)).sum::<u64>()
+                        <= u64::from(self.duration_ms)
+            }
             Block::EscolhaVisual { trials } if kind == Kind::EscolhaVisual => {
                 length(trials.len(), REACTION_TRIALS)
                     && trials.iter().all(|trial| {
@@ -1903,6 +1981,29 @@ impl Submission {
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
+            Block::SinalVisualUnico { trials } => {
+                let mut latencies = Vec::new();
+                summary.trials = trials.len();
+                for trial in trials {
+                    let long = trial
+                        .frame_ms
+                        .is_some_and(|frame| frame > SIMPLE_CUE.long_frame_ms);
+                    summary.long_frames += usize::from(long);
+                    match trial.response_latency() {
+                        None if trial.input.is_none() => summary.omissions += 1,
+                        None => summary.early += 1,
+                        Some(latency) if latency < SIMPLE_CUE.early_ms => summary.early += 1,
+                        Some(latency) => {
+                            summary.exact += 1;
+                            if !long {
+                                latencies.push(latency);
+                            }
+                        }
+                    }
+                }
+                summary.median_correct_latency_ms = recorded_median(latencies);
+                summary.interpretation = "Intervalos do relógio do navegador entre a marca de apresentação e o acionamento. Os limites de antecipação e quadro demorado são operacionais. A resolução do relógio, a renderização e o dispositivo afetam o registro. Uma execução isolada não estima velocidade cognitiva nem fornece latência física.".into();
+            }
             Block::EscolhaVisual { trials } => {
                 let mut latencies = Vec::new();
                 summary.trials = trials.len();
@@ -1921,14 +2022,7 @@ impl Submission {
                         }
                     }
                 }
-                latencies.sort_unstable();
-                let count = latencies.len();
-                if count > 0 {
-                    summary.median_correct_latency_ms = Some(
-                        (f64::from(latencies[(count - 1) / 2]) + f64::from(latencies[count / 2]))
-                            / 2.0,
-                    );
-                }
+                summary.median_correct_latency_ms = recorded_median(latencies);
             }
             Block::ReordenacaoEspacial { trials } => {
                 let mut counts = [SpatialOrderCounts::default(), SpatialOrderCounts::default()];
@@ -2127,6 +2221,41 @@ impl Submission {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn single_visual_cue_preserves_anticipations_and_checks_the_recorded_window() {
+        let mut payload = json!({"device":"celular","interruptions":1,"duration_ms":7500,
+        "block":{"kind":"sinal_visual_unico","trials":[
+            {"planned_wait_ms":700,"onset_ms":null,"end_ms":650,"frame_ms":null,"input":"toque"},
+            {"planned_wait_ms":950,"onset_ms":980,"end_ms":1020,"frame_ms":16,"input":"toque"},
+            {"planned_wait_ms":700,"onset_ms":730,"end_ms":920,"frame_ms":16,"input":"toque"},
+            {"planned_wait_ms":700,"onset_ms":780,"end_ms":1020,"frame_ms":80,"input":"toque"},
+            {"planned_wait_ms":1200,"onset_ms":1240,"end_ms":3242,"frame_ms":16,"input":null}
+        ]}});
+        let submission: Submission = serde_json::from_value(payload.clone()).unwrap();
+        assert!(submission.valid(Kind::SinalVisualUnico, false));
+        assert!(!submission.valid(Kind::SinalVisualUnico, true));
+        assert!(!submission.valid(Kind::EscolhaVisual, false));
+        let summary = submission.report().summary;
+        assert_eq!((summary.trials, summary.exact, summary.early), (5, 2, 2));
+        assert_eq!((summary.omissions, summary.long_frames), (1, 1));
+        assert_eq!(summary.median_correct_latency_ms, Some(190.0));
+        for (index, field, value) in [
+            (0, "input", json!(null)),
+            (1, "planned_wait_ms", json!(999)),
+            (2, "end_ms", json!(729)),
+            (3, "frame_ms", json!(null)),
+            (4, "end_ms", json!(3239)),
+        ] {
+            let mut tampered = payload.clone();
+            tampered["block"]["trials"][index][field] = value;
+            let tampered: Submission = serde_json::from_value(tampered).unwrap();
+            assert!(!tampered.valid(Kind::SinalVisualUnico, false), "{field}");
+        }
+        payload["duration_ms"] = json!(6800);
+        let inconsistent: Submission = serde_json::from_value(payload).unwrap();
+        assert!(!inconsistent.valid(Kind::SinalVisualUnico, false));
+    }
 
     #[test]
     fn describes_omissions_early_replies_and_frame_quality_separately() {

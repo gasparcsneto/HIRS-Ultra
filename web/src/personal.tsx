@@ -1,5 +1,6 @@
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
+import simpleCue from '../../catalog/hmaa-simple-cue.json'
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
@@ -175,6 +176,7 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
 function ExperimentResult({ report }: { report: ExperimentReport }) {
   const { draft, summary } = report
   const reaction = draft.block.kind === 'escolha_visual'
+  const simpleReaction = draft.block.kind === 'sinal_visual_unico'
   const detection = summary.detection
   const verbal = draft.block.kind === 'memoria_verbal'
   const structure = summary.structure
@@ -185,7 +187,7 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
   const recognizedFormat = draft.block.kind === 'pares_figura_palavra' ? 'pares' : 'padrões'
-  const node = design?.indicator ?? (summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
+  const node = design?.indicator ?? (summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : simpleReaction ? simpleCue.indicator : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
@@ -221,11 +223,12 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
         ? `${recognition.hits} reconhecimentos corretos · ${recognition.false_alarms} falsos reconhecimentos · ${recognition.misses} ${recognizedFormat} vistos rejeitados · ${recognition.correct_rejections} distratores rejeitados`
         : `${condition.correct} ${draft.block.kind === 'previsao_com_retorno' ? 'previsões coincidentes com o retorno' : 'respostas esperadas'} · ${condition.errors} divergências`}
         {' · '}{condition.omissions} omissões · {condition.confidence_responses} registros de confiança</dd>}
-    </div>)}</dl> : <p>{reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
+    </div>)}</dl> : <p>{simpleReaction ? `${summary.exact} respostas na janela · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros demorados`
+      : reaction ? `${summary.exact} escolhas exatas · ${summary.omissions} omissões · ${summary.early} acionamentos precoces · ${summary.long_frames} quadros longos`
       : detection ? `${detection.hits} detecções · ${detection.false_alarms} alarmes falsos · ${detection.misses} sinais perdidos · ${detection.correct_rejections} rejeições corretas · ${summary.omissions} omissões · ${detection.confidence_responses} registros de confiança`
       : verbal ? `${summary.exact} palavras em ordem · ${summary.misplaced} palavras lembradas fora da ordem`
       : `${summary.exact} posições em ordem · ${summary.misplaced} posições lembradas fora da ordem`}</p>}
-    {reaction && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
+    {(reaction || simpleReaction) && <p>Mediana descritiva de latência nas respostas elegíveis {summary.median_correct_latency_ms === null
       ? 'indisponível' : ms.format(summary.median_correct_latency_ms) + ' ms'}.</p>}
     {summary.confidence_accuracy && <p>Confiança registrada em {summary.confidence_accuracy.stated} respostas.
       {' '}{summary.confidence_accuracy.missing_among_answers} respostas sem confiança declarada.
@@ -234,6 +237,15 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
     <details>
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => {
+        if ('planned_wait_ms' in trial) {
+          return <li key={index}>Espera programada {ms.format(trial.planned_wait_ms)} ms · {trial.onset_ms === null
+            ? `Acionamento antes da marca de apresentação, em ${ms.format(trial.end_ms)} ms`
+            : `Apresentação registrada em ${ms.format(trial.onset_ms)} ms · ${trial.input
+              ? `Resposta em ${ms.format(trial.end_ms - trial.onset_ms)} ms` : 'Sem resposta na janela'}`}
+            {trial.frame_ms !== null && ` · Quadro ${ms.format(trial.frame_ms)} ms`}
+            {trial.input && ` · ${inputs[trial.input]}`}
+          </li>
+        }
         if ('shown_cells' in trial) {
           const rule = spatialOrderDesign.trials[index].condition
           const end = { completa: 'Completa', tempo: 'Encerrada por tempo', recusa: 'Recusa voluntária', interrompida: 'Interrompida' }[trial.end]

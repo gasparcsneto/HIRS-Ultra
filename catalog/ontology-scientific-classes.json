@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.161.0",
+  "ontology_release": "0.162.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3902,6 +3902,7 @@
     "hirs161-sobrancelhas-e-retorno-a-posicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs161-sorriso-visivel-e-fronteiras-do-trecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs161-transicao-abrupta-em-movimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs161-trecho-audivel-sem-enunciado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs161-trecho-audivel-sem-enunciado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs162-sinal-unico-acionamento-e-tempo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

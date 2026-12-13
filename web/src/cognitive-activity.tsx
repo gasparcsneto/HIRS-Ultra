@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 
 import spatialOrder from '../../catalog/hmaa-spatial-reordering.json'
 import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
+import simpleCue from '../../catalog/hmaa-simple-cue.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
 
@@ -119,12 +120,13 @@ export const spatialOrderDesign = spatialOrder as {
   indicator: string; step_ms: number; startup_ms: number; rule_delay_ms: number; answer_limit_ms: number
   labels: Record<'direta' | 'inversa', string>; trials: { condition: 'direta' | 'inversa'; positions: number[] }[]
 }
-export type CognitiveKind = 'escolha_visual' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof spatialOrderKind | BinaryKind
+export type CognitiveKind = 'escolha_visual' | 'sinal_visual_unico' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof spatialOrderKind | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 type Cells = [number, number, number]
 type Reaction = { target: number; choice: number | null; latency_ms: number | null; frame_ms: number; input: Input | null }
+type SimpleCueTrial = { planned_wait_ms: number; onset_ms: number | null; end_ms: number; frame_ms: number | null; input: Input | null }
 type Memory = { target: Cells; choice: Cells; presentation_ms: number; input: Input }
 type VerbalMemory = Memory & { recall_ms: number; option_order: number[] }
 export const verbalWords = ['ponte', 'nuvem', 'vela', 'pote', 'vento', 'folha', 'mola', 'casca', 'lua']
@@ -151,6 +153,7 @@ type DetectionCounts = { hits: number; false_alarms: number; misses: number; cor
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual' | 'temporizacao_irregular'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
 type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+  | { kind: 'sinal_visual_unico'; trials: SimpleCueTrial[] }
   | { kind: typeof spatialOrderKind; trials: SpatialOrderTrial[] }
   | { kind: 'memoria_verbal'; trials: VerbalMemory[] } | { kind: typeof serialRecallKind; trials: SerialRecall[] }
 export type Observation = { device: Device; duration_ms: number; interruptions: number; interruption_events?: Interruption[]; block: Block }
@@ -169,7 +172,7 @@ export type ExperimentReport = {
 const devices: Record<Device, string> = { computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Prefiro não informar' }
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
-const legacyTrialLimits = { escolha_visual: 8, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
+const legacyTrialLimits = { escolha_visual: 8, sinal_visual_unico: simpleCue.trials, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
   estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length, [spatialOrderKind]: spatialOrderDesign.trials.length }
 const displayMillis = 650
 const durationCap = 3_600_000
@@ -215,6 +218,7 @@ type Screen =
   | { view: 'intervalo_espacial' }
   | { view: 'antecedente'; shown: string }
   | { view: 'escolha'; target: number }
+  | { view: 'sinal_unico' }
   | { view: 'deteccao'; signalPresent: boolean; ready?: boolean }
   | { view: 'confianca'; trial: Detection }
   | { view: 'exibicao'; cell: number }
@@ -406,6 +410,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null,
     slots: null as [number, number] | null })
   const running = useRef(false)
+  const simpleWait = useRef(0)
   const lockedChoice = useRef<Detection | null>(null)
 
   const spatialProgress = useRef<SpatialOrderProgress | null>(null)
@@ -480,7 +485,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial) {
+  function keep(trial: Reaction | SimpleCueTrial | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
     lockedChoice.current = null
@@ -492,6 +497,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
       block: 'shown_cells' in trial && current.block.kind === spatialOrderKind
         ? { kind: spatialOrderKind, trials: [...current.block.trials, trial] }
+        : 'planned_wait_ms' in trial && current.block.kind === 'sinal_visual_unico'
+        ? { kind: current.block.kind, trials: [...current.block.trials, trial] }
         : 'pair' in trial && current.block.kind === serialRecallKind
         ? { kind: serialRecallKind, trials: [...current.block.trials, trial] }
         : 'latency_ms' in trial && current.block.kind === 'escolha_visual'
@@ -517,6 +524,32 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     work.current?.focus()
     const schedule = (ms: number, callback: () => void) => {
       timer.current = window.setTimeout(() => { if (cycle.current === token) callback() }, ms)
+    }
+    if (kind === 'sinal_visual_unico') {
+      const wait = simpleCue.waits_ms[randomIndex(simpleCue.waits_ms.length)]
+      simpleWait.current = wait
+      schedule(wait, () => {
+        setScreen({ view: 'sinal_unico' })
+        requestAnimationFrame((previous) => requestAnimationFrame((current) => {
+          if (cycle.current !== token) return
+          const frame = Math.max(1, Math.round(current - previous))
+          const onset = Math.round(current - timing.current.start)
+          if (frame > simpleCue.scheduler_slack_ms || onset < wait || onset > wait + simpleCue.scheduler_slack_ms) {
+            interrupt('temporizacao_irregular')
+            return
+          }
+          timing.current.frame = frame
+          timing.current.signal = current
+          const expire = () => {
+            const elapsed = Math.round(performance.now() - timing.current.start)
+            const remaining = simpleCue.answer_limit_ms - (elapsed - onset)
+            if (remaining > 0) schedule(remaining + 1, expire)
+            else recordSimpleCue(null)
+          }
+          schedule(simpleCue.answer_limit_ms, expire)
+        }))
+      })
+      return
     }
     if (kind === serialRecallKind) {
       const stimulus = recallStimuli[observation.block.trials.length]
@@ -723,6 +756,21 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     })
   }
 
+  function recordSimpleCue(input: Input | null) {
+    if (!running.current) return
+    const { start: started, signal, frame } = timing.current
+    const end = Math.round(performance.now() - started)
+    const onset = signal ? Math.round(signal - started) : null
+    const wait = simpleWait.current
+    const window = onset === null ? end - wait : end - onset - simpleCue.answer_limit_ms
+    if (window > simpleCue.scheduler_slack_ms) {
+      interrupt('temporizacao_irregular')
+      return
+    }
+    keep({ planned_wait_ms: wait, onset_ms: onset, end_ms: end,
+      frame_ms: onset === null ? null : frame, input: onset !== null && window > 0 ? null : input })
+  }
+
   function detectionTrial(signalPresent: boolean, response: boolean | null, input: Input | null, objectChoice?: number): Detection {
     const onset = Math.round(timing.current.signal - timing.current.start)
     const responseTime = Math.max(onset + 1, Math.round(performance.now() - timing.current.start))
@@ -907,10 +955,14 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           event.preventDefault()
           chooseSide(event.key === 'ArrowLeft' ? 0 : 1, 'teclado')
         }
+        if (kind === 'sinal_visual_unico' && event.key === ' ' && event.target === event.currentTarget && running.current) {
+          event.preventDefault()
+          recordSimpleCue('teclado')
+        }
       }}>
       <progress className="cognitive-progress" aria-label="Progresso das tentativas" value={total} max={trialLimit(kind)} />
       <p role="status">{total} de {trialLimit(kind)} tentativas registradas. {observation.interruptions} {observation.interruptions === 1 ? 'interrupção' : 'interrupções'}. {message}</p>
-      {screen.view === 'aguarde' && !silentWait && <p>Aguarde o sinal.</p>}
+      {screen.view === 'aguarde' && !silentWait && kind !== 'sinal_visual_unico' && <p>Aguarde o sinal.</p>}
       {predictionFeedback && screen.view === 'pronta' && observation.block.kind === kind && total > 0 &&
         <p role="status">Na tentativa anterior apareceu {observation.block.trials[total - 1].signal_present ? 'um círculo' : 'um quadrado'}.</p>}
       {regionFrames && (screen.view === 'antecedente' || screen.view === 'aguarde') &&
@@ -926,6 +978,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         <p className="cognitive-cue" aria-label={sideNames[screen.target]}>{screen.target === 0 ? '←' : '→'}</p>
         <div className="actions">{sideNames.map((name, index) => <button key={name} type="button" className="button secondary"
           onClick={(event) => chooseSide(index, inputFor(event))}>{name}</button>)}</div>
+      </>}
+      {kind === 'sinal_visual_unico' && (screen.view === 'aguarde' || screen.view === 'sinal_unico') && <>
+        <p className="cognitive-cue" aria-live="polite">{screen.view === 'sinal_unico' ? 'Sinal' : '\u00a0'}</p>
+        <button type="button" className="button secondary" onClick={(event) => recordSimpleCue(inputFor(event))}>Responder ao sinal</button>
       </>}
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>

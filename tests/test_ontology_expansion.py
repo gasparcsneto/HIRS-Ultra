@@ -1990,6 +1990,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-expressao-movimento-e-fala-mfoem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-observavel-sinal-visual-unico.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
@@ -2881,6 +2882,24 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-allocation-and-situated-action-observables-batch.json", "hio-observaveis-de-alocacao-e-acao-situada.tsv", 7,
             {"macro-08", "macro-09", "macro-27"}, {"onet-content-30-3", "via-classificacao-2004"},
         )
+
+    def test_single_visual_cue_replays_without_reclassifying_choice_reaction(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-simple-visual-cue-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        source = review.load(catalog / "sources/hio-observavel-sinal-visual-unico-fontes.json")
+        sheet = catalog / "sources/hio-observavel-sinal-visual-unico.tsv"
+        self.assertEqual(classes.batch(base, sheet, source, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, _, links = current_graph(release)
+        design = review.load(catalog / "hmaa-simple-cue.json")
+        indicator = design["indicator"]
+        self.assertEqual({key: after[key] for key in before}, before)
+        self.assertEqual(set(after) - set(before), {indicator})
+        self.assertEqual({key: links[key] for key in old_links}, old_links)
+        self.assertEqual(links["chc21-gt-r1"], {indicator: {"cogatlas-tarefas-2026-12-13"}})
 
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
         catalog = review.ROOT / "catalog"

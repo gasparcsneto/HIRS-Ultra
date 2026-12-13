@@ -1,5 +1,5 @@
 {
-  "version": "1.77.0",
+  "version": "1.78.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -23290,6 +23290,36 @@
               "observable": "Limites de escuta"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "acionar_ao_sinal_visual_unico",
+      "title": "Responder a um sinal visual único",
+      "level": 2,
+      "minutes": 4,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Aguarde a palavra Sinal e acione sempre o mesmo botão. Se preferir o teclado, pressione Espaço com o foco na área de estímulos.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "chc21-gt",
+      "protocol": {
+        "atlas_node": "hirs162-sinal-unico-acionamento-e-tempo",
+        "purpose": "Descrever o acionamento de uma resposta combinada após uma espera variável.",
+        "completion": "Registrar oito tentativas, distinguindo acionamentos precoces, respostas na janela, omissões e interrupções.",
+        "limitation": "Os intervalos dependem do relógio do navegador, da apresentação visual, do modo de entrada e da antecipação. Não medem latência física, velocidade cognitiva ou capacidade psicométrica individual.",
+        "consent": "Autorizo guardar nesta instalação cifrada as marcas de espera, apresentação e acionamento, o método de entrada, o contexto e a classe de dispositivo declarada.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Tarefa original com um estímulo esperado, uma resposta e espera programada variável.",
+          "steps": [],
+          "experiment": "sinal_visual_unico"
         }
       }
     }

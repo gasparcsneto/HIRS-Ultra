@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.161.0",
+  "release": "0.162.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47958,6 +47958,19 @@
         "obo-mfoem-2025-07-31"
       ],
       "operationalization": "Anotar duração, se o áudio estava disponível e audível, e presença, ausência ou dúvida sobre emissão de fala durante o intervalo."
+    },
+    {
+      "id": "hirs162-sinal-unico-acionamento-e-tempo",
+      "kind": "indicador",
+      "label": "Acionamento e intervalo de software após um sinal único",
+      "definition": "Tempo registrado entre a marca de apresentação visual no navegador e o acionamento da única resposta combinada em uma tentativa com espera programada variável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-tarefas-2026-12-13"
+      ],
+      "operationalization": "Em oito tentativas originais, registrar espera programada, marca de apresentação, acionamento e limite da janela. Distinguir acionamentos precoces, omissões e interrupções. Informar dispositivo e forma de entrada."
     }
   ],
   "relations": [
@@ -107019,6 +107032,20 @@
       "source_ids": [
         "obo-mfoem-2025-07-31"
       ]
+    },
+    {
+      "from": {
+        "id": "hirs162-sinal-unico-acionamento-e-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-r1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-tarefas-2026-12-13"
+      ]
     }
   ],
   "sources": [
@@ -108178,6 +108205,12 @@
       "id": "ehring-et-al-ptq-2011",
       "citation": "Ehring et al. (2011). The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking. J Behav Ther Exp Psychiatry 42(2), 225–232. DOI 10.1016/j.jbtep.2010.12.003. Modelo com um fator superior e três inferiores, dados das formas em alemão e inglês e invariância parcial entre amostras.",
       "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "cogatlas-tarefas-2026-12-13",
+      "citation": "Cognitive Atlas, registros de tarefas da API v-alpha consultados em 2026-12-13. Sinal e resposta conhecidos com espera variável, tsk_4a57abb949dc8. Escolha entre respostas para classes de estímulos, tsk_4a57abb949934. SHA-256 da resposta pública ff0279e970bbc792169cc76af3ccb81be7cbf9a4a9265bf1bf5e70b7bfb7fa95. A documentação da API apresenta CC BY-SA 3.0 US. Tarefa HIRS com estímulo, parâmetros e redação próprios.",
+      "locator": "https://www.cognitiveatlas.org/api/v-alpha/task",
       "accessed_on": "2026-12-13"
     }
   ]

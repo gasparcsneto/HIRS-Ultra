@@ -1725,6 +1725,62 @@ test('mantém o painel à vista e oferece navegação compacta com teclado', asy
   await expect(page.getByRole('button', { name: 'Recolher menu lateral' })).toHaveAttribute('aria-expanded', 'true')
 })
 
+test('sinal visual único distingue acionamento precoce, resposta e omissão no Atlas', async ({ page, request, baseURL }) => {
+  test.setTimeout(45_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('chc21-gt')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: 'Iniciar Responder a um sinal visual único' }).click()
+  const first = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await first.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await first.getByRole('checkbox').check()
+  await first.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await first.getByRole('button', { name: 'Interromper tentativa' }).click()
+  await first.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  const resumed = await openSavedMemoryWithControlledClock(page)
+  const experiment = resumed.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await expect(experiment.getByText(/0 de 8 tentativas.*1 interrupção/)).toBeVisible()
+  await experiment.getByRole('checkbox').check()
+  const start = experiment.getByRole('button', { name: 'Iniciar tentativa' })
+  const respond = experiment.getByRole('button', { name: 'Responder ao sinal' })
+  await start.click()
+  await respond.click()
+  await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+  await start.click()
+  await resumed.clock.runFor(3_700)
+  await expect(experiment.getByText(/2 de 8 tentativas/)).toBeVisible()
+  for (let index = 2; index < 8; index += 1) {
+    await start.click()
+    await resumed.clock.runFor(1_650)
+    await expect(experiment.getByText('Sinal', { exact: true })).toBeVisible()
+    await respond.click()
+  }
+  await resumed.clock.resume()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.summary).toMatchObject({ trials: 8, exact: 6, early: 1, omissions: 1 })
+  expect(entry.experiment.draft.interruptions).toBe(1)
+  expect(entry.experiment.draft.block.trials[0]).toMatchObject({ onset_ms: null, frame_ms: null })
+  expect(entry.experiment.draft.block.trials[1]).toMatchObject({ input: null })
+  await resumed.goto('/#atlas?caracteristica=hirs162-sinal-unico-acionamento-e-tempo&perspectiva=comportamental')
+  await resumed.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(resumed.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+})
+
 test('salva, retoma e vincula ao Atlas a classificação da figura composta', async ({ page, request, baseURL }) => {
   test.setTimeout(70_000)
   const headers = { Origin: baseURL! }

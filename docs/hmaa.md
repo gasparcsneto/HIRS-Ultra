@@ -1292,3 +1292,22 @@ etapas de um plano, desejo e intenção, e confirmação de recebimento de
 uma comunicação. O participante escolhe ocasiões de baixo risco ou
 cenários fictícios. Cada roteiro preserva os campos de procedência,
 consentimento próprio e possibilidade de omissão.
+
+#### Acionamento após um sinal visual único
+
+Uma atividade original do nível Standard usa a palavra Sinal e uma única
+resposta combinada. Cada uma das oito tentativas sorteia uma das quatro
+esperas programadas, com reposição. O registro conserva a espera sorteada,
+a marca de apresentação após dois callbacks de quadro, a marca de fim,
+a modalidade de acionamento e as interrupções. A janela de resposta é
+de dois segundos. Acionamentos anteriores à marca de apresentação ou em
+menos de 100 ms entram na contagem de acionamentos precoces. Quadros com
+mais de 50 ms ficam fora da mediana descritiva. Desvios de agendamento
+superiores a 400 ms pedem nova tentativa. Esses cortes operacionais
+aplicam-se ao software e não representam normas populacionais.
+
+O registro cifrado usa consentimento próprio. A apresentação textual
+admite leitura assistida e o participante pode interromper. Comparações
+entre métodos de entrada, recursos de acessibilidade ou dispositivos
+exigem desenho e calibração independentes. Ocorrências isoladas não
+fornecem medida individual de velocidade cognitiva.

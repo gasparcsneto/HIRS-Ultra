@@ -966,3 +966,14 @@ oclusão ou captação insuficiente. Cinco roteiros originais têm consentimento
 próprio e guardam apenas as marcas descritivas. A investigação das
 expressões preserva a incerteza sobre emoções, intenções e causas.
 [Folha de curadoria](../catalog/sources/hio-expressao-movimento-e-fala-mfoem.tsv) · [Emotion Ontology (MFOEM)](https://purl.obolibrary.org/obo/mfoem.owl)
+
+### Atlas 0.162.0. Um sinal visual e uma resposta
+
+O indicador direto de reação simples registra um único acionamento
+combinado e a marca de apresentação de um sinal visual depois de uma
+espera variável. O Atlas mantém a tarefa de escolha entre duas respostas
+com seu registro próprio. A relação com a taxonomia CHC é candidata.
+Variações de renderização, acionamento, antecipação e condições de visão
+permitem descrever a execução local. A verificação da tela e do controle
+em relação ao tempo físico exige instrumentação independente.
+[Folha de curadoria](../catalog/sources/hio-observavel-sinal-visual-unico.tsv) · [Registros de tarefas do Cognitive Atlas](https://www.cognitiveatlas.org/api/v-alpha/task)
