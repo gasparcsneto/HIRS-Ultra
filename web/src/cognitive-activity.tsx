@@ -472,6 +472,11 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     })
   }
 
+  function interruptTiming() {
+    interrupt('temporizacao_irregular')
+    setMessage('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')
+  }
+
   useEffect(() => {
     const onVisibility = () => { if (document.hidden) interrupt('pagina_oculta') }
     const onBlur = () => interrupt('perda_de_foco')
@@ -536,7 +541,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           const frame = Math.max(1, Math.round(current - previous))
           const onset = Math.round(current - timing.current.start)
           if (frame > simpleCue.scheduler_slack_ms || onset < wait || onset > wait + simpleCue.scheduler_slack_ms) {
-            interrupt('temporizacao_irregular')
+            interruptTiming()
             return
           }
           timing.current.frame = frame
@@ -565,7 +570,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           }
           const elapsed = Math.round(performance.now() - started)
           const nominal = step * items.length
-          if (elapsed < nominal - 100 || elapsed > nominal + 800) return interrupt()
+          if (elapsed < nominal - 100 || elapsed > nominal + 800) return interruptTiming()
           done(elapsed)
         }
         show(0)
@@ -592,7 +597,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           if (cycle.current !== token) return
           timing.current.frame = Math.max(1, Math.round(current - previous))
           timing.current.signal = current
-          if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interrupt()
+          if (timing.current.frame > 2_000 || current - timing.current.start > 10_000) return interruptTiming()
           if (deferredTask) openWindow.current = { classification: detectionTrial(signalPresent, null, null), action: null }
           if (fixed) setScreen({ view: 'deteccao', signalPresent, ready: true })
           const expire = () => {
@@ -601,7 +606,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               if (!observed?.prospective_window) return interrupt()
               const exposure = observed.prospective_window.ended_ms - observed.onset_ms
               if (exposure < answerMillis) return schedule(answerMillis - exposure + 1, expire)
-              if (exposure > answerMillis + 800) return interrupt()
+              if (exposure > answerMillis + 800) return interruptTiming()
               keep(observed)
             } else if (block.kind === 'escolha_visual') {
               keep({ target, choice: null, latency_ms: null, frame_ms: timing.current.frame, input: null })
@@ -635,7 +640,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               if (cycle.current !== token) return
               const elapsed = Math.round(performance.now() - began)
               const nominal = step * frequencies.length
-              if (elapsed < nominal - 100 || elapsed > nominal + 800) return failAudio()
+              if (elapsed < nominal - 100 || elapsed > nominal + 800) return interruptTiming()
               if (timer.current !== null) window.clearTimeout(timer.current)
               timer.current = null
               timing.current.preview = elapsed
@@ -658,11 +663,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             setScreen({ view: 'antecedente', shown: preview[index] })
             schedule(planned[index], () => {
               const elapsed = Math.round(performance.now() - start)
-              if (Math.abs(elapsed - planned[index]) > tolerance) {
-                interrupt('temporizacao_irregular')
-                setMessage('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')
-                return
-              }
+              if (Math.abs(elapsed - planned[index]) > tolerance) return interruptTiming()
               observed[index] = elapsed
               if (index === 0) {
                 presentSlot(1)
@@ -682,7 +683,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           const show = (index: number) => {
             if (index === preview.length) {
               const elapsed = Math.round(performance.now() - began)
-              if (elapsed < step * preview.length - 100 || elapsed > step * preview.length + 800) return interrupt()
+              if (elapsed < step * preview.length - 100 || elapsed > step * preview.length + 800) return interruptTiming()
               timing.current.preview = elapsed
               setScreen({ view: 'aguarde' })
               presentQuestion()
@@ -710,16 +711,16 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         const show = (index: number) => {
           if (index === target.length) {
             const display = Math.round(performance.now() - began)
-            if (display > 15_000) return interrupt()
+            if (display > 15_000) return interruptTiming()
             if (progress) {
               progress.presentationMs = display
-              if (display < step * 3 - 100 || display > step * 3 + 800) return interrupt()
+              if (display < step * 3 - 100 || display > step * 3 + 800) return interruptTiming()
               setScreen({ view: 'intervalo_espacial' })
               const gapStart = performance.now()
               schedule(spatialOrderDesign.rule_delay_ms, () => {
                 const recallStart = performance.now()
                 const delay = Math.round(recallStart - gapStart)
-                if (delay < spatialOrderDesign.rule_delay_ms - 100 || delay > spatialOrderDesign.rule_delay_ms + 800) return interrupt()
+                if (delay < spatialOrderDesign.rule_delay_ms - 100 || delay > spatialOrderDesign.rule_delay_ms + 800) return interruptTiming()
                 progress.rule_delay_ms = delay
                 progress.recallStarted = recallStart
                 setScreen({ view: 'recuperacao', target, display, choices: [], input: null, order, recallStart })
@@ -728,7 +729,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
                   if (!row || row.recall_ms === null) return interrupt()
                   const remaining = spatialOrderDesign.answer_limit_ms - row.recall_ms
                   if (remaining > 0) return schedule(remaining + 1, expire)
-                  if (remaining < -800) return interrupt()
+                  if (remaining < -800) return interruptTiming()
                   keep(row)
                 }
                 schedule(spatialOrderDesign.answer_limit_ms, expire)
@@ -765,7 +766,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     const wait = simpleWait.current
     const window = onset === null ? end - wait : end - onset - simpleCue.answer_limit_ms
     if (window > simpleCue.scheduler_slack_ms) {
-      interrupt('temporizacao_irregular')
+      interruptTiming()
       return
     }
     keep({ planned_wait_ms: wait, onset_ms: onset, end_ms: end,

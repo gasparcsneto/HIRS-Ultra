@@ -2153,9 +2153,28 @@ test('pista espacial precede o alvo e o rascunho mantém a escolha original', as
   await page.getByRole('button', { name: /Iniciar Localizar um alvo após uma pista espacial/ }).click()
   const task = page.getByRole('group', { name: 'Orientação original por pista espacial' })
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
-  await expect(task.getByRole('button', { name: 'Iniciar tentativa' })).toBeDisabled()
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
-  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await page.evaluate((step) => {
+    const original = window.setTimeout.bind(window)
+    Object.defineProperty(window, 'setTimeout', {
+      configurable: true,
+      writable: true,
+      value: (callback: TimerHandler, delay?: number, ...args: unknown[]) => {
+        if (delay === step) {
+          window.setTimeout = original
+          return original(callback, step + 1000, ...args)
+        }
+        return original(callback, delay, ...args)
+      },
+    })
+  }, stimuli.pista_espacial.preview_step_ms as number)
+  await start.click()
+  await expect(task.getByText('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')).toBeVisible()
+  await expect(task.getByText(/0 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Sim, à esquerda' })).toHaveCount(0)
+  await start.click()
   await expect(task.locator('.cognitive-cue[role=status]')).toHaveText(cue)
   await expect(task.getByRole('button', { name: 'Sim, à esquerda' })).toHaveCount(0)
   await expect(task.locator('.cognitive-cue')).toHaveText(display)
@@ -2168,7 +2187,11 @@ test('pista espacial precede o alvo e o rascunho mantém a escolha original', as
   expect(lines).toBe(1)
   await task.getByRole('button', { name: 'Sim, à esquerda' }).click()
   await task.getByRole('button', { name: 'Média', exact: true }).click()
+  const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
   await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  expect((await saved).postDataJSON().observation.interruption_events)
+    .toEqual([expect.objectContaining({ reason: 'temporizacao_irregular' })])
   await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
   await page.getByRole('button', { name: 'Pausar investigação' }).click()
   await page.reload()

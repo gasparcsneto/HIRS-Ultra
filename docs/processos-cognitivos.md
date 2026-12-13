@@ -12,6 +12,11 @@ O evento de apresentação do software é a segunda marca de `requestAnimationFr
 
 Ocultar a página, perder foco ou interromper manualmente cancela a tentativa ativa. O rascunho registra o total de interrupções e até 12 eventos com razão e tempo acumulado. Eventos disparados depois da conclusão, repetição de tecla e chamadas atrasadas de uma tentativa cancelada não geram respostas. O dispositivo é declarado pelo participante, sem identificação automática de hardware. O contexto e o método de entrada são conservados por suas unidades de observação.
 
+Quando o navegador sai dos limites já definidos para apresentação,
+intervalo ou resposta, o histórico registra desvio de temporização de
+software. A interface explica a interrupção e permite outra tentativa.
+As medições físicas do dispositivo dependem de instrumentação própria.
+
 O intervalo observado inclui espera de agendamento e atrasos desconhecidos de vídeo, teclado, mouse ou toque. A marca de quadro do navegador não indica a chegada da luz à tela. A rotina de entrada não indica o instante físico de acionamento. Nenhuma dessas medidas separa, por si só, o processo cognitivo dos atrasos do dispositivo. O ensaio automatizado exercita mudanças de visibilidade, expiração, eventos fora de ordem, consistência dos intervalos e persistência com relógios de software. [W3C High Resolution Time Level 3](https://www.w3.org/TR/hr-time-3/)
 
 ### Procedimento de calibração física
