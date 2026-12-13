@@ -1,6 +1,6 @@
 {
-  "version": "1.44.0",
-  "ontology_release": "0.138.0",
+  "version": "1.45.0",
+  "ontology_release": "0.139.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6751,6 +6751,126 @@
       "context": "Navegador local, ambiente e dispositivo declarados, sem gravação e sem dados de terceiros.",
       "window": "Uma execução voluntária de 12 tentativas nas duas condições programadas.",
       "limitation": "São julgamentos em cenários discretos originais. Os grupos também podem diferir na aritmética dos casos. A escolha não registra execução real ou capacidade de planejamento."
+    },
+    "hirs139-valor-social-percebido-em-relato-de-orgulho": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Depois da ocasião e antes de atribuir um efeito a terceiros.",
+      "limitation": "Reconhecimento percebido não demonstra aceitação externa, autoestima ou frequência habitual."
+    },
+    "hirs139-expectativa-desejada-e-desconfirmacao-situada": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Em torno da informação que contraria a expectativa.",
+      "limitation": "A ocorrência do desfecho e a experiência afetiva são registros distintos."
+    },
+    "hirs139-reacao-compassiva-e-necessidade-hipotetica": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após um cenário fictício sem sofrimento explícito ou identificável.",
+      "limitation": "Necessidade, emoção declarada e ação de ajuda permanecem separadas."
+    },
+    "hirs139-atendimento-percebido-de-uma-expectativa-situada": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Antes da atividade e após a verificação voluntária do desfecho.",
+      "limitation": "Satisfação situada não descreve bem-estar global nem a realização de expectativas em outras áreas."
+    },
+    "hirs139-juizo-incerto-e-afeto-nomeado-separadamente": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Antes de resolver ou suspender o julgamento.",
+      "limitation": "Incerteza não implica experiência afetiva específica."
+    },
+    "hirs139-possibilidade-futura-e-preocupacao-declarada": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Enquanto o desfecho está em aberto.",
+      "limitation": "Relato situado não estima probabilidade, intensidade clínica ou tendência habitual."
+    },
+    "hirs139-relato-de-confusao-e-alternativas-de-leitura": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Durante a leitura e antes de explicitar a intenção do texto.",
+      "limitation": "Ambiguidade do texto e confusão declarada não medem capacidade ou compreensão habitual."
+    },
+    "hirs139-antecipacao-positiva-declarada-em-situacao-neutra": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Antes de conhecer o desfecho.",
+      "limitation": "Antecipação relatada não equivale a ocorrência ou à frequência de estados positivos."
+    },
+    "hirs139-desejo-e-possibilidade-declarados-em-evento-esperado": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Enquanto o acontecimento e as condições relevantes permanecem em aberto.",
+      "limitation": "Esperança não demonstra a chance real do acontecimento ou resiliência."
+    },
+    "hirs139-ideia-referida-e-impulso-de-criar": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Ao surgir a ideia ou no registro voluntário mais próximo.",
+      "limitation": "Nomear inspiração não comprova execução, utilidade ou criatividade."
+    },
+    "hirs139-entusiasmo-declarado-e-acao-disponivel": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "No começo ou no primeiro contato com a atividade.",
+      "limitation": "Energia declarada, oportunidade e engajamento observado não são medidas equivalentes."
+    },
+    "hirs139-escolha-alternativa-imaginada-apos-desfecho": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Depois de conhecer o desfecho original.",
+      "limitation": "Contrafactual declarado não demonstra a consequência da alternativa nem a qualidade da decisão anterior."
+    },
+    "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após ler o cenário e antes de responder como agiria.",
+      "limitation": "A percepção de contaminação não comprova risco real ou segurança alimentar."
+    },
+    "hirs139-origem-da-atencao-social-percebida": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Durante a ocasião ou no registro imediatamente posterior.",
+      "limitation": "Sinais descritos não estabelecem intenção, atenção efetiva ou opinião de terceiros."
+    },
+    "hirs139-sinal-considerado-na-avaliacao-de-perigo-em-ficcao": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Antes de conhecer o desfecho da situação.",
+      "limitation": "Risco percebido não estima risco real nem vulnerabilidade clínica."
+    },
+    "hirs139-indisponibilidade-percebida-e-importancia-declarada": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após a informação de indisponibilidade.",
+      "limitation": "Tipo de perda e emoção relatada constituem registros distintos."
+    },
+    "hirs139-criterio-de-desejabilidade-em-um-desfecho": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Antes de conhecer o resultado ou após a leitura de cenário.",
+      "limitation": "Desejabilidade declarada não estabelece utilidade geral ou ocorrência."
+    },
+    "hirs139-explicacao-propria-de-causa-e-condicao-alternativa": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após o resultado, com possibilidade de considerar causas concorrentes.",
+      "limitation": "Uma atribuição própria não demonstra uma relação causal."
+    },
+    "hirs139-acaso-citado-e-informacao-que-falta": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após o resultado ou no cenário fictício proposto.",
+      "limitation": "Desconhecer uma causa não demonstra causalidade por acaso."
+    },
+    "hirs139-atribuicao-a-outra-acao-em-cenario-ficticio": {
+      "method": "Relato voluntário situado ou interpretação de cenário fictício com registro de origem.",
+      "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
+      "window": "Após ler um cenário sem causa afirmada.",
+      "limitation": "A ação descrita não demonstra intenção ou responsabilidade causal."
     }
   }
 }

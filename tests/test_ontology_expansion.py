@@ -318,6 +318,27 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(observed["piaac-c2-metacognicao-ajuste-ante-a-mudanca"],
                          {"hirs134-piaac-metacognicao-ajuste-ante-a-mudanca": {"ocde-piaac-c2-2021-problema"}})
 
+    def test_mfoem_situated_affect_distinguishes_state_and_causal_attribution(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-avaliacoes-e-afetos-situados-mfoem.tsv"
+        batch = review.load(catalog / "ontology-mfoem-situated-affects-and-appraisal-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        mapping = classes.overrides(sheet)
+        _, parents, observations = current_graph(release)
+        self.assertEqual(parents["obo-mfoem-000019"], {"obo-mfoem-000001"})
+        self.assertEqual(parents["obo-mfoem-000077"], {"obo-mfoem-000075"})
+        self.assertEqual(mapping["obo-mfoem-000041"], (1, "estado"))
+        self.assertEqual(mapping["obo-mfoem-000077"], (1, "crenca"))
+        source = "obo-mfoem-2025-07-31"
+        self.assertEqual(observations["obo-mfoem-000077"],
+                         {"hirs139-acaso-citado-e-informacao-que-falta": {source}})
+        for code in ("000021", "000022", "000023", "000053", "000055", "000081", "000191", "000192"):
+            self.assertFalse(observations.get(f"obo-mfoem-{code}"))
+        self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1461,6 +1482,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-experimentos-condicao-e-conflito-piaac.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-atualizacao-e-selecao-de-documento.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-duracao-visual-e-viabilidade-de-plano.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-e-afetos-situados-mfoem.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

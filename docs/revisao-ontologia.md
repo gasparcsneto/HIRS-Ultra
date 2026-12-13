@@ -588,3 +588,20 @@ de duas contagens e um conjunto finito de ações, com referência
 conceitual à avaliação de ações sob restrições do PIAAC. Ambos seguem
 com indicadores candidatos, sem normas, diagnóstico ou inferência
 individual de capacidade. [Revisão de Grondin](https://doi.org/10.3758/APP.72.3.561) · [Quadro da OCDE](https://doi.org/10.1787/4bc2342d-en)
+
+### Atlas 0.139.0. Estados afetivos e avaliações situadas
+
+O recorte MFOEM preserva as IRIs, a filiação declarada pela fonte e a
+licença CC BY 3.0. Distingue 28 estados e crenças candidatos em suas
+respectivas classes, além de dois agrupamentos. A
+[folha de curadoria](../catalog/sources/hio-avaliacoes-e-afetos-situados-mfoem.tsv)
+liga 20 observáveis originais às respectivas definições e às condições
+de observação. As sobreposições com referentes de realização, contexto
+social e emoções epistêmicas permanecem candidatas.
+
+A avaliação afetiva atribuída a si, ao acaso ou a outra pessoa registra
+uma explicação declarada. O vínculo não estabelece causalidade.
+Classificações sobre culpa, vergonha, apreço, nojo interpessoal, nojo
+moral, fronteiras corporais e crença sobrenatural foram catalogadas
+sem coleta específica nesta edição. Os oito roteiros voluntários
+preservam enquadramento, origem da informação e opção de omissão.

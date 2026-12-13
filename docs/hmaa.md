@@ -1251,3 +1251,12 @@ planejamento pergunta se é possível atingir exatamente duas metas de
 contagem em até uma ou duas etapas. O servidor enumera as combinações
 permitidas. Ambas registram resultados descritivos e distinguem
 condições, escolhas, omissões e confiança facultativa.
+
+#### Afetos e interpretações situadas
+
+Oito roteiros originais abordam reconhecimento percebido, expectativa
+desconfirmada, satisfação situada, confusão diante de uma instrução,
+inspiração, arrependimento em ficção, reação a um sinal fictício de
+deterioração e explicação atribuída ao acaso. Os registros conservam a
+distinção entre observação, emoção nomeada e interpretação. Cada roteiro
+pede consentimento próprio e admite omissão ou indeterminação.

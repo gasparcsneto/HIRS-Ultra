@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 430)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
+        self.assertEqual(len({row["id"] for row in protocols}), 438)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 375)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 136, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 37, 2: 196, 3: 138, 4: 51, 5: 16}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,14 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs139-valor-social-percebido-em-relato-de-orgulho",
+            "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+            "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+            "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+            "hirs139-ideia-referida-e-impulso-de-criar",
+            "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+            "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+            "hirs139-acaso-citado-e-informacao-que-falta",
             "hirs134-piaac-leitura-selecao-de-texto",
             "hirs134-piaac-leitura-conflito-entre-textos",
             "hirs134-piaac-numeracia-formulacao-quantitativa",

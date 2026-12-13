@@ -10614,6 +10614,318 @@
           "observable": "Critério declarado"
         }
       ]
+    },
+    {
+      "id": "descrever_reconhecimento_percebido_num_episodio",
+      "title": "Descrever reconhecimento percebido em uma ocasião",
+      "instruction": "Pense em uma ocasião cotidiana em que você pode ter sentido orgulho e em que havia algum reconhecimento social. Omita nomes e detalhes íntimos.",
+      "purpose": "Separar o sentimento nomeado, o reconhecimento percebido e a informação sobre o episódio.",
+      "completion": "Guardar situação, reconhecimento percebido, registro disponível ou omissão.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Reconhecimento percebido não demonstra aceitação externa, autoestima ou frequência habitual.",
+      "template": {
+        "id": "registro_grupo_centralidade",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-valor-social-percebido-em-relato-de-orgulho",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000041",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever reconhecimento percebido em uma ocasião». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual situação você escolheu e que sentimento, se algum, nomeia?",
+          "observable": "Situação e sentimento declarado"
+        },
+        {
+          "prompt": "Que sinal de reconhecimento você percebeu?",
+          "observable": "Reconhecimento percebido e tipo de sinal"
+        },
+        {
+          "prompt": "Que parte foi observada ou registrada e que parte foi uma interpretação sua?",
+          "observable": "Origem e indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_desfecho_de_expectativa_desejada",
+      "title": "Distinguir uma expectativa desejada do desfecho",
+      "instruction": "Escolha uma situação fictícia ou cotidiana de baixo risco com uma expectativa desejada. Indique o que ocorreu e, se fizer sentido, a reação que você nomearia.",
+      "purpose": "Registrar a expectativa, sua desconfirmação e a experiência declarada em campos separados.",
+      "completion": "Guardar expectativa, desfecho, afeto facultativo e origem.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "A ocorrência do desfecho e a experiência afetiva são registros distintos.",
+      "template": {
+        "id": "registro_retorno_previsto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000051",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma expectativa desejada do desfecho». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a expectativa inicial?",
+          "observable": "Expectativa desejada"
+        },
+        {
+          "prompt": "Que informação ou acontecimento a contrariou? Que reação você nomeia, se alguma?",
+          "observable": "Desconfirmação e reação facultativa"
+        },
+        {
+          "prompt": "A expectativa foi anotada antes ou é uma reconstrução?",
+          "observable": "Origem temporal"
+        }
+      ]
+    },
+    {
+      "id": "conferir_expectativa_atendida_numa_atividade",
+      "title": "Conferir se uma expectativa foi atendida",
+      "instruction": "Escolha uma atividade cotidiana concluída. Se havia uma expectativa, compare-a com a informação disponível sobre o desfecho.",
+      "purpose": "Separar expectativa, constatação e satisfação declarada.",
+      "completion": "Guardar expectativa inicial, verificação e satisfação facultativa.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Satisfação situada não descreve bem-estar global nem a realização de expectativas em outras áreas.",
+      "template": {
+        "id": "registro_fim_projeto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000169",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Conferir se uma expectativa foi atendida». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que você esperava antes da atividade?",
+          "observable": "Expectativa inicial"
+        },
+        {
+          "prompt": "Que parte foi atendida segundo o que se pôde verificar?",
+          "observable": "Atendimento observado ou indeterminado"
+        },
+        {
+          "prompt": "Que satisfação, se alguma, você descreve? Indique se a comparação foi anotada ou lembrada.",
+          "observable": "Reação e origem"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_ambiguidade_e_confusao_relatada",
+      "title": "Distinguir ambiguidade da instrução e confusão relatada",
+      "instruction": "Considere o aviso fictício “Retire os cartões perto do quadro marcado”. Imagine duas localizações possíveis e registre como interpretou a instrução.",
+      "purpose": "Registrar duas leituras e a eventual confusão declarada.",
+      "completion": "Guardar a ambiguidade considerada, interpretações e reação facultativa.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Ambiguidade do texto e confusão declarada não medem capacidade ou compreensão habitual.",
+      "template": {
+        "id": "situar_uma_duvida_de_leitura",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000173",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir ambiguidade da instrução e confusão relatada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que parte do aviso permite mais de uma leitura?",
+          "observable": "Pista de ambiguidade"
+        },
+        {
+          "prompt": "Que duas interpretações seriam possíveis? Houve confusão, outra reação ou nenhuma?",
+          "observable": "Leituras e reação declarada"
+        },
+        {
+          "prompt": "Que informação permitiria escolher uma interpretação?",
+          "observable": "Dado necessário"
+        }
+      ]
+    },
+    {
+      "id": "registrar_ideia_e_vontade_de_desenvolver",
+      "title": "Registrar uma ideia e a vontade de desenvolvê-la",
+      "instruction": "Escolha uma ideia pequena e descreva apenas seu tipo geral. Você pode indicar se sente vontade de desenvolvê-la e se pensou em um próximo passo.",
+      "purpose": "Separar ideia, impulso de desenvolvê-la e ação futura registrada.",
+      "completion": "Guardar tipo de ideia, motivação declarada, etapa anotada ou ausência.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Nomear inspiração não comprova execução, utilidade ou criatividade.",
+      "template": {
+        "id": "registro_proposta_criterio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-ideia-referida-e-impulso-de-criar",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000178",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma ideia e a vontade de desenvolvê-la». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o tipo geral da ideia?",
+          "observable": "Ideia referida"
+        },
+        {
+          "prompt": "Que vontade ou interesse você percebeu após a ideia?",
+          "observable": "Impulso ou indeterminação"
+        },
+        {
+          "prompt": "Há um próximo passo anotado ou apenas uma possibilidade?",
+          "observable": "Estado de planejamento"
+        }
+      ]
+    },
+    {
+      "id": "considerar_outra_escolha_depois_de_um_desfecho",
+      "title": "Considerar outra escolha diante do desfecho",
+      "instruction": "Imagine que uma personagem escolheu uma rota curta para entregar cartões fictícios, mas encontrou uma porta fechada. Considere as opções disponíveis naquele momento.",
+      "purpose": "Registrar escolha e contrafactual depois do desfecho, preservando sua natureza hipotética.",
+      "completion": "Guardar escolha, desfecho, alternativa e condição desconhecida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Contrafactual declarado não demonstra a consequência da alternativa nem a qualidade da decisão anterior.",
+      "template": {
+        "id": "revisar_decisao_com_nova_informacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000217",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Considerar outra escolha diante do desfecho». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que decisão a personagem tomou e qual desfecho ocorreu?",
+          "observable": "Escolha e desfecho"
+        },
+        {
+          "prompt": "Que opção poderia ter escolhido? Que resultado permanece desconhecido?",
+          "observable": "Alternativa e ausência de observação"
+        },
+        {
+          "prompt": "Qual informação não estava disponível na hora da escolha?",
+          "observable": "Limite retrospectivo"
+        }
+      ]
+    },
+    {
+      "id": "registrar_reacao_a_sinal_ficticio_de_deterioracao",
+      "title": "Registrar reação a um sinal fictício de deterioração",
+      "instruction": "Imagine um recipiente fictício de alimento cuja embalagem parece alterada. Não inspecione nem consuma alimentos para esta atividade.",
+      "purpose": "Separar sinal fictício, avaliação e reação eventualmente declarada.",
+      "completion": "Guardar o sinal considerado, a reação ou ausência e a condição incerta.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000019",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "A percepção de contaminação não comprova risco real ou segurança alimentar.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000020",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar reação a um sinal fictício de deterioração». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que sinal aparece no cenário?",
+          "observable": "Sinal percebido"
+        },
+        {
+          "prompt": "Que reação nomearia, se alguma?",
+          "observable": "Reação facultativa"
+        },
+        {
+          "prompt": "Que informação faltaria para avaliar o objeto de forma diferente?",
+          "observable": "Dado faltante"
+        }
+      ]
+    },
+    {
+      "id": "descrever_uma_explicacao_possivel_por_acaso",
+      "title": "Descrever em que sentido acaso parece uma explicação",
+      "instruction": "Imagine uma fila fictícia de três livros cuja ordem mudou sem registro de como. Considere se acaso é uma explicação e que informações faltam.",
+      "purpose": "Guardar uma atribuição situada ao acaso e o que poderia contrariá-la.",
+      "completion": "Guardar situação, atribuição, alternativa e informação ausente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000005",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Desconhecer uma causa não demonstra causalidade por acaso.",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs139-acaso-citado-e-informacao-que-falta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000077",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever em que sentido acaso parece uma explicação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que mudança o cenário informa diretamente?",
+          "observable": "Informação disponível"
+        },
+        {
+          "prompt": "Por que acaso parece uma explicação, ou por que prefere deixar em aberto?",
+          "observable": "Explicação ou abstenção"
+        },
+        {
+          "prompt": "Que outra explicação cabe nos mesmos dados e o que diferenciaria as duas?",
+          "observable": "Alternativa e informação necessária"
+        }
+      ]
     }
   ]
 }

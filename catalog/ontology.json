@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.138.0",
+  "release": "0.139.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -41916,6 +41916,626 @@
         "ocde-piaac-c2-2021-problema"
       ],
       "operationalization": "Registrar se o objetivo é considerado alcançável com o limite de etapas e os incrementos inteiros dados. Guardar condição, resposta, omissão, confiança facultativa e marcas do software."
+    },
+    {
+      "id": "obo-mfoem-000001",
+      "kind": "subdominio",
+      "label": "Processos emocionais situados no MFOEM",
+      "definition": "Agrupamento de processos afetivos ligados a uma avaliação, um objeto e uma tendência de ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000019",
+      "kind": "subdominio",
+      "label": "Formas de nojo no MFOEM",
+      "definition": "Agrupamento de experiências de repulsa conforme a origem atribuída ao desencadeador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000041",
+      "kind": "faceta",
+      "label": "Orgulho ligado à apreciação de valor social",
+      "definition": "Experiência positiva que o MFOEM associa à avaliação de valor social próprio e à possibilidade de aceitação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-valor-social-percebido-em-relato-de-orgulho",
+      "kind": "indicador",
+      "label": "Valor social percebido em episódio de orgulho",
+      "definition": "Registrar uma situação na qual a pessoa relate orgulho e como avaliou o reconhecimento ou sua possível aceitação. Distinguir fatos disponíveis da avaliação própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma situação na qual a pessoa relate orgulho e como avaliou o reconhecimento ou sua possível aceitação. Distinguir fatos disponíveis da avaliação própria."
+    },
+    {
+      "id": "obo-mfoem-000051",
+      "kind": "faceta",
+      "label": "Decepção após expectativa de resultado desejável",
+      "definition": "Experiência negativa após a perspectiva de um resultado desejado deixar de se confirmar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+      "kind": "indicador",
+      "label": "Expectativa e desconfirmação em decepção declarada",
+      "definition": "Guardar o desfecho esperado, a ocorrência ou informação divergente e a reação nomeada, com indicação da reconstrução retrospectiva quando aplicável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Guardar o desfecho esperado, a ocorrência ou informação divergente e a reação nomeada, com indicação da reconstrução retrospectiva quando aplicável."
+    },
+    {
+      "id": "obo-mfoem-000052",
+      "kind": "faceta",
+      "label": "Compaixão diante de sofrimento percebido",
+      "definition": "Experiência ligada a perceber outra pessoa em dificuldade e a considerar relevante seu bem-estar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-reacao-compassiva-e-necessidade-hipotetica",
+      "kind": "indicador",
+      "label": "Compaixão e necessidade percebida em cenário fictício",
+      "definition": "Descrever o que poderia sinalizar uma necessidade em cenário fictício e registrar se a pessoa nomeia uma reação compassiva, sem pedir decisão de ajuda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrever o que poderia sinalizar uma necessidade em cenário fictício e registrar se a pessoa nomeia uma reação compassiva, sem pedir decisão de ajuda."
+    },
+    {
+      "id": "obo-mfoem-000053",
+      "kind": "faceta",
+      "label": "Culpa por responsabilidade atribuída e norma infringida",
+      "definition": "Experiência negativa de autoavaliação ligada à crença de ter produzido um desfecho negativo por ação ou omissão que contraria uma norma.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000055",
+      "kind": "faceta",
+      "label": "Vergonha em avaliação do próprio comportamento ou circunstância",
+      "definition": "Experiência negativa de autoavaliação quando a própria conduta ou condição é julgada inadequada segundo um padrão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000169",
+      "kind": "faceta",
+      "label": "Satisfação diante de atendimento de expectativa",
+      "definition": "Experiência associada a perceber que um desejo, uma necessidade ou uma expectativa foi atendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+      "kind": "indicador",
+      "label": "Atendimento percebido de uma expectativa",
+      "definition": "Registrar uma expectativa formulada antes de uma atividade simples, qual aspecto foi atendido e a satisfação que a pessoa declara ou omite.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma expectativa formulada antes de uma atividade simples, qual aspecto foi atendido e a satisfação que a pessoa declara ou omite."
+    },
+    {
+      "id": "obo-mfoem-000170",
+      "kind": "faceta",
+      "label": "Dúvida afetiva diante de julgamento incerto",
+      "definition": "Experiência negativa que acompanha incerteza sobre um julgamento ou decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-juizo-incerto-e-afeto-nomeado-separadamente",
+      "kind": "indicador",
+      "label": "Julgamento incerto e reação afetiva em campos distintos",
+      "definition": "Registrar a decisão deixada em dúvida, o dado faltante e o afeto descrito separadamente, sem solicitar decisão final.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a decisão deixada em dúvida, o dado faltante e o afeto descrito separadamente, sem solicitar decisão final."
+    },
+    {
+      "id": "obo-mfoem-000171",
+      "kind": "faceta",
+      "label": "Preocupação com possibilidade futura desfavorável",
+      "definition": "Experiência negativa dirigida a uma possibilidade futura avaliada de modo desfavorável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-possibilidade-futura-e-preocupacao-declarada",
+      "kind": "indicador",
+      "label": "Possibilidade futura e preocupação declarada",
+      "definition": "Registrar uma possibilidade cotidiana de baixo risco, o antecedente usado para avaliá-la e se a pessoa nomeou preocupação, aceitando indeterminação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma possibilidade cotidiana de baixo risco, o antecedente usado para avaliá-la e se a pessoa nomeou preocupação, aceitando indeterminação."
+    },
+    {
+      "id": "obo-mfoem-000173",
+      "kind": "faceta",
+      "label": "Confusão vivida durante incerteza",
+      "definition": "Experiência negativa associada à sensação de não compreender ou de não conseguir organizar o entendimento atual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+      "kind": "indicador",
+      "label": "Confusão declarada e alternativas em trecho original",
+      "definition": "Registrar o trecho original de uma instrução que admitiu mais de uma leitura, duas interpretações possíveis e se houve confusão declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar o trecho original de uma instrução que admitiu mais de uma leitura, duas interpretações possíveis e se houve confusão declarada."
+    },
+    {
+      "id": "obo-mfoem-000175",
+      "kind": "faceta",
+      "label": "Antecipação afetiva de acontecimento desejável",
+      "definition": "Experiência positiva ligada à expectativa de ocorrência de algo desejável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-antecipacao-positiva-declarada-em-situacao-neutra",
+      "kind": "indicador",
+      "label": "Antecipação positiva diante de uma atividade escolhida",
+      "definition": "Guardar o acontecimento esperado e a antecipação relatada antes de ele ocorrer, separando esperança condicional e desfecho depois conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Guardar o acontecimento esperado e a antecipação relatada antes de ele ocorrer, separando esperança condicional e desfecho depois conhecido."
+    },
+    {
+      "id": "obo-mfoem-000177",
+      "kind": "faceta",
+      "label": "Esperança diante de possibilidade positiva",
+      "definition": "Experiência positiva que combina desejo de um acontecimento e avaliação de que ele é possível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-desejo-e-possibilidade-declarados-em-evento-esperado",
+      "kind": "indicador",
+      "label": "Desejo e possibilidade em relato de esperança",
+      "definition": "Registrar o que a pessoa deseja, a condição que torna o acontecimento possível e o afeto nomeado. Admitir dúvida em todos os campos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar o que a pessoa deseja, a condição que torna o acontecimento possível e o afeto nomeado. Admitir dúvida em todos os campos."
+    },
+    {
+      "id": "obo-mfoem-000178",
+      "kind": "faceta",
+      "label": "Inspiração associada a motivação para agir ou criar",
+      "definition": "Experiência positiva relacionada a uma ideia e a impulso para desenvolvê-la ou realizar algo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-ideia-referida-e-impulso-de-criar",
+      "kind": "indicador",
+      "label": "Ideia referida e impulso declarado de criar",
+      "definition": "Registrar a ideia em forma genérica, a vontade declarada de desenvolvê-la e se existe um próximo passo anotado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a ideia em forma genérica, a vontade declarada de desenvolvê-la e se existe um próximo passo anotado."
+    },
+    {
+      "id": "obo-mfoem-000200",
+      "kind": "faceta",
+      "label": "Entusiasmo como energia e interesse afetivo",
+      "definition": "Experiência positiva de energia e envolvimento dirigida a alguma atividade ou objeto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-entusiasmo-declarado-e-acao-disponivel",
+      "kind": "indicador",
+      "label": "Entusiasmo declarado em ocasião delimitada",
+      "definition": "Registrar a atividade, se a pessoa nomeou entusiasmo e se havia uma ação possível. Indicar separadamente ação efetivamente registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a atividade, se a pessoa nomeou entusiasmo e se havia uma ação possível. Indicar separadamente ação efetivamente registrada."
+    },
+    {
+      "id": "obo-mfoem-000217",
+      "kind": "faceta",
+      "label": "Arrependimento por escolha passada",
+      "definition": "Experiência negativa ligada ao desejo de ter escolhido ou agido de outro modo diante de consequências desfavoráveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+      "kind": "indicador",
+      "label": "Escolha recordada e alternativa imaginada",
+      "definition": "Registrar uma escolha cotidiana fictícia ou de baixo risco, seu desfecho e a alternativa que a pessoa consideraria, sem afirmar que teria resultado melhor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma escolha cotidiana fictícia ou de baixo risco, seu desfecho e a alternativa que a pessoa consideraria, sem afirmar que teria resultado melhor."
+    },
+    {
+      "id": "obo-mfoem-000020",
+      "kind": "faceta",
+      "label": "Repulsa associada a alimento percebido como impróprio",
+      "definition": "Forma de nojo que o MFOEM associa a sinais percebidos de contaminação alimentar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+      "kind": "indicador",
+      "label": "Sinal de provável deterioração e reação nomeada",
+      "definition": "Usar cenário fictício de alimento com sinal de deterioração. Registrar o sinal considerado e o que a pessoa nomeia como reação, aceitando nenhuma ou indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Usar cenário fictício de alimento com sinal de deterioração. Registrar o sinal considerado e o que a pessoa nomeia como reação, aceitando nenhuma ou indeterminada."
+    },
+    {
+      "id": "obo-mfoem-000021",
+      "kind": "faceta",
+      "label": "Nojo associado a fronteiras corporais",
+      "definition": "Forma de nojo associada a sinais de decomposição, higiene percebida e transgressão de fronteiras corporais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000022",
+      "kind": "faceta",
+      "label": "Nojo no contexto de contato interpessoal",
+      "definition": "Forma de nojo cuja situação desencadeadora diz respeito a contato interpessoal, segundo a classificação da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000023",
+      "kind": "faceta",
+      "label": "Nojo diante de violação moral percebida",
+      "definition": "Forma de nojo cuja avaliação do desencadeador é de violação especialmente grave de um padrão moral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000097",
+      "kind": "faceta",
+      "label": "Avaliação da atenção social em um episódio",
+      "definition": "Julgamento sobre direção e natureza da atenção social que cercou um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-origem-da-atencao-social-percebida",
+      "kind": "indicador",
+      "label": "Atenção social percebida e registro disponível",
+      "definition": "Indicar se a própria pessoa julgou a atenção voltada a si, a outra pessoa ou a uma atividade, distinguindo sinais observáveis e interpretação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Indicar se a própria pessoa julgou a atenção voltada a si, a outra pessoa ou a uma atividade, distinguindo sinais observáveis e interpretação."
+    },
+    {
+      "id": "obo-mfoem-000103",
+      "kind": "faceta",
+      "label": "Avaliação afetiva de perigo",
+      "definition": "Representação do quanto uma situação ou objeto é percebido como ameaçador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-sinal-considerado-na-avaliacao-de-perigo-em-ficcao",
+      "kind": "indicador",
+      "label": "Sinal considerado em uma avaliação fictícia de perigo",
+      "definition": "Usar uma situação cotidiana fictícia com informação incompleta. Registrar qual sinal sustentou a avaliação de ameaça e qual informação poderia alterá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Usar uma situação cotidiana fictícia com informação incompleta. Registrar qual sinal sustentou a avaliação de ameaça e qual informação poderia alterá-la."
+    },
+    {
+      "id": "obo-mfoem-000106",
+      "kind": "faceta",
+      "label": "Avaliação afetiva de perda",
+      "definition": "Avaliação de que algo considerado importante deixou de estar disponível à pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-indisponibilidade-percebida-e-importancia-declarada",
+      "kind": "indicador",
+      "label": "Indisponibilidade e importância atribuídas",
+      "definition": "Registrar em cenário fictício qual recurso deixou de estar acessível, por que era relevante e se a indisponibilidade foi percebida como temporária ou definitiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar em cenário fictício qual recurso deixou de estar acessível, por que era relevante e se a indisponibilidade foi percebida como temporária ou definitiva."
+    },
+    {
+      "id": "obo-mfoem-000191",
+      "kind": "faceta",
+      "label": "Avaliação de ser alvo de desagrado",
+      "definition": "Julgamento pessoal de estar sendo alvo de desagrado de alguém no contexto descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000192",
+      "kind": "faceta",
+      "label": "Avaliação de ser alvo de apreço",
+      "definition": "Julgamento pessoal de estar sendo alvo de apreço de alguém no contexto descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000226",
+      "kind": "faceta",
+      "label": "Avaliação afetiva de desejabilidade",
+      "definition": "Julgamento de quanto uma condição ou desfecho é considerado bom ou benéfico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-criterio-de-desejabilidade-em-um-desfecho",
+      "kind": "indicador",
+      "label": "Critério de desejabilidade em um desfecho",
+      "definition": "Guardar uma possibilidade e o critério pelo qual a pessoa a considera desejável ou indeterminada, separando a avaliação da chance de ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Guardar uma possibilidade e o critério pelo qual a pessoa a considera desejável ou indeterminada, separando a avaliação da chance de ocorrência."
+    },
+    {
+      "id": "obo-mfoem-000076",
+      "kind": "nuance",
+      "label": "Atribuição afetiva da causa a si próprio",
+      "definition": "Avaliação de que o próprio participante teria sido responsável por um evento situado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-explicacao-propria-de-causa-e-condicao-alternativa",
+      "kind": "indicador",
+      "label": "Ação própria citada como possível causa",
+      "definition": "Registrar um resultado de baixo risco, a ação própria mencionada como explicação e pelo menos outra condição possível, indicando a informação de origem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar um resultado de baixo risco, a ação própria mencionada como explicação e pelo menos outra condição possível, indicando a informação de origem."
+    },
+    {
+      "id": "obo-mfoem-000077",
+      "kind": "nuance",
+      "label": "Atribuição afetiva da causa ao acaso",
+      "definition": "Avaliação de que o acaso poderia explicar o acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-acaso-citado-e-informacao-que-falta",
+      "kind": "indicador",
+      "label": "Acaso citado como explicação possível",
+      "definition": "Registrar quando a pessoa considera o acaso, o que entende como indeterminado e uma evidência que poderia alterar a explicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar quando a pessoa considera o acaso, o que entende como indeterminado e uma evidência que poderia alterar a explicação."
+    },
+    {
+      "id": "obo-mfoem-000078",
+      "kind": "nuance",
+      "label": "Atribuição afetiva da causa a outra pessoa",
+      "definition": "Avaliação de que a conduta de outra pessoa poderia ter produzido o acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs139-atribuicao-a-outra-acao-em-cenario-ficticio",
+      "kind": "indicador",
+      "label": "Ação alheia considerada em um cenário fictício",
+      "definition": "Registrar a ação de uma personagem fictícia considerada como explicação, outra causa plausível e os dados que distinguiriam as hipóteses.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a ação de uma personagem fictícia considerada como explicação, outra causa plausível e os dados que distinguiriam as hipóteses."
+    },
+    {
+      "id": "obo-mfoem-000081",
+      "kind": "nuance",
+      "label": "Atribuição afetiva da causa a agente sobrenatural",
+      "definition": "Avaliação que atribui um evento à ação de um agente sobrenatural, conforme a classificação da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
     }
   ],
   "relations": [
@@ -92971,6 +93591,811 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000019",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000041",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000041",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-orgulho-acao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-valor-social-percebido-em-relato-de-orgulho",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000041",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000051",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000051",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-decepcao-apos-desfecho",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000051",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000052",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000052",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-compaixao-situada",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-reacao-compassiva-e-necessidade-hipotetica",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000052",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000053",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000053",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-social-culpa-acao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000055",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000055",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vergonha-por-acao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000169",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000169",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000170",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-juizo-incerto-e-afeto-nomeado-separadamente",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000170",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000171",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-possibilidade-futura-e-preocupacao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000171",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000173",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000173",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-epistemica-confusao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000173",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000175",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-antecipacao-positiva-declarada-em-situacao-neutra",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000175",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000177",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000177",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-esperanca",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-desejo-e-possibilidade-declarados-em-evento-esperado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000177",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000178",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-ideia-referida-e-impulso-de-criar",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000178",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000200",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-entusiasmo-declarado-e-acao-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000200",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000217",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000217",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000020",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000020",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000021",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000022",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000023",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000097",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-origem-da-atencao-social-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000097",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000103",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-sinal-considerado-na-avaliacao-de-perigo-em-ficcao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000103",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000106",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-indisponibilidade-percebida-e-importancia-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000106",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000191",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000192",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000226",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-criterio-de-desejabilidade-em-um-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000226",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000076",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-explicacao-propria-de-causa-e-condicao-alternativa",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000076",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000077",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-acaso-citado-e-informacao-que-falta",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000077",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000078",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs139-atribuicao-a-outra-acao-em-cenario-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000078",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000081",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
       ]
     }
   ],

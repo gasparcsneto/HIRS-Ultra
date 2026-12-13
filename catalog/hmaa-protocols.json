@@ -1,5 +1,5 @@
 {
-  "version": "1.54.0",
+  "version": "1.55.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18385,6 +18385,366 @@
           "steps": [],
           "experiment": "verificar_meta_com_acoes_limitadas",
           "reason": "O servidor enumera as combinações possíveis dentro do limite declarado. O quadro PIAAC situa a comparação de operadores sob restrições."
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_reconhecimento_percebido_num_episodio",
+      "title": "Descrever reconhecimento percebido em uma ocasião",
+      "instruction": "Pense em uma ocasião cotidiana em que você pode ter sentido orgulho e em que havia algum reconhecimento social. Omita nomes e detalhes íntimos.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o sentimento nomeado, o reconhecimento percebido e a informação sobre o episódio.",
+        "completion": "Guardar situação, reconhecimento percebido, registro disponível ou omissão.",
+        "limitation": "Reconhecimento percebido não demonstra aceitação externa, autoestima ou frequência habitual.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever reconhecimento percebido em uma ocasião». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-valor-social-percebido-em-relato-de-orgulho",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_grupo_centralidade, edição 1.0.0. Indicador hirs139-valor-social-percebido-em-relato-de-orgulho, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual situação você escolheu e que sentimento, se algum, nomeia?",
+              "observable": "Situação e sentimento declarado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que sinal de reconhecimento você percebeu?",
+              "observable": "Reconhecimento percebido e tipo de sinal"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte foi observada ou registrada e que parte foi uma interpretação sua?",
+              "observable": "Origem e indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_desfecho_de_expectativa_desejada",
+      "title": "Distinguir uma expectativa desejada do desfecho",
+      "instruction": "Escolha uma situação fictícia ou cotidiana de baixo risco com uma expectativa desejada. Indique o que ocorreu e, se fizer sentido, a reação que você nomearia.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a expectativa, sua desconfirmação e a experiência declarada em campos separados.",
+        "completion": "Guardar expectativa, desfecho, afeto facultativo e origem.",
+        "limitation": "A ocorrência do desfecho e a experiência afetiva são registros distintos.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma expectativa desejada do desfecho». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_retorno_previsto, edição 1.0.0. Indicador hirs139-expectativa-desejada-e-desconfirmacao-situada, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a expectativa inicial?",
+              "observable": "Expectativa desejada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que informação ou acontecimento a contrariou? Que reação você nomeia, se alguma?",
+              "observable": "Desconfirmação e reação facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A expectativa foi anotada antes ou é uma reconstrução?",
+              "observable": "Origem temporal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_expectativa_atendida_numa_atividade",
+      "title": "Conferir se uma expectativa foi atendida",
+      "instruction": "Escolha uma atividade cotidiana concluída. Se havia uma expectativa, compare-a com a informação disponível sobre o desfecho.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar expectativa, constatação e satisfação declarada.",
+        "completion": "Guardar expectativa inicial, verificação e satisfação facultativa.",
+        "limitation": "Satisfação situada não descreve bem-estar global nem a realização de expectativas em outras áreas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Conferir se uma expectativa foi atendida». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fim_projeto, edição 1.0.0. Indicador hirs139-atendimento-percebido-de-uma-expectativa-situada, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que você esperava antes da atividade?",
+              "observable": "Expectativa inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte foi atendida segundo o que se pôde verificar?",
+              "observable": "Atendimento observado ou indeterminado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que satisfação, se alguma, você descreve? Indique se a comparação foi anotada ou lembrada.",
+              "observable": "Reação e origem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_ambiguidade_e_confusao_relatada",
+      "title": "Distinguir ambiguidade da instrução e confusão relatada",
+      "instruction": "Considere o aviso fictício “Retire os cartões perto do quadro marcado”. Imagine duas localizações possíveis e registre como interpretou a instrução.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar duas leituras e a eventual confusão declarada.",
+        "completion": "Guardar a ambiguidade considerada, interpretações e reação facultativa.",
+        "limitation": "Ambiguidade do texto e confusão declarada não medem capacidade ou compreensão habitual.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir ambiguidade da instrução e confusão relatada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de situar_uma_duvida_de_leitura, edição 1.0.0. Indicador hirs139-relato-de-confusao-e-alternativas-de-leitura, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que parte do aviso permite mais de uma leitura?",
+              "observable": "Pista de ambiguidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que duas interpretações seriam possíveis? Houve confusão, outra reação ou nenhuma?",
+              "observable": "Leituras e reação declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação permitiria escolher uma interpretação?",
+              "observable": "Dado necessário"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_ideia_e_vontade_de_desenvolver",
+      "title": "Registrar uma ideia e a vontade de desenvolvê-la",
+      "instruction": "Escolha uma ideia pequena e descreva apenas seu tipo geral. Você pode indicar se sente vontade de desenvolvê-la e se pensou em um próximo passo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar ideia, impulso de desenvolvê-la e ação futura registrada.",
+        "completion": "Guardar tipo de ideia, motivação declarada, etapa anotada ou ausência.",
+        "limitation": "Nomear inspiração não comprova execução, utilidade ou criatividade.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar uma ideia e a vontade de desenvolvê-la». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-ideia-referida-e-impulso-de-criar",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_proposta_criterio, edição 1.0.0. Indicador hirs139-ideia-referida-e-impulso-de-criar, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o tipo geral da ideia?",
+              "observable": "Ideia referida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que vontade ou interesse você percebeu após a ideia?",
+              "observable": "Impulso ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Há um próximo passo anotado ou apenas uma possibilidade?",
+              "observable": "Estado de planejamento"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 12,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "considerar_outra_escolha_depois_de_um_desfecho",
+      "title": "Considerar outra escolha diante do desfecho",
+      "instruction": "Imagine que uma personagem escolheu uma rota curta para entregar cartões fictícios, mas encontrou uma porta fechada. Considere as opções disponíveis naquele momento.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar escolha e contrafactual depois do desfecho, preservando sua natureza hipotética.",
+        "completion": "Guardar escolha, desfecho, alternativa e condição desconhecida.",
+        "limitation": "Contrafactual declarado não demonstra a consequência da alternativa nem a qualidade da decisão anterior.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Considerar outra escolha diante do desfecho». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de revisar_decisao_com_nova_informacao, edição 1.0.0. Indicador hirs139-escolha-alternativa-imaginada-apos-desfecho, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que decisão a personagem tomou e qual desfecho ocorreu?",
+              "observable": "Escolha e desfecho"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que opção poderia ter escolhido? Que resultado permanece desconhecido?",
+              "observable": "Alternativa e ausência de observação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual informação não estava disponível na hora da escolha?",
+              "observable": "Limite retrospectivo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_reacao_a_sinal_ficticio_de_deterioracao",
+      "title": "Registrar reação a um sinal fictício de deterioração",
+      "instruction": "Imagine um recipiente fictício de alimento cuja embalagem parece alterada. Não inspecione nem consuma alimentos para esta atividade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000019",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar sinal fictício, avaliação e reação eventualmente declarada.",
+        "completion": "Guardar o sinal considerado, a reação ou ausência e a condição incerta.",
+        "limitation": "A percepção de contaminação não comprova risco real ou segurança alimentar.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar reação a um sinal fictício de deterioração». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs139-sinal-ficticio-de-alimento-improprio-e-reacao, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que sinal aparece no cenário?",
+              "observable": "Sinal percebido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que reação nomearia, se alguma?",
+              "observable": "Reação facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação faltaria para avaliar o objeto de forma diferente?",
+              "observable": "Dado faltante"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_uma_explicacao_possivel_por_acaso",
+      "title": "Descrever em que sentido acaso parece uma explicação",
+      "instruction": "Imagine uma fila fictícia de três livros cuja ordem mudou sem registro de como. Considere se acaso é uma explicação e que informações faltam.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar uma atribuição situada ao acaso e o que poderia contrariá-la.",
+        "completion": "Guardar situação, atribuição, alternativa e informação ausente.",
+        "limitation": "Desconhecer uma causa não demonstra causalidade por acaso.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever em que sentido acaso parece uma explicação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs139-acaso-citado-e-informacao-que-falta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs139-acaso-citado-e-informacao-que-falta, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que mudança o cenário informa diretamente?",
+              "observable": "Informação disponível"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Por que acaso parece uma explicação, ou por que prefere deixar em aberto?",
+              "observable": "Explicação ou abstenção"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra explicação cabe nos mesmos dados e o que diferenciaria as duas?",
+              "observable": "Alternativa e informação necessária"
+            }
+          ]
         }
       }
     }
