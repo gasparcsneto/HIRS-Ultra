@@ -288,6 +288,56 @@ def coverage_by_condition(adaptive, dchim):
         regions = [axis[band] for row in perturbed for axis in row["by_axis"] for band in (0, 2) if axis[band] is not None]
         summarize_regions("extremidades com itens perturbados", regions, perturbed[0]["estimators"], (0, 3))
 
+    for result in conditional_prior_audit(adaptive):
+        print(f"Prior {result['estimator']} · semente {result['seed']} · "
+              f"{result['evaluable']}/{result['forms']} formas com estratos observados · "
+              f"{result['both_margins']} com cobertura marginal nos dois eixos · "
+              f"{result['all_tails']} com cobertura em todas as caudas · "
+              f"{result['joint']} com ambos os critérios, "
+              f"{result['fragile_joint']} sensíveis a uma cobertura a menos em alguma cauda")
+
+
+def conditional_prior_audit(adaptive):
+    groups = defaultdict(lambda: dict(forms=0, evaluable=0, both_margins=0, all_tails=0,
+                                      joint=0, fragile_joint=0, smallest_tail_n=None))
+    priors = ("normal_nominal", "normal_ampliada", "student_t3")
+    for scenario in adaptive["design_optimization"]:
+        seed = scenario["seed"]
+        threshold = scenario["nominal_coverage"]
+        for form in scenario["evaluated"]:
+            policy = form["reserved_policy"]
+            if policy is None:
+                continue
+            diagnostic = policy.get("conditional")
+            if diagnostic is None:
+                continue
+            axes = diagnostic["by_axis"]
+            for index, estimator in enumerate(diagnostic["estimators"]):
+                if estimator not in priors:
+                    continue
+                result = groups[seed, estimator]
+                result["forms"] += 1
+                if any(region is None or region["cases"] == 0 for axis in axes for region in axis):
+                    continue
+                result["evaluable"] += 1
+                marginals = [sum(region["cases"] * region["fits"][index]["coverage"] for region in axis)
+                             / sum(region["cases"] for region in axis) for axis in axes]
+                tails = [axis[band] for axis in axes for band in (0, 2)]
+                smallest = min(region["cases"] for region in tails)
+                previous = result["smallest_tail_n"]
+                result["smallest_tail_n"] = smallest if previous is None else min(previous, smallest)
+                marginal_pass = min(marginals) >= threshold
+                tail_pass = all(region["fits"][index]["coverage"] >= threshold for region in tails)
+                result["both_margins"] += int(marginal_pass)
+                result["all_tails"] += int(tail_pass)
+                if marginal_pass and tail_pass:
+                    result["joint"] += 1
+                    result["fragile_joint"] += int(any(
+                        (round(region["cases"] * region["fits"][index]["coverage"]) - 1)
+                        / region["cases"] < threshold for region in tails
+                    ))
+    return [dict(seed=seed, estimator=estimator, **counts) for (seed, estimator), counts in groups.items()]
+
 
 def summarize_regions(name, regions, estimators, indices=None):
     if not regions:
