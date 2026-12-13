@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.134.0",
+  "release": "0.135.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -41788,6 +41788,32 @@
       "source_ids": [
         "ocde-piaac-c2-2021-problema"
       ]
+    },
+    {
+      "id": "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis",
+      "kind": "indicador",
+      "label": "Julgamento de compatibilidade entre duas medidas",
+      "definition": "Registrar se a régua caberia no espaço com as dimensões escritas, a condição de unidades, a resposta, omissões, confiança facultativa e marcas do software. A igualdade cabe por definição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Registrar se a régua caberia no espaço com as dimensões escritas, a condição de unidades, a resposta, omissões, confiança facultativa e marcas do software. A igualdade cabe por definição."
+    },
+    {
+      "id": "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota",
+      "kind": "indicador",
+      "label": "Disponibilidade julgada após aviso relevante ou alheio",
+      "definition": "Registrar o julgamento após o aviso de mudança de estado de uma rota, se o aviso nomeava a rota do plano, resposta, omissões, confiança facultativa e marcas do software.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar o julgamento após o aviso de mudança de estado de uma rota, se o aviso nomeava a rota do plano, resposta, omissões, confiança facultativa e marcas do software."
     }
   ],
   "relations": [
@@ -92701,6 +92727,34 @@
         "version": 1
       },
       "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
       "source_ids": [
         "ocde-piaac-c2-2021-problema"
       ]

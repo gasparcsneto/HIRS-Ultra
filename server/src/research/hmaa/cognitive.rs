@@ -55,6 +55,53 @@ struct BinaryStimulus {
     directional_cue: Option<DirectionalCue>,
     statement_role: Option<StatementRole>,
     outcome_shape: Option<OutcomeShape>,
+    length_fit: Option<LengthFit>,
+    route_update: Option<RouteUpdate>,
+}
+
+#[derive(Clone, Copy, PartialEq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum LengthUnit {
+    Cm,
+    M,
+}
+
+#[derive(Deserialize)]
+struct LengthMeasure {
+    value: u16,
+    unit: LengthUnit,
+}
+
+impl LengthMeasure {
+    fn centimetres(&self) -> u32 {
+        u32::from(self.value)
+            * match self.unit {
+                LengthUnit::Cm => 1,
+                LengthUnit::M => 100,
+            }
+    }
+
+    fn label(&self) -> String {
+        let unit = match self.unit {
+            LengthUnit::Cm => "cm",
+            LengthUnit::M => "m",
+        };
+        format!("{} {unit}", self.value)
+    }
+}
+
+#[derive(Deserialize)]
+struct LengthFit {
+    ruler: LengthMeasure,
+    space: LengthMeasure,
+}
+
+#[derive(Deserialize)]
+struct RouteUpdate {
+    plan: usize,
+    initial_open: bool,
+    updated: usize,
+    updated_open: bool,
 }
 
 #[derive(Deserialize)]
@@ -389,6 +436,46 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::CompararMedidasDeRegua {
+            let fit = self.length_fit.as_ref()?;
+            let ruler = fit.ruler.centimetres();
+            let space = fit.space.centimetres();
+            let answer = ruler <= space;
+            return (self.condition == usize::from(fit.ruler.unit != fit.space.unit)
+                && (20..=500).contains(&ruler)
+                && (20..=500).contains(&space)
+                && self.preview.is_empty()
+                && self.display
+                    == format!("Régua {} · espaço {}", fit.ruler.label(), fit.space.label())
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::JulgarRotaAposAviso {
+            let update = self.route_update.as_ref()?;
+            let routes = ['A', 'B'];
+            let (planned, mentioned) = (routes.get(update.plan)?, routes.get(update.updated)?);
+            let [preview] = self.preview.as_slice() else {
+                return None;
+            };
+            let state = |open| if open { "aberta" } else { "fechada" };
+            let applies = update.plan == update.updated;
+            let answer = if applies {
+                update.updated_open
+            } else {
+                update.initial_open
+            };
+            return (self.condition == usize::from(applies)
+                && update.updated_open != update.initial_open
+                && *preview
+                    == format!(
+                        "Plano pela rota {planned} · inicialmente {}",
+                        state(update.initial_open)
+                    )
+                && self.display
+                    == format!("Aviso · rota {mentioned} {}", state(update.updated_open))
+                && self.expected == answer)
+                .then_some(answer);
+        }
         if kind == Kind::ConferirOrdemDeFormas {
             return self.shape_order_matches();
         }
@@ -683,6 +770,8 @@ pub enum Kind {
     CompararSeAAlturaSonoraMudou,
     PreverSimbolosEmTresTrechos,
     ConferirOrdemDeFormas,
+    CompararMedidasDeRegua,
+    JulgarRotaAposAviso,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -988,6 +1077,8 @@ pub enum Block {
     CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
     PreverSimbolosEmTresTrechos { trials: Vec<Detection> },
     ConferirOrdemDeFormas { trials: Vec<Detection> },
+    CompararMedidasDeRegua { trials: Vec<Detection> },
+    JulgarRotaAposAviso { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1284,6 +1375,8 @@ impl Block {
                 (trials, Kind::PreverSimbolosEmTresTrechos)
             }
             Self::ConferirOrdemDeFormas { trials } => (trials, Kind::ConferirOrdemDeFormas),
+            Self::CompararMedidasDeRegua { trials } => (trials, Kind::CompararMedidasDeRegua),
+            Self::JulgarRotaAposAviso { trials } => (trials, Kind::JulgarRotaAposAviso),
 
             _ => return None,
         };
@@ -1712,7 +1805,9 @@ impl Submission {
             | Block::ClassificarContornoSonoro { .. }
             | Block::CompararSeAAlturaSonoraMudou { .. }
             | Block::PreverSimbolosEmTresTrechos { .. }
-            | Block::ConferirOrdemDeFormas { .. } => {
+            | Block::ConferirOrdemDeFormas { .. }
+            | Block::CompararMedidasDeRegua { .. }
+            | Block::JulgarRotaAposAviso { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

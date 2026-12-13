@@ -2902,3 +2902,58 @@ test('busca no Atlas amplia resultados do catálogo sem consultar registros pess
   await expect(select.locator('option')).toHaveCount(1)
   expect(dossierCalls).toEqual([])
 })
+
+for (const experimental of [
+  {
+    scope: 'piaac-c2-numeracia', kind: 'comparar_medidas_de_regua',
+    title: 'Comparar o comprimento de uma régua', legend: 'Comparação original de medidas',
+    choice: 'Cabe no espaço', preview: null, presented: 'Régua 129 cm · espaço 200 cm',
+  },
+  {
+    scope: 'piaac-c2-metacognicao', kind: 'julgar_rota_apos_aviso',
+    title: 'Julgar se a rota do plano', legend: 'Julgamento original após aviso de rota',
+    choice: 'A rota do plano está aberta', preview: 'Plano pela rota A · inicialmente aberta',
+    presented: 'Aviso · rota B fechada',
+  },
+]) {
+  test(`coleta uma tentativa do protocolo original ${experimental.kind} em 320 px`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    expect((await request.post('/api/personal/profile', {
+      headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+    })).status()).toBe(204)
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto('/#avaliacoes-modulares?' + new URLSearchParams({
+      escopo: experimental.scope, protocolo: experimental.kind, preparar: '1',
+    }))
+    await page.getByLabel('Perfil de profundidade').selectOption('3')
+    await page.getByLabel('Tempo diário em minutos').fill('60')
+    await page.getByRole('button', { name: /Salvar configuração/ }).click()
+    await page.getByRole('button', { name: new RegExp('Iniciar ' + experimental.title) }).click()
+    const task = page.getByRole('group', { name: experimental.legend })
+    const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+    const answer = task.getByRole('button', { name: experimental.choice, exact: true })
+    await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+    await expect(start).toBeDisabled()
+    await task.getByRole('checkbox').check()
+    await start.click()
+    if (experimental.preview) {
+      await expect(task.getByText(experimental.preview, { exact: true })).toBeVisible()
+      await expect(answer).toHaveCount(0)
+    }
+    await expect(task.getByText(experimental.presented, { exact: true })).toBeVisible()
+    await answer.click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+    const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+      && call.postDataJSON().action === 'salvar_experimento')
+    await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+    const block = (await saved).postDataJSON().observation.block
+    expect(block.kind).toBe(experimental.kind)
+    expect(block.trials).toHaveLength(1)
+    expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+    if (experimental.preview) expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(2100)
+    await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    await page.reload()
+    await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
+  })
+}

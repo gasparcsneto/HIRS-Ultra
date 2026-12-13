@@ -546,3 +546,14 @@ quadro conceitual permite verificar a procedência das descrições.
 Itens, parâmetros, formulários, níveis de proficiência e normas da
 OCDE ficam fora da coleta e da interpretação do laboratório.
 [Quadro conceitual da OCDE](https://doi.org/10.1787/4bc2342d-en)
+
+### Atlas 0.135.0. Julgamentos originais em numeracia e regulação
+
+Dois indicadores acrescentam coleta experimental de escolhas contextualizadas.
+Um descreve a resposta diante de unidades iguais ou diferentes, mantendo
+as dimensões físicas pareadas. Outro descreve a resposta após um aviso
+relevante ou alheio à rota planejada. As tarefas adotam cenários originais,
+chaves verificadas no servidor e referências conceituais separadas.
+O julgamento de rota não registra uma decisão anterior nem uma mudança
+de ação real. Nenhuma conclusão sobre proficiência ou traço deriva das
+respostas isoladas. [Quadro conceitual da OCDE](https://doi.org/10.1787/4bc2342d-en)

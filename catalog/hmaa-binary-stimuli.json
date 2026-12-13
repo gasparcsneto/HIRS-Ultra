@@ -5464,5 +5464,383 @@
         ]
       }
     ]
+  },
+  "comparar_medidas_de_regua": {
+    "labels": [
+      "Medidas na mesma unidade",
+      "Medidas em unidades diferentes"
+    ],
+    "indicator": "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis",
+    "legend": "Comparação original de medidas",
+    "prompt": "A régua cabe neste espaço, sem exigir folga extra?",
+    "yes": "Cabe no espaço",
+    "no": "Não cabe no espaço",
+    "limit_ms": 8000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Régua 129 cm · espaço 200 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 129,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 200,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 3 m · espaço 353 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 3,
+            "unit": "m"
+          },
+          "space": {
+            "value": 353,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 300 cm · espaço 242 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 300,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 242,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 401 cm · espaço 4 m",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 401,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 4,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 170 cm · espaço 1 m",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 170,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 1,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 129 cm · espaço 2 m",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 129,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 2,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 100 cm · espaço 100 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 100,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 401 cm · espaço 400 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 401,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 400,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 300 cm · espaço 353 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 300,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 353,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 1 m · espaço 100 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 1,
+            "unit": "m"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 170 cm · espaço 100 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 170,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 3 m · espaço 242 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 3,
+            "unit": "m"
+          },
+          "space": {
+            "value": 242,
+            "unit": "cm"
+          }
+        }
+      }
+    ]
+  },
+  "julgar_rota_apos_aviso": {
+    "labels": [
+      "Aviso sobre outra rota",
+      "Aviso sobre a rota planejada"
+    ],
+    "indicator": "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota",
+    "legend": "Julgamento original após aviso de rota",
+    "prompt": "A rota escolhida no plano está aberta agora?",
+    "yes": "A rota do plano está aberta",
+    "no": "A rota do plano está fechada",
+    "limit_ms": 6000,
+    "preview_step_ms": 2200,
+    "post_preview_ms": 450,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Aviso · rota B fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota B aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 1,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 1,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 0,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 0,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota B fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      }
+    ]
   }
 }

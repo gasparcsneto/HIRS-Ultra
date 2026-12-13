@@ -1208,3 +1208,14 @@ quantitativa, representação de um problema, comparação de restrições,
 informação ausente e revisão de ação. Cada resposta mantém vínculo
 próprio ao Atlas e consentimento específico. A interpretação conserva a
 situação escolhida e a natureza descritiva da coleta.
+
+#### Comparação de medidas e avisos de rota
+
+Dois experimentos originais apresentam contrastes definidos antes da
+coleta. A comparação de medidas reutiliza os mesmos pares físicos com
+unidades iguais e diferentes, aceita igualdade e recalcula a resposta em
+centímetros. A tarefa de rota apresenta um estado inicial e um aviso
+sobre a mesma rota ou sobre outra rota. Cada protocolo registra
+condição, respostas, omissões, confiança facultativa e interrupções.
+As marcas temporais são do navegador. Familiaridade, leitura e
+memória podem influenciar as respostas.

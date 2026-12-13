@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 422)
+        self.assertEqual(len({row["id"] for row in protocols}), 424)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 128, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 130, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -920,7 +920,8 @@ class CatalogTest(unittest.TestCase):
                                     "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
                                     "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
                                     "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
-                                    "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas"})
+                                    "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
+                                    "comparar_medidas_de_regua", "julgar_rota_apos_aviso"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1078,6 +1079,49 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "comparar_medidas_de_regua":
+                matched = {}
+                position_sums = Counter()
+                units_up = Counter()
+                self.assertEqual(len(trials), 12)
+                for index, row in enumerate(trials, start=1):
+                    case = row["length_fit"]
+                    ruler, space = case["ruler"], case["space"]
+                    lengths = tuple(measure["value"] * {"cm": 1, "m": 100}[measure["unit"]]
+                                    for measure in (ruler, space))
+                    changed_units = ruler["unit"] != space["unit"]
+                    self.assertEqual(row["condition"], int(changed_units))
+                    self.assertEqual(row["expected"], lengths[0] <= lengths[1])
+                    self.assertEqual(row["display"], f"Régua {ruler['value']} {ruler['unit']} · espaço {space['value']} {space['unit']}")
+                    matched.setdefault(lengths, {})[changed_units] = index
+                    position_sums[changed_units, row["expected"]] += index
+                    if changed_units:
+                        units_up[ruler["unit"]] += 1
+                self.assertEqual(len(matched), 6)
+                self.assertEqual(units_up, {"cm": 3, "m": 3})
+                self.assertEqual(sum(left == right for left, right in matched), 1)
+                self.assertTrue(all(len(positions) == 2 and abs(positions[False] - positions[True]) >= 3
+                                    for positions in matched.values()))
+                for correct in (False, True):
+                    self.assertLessEqual(abs(position_sums[False, correct] - position_sums[True, correct]), 1)
+            elif name == "julgar_rota_apos_aviso":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (2200, 450))
+                counts, routes = Counter(), Counter()
+                for row in trials:
+                    case = row["route_update"]
+                    applies = case["plan"] == case["updated"]
+                    self.assertEqual(row["condition"], int(applies))
+                    self.assertNotEqual(case["initial_open"], case["updated_open"])
+                    self.assertEqual(row["expected"], case["updated_open"] if applies else case["initial_open"])
+                    state = ("fechada", "aberta")
+                    plan = "AB"[case["plan"]]
+                    update = "AB"[case["updated"]]
+                    self.assertEqual(row["preview"], [f"Plano pela rota {plan} · inicialmente {state[case['initial_open']]}"])
+                    self.assertEqual(row["display"], f"Aviso · rota {update} {state[case['updated_open']]}")
+                    counts[applies, row["expected"]] += 1
+                    routes[plan] += 1
+                self.assertEqual(routes, {"A": 6, "B": 6})
+                self.assertEqual(counts, {(a, b): 3 for a in (False, True) for b in (False, True)})
             elif name == "conferir_ordem_de_formas":
                 self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (500, 400))
                 self.assertEqual(len({tuple(row["preview"]) for row in trials}), 12)

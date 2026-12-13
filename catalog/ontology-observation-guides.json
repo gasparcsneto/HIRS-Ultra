@@ -1,6 +1,6 @@
 {
-  "version": "1.40.0",
-  "ontology_release": "0.134.0",
+  "version": "1.41.0",
+  "ontology_release": "0.135.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6703,6 +6703,18 @@
       "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
       "window": "Antes e depois da mudança apresentada no cenário.",
       "limitation": "A alternativa pode depender de custo de troca e disponibilidade de informação."
+    },
+    "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis": {
+      "method": "Experimento original de escolhas discretas. Registro descritivo de respostas e marcação temporal de software.",
+      "context": "Cenários fictícios, sem dados pessoais e sem realizar a ação no mundo físico.",
+      "window": "Uma execução voluntária em 12 tentativas de duas condições programadas.",
+      "limitation": "O critério considera uma única dimensão. Leitura, familiaridade com unidades e repetição dos pares podem influenciar o resultado."
+    },
+    "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota": {
+      "method": "Experimento original de escolhas discretas. Registro descritivo de respostas e marcação temporal de software.",
+      "context": "Cenários fictícios, sem dados pessoais e sem realizar a ação no mundo físico.",
+      "window": "Uma execução voluntária em 12 tentativas de duas condições programadas.",
+      "limitation": "Só se registra o julgamento final. Leitura, memória do estado inicial e interpretação do aviso contribuem para o resultado, sem observação de ação real."
     }
   }
 }

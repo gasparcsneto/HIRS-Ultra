@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.134.0",
+  "ontology_release": "0.135.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3406,6 +3406,8 @@
     "hirs134-piaac-metacognicao-progresso-ante-a-meta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "piaac-c2-metacognicao-ajuste-ante-a-mudanca": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
     "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "piaac-c2-metacognicao-reflexao-entre-instancias": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"}
+    "piaac-c2-metacognicao-reflexao-entre-instancias": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -3062,6 +3062,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ),
         ("rdoc-valencia-positiva", "prever_simbolos_em_tres_trechos"),
         ("rdoc20-memoria-trabalho", "conferir_ordem_de_formas"),
+        ("piaac-c2-numeracia", "comparar_medidas_de_regua"),
+        ("piaac-c2-metacognicao", "julgar_rota_apos_aviso"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3241,6 +3243,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "comparar_se_a_altura_sonora_mudou"
                 | "prever_simbolos_em_tres_trechos"
                 | "conferir_ordem_de_formas"
+                | "comparar_medidas_de_regua"
+                | "julgar_rota_apos_aviso"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3379,6 +3383,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 entry["experiment"]["draft"]["block"]["trials"][0]["preview_ms"],
                 1500
             );
+        }
+        if matches!(kind, "comparar_medidas_de_regua" | "julgar_rota_apos_aviso") {
+            assert_eq!(summary["trials"], 12);
+            assert_eq!(summary["exact"], 11);
+            assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
+            assert_eq!(summary["conditions"][0]["counts"]["trials"], 6);
+            assert_eq!(summary["conditions"][1]["counts"]["trials"], 6);
         }
         if kind == "reconhecer_arranjo_apos_exposicoes" {
             assert_eq!(summary["trials"], 8);

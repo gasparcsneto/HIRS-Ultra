@@ -1,5 +1,5 @@
 {
-  "version": "1.50.0",
+  "version": "1.51.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18145,6 +18145,66 @@
               "observable": "Critério declarado"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "comparar_medidas_de_regua",
+      "title": "Comparar o comprimento de uma régua e o espaço disponível",
+      "scope": "piaac-c2-numeracia",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Decida se uma régua caberia no espaço indicado. O encaixe exato é aceito nesta atividade. As medidas aparecem em centímetros ou metros.",
+      "protocol": {
+        "purpose": "Descrever o julgamento de encaixe dimensional com unidades iguais ou diferentes.",
+        "completion": "Guardar escolhas, omissões, condições, confiança facultativa e marcas do navegador em 12 tentativas.",
+        "limitation": "O critério considera uma única dimensão. Leitura, familiaridade com unidades e repetição dos pares podem influenciar o resultado.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas da tarefa original de comparação de medidas. Posso pausar ou encerrar.",
+        "atlas_node": "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_medidas_de_regua",
+          "reason": "Os pares são originais. A largura do espaço é comparada após conversão exata para centímetros. A fonte PIAAC situa o uso de procedimentos com medidas."
+        }
+      }
+    },
+    {
+      "id": "julgar_rota_apos_aviso",
+      "title": "Julgar se a rota do plano continua disponível após um aviso",
+      "scope": "piaac-c2-metacognicao",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia qual rota foi escolhida no plano e seu estado inicial. Depois aparece um aviso que se refere àquela rota ou à outra. Indique se a rota escolhida no plano está aberta no final.",
+      "protocol": {
+        "purpose": "Descrever julgamentos após uma mudança que afeta ou deixa intacta a ação já planejada em um cenário original.",
+        "completion": "Guardar escolhas, omissões, condições, confiança facultativa e marcas do navegador em 12 tentativas.",
+        "limitation": "Só se registra o julgamento final. Leitura, memória do estado inicial e interpretação do aviso contribuem para o resultado, sem observação de ação real.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas da tarefa original de avisos de rota. Posso pausar ou encerrar.",
+        "atlas_node": "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "julgar_rota_apos_aviso",
+          "reason": "Os cenários são originais. A atualização só altera o estado da rota que ela nomeia. A fonte PIAAC situa a regulação após mudanças."
         }
       }
     }
