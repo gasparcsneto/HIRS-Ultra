@@ -37,7 +37,7 @@ export function assessmentReportHref(scope: string) {
 export function assessmentProtocolHref(scope: string, protocol: string) {
   return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, protocolo: protocol, preparar: '1' }).toString()
 }
-const resultKinds: Record<string, string> = {
+export const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
   resultado_externo_declarado: 'Resultado externo com proveniência declarada',
 }

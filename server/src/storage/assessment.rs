@@ -17,7 +17,7 @@ use crate::research::hmaa::{
 
 use crate::research::hmaa::cognitive;
 
-const VERSION: &str = "1.9.1";
+const VERSION: &str = "1.9.2";
 const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
@@ -796,6 +796,7 @@ struct Source<'a> {
     node: &'a str,
     node_version: i64,
     method: &'a str,
+    result_kind: &'static str,
     observed_at: &'a str,
     direction: &'a str,
     #[serde(flatten)]
@@ -1219,6 +1220,7 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
                     node: &link.node_id,
                     node_version: link.node_version,
                     method: &link.observation.method,
+                    result_kind: link.observation.result_kind(),
                     observed_at: &link.observation.observed_at,
                     direction: &link.direction,
                     recorded: (level >= 4).then_some(SourceDetail {

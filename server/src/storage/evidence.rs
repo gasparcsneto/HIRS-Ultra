@@ -82,6 +82,31 @@ pub(super) struct SavedProtocolVersions {
 }
 
 impl Observation {
+    pub(super) fn result_kind(&self) -> &'static str {
+        match self.method.as_str() {
+            "avaliacao_externa" => "resultado_externo_declarado",
+            "caderno"
+                if self.saved_experiment
+                    || self.recorded_activity().is_some_and(|activity| {
+                        activity.eligibility == "experimento_original_descritivo"
+                    }) =>
+            {
+                "experimento_original"
+            }
+            _ => "observacao_descritiva",
+        }
+    }
+
+    fn recorded_activity(&self) -> Option<&'static crate::research::hmaa::Activity> {
+        if self.method != "caderno" {
+            return None;
+        }
+        let activity = crate::research::hmaa::activity(&self.evidence)?;
+        let guide = &activity.protocol.as_ref()?.execution;
+        self.matches_recorded_protocol(activity.id, activity.edition, guide.version)
+            .then_some(activity)
+    }
+
     pub(super) fn matches_recorded_protocol(
         &self,
         activity: &str,
@@ -519,34 +544,21 @@ fn atlas_evidence(
                     observation.context.as_deref(),
                 );
             }
-            let activity = (observation.method == "caderno")
-                .then(|| crate::research::hmaa::activity(&observation.evidence))
-                .flatten();
-            let result_kind = match observation.method.as_str() {
-                "avaliacao_externa" => "resultado_externo_declarado",
-                "caderno" if observation.saved_experiment => "experimento_original",
-                _ => "observacao_descritiva",
-            };
+            let result_kind = observation.result_kind();
             records_by_method
                 .entry(&observation.method)
                 .or_default()
                 .entry(result_kind)
                 .or_default()
                 .insert(&observation.id);
-            let recorded_protocol = activity.and_then(|activity| {
-                let protocol = activity.protocol.as_ref()?;
+            let recorded_protocol =
                 observation
-                    .matches_recorded_protocol(
-                        activity.id,
-                        activity.edition,
-                        protocol.execution.version,
-                    )
-                    .then_some(RecordedProtocol {
+                    .recorded_activity()
+                    .map(|activity| RecordedProtocol {
                         id: activity.id,
                         title: activity.title,
                         method: activity.method,
-                    })
-            });
+                    });
             AtlasObservation {
                 link_id: link.id.clone(),
                 node: link.node_id.clone(),

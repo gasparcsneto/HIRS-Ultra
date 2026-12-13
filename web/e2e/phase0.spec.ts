@@ -1118,6 +1118,31 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   expect(timings[0].presentation_ms).toBeGreaterThanOrEqual(1_850)
   expect(timings.slice(1).map((row) => [row.presentation_ms, row.recall_ms]))
     .toEqual([[1_950, 120], [1_950, 120], [1_950, 120]])
+  const note = crypto.randomUUID()
+  expect((await request.post('/api/personal/entries', { headers, data: {
+    id: note, activity_id: 'trajetoria', activity_version: '1.0.0', context: 'estudo',
+    narrative: 'Anotação sintética independente para conferir a proveniência.',
+  } })).status()).toBe(200)
+  const target = await (await request.get('/api/personal/evidence/verbal-serie')).json()
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'verbal-serie', node_version: target.node.version, source_id: note,
+    method: 'caderno', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  const { report: wordReport } = await (await request.get('/api/personal/hmaa?scope=baddeley-manutencao-verbal')).json()
+  expect(wordReport.provenance.map(({ result_kind }: { result_kind: string }) => result_kind).sort())
+    .toEqual(['experimento_original', 'observacao_descritiva'])
+  await resultsPage.goto('/#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&ir=relatorio')
+  await resultsPage.reload()
+  const provenance = resultsPage.getByRole('region', { name: 'Proveniência dos registros' })
+  const filter = provenance.getByLabel('Filtrar tipo de resultado')
+  await expect(provenance.getByRole('status')).toHaveText('2 de 2 vínculos no escopo.')
+  await filter.selectOption('experimento_original')
+  await expect(provenance.getByRole('status')).toHaveText('1 de 2 vínculos no escopo.')
+  await expect(provenance.getByRole('listitem')).toContainText('Experimento original')
+  await expect(provenance.getByRole('listitem')).not.toContainText('Registro descritivo')
+  await filter.selectOption('observacao_descritiva')
+  await expect(provenance.getByRole('listitem')).toContainText('Registro descritivo')
+  expect((await request.delete('/api/personal/entries/' + note, { headers })).status()).toBe(204)
   await resultsPage.goto('/#atlas?caracteristica=verbal-serie')
   await resultsPage.getByRole('button', { name: 'Consultar evidências locais' }).click()
   const view = resultsPage.getByLabel('Perspectiva científica')

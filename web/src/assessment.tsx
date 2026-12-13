@@ -1,7 +1,7 @@
 import { lazy, useEffect, useState, type FormEvent } from 'react'
 import { api, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
-  assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions,
+  assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions, resultKinds,
   type RecordedProtocolVersions,
 } from './evidence-integration'
 import type { CognitiveKind, Observation } from './cognitive-activity'
@@ -82,6 +82,7 @@ export type Snapshot = {
     provenance: (RecordedProtocolVersions & {
       link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string
       context?: string | null
+      result_kind?: string
     })[]
     follow_up_wait_days: number | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
@@ -568,6 +569,35 @@ function CoverageByLevel({ levels, scopes }: { levels: Level[]; scopes: Scope[] 
   </details>
 }
 
+function ReportProvenance({ report }: { report: Snapshot['report'] }) {
+  const [kind, setKind] = useState('')
+  const kinds = new Set(report.provenance.map((source) => source.result_kind).filter(Boolean))
+  const selection = kinds.has(kind) ? kind : ''
+  const displayed = report.provenance.filter((source) => !selection || source.result_kind === selection)
+  const labels = new Map(report.characteristics.map((characteristic) => [characteristic.id, characteristic.label]))
+  if (!displayed.length) return <p>Sem vínculos ativos nesta área.</p>
+  return <section aria-label="Proveniência dos registros">
+    {kinds.size > 1 && <>
+      <label>Filtrar tipo de resultado<select value={selection} onChange={(event) => setKind(event.target.value)}>
+        <option value="">Todos os tipos</option>
+        {Object.entries(resultKinds).filter(([id]) => kinds.has(id)).map(([id, label]) =>
+          <option key={id} value={id}>{label}</option>)}
+      </select></label>
+      <p role="status">{displayed.length} de {report.provenance.length} vínculos no escopo.</p>
+    </>}
+    <ul>{displayed.map((source) => <li key={source.link_id}>
+      <a href={atlasHref(source.node, 'integrativa', report.scope)}>
+        Evidência sobre {labels.get(source.node) ?? source.node}
+      </a>
+      {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method}
+      {source.result_kind && resultKinds[source.result_kind] && <> · <span>{resultKinds[source.result_kind]}</span></>}
+      {' · '}{observationDateOrigin(source.method)} {dateLabel(source.observed_at)}
+      {' · '}{reportDirections[source.direction] ?? source.direction}
+      {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
+    </li>)}</ul>
+  </section>
+}
+
 function AssessmentReport({ data }: { data: Snapshot }) {
   const { report, eligibility, levels } = data
   const scope = data.scopes.find((entry) => entry.id === report.scope)
@@ -595,17 +625,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       </>}
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>
-        {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
-          <li key={source.link_id}>
-            <a href={atlasHref(source.node, 'integrativa', scope.id)}>
-              Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
-            </a>
-            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method}
-            {' · '}{observationDateOrigin(source.method)} {dateLabel(source.observed_at)}
-            {' · '}{reportDirections[source.direction] ?? source.direction}
-            {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
-          </li>
-        ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
+        <ReportProvenance key={scope.id} report={report} />
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
           <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)} · janela operacional de {record.activity.reuse_days} dias{record.evidence_id ? ' · observação vinculada' : ''}</li>
         ))}</ul>}

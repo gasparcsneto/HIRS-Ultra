@@ -151,15 +151,20 @@ registros descritivos, experimentos originais e resultados externos
 declarados. Um caderno pode guardar um registro descritivo e um
 experimento. A classificação do experimento acompanha o relatório
 estruturado salvo pelo roteiro, inclusive quando a edição histórica
-está fora do catálogo atual. Uma anotação livre continua descritiva.
+está fora do catálogo atual. A classificação de experimentos conduzidos
+por texto usa a finalidade da edição efetivamente registrada quando
+a edição pode ser conferida. Uma anotação livre continua descritiva.
 A cronologia recebe o tipo e as edições disponíveis. O relatório
 detalhado permanece no caderno e na exportação privada.
 
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem
 retorno à mesma área com foco no título. A área consultada pode ser
-diferente do foco de planejamento salvo. Os relatórios mostram
-separadamente progresso, cobertura descritiva e proveniência. A confiabilidade e validade
+diferente do foco de planejamento salvo. A partir do nível Advanced,
+a proveniência distingue registros descritivos, experimentos e resultados
+externos declarados. O filtro muda os vínculos exibidos sem mudar a
+cobertura do relatório. Os relatórios mostram separadamente progresso,
+cobertura descritiva e proveniência. A confiabilidade e validade
 de escores dependem de revisão científica e dos dados apropriados.
 O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
 informação apenas quando há parâmetros conhecidos.

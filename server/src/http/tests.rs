@@ -3421,6 +3421,10 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
         snapshot["report"]["reused"][0]["activity"]["id"],
         "retencao_espacial_original"
     );
+    assert_eq!(
+        snapshot["report"]["provenance"][0]["result_kind"],
+        "experimento_original"
+    );
     let note = "5bd25ef5-8980-4459-b720-8efdd11e2554";
     assert_eq!(
         local(
