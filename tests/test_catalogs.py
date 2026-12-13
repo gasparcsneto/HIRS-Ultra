@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 290)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 245)
+        self.assertEqual(len({row["id"] for row in protocols}), 296)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 251)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 114, 3: 97, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 120, 3: 97, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -205,6 +205,9 @@ class CatalogTest(unittest.TestCase):
         ontology = read("catalog/ontology.json")
         family = read("catalog/hmaa-guide-family.json")
         generated = list(materialize(catalogue, ontology, family))
+        guide_with_wrong_scope = {**family["variants"][-1], "scope": "hexaco-faceta-prudencia"}
+        with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
+            list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
             "chs-compreensao-evidencia", "chs-deducao-passo", "chs-associacoes-lembradas",
             "hirs23-ancora-estimativa", "diamonds-interacao-registrada",
@@ -289,6 +292,9 @@ class CatalogTest(unittest.TestCase):
             "hirs26-escolha-situacao", "hirs26-mudanca-situacao", "hirs26-mudanca-foco",
             "hirs42-pressao-contraria-escolha-percebida", "hirs42-demanda-resultado-e-falha-percebida",
             "hirs42-exclusao-percebida-em-interacao",
+            "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional", "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
+            "hirs42-confianca-e-iniciativa-social", "hirs57-sinal-material-de-prestigio-na-escolha",
+            "hirs57-ordenacao-propria-mantida-em-conjunto", "hirs91-verificacao-de-consequencia-antes-de-compromisso",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

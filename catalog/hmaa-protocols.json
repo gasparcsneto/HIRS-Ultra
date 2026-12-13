@@ -1,5 +1,5 @@
 {
-  "version": "1.31.0",
+  "version": "1.32.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -12353,6 +12353,276 @@
               "id": "qualificar",
               "prompt": "Como se sentiu quanto a estar incluído, naquele momento ou ao lembrar? Pode indicar ambiguidade ou omitir.",
               "observable": "Experiência própria e origem temporal declaradas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_uma_etapa_opcional_de_ajuda",
+      "title": "Descrever uma etapa opcional de ajuda",
+      "instruction": "Imagine que um grupo já guardou o material do encontro e uma pessoa precisa localizar um estojo. Você sabe em qual sala pode estar. Buscar o estojo exige voltar à sala, e outra pessoa já pode procurá-lo mais tarde. Registre como reagiria nesse cenário inventado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Observar se a pessoa declara oferecer ajuda e qual etapa adicional considera viável nesse contexto.",
+        "completion": "Guardar a necessidade identificada, a oferta ou recusa declarada e a etapa adicional considerada.",
+        "limitation": "Uma intenção hipotética não documenta comportamento anterior nem estima altruísmo. Tempo, distribuição de responsabilidades e facilidade de acesso podem mudar a decisão.",
+        "consent": "Autorizo guardar no laboratório cifrado minha escolha hipotética sobre ajuda e a etapa opcional considerada. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-oferta-opcional-de-auxilio-com-etapa-adicional, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual necessidade a situação apresenta? Que alternativa à sua participação já existe?",
+              "observable": "Necessidade e alternativa reconhecidas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que você escolheria fazer, se algo? Em que etapa isso exigiria tempo ou ação adicional?",
+              "observable": "Oferta, recusa, outra ação ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição tornaria essa etapa mais ou menos viável? Diferencie o que está na cena e o que imaginou.",
+              "observable": "Condição de viabilidade e origem da informação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_propriedade_apreciada_e_seguimento",
+      "title": "Registrar uma propriedade apreciada e a vontade de continuar",
+      "instruction": "Se quiser, escolha um encontro recente com uma forma natural ou uma peça de arte. Use descrição própria e deixe de fora imagens ou material de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a propriedade percebida, a apreciação relatada e a disposição de seguir observando naquela ocasião.",
+        "completion": "Guardar a propriedade identificada e a disposição declarada, com indicação de continuidade efetiva quando conhecida.",
+        "limitation": "Apreciação, tempo disponível e tempo de observação variam conforme a ocasião. Permanecer por mais tempo não estabelece intensidade estética ou abertura.",
+        "consent": "Autorizo guardar no laboratório cifrado minha descrição própria da propriedade percebida, apreciação e escolha de seguir ou parar. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-propriedade-apreciada-e-disposicao-para-prosseguir, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que situação ocorreu o encontro? Que propriedade percebeu, como uma forma, textura ou relação entre partes?",
+              "observable": "Contexto e propriedade percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que, se algo, apreciou nessa propriedade? Desejou continuar observando, parar ou não consegue distinguir?",
+              "observable": "Apreciação e disposição declaradas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve tempo e oportunidade para prosseguir? O que você fez e o que ficou apenas como intenção?",
+              "observable": "Condições e continuação efetiva declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "contrastar_confianca_e_iniciativa_em_interacao",
+      "title": "Contrastar confiança e iniciativa em uma interação",
+      "instruction": "Se desejar, escolha uma abertura de conversa em contexto cotidiano e familiar. Pode relatar que havia oportunidade e que não quis iniciar, ou que a oportunidade era incerta.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir oportunidade de participar, confiança declarada para iniciar e iniciativa descrita.",
+        "completion": "Guardar oportunidade percebida, confiança facultativa e ação ou ausência de ação, com indicação temporal.",
+        "limitation": "Confiança e iniciativa podem divergir por preferência, contexto ou acesso. Um episódio não estima extroversão.",
+        "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária de oportunidade, confiança e iniciativa, sem nomes ou falas alheias. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs42-confianca-e-iniciativa-social",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs42-confianca-e-iniciativa-social, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ocasião permitia iniciar uma interação? O que lhe indicou que havia espaço para participar?",
+              "observable": "Situação e oportunidade percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se lembra, como descreve sua confiança antes de agir? Pode dizer que não anotou ou não consegue recuperar essa percepção.",
+              "observable": "Confiança declarada e origem temporal"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que ação você efetivamente tomou, se alguma? Informe se a mesma ocasião aparece em outro registro.",
+              "observable": "Iniciativa, ausência ou omissão e possível dependência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_sinal_de_prestigio_entre_funcoes_iguais",
+      "title": "Comparar um sinal de prestígio com a função mantida",
+      "instruction": "Imagine duas pastas de empréstimo com a mesma resistência, preço, divisões e estado. Uma tem um selo que nessa história é reconhecido como de prestígio. A outra tem selo neutro, do mesmo tamanho e posição. Suponha que você gosta igualmente da aparência das duas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar a importância declarada do sinal de prestígio, mantendo constantes as funções informadas no cenário.",
+        "completion": "Guardar a opção declarada ou indiferença e identificar qual condição sustenta o motivo.",
+        "limitation": "A equivalência é uma condição da história. O motivo declarado não mede honestidade, preferência estável ou comportamento de compra.",
+        "consent": "Autorizo guardar no laboratório cifrado minha escolha e motivos no cenário fictício com dois sinais materiais. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs57-sinal-material-de-prestigio-na-escolha",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-sinal-material-de-prestigio-na-escolha, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais características a descrição mantém iguais e o que muda?",
+              "observable": "Condições equivalentes e sinal que varia"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual opção usaria, se escolhesse alguma? O prestígio descrito teve importância para você?",
+              "observable": "Escolha, indiferença ou omissão e relevância declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se os dois selos fossem percebidos como neutros, manteria o motivo? Justifique só se desejar.",
+              "observable": "Dependência declarada do sinal de prestígio"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_criterio_que_permite_localizar_itens",
+      "title": "Registrar o critério usado para localizar itens",
+      "instruction": "Se quiser, use um conjunto pequeno de itens próprios que você já organizou de alguma forma. Não reorganize os itens para esta atividade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a regra usada para ordenar itens, como aparece no arranjo real e se continua útil após usar um item.",
+        "completion": "Guardar regra, exemplo de posição em que localizou um item e manutenção observada ou ainda desconhecida.",
+        "limitation": "Uma regra pode ser útil só para um conjunto e uma ocasião. A oportunidade de usar e repor itens determina se a manutenção pode ser observada.",
+        "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária do arranjo, critério e possibilidade de localização. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs57-ordenacao-propria-mantida-em-conjunto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-ordenacao-propria-mantida-em-conjunto, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que itens próprios compõem o conjunto? Qual critério você já usa para agrupá-los ou ordená-los?",
+              "observable": "Conjunto próprio delimitado e critério indicado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Ao localizar um item desse conjunto, qual posição observou e como o critério ajudou ou não?",
+              "observable": "Localização observada e relação com o critério"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Após o uso, o arranjo continuou a seguir o critério quando voltou a verificar? Pode dizer que ainda não verificou.",
+              "observable": "Manutenção observada, divergência ou falta de verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_uma_consequencia_antes_de_confirmar",
+      "title": "Conferir uma consequência antes de confirmar uma escolha",
+      "instruction": "Imagine que você vai reservar um espaço para 18h e precisa de 45 minutos. Relate que informação buscaria antes de decidir e se o dado da ficha influiria na decisão.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar que consequência da reserva foi considerada e a fonte consultada antes de confirmar uma ação fictícia.",
+        "completion": "Guardar a consequência, o uso declarado da ficha e a decisão final ou a ausência de decisão.",
+        "limitation": "A ficha fica visível com a instrução. O relato indica seu uso declarado e não verifica se a pessoa a leu em certa ordem, nem estima prudência.",
+        "consent": "Autorizo guardar no laboratório cifrado minha decisão hipotética, a consequência que considerei e o uso declarado da ficha. Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs91-verificacao-de-consequencia-antes-de-compromisso",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs91-verificacao-de-consequencia-antes-de-compromisso, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que consequência faria diferença antes de confirmar o horário? Pode indicar que não identificou nenhuma.",
+              "observable": "Consequência prevista ou ausência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A ficha informa fechamento às 18h30. Esse dado entra na sua decisão? Se entrar, descreva como se relaciona ao tempo necessário.",
+              "observable": "Fonte utilizada declarada e relação com a decisão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Confirmaria, mudaria ou deixaria indefinida a escolha? Indique se falta algum dado.",
+              "observable": "Decisão hipotética e lacuna reconhecida"
             }
           ]
         }

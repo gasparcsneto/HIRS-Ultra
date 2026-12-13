@@ -33,6 +33,9 @@ def materialize(catalogue, ontology, family):
             or base["protocol"]["execution"]["mode"] != "orientado"
         ):
             raise ValueError(f"Roteiro base inelegível ou edição divergente. {reference['id']}")
+        scope = current.get(variant["scope"])
+        if not scope or scope["kind"] != "subdominio" or scope["status"] == "descontinuado":
+            raise ValueError(f"Escopo requer subdomínio vigente do Atlas. {variant['scope']}")
         indicator, target = variant["indicator"], variant["characteristic"]
         for pointer in (indicator, target):
             node = current[pointer["id"]]

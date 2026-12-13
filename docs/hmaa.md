@@ -855,3 +855,18 @@ ausência, ambiguidade ou omissão. São descrições de ocasião, sem itens
 da BPNSFS, pontuação psicométrica ou atribuição de causas.
 [Modelo processual de Gross](https://doi.org/10.1037/1089-2680.2.3.271) ·
 [Distinções conceituais da BPNSFS](https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/)
+
+### Ocasiões de escolha e iniciativa
+
+O catálogo HMAA 1.32.0 reúne as adições desta consolidação e preserva a
+edição de cada atividade já publicada. Seis novos roteiros do Standard
+documentam a ajuda hipotética com uma etapa adicional, a apreciação
+de uma propriedade de arte ou natureza, a iniciativa numa conversa,
+a escolha diante de um sinal de prestígio, a localização de itens num
+arranjo próprio e a consequência considerada antes de reservar um horário.
+
+As três cenas fictícias registram escolhas declaradas. A ficha de horário
+fica visível durante a reflexão e seu uso é autorrelatado. As outras três
+atividades registram experiências voluntárias com condições da ocasião.
+Os roteiros não reproduzem itens nem autorizam aplicar o HEXACO.
+[Descrições das facetas HEXACO](https://hexaco.org/scaledescriptions)
