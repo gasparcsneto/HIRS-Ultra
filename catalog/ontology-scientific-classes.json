@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.155.0",
+  "ontology_release": "0.156.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3841,6 +3841,16 @@
     "hirs155-mudanca-de-assunto-interno-lembrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs155-passagem-consultada-depois-de-reler": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs155-resposta-retida-diante-de-alteracao-de-regra": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs155-retomada-do-mesmo-procedimento-por-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs155-retomada-do-mesmo-procedimento-por-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "cse-autoestima-coletiva": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "cse-avaliacao-como-integrante": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cse-avaliacao-privada-do-grupo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cse-estima-publica-percebida": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cse-importancia-para-identidade": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "cse-recorte-autoestima-coletiva": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs156-autoavaliacao-do-papel-em-episodio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs156-expectativa-sobre-avaliacao-externa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "leach-autodefinicao-nivel-grupal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "leach-investimento-nivel-grupal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"}
   }
 }

@@ -13617,6 +13617,84 @@
           "observable": "Resposta posterior e lacuna"
         }
       ]
+    },
+    {
+      "id": "registrar_autoavaliacao_em_atividade_grupal",
+      "title": "Rever a contribuição em uma atividade de grupo",
+      "instruction": "Escolha uma situação breve de um grupo que possa descrever de forma genérica. Evite nomes e outros dados que identifiquem pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Separar o registro da participação e a avaliação pessoal sobre a própria contribuição.",
+      "completion": "Guardar a descrição disponível, identificando informação desconhecida ou omitida.",
+      "edition": "1.0.0",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "method": "reflexao",
+      "source": "luhtanen-crocker-autoestima-coletiva-1992",
+      "limitation": "O relato cobre uma interação e um critério pessoal. É insuficiente para avaliar valor pessoal ou estimar autoestima coletiva.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs156-autoavaliacao-do-papel-em-episodio",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cse-avaliacao-como-integrante",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Rever a contribuição em uma atividade de grupo» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que você lembra de ter feito ou deixado de fazer?",
+          "observable": "Ação ou omissão relatada"
+        },
+        {
+          "prompt": "Como avaliou a própria contribuição nesse momento?",
+          "observable": "Avaliação pessoal da contribuição"
+        },
+        {
+          "prompt": "Qual critério usou e o que ainda ficou incerto?",
+          "observable": "Critério declarado e informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "qualificar_atribuicao_de_avaliacao_externa",
+      "title": "Situar uma avaliação atribuída a terceiros",
+      "instruction": "Use uma situação real sem identificar pessoas ou uma situação fictícia. Pode escolher uma experiência em que o juízo externo ficou desconhecido. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Registrar a interpretação da pessoa e sua base declarada, separando comunicação direta, atribuição e informação ausente.",
+      "completion": "Guardar a descrição disponível, identificando informação desconhecida ou omitida.",
+      "edition": "1.0.0",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "method": "reflexao",
+      "source": "luhtanen-crocker-autoestima-coletiva-1992",
+      "limitation": "O registro documenta a interpretação e a procedência relatadas. É insuficiente para concluir o que terceiros pensam ou para estimar autoestima coletiva.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs156-expectativa-sobre-avaliacao-externa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cse-estima-publica-percebida",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar uma avaliação atribuída a terceiros» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que avaliação você atribuiu a alguém externo ao grupo, se houve alguma?",
+          "observable": "Avaliação atribuída ou ausência de atribuição"
+        },
+        {
+          "prompt": "Houve alguma comunicação que você ouviu ou leu diretamente? Descreva a origem de modo genérico, sem copiar nem identificar ninguém.",
+          "observable": "Procedência declarada, direta ou ausente"
+        },
+        {
+          "prompt": "O que permaneceu desconhecido?",
+          "observable": "Incerteza sobre a avaliação externa"
+        }
+      ]
     }
   ]
 }

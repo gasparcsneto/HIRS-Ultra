@@ -1,5 +1,5 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1658,6 +1658,19 @@
       "construct_ids": [
         "bis11-br-dificuldade-planejamento",
         "bis11-br-controle-inibitorio"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "cse-en-1992",
+      "title": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "language": "en",
+      "publication_year": 1992,
+      "kind": "instrumento",
+      "construct_ids": [
+        "cse-autoestima-coletiva"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

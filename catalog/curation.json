@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -588,6 +588,21 @@
         "bis11-br-controle-inibitorio"
       ],
       "note": "Forma brasileira identificada em estudos adultos. Aplicação e interpretação no HIRS dependem da edição, chave, direitos e revisão profissional."
+    },
+    {
+      "id": "cse-en-1992",
+      "name": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "rights_source": "https://doi.org/10.1177/0146167292183006",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "cse-autoestima-coletiva"
+      ],
+      "note": "O resumo publicado documenta quatro subescalas. Formulário, autorização, pontuação e evidências de uso no HIRS permanecem em investigação."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.71.0",
+  "version": "1.72.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -21848,6 +21848,96 @@
               "id": "qualificar",
               "prompt": "Qual ação escolheria depois do aviso? Existe informação que ainda falta?",
               "observable": "Resposta posterior e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_autoavaliacao_em_atividade_grupal",
+      "title": "Rever a contribuição em uma atividade de grupo",
+      "instruction": "Escolha uma situação breve de um grupo que possa descrever de forma genérica. Evite nomes e outros dados que identifiquem pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o registro da participação e a avaliação pessoal sobre a própria contribuição.",
+        "completion": "Guardar a descrição disponível, identificando informação desconhecida ou omitida.",
+        "limitation": "O relato cobre uma interação e um critério pessoal. É insuficiente para avaliar valor pessoal ou estimar autoestima coletiva.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Rever a contribuição em uma atividade de grupo» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs156-autoavaliacao-do-papel-em-episodio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs156-autoavaliacao-do-papel-em-episodio, revisão 1. Fonte luhtanen-crocker-autoestima-coletiva-1992. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que você lembra de ter feito ou deixado de fazer?",
+              "observable": "Ação ou omissão relatada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como avaliou a própria contribuição nesse momento?",
+              "observable": "Avaliação pessoal da contribuição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual critério usou e o que ainda ficou incerto?",
+              "observable": "Critério declarado e informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "qualificar_atribuicao_de_avaliacao_externa",
+      "title": "Situar uma avaliação atribuída a terceiros",
+      "instruction": "Use uma situação real sem identificar pessoas ou uma situação fictícia. Pode escolher uma experiência em que o juízo externo ficou desconhecido. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a interpretação da pessoa e sua base declarada, separando comunicação direta, atribuição e informação ausente.",
+        "completion": "Guardar a descrição disponível, identificando informação desconhecida ou omitida.",
+        "limitation": "O registro documenta a interpretação e a procedência relatadas. É insuficiente para concluir o que terceiros pensam ou para estimar autoestima coletiva.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar uma avaliação atribuída a terceiros» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs156-expectativa-sobre-avaliacao-externa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs156-expectativa-sobre-avaliacao-externa, revisão 1. Fonte luhtanen-crocker-autoestima-coletiva-1992. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que avaliação você atribuiu a alguém externo ao grupo, se houve alguma?",
+              "observable": "Avaliação atribuída ou ausência de atribuição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve alguma comunicação que você ouviu ou leu diretamente? Descreva a origem de modo genérico, sem copiar nem identificar ninguém.",
+              "observable": "Procedência declarada, direta ou ausente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que permaneceu desconhecido?",
+              "observable": "Incerteza sobre a avaliação externa"
             }
           ]
         }

@@ -279,3 +279,13 @@ Direitos, formulário exato, regra de interpretação, equivalência digital
 e enquadramento seguem pendentes. A aplicação permanece bloqueada.
 [Estudo adulto](https://doi.org/10.1590/1516-4446-2014-1599) ·
 [Corrigendum](https://doi.org/10.1590/1516-4446-2019-0002)
+
+### Collective Self-Esteem Scale (CSE)
+
+O DOI identifica a edição original de 1992 em inglês. O resumo do artigo primário
+declara quatro subescalas e cita evidências em três estudos. A revisão do texto
+integral, o formulário e a chave exatos, os direitos de reprodução e tradução,
+eventuais evidências brasileiras e digitais e o enquadramento profissional estão
+pendentes. O dossiê permanece com aplicação restrita. Os roteiros HMAA do Atlas
+coletam registros descritivos originais com consentimento próprio.
+[Publicação primária](https://doi.org/10.1177/0146167292183006)

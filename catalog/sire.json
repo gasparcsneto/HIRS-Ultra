@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -2099,6 +2099,69 @@
           "title": "Corrigendum: Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults",
           "url": "https://doi.org/10.1590/1516-4446-2019-0002",
           "doi": "10.1590/1516-4446-2019-0002"
+        }
+      ]
+    },
+    {
+      "id": "cse-en-1992",
+      "edition": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "O resumo original em inglês não identifica uma edição em português brasileiro. Investigar a procedência e os estudos de cada eventual versão.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identificação bibliográfica e a disponibilidade do resumo não conferem autorização de reprodução, tradução ou distribuição do formulário.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O resumo nomeia quatro subescalas. Critérios de pontuação, formulário exato e interpretação permanecem em análise.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores relatam evidências em três estudos. Métodos, amostras, estrutura e adequação à finalidade individual no HIRS exigem extração e revisão.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O resumo menciona evidência de confiabilidade sem fornecer estimativas por escore. A extração do estudo integral permanece pendente.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Não foram extraídas normas, pontos de corte ou condições de generalização do estudo.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS. A publicação identifica o instrumento e sua finalidade original; os requisitos de liberação seguem pendentes.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A modalidade proposta requer análise profissional e regulatória por edição e finalidade.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Obter evidência da equivalência de instruções, respostas, aplicação e pontuação se for considerada uma edição digital.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A eventual utilização individual depende de revisão profissional do escopo e das condições de aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "A Collective Self-Esteem Scale: Self-Evaluation of One's Social Identity",
+          "url": "https://doi.org/10.1177/0146167292183006",
+          "doi": "10.1177/0146167292183006"
         }
       ]
     }

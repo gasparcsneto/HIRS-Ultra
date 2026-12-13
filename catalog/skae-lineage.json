@@ -1,5 +1,5 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -884,6 +884,10 @@
     "inst-bis11-barratt": {
       "label": "Barratt Impulsiveness Scale, versão 11 (BIS-11)",
       "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+    },
+    "inst-luhtanen-crocker-cse": {
+      "label": "Collective Self-Esteem Scale (CSE)",
+      "source": "https://doi.org/10.1177/0146167292183006"
     }
   },
   "records": {
@@ -2426,6 +2430,12 @@
       "source": "https://doi.org/10.1590/1516-4446-2014-1599",
       "parent": "bis11-en-1995",
       "note": "Forma brasileira estudada em adultos, com comparação entre pontuação original e alternativa. Evidência e regras mantidas por edição."
+    },
+    "cse-en-1992": {
+      "canonical_id": "inst-luhtanen-crocker-cse",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "note": "Publicação primária que apresenta as quatro subescalas para a identidade social. O registro preserva a edição original e seus limites documentais."
     }
   }
 }

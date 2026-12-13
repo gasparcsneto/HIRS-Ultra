@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -202,6 +202,12 @@
         "10.1590/1516-4446-2014-1599",
         "10.1590/1678-7153.201528111",
         "10.1590/1516-4446-2019-0002"
+      ]
+    },
+    "cse-en-1992": {
+      "query": "\"A Collective Self-Esteem Scale\" \"Luhtanen\" \"Crocker\"",
+      "doi": [
+        "10.1177/0146167292183006"
       ]
     }
   }

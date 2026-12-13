@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.155.0",
+  "release": "0.156.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47195,6 +47195,128 @@
         "vasconcelos-et-al-bis11-br-2015"
       ],
       "operationalization": "Registrar numa atividade fictícia se uma resposta já estava preparada, se a regra mudou antes de respondê-la e se a pessoa relata tê-la mantido, retido ou substituído."
+    },
+    {
+      "id": "leach-autodefinicao-nivel-grupal",
+      "kind": "construto",
+      "label": "Autodefinição no nível grupal (Leach)",
+      "definition": "Dimensão superior de identificação com o grupo que reúne autodefinição a partir de atributos típicos e percepção de homogeneidade grupal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "leach-investimento-nivel-grupal",
+      "kind": "construto",
+      "label": "Investimento na pertença grupal (Leach)",
+      "definition": "Dimensão superior de identificação com o grupo que reúne solidariedade, satisfação e centralidade da pertença.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "id": "cse-recorte-autoestima-coletiva",
+      "kind": "subdominio",
+      "label": "Autoavaliação da identidade coletiva",
+      "definition": "Agrupamento editorial de avaliações ligadas à pertença e à identidade, contextualizado pela estrutura documentada da Collective Self-Esteem Scale.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "cse-autoestima-coletiva",
+      "kind": "construto",
+      "label": "Autoestima coletiva no recorte da CSE",
+      "definition": "Autoavaliação da identidade social que distingue o julgamento da própria pessoa sobre seu papel, o grupo, a avaliação atribuída a terceiros e a importância da pertença.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "cse-avaliacao-como-integrante",
+      "kind": "faceta",
+      "label": "Autoavaliação do papel como integrante",
+      "definition": "Avaliação de si como integrante de um grupo de pertença.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "cse-estima-publica-percebida",
+      "kind": "faceta",
+      "label": "Avaliação do grupo atribuída a terceiros",
+      "definition": "Juízo da própria pessoa sobre como terceiros avaliam o grupo do qual ela faz parte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "cse-avaliacao-privada-do-grupo",
+      "kind": "faceta",
+      "label": "Avaliação pessoal do grupo de pertença",
+      "definition": "Avaliação da própria pessoa em relação ao grupo do qual faz parte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "cse-importancia-para-identidade",
+      "kind": "faceta",
+      "label": "Importância do grupo para a própria identidade (CSE)",
+      "definition": "Importância atribuída à pertença ao grupo na identidade da própria pessoa, no recorte da CSE.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "id": "hirs156-autoavaliacao-do-papel-em-episodio",
+      "kind": "indicador",
+      "label": "Autoavaliação do papel de integrante em um episódio",
+      "definition": "Autoavaliação voluntária do próprio papel numa interação delimitada, preservando os fatos que a pessoa relata e a sua interpretação em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ],
+      "operationalization": "Registrar primeiro a ação ou omissão relatada numa interação, depois a avaliação pessoal da contribuição e o critério declarado."
+    },
+    {
+      "id": "hirs156-expectativa-sobre-avaliacao-externa",
+      "kind": "indicador",
+      "label": "Expectativa sobre avaliação externa de uma pertença",
+      "definition": "Registro do que a pessoa acredita que alguém externo pensa sobre seu grupo, com separação entre atribuição e comentário diretamente ouvido ou lido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ],
+      "operationalization": "Em uma situação delimitada, registrar a avaliação atribuída, se há comunicação direta que a motivou e que parte ficou desconhecida."
     }
   ],
   "relations": [
@@ -105122,6 +105244,261 @@
       "source_ids": [
         "vasconcelos-et-al-bis11-br-2015"
       ]
+    },
+    {
+      "from": {
+        "id": "leach-autodefinicao-nivel-grupal",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-recorte-autoestima-coletiva",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-11",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-recorte-autoestima-coletiva",
+        "version": 1
+      },
+      "to": {
+        "id": "identificacao-grupal",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992",
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-autoestima-coletiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-recorte-autoestima-coletiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-avaliacao-como-integrante",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-autoestima-coletiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-estima-publica-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-autoestima-coletiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-avaliacao-privada-do-grupo",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-autoestima-coletiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-avaliacao-privada-do-grupo",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-satisfacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992",
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-importancia-para-identidade",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-autoestima-coletiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "cse-importancia-para-identidade",
+        "version": 1
+      },
+      "to": {
+        "id": "grupo-centralidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992",
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs156-autoavaliacao-do-papel-em-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-avaliacao-como-integrante",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs156-expectativa-sobre-avaliacao-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-estima-publica-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-autodefinicao",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-autodefinicao-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-homogeneidade",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-autodefinicao-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-solidariedade",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-satisfacao",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "grupo-centralidade",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
     }
   ],
   "sources": [
@@ -106257,6 +106634,12 @@
       "id": "vasconcelos-et-al-bis11-br-2015",
       "citation": "Vasconcelos, Teodoro, Malloy-Diniz e Corrêa (2015). Impulsivity components measured by the Brazilian version of the Barratt Impulsiveness Scale (BIS-11). Psicologia: Reflexão e Crítica 28(1). DOI 10.1590/1678-7153.201528111. Estudo primário com 897 estudantes em amostra de conveniência. Identificação documental das duas dimensões da análise brasileira. SHA-256 da página SciELO 6fde911c13442ba6387acc6c6133f0a44ca13012b629380a2a32234dc5d3e21f.",
       "locator": "https://doi.org/10.1590/1678-7153.201528111",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "luhtanen-crocker-autoestima-coletiva-1992",
+      "citation": "Luhtanen e Crocker (1992). A Collective Self-Esteem Scale: Self-Evaluation of One's Social Identity. Personality and Social Psychology Bulletin 18(3), 302–318. DOI 10.1177/0146167292183006. O resumo primário declara quatro subescalas e três estudos; as evidências não foram extraídas do texto integral.",
+      "locator": "https://doi.org/10.1177/0146167292183006",
       "accessed_on": "2026-12-13"
     }
   ]

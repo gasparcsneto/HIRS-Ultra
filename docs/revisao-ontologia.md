@@ -868,3 +868,20 @@ Os rótulos taxonômicos não determinam um escore do participante.
 [Original](https://pubmed.ncbi.nlm.nih.gov/8778124/) ·
 [Análise brasileira](https://doi.org/10.1590/1678-7153.201528111) ·
 [Folha de curadoria](../catalog/sources/hio-bis11-modelos-e-observaveis.tsv)
+
+### Atlas 0.156.0. Identificação grupal e avaliação da pertença
+
+A curadoria explicita os dois agrupamentos superiores de Leach et al. Autodefinição
+reúne o uso de atributos típicos para se descrever e a homogeneidade percebida.
+Investimento reúne solidariedade, satisfação e centralidade. Os cinco nós originais
+mantêm suas revisões e atividades. A organização hierárquica reproduz a estrutura
+proposta no estudo. As relações de sobreposição da CSE com satisfação e centralidade
+são candidatas e preservam os limites de comparabilidade entre instrumentos.
+[Estudo primário, PMID 18605857](https://pubmed.ncbi.nlm.nih.gov/18605857/) · [Luhtanen e Crocker](https://doi.org/10.1177/0146167292183006)
+
+Duas atividades originais distinguem o que a pessoa relata ter feito da avaliação
+que faz da própria contribuição e separam uma avaliação atribuída a terceiros de
+uma comunicação diretamente percebida. É possível declarar que a fonte ou a
+avaliação é desconhecida. Cada roteiro tem consentimento próprio. A evidência
+produzida é descritiva, situada e de fonte declarada pela própria pessoa.
+[Folha de curadoria e operações](../catalog/sources/hio-identificacao-e-autoestima-grupais.tsv)

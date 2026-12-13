@@ -646,6 +646,35 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(br["fields"]["application"]["status"], "restrito")
         self.assertIn("10.1590/1516-4446-2019-0002", {ref["doi"] for ref in br["references"]})
 
+    def test_social_identity_preserves_hierarchy_and_candidate_overlaps(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"
+        sources = review.load(catalog / "sources/hio-identificacao-e-autoestima-grupais-fontes.json")
+        batch = review.load(catalog / "ontology-social-identity-distinct-evaluations-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        generated = classes.batch(base, sheet, sources, batch["release"])
+        self.assertEqual(generated["nodes"], batch["nodes"])
+        self.assertEqual(generated["relations"], batch["relations"][:-5])
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual({(edge["from"]["id"], edge["to"]["id"]) for edge in batch["relations"][-5:]}, {
+            ("grupo-autodefinicao", "leach-autodefinicao-nivel-grupal"),
+            ("grupo-homogeneidade", "leach-autodefinicao-nivel-grupal"),
+            ("grupo-solidariedade", "leach-investimento-nivel-grupal"),
+            ("grupo-satisfacao", "leach-investimento-nivel-grupal"),
+            ("grupo-centralidade", "leach-investimento-nivel-grupal"),
+        })
+        self.assertTrue(all(edge["predicate"] == "parte_de" for edge in batch["relations"][-5:]))
+        self.assertTrue(any(edge["predicate"] == "sobrepoe"
+                            and edge["from"]["id"] == "cse-importancia-para-identidade"
+                            and edge["to"]["id"] == "grupo-centralidade" for edge in batch["relations"]))
+        _, _, observations = current_graph(release)
+        self.assertEqual(set(observations["cse-avaliacao-como-integrante"]),
+                         {"hirs156-autoavaliacao-do-papel-em-episodio"})
+        self.assertEqual(set(observations["cse-estima-publica-percebida"]),
+                         {"hirs156-expectativa-sobre-avaliacao-externa"})
+        self.assertNotIn("cse-importancia-para-identidade", observations)
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1806,6 +1835,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-csip-setores-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

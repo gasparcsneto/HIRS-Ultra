@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 270)
+        self.assertEqual(len(catalog["plans"]), 271)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -45,8 +45,8 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         manifest = skae.catalog()
         summary = manifest["reconciliation"]
         records = summary["records"]
-        self.assertEqual(summary["distinct_traceable"], 221)
-        self.assertEqual(summary["documented_identities"], 221)
+        self.assertEqual(summary["distinct_traceable"], 222)
+        self.assertEqual(summary["documented_identities"], 222)
         self.assertEqual(summary["provisional_identities"], 0)
         self.assertEqual(records["eros-pt-pt-2023"]["parent"], "eros-en-2011")
         self.assertEqual(records["eros-pt-pt-2023"]["canonical_id"], records["eros-en-2011"]["canonical_id"])
@@ -63,6 +63,9 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertEqual(records["bis11-ptbr-adultos-2015"]["parent"], "bis11-en-1995")
         self.assertEqual(records["bis11-ptbr-adultos-2015"]["canonical_id"], "inst-bis11-barratt")
         self.assertEqual(manifest["plans"]["bis11-ptbr-adultos-2015"]["language"], "pt-BR")
+        self.assertEqual(records["cse-en-1992"]["canonical_id"], "inst-luhtanen-crocker-cse")
+        self.assertEqual(manifest["plans"]["cse-en-1992"]["construct_ids"], ["cse-autoestima-coletiva"])
+        self.assertEqual(manifest["plans"]["cse-en-1992"]["rights"], "pendente")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])
         self.assertEqual(records["ota-3094"]["canonical_id"], "inst-delta-9")

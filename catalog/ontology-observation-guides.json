@@ -1,6 +1,6 @@
 {
-  "version": "1.61.0",
-  "ontology_release": "0.155.0",
+  "version": "1.62.0",
+  "ontology_release": "0.156.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7825,6 +7825,18 @@
       "context": "Alteração neutra de ordem de materiais numa atividade fictícia.",
       "window": "Da preparação da resposta à leitura da regra alterada e à decisão.",
       "limitation": "A resposta declarada se refere à cena. Não fornece medida experimental de inibição ou desempenho clínico."
+    },
+    "hirs156-autoavaliacao-do-papel-em-episodio": {
+      "method": "Autorreflexão sobre uma ação e a avaliação pessoal registrada em campo separado.",
+      "context": "Interação breve em grupo identificada por descrição genérica, sem nomes.",
+      "window": "Da interação ao momento da avaliação pessoal.",
+      "limitation": "O relato cobre uma interação e um critério pessoal. É insuficiente para avaliar valor pessoal ou estimar autoestima coletiva."
+    },
+    "hirs156-expectativa-sobre-avaliacao-externa": {
+      "method": "Autorreflexão com campos separados para atribuição, procedência e incerteza.",
+      "context": "Avaliação externa em situação real anonimizada ou fictícia, conforme declarado.",
+      "window": "Uma ocasião explicitamente delimitada.",
+      "limitation": "O registro documenta a interpretação e a procedência relatadas. É insuficiente para concluir o que terceiros pensam ou para estimar autoestima coletiva."
     }
   }
 }
