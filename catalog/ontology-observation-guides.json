@@ -1,6 +1,6 @@
 {
-  "version": "1.102.0",
-  "ontology_release": "0.196.0",
+  "version": "1.103.0",
+  "ontology_release": "0.197.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -11299,6 +11299,138 @@
       "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
       "window": "Uma expectativa e uma janela posterior de acompanhamento documentadas.",
       "limitation": "Consequência relatada pode ter causas concorrentes. O registro não presume que o evento produziu a mudança. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs197-reconhecimento-de-par-apresentado-por-figura": {
+      "method": "Tarefa original Reconhecer pares de figura e palavra, edição 1.0.0. Campo registrado summary.conditions[].recognition.hits.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Consulta pela primeira figura e pela segunda, com ordem registrada.",
+      "limitation": "Os materiais e a ordem interferem. Reconhecimentos não demonstram capacidade geral de integração entre modalidades. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-aceitacao-de-par-recombinado-na-consulta": {
+      "method": "Tarefa original Reconhecer pares de figura e palavra, edição 1.0.0. Campo registrado summary.conditions[].recognition.false_alarms.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Recombinações do protocolo e condição da figura de consulta.",
+      "limitation": "Confirmações podem refletir familiaridade de elementos ou estratégia. Evitar interpretar a falsa aceitação como diagnóstico de memória. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-pares-apresentados-com-resposta-negativa": {
+      "method": "Tarefa original Reconhecer pares de figura e palavra, edição 1.0.0. Campo registrado summary.conditions[].recognition.misses.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Pares reapresentados na consulta por primeira ou segunda figura.",
+      "limitation": "Uma resposta negativa não informa o motivo da rejeição e não representa uma omissão. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta": {
+      "method": "Tarefa original Reconhecer pares de figura e palavra, edição 1.0.0. Campo registrado summary.conditions[].recognition.correct_rejections.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Recombinações definidas antes da consulta em cada figura.",
+      "limitation": "As respostas dependem dos materiais, da compreensão da tarefa e do intervalo. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-reconhecimento-de-arranjo-por-semelhanca-de-exposicao": {
+      "method": "Tarefa original Reconhecer padrões visuais originais, edição 1.0.0. Campo registrado summary.conditions[].recognition.hits.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de semelhança de exposições.",
+      "limitation": "O rótulo de semelhança pertence ao desenho. A resposta não estima memória visual geral. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-aceitacao-de-arranjo-inedito-por-semelhanca-da-serie": {
+      "method": "Tarefa original Reconhecer padrões visuais originais, edição 1.0.0. Campo registrado summary.conditions[].recognition.false_alarms.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Consulta após exposições de semelhança definida pelo protocolo.",
+      "limitation": "Este contraste descreve desempenho em materiais específicos e não discrimina mecanismos latentes. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-arranjo-exposto-rejeitado-por-semelhanca-da-serie": {
+      "method": "Tarefa original Reconhecer padrões visuais originais, edição 1.0.0. Campo registrado summary.conditions[].recognition.misses.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Arranjos prévios por condição de semelhança do conjunto.",
+      "limitation": "Recordação, familiaridade, visão e compreensão podem produzir o mesmo padrão de resposta. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-arranjo-inedito-rejeitado-por-semelhanca-da-serie": {
+      "method": "Tarefa original Reconhecer padrões visuais originais, edição 1.0.0. Campo registrado summary.conditions[].recognition.correct_rejections.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Alternativas inéditas na condição descrita no procedimento.",
+      "limitation": "A contagem é uma classificação descritiva, sem ajuste psicométrico. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta": {
+      "method": "Tarefa original Responder com regras numéricas que mudam, edição 1.0.0. Campo registrado summary.rule_switch.same_expected_answer.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Trocas com duas regras identificadas; omissões permanecem no denominador do desenho.",
+      "limitation": "Nessas trocas a escolha não discrimina as regras. A contagem caracteriza a oportunidade de observação. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-trocas-sem-resposta-quando-regras-divergem": {
+      "method": "Tarefa original Responder com regras numéricas que mudam, edição 1.0.0. Campo registrado summary.rule_switch.omitted_when_distinct.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Trocas com chaves discriminantes em que a janela foi apresentada.",
+      "limitation": "A ausência pode incluir omissão ou outra interrupção conforme o registro. Não determina a regra usada pela pessoa. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-janelas-sem-escolha-igual-ou-diferente-por-faixa": {
+      "method": "Tarefa original Distinguir tons de altura igual ou diferente, edição 1.0.0. Campo registrado summary.conditions[].counts.omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Pares igual e diferente nas duas faixas nominais, com condições registradas.",
+      "limitation": "Falta de escolha não demonstra que a pessoa não percebeu uma diferença. Pode depender de áudio, disponibilidade ou conforto. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-confianca-declarada-em-altura-final-pareada": {
+      "method": "Tarefa original Comparar se o segundo tom subiu ou desceu, edição 1.0.0. Campo registrado summary.conditions[].counts.confidence_responses.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas faixas de frequência final nominal no desenho de pares pareados.",
+      "limitation": "Frequências físicas não foram medidas. Confiança opcional não é calibração e os registros podem refletir pistas do primeiro tom. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-julgamentos-incompativeis-com-chave-de-medidas-por-unidade": {
+      "method": "Tarefa original Comparar o comprimento de uma régua e o espaço disponível, edição 1.0.0. Campo registrado summary.conditions[].counts.errors.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de unidade com regra de comparação definida pelo desenho.",
+      "limitation": "O erro na escolha não indica se houve erro de conversão, leitura ou estratégia. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-confianca-facultativa-no-julgamento-de-unidades": {
+      "method": "Tarefa original Comparar o comprimento de uma régua e o espaço disponível, edição 1.0.0. Campo registrado summary.conditions[].counts.confidence_responses.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de unidade com o mesmo tipo de resposta.",
+      "limitation": "A quantidade de declarações indica completude descritiva. Não mede qualidade de raciocínio quantitativo. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-julgamento-de-rota-discordante-da-chave-por-relevancia": {
+      "method": "Tarefa original Julgar se a rota do plano continua disponível após um aviso, edição 1.0.0. Campo registrado summary.conditions[].counts.errors.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições com aviso próprio e aviso alheio.",
+      "limitation": "Conhecer a alternativa escolhida não identifica o processo de atualização; leitura do aviso e interpretação da regra também podem influenciar. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-aviso-de-rota-sem-julgamento-separado-por-relevancia": {
+      "method": "Tarefa original Julgar se a rota do plano continua disponível após um aviso, edição 1.0.0. Campo registrado summary.conditions[].counts.omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de relevância do aviso.",
+      "limitation": "Janelas sem escolha não são erros nem ordens desconsideradas. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-conflito-julgado-contrario-a-chave-por-periodo": {
+      "method": "Tarefa original Verificar conflito de horário entre dois avisos, edição 1.0.0. Campo registrado summary.conditions[].counts.errors.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de coincidência do dia.",
+      "limitation": "O desempenho depende dos textos próprios e de como a pessoa interpreta seu período de referência. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-conflito-sem-escolha-por-periodo-de-referencia": {
+      "method": "Tarefa original Verificar conflito de horário entre dois avisos, edição 1.0.0. Campo registrado summary.conditions[].counts.omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Mesmo dia comparado a dias diferentes na tarefa original.",
+      "limitation": "Deixar a janela em aberto não demonstra compreensão ou incompreensão. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-escolhas-fora-da-chave-por-organizacao-de-grupos": {
+      "method": "Tarefa original Identificar o último símbolo de cada grupo, edição 1.0.0. Campo registrado summary.conditions[].counts.errors.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas organizações de sequência, em blocos ou intercalada.",
+      "limitation": "Uma divergência não identifica símbolo intruso específico nem mecanismo de atualização. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-janelas-sem-resposta-em-grupos-em-bloco-ou-intercalados": {
+      "method": "Tarefa original Identificar o último símbolo de cada grupo, edição 1.0.0. Campo registrado summary.conditions[].counts.omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas organizações de grupo com consulta programada.",
+      "limitation": "A ausência pode depender da interface, exposição e oportunidade. Não indica falha preexistente de memória. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-escolhas-fora-da-chave-por-formato-da-informacao": {
+      "method": "Tarefa original Escolher o documento que contém uma informação, edição 1.0.0. Campo registrado summary.conditions[].counts.errors.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas apresentações originais de formato do campo procurado.",
+      "limitation": "O desenho não permite generalizar os efeitos do formato para documentos reais. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes": {
+      "method": "Tarefa original Verificar se uma meta pode ser alcançada com poucas etapas, edição 1.0.0. Campo registrado summary.conditions[].counts.omissions.",
+      "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
+      "window": "Duas condições de limite de etapas na tarefa original.",
+      "limitation": "Uma janela sem julgamento não demonstra incapacidade de planejar. O resultado pertence às cenas e ao procedimento. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.110.0",
+  "version": "1.111.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -4054,7 +4054,29 @@
           "reason": "Os pares e a sequência de exposição são materiais autorais da edição.",
           "steps": [],
           "experiment": "pares_figura_palavra"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-reconhecimento-de-par-apresentado-por-figura",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.hits"
+          },
+          {
+            "indicator": "hirs197-aceitacao-de-par-recombinado-na-consulta",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.false_alarms"
+          },
+          {
+            "indicator": "hirs197-pares-apresentados-com-resposta-negativa",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.misses"
+          },
+          {
+            "indicator": "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.correct_rejections"
+          }
+        ]
       }
     },
     {
@@ -4084,7 +4106,29 @@
           "reason": "O material autoral e as condições são fixados na edição para reproduzir a observação descritiva.",
           "steps": [],
           "experiment": "reconhecimento_arranjos"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-reconhecimento-de-arranjo-por-semelhanca-de-exposicao",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.hits"
+          },
+          {
+            "indicator": "hirs197-aceitacao-de-arranjo-inedito-por-semelhanca-da-serie",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.false_alarms"
+          },
+          {
+            "indicator": "hirs197-arranjo-exposto-rejeitado-por-semelhanca-da-serie",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.misses"
+          },
+          {
+            "indicator": "hirs197-arranjo-inedito-rejeitado-por-semelhanca-da-serie",
+            "revision": 1,
+            "field": "summary.conditions[].recognition.correct_rejections"
+          }
+        ]
       }
     },
     {
@@ -4160,6 +4204,16 @@
             "indicator": "hirs189-resposta-de-acordo-apenas-com-regra-anterior",
             "revision": 1,
             "field": "summary.rule_switch.prior_only"
+          },
+          {
+            "indicator": "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta",
+            "revision": 1,
+            "field": "summary.rule_switch.same_expected_answer"
+          },
+          {
+            "indicator": "hirs197-trocas-sem-resposta-quando-regras-divergem",
+            "revision": 1,
+            "field": "summary.rule_switch.omitted_when_distinct"
           }
         ]
       }
@@ -16365,7 +16419,14 @@
           "steps": [],
           "experiment": "comparar_se_a_altura_sonora_mudou",
           "reason": "Sequências sonoras autorais com pares de mesma altura e de mudança. A unidade Paradigms da percepção auditiva do RDoC registra a família igual/diferente."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-janelas-sem-escolha-igual-ou-diferente-por-faixa",
+            "revision": 1,
+            "field": "summary.conditions[].counts.omissions"
+          }
+        ]
       }
     },
     {
@@ -18390,7 +18451,19 @@
           "steps": [],
           "experiment": "comparar_medidas_de_regua",
           "reason": "Os pares são originais. A largura do espaço é comparada após conversão exata para centímetros. A fonte PIAAC situa o uso de procedimentos com medidas."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-julgamentos-incompativeis-com-chave-de-medidas-por-unidade",
+            "revision": 1,
+            "field": "summary.conditions[].counts.errors"
+          },
+          {
+            "indicator": "hirs197-confianca-facultativa-no-julgamento-de-unidades",
+            "revision": 1,
+            "field": "summary.conditions[].counts.confidence_responses"
+          }
+        ]
       }
     },
     {
@@ -18420,7 +18493,19 @@
           "steps": [],
           "experiment": "julgar_rota_apos_aviso",
           "reason": "Os cenários são originais. A atualização só altera o estado da rota que ela nomeia. A fonte PIAAC situa a regulação após mudanças."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-julgamento-de-rota-discordante-da-chave-por-relevancia",
+            "revision": 1,
+            "field": "summary.conditions[].counts.errors"
+          },
+          {
+            "indicator": "hirs197-aviso-de-rota-sem-julgamento-separado-por-relevancia",
+            "revision": 1,
+            "field": "summary.conditions[].counts.omissions"
+          }
+        ]
       }
     },
     {
@@ -18480,7 +18565,19 @@
           "steps": [],
           "experiment": "detectar_conflito_entre_avisos",
           "reason": "Os avisos são originais. Horários diferentes entram em conflito apenas quando o dia é o mesmo."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-conflito-julgado-contrario-a-chave-por-periodo",
+            "revision": 1,
+            "field": "summary.conditions[].counts.errors"
+          },
+          {
+            "indicator": "hirs197-conflito-sem-escolha-por-periodo-de-referencia",
+            "revision": 1,
+            "field": "summary.conditions[].counts.omissions"
+          }
+        ]
       }
     },
     {
@@ -18510,7 +18607,19 @@
           "steps": [],
           "experiment": "identificar_ultimo_simbolo_de_um_grupo",
           "reason": "Sequências originais com conteúdo pareado. A unidade Flexible Updating situa o acompanhamento de informação relevante."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-escolhas-fora-da-chave-por-organizacao-de-grupos",
+            "revision": 1,
+            "field": "summary.conditions[].counts.errors"
+          },
+          {
+            "indicator": "hirs197-janelas-sem-resposta-em-grupos-em-bloco-ou-intercalados",
+            "revision": 1,
+            "field": "summary.conditions[].counts.omissions"
+          }
+        ]
       }
     },
     {
@@ -18540,7 +18649,14 @@
           "steps": [],
           "experiment": "escolher_documento_que_contem_um_dado",
           "reason": "Materiais originais e pareados nos dois formatos. A procedência conceitual é a seleção de texto pertinente no capítulo de letramento do PIAAC."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-escolhas-fora-da-chave-por-formato-da-informacao",
+            "revision": 1,
+            "field": "summary.conditions[].counts.errors"
+          }
+        ]
       }
     },
     {
@@ -18600,7 +18716,14 @@
           "steps": [],
           "experiment": "verificar_meta_com_acoes_limitadas",
           "reason": "O servidor enumera as combinações possíveis dentro do limite declarado. O quadro PIAAC situa a comparação de operadores sob restrições."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes",
+            "revision": 1,
+            "field": "summary.conditions[].counts.omissions"
+          }
+        ]
       }
     },
     {
@@ -29292,7 +29415,14 @@
           "steps": [],
           "experiment": "comparar_direcao_com_final_pareado",
           "reason": "Tarefa original controlada com pares programados, frequência final cruzada e resposta registrada após a reprodução dos dois tons."
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs197-confianca-declarada-em-altura-final-pareada",
+            "revision": 1,
+            "field": "summary.conditions[].counts.confidence_responses"
+          }
+        ]
       }
     },
     {

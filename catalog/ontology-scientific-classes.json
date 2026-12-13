@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.196.0",
+  "ontology_release": "0.197.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4497,6 +4497,28 @@
     "hirs196-revisao-da-explicacao-apos-encontrar-lacuna-em-exemplo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs196-rota-de-participacao-alternativa-apos-barreira": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs196-rotina-quando-pista-habitual-deixa-de-estar-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs196-total-conjunto-invocado-apesar-de-uma-diferenca-entre-partes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs196-total-conjunto-invocado-apesar-de-uma-diferenca-entre-partes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-aceitacao-de-arranjo-inedito-por-semelhanca-da-serie": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-aceitacao-de-par-recombinado-na-consulta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-arranjo-exposto-rejeitado-por-semelhanca-da-serie": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-arranjo-inedito-rejeitado-por-semelhanca-da-serie": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-aviso-de-rota-sem-julgamento-separado-por-relevancia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-confianca-declarada-em-altura-final-pareada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-confianca-facultativa-no-julgamento-de-unidades": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-conflito-julgado-contrario-a-chave-por-periodo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-conflito-sem-escolha-por-periodo-de-referencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-escolhas-fora-da-chave-por-formato-da-informacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-escolhas-fora-da-chave-por-organizacao-de-grupos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-janelas-sem-escolha-igual-ou-diferente-por-faixa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-janelas-sem-resposta-em-grupos-em-bloco-ou-intercalados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-julgamento-de-rota-discordante-da-chave-por-relevancia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-julgamentos-incompativeis-com-chave-de-medidas-por-unidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-pares-apresentados-com-resposta-negativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-reconhecimento-de-arranjo-por-semelhanca-de-exposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-reconhecimento-de-par-apresentado-por-figura": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-trocas-sem-resposta-quando-regras-divergem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

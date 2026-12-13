@@ -2870,18 +2870,18 @@ class OntologyExpansionTest(unittest.TestCase):
             for indicator in links[target].keys() - old_links[target].keys():
                 self.assertEqual(links[target][indicator], old_links[target][primary])
 
-    def test_conditional_outcomes_preserve_existing_observations_and_protocol_provenance(self):
+    def assert_report_output_indicators_preserve_provenance(self, batch_name, sheet_name, count):
         catalog = review.ROOT / "catalog"
-        batch = review.load(catalog / "ontology-conditional-experiment-outcomes-batch.json")
+        batch = review.load(catalog / batch_name)
         release = self.atlas_release(catalog, batch["release"])
         base = preceding(release, batch)
-        sheet = catalog / "sources/hio-desfechos-secundarios-por-condicao.tsv"
+        sheet = catalog / "sources" / sheet_name
         self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
         self.assertEqual(review.expand_batch(base, batch), release)
         before, _, old_links = current_graph(base)
         after, parents, links = current_graph(release)
         added = {row["id"] for row in batch["nodes"]}
-        self.assertEqual(len(added), 18)
+        self.assertEqual(len(added), count)
         self.assertEqual(set(after) - set(before), added)
         self.assertEqual({key: after[key] for key in before}, before)
         referenced = set()
@@ -2899,6 +2899,11 @@ class OntologyExpansionTest(unittest.TestCase):
                 self.assertNotIn(indicator, referenced)
                 referenced.add(indicator)
         self.assertEqual(referenced, added)
+
+    def test_conditional_outcomes_preserve_existing_observations_and_protocol_provenance(self):
+        self.assert_report_output_indicators_preserve_provenance(
+            "ontology-conditional-experiment-outcomes-batch.json", "hio-desfechos-secundarios-por-condicao.tsv", 18,
+        )
 
     def test_cognitive_report_fields_replay_without_displacing_existing_outputs(self):
         catalog = review.ROOT / "catalog"
@@ -2987,6 +2992,11 @@ class OntologyExpansionTest(unittest.TestCase):
     def test_situated_change_indicators_extend_ancestors_and_sources(self):
         self.assert_candidate_observations_extend_ancestors_and_sources(
             "ontology-situated-context-and-change-batch.json", "hio-contexto-e-mudanca.tsv", 24, {"cif-e455"},
+        )
+
+    def test_compatible_output_indicators_extend_ancestors_and_sources(self):
+        self.assert_report_output_indicators_preserve_provenance(
+            "ontology-compatible-experimental-outputs-batch.json", "hio-saidas-experimentais-compativeis.tsv", 22,
         )
 
     def test_task_design_keeps_parameters_separate_from_behavior_and_software_time(self):

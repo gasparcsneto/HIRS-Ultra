@@ -244,6 +244,7 @@ class CatalogTest(unittest.TestCase):
                                                   "summary.conditions[].length_dispositions.refused"}),
             "responder_com_regra_variavel": ("hirs30-troca-execucao", {
                 "summary.rule_switch", "summary.rule_switch.current_only", "summary.rule_switch.prior_only",
+                "summary.rule_switch.same_expected_answer", "summary.rule_switch.omitted_when_distinct",
             }),
             "confianca_logica": ("hirs31-probabilidade-acerto", {
                 "summary.confidence_accuracy.stated", "summary.confidence_accuracy.missing_among_answers",
@@ -260,6 +261,38 @@ class CatalogTest(unittest.TestCase):
                 "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
                 "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
             }),
+            "pares_figura_palavra": ("hirs35-conjuncao-temporaria-duas-modalidades", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
+            }),
+            "reconhecimento_arranjos": ("chs-reconhecimento-visual", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
+            }),
+            "comparar_se_a_altura_sonora_mudou": ("hirs128-resposta-a-repeticao-ou-mudanca-de-altura", {
+                "summary.conditions[].counts.omissions",
+            }),
+            "comparar_direcao_com_final_pareado": ("hirs193-direcao-auditiva-com-tonalidade-final-pareada", {
+                "summary.conditions[].counts.confidence_responses",
+            }),
+            "comparar_medidas_de_regua": ("hirs135-piaac-numeracia-julgamento-de-medidas-compativeis", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.confidence_responses",
+            }),
+            "julgar_rota_apos_aviso": ("hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "detectar_conflito_entre_avisos": ("hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "identificar_ultimo_simbolo_de_um_grupo": ("hirs137-rdoc-ultimo-elemento-de-dois-grupos", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "escolher_documento_que_contem_um_dado": ("hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos", {
+                "summary.conditions[].counts.errors",
+            }),
+            "verificar_meta_com_acoes_limitadas": ("hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas", {
+                "summary.conditions[].counts.omissions",
+            }),
         }
         indicators = set()
         for activity_id, (primary, fields) in expected.items():
@@ -271,7 +304,7 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual({row["field"] for row in outputs}, fields)
             self.assertTrue(all(row["revision"] == 1 for row in outputs))
             indicators.update(row["indicator"] for row in outputs)
-        self.assertEqual(len(indicators), 37)
+        self.assertEqual(len(indicators), 59)
 
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")

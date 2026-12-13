@@ -3727,10 +3727,28 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
 
 #[tokio::test]
 async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
+    fn contains_report_path(value: &Value, path: &[&str]) -> bool {
+        let Some((key, rest)) = path.split_first() else {
+            return true;
+        };
+        if let Some(array) = key.strip_suffix("[]") {
+            return value
+                .get(array)
+                .and_then(Value::as_array)
+                .is_some_and(|rows| {
+                    !rows.is_empty() && rows.iter().all(|row| contains_report_path(row, rest))
+                });
+        }
+        value
+            .get(*key)
+            .is_some_and(|field| contains_report_path(field, rest))
+    }
+
     let fixtures: Value =
         serde_json::from_str(include_str!("../../../catalog/hmaa-binary-stimuli.json")).unwrap();
     for (scope, kind) in [
         ("miyake-funcoes", "conflito_simbolico"),
+        ("miyake-funcoes", "troca_regra"),
         ("aprendizagem-retorno-sequencial", "previsao_com_retorno"),
         ("fleming-calibracao", "confianca_logica"),
         ("wason-condicional", "contraexemplo_condicional"),
@@ -3793,6 +3811,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ),
         ("chc21-gv", "comparacao_segmentos_em_contexto"),
     ] {
+        let activity_id = if kind == "troca_regra" {
+            "responder_com_regra_variavel"
+        } else {
+            kind
+        };
         let root = private_test_root();
         let router = app(
             Store::open(&root.path().join("data"), &key()).unwrap(),
@@ -3809,7 +3832,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         );
         let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
         assert_eq!(
-            post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+            post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":activity_id}))
+                .await,
             StatusCode::NO_CONTENT,
             "iniciar {kind} em {scope}"
         );
@@ -4090,6 +4114,36 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
         let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
         let entry = &export["personal_research"]["entries"][0];
+        let protocol = crate::research::hmaa::activity(activity_id)
+            .unwrap()
+            .protocol
+            .as_ref()
+            .unwrap();
+        for output in protocol.current_outputs() {
+            assert!(
+                contains_report_path(
+                    &entry["experiment"],
+                    &output.field.split('.').collect::<Vec<_>>()
+                ),
+                "{kind} deve exportar o campo catalogado {}",
+                output.field
+            );
+        }
+        if let Some(output) = protocol
+            .current_outputs()
+            .find(|output| output.indicator.starts_with("hirs197-"))
+        {
+            let field_route = format!("/api/personal/evidence/{}", output.indicator);
+            let (status, output_dossier) =
+                local(&router, Method::GET, &field_route, Value::Null).await;
+            assert_eq!(status, StatusCode::OK);
+            assert_eq!(output_dossier["study"]["protocols"][0]["id"], activity_id);
+            assert_eq!(
+                output_dossier["study"]["protocols"][0]["matched_outputs"][0]["field"],
+                output.field
+            );
+            assert_eq!(output_dossier["atlas_evidence"]["observations"], json!([]));
+        }
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
         if kind == "prever_simbolos_em_tres_trechos" {

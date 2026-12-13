@@ -1469,3 +1469,19 @@ de convivência. O registro prospectivo e a lembrança posterior têm
 procedências distintas. A mesma pessoa e o mesmo episódio podem
 produzir registros dependentes.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-contexto-e-mudanca.tsv)
+
+### Atlas 0.197.0. Campos descritivos de experimentos existentes
+
+Vinte e dois indicadores candidatos vinculam campos registrados em
+onze experimentos originais. O catálogo preserva os indicadores
+principais, as edições e os consentimentos. O roteiro e a seção
+processual do Atlas apontam para a condição e para o campo que
+originam a observação. Conferir o denominador da condição e as
+oportunidades omitidas antecede qualquer comparação.
+
+Os campos incluem rejeições explícitas e respostas a recombinações,
+trocas com chaves iguais ou diferentes e escolhas em dilemas de
+formato, ordem e contexto. Vários campos de uma tarefa compartilham
+origem. Referenciá-los no catálogo não cria vínculos de evidência
+individual nem pontua uma característica psicológica.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-saidas-experimentais-compativeis.tsv)
