@@ -1435,6 +1435,7 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
       await expect(page.getByText('Entrada salva (UTC)', { exact: false })).toHaveCount(1)
+      await expect(page.getByText('Datas disponíveis nas fontes de', { exact: false })).toBeVisible()
       const after = await request.get('/api/personal/hmaa')
       expect(await after.json()).toMatchObject({ revision, settings })
       expect((await (await request.get(scopedReport)).json()).report.provenance).toHaveLength(2)

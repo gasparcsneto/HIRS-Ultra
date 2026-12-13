@@ -589,8 +589,9 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.timing && <>
         <h3>Temporalidade e discordâncias</h3>
         <p>{report.timing.first && report.timing.last
-          ? `${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}`
-          : 'Sem período observado.'} · {report.timing.contrary} vínculos contrários · {report.timing.inconclusive} inconclusivos.</p>
+          ? `Datas disponíveis nas fontes de ${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}.`
+          : 'As fontes ainda não fornecem datas.'}</p>
+        <p>{report.timing.contrary} vínculos contrários declarados · {report.timing.inconclusive} inconclusivos.</p>
         <p>Métodos {report.timing.methods.map((method) => methods[method] ?? method).join(', ') || 'indisponíveis'}. Contextos {report.timing.contexts.join(', ') || 'indisponíveis'}.</p>
         {report.characteristics.length > 0 && <>
           <h4>Cronologia por característica</h4>
