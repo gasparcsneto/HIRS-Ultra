@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sensitivity of synthetic two-method transfer with independently fitted measurement."""
 import argparse
+from fractions import Fraction
 from hashlib import sha256
 import json
 from math import comb, sqrt
@@ -1005,25 +1006,82 @@ def mixture_summary(control, perturbed, perturbed_fraction):
     return output
 
 
-def audit_mixture_study(report):
-    gate = "location_or_fligner_split_alpha"
+MIXTURE_GATE = "location_or_fligner_split_alpha"
+
+
+def audit_mixture_groups(report):
     scenarios = ("shared_location_shift", "shared_location_shift_also_in_reference",
                  "excess_shared_noise", "excess_shared_noise_also_in_reference")
-    fractions = (.10, .30, .50)
-    results = []
     for error_model in ("gaussian", "student_t3"):
         experiment = report[error_model]
         rows = {(row["paired_audit_n"], row["mode"]): row["predictive"] for row in experiment["results"]
-                if row["phase"] == "validation" and row["gate"] == gate}
+                if row["phase"] == "validation" and row["gate"] == MIXTURE_GATE}
         for size in experiment["paired_audit_sizes"]:
             for mode in scenarios:
                 control, perturbed = rows[size, "compatible"], rows[size, mode]
-                for stratum in ("marginal", "lower_tail", "upper_tail"):
-                    for fraction in fractions:
-                        summary = mixture_summary(control[stratum], perturbed[stratum], fraction)
-                        results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
-                                            stratum=stratum, mixture_fraction=fraction, **summary))
-    return dict(nominal=NOMINAL, gate=gate, mixture_fractions=fractions, results=results)
+                yield error_model, size, mode, {
+                    stratum: (control[stratum], perturbed[stratum])
+                    for stratum in ("marginal", "lower_tail", "upper_tail")
+                }
+
+
+def audit_mixture_study(report):
+    fractions = (.10, .30, .50)
+    results = []
+    for error_model, size, mode, strata in audit_mixture_groups(report):
+        for stratum, groups in strata.items():
+            for fraction in fractions:
+                summary = mixture_summary(*groups, fraction)
+                results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
+                                    stratum=stratum, mixture_fraction=fraction, **summary))
+    return dict(nominal=NOMINAL, gate=MIXTURE_GATE, mixture_fractions=fractions, results=results)
+
+
+def mixture_feasible_interval(strata, minimum_coverage, minimum_retained):
+    """Intersect admitted-mass and covered-mass conditions on the same mixture fraction."""
+    if not strata or not 0 < minimum_retained <= 1 or not 0 <= minimum_coverage <= 1:
+        raise ValueError("Critérios de viabilidade da mistura inválidos.")
+    lower, upper = Fraction(0), Fraction(1)
+    for control, perturbed in strata:
+        retained, covered = [], []
+        for group in (control, perturbed):
+            available = group["before_selection"]["n"]
+            selected = group["after_selection"]
+            count, hits = selected["n"], selected["covered"]
+            if not 0 <= hits <= count <= available or not available:
+                raise ValueError("Contagens da auditoria incompatíveis.")
+            retained.append(Fraction(count, available))
+            covered.append(Fraction(hits, available))
+        margins = [(a - minimum_retained) for a in retained]
+        coverage = [(c - minimum_coverage * a) for a, c in zip(retained, covered)]
+        for start, end in (margins, coverage):
+            slope = end - start
+            if slope > 0:
+                lower = max(lower, -start / slope)
+            elif slope < 0:
+                upper = min(upper, -start / slope)
+            elif start < 0:
+                return None
+    return (lower, upper) if lower <= upper else None
+
+
+def audit_mixture_frontier(report):
+    nominal = Fraction(str(NOMINAL))
+    floors = (Fraction(3, 5), Fraction(4, 5), Fraction(19, 20))
+    results = []
+    for error_model, size, mode, strata in audit_mixture_groups(report):
+        for floor in floors:
+            interval = mixture_feasible_interval(list(strata.values()), nominal, floor)
+            endpoints = []
+            for fraction in sorted(set(interval or ())):
+                endpoints.append(dict(
+                    fraction=str(fraction),
+                    admitted={stratum: mixture_summary(*groups, float(fraction))["after_selection"]
+                              for stratum, groups in strata.items()},
+                ))
+            results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
+                                minimum_retained=float(floor), feasible_mixture=endpoints))
+    return dict(nominal=NOMINAL, gate=MIXTURE_GATE, results=results)
 
 
 def main():
@@ -1049,11 +1107,14 @@ def main():
                              help="compara dispersão e deslocamentos sob centros estimados independentemente")
     study_group.add_argument("--paired-audit-mixtures", type=Path,
                              help="repondera o JSON sintético de localização e dispersão, sem nova simulação")
+    study_group.add_argument("--paired-audit-frontier", type=Path,
+                             help="resolve a faixa de mistura com cobertura e retenção simultâneas")
     args = parser.parse_args()
     start = perf_counter()
-    if args.paired_audit_mixtures:
-        source = args.paired_audit_mixtures.read_bytes()
-        results = audit_mixture_study(json.loads(source))
+    if args.paired_audit_mixtures or args.paired_audit_frontier:
+        source = (args.paired_audit_mixtures or args.paired_audit_frontier).read_bytes()
+        simulation = json.loads(source)
+        results = audit_mixture_frontier(simulation) if args.paired_audit_frontier else audit_mixture_study(simulation)
         results["simulation_sha256"] = sha256(source).hexdigest()
     elif args.reference_dependence or args.reference_bounds or args.reference_bernstein:
         results = reference_dependence_study(include_covariance_bounds=args.reference_bounds,

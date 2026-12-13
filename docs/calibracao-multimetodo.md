@@ -668,3 +668,32 @@ independência da referência, o critério de abstenção permanece vigente.
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-location-and-scale --output /tmp/hirs-localizacao-dispersao.json
 python3 scripts/compare_multimethod_calibration.py --paired-audit-mixtures /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-misturas.json
 ```
+
+### Viabilidade conjunta de cobertura e retenção
+
+Usamos a mesma proporção sintética de perturbação no marginal e nas duas
+caudas. Em cada estrato, a massa admitida `A(p)` e a massa admitida com
+cobertura `C(p)` são afins na proporção `p`. Para uma retenção mínima
+`r`, intersectamos em `[0,1]` as condições `A(p) ≥ r` e
+`C(p) − 0,90 A(p) ≥ 0` dos três estratos. O cálculo usa as contagens
+inteiras e aritmética racional. Um conjunto vazio indica incompatibilidade
+dos critérios nas contagens observadas.
+
+Dos 24 braços por piso de retenção, 12 admitiram alguma proporção com
+piso de 60%, 12 com piso de 80% e quatro com piso de 95%. Em 128 pares sob
+erro t com três graus de liberdade e piso de 80%, o deslocamento com
+referência independente admitiu frações de 0 a 39/265 (14,72%). Quando o
+deslocamento atingiu também a referência, o intervalo foi de 0 a 9/70
+(12,86%). A largura média marginal foi 0,709 nesses extremos. Com piso
+de 95%, ambos os braços ficaram sem proporção admissível.
+
+Uma verificação independente por programação linear, com duas massas de
+mistura, reproduziu os limites dos 72 casos. A comparação usou o mesmo
+JSON da simulação e manteve a saída original de misturas byte a byte.
+A fronteira é condicional aos cenários e às contagens finitas. Os três
+pisos representam análises de sensibilidade, e o critério de abstenção
+permanece aplicável a referências de independência desconhecida.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --paired-audit-frontier /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-fronteira.json
+```
