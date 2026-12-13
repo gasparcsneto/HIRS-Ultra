@@ -1263,6 +1263,128 @@ async fn local_planner_uses_authorized_counts_and_keeps_stopped_sessions_out() {
 }
 
 #[tokio::test]
+async fn local_planner_counts_notebook_methods_in_the_current_consent_only() {
+    let root = private_test_root();
+    let dir = root.path().join("data");
+    let router = app(Store::open(&dir, &key()).unwrap(), &root);
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            profile.clone()
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let current = "2026-01-02T00:00:00.000Z";
+    let previous = "2026-01-01T00:00:00.000Z";
+    let db = open_keyed_connection(
+        &dir.join("hirs.sqlite3"),
+        &key(),
+        rusqlite::OpenFlags::default(),
+    )
+    .unwrap();
+    db.execute(
+        "UPDATE personal_profile SET accepted_at=?1 WHERE id=1",
+        [current],
+    )
+    .unwrap();
+    let records = [
+        (
+            "d62862a7-b202-401a-a76c-ad12d6448fb1",
+            "trajetoria",
+            "1.0.0",
+            None,
+            current,
+        ),
+        (
+            "15fc84a3-92c3-4c1f-bd87-594da83b3709",
+            "tempo_de_estudo",
+            "1.0.0",
+            Some("1.0.0"),
+            current,
+        ),
+        (
+            "3764ed24-603c-4ed7-bd6e-f6175210fa8b",
+            "reconstituir_ordem_palavras",
+            "1.0.0",
+            Some("1.0.0"),
+            current,
+        ),
+        (
+            "ab2898b7-72c8-4d93-994a-73e93cf5234d",
+            "tempo_de_estudo",
+            "0.1.0",
+            Some("0.1.0"),
+            current,
+        ),
+        (
+            "05ca638d-cb3c-4848-a68e-764c5c16a321",
+            "tempo_de_estudo",
+            "1.0.0",
+            Some("1.0.0"),
+            previous,
+        ),
+    ];
+    let private_content = "Conteúdo sintético reservado.";
+    for (id, activity, edition, guide, accepted_at) in records {
+        db.execute(
+            "INSERT INTO personal_entries(id,profile_id,activity_id,activity_version,protocol_guide_version,
+             consent_version,consent_accepted_at,context,narrative) VALUES (?1,1,?2,?3,?4,'1.0.0',?5,'estudo',?6)",
+            rusqlite::params![id, activity, edition, guide, accepted_at, private_content],
+        ).unwrap();
+    }
+    let preferences = json!({"minutes":12,"effort":3});
+    let endpoint = "/api/personal/planning";
+    let (status, report) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    let counts = |report: &Value| {
+        report["coverage"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|row| row["notebook_entries"].as_u64().unwrap())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(counts(&report), [1, 1, 1]);
+    assert_eq!(report["other_notebook_entries"], 1);
+    assert!(report["expected_information_gain"].is_null());
+    assert!(!report.to_string().contains(private_content));
+
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, preferences.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(&router, Method::POST, endpoint, preferences).await;
+    assert_eq!(counts(&report), [0, 0, 0]);
+    assert_eq!(report["other_notebook_entries"], 0);
+    let retained: u32 = db
+        .query_row("SELECT count(*) FROM personal_entries", [], |row| {
+            row.get(0)
+        })
+        .unwrap();
+    assert_eq!(retained, 5);
+}
+
+#[tokio::test]
 async fn professional_batch_rolls_back_when_one_record_has_invalid_fields() {
     let root = private_test_root();
     let router = app(

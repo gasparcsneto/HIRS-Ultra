@@ -40,6 +40,12 @@ const ACTIVITIES: [Activity; 3] = [
     },
 ];
 
+pub(super) fn known_notebook_activity(id: &str, edition: &str) -> bool {
+    ACTIVITIES
+        .iter()
+        .any(|activity| activity.id == id && activity.version == edition)
+}
+
 pub fn protocol() -> serde_json::Value {
     serde_json::json!({
         "version": CONSENT_VERSION,
@@ -280,9 +286,7 @@ impl Store {
             || narrative.is_empty()
             || narrative.contains('\0')
             || narrative.len() > MAX_BYTES
-            || !ACTIVITIES.iter().any(|item| {
-                item.id == request.activity_id && item.version == request.activity_version
-            })
+            || !known_notebook_activity(&request.activity_id, &request.activity_version)
         {
             return Err(StoreError::InvalidSubmission);
         }

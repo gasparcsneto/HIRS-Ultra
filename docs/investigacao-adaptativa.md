@@ -47,14 +47,19 @@ duram apenas durante a demonstração.
 
 Com sessão autenticada e consentimento pessoal ativo, o participante
 pode propor uma etapa de autorreflexão, observação ou experimento.
-O planejador consulta apenas contagens por tipo e a quantidade de
-registros no caderno. Usa prioridade declarada, tempo de 1 a 120 minutos
+O planejador consulta contagens de sessões e de registros do caderno
+por tipo. Para o caderno, restringe a consulta ao consentimento vigente
+e classifica pelo identificador, pela edição e pela versão do roteiro.
+Os registros sem correspondência nessa classificação ficam em uma
+contagem separada. A consulta usa só metadados e o histórico pode
+continuar disponível para controle local e exportação.
+Usa prioridade declarada, tempo de 1 a 120 minutos
 e esforço de 1 a 10. Uma alternativa planejada do mesmo tipo, orçamento
 insuficiente ou utilidade não positiva leva à exclusão da alternativa.
 
 A utilidade divide o peso de prioridade (2 se escolhida, 1 nos demais casos)
-por 1 mais as contagens de sessões concluídas e interrompidas/recusadas.
-Para autorreflexão, o denominador inclui registros do caderno. Em seguida,
+por 1 mais as contagens de sessões concluídas e interrompidas/recusadas
+e de registros do caderno daquele tipo. Em seguida,
 subtrai 0,025 por minuto e 0,035 por unidade de esforço. A interface mostra
 cobertura, custos e coincidência com a prioridade. Esses pesos são
 parâmetros operacionais. A proposta exige confirmação e pode ser recusada

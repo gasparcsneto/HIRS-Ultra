@@ -5,6 +5,7 @@ type Kind = 'autorreflexao' | 'observacao' | 'experimento'
 type Coverage = { kind: Kind; completed: number; planned: number; stopped: number; notebook_entries: number }
 interface Report {
   coverage: Coverage[]
+  other_notebook_entries?: number
   focus: { node_id: string; links: number; methods: number; contexts: number; contrary: number; inconclusive: number } | null
   candidate_indicators: { id: string; label: string }[]
   proposal: { kind: Kind; minutes: number; effort: number; rationale: string } | null
@@ -66,8 +67,11 @@ export function PersonalPlanner({ propose, nodeId }: { propose?: (kind: Kind) =>
       {report.candidate_indicators.length > 0 && <p>Indicadores candidatos no Atlas · {report.candidate_indicators.map((item) => item.label).join(' · ')}</p>}
       <ul>{report.coverage.map((row) => <li key={row.kind}>
         {names[row.kind]} · {row.completed} concluída(s) · {row.planned} em curso · {row.stopped} recusada(s) ou interrompida(s)
-        {row.kind === 'autorreflexao' ? ` · ${row.notebook_entries} registro(s) de caderno` : ''}
+        {' · '}{row.notebook_entries} {row.notebook_entries === 1 ? 'registro' : 'registros'} de caderno
       </li>)}</ul>
+      {Boolean(report.other_notebook_entries) && <p>
+        {report.other_notebook_entries} {report.other_notebook_entries === 1 ? 'registro' : 'registros'} fora dos tipos utilizados na proposta.
+      </p>}
       {proposal ? <>
         <p>Proposta · {names[proposal.kind]} · {proposal.minutes} min · esforço {proposal.effort}
           {' · '}{rationales[proposal.rationale]}</p>

@@ -1,10 +1,13 @@
 //! Operational planning from authorized counts, without reading content or scores.
+use std::collections::BTreeMap;
+
 use rusqlite::{TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
 use super::{Store, StoreError, evidence, personal};
+use crate::research::hmaa;
 
-#[derive(Clone, Copy, Deserialize, Serialize, PartialEq)]
+#[derive(Clone, Copy, Deserialize, Serialize, Eq, Ord, PartialEq, PartialOrd)]
 #[serde(rename_all = "snake_case")]
 enum Kind {
     Autorreflexao,
@@ -18,6 +21,25 @@ impl Kind {
             Self::Autorreflexao => "autorreflexao",
             Self::Observacao => "observacao",
             Self::Experimento => "experimento",
+        }
+    }
+
+    fn from_notebook(id: &str, edition: &str, guide_version: Option<&str>) -> Option<Self> {
+        let Some(guide_version) = guide_version else {
+            return personal::known_notebook_activity(id, edition).then_some(Self::Autorreflexao);
+        };
+        let activity = hmaa::activity(id)?;
+        let protocol = activity.protocol.as_ref()?;
+        if activity.edition != edition || protocol.execution.version != guide_version {
+            return None;
+        }
+        if protocol.execution.experiment.is_some() {
+            return Some(Self::Experimento);
+        }
+        match activity.method {
+            hmaa::Method::Reflexao => Some(Self::Autorreflexao),
+            hmaa::Method::Observacao => Some(Self::Observacao),
+            hmaa::Method::Estudo => None,
         }
     }
 }
@@ -55,6 +77,7 @@ pub struct Report {
     version: &'static str,
     planning_basis: &'static str,
     coverage: Vec<Coverage>,
+    other_notebook_entries: u32,
     proposal: Option<Proposal>,
     focus: Option<evidence::Focus>,
     candidate_indicators: Vec<evidence::StudyNode>,
@@ -106,11 +129,29 @@ impl Store {
                 None
             }
         });
-        let recorded = tx.query_row(
-            "SELECT count(*) FROM personal_entries WHERE profile_id=1",
-            [],
-            |row| row.get::<_, u32>(0),
-        )?;
+        let notebook = {
+            let mut query = tx.prepare(
+                "SELECT activity_id, activity_version, protocol_guide_version, count(*)
+                 FROM personal_entries WHERE profile_id=1 AND consent_version=?1 AND consent_accepted_at=?2
+                 GROUP BY activity_id, activity_version, protocol_guide_version",
+            )?;
+            let rows = query.query_map(
+                params![profile.consent_version, profile.accepted_at],
+                |row| {
+                    let id: String = row.get(0)?;
+                    let edition: String = row.get(1)?;
+                    let guide_version: Option<String> = row.get(2)?;
+                    let kind = Kind::from_notebook(&id, &edition, guide_version.as_deref());
+                    Ok((kind, row.get::<_, u32>(3)?))
+                },
+            )?;
+            let mut counts = BTreeMap::new();
+            for row in rows {
+                let (kind, count) = row?;
+                *counts.entry(kind).or_insert(0) += count;
+            }
+            counts
+        };
         let mut coverage = Vec::new();
         let mut proposal: Option<Proposal> = None;
         for (kind, time, effort) in [
@@ -132,11 +173,7 @@ impl Store {
                     ))
                 },
             )?;
-            let notebook_entries = if kind == Kind::Autorreflexao {
-                recorded
-            } else {
-                0
-            };
+            let notebook_entries = notebook.get(&Some(kind)).copied().unwrap_or(0);
             coverage.push(Coverage {
                 kind,
                 completed,
@@ -175,13 +212,14 @@ impl Store {
         }
         tx.commit()?;
         Ok(Report {
-            version: "1.3.0",
+            version: "1.4.0",
             planning_basis: if focus.is_some() {
                 "cobertura_operacional_e_lacunas_declaradas"
             } else {
                 "cobertura_operacional"
             },
             coverage,
+            other_notebook_entries: notebook.get(&None).copied().unwrap_or(0),
             proposal,
             focus,
             candidate_indicators,

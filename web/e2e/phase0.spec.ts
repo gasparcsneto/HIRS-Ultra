@@ -353,6 +353,8 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   await page.getByRole('button', { name: 'Propor etapa' }).click()
   await expect(page.getByText('1 registro(s) marcado(s) como contrário(s)', { exact: false })).toBeVisible()
   await expect(page.getByText('Há registros contrários ou inconclusivos', { exact: false })).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: /^Autorreflexão.*1 registro de caderno$/ })).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: /^Experimento.*0 registros de caderno$/ })).toBeVisible()
   await visit(page, 'Pesquisa pessoal')
 
   page.once('dialog', (dialog) => dialog.accept())
