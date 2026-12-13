@@ -911,6 +911,19 @@ async fn negotiates_gzip_only_for_the_authenticated_static_catalog() {
     assert_eq!(gzip.headers()[header::VARY], "accept-encoding");
     let encoded = to_bytes(gzip.into_body(), usize::MAX).await.unwrap();
     assert!(encoded.starts_with(&[0x1f, 0x8b]));
+    assert_eq!(FOUNDATION_GZIP.get(), Some(&encoded));
+
+    let mut head = request("/api/foundation", "gzip", true);
+    *head.method_mut() = Method::HEAD;
+    let head = router.clone().oneshot(head).await.unwrap();
+    assert_eq!(head.status(), StatusCode::OK);
+    assert_eq!(head.headers()[header::CACHE_CONTROL], "no-store");
+    assert!(
+        to_bytes(head.into_body(), usize::MAX)
+            .await
+            .unwrap()
+            .is_empty()
+    );
 
     let identity = router
         .clone()
@@ -942,6 +955,17 @@ async fn negotiates_gzip_only_for_the_authenticated_static_catalog() {
     )
     .await;
     assert_eq!(status, StatusCode::OK);
+
+    let cached = router
+        .clone()
+        .oneshot(request("/api/foundation", "gzip", true))
+        .await
+        .unwrap();
+    assert_eq!(cached.headers()[header::CONTENT_ENCODING], "gzip");
+    assert_eq!(
+        to_bytes(cached.into_body(), usize::MAX).await.unwrap(),
+        encoded
+    );
 
     for (path, authenticated, status) in [
         ("/api/foundation", false, StatusCode::UNAUTHORIZED),

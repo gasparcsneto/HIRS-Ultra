@@ -277,6 +277,22 @@ A configuração padrão obteve 570.935 bytes em 304,1 ms. A opção rápida
 foi escolhida para limitar o trabalho a cada requisição. A latência
 nos dispositivos físicos ainda exige medição.
 
+No Atlas 0.178.0, o servidor passou a reutilizar em memória a resposta
+gzip completa do catálogo estático. A negociação continua a cargo da
+mesma camada HTTP. A primeira consulta gzip autorizada materializa a
+representação do processo. Autenticação, `Vary: accept-encoding` e
+`Cache-Control: no-store` continuam aplicados. O catálogo em memória
+não contém dados de participantes.
+
+Em 24 pares alternados por versão, com processos de depuração no
+loopback Cloud, a mediana gzip aquecida caiu de 157,7 para 1,5 ms.
+O percentil empírico de 95% passou de 180,4 para 2,3 ms. Os 993.865
+bytes gzip reproduziram os 3.994.334 bytes da representação sem
+compressão. A primeira consulta gzip após materializar o JSON levou
+152,8 ms na versão nova. Esses tempos medem o servidor local e sua
+resposta, sem caracterizar renderização, conexão externa ou aparelho
+físico.
+
 ## Atividades descritivas de métodos distintos
 
 A cobertura por macrodomínio apresenta quantos elementos têm

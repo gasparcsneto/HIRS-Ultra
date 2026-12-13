@@ -5,7 +5,7 @@ use std::{
 
 use axum::{
     Json, Router,
-    body::Bytes,
+    body::{Body, Bytes, to_bytes},
     extract::{DefaultBodyLimit, Path, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
@@ -14,6 +14,7 @@ use axum::{
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
+use tokio::sync::OnceCell;
 use tower_http::{
     compression::{CompressionLayer, CompressionLevel},
     services::ServeDir,
@@ -61,7 +62,9 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
     let api = Router::new()
         .route(
             "/foundation",
-            get(foundation).layer(CompressionLayer::new().quality(CompressionLevel::Fastest)),
+            get(foundation)
+                .layer(CompressionLayer::new().quality(CompressionLevel::Fastest))
+                .layer(middleware::from_fn(cache_compressed_foundation)),
         )
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/calibration-demo", get(calibration_demo))
@@ -264,6 +267,33 @@ static FOUNDATION_JSON: LazyLock<Bytes> = LazyLock::new(|| {
     });
     Bytes::from(serde_json::to_vec(&snapshot).expect("O catálogo da edição é serializável"))
 });
+
+static FOUNDATION_GZIP: OnceCell<Bytes> = OnceCell::const_new();
+
+async fn cache_compressed_foundation(request: Request, next: Next) -> Response {
+    let catalog_get = request.method() == Method::GET;
+    let response = next.run(request).await;
+    // Keep negotiation in tower-http. Only a complete gzip body from this static route is shared.
+    if !catalog_get
+        || response.status() != StatusCode::OK
+        || response.headers().get(header::CONTENT_ENCODING)
+            != Some(&HeaderValue::from_static("gzip"))
+    {
+        return response;
+    }
+    let (mut parts, body) = response.into_parts();
+    match FOUNDATION_GZIP
+        .get_or_try_init(|| to_bytes(body, usize::MAX))
+        .await
+    {
+        Ok(encoded) => Response::from_parts(parts, Body::from(encoded.clone())),
+        Err(_) => {
+            parts.headers.remove(header::CONTENT_ENCODING);
+            parts.headers.remove(header::CONTENT_LENGTH);
+            Response::from_parts(parts, Body::from(FOUNDATION_JSON.clone()))
+        }
+    }
+}
 
 async fn foundation() -> impl IntoResponse {
     (
