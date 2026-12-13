@@ -657,6 +657,94 @@ def target_distribution_study():
         paired_coverage_uncertainty=paired_uncertainty,
     )
 
+
+def target_quality_study():
+    """Compare variance calibration with a label available at prediction time."""
+    seeds_by_phase = {"development": (27011, 27031), "validation": (28001, 28019, 28031, 28051)}
+    calibration_sizes = (32, 256)
+    group_minimum = 12
+    probability_tail = 2 * norm.sf(TAIL)
+    probability_high = .20 + .55 * probability_tail
+    covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
+    reference_variance = SCALE_REFERENCE_SD**2
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    correlation = .60
+    bound = .65
+
+    def scale(high, probability, high_sd):
+        low_sd = np.sqrt((1 - probability * high_sd**2) / (1 - probability))
+        return np.where(high, high_sd, low_sd)
+
+    def calibration_draws(seeds):
+        for seed in seeds:
+            calibration_stream, target_stream = np.random.SeedSequence(seed).spawn(6)[4:]
+            rng = np.random.default_rng(calibration_stream)
+            shape = (REPLICATES, max(calibration_sizes))
+            ref_truth = rng.normal(size=shape)
+            ref_noise = rng.multivariate_normal(np.zeros(2), covariance, size=shape)
+            yield ref_truth, ref_noise, rng.random(shape), np.random.default_rng(target_stream).random(REPLICATES)
+
+    results = []
+    for phase, seeds in seeds_by_phase.items():
+        (anchor, operator, variance, paired, noise, independent, truth, gaussian, audit_truth, audit_noise) = [
+            np.concatenate(column) for column in zip(*scale_draws(seeds))]
+        ref_truth, ref_noise, ref_uniform, target_uniform = [
+            np.concatenate(column) for column in zip(*calibration_draws(seeds))]
+        target_tail = np.abs(truth) > TAIL
+        ref_tail = np.abs(ref_truth) > TAIL
+        target_high = target_uniform < np.where(target_tail, .75, .20)
+        ref_high = ref_uniform < np.where(ref_tail, .75, .20)
+        audit_passes = anchor_equivalence(audit_truth, audit_truth + audit_noise)
+        covariance_per_correlation = (SCALE_REFERENCE_SD / METHOD_SD[0]) * (operator @ covariance[:, 0])
+        shared = correlation * SCALE_REFERENCE_SD / METHOD_SD[0]
+        reference = paired + shared * noise[..., 0] + np.sqrt(1 - correlation**2) * independent
+        projected = np.sum(operator[:, None, :] * (paired[..., None] * LOADS + INTERCEPTS + noise
+                                                   - anchor[:, None, :]), axis=-1)
+        projected_ref_noise = np.sum(operator[:, None, :] * ref_noise, axis=-1)
+        targets = truth[:, None] * LOADS + INTERCEPTS - anchor
+        for design, target_scale, ref_scale in (
+            ("variance_explained_by_observed_label", scale(target_high, probability_high, 1.50),
+             scale(ref_high, probability_high, 1.50)),
+            ("latent_tail_variance_with_incomplete_label", scale(target_tail, probability_tail, 1.80),
+             scale(ref_tail, probability_tail, 1.80)),
+        ):
+            observed = np.sum(operator * (targets + target_scale[:, None] * gaussian), axis=-1)
+            squared_error = (projected_ref_noise * ref_scale)**2
+            for size in calibration_sizes:
+                same_label = ref_high[:, :size] == target_high[:, None]
+                count = same_label.sum(axis=-1)
+                errors = squared_error[:, :size]
+                pooled = errors.mean(axis=-1)
+                selected = np.divide((same_label * errors).sum(axis=-1), np.maximum(count, 1))
+                context_supported = count >= group_minimum
+                model_results = []
+                for method, error_variance, eligible in (
+                    ("nominal", variance, audit_passes),
+                    ("pooled_independent_calibration", pooled, audit_passes),
+                    ("observed_label_calibration", np.where(context_supported, selected, pooled),
+                     audit_passes & context_supported),
+                ):
+                    point, radius, estimable = reference_covariance_envelope(
+                        reference[:, :128], projected[:, :128], observed, error_variance,
+                        reference_variance, bound * covariance_per_correlation, critical, polynomial=True,
+                    )
+                    model_results.append((point, radius, estimable))
+                    results.append(dict(
+                        phase=phase, design=design, calibration_n=size, method=method,
+                        label_sample_supported=int(context_supported.sum()),
+                        native=statistics(truth, point, radius, eligible, estimable),
+                        matched=statistics(truth, point, radius, audit_passes & context_supported, estimable),
+                    ))
+                first_point, _, first_supported = model_results[0]
+                for point, _, estimable in model_results[1:]:
+                    np.testing.assert_array_equal(point, first_point)
+                    np.testing.assert_array_equal(estimable, first_supported)
+    return dict(nominal=NOMINAL, tail=TAIL, seeds=seeds_by_phase, replicates_per_seed=REPLICATES,
+                pairs=128, correlation=correlation, correlation_bound=bound, calibration_sizes=calibration_sizes,
+                label_minimum=group_minimum, high_label_probability_under_tail=.75,
+                high_label_probability_under_center=.20, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -667,6 +755,7 @@ def main():
     study_group.add_argument("--reference-bounds", action="store_true", help="compara envelopes para dependência desconhecida")
     study_group.add_argument("--reference-bernstein", action="store_true", help="valida um limite polinomial para a dependência")
     study_group.add_argument("--reference-target-variance", action="store_true", help="testa distribuição de erros e variância no alvo sintético")
+    study_group.add_argument("--reference-target-quality", action="store_true", help="compara calibração sintética por informação conhecida na previsão")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -674,6 +763,8 @@ def main():
                                              include_polynomial_envelope=args.reference_bernstein)
     elif args.reference_target_variance:
         results = target_distribution_study()
+    elif args.reference_target_quality:
+        results = target_quality_study()
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

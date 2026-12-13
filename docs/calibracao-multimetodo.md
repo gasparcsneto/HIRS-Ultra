@@ -395,3 +395,40 @@ foi de 61,2% a 77,0%. Para a cobertura oracular, ficou entre 85,6%
 e 95,5%, ainda abrangendo valores abaixo de 90%. A incerteza refere-se
 às réplicas retidas de cada cenário. As estimativas preservam o
 pareamento e não agregam cenários que reutilizam as mesmas sementes.
+
+### Calibração sintética com uma condição observável
+
+O ensaio complementar estima a variância do erro usando um conjunto
+independente com referência conhecida pelo desenho sintético. A
+condição observável está disponível antes da previsão. Em um cenário,
+ela determina a variância condicional. No outro, o erro depende da
+posição latente e a condição oferece informação incompleta. A posição
+latente do novo alvo entra somente na geração e na avaliação.
+
+Duas sementes de desenvolvimento e quatro de validação usam fluxos
+distintos para calibração de medida, ponte, auditoria da referência,
+calibração dos erros e alvo. Os braços comparam variância nominal,
+variância agregada e variância estimada na condição do alvo. A última
+exige 12 observações de calibração na condição correspondente. As
+comparações pareadas usam somente alvos elegíveis em todos os braços.
+
+| Cenário com 256 registros de calibração | Variância | Cobertura marginal | Cobertura nas caudas inferior e superior | Largura média | RMSE |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Condição suficiente | Agregada | 92,5% | 83,6% e 86,6% | 0,762 | 0,216 |
+| Condição suficiente | Por condição | 92,0% | 92,1% e 92,3% | 0,718 | 0,216 |
+| Condição incompleta | Agregada | 93,0% | 69,1% e 73,2% | 0,762 | 0,220 |
+| Condição incompleta | Por condição | 91,4% | 73,0% e 76,1% | 0,749 | 0,220 |
+
+Com 256 registros, a validação reteve 2.043 alvos por braço, com
+152 e 142 nas caudas. Com 32 registros, a retenção da calibração
+por condição caiu para 76,7%. Entre os alvos comparáveis, a cobertura
+de cauda no cenário incompleto ainda ficou abaixo de 70% com essa
+calibração. O ponto central permanece igual nas comparações pareadas.
+Os intervalos usam a variância estimada no cenário e ainda exigem
+estudo de incerteza dessa estimativa. A hipótese de referência
+independente da calibração de alvo e a disponibilidade de uma condição
+informativa limitam a transferência para aplicações reais.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-target-quality --output /tmp/hirs-qualidade-alvo.json
+```
