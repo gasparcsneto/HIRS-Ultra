@@ -764,8 +764,10 @@ async function openSavedMemoryWithControlledClock(page: Page) {
   const resumed = await page.context().newPage()
   const now = Date.now()
   await resumed.clock.install({ time: now - 60_000 })
-  await resumed.clock.pauseAt(now)
   await resumed.goto(page.url())
+  // Let the deferred view finish rendering before freezing stimulus timers.
+  await expect(resumed.getByRole('button', { name: 'Iniciar tentativa', exact: true })).toBeVisible()
+  await resumed.clock.pauseAt(now)
   return resumed
 }
 
@@ -1156,11 +1158,7 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
     if (index === 1) {
       // Keep the initial pair on the browser's real clock. The remaining
       // frames use the same production timers in a fresh page and saved draft.
-      controlledPage = await page.context().newPage()
-      const now = Date.now()
-      await controlledPage.clock.install({ time: now - 60_000 })
-      await controlledPage.clock.pauseAt(now)
-      await controlledPage.goto(page.url())
+      controlledPage = await openSavedMemoryWithControlledClock(page)
       task = controlledPage.getByRole('group', { name: legend })
       start = task.getByRole('button', { name: 'Iniciar tentativa' })
       await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
