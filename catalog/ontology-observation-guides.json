@@ -1,6 +1,6 @@
 {
-  "version": "1.100.0",
-  "ontology_release": "0.194.0",
+  "version": "1.101.0",
+  "ontology_release": "0.195.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -11035,6 +11035,126 @@
       "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
       "window": "Uma intenção declarada e uma janela posterior com origem explicitada.",
       "limitation": "Barreira ou ausência de oportunidade não informa força de pertença. A intenção individual não se generaliza ao grupo. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-alvos-programados-e-apresentados-por-oportunidade": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Janelas com densidades conhecidas, identificador de versão e separação de pausas.",
+      "limitation": "A densidade é condição do desenho. Analisar seu efeito exige controle de ritmo, duração, contraste visual e ordem. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-acoes-sem-alvo-em-janelas-com-sessao-interrompida": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma série curta e os estados registrados durante cada janela.",
+      "limitation": "A ausência de evento de resposta pode decorrer de pausa, latência ou falha de entrada. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-comparacao-de-ordem-igual-com-densidades-pareadas": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas janelas da mesma tarefa, com seleção anterior à análise.",
+      "limitation": "Mudança ao longo da sessão pode envolver aprendizagem, esforço, fadiga, dispositivo e diferença residual na apresentação. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-escolha-de-nome-ficticio-por-combinacao-original": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma fase de apresentação e uma fase de escolha na mesma modalidade.",
+      "limitation": "Compreensão dos nomes e semelhança visual dos desenhos podem afetar o resultado. Trata-se de delineamento candidato, sem equivalência com a tarefa NIH. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-palavras-originais-lembradas-e-intrusas-por-exposicao": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Pelo menos duas exposições documentadas à mesma lista, com condições declaradas.",
+      "limitation": "As séries dependem da lista, modalidade e estratégia. Nomes de instrumentos NIH contextualizam a investigação e seus materiais não são reutilizados. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma série e uma reconstrução após intervalo anotado.",
+      "limitation": "Ordem incorreta pode refletir estratégia de reconstrução, apresentação, escolha da interface ou incerteza. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-revisao-de-frase-com-sujeito-e-outro-nome-cruzados": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma série em uma variedade declarada, com ordem e alternativas fixadas antes da coleta.",
+      "limitation": "A atração estudada em inglês motiva um contraste candidato. Formas do português e efeitos de compreensão exigem validação própria. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-escolha-de-informacao-posterior-ao-recuperar-material-inicial": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma consulta ao conjunto inicial após exposição posterior conhecida.",
+      "limitation": "A escolha de intrusão pode refletir familiaridade ou compreensão da chave. Não identifica sozinha o mecanismo de interferência. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-confianca-quando-o-acesso-do-personagem-e-alterado": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas cenas com condições de acesso distintas, apresentadas em ordem identificada.",
+      "limitation": "Resposta e confiança na mesma ocasião podem compartilhar estímulos e origem; a escala descritiva não está calibrada. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-comportamento-descrito-e-intencao-atribuida-em-duas-equipes": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas cenas fictícias com ação e restrições registradas.",
+      "limitation": "A descrição de intenção depende da cena e não descreve grupos reais. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-resultado-conhecido-e-capacidade-atribuida-a-equipe": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma ocasião de atribuição com resultado dado e ordem declarada.",
+      "limitation": "Um desempenho ficcional e a interpretação não são evidência da capacidade de equipes reais. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas cenas próprias com condição de acesso e ordem conhecidas.",
+      "limitation": "A interpretação depende da descrição e não demonstra conflito em grupos reais. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-apoio-disponivel-e-capacidade-atribuida-a-personagem": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas descrições pareadas com tarefa definida.",
+      "limitation": "Alterar a disponibilidade de apoio pode alterar outras inferências. Não há medida padronizada de competência. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-iniciativa-oferecida-ou-requisitada-na-historia": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas ações comparáveis, com papel e oportunidade explícitos.",
+      "limitation": "Oportunidade e papel podem explicar diferenças sem mudança de disposição da pessoa. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas entradas com tempo, contexto e procedência declarados.",
+      "limitation": "Só documenta opções situadas. Não classifica a pessoa em status identitário. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-escolha-declarada-e-condicao-de-reconsiderar": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma decisão situada antes de sua execução ou durante a revisão.",
+      "limitation": "Condição declarada não prova ação posterior nem duração de compromisso identitário. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-mudanca-de-contexto-e-elemento-autodefinido-mantido": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas ocasiões ordenadas, com contexto e motivo de comparação declarados.",
+      "limitation": "Constância do termo pode coexistir com sentido diferente. O relato não estabelece estabilidade de traço. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-relevancia-em-duas-situacoes-antes-de-conclusao": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Duas notas com o mesmo elemento e sem substituição da primeira resposta.",
+      "limitation": "O contexto limita a comparação. Não se calcula escore conjunto de centralidade. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-acao-documentada-e-lacuna-de-expressao-em-uma-ocasiao": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma ocasião com oportunidade e documentação indicada quando houver.",
+      "limitation": "Lacuna de documentação não equivale a falta de expressão do elemento. A recusa permanece em aberto. Registros podem compartilhar origem."
+    },
+    "hirs195-contentamento-e-ressalva-na-mesma-autoobservacao": {
+      "method": "Registro original de uma oportunidade, condição ou mudança. Conservar a origem de cada registro.",
+      "context": "Ocasião leve e voluntária. Usar cenas próprias quando envolver terceiros. Anotar condições, alternativas e lacunas.",
+      "window": "Uma observação situada, com versão ou data de registro preservada.",
+      "limitation": "Ressalvas e contentamento coexistentes não indicam inconsistência psicométrica. A recusa permanece em aberto. Registros podem compartilhar origem."
     }
   }
 }

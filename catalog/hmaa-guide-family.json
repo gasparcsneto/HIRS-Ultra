@@ -19896,6 +19896,84 @@
           "observable": "Diferença situada ou lacuna"
         }
       ]
+    },
+    {
+      "id": "comparar_opcoes_de_um_plano_em_duas_ocasioes",
+      "title": "Comparar opções de um plano em duas ocasiões",
+      "instruction": "Escolha um plano leve, como experimentar uma atividade em tempo livre. Anote as opções que lhe ocorrem e volte para registrar o que mudou depois de encontrar mais informação.",
+      "purpose": "Documentar opções consideradas e o que permaneceu em aberto em dois momentos, com data e procedência declaradas.",
+      "completion": "Concluir depois de registrar as duas ocasiões ou indicar por que a segunda ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "marcia-identidade",
+      "method": "observacao",
+      "source": "marcia-identidade-1966",
+      "limitation": "Só documenta opções situadas. Não classifica a pessoa em status identitário.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "marcia-exploracao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas notas voluntárias sobre as opções e suas datas. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que opções você considera agora? Que informação gostaria de encontrar?",
+          "observable": "Primeiras opções e lacunas"
+        },
+        {
+          "prompt": "Em que outra ocasião você voltou a considerar essas opções? Que informação encontrou?",
+          "observable": "Segunda ocasião e informação disponível"
+        },
+        {
+          "prompt": "Quais opções permaneceram, mudaram ou ainda ficaram em aberto?",
+          "observable": "Comparação declarada ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "comparar_cenas_de_acesso_a_recurso_de_equipes",
+      "title": "Comparar acesso a um recurso em cenas fictícias",
+      "instruction": "Imagine duas equipes que desejam usar o mesmo espaço fictício. Compare situações em que há acesso folgado ou restrito, sem usar nomes ou grupos reais.",
+      "purpose": "Registrar o acesso informado e a percepção de cooperação, competição ou incerteza em duas cenas próprias.",
+      "completion": "Concluir depois de descrever as condições, a comparação e o que faltou para interpretar as cenas.",
+      "edition": "1.0.0",
+      "scope": "fiske-antecedentes-relacionais-percebidos",
+      "method": "observacao",
+      "source": "fiske-conteudo-estereotipos-2002",
+      "limitation": "A interpretação depende da descrição e não demonstra conflito em grupos reais.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "fiske-competicao-intergrupal-percebida",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado a descrição das minhas duas cenas fictícias e a interpretação que eu quiser registrar. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Como cada equipe pode usar o espaço na primeira situação?",
+          "observable": "Primeira condição de acesso"
+        },
+        {
+          "prompt": "Que condição de acesso mudou na segunda situação?",
+          "observable": "Segunda condição de acesso"
+        },
+        {
+          "prompt": "O que parece cooperação, competição ou situação ainda incerta em cada cena?",
+          "observable": "Interpretação situada ou lacuna"
+        }
+      ]
     }
   ]
 }

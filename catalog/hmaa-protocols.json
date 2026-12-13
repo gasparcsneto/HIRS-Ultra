@@ -1,5 +1,5 @@
 {
-  "version": "1.108.0",
+  "version": "1.109.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -29380,6 +29380,96 @@
               "id": "qualificar",
               "prompt": "Há uma diferença que muda quando ou para quem esse ponto é relevante?",
               "observable": "Diferença situada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_opcoes_de_um_plano_em_duas_ocasioes",
+      "title": "Comparar opções de um plano em duas ocasiões",
+      "instruction": "Escolha um plano leve, como experimentar uma atividade em tempo livre. Anote as opções que lhe ocorrem e volte para registrar o que mudou depois de encontrar mais informação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "marcia-identidade",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar opções consideradas e o que permaneceu em aberto em dois momentos, com data e procedência declaradas.",
+        "completion": "Concluir depois de registrar as duas ocasiões ou indicar por que a segunda ficou em aberto.",
+        "limitation": "Só documenta opções situadas. Não classifica a pessoa em status identitário.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas notas voluntárias sobre as opções e suas datas. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas, revisão 1. Fonte marcia-identidade-1966. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que opções você considera agora? Que informação gostaria de encontrar?",
+              "observable": "Primeiras opções e lacunas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em que outra ocasião você voltou a considerar essas opções? Que informação encontrou?",
+              "observable": "Segunda ocasião e informação disponível"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais opções permaneceram, mudaram ou ainda ficaram em aberto?",
+              "observable": "Comparação declarada ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_cenas_de_acesso_a_recurso_de_equipes",
+      "title": "Comparar acesso a um recurso em cenas fictícias",
+      "instruction": "Imagine duas equipes que desejam usar o mesmo espaço fictício. Compare situações em que há acesso folgado ou restrito, sem usar nomes ou grupos reais.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "fiske-antecedentes-relacionais-percebidos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o acesso informado e a percepção de cooperação, competição ou incerteza em duas cenas próprias.",
+        "completion": "Concluir depois de descrever as condições, a comparação e o que faltou para interpretar as cenas.",
+        "limitation": "A interpretação depende da descrição e não demonstra conflito em grupos reais.",
+        "consent": "Autorizo guardar no laboratório cifrado a descrição das minhas duas cenas fictícias e a interpretação que eu quiser registrar. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs195-recurso-compartilhado-e-competicao-declarada-em-cena, revisão 1. Fonte fiske-conteudo-estereotipos-2002. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Como cada equipe pode usar o espaço na primeira situação?",
+              "observable": "Primeira condição de acesso"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição de acesso mudou na segunda situação?",
+              "observable": "Segunda condição de acesso"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que parece cooperação, competição ou situação ainda incerta em cada cena?",
+              "observable": "Interpretação situada ou lacuna"
             }
           ]
         }

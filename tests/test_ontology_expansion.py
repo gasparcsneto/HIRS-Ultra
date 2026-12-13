@@ -2943,18 +2943,18 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
-    def test_practice_and_opportunity_indicators_extend_ancestors_and_sources(self):
+    def assert_candidate_observations_extend_ancestors_and_sources(self, batch_name, sheet_name, count, first_targets):
         catalog = review.ROOT / "catalog"
-        batch = review.load(catalog / "ontology-practice-and-opportunity-batch.json")
+        batch = review.load(catalog / batch_name)
         release = self.atlas_release(catalog, batch["release"])
         base = preceding(release, batch)
-        sheet = catalog / "sources/hio-trajetorias-e-oportunidades.tsv"
+        sheet = catalog / "sources" / sheet_name
         self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
         self.assertEqual(review.expand_batch(base, batch), release)
         before, _, old_links = current_graph(base)
         after, _, links = current_graph(release)
         added = set(after) - set(before)
-        self.assertEqual(len(added), 18)
+        self.assertEqual(len(added), count)
         self.assertEqual({key: after[key] for key in before}, before)
         first_observations = set()
         guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
@@ -2968,10 +2968,21 @@ class OntologyExpansionTest(unittest.TestCase):
             if not previous_links:
                 first_observations.add(target)
             self.assertIn("compartilhar origem", guides[indicator]["limitation"])
-        self.assertEqual(first_observations, {
-            "newell-curva-pratica", "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
-            "leach-autodefinicao-nivel-grupal",
-        })
+        self.assertEqual(first_observations, first_targets)
+
+    def test_practice_and_opportunity_indicators_extend_ancestors_and_sources(self):
+        self.assert_candidate_observations_extend_ancestors_and_sources(
+            "ontology-practice-and-opportunity-batch.json", "hio-trajetorias-e-oportunidades.tsv", 18,
+            {"newell-curva-pratica", "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
+             "leach-autodefinicao-nivel-grupal"},
+        )
+
+    def test_cognitive_condition_indicators_extend_ancestors_and_sources(self):
+        self.assert_candidate_observations_extend_ancestors_and_sources(
+            "ontology-cognitive-conditions-and-identity-batch.json", "hio-condicoes-cognitivas-e-identidade.tsv", 20,
+            {"vig-frequencia", "nih-memoria-associacao-rosto-nome", "nih-aprendizagem-lista-verbal",
+             "wagers-efeito-de-atracao-ante-violacao"},
+        )
 
     def test_task_design_keeps_parameters_separate_from_behavior_and_software_time(self):
         catalog = review.ROOT / "catalog"

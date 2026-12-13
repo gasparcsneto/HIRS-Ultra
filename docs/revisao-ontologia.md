@@ -1437,3 +1437,19 @@ curta descreve o que aconteceu nas ocasiões escolhidas. Inferir a melhor
 família de curvas, a contribuição causal da prática ou a intensidade da
 pertença exige outro desenho.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-trajetorias-e-oportunidades.tsv)
+
+### Atlas 0.195.0. Condições cognitivas e escolhas situadas
+
+Vinte observáveis candidatos preservam o denominador da atenção sustentada,
+as exposições de tarefas de memória, a versão do material linguístico
+e a separação entre condição, resposta e interpretação. As propostas de
+memória usam materiais originais. O contraste sobre concordância parte de
+pesquisa em inglês e exige verificação própria na variedade de português
+investigada. As condições de laboratório ainda precisam ser implementadas
+quando a ficha descreve somente um desenho candidato.
+
+Dois roteiros com consentimentos independentes documentam opções de
+um plano em dois momentos e a interpretação de condições fictícias de
+acesso a um recurso. As fichas preservam incerteza e lacunas e não
+classificam a identidade, a competência ou a motivação da pessoa.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-condicoes-cognitivas-e-identidade.tsv)

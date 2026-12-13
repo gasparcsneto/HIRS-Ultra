@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.194.0",
+  "ontology_release": "0.195.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4453,6 +4453,26 @@
     "hirs194-quem-retomou-e-qual-foi-o-gancho-em-dialogo-ficticio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs194-recurso-acessivel-e-recurso-usado-na-revisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs194-revisao-devolutiva-dirigida-a-ideia-ou-a-pessoa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs194-semelhanca-grupal-e-excecao-em-situacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs194-semelhanca-grupal-e-excecao-em-situacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-acao-documentada-e-lacuna-de-expressao-em-uma-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-acoes-sem-alvo-em-janelas-com-sessao-interrompida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-alvos-programados-e-apresentados-por-oportunidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-apoio-disponivel-e-capacidade-atribuida-a-personagem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-comparacao-de-ordem-igual-com-densidades-pareadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-comportamento-descrito-e-intencao-atribuida-em-duas-equipes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-confianca-quando-o-acesso-do-personagem-e-alterado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-contentamento-e-ressalva-na-mesma-autoobservacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-escolha-de-informacao-posterior-ao-recuperar-material-inicial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-escolha-de-nome-ficticio-por-combinacao-original": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-escolha-declarada-e-condicao-de-reconsiderar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-iniciativa-oferecida-ou-requisitada-na-historia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-mudanca-de-contexto-e-elemento-autodefinido-mantido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-palavras-originais-lembradas-e-intrusas-por-exposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-relevancia-em-duas-situacoes-antes-de-conclusao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-resultado-conhecido-e-capacidade-atribuida-a-equipe": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-revisao-de-frase-com-sujeito-e-outro-nome-cruzados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

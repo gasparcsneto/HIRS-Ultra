@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 670)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 605)
+        self.assertEqual(len({row["id"] for row in protocols}), 672)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 607)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 337, 3: 183, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 339, 3: 183, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -379,6 +379,8 @@ class CatalogTest(unittest.TestCase):
             "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
             "hirs194-desempenho-e-intervalos-de-uma-serie",
             "hirs194-semelhanca-grupal-e-excecao-em-situacao",
+            "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+            "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

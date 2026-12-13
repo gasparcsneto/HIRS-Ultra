@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.194.0",
+  "release": "0.195.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -55074,6 +55074,266 @@
         "leach-identificacao-2008"
       ],
       "operationalization": "Usar grupo fictício ou contexto pessoal sem identificadores. Registrar a intenção, eventual barreira e condição de execução em campos ordenados."
+    },
+    {
+      "id": "hirs195-alvos-programados-e-apresentados-por-oportunidade",
+      "kind": "indicador",
+      "label": "Alvos programados e alvos apresentados por oportunidade",
+      "definition": "Contagem de ocorrências programadas e apresentadas, com contabilização separada das interrupções e oportunidades sem evento confirmado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Preparar séries originais de eventos com duas densidades programadas. Registrar duração da janela, disponibilidade, número de alvos e condições de apresentação."
+    },
+    {
+      "id": "hirs195-acoes-sem-alvo-em-janelas-com-sessao-interrompida",
+      "kind": "indicador",
+      "label": "Ações em janelas sem alvo e interrupções durante monitoramento",
+      "definition": "Respostas registradas sem alvo e intervalos não observáveis devido a interrupções, guardados como categorias distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Definir quando uma janela ficou ativa. Contar respostas sem alvo, omissões diante de alvo e janelas indisponíveis com denominadores separados."
+    },
+    {
+      "id": "hirs195-comparacao-de-ordem-igual-com-densidades-pareadas",
+      "kind": "indicador",
+      "label": "Janelas inicial e final com densidades de alvo pareadas",
+      "definition": "Comparação descritiva entre porções de uma tarefa com mesmo número previsto de alvos e oportunidades disponíveis declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ],
+      "operationalization": "Planejar janelas inicial e final com densidades nominais iguais. Mostrar separadamente acertos, tempo observado, interrupções e ordem."
+    },
+    {
+      "id": "hirs195-escolha-de-nome-ficticio-por-combinacao-original",
+      "kind": "indicador",
+      "label": "Escolha de nome fictício para figuras de rostos originais",
+      "definition": "Escolhas entre associações fictícias previamente exibidas e recombinações inéditas de rosto e nome em materiais próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ],
+      "operationalization": "Usar figuras estilizadas originais sem pessoas reais e nomes inventados. Registrar exposições por par, escolha, omissão e associação anterior ou recombinada."
+    },
+    {
+      "id": "hirs195-palavras-originais-lembradas-e-intrusas-por-exposicao",
+      "kind": "indicador",
+      "label": "Palavras de lista própria lembradas por exposição",
+      "definition": "Registro de elementos lembrados, repetições e palavras ausentes na lista original, por número de exposições informadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ],
+      "operationalization": "Usar lista própria curta de palavras cotidianas sem dados identificáveis. Guardar ordem de exposições e contagens por categoria antes de qualquer devolutiva."
+    },
+    {
+      "id": "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras",
+      "kind": "indicador",
+      "label": "Trocas de ordem separadas de seleção de figuras",
+      "definition": "Figuras originalmente mostradas mas realocadas em ordem distinta, separadas de figuras omitidas ou exteriores à série.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ],
+      "operationalization": "Usar sequência esquemática original. Registrar resposta ordenada, ordem prevista e disponibilidade das opções antes de classificar as diferenças."
+    },
+    {
+      "id": "hirs195-revisao-de-frase-com-sujeito-e-outro-nome-cruzados",
+      "kind": "indicador",
+      "label": "Revisão de concordância em frases próprias com dois nomes",
+      "definition": "Escolhas de revisar o verbo, manter a frase ou deixar a revisão em aberto conforme número do sujeito e de outro nome no enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ],
+      "operationalization": "Escrever frases originais e distribuir concordância prevista, número do sujeito e número de outro nome. Anotar opções, acertos definidos pelo desenho e lacunas por condição."
+    },
+    {
+      "id": "hirs195-escolha-de-informacao-posterior-ao-recuperar-material-inicial",
+      "kind": "indicador",
+      "label": "Escolha de material posterior ao consultar uma sequência inicial",
+      "definition": "Escolha de elemento visto apenas depois do material inicial, separada da escolha da alternativa nova e da omissão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Usar dois conjuntos próprios com exposições equivalentes e consulta sobre o primeiro. Anotar presença do concorrente posterior e posição de cada elemento."
+    },
+    {
+      "id": "hirs195-confianca-quando-o-acesso-do-personagem-e-alterado",
+      "kind": "indicador",
+      "label": "Confiança declarada após mudança do acesso de personagem",
+      "definition": "Confiança facultativa e resposta a cenas próprias em que uma personagem tem ou perde acesso a uma informação pertinente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Conservar a resposta e a confiança por condição, incluindo a opção informação insuficiente e omissão em campos separados."
+    },
+    {
+      "id": "hirs195-comportamento-descrito-e-intencao-atribuida-em-duas-equipes",
+      "kind": "indicador",
+      "label": "Conduta descrita e intenção atribuída a duas equipes fictícias",
+      "definition": "Contraste entre a ação enunciada e a interpretação de sua intenção em duas descrições com estrutura comparável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Usar equipes inventadas sem categorias demográficas. Separar a ação disponível, a interpretação declarada e a informação julgada insuficiente."
+    },
+    {
+      "id": "hirs195-resultado-conhecido-e-capacidade-atribuida-a-equipe",
+      "kind": "indicador",
+      "label": "Resultado mostrado e capacidade atribuída em cena de equipe",
+      "definition": "Separação entre o resultado informado sobre uma tarefa fictícia e a capacidade que a pessoa atribui à equipe.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Descrever condição da tarefa e resultado em campos distintos. Permitir a opção de dados insuficientes antes de pedir justificativa facultativa."
+    },
+    {
+      "id": "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
+      "kind": "indicador",
+      "label": "Competição percebida com recurso compartilhado em uma cena",
+      "definition": "Indicação declarada de competição, cooperação ou incerteza numa cena de disputa por um recurso fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ],
+      "operationalization": "Usar duas versões da mesma situação com condições claras de acesso ao recurso. Registrar plausibilidade, resposta comparada e informação faltante."
+    },
+    {
+      "id": "hirs195-apoio-disponivel-e-capacidade-atribuida-a-personagem",
+      "kind": "indicador",
+      "label": "Apoio disponível e capacidade atribuída a uma personagem",
+      "definition": "Separação entre ferramentas ou apoio presentes e competência atribuída para cumprir uma tarefa fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Manter a tarefa constante quando variar o apoio. Registrar capacidade atribuída, justificativa opcional e o que não foi possível julgar."
+    },
+    {
+      "id": "hirs195-iniciativa-oferecida-ou-requisitada-na-historia",
+      "kind": "indicador",
+      "label": "Iniciativa oferecida e iniciativa requisitada em uma história",
+      "definition": "Descrição da origem da ação de uma personagem e registro de quando uma iniciativa foi solicitada por terceiros ou apresentada espontaneamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ],
+      "operationalization": "Em duas cenas próprias, guardar a condição de convite, a ação conhecida e a interpretação facultativa de iniciativa."
+    },
+    {
+      "id": "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+      "kind": "indicador",
+      "label": "Caminho considerado e informação faltante em duas ocasiões",
+      "definition": "Opções nomeadas em duas ocasiões de reflexão sobre um plano e elementos que ainda precisariam ser conhecidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "marcia-identidade-1966"
+      ],
+      "operationalization": "Separar a primeira nota, o que foi consultado entre ocasiões e a atualização da lista ou lacuna. Usar escolhas leves sem identificação de terceiros."
+    },
+    {
+      "id": "hirs195-escolha-declarada-e-condicao-de-reconsiderar",
+      "kind": "indicador",
+      "label": "Escolha declarada e condição de futura reconsideração",
+      "definition": "Distinção entre curso de ação assumido e condições declaradas em que seria revisto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "marcia-identidade-1966"
+      ],
+      "operationalization": "Em plano cotidiano, guardar decisão, circunstância que a permitiria e possibilidade de mudar de ideia. Possibilitar manter todos os campos em aberto."
+    },
+    {
+      "id": "hirs195-mudanca-de-contexto-e-elemento-autodefinido-mantido",
+      "kind": "indicador",
+      "label": "Mudança de contexto e elemento de autodescrição mantido",
+      "definition": "Mudanças e continuidades declaradas na forma de se descrever em duas situações escolhidas pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Anotar autoexpressão e ocasião, preservando primeira e segunda descrição sem substituir a origem. Usar apenas informações voluntárias."
+    },
+    {
+      "id": "hirs195-relevancia-em-duas-situacoes-antes-de-conclusao",
+      "kind": "indicador",
+      "label": "Relevância declarada de uma autodescrição em duas situações",
+      "definition": "Importância descritiva atribuída ao mesmo elemento em diferentes problemas da vida cotidiana sob as condições conhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Em duas situações neutras livres, registrar para que o elemento pareceu relevante e em qual ocasião não houve informação suficiente."
+    },
+    {
+      "id": "hirs195-acao-documentada-e-lacuna-de-expressao-em-uma-ocasiao",
+      "kind": "indicador",
+      "label": "Ação documentada e oportunidade em aberto de expressar autodescrição",
+      "definition": "Ação que a pessoa associa a um elemento da identidade, contrastada com ocasião sem ação conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Registrar separadamente oportunidade, ação alegada e evidência que a pessoa aceita vincular, sem dados identificáveis."
+    },
+    {
+      "id": "hirs195-contentamento-e-ressalva-na-mesma-autoobservacao",
+      "kind": "indicador",
+      "label": "Contentamento e ressalva na mesma auto-observação",
+      "definition": "Comentário voluntário que expressa aspecto satisfatório e, quando presente, uma ressalva sobre a mesma autodescrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Registrar comentários em campos distintos e o contexto que lhes dá sentido. Permitir recusar qualquer campo."
     }
   ],
   "relations": [
@@ -121893,6 +122153,286 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-alvos-programados-e-apresentados-por-oportunidade",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-frequencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-acoes-sem-alvo-em-janelas-com-sessao-interrompida",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-monitoramento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-comparacao-de-ordem-igual-com-densidades-pareadas",
+        "version": 1
+      },
+      "to": {
+        "id": "vig-tempo-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mackworth-vigilancia-1948"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-escolha-de-nome-ficticio-por-combinacao-original",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-associacao-rosto-nome",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-palavras-originais-lembradas-e-intrusas-por-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-aprendizagem-lista-verbal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-trocas-de-ordem-separadas-de-selecao-de-figuras",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-memoria-sequencia-figuras",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-revisao-de-frase-com-sujeito-e-outro-nome-cruzados",
+        "version": 1
+      },
+      "to": {
+        "id": "wagers-efeito-de-atracao-ante-violacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wagers-lau-phillips-atracao-concordancia-2009"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-escolha-de-informacao-posterior-ao-recuperar-material-inicial",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0afab",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-confianca-quando-o-acesso-do-personagem-e-alterado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-comportamento-descrito-e-intencao-atribuida-em-duas-equipes",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-calor-atribuido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-resultado-conhecido-e-capacidade-atribuida-a-equipe",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-competencia-atribuida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-competicao-intergrupal-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-apoio-disponivel-e-capacidade-atribuida-a-personagem",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-iniciativa-oferecida-ou-requisitada-na-historia",
+        "version": 1
+      },
+      "to": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "abele-agencia-comunhao-facetas-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-escolha-declarada-e-condicao-de-reconsiderar",
+        "version": 1
+      },
+      "to": {
+        "id": "marcia-compromisso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "marcia-identidade-1966"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-mudanca-de-contexto-e-elemento-autodefinido-mantido",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-continuidade-identitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-relevancia-em-duas-situacoes-antes-de-conclusao",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-centralidade-de-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-acao-documentada-e-lacuna-de-expressao-em-uma-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-realizacao-de-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs195-contentamento-e-ressalva-na-mesma-autoobservacao",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-satisfacao-com-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
       ]
     }
   ],
