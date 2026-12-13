@@ -1,5 +1,5 @@
 {
-  "version": "1.61.0",
+  "version": "1.62.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -19913,6 +19913,276 @@
               "id": "qualificar",
               "prompt": "Qual parte mudou, foi incluída ou ficou ausente? Se alguma etapa não pôde ser conferida, registre como indeterminada.",
               "observable": "Diferença observada e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_acao_acrescentada_para_ajustar_conduta",
+      "title": "Descrever uma ação usada para ajustar outra",
+      "instruction": "Escolha uma tarefa cotidiana que já terminou. Pense se você realizou outra ação antes ou durante ela, por exemplo separar o material necessário. Um exemplo fictício também serve.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-moa-050268",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a ordem entre a ação pretendida, a ação adicional e a mudança percebida.",
+        "completion": "Guardar a ação-alvo, a ação adicional e o que aconteceu depois, se disponível.",
+        "limitation": "A sucessão de ações não estabelece eficácia da ação adicional. Mudanças do ambiente podem ocorrer no mesmo intervalo.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma ação usada para ajustar outra». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-acao-usada-para-alterar-outra-conduta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs146-acao-usada-para-alterar-outra-conduta, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação pretendia realizar? Foi uma situação lembrada ou imaginada?",
+              "observable": "Ação-alvo e origem"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que outra ação você de fato realizou para prepará-la ou modificá-la?",
+              "observable": "Ação adicional realizada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que mudança percebeu depois? Que condição também mudou nessa ocasião?",
+              "observable": "Mudança percebida e circunstância"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_ajuste_de_conduta_em_relacao_a_valor",
+      "title": "Situar uma mudança de ação em relação a um valor",
+      "instruction": "Escolha uma decisão pequena do cotidiano, como reorganizar uma tarefa, ou use uma cena fictícia. Pense em algo que considerava importante naquela ocasião.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-050268",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a prioridade declarada e uma mudança de ação associada por quem relata.",
+        "completion": "Guardar valor mencionado, mudança da etapa e natureza real ou hipotética.",
+        "limitation": "A relação com o valor é atribuída pela pessoa. O vínculo não pontua valores ou determina causa.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Situar uma mudança de ação em relação a um valor». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-valor-nomeado-e-etapa-de-conduta-alterada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_proposta_criterio, edição 1.0.0. Indicador hirs146-valor-nomeado-e-etapa-de-conduta-alterada, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que era importante para você nessa situação, em suas palavras?",
+              "observable": "Prioridade ou valor declarado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte da ação pretendida mudou? O que foi realizado?",
+              "observable": "Mudança declarada e execução"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como essa mudança se relaciona com o que era importante? O que ficou hipotético?",
+              "observable": "Relação atribuída e limite do relato"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "registrar_consequencia_se_meta_for_alcancada",
+      "title": "Registrar o que você esperava ao alcançar uma meta",
+      "instruction": "Escolha uma meta breve, como concluir uma etapa de estudo. Considere a consequência que você espera caso alcance a meta. Prefira um exemplo de baixo risco.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-050217",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a consequência esperada da confiança em alcançar a meta e do que efetivamente ocorreu.",
+        "completion": "Guardar a meta, a consequência esperada e o momento ou origem da informação.",
+        "limitation": "Expectativa sobre consequência e confiança no alcance são informações distintas. Nenhuma delas confirma o desfecho real.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar o que você esperava ao alcançar uma meta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-consequencia-condicional-a-meta-alcancada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de previsao_registrada, edição 1.0.0. Indicador hirs146-consequencia-condicional-a-meta-alcancada, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a meta? Que condição indicaria que ela foi alcançada?",
+              "observable": "Meta e condição final"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se a alcançasse, o que esperava que acontecesse em seguida?",
+              "observable": "Consequência esperada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Era uma expectativa anotada antes, lembrada depois ou uma hipótese de hoje? Há algum resultado já conhecido?",
+              "observable": "Origem temporal e resultado disponível"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_emocao_prevista_de_reacao_relatada",
+      "title": "Distinguir uma emoção prevista de uma reação relatada",
+      "instruction": "Escolha uma ocasião comum de expectativa, como terminar uma atividade breve. Pode usar um cenário fictício. Você pode omitir detalhes do acontecimento.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-050217",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar separadamente o que a pessoa esperava sentir e a reação que relata, quando já conhece o desfecho.",
+        "completion": "Guardar acontecimento previsto, expectativa e fonte temporal, com reação posterior facultativa.",
+        "limitation": "Lembrança posterior e reação relatada têm origens diferentes. A comparação não estima intensidade emocional objetiva.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma emoção prevista de uma reação relatada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-emocao-prevista-em-condicao-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_previsao_de_evento, edição 1.0.0. Indicador hirs146-emocao-prevista-em-condicao-declarada, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que acontecimento você esperava? Pode indicar que o exemplo é fictício.",
+              "observable": "Acontecimento e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Se acontecesse, como imaginava que se sentiria? Quando formulou essa previsão?",
+              "observable": "Emoção antecipada e tempo da previsão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve desfecho? Se houve, qual reação você descreve agora? Pode omitir essa parte.",
+              "observable": "Reação referida ou pendência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "formular_condicao_final_antes_de_uma_tentativa",
+      "title": "Formular uma condição final antes da primeira tentativa",
+      "instruction": "Escolha uma atividade segura ainda não iniciada, como ordenar materiais ou preparar uma leitura. Escreva o que consideraria concluído antes de começar.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-formacao-e-busca-de-metas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a condição desejada e o critério formulado antes de uma tentativa.",
+        "completion": "Guardar situação inicial, condição desejada e critério antes da ação.",
+        "limitation": "O enunciado pode mudar com a tarefa. A meta formulada não demonstra necessidade, capacidade ou resultado.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Formular uma condição final antes da primeira tentativa». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-meta-formulada-e-criterio-antes-do-passo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs146-meta-formulada-e-criterio-antes-do-passo, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a situação antes de começar?",
+              "observable": "Situação inicial declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição final decidiu buscar?",
+              "observable": "Condição desejada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que sinal permitiria dizer que terminou? Já começou ou ainda está planejando?",
+              "observable": "Critério e momento da tentativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_papel_assumido_de_expectativa_atribuida",
+      "title": "Distinguir papel assumido de expectativa atribuída",
+      "instruction": "Lembre uma interação breve e sem risco, como repartir tarefas simples, ou imagine uma cena. Descreva funções gerais sem mencionar nomes ou transcrever falas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-moa-006081",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o papel desempenhado e o modo pelo qual a expectativa apareceu naquela ocasião.",
+        "completion": "Guardar contexto, papel exercido e origem da expectativa.",
+        "limitation": "Papéis mudam entre situações. A expectativa atribuída não prova que outra pessoa a compartilha.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir papel assumido de expectativa atribuída». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs146-papel-exercido-e-expectativa-expressa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs146-papel-exercido-e-expectativa-expressa, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era o tipo de situação e que papel você assumiu?",
+              "observable": "Contexto e papel assumido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que esperavam que você fizesse? Isso foi dito, negociado ou interpretado por você?",
+              "observable": "Expectativa e sua origem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A expectativa mudou durante a ocasião? Que parte não é possível afirmar?",
+              "observable": "Mudança relatada e dúvida preservada"
             }
           ]
         }

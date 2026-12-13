@@ -709,3 +709,19 @@ ordem, elementos observados e procedência por meio das respostas
 autorizadas. O relato reflexivo continua associado ao seu indicador.
 Uma comparação entre as duas formas de investigação exige avaliar
 a origem, o contexto e a comparabilidade dos registros. [Folha de curadoria](../catalog/sources/hio-artefatos-e-observacao-complementar.tsv)
+
+### Atlas 0.146.0. Autorregulação, metas e papéis no BCIO
+
+Seis agrupamentos e 16 características candidatas separam capacidade,
+processo observado, crença sobre consequências e contexto de interação.
+Os identificadores oficiais e as filiações do arquivo original acompanham
+o recorte em português. Papéis sociais permanecem contextos. Capacidades
+disposicionais e motivação automática permanecem conceitos teóricos no
+catálogo nesta etapa. [Arquivo versionado](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/MechanismOfAction/bcio_moa.owl) · [Folha de curadoria](../catalog/sources/hio-autorregulacao-metas-e-papeis-bcio.tsv)
+
+Onze observáveis e seis roteiros tratam, entre outros casos, de
+mudança realizada, ajuste por valor declarado, expectativa condicional
+a uma meta, emoção prevista e papel assumido. A previsão e o desfecho
+recebem procedências temporais próprias. Motivos declarados não
+confirmam um mecanismo causal. As atividades sobre interação solicitam
+papéis gerais ou cenários fictícios e preservam a privacidade de terceiros.

@@ -451,6 +451,25 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual((activities[old_key]["method"], activities[new_key]["method"]), ("reflexao", "observacao"))
             self.assertNotEqual(activities[old_key]["protocol"]["consent"], activities[new_key]["protocol"]["consent"])
 
+    def test_bcio_distinguishes_capability_occurrence_and_attributed_consequence(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"
+        batch = review.load(catalog / "ontology-bcio-regulation-goals-and-roles-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        curated = classes.overrides(sheet)
+        _, parents, observations = current_graph(release)
+        for code in ("006006", "006007", "006008", "006134"):
+            self.assertFalse(observations.get(f"bcio-moa-{code}"))
+        self.assertEqual(parents["bcio-moa-006104"], {"bcio-moa-006103"})
+        self.assertEqual(parents["bcio-moa-006021"], {"bcio-moa-050217"})
+        self.assertEqual(curated["bcio-moa-006140"], (1, "crenca"))
+        self.assertEqual(curated["bcio-moa-006082"], (1, "contexto"))
+        self.assertNotEqual(observations["bcio-moa-006114"], observations["bcio-moa-006096"])
+        self.assertEqual(sum(edge["predicate"] == "operacionaliza" for edge in batch["relations"]), 11)
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1601,6 +1620,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-apoio-e-contexto-narrativo.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-cognitive-atlas-memoria-linguagem-e-aprendizagem.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-artefatos-e-observacao-complementar.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1,6 +1,6 @@
 {
-  "version": "1.51.0",
-  "ontology_release": "0.145.0",
+  "version": "1.52.0",
+  "ontology_release": "0.146.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7231,6 +7231,72 @@
       "context": "Texto neutro ou de demonstração sem dados de terceiros, com o esboço conservado localmente pelo participante.",
       "window": "Entre a versão do esboço e a versão posterior identificada.",
       "limitation": "Comparar artefatos não revela a intenção original ou a razão da mudança. Os registros permanecem ao lado da autorreflexão, com procedência própria."
+    },
+    "hirs146-acao-usada-para-alterar-outra-conduta": {
+      "method": "Descrição ordenada de ações realizadas.",
+      "context": "Situação cotidiana já encerrada ou exemplo fictício rotulado.",
+      "window": "Uma ação-alvo desde a decisão de intervir até a sequência relatada.",
+      "limitation": "A sucessão de ações não estabelece eficácia da ação adicional. Mudanças do ambiente podem ocorrer no mesmo intervalo."
+    },
+    "hirs146-obrigacao-atribuida-e-ajuste-de-conduta": {
+      "method": "Relato facultativo de uma razão situada.",
+      "context": "Contratempo cotidiano leve ou situação fictícia sem mencionar terceiros.",
+      "window": "Momento do ajuste e do motivo declarado, com origem da informação.",
+      "limitation": "A razão relatada pode divergir da condição vivida. O resultado não identifica ansiedade, culpa clínica ou motivação latente."
+    },
+    "hirs146-retorno-proprio-admin-e-condicao": {
+      "method": "Observação descritiva de uma sequência registrada.",
+      "context": "Atividade cotidiana de baixo risco já encerrada com retorno voluntário.",
+      "window": "Da escolha do critério à ação e ao retorno declarado.",
+      "limitation": "Retorno escolhido e administrado permanecem eventos distintos. A observação não estima efeito de reforço."
+    },
+    "hirs146-valor-nomeado-e-etapa-de-conduta-alterada": {
+      "method": "Autorreflexão sobre uma mudança realizada ou hipótese declarada.",
+      "context": "Escolha breve de baixo risco ou exemplo inventado.",
+      "window": "Uma etapa antes e depois da mudança descrita.",
+      "limitation": "A relação com o valor é atribuída pela pessoa. O vínculo não pontua valores ou determina causa."
+    },
+    "hirs146-consequencia-condicional-a-meta-alcancada": {
+      "method": "Registro narrativo de uma previsão condicional.",
+      "context": "Meta cotidiana delimitada com resultado descrito pela pessoa.",
+      "window": "Antes de conhecer a condição ou em relato retrospectivo marcado.",
+      "limitation": "Expectativa sobre consequência e confiança no alcance são informações distintas. Nenhuma delas confirma o desfecho real."
+    },
+    "hirs146-emocao-prevista-em-condicao-declarada": {
+      "method": "Registro prospectivo voluntário ou reconstrução retrospectiva identificada.",
+      "context": "Acontecimento cotidiano leve, sem indução de sofrimento.",
+      "window": "Antes do acontecimento e depois dele apenas quando houver retorno disponível.",
+      "limitation": "Lembrança posterior e reação relatada têm origens diferentes. A comparação não estima intensidade emocional objetiva."
+    },
+    "hirs146-necessidade-declarada-e-satisfacao-situada": {
+      "method": "Autorrelato situado facultativo.",
+      "context": "Atividade comum escolhida sem mencionar necessidades íntimas nem informações sobre terceiros.",
+      "window": "Uma situação e o momento atribuído à avaliação.",
+      "limitation": "A palavra necessidade admite sentidos distintos na vida cotidiana. O registro não pontua a satisfação de uma dimensão psicométrica."
+    },
+    "hirs146-meta-formulada-e-criterio-antes-do-passo": {
+      "method": "Registro breve de formação de objetivo com procedência temporal.",
+      "context": "Meta simples de baixo risco, como organizar uma etapa de estudo.",
+      "window": "Antes da execução de um passo ou reconstrução registrada como lembrança.",
+      "limitation": "O enunciado pode mudar com a tarefa. A meta formulada não demonstra necessidade, capacidade ou resultado."
+    },
+    "hirs146-tentativa-executada-e-situacao-da-meta": {
+      "method": "Observação de atividade própria com nota local ou relato marcado.",
+      "context": "Ação segura já realizada ou planejada com confirmação posterior facultativa.",
+      "window": "Uma tentativa e seu desfecho disponível.",
+      "limitation": "Execução de uma etapa e alcance de meta são registros distintos. O relato não estima persistência como traço."
+    },
+    "hirs146-papel-exercido-e-expectativa-expressa": {
+      "method": "Observação de interação escolhida ou vinheta original.",
+      "context": "Encontro cotidiano sem guardar nome, endereço ou fala literal de outra pessoa.",
+      "window": "Uma ocasião de interação com começo e fim identificados de forma aproximada.",
+      "limitation": "Papéis mudam entre situações. A expectativa atribuída não prova que outra pessoa a compartilha."
+    },
+    "hirs146-responsabilidade-de-cuidado-na-ocasiao": {
+      "method": "Descrição facultativa do próprio papel em situação real ou fictícia.",
+      "context": "Contexto de cuidado em termos gerais, sem identificação ou condição clínica de terceiros.",
+      "window": "Uma atividade ou período declarado de responsabilidade.",
+      "limitation": "O relato não caracteriza saúde, dependência ou qualidade do cuidado prestado."
     }
   }
 }

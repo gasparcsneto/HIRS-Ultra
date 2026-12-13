@@ -11940,6 +11940,240 @@
           "observable": "Diferença observada e lacuna"
         }
       ]
+    },
+    {
+      "id": "descrever_acao_acrescentada_para_ajustar_conduta",
+      "title": "Descrever uma ação usada para ajustar outra",
+      "instruction": "Escolha uma tarefa cotidiana que já terminou. Pense se você realizou outra ação antes ou durante ela, por exemplo separar o material necessário. Um exemplo fictício também serve.",
+      "purpose": "Registrar a ordem entre a ação pretendida, a ação adicional e a mudança percebida.",
+      "completion": "Guardar a ação-alvo, a ação adicional e o que aconteceu depois, se disponível.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-050268",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "A sucessão de ações não estabelece eficácia da ação adicional. Mudanças do ambiente podem ocorrer no mesmo intervalo.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-acao-usada-para-alterar-outra-conduta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006104",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever uma ação usada para ajustar outra». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação pretendia realizar? Foi uma situação lembrada ou imaginada?",
+          "observable": "Ação-alvo e origem"
+        },
+        {
+          "prompt": "Que outra ação você de fato realizou para prepará-la ou modificá-la?",
+          "observable": "Ação adicional realizada"
+        },
+        {
+          "prompt": "Que mudança percebeu depois? Que condição também mudou nessa ocasião?",
+          "observable": "Mudança percebida e circunstância"
+        }
+      ]
+    },
+    {
+      "id": "situar_ajuste_de_conduta_em_relacao_a_valor",
+      "title": "Situar uma mudança de ação em relação a um valor",
+      "instruction": "Escolha uma decisão pequena do cotidiano, como reorganizar uma tarefa, ou use uma cena fictícia. Pense em algo que considerava importante naquela ocasião.",
+      "purpose": "Descrever a prioridade declarada e uma mudança de ação associada por quem relata.",
+      "completion": "Guardar valor mencionado, mudança da etapa e natureza real ou hipotética.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-050268",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "A relação com o valor é atribuída pela pessoa. O vínculo não pontua valores ou determina causa.",
+      "template": {
+        "id": "registro_proposta_criterio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-valor-nomeado-e-etapa-de-conduta-alterada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006107",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Situar uma mudança de ação em relação a um valor». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que era importante para você nessa situação, em suas palavras?",
+          "observable": "Prioridade ou valor declarado"
+        },
+        {
+          "prompt": "Que parte da ação pretendida mudou? O que foi realizado?",
+          "observable": "Mudança declarada e execução"
+        },
+        {
+          "prompt": "Como essa mudança se relaciona com o que era importante? O que ficou hipotético?",
+          "observable": "Relação atribuída e limite do relato"
+        }
+      ]
+    },
+    {
+      "id": "registrar_consequencia_se_meta_for_alcancada",
+      "title": "Registrar o que você esperava ao alcançar uma meta",
+      "instruction": "Escolha uma meta breve, como concluir uma etapa de estudo. Considere a consequência que você espera caso alcance a meta. Prefira um exemplo de baixo risco.",
+      "purpose": "Separar a consequência esperada da confiança em alcançar a meta e do que efetivamente ocorreu.",
+      "completion": "Guardar a meta, a consequência esperada e o momento ou origem da informação.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-050217",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Expectativa sobre consequência e confiança no alcance são informações distintas. Nenhuma delas confirma o desfecho real.",
+      "template": {
+        "id": "previsao_registrada",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-consequencia-condicional-a-meta-alcancada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006021",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar o que você esperava ao alcançar uma meta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a meta? Que condição indicaria que ela foi alcançada?",
+          "observable": "Meta e condição final"
+        },
+        {
+          "prompt": "Se a alcançasse, o que esperava que acontecesse em seguida?",
+          "observable": "Consequência esperada"
+        },
+        {
+          "prompt": "Era uma expectativa anotada antes, lembrada depois ou uma hipótese de hoje? Há algum resultado já conhecido?",
+          "observable": "Origem temporal e resultado disponível"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_emocao_prevista_de_reacao_relatada",
+      "title": "Distinguir uma emoção prevista de uma reação relatada",
+      "instruction": "Escolha uma ocasião comum de expectativa, como terminar uma atividade breve. Pode usar um cenário fictício. Você pode omitir detalhes do acontecimento.",
+      "purpose": "Registrar separadamente o que a pessoa esperava sentir e a reação que relata, quando já conhece o desfecho.",
+      "completion": "Guardar acontecimento previsto, expectativa e fonte temporal, com reação posterior facultativa.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-050217",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Lembrança posterior e reação relatada têm origens diferentes. A comparação não estima intensidade emocional objetiva.",
+      "template": {
+        "id": "registrar_previsao_de_evento",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-emocao-prevista-em-condicao-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006140",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir uma emoção prevista de uma reação relatada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que acontecimento você esperava? Pode indicar que o exemplo é fictício.",
+          "observable": "Acontecimento e procedência"
+        },
+        {
+          "prompt": "Se acontecesse, como imaginava que se sentiria? Quando formulou essa previsão?",
+          "observable": "Emoção antecipada e tempo da previsão"
+        },
+        {
+          "prompt": "Houve desfecho? Se houve, qual reação você descreve agora? Pode omitir essa parte.",
+          "observable": "Reação referida ou pendência"
+        }
+      ]
+    },
+    {
+      "id": "formular_condicao_final_antes_de_uma_tentativa",
+      "title": "Formular uma condição final antes da primeira tentativa",
+      "instruction": "Escolha uma atividade segura ainda não iniciada, como ordenar materiais ou preparar uma leitura. Escreva o que consideraria concluído antes de começar.",
+      "purpose": "Descrever a condição desejada e o critério formulado antes de uma tentativa.",
+      "completion": "Guardar situação inicial, condição desejada e critério antes da ação.",
+      "edition": "1.0.0",
+      "scope": "bcio-formacao-e-busca-de-metas",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "O enunciado pode mudar com a tarefa. A meta formulada não demonstra necessidade, capacidade ou resultado.",
+      "template": {
+        "id": "entrevista_meta",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-meta-formulada-e-criterio-antes-do-passo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006114",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Formular uma condição final antes da primeira tentativa». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era a situação antes de começar?",
+          "observable": "Situação inicial declarada"
+        },
+        {
+          "prompt": "Que condição final decidiu buscar?",
+          "observable": "Condição desejada"
+        },
+        {
+          "prompt": "Que sinal permitiria dizer que terminou? Já começou ou ainda está planejando?",
+          "observable": "Critério e momento da tentativa"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_papel_assumido_de_expectativa_atribuida",
+      "title": "Distinguir papel assumido de expectativa atribuída",
+      "instruction": "Lembre uma interação breve e sem risco, como repartir tarefas simples, ou imagine uma cena. Descreva funções gerais sem mencionar nomes ou transcrever falas.",
+      "purpose": "Registrar o papel desempenhado e o modo pelo qual a expectativa apareceu naquela ocasião.",
+      "completion": "Guardar contexto, papel exercido e origem da expectativa.",
+      "edition": "1.0.0",
+      "scope": "bcio-moa-006081",
+      "method": "observacao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Papéis mudam entre situações. A expectativa atribuída não prova que outra pessoa a compartilha.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs146-papel-exercido-e-expectativa-expressa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006082",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir papel assumido de expectativa atribuída». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era o tipo de situação e que papel você assumiu?",
+          "observable": "Contexto e papel assumido"
+        },
+        {
+          "prompt": "O que esperavam que você fizesse? Isso foi dito, negociado ou interpretado por você?",
+          "observable": "Expectativa e sua origem"
+        },
+        {
+          "prompt": "A expectativa mudou durante a ocasião? Que parte não é possível afirmar?",
+          "observable": "Mudança relatada e dúvida preservada"
+        }
+      ]
     }
   ]
 }
