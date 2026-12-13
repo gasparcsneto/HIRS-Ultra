@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.174.0",
+  "ontology_release": "0.175.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4094,6 +4094,31 @@
     "hirs174-produtor-e-canal-de-distribuicao-identificados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs174-recusa-e-reversao-disponiveis-em-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs174-registro-de-recomendacoes-em-dois-perfis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-acao-cogitada-e-acao-realizada-em-campos-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-agrado-atribuido-ao-objeto-e-propriedade-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-apoio-oferecido-diante-de-uma-dificuldade-expressa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-condicao-social-e-avaliacao-desfavoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-condicao-social-e-avaliacao-favoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-consequencia-esperada-da-acao-para-bem-estar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-consequencia-prevista-e-condicao-de-evitabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-decisao-propria-e-consequencia-reconhecida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-efeito-previsto-sobre-saldo-ficticio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-estrategia-de-foco-entre-demandas-separadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-exposicao-atribuida-diante-de-uma-ameaca-cenica": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-expressao-planejada-proposito-e-coerencia-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-ideal-declarado-e-aspecto-compativel-do-evento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-identidade-e-ordem-de-grafemas-em-recomposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-mudanca-pretendida-da-resposta-afetiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-odor-percebido-e-fonte-apenas-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-origem-declarada-da-meta-como-proposta-propria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-origem-social-da-regra-e-expressao-da-pratica": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-perspectiva-alheia-e-endosso-separados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-plausibilidade-de-alterar-recursos-ficticios": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-plausibilidade-de-beneficio-sob-condicao-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-primeira-avaliacao-e-reavaliacao-do-evento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-principio-relacional-e-opcao-de-trato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-recurso-objeto-da-meta-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

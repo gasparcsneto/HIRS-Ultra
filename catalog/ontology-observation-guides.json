@@ -1,6 +1,6 @@
 {
-  "version": "1.80.0",
-  "ontology_release": "0.174.0",
+  "version": "1.81.0",
+  "ontology_release": "0.175.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8977,6 +8977,156 @@
       "context": "Catálogo fictício de aprendizagem, sem cadastro ou serviço externo. Referente curricular DigComp 3.0, Anexo 2, LO5.4.14.",
       "window": "Na escolha preliminar, antes de iniciar uma atividade.",
       "limitation": "Disponibilidade declarada, adequação e aprendizagem efetiva precisam de observações separadas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-estrategia-de-foco-entre-demandas-separadas": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Planejamento ou descrição de tarefa de baixo impacto, sem referência a diagnóstico.",
+      "window": "Em relação ao ponto da tarefa em que surge a demanda concorrente.",
+      "limitation": "Alteração descrita, capacidade de regulação e sucesso observado são inferências diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-mudanca-pretendida-da-resposta-afetiva": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Reflexão voluntária sobre situação leve, sem elicitação dirigida de emoção.",
+      "window": "Na descrição da mesma ocasião, distinguindo intenção e resultado.",
+      "limitation": "Uma tentativa relatada não mede capacidade de regulação nem informa o que teria ocorrido sem ela. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-plausibilidade-de-beneficio-sob-condicao-declarada": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Planejamento fictício sem avaliação, orientação ou intervenção clínica.",
+      "window": "Antes de saber o resultado da situação.",
+      "limitation": "Plausibilidade atribuída difere do conteúdo da consequência e da probabilidade empiricamente estimada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-exposicao-atribuida-diante-de-uma-ameaca-cenica": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário neutro e não clínico, sem medos pessoais ou ameaças reais.",
+      "window": "Depois da apresentação do cenário e antes de conhecer o resultado.",
+      "limitation": "Suscetibilidade atribuída em cenário difere de risco real e de disposição individual a sentir ameaça. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-consequencia-esperada-da-acao-para-bem-estar": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Sem prescrever tratamento, rotina ou frequência de atividade.",
+      "window": "Antes que se saiba o resultado da ação no cenário.",
+      "limitation": "O conteúdo da previsão e sua plausibilidade são registros diferentes. Uma expectativa não é evidência de efeito. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-plausibilidade-de-alterar-recursos-ficticios": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário de recursos virtuais sem uso de dinheiro, crédito ou informações financeiras.",
+      "window": "Antes do desfecho fictício.",
+      "limitation": "Plausibilidade declarada não fornece estimativa de risco financeiro nem substitui a verificação da regra. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-efeito-previsto-sobre-saldo-ficticio": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário matemático de baixo impacto sem moeda real.",
+      "window": "Antes da execução fictícia.",
+      "limitation": "Previsão de conteúdo difere de probabilidade normativa, valor subjetivo e resultado recebido. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-recurso-objeto-da-meta-declarada": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário neutro sem coletar renda, patrimônio ou outras informações sensíveis.",
+      "window": "No momento de formular a meta hipotética.",
+      "limitation": "Escolher um recurso como objeto não demonstra ganho, engajamento ou execução. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-condicao-social-e-avaliacao-desfavoravel": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário fictício sem gravar nem identificar terceiros.",
+      "window": "Na descrição de uma interação delimitada.",
+      "limitation": "A valência atribuída depende da situação. Não caracteriza o grupo, suas intenções ou uma reação estável. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-origem-social-da-regra-e-expressao-da-pratica": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cena neutra e fictícia sem coletar crenças pessoais ou dados de grupos reais.",
+      "window": "Na comparação entre a regra anunciada e a prática descrita.",
+      "limitation": "Origem informada, adesão e aprovação pessoal exigem registros distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-condicao-social-e-avaliacao-favoravel": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário fictício sem informação sobre pessoas, locais ou organizações reais.",
+      "window": "Durante ou logo após o relato do exemplo.",
+      "limitation": "Avaliação favorável de uma condição não estabelece qualidade geral do ambiente nem relação causal. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-origem-declarada-da-meta-como-proposta-propria": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário com possibilidade de origem mista ou indeterminada.",
+      "window": "No registro inicial da formação da meta, antes da execução.",
+      "limitation": "Origem autoatribuída e autonomia efetivamente experimentada não são equivalentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-primeira-avaliacao-e-reavaliacao-do-evento": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Evento trivial com apresentação explícita de dois momentos.",
+      "window": "Na primeira descrição e depois da atualização da informação.",
+      "limitation": "A sequência descrita permite estudar a revisão situada, sem identificar um mecanismo afetivo ou sua causa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-acao-cogitada-e-acao-realizada-em-campos-distintos": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Atividade voluntária e leve, sem induzir reação emocional.",
+      "window": "Na descrição da ocasião, com indicação de antes ou depois.",
+      "limitation": "Ação cogitada e comportamento realizado têm estatutos diferentes. Um relato isolado não identifica prontidão latente. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-agrado-atribuido-ao-objeto-e-propriedade-situada": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Exemplo fictício sem estímulo potencialmente aversivo.",
+      "window": "Durante a leitura de cada descrição no mesmo contexto.",
+      "limitation": "Avaliação do objeto, emoção geral e preferência estável são informações diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-consequencia-prevista-e-condicao-de-evitabilidade": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Situação cotidiana e reversível, sem perigo ou intervenção real.",
+      "window": "Antes da ocorrência do desfecho fictício.",
+      "limitation": "Evitabilidade percebida não estabelece controle efetivo, responsabilidade ou probabilidade causal. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-ideal-declarado-e-aspecto-compativel-do-evento": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Exemplo inventado sem perguntas sobre crenças íntimas ou convicções reais.",
+      "window": "Depois da descrição do evento, distinguindo princípios anteriores da interpretação posterior.",
+      "limitation": "Tipo de ideal, avaliação do caso e julgamento da pessoa têm referentes separados. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-expressao-planejada-proposito-e-coerencia-declarada": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Exemplo fictício de baixa exposição, sem reproduzir perguntas de escalas de criatividade emocional.",
+      "window": "Da formulação da expressão à revisão voluntária.",
+      "limitation": "Coerência atribuída e efeito comunicativo real exigem evidências diferentes. Um exemplo não mede criatividade emocional. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-decisao-propria-e-consequencia-reconhecida": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário neutro inventado e sem itens do instrumento TCI-R.",
+      "window": "Na descrição após a decisão.",
+      "limitation": "Participação declarada não estabelece responsabilidade factual, moral ou um traço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário original sem dados de hábitos reais e sem escala do instrumento.",
+      "window": "Em duas janelas explicitamente delimitadas no material.",
+      "limitation": "Coerência relatada em duas ocasiões não demonstra automatismo, estabilidade ou autodireção. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-perspectiva-alheia-e-endosso-separados": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Personagens inventados, sem informação pessoal ou itens do TCI-R.",
+      "window": "Após a leitura da cena delimitada.",
+      "limitation": "Parafrasear a perspectiva declarada, inferir intenção e endossar a proposta são operações diferentes. A resposta não estima empatia. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-apoio-oferecido-diante-de-uma-dificuldade-expressa": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cena fictícia sem eliciar sofrimento e sem itens do instrumento.",
+      "window": "Na escolha de uma resposta e antes de receber retorno hipotético.",
+      "limitation": "A existência de uma oferta e a utilidade para quem a recebe são informações distintas. A situação não estima compaixão como disposição. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-principio-relacional-e-opcao-de-trato": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cenário original, sem reprodução de itens, valores em escala ou julgamento moral pessoal.",
+      "window": "Na interpretação da decisão hipotética.",
+      "limitation": "Princípio declarado, opção e ação efetiva são dados de estatuto distinto. Não permite classificar moralidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-identidade-e-ordem-de-grafemas-em-recomposicao": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Material original e sem escore, com resposta visual ou digitada e nenhuma comparação de desempenho.",
+      "window": "Na apresentação imediata e na tentativa de recomposição.",
+      "limitation": "O resultado também depende de percepção, atenção e estratégia. A ocorrência não identifica um armazenamento grafêmico. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs175-odor-percebido-e-fonte-apenas-atribuida": {
+      "method": "Registro situado voluntário da situação, da atribuição ou da ação relatada, com opção de indeterminação.",
+      "context": "Cotidiano escolhido, sem exposição a substâncias ou instruções de indução.",
+      "window": "No mesmo período do relato ou com indicação de recordação posterior.",
+      "limitation": "Odor relatado, fonte verificada e sensibilidade olfativa são informações diferentes. A ausência de relato não mede percepção. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

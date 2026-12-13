@@ -2892,6 +2892,17 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-09", "macro-38"}, {"bcto-hbcp-2026-11-10"},
         )
 
+    def test_context_judgment_and_expression_observations_preserve_source_and_scope(self):
+        self.assert_new_direct_observations(
+            "ontology-context-judgment-expression-batch.json",
+            "hio-observaveis-de-contexto-juizo-e-expressao.tsv", 25,
+            {"macro-03", "macro-04", "macro-09", "macro-12", "macro-16", "macro-19",
+             "macro-22", "macro-23", "macro-24", "macro-27", "macro-33"},
+            {"averill-criatividade-emocional-1999", "bcio-moa-hbcp-2026-11-10",
+             "cogatlas-concepts-2026-12-13", "gutierrez-zotes-tci-r-2015",
+             "obo-mf-2025-07-08", "obo-mfoem-2025-07-31"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

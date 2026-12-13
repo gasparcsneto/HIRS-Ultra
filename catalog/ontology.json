@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.174.0",
+  "release": "0.175.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -50423,6 +50423,331 @@
         "jrc-digcomp30-2025"
       ],
       "operationalization": "Comparar duas fichas originais de estudo sobre formatos de tabela. Indicar qual etapa cada ficha aborda e os recursos, tempo ou pré-requisitos informados."
+    },
+    {
+      "id": "hirs175-estrategia-de-foco-entre-demandas-separadas",
+      "kind": "indicador",
+      "label": "Estratégia de foco declarada com demandas concorrentes",
+      "definition": "Registro da alteração de foco ou estratégia que a pessoa relata ter tentado diante de duas demandas na mesma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cenário fictício de conferir fichas enquanto a ordem de leitura muda, anotar a estratégia anterior, a que foi escolhida e o que não se conseguiu verificar."
+    },
+    {
+      "id": "hirs175-mudanca-pretendida-da-resposta-afetiva",
+      "kind": "indicador",
+      "label": "Mudança pretendida na resposta afetiva",
+      "definition": "Registro de uma tentativa voluntariamente relatada de alterar expressão, intensidade ou duração de uma resposta emocional escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever exemplo neutro ou fictício e explicitar qual aspecto da resposta se pretendia ajustar, o meio proposto e o que ficou indeterminado."
+    },
+    {
+      "id": "hirs175-plausibilidade-de-beneficio-sob-condicao-declarada",
+      "kind": "indicador",
+      "label": "Plausibilidade atribuída a um benefício de bem-estar sob condição",
+      "definition": "Registro de plausibilidade declarada de um efeito de bem-estar antecipado, com condição explicitada e opção de indeterminação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em situação fictícia de organizar um espaço de descanso, distinguir a consequência esperada, a condição necessária e quão plausível ela parece sem usar uma escala de saúde."
+    },
+    {
+      "id": "hirs175-exposicao-atribuida-diante-de-uma-ameaca-cenica",
+      "kind": "indicador",
+      "label": "Exposição atribuída a uma situação desfavorável fictícia",
+      "definition": "Registro da condição que a pessoa aponta como tornando uma personagem mais ou menos suscetível a um problema leve descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cenário inventado de duas pessoas que podem chegar com a ficha molhada, uma com pasta protetora e outra com ficha descoberta, indique a pessoa que parece mais suscetível e a condição que fundamenta a atribuição."
+    },
+    {
+      "id": "hirs175-consequencia-esperada-da-acao-para-bem-estar",
+      "kind": "indicador",
+      "label": "Consequência de bem-estar prevista em uma ação fictícia",
+      "definition": "Registro do conteúdo de um efeito percebido como possível, com direção favorável, desfavorável ou incerta e sem probabilidade atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cena neutra de decidir entre duas atividades de lazer imaginadas, descrever o tipo de consequência que a personagem admite quanto ao bem-estar."
+    },
+    {
+      "id": "hirs175-plausibilidade-de-alterar-recursos-ficticios",
+      "kind": "indicador",
+      "label": "Plausibilidade atribuída a uma alteração de recursos fictícios",
+      "definition": "Registro de quão plausível parece uma mudança no saldo virtual diante de uma ação e condição delimitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um jogo inventado com fichas, indicar se um custo já descrito parece inevitável, possível ou indeterminado e qual regra sustenta essa leitura."
+    },
+    {
+      "id": "hirs175-efeito-previsto-sobre-saldo-ficticio",
+      "kind": "indicador",
+      "label": "Efeito de saldo previsto em uma escolha fictícia",
+      "definition": "Registro do tipo de mudança no saldo de fichas que a pessoa antecipa, sem assumir sua plausibilidade ou correção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um cenário com fichas e duas ações, registrar se o saldo mudaria, em que direção e que consequência ficou em aberto."
+    },
+    {
+      "id": "hirs175-recurso-objeto-da-meta-declarada",
+      "kind": "indicador",
+      "label": "Recurso designado como objeto de meta",
+      "definition": "Registro de qual recurso a pessoa descreve como alvo de manter ou ampliar e da relação descrita com uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma rotina inventada de materiais, apontar se o objetivo da personagem é preservar um recurso existente ou ampliar disponibilidade e o que a ação idealmente mudaria."
+    },
+    {
+      "id": "hirs175-condicao-social-e-avaliacao-desfavoravel",
+      "kind": "indicador",
+      "label": "Condição social e avaliação desfavorável declaradas",
+      "definition": "Registro do aspecto de um ambiente social fictício avaliado como desagradável ou prejudicial em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma reunião inventada de organizar tarefas, identificar uma condição da troca, quem teria acesso a ela pelo papel e qual avaliação situada a pessoa atribui."
+    },
+    {
+      "id": "hirs175-origem-social-da-regra-e-expressao-da-pratica",
+      "kind": "indicador",
+      "label": "Origem declarada de uma regra social e expressão na prática",
+      "definition": "Registro de onde uma norma fictícia foi comunicada e em que ação ou contexto seu uso foi descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num grupo inventado, distinguir regra escrita de exemplo observado e registrar em que ocasião a regra seria pertinente."
+    },
+    {
+      "id": "hirs175-condicao-social-e-avaliacao-favoravel",
+      "kind": "indicador",
+      "label": "Condição social e avaliação favorável declaradas",
+      "definition": "Registro de uma condição social que a pessoa considera agradável ou benéfica numa situação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever uma interação fictícia com condição de participação e indicar que elemento da troca pareceu favorável ou ainda indeterminado."
+    },
+    {
+      "id": "hirs175-origem-declarada-da-meta-como-proposta-propria",
+      "kind": "indicador",
+      "label": "Origem declarada de uma meta proposta pela pessoa",
+      "definition": "Registro de que parte do objetivo de uma atividade a personagem descreve como iniciativa própria, solicitação externa ou combinação das duas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma tarefa fictícia com objetivos de organização, diferenciar o que a personagem propôs do que recebeu como requisito."
+    },
+    {
+      "id": "hirs175-primeira-avaliacao-e-reavaliacao-do-evento",
+      "kind": "indicador",
+      "label": "Primeira avaliação e reavaliação declaradas de um evento",
+      "definition": "Registro temporal de duas avaliações voluntariamente relatadas em relação a uma mesma ocorrência e uma nova informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em cenário ficcional com duas descrições sucessivas, registrar uma primeira apreciação e eventual revisão, anotando a informação que apareceu depois."
+    },
+    {
+      "id": "hirs175-acao-cogitada-e-acao-realizada-em-campos-distintos",
+      "kind": "indicador",
+      "label": "Ação cogitada e ação realizada na mesma ocasião",
+      "definition": "Registro de uma ação que a pessoa relatou ter considerado e de uma ação que ela relata ter ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em cena fictícia de confusão na organização de fichas, descrever uma ação cogitada e a ação efetivamente narrada, admitindo ausência ou indeterminação."
+    },
+    {
+      "id": "hirs175-agrado-atribuido-ao-objeto-e-propriedade-situada",
+      "kind": "indicador",
+      "label": "Agrado atribuído a um objeto e propriedade percebida",
+      "definition": "Registro de uma avaliação de agrado de um objeto neutro e da propriedade a que a avaliação foi associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Cotejar duas descrições de um objeto de uso cotidiano e registrar qual propriedade influenciaria a avaliação de agrado, se houver."
+    },
+    {
+      "id": "hirs175-consequencia-prevista-e-condicao-de-evitabilidade",
+      "kind": "indicador",
+      "label": "Consequência prevista e condição de evitabilidade percebida",
+      "definition": "Registro de uma consequência antecipada e da condição que a pessoa julga permitir evitá-la, ou cuja disponibilidade desconhece.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em cenário inventado de itens que poderiam ficar expostos, indicar o desfecho previsto e a condição que permitiria evitá-lo de modo plausível."
+    },
+    {
+      "id": "hirs175-ideal-declarado-e-aspecto-compativel-do-evento",
+      "kind": "indicador",
+      "label": "Ideal declarado e aspecto percebido como compatível",
+      "definition": "Registro do princípio explícito na cena e do elemento do evento declarado compatível, incompatível ou indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em um exemplo de divisão de materiais, separar o princípio indicado pela personagem, o ocorrido e a compatibilidade que ela atribui."
+    },
+    {
+      "id": "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
+      "kind": "indicador",
+      "label": "Expressão emocional proposta, propósito e coerência declarados",
+      "definition": "Registro separado da expressão escolhida, de sua finalidade comunicativa e da coerência que a pessoa atribui à experiência encenada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ],
+      "operationalization": "Em cenário fictício de agradecimento após receber ajuda, criar uma frase própria, indicar o que pretende comunicar e se a frase mantém o sentido da experiência encenada."
+    },
+    {
+      "id": "hirs175-decisao-propria-e-consequencia-reconhecida",
+      "kind": "indicador",
+      "label": "Participação reconhecida numa decisão e consequência descrita",
+      "definition": "Registro de qual parte de uma decisão a personagem atribui às próprias ações e qual consequência ela reconhece ou considera incerta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um desacordo fictício sobre ordenar materiais, anotar a mudança feita pela personagem, a consequência relatada e as partes que dependem de informação adicional."
+    },
+    {
+      "id": "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas",
+      "kind": "indicador",
+      "label": "Relação declarada entre uma rotina e um objetivo assumido",
+      "definition": "Registro de ações recorrentes declaradas, sua finalidade e ocasiões em que a coerência permaneceu indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em sequência fictícia de dois dias de organização, indicar que ação se repetiu e que objetivo a personagem associa a ela, separando intenção e ocorrência."
+    },
+    {
+      "id": "hirs175-perspectiva-alheia-e-endosso-separados",
+      "kind": "indicador",
+      "label": "Perspectiva alheia descrita e endosso próprio em campos separados",
+      "definition": "Registro da perspectiva que uma personagem explicitou e da posição que a pessoa considera que ela própria adotaria, com possibilidade de divergência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Num pedido fictício de escolher entre estabilidade e rapidez para organizar fichas, reexpressar a razão explicitada pela outra personagem antes de declarar se adotaria a mesma prioridade."
+    },
+    {
+      "id": "hirs175-apoio-oferecido-diante-de-uma-dificuldade-expressa",
+      "kind": "indicador",
+      "label": "Apoio proposto à dificuldade que foi expressamente informada",
+      "definition": "Registro de uma dificuldade explicitada pela personagem e da adequação que a pessoa atribui ao apoio proposto, com direito de não intervir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um cenário de organizar objetos com uma dificuldade declarada, indicar um apoio possível e que confirmação de preferência seria necessária."
+    },
+    {
+      "id": "hirs175-principio-relacional-e-opcao-de-trato",
+      "kind": "indicador",
+      "label": "Princípio relacional declarado e opção de trato",
+      "definition": "Registro de um princípio que a pessoa julga pertinente à relação e da forma de tratar interlocutores que ela propõe naquele caso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um desacordo fictício sobre a vez de usar um material, apontar qual princípio aparece e como a pessoa propõe aplicá-lo, aceitando consulta ou indeterminação."
+    },
+    {
+      "id": "hirs175-identidade-e-ordem-de-grafemas-em-recomposicao",
+      "kind": "indicador",
+      "label": "Identidade e ordem de grafemas retomados após uma apresentação",
+      "definition": "Registro descritivo de grafemas observados e reproduzidos em sequência curta, com posições omitidas e modalidade declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Num exemplo neutro optativo, ver uma sequência autoral de três letras distintas, ocultá-la e recolocar as mesmas letras na ordem lembrada."
+    },
+    {
+      "id": "hirs175-odor-percebido-e-fonte-apenas-atribuida",
+      "kind": "indicador",
+      "label": "Odor percebido e fonte apenas atribuída",
+      "definition": "Registro separado da presença de uma experiência de odor e da origem que a pessoa supõe em uma ocasião natural.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Se desejar, relatar um odor encontrado em uma situação comum sem adicionar estímulos, distinguindo percepção e inferência sobre a fonte."
     }
   ],
   "relations": [
@@ -112171,6 +112496,356 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-estrategia-de-foco-entre-demandas-separadas",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006007",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-mudanca-pretendida-da-resposta-afetiva",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006008",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-plausibilidade-de-beneficio-sob-condicao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006025",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-exposicao-atribuida-diante-de-uma-ameaca-cenica",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006305",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-consequencia-esperada-da-acao-para-bem-estar",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050219",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-plausibilidade-de-alterar-recursos-ficticios",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050594",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-efeito-previsto-sobre-saldo-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050604",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-recurso-objeto-da-meta-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050668",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-condicao-social-e-avaliacao-desfavoravel",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050723",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-origem-social-da-regra-e-expressao-da-pratica",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050727",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-condicao-social-e-avaliacao-favoravel",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050740",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-origem-declarada-da-meta-como-proposta-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050766",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-primeira-avaliacao-e-reavaliacao-do-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000002",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-acao-cogitada-e-acao-realizada-em-campos-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000007",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-agrado-atribuido-ao-objeto-e-propriedade-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000061",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-consequencia-prevista-e-condicao-de-evitabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000091",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-ideal-declarado-e-aspecto-compativel-do-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000094",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "averill-expressao-efetiva-autentica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "averill-criatividade-emocional-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-decisao-propria-e-consequencia-reconhecida",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-sd1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-sd5",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-perspectiva-alheia-e-endosso-separados",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-co2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-apoio-oferecido-diante-de-uma-dificuldade-expressa",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-co4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-principio-relacional-e-opcao-de-trato",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-co5",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-identidade-e-ordem-de-grafemas-em-recomposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b779",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs175-odor-percebido-e-fonte-apenas-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000066",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
       ]
     }
   ],

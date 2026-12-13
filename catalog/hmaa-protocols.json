@@ -1,5 +1,5 @@
 {
-  "version": "1.89.0",
+  "version": "1.90.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -26311,6 +26311,321 @@
             {
               "id": "qualificar",
               "prompt": "Que resultado continua indeterminado sem executar o teste?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_mudanca_de_foco_em_tarefa_ficticia",
+      "title": "Descrever uma mudança de foco em tarefa fictícia",
+      "instruction": "Em cenário fictício de conferir fichas enquanto a ordem de leitura muda, anotar a estratégia anterior, a que foi escolhida e o que não se conseguiu verificar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da alteração de foco ou estratégia que a pessoa relata ter tentado diante de duas demandas na mesma tarefa.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Alteração descrita, capacidade de regulação e sucesso observado são inferências diferentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma mudança de foco em tarefa fictícia». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-estrategia-de-foco-entre-demandas-separadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-estrategia-de-foco-entre-demandas-separadas, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine conferir a ordem de fichas e, em seguida, ter de verificar também o tamanho. Que mudança aparece na tarefa?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que estratégia a personagem poderia mudar e com qual finalidade?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte do resultado ainda não pode ser conhecida?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_aviso_e_pratica_em_regra_social",
+      "title": "Distinguir aviso e prática em uma regra de grupo",
+      "instruction": "Num grupo inventado, distinguir regra escrita de exemplo observado e registrar em que ocasião a regra seria pertinente. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-moa-006001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de onde uma norma fictícia foi comunicada e em que ação ou contexto seu uso foi descrito.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Origem informada, adesão e aprovação pessoal exigem registros distintos.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir aviso e prática em uma regra de grupo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-origem-social-da-regra-e-expressao-da-pratica",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-origem-social-da-regra-e-expressao-da-pratica, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma placa fictícia indica que todos deveriam consultar a lista antes de mover fichas. Que regra ela anuncia?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O texto também descreve uma pessoa que lhe segue ou contraria. Que ação aparece e em qual situação?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que continua faltando sobre a origem ou o uso da regra?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "situar_origem_de_meta_ficticia",
+      "title": "Situar a origem de uma meta fictícia",
+      "instruction": "Em uma tarefa fictícia com objetivos de organização, diferenciar o que a personagem propôs do que recebeu como requisito. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcio-moa-006049",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de que parte do objetivo de uma atividade a personagem descreve como iniciativa própria, solicitação externa ou combinação das duas.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Origem autoatribuída e autonomia efetivamente experimentada não são equivalentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Situar a origem de uma meta fictícia». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-origem-declarada-da-meta-como-proposta-propria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-origem-declarada-da-meta-como-proposta-propria, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine que um roteiro pede agrupar cartões e alguém propõe deixar uma coluna livre para a próxima etapa. Que objetivos aparecem?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual objetivo já era solicitado e qual foi introduzido na proposta?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma parte de sua origem é mista ou indeterminada?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "cotejar_principio_e_acontecimento_ficticio",
+      "title": "Cotejar um princípio declarado e um acontecimento fictício",
+      "instruction": "Em um exemplo de divisão de materiais, separar o princípio indicado pela personagem, o ocorrido e a compatibilidade que ela atribui. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do princípio explícito na cena e do elemento do evento declarado compatível, incompatível ou indeterminado.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Tipo de ideal, avaliação do caso e julgamento da pessoa têm referentes separados.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar um princípio declarado e um acontecimento fictício». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-ideal-declarado-e-aspecto-compativel-do-evento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-ideal-declarado-e-aspecto-compativel-do-evento, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma cena inventada diz que a personagem prefere acesso igual aos materiais. Que princípio ela declarou?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Na cena, algumas pessoas tiveram acesso em horários diferentes. Qual aspecto do acontecimento você considera compatível, incompatível ou incerto?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação ajudaria a compreender o caso sem julgar as pessoas?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "compor_expressao_ficticia_com_intencao_declarada",
+      "title": "Compor uma expressão fictícia e descrever sua intenção",
+      "instruction": "Em cenário fictício de agradecimento após receber ajuda, criar uma frase própria, indicar o que pretende comunicar e se a frase mantém o sentido da experiência encenada. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "averill-criatividade-emocional",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro separado da expressão escolhida, de sua finalidade comunicativa e da coerência que a pessoa atribui à experiência encenada.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Coerência atribuída e efeito comunicativo real exigem evidências diferentes. Um exemplo não mede criatividade emocional.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Compor uma expressão fictícia e descrever sua intenção». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-expressao-planejada-proposito-e-coerencia-declarada, revisão 1. Fonte averill-criatividade-emocional-1999. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine que alguém encontrou uma ficha que você procurava. Que situação a personagem quer reconhecer?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que frase original ela poderia usar e que intenção buscaria comunicar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que sentido a frase expressa a experiência encenada? O efeito para quem a ouve pode ficar em aberto.",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "reformular_perspectiva_antes_de_escolher",
+      "title": "Reformular uma perspectiva antes de declarar a própria",
+      "instruction": "Num pedido fictício de escolher entre estabilidade e rapidez para organizar fichas, reexpressar a razão explicitada pela outra personagem antes de declarar se adotaria a mesma prioridade. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "tci-carater",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da perspectiva que uma personagem explicitou e da posição que a pessoa considera que ela própria adotaria, com possibilidade de divergência.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Parafrasear a perspectiva declarada, inferir intenção e endossar a proposta são operações diferentes. A resposta não estima empatia.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Reformular uma perspectiva antes de declarar a própria». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-perspectiva-alheia-e-endosso-separados",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-perspectiva-alheia-e-endosso-separados, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma personagem pede arrumação rápida porque precisa devolver a mesa. A outra prefere uma disposição estável para localizar as fichas. Que razão cada uma explicitou?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como reformularia uma dessas razões e que prioridade você próprio adotaria na cena, se quiser?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você pode indicar por que uma intenção não expressa continua indeterminada.",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_odor_percebido_e_origem_sugerida",
+      "title": "Distinguir um odor percebido de sua origem suposta",
+      "instruction": "Se desejar, relatar um odor encontrado em uma situação comum sem adicionar estímulos, distinguindo percepção e inferência sobre a fonte. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000037",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro separado da presença de uma experiência de odor e da origem que a pessoa supõe em uma ocasião natural.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Odor relatado, fonte verificada e sensibilidade olfativa são informações diferentes. A ausência de relato não mede percepção.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir um odor percebido de sua origem suposta». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs175-odor-percebido-e-fonte-apenas-atribuida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs175-odor-percebido-e-fonte-apenas-atribuida, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Se um odor apareceu naturalmente em uma ocasião que deseja registrar, que condição estava presente? Você pode escolher uma cena fictícia ou omitir.",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que percepção foi relatada e sob qual pista uma origem foi sugerida?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A origem foi verificada, ficou apenas suposta ou permanece indeterminada?",
               "observable": "Informação adicional ou limitação"
             }
           ]

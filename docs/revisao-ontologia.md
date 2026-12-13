@@ -1137,3 +1137,21 @@ recusa. Cada roteiro registra somente as escolhas voluntárias que o
 participante autoriza. As propostas descrevem desempenho ou raciocínio
 em um exemplo e deixam em aberto a transferência para outros contextos.
 A adaptação dos termos é de responsabilidade do HIRS Ultra.
+
+### Atlas 0.175.0. Contexto, juízo e expressão
+
+Vinte e cinco referentes em onze macrodomínios recebem um primeiro
+indicador direto. O recorte distingue a plausibilidade atribuída a
+uma consequência de seu conteúdo, percepção de origem suposta, ação
+cogitada de ação relatada e expressão produzida de seu efeito pretendido.
+As definições e fontes por referente preservam a classificação
+transversal e os limites de cada método.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-contexto-juizo-e-expressao.tsv)
+
+Sete roteiros originais usam exemplos de baixa exposição, incluindo
+decisões fictícias, descrição de perspectiva, expressão e observação
+voluntária de uma ocasião cotidiana. O recorte TCI-R usa a descrição
+publicada das facetas e preserva o bloqueio de aplicação. As atividades
+dispensam itens, chaves de pontuação e comparações normativas. Um
+referente ligado diretamente ao macrodomínio recebeu indicador, sem
+roteiro dependente de um subdomínio que o catálogo ainda não estabelece.

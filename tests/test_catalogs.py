@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 605)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 541)
+        self.assertEqual(len({row["id"] for row in protocols}), 612)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 548)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 273, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 280, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -285,6 +285,13 @@ class CatalogTest(unittest.TestCase):
             "hirs174-escala-e-unidade-preservadas-em-representacao",
             "hirs174-recusa-e-reversao-disponiveis-em-proposta",
             "hirs174-modo-de-entrada-adaptado-e-confirmado",
+            "hirs175-estrategia-de-foco-entre-demandas-separadas",
+            "hirs175-origem-social-da-regra-e-expressao-da-pratica",
+            "hirs175-origem-declarada-da-meta-como-proposta-propria",
+            "hirs175-ideal-declarado-e-aspecto-compativel-do-evento",
+            "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
+            "hirs175-perspectiva-alheia-e-endosso-separados",
+            "hirs175-odor-percebido-e-fonte-apenas-atribuida",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
