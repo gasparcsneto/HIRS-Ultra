@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.118.0",
+  "ontology_release": "0.119.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5569,6 +5569,60 @@
       "context": "Ocasião anterior de baixo risco escolhida pela própria pessoa.",
       "window": "Após o objetivo ter sido interrompido, com anotação do momento da reação e do relato.",
       "limitation": "A lembrança posterior pode reconstruir a reação. Ausência, omissão, incerteza e recusa são informações distintas. O registro não mede estabilidade da reação."
+    },
+    "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Antes da primeira tentativa, ou retrospectivamente com origem declarada",
+      "limitation": "Distinguir intenção inicial do que se tornou importante durante ou após a atividade. A meta descrita não identifica orientação habitual."
+    },
+    "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Antes da ação delimitada",
+      "limitation": "Distinguir expectativa de realizar a ação, competência observada e dificuldade do material. O juízo pode depender dos apoios conhecidos."
+    },
+    "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Antes do estudo ou com reconstrução identificada",
+      "limitation": "O material pode parecer difícil e a aprendizagem ainda parecer viável. As duas respostas não demonstram dificuldade objetiva ou acurácia do juízo."
+    },
+    "hirs119-relevancia-enunciada-para-uma-tarefa-pendente": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Na preparação da atividade",
+      "limitation": "A relevância declarada não estabelece curiosidade, preferência geral ou que a pessoa realmente realizará a tarefa."
+    },
+    "hirs119-foco-do-interesse-declarado-antes-do-estudo": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "No começo, antes de receber o resultado",
+      "limitation": "O interesse inicial pode variar independentemente da utilidade relatada. O relato não mede duração nem estabilidade do interesse."
+    },
+    "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Num marco intermediário definido; origem contemporânea ou retrospectiva",
+      "limitation": "A disposição e o afeto têm descrições próprias. Um registro no meio da tarefa pode alterar a experiência que se pretende observar."
+    },
+    "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Da escolha à primeira oportunidade de execução",
+      "limitation": "A escolha da estratégia, sua execução e o efeito percebido exigem registros separados. A descrição não demonstra eficácia."
+    },
+    "hirs119-afeto-depois-do-encerramento-com-desfecho-referido": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Após concluir ou interromper a atividade",
+      "limitation": "O afeto pode se referir à atividade ou ao resultado. O relato retrospectivo não determina sua duração nem o que o causou."
+    },
+    "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo": {
+      "method": "registro voluntário e situado de aprendizagem",
+      "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
+      "window": "Na reflexão após a tarefa",
+      "limitation": "Uma atribuição é uma hipótese declarada. As informações disponíveis podem ser compatíveis com mais de uma explicação."
     }
   }
 }

@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 297)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 251)
+        self.assertEqual(len({row["id"] for row in protocols}), 306)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 260)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 120, 3: 98, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 129, 3: 98, 4: 31, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -205,7 +205,7 @@ class CatalogTest(unittest.TestCase):
         ontology = read("catalog/ontology.json")
         family = read("catalog/hmaa-guide-family.json")
         generated = list(materialize(catalogue, ontology, family))
-        guide_with_wrong_scope = {**family["variants"][-1], "scope": "hexaco-faceta-prudencia"}
+        guide_with_wrong_scope = {**family["variants"][-1], "scope": family["variants"][-1]["characteristic"]["id"]}
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
@@ -295,6 +295,11 @@ class CatalogTest(unittest.TestCase):
             "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional", "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
             "hirs42-confianca-e-iniciativa-social", "hirs57-sinal-material-de-prestigio-na-escolha",
             "hirs57-ordenacao-propria-mantida-em-conjunto", "hirs91-verificacao-de-consequencia-antes-de-compromisso",
+            "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo", "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes",
+            "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo", "hirs119-relevancia-enunciada-para-uma-tarefa-pendente",
+            "hirs119-foco-do-interesse-declarado-antes-do-estudo", "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
+            "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo", "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
+            "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -444,13 +449,22 @@ class CatalogTest(unittest.TestCase):
         srl_steps = srl["protocol"]["execution"]["steps"]
         self.assertIn("reconstruindo a anotação depois", srl_steps[0]["prompt"])
         self.assertIn("mesma ocasião", srl_steps[2]["prompt"])
-        learning_context = [item for item in generated if item["scope"].startswith("pintrich-srl-")]
-        self.assertEqual({p["id"]: (p["level"], p["method"]) for p in learning_context}, {
+        pintrich_guides = [item for item in generated if item["scope"].startswith("pintrich-srl-")]
+        self.assertEqual({p["id"]: (p["level"], p["method"]) for p in pintrich_guides}, {
             "descrever_ajuste_de_dedicacao_durante_estudo": (2, "observacao"),
             "registrar_pedido_de_auxilio_em_tarefa": (2, "observacao"),
             "cotejar_alteracao_de_condicao_durante_estudo": (2, "observacao"),
             "descrever_solicitacao_de_ajuste_na_tarefa": (3, "observacao"),
             "avaliar_condicao_do_ambiente_depois_do_estudo": (4, "reflexao"),
+            "descrever_o_criterio_da_meta_ao_iniciar": (2, "reflexao"),
+            "situar_o_juizo_de_conseguir_realizar_a_acao": (2, "reflexao"),
+            "distinguir_facilidade_de_aprender_e_exigencia": (2, "reflexao"),
+            "explicitar_a_relevancia_da_tarefa_pendente": (2, "reflexao"),
+            "descrever_o_aspecto_que_despertou_interesse": (2, "reflexao"),
+            "registrar_disposicao_e_afeto_durante_o_estudo": (2, "reflexao"),
+            "distinguir_o_ajuste_planejado_e_o_realizado": (2, "reflexao"),
+            "situar_um_afeto_depois_de_encerrar_o_estudo": (2, "reflexao"),
+            "separar_desfecho_e_atribuicao_ao_refletir": (2, "reflexao"),
         })
         gesture = by_id["registrar_gesto_proprio_em_turno_ficticio"]
         self.assertEqual((gesture["scope"], gesture["method"], gesture["protocol"]["atlas_node"]),

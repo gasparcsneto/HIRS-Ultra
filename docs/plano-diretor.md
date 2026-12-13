@@ -1115,6 +1115,16 @@ aprendizagem e eventual eficácia permanece uma questão empírica.
 [Panadero, 2017, Figura 10](https://doi.org/10.3389/fpsyg.2017.00422) ·
 [Lote](../catalog/ontology-pintrich-context-behavior-batch.json)
 
+O Atlas 0.119.0 acrescenta a área de motivação e afeto de Pintrich.
+A curadoria relaciona nove aspectos às quatro fases da Figura 10
+de Panadero. Mantém juízos prévios, relatos durante o estudo e
+interpretações posteriores em suas janelas de observação. Há nove
+indicadores candidatos e nove roteiros originais do Standard.
+O grafo registra sobreposições com Zimmerman, Pekrun e outros
+referentes sem estabelecer equivalência ou independência entre relatos.
+[Panadero, 2017, Figura 10](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Lote](../catalog/ontology-pintrich-motivation-affect-batch.json)
+
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em
 contextos distintos. Prosódia e vocalizações preservam a diferença

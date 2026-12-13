@@ -6090,6 +6090,357 @@
           "observable": "Decisão hipotética e lacuna reconhecida"
         }
       ]
+    },
+    {
+      "id": "descrever_o_criterio_da_meta_ao_iniciar",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever o critério da meta ao iniciar",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha uma tarefa de estudo que vai começar ou de que se lembra. Indique se já a iniciou.",
+      "purpose": "Distinguir a tarefa, o resultado pretendido ou evitado e o critério escolhido para avaliar avanço.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "Distinguir intenção inicial do que se tornou importante durante ou após a atividade. A meta descrita não identifica orientação habitual.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Descrever o critério da meta ao iniciar». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa de aprendizagem você tinha pela frente?",
+          "observable": "Tarefa delimitada"
+        },
+        {
+          "prompt": "O que pretendia alcançar ou evitar? Que sinal indicaria avanço para você?",
+          "observable": "Orientação e critério declarados"
+        },
+        {
+          "prompt": "Você registrou esse critério antes de começar ou o formulou depois? Informe se já descreveu a ocasião.",
+          "observable": "Origem temporal e possível dependência"
+        }
+      ]
+    },
+    {
+      "id": "situar_o_juizo_de_conseguir_realizar_a_acao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar o juízo de conseguir realizar a ação",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-juizo-de-eficacia-pre-tarefa",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Escolha uma ação de estudo futura e delimitada, como explicar um exemplo, ou descreva uma previsão anterior já anotada.",
+      "purpose": "Registrar o que a pessoa espera conseguir fazer e as condições que reconhece como relevantes.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "Distinguir expectativa de realizar a ação, competência observada e dificuldade do material. O juízo pode depender dos apoios conhecidos.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Situar o juízo de conseguir realizar a ação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação específica de estudo prevê executar?",
+          "observable": "Ação e contexto pretendidos"
+        },
+        {
+          "prompt": "Você espera conseguir realizá-la nessas condições? Que apoio, tempo ou material pode mudar isso?",
+          "observable": "Juízo declarando condições, incerteza ou omissão"
+        },
+        {
+          "prompt": "A previsão precedeu a ação ou você a reconstruiu? Deixe o resultado em outro registro, quando existir.",
+          "observable": "Origem do juízo e separação do resultado"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_facilidade_de_aprender_e_exigencia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Distinguir facilidade de aprender e exigência",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-facilidade-antecipada-de-aprendizagem",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Pense em um conteúdo próprio ou autorizado que vai estudar. Evite enviar o conteúdo de terceiros.",
+      "purpose": "Registrar dois juízos sobre a mesma ocasião, com a origem temporal de ambos.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "O material pode parecer difícil e a aprendizagem ainda parecer viável. As duas respostas não demonstram dificuldade objetiva ou acurácia do juízo.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Distinguir facilidade de aprender e exigência». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que conteúdo planejava aprender e qual tarefa pretendia usar para estudá-lo?",
+          "observable": "Conteúdo e tarefa em termos gerais"
+        },
+        {
+          "prompt": "O que parecia exigente na tarefa? Independentemente disso, como esperava que fosse aprender o conteúdo?",
+          "observable": "Exigência atribuída e facilidade esperada"
+        },
+        {
+          "prompt": "Esses juízos foram feitos antes de começar ou estão sendo reconstruídos? Pode omitir um deles.",
+          "observable": "Origem dos dois juízos e lacunas de resposta"
+        }
+      ]
+    },
+    {
+      "id": "explicitar_a_relevancia_da_tarefa_pendente",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Explicitar a relevância de uma tarefa pendente",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-relevancia-enunciada-para-uma-tarefa-pendente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-valor-ativado-no-inicio",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Escolha uma tarefa de estudo que está para começar. Você pode considerá-la importante, desnecessária ou ainda indeterminada.",
+      "purpose": "Distinguir o que tornaria essa tarefa relevante e para qual resultado ou propósito.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "A relevância declarada não estabelece curiosidade, preferência geral ou que a pessoa realmente realizará a tarefa.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Explicitar a relevância de uma tarefa pendente». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa considera realizar?",
+          "observable": "Tarefa e contexto imediato"
+        },
+        {
+          "prompt": "Para que a tarefa tem relevância, se tiver? A razão diz respeito à própria atividade ou ao resultado que espera?",
+          "observable": "Relevância enunciada e referente"
+        },
+        {
+          "prompt": "Você já tinha essa razão ao se preparar ou ela surgiu agora? Pode registrar nenhuma razão identificável.",
+          "observable": "Origem temporal e possibilidade de ausência"
+        }
+      ]
+    },
+    {
+      "id": "descrever_o_aspecto_que_despertou_interesse",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever o aspecto que despertou interesse",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-foco-do-interesse-declarado-antes-do-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-interesse-ativado-no-inicio",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Escolha uma abertura de atividade de estudo em que percebeu interesse, desinteresse ou incerteza. Evite enviar o material.",
+      "purpose": "Registrar o aspecto que atraiu ou não a pessoa e se essa experiência foi percebida ao iniciar.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "O interesse inicial pode variar independentemente da utilidade relatada. O relato não mede duração nem estabilidade do interesse.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Descrever o aspecto que despertou interesse». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tarefa estava por começar? Que aspectos do conteúdo ou do procedimento estavam disponíveis?",
+          "observable": "Estímulo e contexto delimitados"
+        },
+        {
+          "prompt": "Algum aspecto despertou interesse de se envolver? Qual? Pode indicar que não percebeu interesse.",
+          "observable": "Foco e interesse declarados ou ausência"
+        },
+        {
+          "prompt": "Quando percebeu isso? Se também registrou utilidade em outro roteiro, indique se foi a mesma ocasião.",
+          "observable": "Momento e possível origem comum"
+        }
+      ]
+    },
+    {
+      "id": "registrar_disposicao_e_afeto_durante_o_estudo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar disposição e afeto durante o estudo",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-acompanhar-motivacao-afeto",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Escolha um marco intermediário numa tarefa própria, como concluir a primeira leitura. Pode relatar um marco já vivido, indicando isso.",
+      "purpose": "Guardar disposição, afeto e a ligação declarada com o mesmo marco da tarefa.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "A disposição e o afeto têm descrições próprias. Um registro no meio da tarefa pode alterar a experiência que se pretende observar.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Registrar disposição e afeto durante o estudo». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que marco da tarefa fez ou faria este registro?",
+          "observable": "Marco intermediário e contexto"
+        },
+        {
+          "prompt": "Como descreve vontade de prosseguir e afeto percebido naquele ponto? Pode omitir uma ou ambas as respostas.",
+          "observable": "Disposição e afeto, separados"
+        },
+        {
+          "prompt": "Registrou no marco ou depois? Se parou para anotar, isso alterou a situação de alguma forma?",
+          "observable": "Origem temporal e reatividade relatada"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_o_ajuste_planejado_e_o_realizado",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Distinguir o ajuste planejado e o realizado",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-adaptar-estrategia-para-motivacao-afeto",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Se quiser, descreva um ajuste cotidiano de baixo risco ao estudar, como mudar a ordem das etapas para poder prosseguir.",
+      "purpose": "Registrar a finalidade, o que escolheu, o que fez e a condição em que ocorreu.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "A escolha da estratégia, sua execução e o efeito percebido exigem registros separados. A descrição não demonstra eficácia.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Distinguir o ajuste planejado e o realizado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que pretendia gerir naquele momento, como vontade de continuar, desconforto ou outro aspecto?",
+          "observable": "Finalidade de gerenciamento declarada"
+        },
+        {
+          "prompt": "Que estratégia escolheu? Chegou a executá-la, adaptou o plano ou ficou apenas na intenção?",
+          "observable": "Escolha, execução ou ausência de execução"
+        },
+        {
+          "prompt": "Que condição coincidiu com a mudança de estratégia? Pode registrar efeito percebido ou deixar essa parte em aberto.",
+          "observable": "Contexto e efeito autorrelatado separado"
+        }
+      ]
+    },
+    {
+      "id": "situar_um_afeto_depois_de_encerrar_o_estudo",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar um afeto depois de encerrar o estudo",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Escolha uma tarefa de estudo que concluiu ou interrompeu. Use uma experiência cotidiana que prefira registrar.",
+      "purpose": "Distinguir condição de encerramento, afeto facultativo e resultado conhecido naquele momento.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "O afeto pode se referir à atividade ou ao resultado. O relato retrospectivo não determina sua duração nem o que o causou.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Situar um afeto depois de encerrar o estudo». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Como a tarefa terminou e que resultado você conhecia naquele instante?",
+          "observable": "Encerramento e resultado então disponível"
+        },
+        {
+          "prompt": "Que afeto percebeu ao encerrar, se algum? Pode registrar ausência, ambiguidade ou omitir.",
+          "observable": "Afeto comunicado e grau de certeza"
+        },
+        {
+          "prompt": "A reação se referia à atividade, ao resultado ou a outro aspecto? Indique se a recordou depois.",
+          "observable": "Referente e momento da descrição"
+        }
+      ]
+    },
+    {
+      "id": "separar_desfecho_e_atribuicao_ao_refletir",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Separar desfecho e atribuição ao refletir",
+      "scope": "pintrich-srl-regulacao-motivacao-afeto",
+      "indicator": {
+        "id": "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pintrich-srl-atribuicao-na-reflexao",
+        "version": 1
+      },
+      "source": "panadero-revisao-srl-2017-pintrich",
+      "method": "reflexao",
+      "instruction": "Se desejar, mencione um desfecho cotidiano de uma tarefa de estudo. Você pode não atribuir explicação alguma.",
+      "purpose": "Guardar o desfecho, a explicação possível e os limites do que a pessoa observou.",
+      "completion": "Guardar o contexto, os elementos declarados e os limites da descrição conforme as três etapas.",
+      "limitation": "Uma atribuição é uma hipótese declarada. As informações disponíveis podem ser compatíveis com mais de uma explicação.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário para a atividade «Separar desfecho e atribuição ao refletir». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que desfecho você observou? Descreva somente o que permite identificar a ocasião.",
+          "observable": "Desfecho relatado"
+        },
+        {
+          "prompt": "A que você atribui esse desfecho, se tem uma hipótese? Pode propor mais de uma explicação.",
+          "observable": "Atribuição declarada ou questão em aberto"
+        },
+        {
+          "prompt": "Que informação ajuda a sustentar ou questionar sua explicação? Indique se também descreveu esse episódio em outro roteiro.",
+          "observable": "Apoio declarado, incerteza e origem comum possível"
+        }
+      ]
     }
   ]
 }

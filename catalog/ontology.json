@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.118.0",
+  "release": "0.119.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -36007,6 +36007,243 @@
         "nimh-rdoc-acao-unidade-comportamental"
       ],
       "operationalization": "Em eventual desenho aprovado, registrar a ordem de dois movimentos sem instrução prévia de copiar. Preservar diferenças, instruções e explicações alternativas como coincidência. Separar origem e condições. Uso com observação de terceiros exige consentimento por fonte."
+    },
+    {
+      "id": "pintrich-srl-regulacao-motivacao-afeto",
+      "kind": "subdominio",
+      "label": "Área motivacional e afetiva da aprendizagem autorregulada em Pintrich",
+      "definition": "Área que inclui juízos e mobilização na preparação, acompanhamento e controle durante o estudo e reações e atribuições após a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-orientacao-de-meta-adotada",
+      "kind": "faceta",
+      "label": "Critério de meta adotado no início da aprendizagem",
+      "definition": "Adoção de uma orientação para a meta na fase inicial de uma tarefa. O critério pode ser descrito sem supor uma preferência estável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo",
+      "kind": "indicador",
+      "label": "Critério declarado para orientar o início do estudo",
+      "definition": "Registro do que a pessoa pretende alcançar ou evitar e do que usaria como critério de progresso antes de começar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Registro do que a pessoa pretende alcançar ou evitar e do que usaria como critério de progresso antes de começar."
+    },
+    {
+      "id": "pintrich-srl-juizo-de-eficacia-pre-tarefa",
+      "kind": "faceta",
+      "label": "Juízo de conseguir realizar uma tarefa de estudo",
+      "definition": "Expectativa formulada sobre a capacidade de realizar uma ação de aprendizagem sob condições reconhecidas, antes da sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes",
+      "kind": "indicador",
+      "label": "Ação de estudo que a pessoa espera conseguir realizar",
+      "definition": "Ação especificada, condições de apoio e juízo facultativo de conseguir executá-la antes do resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Ação especificada, condições de apoio e juízo facultativo de conseguir executá-la antes do resultado."
+    },
+    {
+      "id": "pintrich-srl-facilidade-antecipada-de-aprendizagem",
+      "kind": "faceta",
+      "label": "Facilidade antecipada de aprender e exigência percebida",
+      "definition": "Apreciações da fase inicial sobre a facilidade de aprender um conteúdo e a dificuldade percebida da tarefa, preservadas como juízos distinguíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo",
+      "kind": "indicador",
+      "label": "Facilidade antecipada e exigência percebida descritas em campos próprios",
+      "definition": "Descrição pareada da facilidade esperada de aprender um conteúdo e da exigência que a pessoa atribui à tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Descrição pareada da facilidade esperada de aprender um conteúdo e da exigência que a pessoa atribui à tarefa."
+    },
+    {
+      "id": "pintrich-srl-valor-ativado-no-inicio",
+      "kind": "faceta",
+      "label": "Importância atribuída à tarefa ao iniciar",
+      "definition": "Relevância que a pessoa mobiliza quando se prepara para uma tarefa de aprendizagem, tal como interesse por seu propósito ou utilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-relevancia-enunciada-para-uma-tarefa-pendente",
+      "kind": "indicador",
+      "label": "Relevância enunciada para uma tarefa de estudo pendente",
+      "definition": "Razão situada para considerar a tarefa relevante ou pouco relevante antes de realizá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Razão situada para considerar a tarefa relevante ou pouco relevante antes de realizá-la."
+    },
+    {
+      "id": "pintrich-srl-interesse-ativado-no-inicio",
+      "kind": "faceta",
+      "label": "Interesse mobilizado ao iniciar uma tarefa de estudo",
+      "definition": "Aparecimento ou evocação de interesse por um aspecto da tarefa ou do tema na preparação para aprender.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-foco-do-interesse-declarado-antes-do-estudo",
+      "kind": "indicador",
+      "label": "Foco do interesse declarado antes do estudo",
+      "definition": "Aspecto que atraiu a atenção ou despertou vontade situada de se envolver, com indicação de ausência ou incerteza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Aspecto que atraiu a atenção ou despertou vontade situada de se envolver, com indicação de ausência ou incerteza."
+    },
+    {
+      "id": "pintrich-srl-acompanhar-motivacao-afeto",
+      "kind": "faceta",
+      "label": "Acompanhamento da motivação e do afeto durante o estudo",
+      "definition": "Reconhecimento e acompanhamento de como a disposição para prosseguir e a experiência afetiva se apresentam durante a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
+      "kind": "indicador",
+      "label": "Disposição e afeto relatados em marco intermediário",
+      "definition": "Registro de disposição para seguir e de afeto percebido num ponto identificado durante uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Registro de disposição para seguir e de afeto percebido num ponto identificado durante uma tarefa."
+    },
+    {
+      "id": "pintrich-srl-adaptar-estrategia-para-motivacao-afeto",
+      "kind": "faceta",
+      "label": "Ajuste de estratégia para motivação ou afeto durante o estudo",
+      "definition": "Seleção ou adaptação de uma estratégia com a finalidade declarada de gerir a motivação ou a experiência emocional durante a atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo",
+      "kind": "indicador",
+      "label": "Finalidade regulatória e ajuste realizado durante o estudo",
+      "definition": "Registro do que a pessoa pretendia gerir e da estratégia selecionada, alterada ou efetivamente aplicada na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Registro do que a pessoa pretendia gerir e da estratégia selecionada, alterada ou efetivamente aplicada na situação."
+    },
+    {
+      "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+      "kind": "faceta",
+      "label": "Reação afetiva relatada após uma tarefa de estudo",
+      "definition": "Resposta afetiva percebida no período de reação e reflexão após a atividade de aprendizagem ou após receber seu resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
+      "kind": "indicador",
+      "label": "Afeto depois do encerramento com desfecho referido",
+      "definition": "Experiência afetiva descrita depois de concluir ou interromper a tarefa, com indicação de qual desfecho era visível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Experiência afetiva descrita depois de concluir ou interromper a tarefa, com indicação de qual desfecho era visível."
+    },
+    {
+      "id": "pintrich-srl-atribuicao-na-reflexao",
+      "kind": "faceta",
+      "label": "Atribuição formulada na reflexão após o estudo",
+      "definition": "Explicação que a própria pessoa formula retrospectivamente para um desfecho ao refletir sobre a atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
+      "kind": "indicador",
+      "label": "Explicação atribuída e apoio referido após o estudo",
+      "definition": "Registro do desfecho descrito, da causa que a pessoa considera e de uma informação que favorece ou deixa a explicação em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Registro do desfecho descrito, da causa que a pessoa considera e de uma informação que favorece ou deixa a explicação em aberto."
     }
   ],
   "relations": [
@@ -79603,6 +79840,422 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "nimh-rdoc-acao-unidade-comportamental"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao-dominio-aproximacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-definir-meta",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-orientacao-de-meta-adotada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-juizo-de-eficacia-pre-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-juizo-de-eficacia-pre-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-controle-percebido",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-juizo-de-eficacia-pre-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-facilidade-antecipada-de-aprendizagem",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-facilidade-antecipada-de-aprendizagem",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-prever-compreensao-antes-da-leitura",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-facilidade-antecipada-de-aprendizagem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-valor-ativado-no-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-valor-ativado-no-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-atribuido",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-relevancia-enunciada-para-uma-tarefa-pendente",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-valor-ativado-no-inicio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-interesse-ativado-no-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-interesse-ativado-no-inicio",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-intrinseco-da-atividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-foco-do-interesse-declarado-antes-do-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-interesse-ativado-no-inicio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-acompanhar-motivacao-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-acompanhar-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-adaptar-estrategia-para-motivacao-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-adaptar-estrategia-para-motivacao-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-regular-envolvimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-adaptar-estrategia-para-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-reagir-resultado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-emocoes-resultado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-atribuicao-na-reflexao",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-motivacao-afeto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-atribuicao-na-reflexao",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-atribuir-resultado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-atribuicao-na-reflexao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
       ]
     }
   ],

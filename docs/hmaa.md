@@ -882,3 +882,20 @@ e duração de software por contexto. Os indícios da própria formulação
 podem facilitar as escolhas. O desenho não estima capacidade geral nem
 demonstra causalidade.
 [Schraw e Moshman, teorias metacognitivas](https://doi.org/10.1007/BF02212307)
+
+### Motivação e afeto em momentos da aprendizagem
+
+Nove roteiros do Standard registram aspectos desta área de Pintrich.
+Antes do estudo, a pessoa pode descrever seu critério de meta, a
+expectativa de realizar uma ação, a facilidade esperada de aprender,
+a relevância e o estímulo que despertou interesse. Durante a tarefa,
+pode separar a disposição do afeto e registrar a finalidade e a
+execução de um ajuste. Depois da tarefa, pode descrever a reação afetiva
+e as explicações que considera para o desfecho.
+
+Cada roteiro tem consentimento próprio e distingue a anotação feita
+na ocasião de sua reconstrução quando pertinente. Registros da mesma
+ocasião podem ter procedência comum. A comparabilidade longitudinal,
+a eficácia das estratégias e a validade psicométrica permanecem
+questões empíricas.
+[Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)

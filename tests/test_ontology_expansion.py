@@ -160,6 +160,31 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(observations[node], {observable: {sources[0]["id"]}})
             self.assertTrue(guides[observable]["window"].startswith(window_start))
 
+    def test_pintrich_motivation_and_affect_keep_phase_and_evidence_boundaries(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"
+        batch = review.load(catalog / "ontology-pintrich-motivation-affect-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        group = "pintrich-srl-regulacao-motivacao-afeto"
+        self.assertEqual(parents[group], {"macro-18"})
+        for concept, indicator, phase in (
+            ("juizo-de-eficacia-pre-tarefa", "acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes", "Antes"),
+            ("acompanhar-motivacao-afeto", "disposicao-e-afeto-relatados-em-marco-intermediario", "Num marco"),
+            ("adaptar-estrategia-para-motivacao-afeto", "objetivo-de-regular-e-ajuste-realizado-durante-estudo", "Da escolha"),
+            ("reacao-afetiva-ao-encerrar", "afeto-depois-do-encerramento-com-desfecho-referido", "Após"),
+            ("atribuicao-na-reflexao", "explicacao-atribuida-e-apoio-referido-apos-estudo", "Na reflexão"),
+        ):
+            node = f"pintrich-srl-{concept}"
+            observable = f"hirs119-{indicator}"
+            self.assertEqual(parents[node], {group})
+            self.assertEqual(observations[node], {observable: {"panadero-revisao-srl-2017-pintrich"}})
+            self.assertTrue(guides[observable]["window"].startswith(phase))
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1112,6 +1137,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-criterios-de-alocacao-social.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
