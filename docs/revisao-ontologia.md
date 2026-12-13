@@ -350,3 +350,27 @@ evocação, e ação concorrente sob meta vigente. A classificação
 transversal distingue estado, comportamento e faceta.
 [Fichas de origem](../catalog/sources/hio-observacoes-cognitivas-rdoc-behavior.tsv) ·
 [Lote](../catalog/ontology-rdoc-cognitive-behavior-batch.json)
+
+## Experiência afetiva e funcionamento mental no OBO
+
+O Atlas 0.123.0 amplia seis agrupamentos, 36 referentes e 16
+indicadores candidatos. As edições dos artefatos são MFOEM
+2025-07-31 e MF 2025-07-08. As próprias publicações OWL declaram
+CC BY 3.0, assim como o registro OBO. As fichas preservam os IRIs
+e as relações de origem. Os rótulos e as descrições em português
+são adaptações próprias com atribuição a Hastings e colaboradores.
+A edição interna e o SHA-256 foram conferidos nos arquivos
+obtidos pelos endereços de publicação abaixo.
+[Emotion Ontology](https://purl.obolibrary.org/obo/mfoem.owl) ·
+[Mental Functioning Ontology](https://purl.obolibrary.org/obo/mf.owl) ·
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+O recorte mantém experiências subjetivas e humor distintos de
+comportamentos corporais ou vocais. A experiência consciente de
+um estímulo fica separada das capacidades sensoriais e da medição
+do estímulo. O domínio científico, o tipo de fonte, a janela e a
+origem de cada observação acompanham o indicador. Inferências
+clínicas e atribuição de emoções a partir de voz ou movimento
+ficam fora do uso dessas fichas.
+[Fichas de origem](../catalog/sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv) ·
+[Lote versionado](../catalog/ontology-obo-affect-and-experience-batch.json)

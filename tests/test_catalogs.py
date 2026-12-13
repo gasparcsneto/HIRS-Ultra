@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 328)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 279)
+        self.assertEqual(len({row["id"] for row in protocols}), 333)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 284)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 140, 3: 104, 4: 36, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 143, 3: 105, 4: 37, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -311,6 +311,9 @@ class CatalogTest(unittest.TestCase):
             "hirs121-participacao-relatada-na-formulacao-de-meta", "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
             "hirs122-lapso-percebido-e-resposta-visivel-no-momento", "hirs122-familiaridade-relatada-com-origem-separada",
             "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+            "hirs123-impulso-de-acao-relatado-e-execucao-separada", "hirs123-alerta-percebido-e-janela-referida",
+            "hirs123-entusiasmo-difuso-e-ocasiao-referida", "hirs123-volume-da-propria-fala-em-relacao-a-referencia",
+            "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

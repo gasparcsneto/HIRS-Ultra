@@ -268,6 +268,29 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(parents[node], {target})
             self.assertEqual(set(observations[node]), {indicator})
 
+    def test_obo_affect_curations_keep_experience_and_expression_distinct(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"
+        sources = review.load(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo-fontes.json")
+        batch = review.load(catalog / "ontology-obo-affect-and-experience-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual({entry["id"] for entry in sources}, {"obo-mfoem-2025-07-31", "obo-mf-2025-07-08"})
+        categories = classes.overrides(sheet)
+        _, parents, observations = current_graph(release)
+        for record, parent, family, observable in (
+            ("obo-mfoem-000223", "obo-mfoem-000006", "estado", "impulso-de-acao-relatado-e-execucao-separada"),
+            ("obo-mfoem-000219", "obo-mfoem-000193", "estado", "entusiasmo-difuso-e-ocasiao-referida"),
+            ("obo-mfoem-000160", "obo-mfoem-000152", "comportamento", "contorno-de-fala-referido-e-ocasiao"),
+            ("obo-mf-0000072", "obo-mf-0000101", "faceta", "tempo-vivido-e-tempo-cronometrado-em-campos-proprios"),
+        ):
+            self.assertEqual(categories[record], (1, family))
+            self.assertEqual(parents[record], {parent})
+            self.assertEqual(set(observations[record]), {f"hirs123-{observable}"})
+        self.assertEqual(set(observations["obo-mfoem-000152"]), {"hirs123-volume-da-propria-fala-em-relacao-a-referencia"})
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1224,6 +1247,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-metodos-bcto-v20261110.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

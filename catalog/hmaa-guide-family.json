@@ -7182,6 +7182,201 @@
           "observable": "Relação declarada e origem temporal"
         }
       ]
+    },
+    {
+      "id": "registrar_impulso_e_acao_em_campos_proprios",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um impulso e a ação em campos próprios",
+      "scope": "obo-mfoem-000006",
+      "indicator": {
+        "id": "hirs123-impulso-de-acao-relatado-e-execucao-separada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000223",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "method": "reflexao",
+      "instruction": "Se desejar, escolha uma ocasião simples e de baixo risco em que sentiu um impulso para começar uma atividade, como abrir um livro ou mudar de tarefa.",
+      "purpose": "Distinguir a ação para a qual sentiu impulso e aquilo que efetivamente realizou.",
+      "completion": "Guardar a ocasião, o impulso descrito ou ausente e o que pôde saber da ação.",
+      "limitation": "O impulso pode passar ou coexistir com outros motivos. Um episódio não estabelece autocontrole ou uma tendência pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um impulso e a ação em campos próprios». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que situação ocorreu e para que ação sentiu impulso, se houve?",
+          "observable": "Contexto e ação que acompanhou o impulso"
+        },
+        {
+          "prompt": "Você realizou essa ação, fez outra coisa ou deixou para depois?",
+          "observable": "Ação realizada, adiamento ou ausência"
+        },
+        {
+          "prompt": "Essa distinção foi anotada no momento ou reconstruída? Pode indicar que não consegue separá-la.",
+          "observable": "Origem dos campos e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "registrar_alerta_percebido_em_uma_janela",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar como percebeu seu estado de alerta",
+      "scope": "obo-mfoem-000006",
+      "indicator": {
+        "id": "hirs123-alerta-percebido-e-janela-referida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000121",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "method": "reflexao",
+      "instruction": "Escolha um momento cotidiano, como antes de começar uma leitura. Pode descrever como se sentiu ou indicar que não observou seu estado de alerta.",
+      "purpose": "Registrar sensação de estar desperto e atento sob condições descritas.",
+      "completion": "Guardar a janela e o relato de alerta, ausência, incerteza ou omissão.",
+      "limitation": "O relato é subjetivo e situado. Duração do sono, acurácia e tempo de reação exigem registros próprios.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar como percebeu seu estado de alerta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que intervalo e situação quer fazer o registro?",
+          "observable": "Janela e contexto"
+        },
+        {
+          "prompt": "Como descreve se sentia desperto e atento? Você pode responder que não avaliou isso.",
+          "observable": "Alerta percebido e informação ausente"
+        },
+        {
+          "prompt": "Essa descrição foi feita na ocasião ou ao recordar? Registre uma segunda janela em outro momento se quiser compará-las.",
+          "observable": "Origem temporal e condições disponíveis"
+        }
+      ]
+    },
+    {
+      "id": "situar_entusiasmo_entre_episodio_e_janela",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar o entusiasmo entre episódio e período",
+      "scope": "obo-mfoem-000193",
+      "indicator": {
+        "id": "hirs123-entusiasmo-difuso-e-ocasiao-referida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000219",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "method": "reflexao",
+      "instruction": "Se quiser, descreva uma janela cotidiana e de baixo risco, como uma manhã. Você pode mencionar entusiasmo, ausência de entusiasmo ou dizer que não consegue descrevê-lo.",
+      "purpose": "Distinguir afeto percebido de modo mais geral durante um período e uma reação que se refere a um episódio.",
+      "completion": "Guardar janela, referente da experiência quando identificável e origem do relato.",
+      "limitation": "Uma reação a um evento pode coexistir com um humor diferente no restante do período. Nenhuma das duas descrições estima disposição habitual.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Situar o entusiasmo entre episódio e período». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que período quer descrever e quais condições gerais reconhece?",
+          "observable": "Janela e condições gerais"
+        },
+        {
+          "prompt": "Percebeu entusiasmo durante a janela? Referia-se a uma ocorrência específica ou parecia mais geral?",
+          "observable": "Afeto declarado e referente"
+        },
+        {
+          "prompt": "O que percebeu no próprio momento e o que recorda agora? Pode registrar mudanças ao longo da janela.",
+          "observable": "Origem temporal e variação relatada"
+        }
+      ]
+    },
+    {
+      "id": "comparar_volume_percebido_da_propria_fala",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar o volume percebido da própria fala",
+      "scope": "obo-mfoem-000152",
+      "indicator": {
+        "id": "hirs123-volume-da-propria-fala-em-relacao-a-referencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "source": "obo-mfoem-2025-07-31",
+      "method": "reflexao",
+      "instruction": "Escolha duas ocasiões em que falou, com condições que possa descrever. Use apenas suas impressões ou medições próprias que já possua. Não grave nem identifique outras pessoas.",
+      "purpose": "Registrar uma referência própria de volume e a comparação percebida ou documentada em condições conhecidas.",
+      "completion": "Guardar duas ocorrências, a referência adotada, o método da comparação e suas limitações.",
+      "limitation": "Percepção de volume e intensidade medida são distintas. Ambiente e distância podem inviabilizar comparação e a fala não permite atribuir um estado emocional.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar o volume percebido da própria fala». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que duas ocasiões de fala quer comparar? Descreva ambiente e distância em termos gerais.",
+          "observable": "Dois momentos e condições"
+        },
+        {
+          "prompt": "Na comparação, percebeu uma fala mais alta, mais baixa, semelhante ou indefinida? Explique a origem dessa percepção.",
+          "observable": "Volume relativo e fonte do contraste"
+        },
+        {
+          "prompt": "Há diferenças de ambiente, distância ou método que limitem o cotejo? Pode declarar que as ocasiões não são comparáveis.",
+          "observable": "Limitações ou abstenção de cotejo"
+        }
+      ]
+    },
+    {
+      "id": "registrar_tempo_vivido_e_duracao_documentada",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar tempo vivido e duração documentada",
+      "scope": "obo-mf-0000101",
+      "indicator": {
+        "id": "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mf-0000072",
+        "version": 1
+      },
+      "source": "obo-mf-2025-07-08",
+      "method": "reflexao",
+      "instruction": "Escolha um período cotidiano delimitado. Descreva como percebeu a passagem do tempo e, se houver, indique uma duração de relógio já documentada.",
+      "purpose": "Distinguir a experiência da passagem do tempo, a duração medida e a origem de cada descrição.",
+      "completion": "Guardar a janela, o relato subjetivo e a duração disponível ou sua ausência.",
+      "limitation": "A passagem percebida do tempo não equivale à duração cronometrada. Procedência e condições precisam ser comparáveis entre ocasiões.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar tempo vivido e duração documentada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual período está em foco e que atividade ocorreu nele?",
+          "observable": "Janela e atividade"
+        },
+        {
+          "prompt": "Como percebeu a passagem do tempo, se lembra? Diga se foi sensação na ocasião ou impressão posterior.",
+          "observable": "Experiência temporal e origem"
+        },
+        {
+          "prompt": "Há duração documentada para esse período? Indique o método, ou registre que essa informação não está disponível.",
+          "observable": "Duração de referência ou ausência"
+        }
+      ]
     }
   ]
 }

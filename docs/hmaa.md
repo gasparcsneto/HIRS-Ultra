@@ -989,3 +989,14 @@ familiaridade com origem separada e ações concorrentes sob meta
 vigente. Essas descrições distinguem experiência, resposta e
 incerteza e ficam condicionadas ao consentimento de cada coleta.
 [Curadoria cognitiva no RDoC](revisao-ontologia.md#unidades-comportamentais-de-atenção-e-memória-no-rdoc)
+
+### Experiência afetiva, fala e duração
+
+Cinco roteiros situados distinguem impulso e ação, alerta percebido,
+entusiasmo referido a um episódio ou período, volume percebido da
+própria fala e passagem subjetiva do tempo. O participante informa
+a condição de observação e pode omitir detalhes ou suspender a
+comparação quando faltarem referências. Os roteiros de fala
+trabalham com a descrição voluntária da própria experiência.
+A origem das medidas disponíveis permanece separada do relato.
+[Curadoria OBO](revisao-ontologia.md#experiência-afetiva-e-funcionamento-mental-no-obo)

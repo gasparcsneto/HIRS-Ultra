@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.122.0",
+  "release": "0.123.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -37632,6 +37632,718 @@
         "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
       ],
       "operationalization": "Meta em vigor, ação observada e condição da tarefa no ponto em que sua relação ou desvio foi registrado, com alternativa de incerteza."
+    },
+    {
+      "id": "obo-mfoem-000006",
+      "kind": "subdominio",
+      "label": "Experiências afetivas subjetivas na MFOEM",
+      "definition": "Processos afetivos que incluem experiências subjetivas de estímulos ou condições internas ou externas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000193",
+      "kind": "subdominio",
+      "label": "Processos de humor na MFOEM",
+      "definition": "Processos mentais afetivamente qualificados de alcance difuso. Nesta ontologia, sua delimitação não exige um objeto específico de emoção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000152",
+      "kind": "subdominio",
+      "label": "Comportamentos de fala em contextos afetivos na MFOEM",
+      "definition": "Família de formas observáveis de falar ou de permanecer em silêncio, catalogadas na seção de comportamento afetivo da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000134",
+      "kind": "subdominio",
+      "label": "Movimentos corporais em contextos afetivos na MFOEM",
+      "definition": "Família de movimentos ou imobilidade corporal catalogados na seção de comportamento afetivo da fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mf-0000101",
+      "kind": "subdominio",
+      "label": "Experiência reflexiva no funcionamento mental",
+      "definition": "Formas de experiência consciente com referência reflexiva à própria experiência ou a aspectos que nela se tornam objeto de atenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000037",
+      "kind": "subdominio",
+      "label": "Experiência consciente em modalidades sensoriais",
+      "definition": "Formas de experiência consciente de estímulos ou sensações, com atenção à modalidade vivida pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000080",
+      "kind": "faceta",
+      "label": "Sensação subjetiva de precisar dormir",
+      "definition": "Experiência afetiva de sentir necessidade de sono.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000109",
+      "kind": "faceta",
+      "label": "Sensação declarada de energia disponível",
+      "definition": "Experiência de sentir energia ou disposição energética em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000110",
+      "kind": "faceta",
+      "label": "Sensação de dirigir a própria ação",
+      "definition": "Experiência afetiva de sentir-se capaz de conduzir o próprio comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000111",
+      "kind": "faceta",
+      "label": "Sensação de inquietação com impulso de agir",
+      "definition": "Experiência de inquietude, agitação ou necessidade subjetiva de fazer algo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000114",
+      "kind": "faceta",
+      "label": "Sensação de calma na ocasião",
+      "definition": "Experiência subjetiva de tranquilidade ou relaxamento no momento referido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000116",
+      "kind": "faceta",
+      "label": "Sensação de perda de controle da própria ação",
+      "definition": "Experiência afetiva de não conseguir exercer o controle desejado sobre o próprio comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000121",
+      "kind": "faceta",
+      "label": "Sensação de estar desperto e alerta",
+      "definition": "Experiência subjetiva de se sentir desperto e atento ao que ocorre.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000220",
+      "kind": "faceta",
+      "label": "Sensação de desejo por uma situação imaginada",
+      "definition": "Experiência subjetiva de atração por uma situação ou estado de coisas que se imagina.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000223",
+      "kind": "faceta",
+      "label": "Sensação de impulso para uma ação",
+      "definition": "Experiência subjetiva de um impulso para iniciar ou realizar um comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000196",
+      "kind": "faceta",
+      "label": "Humor apreensivo difuso",
+      "definition": "Processo de humor em que apreensão ou receio são experienciados de modo generalizado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000197",
+      "kind": "faceta",
+      "label": "Humor marcado por irritação difusa",
+      "definition": "Processo de humor associado a um mal-estar irritável ou incômodo que se percebe em um período.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000198",
+      "kind": "faceta",
+      "label": "Humor difuso com sensação de bem-estar",
+      "definition": "Processo de humor associado a um sentimento geral de bem-estar e receptividade a experiências agradáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000216",
+      "kind": "faceta",
+      "label": "Humor desalentado em perspectiva geral",
+      "definition": "Processo de humor associado a desalento e visão negativa mais difusa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000219",
+      "kind": "faceta",
+      "label": "Humor entusiasmado com energia difusa",
+      "definition": "Processo de humor associado a uma experiência generalizada de entusiasmo, expectativa e energia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000153",
+      "kind": "faceta",
+      "label": "Volume vocal acima da referência própria",
+      "definition": "Fala realizada com intensidade vocal percebida ou medida como maior que uma referência da mesma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000154",
+      "kind": "faceta",
+      "label": "Volume vocal abaixo da referência própria",
+      "definition": "Fala realizada com intensidade vocal percebida ou medida como menor que uma referência da mesma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000155",
+      "kind": "faceta",
+      "label": "Tremor ou hesitação perceptível na fala",
+      "definition": "Comportamento vocal em que há tremor ou hesitação na emissão da voz.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000157",
+      "kind": "faceta",
+      "label": "Ausência de fala no intervalo observado",
+      "definition": "Comportamento de permanecer sem emitir enunciados falados durante o trecho considerado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000158",
+      "kind": "faceta",
+      "label": "Emissão de um enunciado curto",
+      "definition": "Produção de um trecho de fala breve em relação à unidade ou referência tomada para a descrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000159",
+      "kind": "faceta",
+      "label": "Emissão de um enunciado longo",
+      "definition": "Produção de um trecho de fala prolongado em relação à unidade ou referência tomada para a descrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000160",
+      "kind": "faceta",
+      "label": "Ritmo ou melodia de fala alterados",
+      "definition": "Comportamento de fala com ritmo ou contorno melódico diferente da referência para a mesma pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000162",
+      "kind": "faceta",
+      "label": "Taxa de fala maior que a referência própria",
+      "definition": "Comportamento de fala em velocidade superior à referência considerada para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000163",
+      "kind": "faceta",
+      "label": "Taxa de fala menor que a referência própria",
+      "definition": "Comportamento de fala em velocidade inferior à referência considerada para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000135",
+      "kind": "faceta",
+      "label": "Movimento corporal abrupto",
+      "definition": "Movimento do corpo com início ou mudança de trajetória abruptos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000136",
+      "kind": "faceta",
+      "label": "Movimento corporal de aproximação de pessoas",
+      "definition": "Movimento ou inclinação corporal em direção a pessoas no ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000137",
+      "kind": "faceta",
+      "label": "Movimento corporal de afastamento de pessoas",
+      "definition": "Movimento ou inclinação corporal para longe de pessoas no ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000138",
+      "kind": "faceta",
+      "label": "Permanência corporal imóvel no intervalo observado",
+      "definition": "Comportamento de permanecer corporalmente imóvel no período considerado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mf-0000067",
+      "kind": "faceta",
+      "label": "Referência reflexiva à própria presença na experiência",
+      "definition": "Forma de consciência em que a pessoa percebe a si mesma como sujeito da experiência em curso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000072",
+      "kind": "faceta",
+      "label": "Experiência reflexiva de estar situado no tempo",
+      "definition": "Experiência subjetiva do tempo como processo coerente no qual a pessoa se percebe situada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000077",
+      "kind": "faceta",
+      "label": "Experiência reflexiva de estar situado no espaço",
+      "definition": "Experiência subjetiva do espaço ao redor e de nele estar presente como pessoa corporificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000078",
+      "kind": "faceta",
+      "label": "Experiência reflexiva de estar corporalmente presente",
+      "definition": "Experiência subjetiva de existir como entidade corporificada na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000079",
+      "kind": "faceta",
+      "label": "Experiência reflexiva de reconhecer outra pessoa como sujeito",
+      "definition": "Experiência de perceber outros seres como sujeitos com consciência própria, sem acesso direto à experiência deles.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000034",
+      "kind": "faceta",
+      "label": "Experiência consciente de um estímulo visual",
+      "definition": "Experiência consciente de um estímulo pela modalidade visual durante um processo de visão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000035",
+      "kind": "faceta",
+      "label": "Experiência consciente de um estímulo auditivo",
+      "definition": "Experiência consciente de um estímulo pela modalidade auditiva durante um processo de audição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000036",
+      "kind": "faceta",
+      "label": "Experiência consciente de um estímulo tátil",
+      "definition": "Experiência consciente de contato ou pressão pela modalidade tátil.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000066",
+      "kind": "faceta",
+      "label": "Experiência consciente de um estímulo olfativo",
+      "definition": "Experiência consciente de um odor pela modalidade olfativa durante um processo de olfação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs123-necessidade-de-sono-relatada-e-contexto",
+      "kind": "indicador",
+      "label": "Necessidade de sono relatada em contexto",
+      "definition": "Experiência referida de precisar dormir, com horário e condição da ocasião, em separado de cansaço físico por esforço.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Experiência referida de precisar dormir, com horário e condição da ocasião, em separado de cansaço físico por esforço."
+    },
+    {
+      "id": "hirs123-energia-percebida-e-acao-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Energia percebida e ação descritas em campos próprios",
+      "definition": "Relato situado de energia percebida e descrição separada da atividade em que a pessoa estava ou pretendia se envolver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Relato situado de energia percebida e descrição separada da atividade em que a pessoa estava ou pretendia se envolver."
+    },
+    {
+      "id": "hirs123-controle-sentido-e-aspecto-da-acao",
+      "kind": "indicador",
+      "label": "Controle sentido e aspecto da ação referido",
+      "definition": "Descrição voluntária do quanto a pessoa sentiu poder conduzir um aspecto da própria ação em uma situação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição voluntária do quanto a pessoa sentiu poder conduzir um aspecto da própria ação em uma situação delimitada."
+    },
+    {
+      "id": "hirs123-limite-de-controle-sentido-na-acao",
+      "kind": "indicador",
+      "label": "Limite de controle sentido durante uma ação",
+      "definition": "Aspecto da própria reação que a pessoa relata não ter conseguido orientar como desejava, com indicação de incerteza ou ausência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Aspecto da própria reação que a pessoa relata não ter conseguido orientar como desejava, com indicação de incerteza ou ausência."
+    },
+    {
+      "id": "hirs123-alerta-percebido-e-janela-referida",
+      "kind": "indicador",
+      "label": "Alerta percebido em uma janela referida",
+      "definition": "Relato de se sentir desperto e atento, com condições e intervalo, independentemente de tempo de reação ou taxa de acertos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Relato de se sentir desperto e atento, com condições e intervalo, independentemente de tempo de reação ou taxa de acertos."
+    },
+    {
+      "id": "hirs123-estado-imaginado-referido-como-desejado",
+      "kind": "indicador",
+      "label": "Situação imaginada referida como desejada",
+      "definition": "Descrição facultativa da situação imaginada que a pessoa relata desejar, com origem temporal e sem presumir ação planejada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição facultativa da situação imaginada que a pessoa relata desejar, com origem temporal e sem presumir ação planejada."
+    },
+    {
+      "id": "hirs123-impulso-de-acao-relatado-e-execucao-separada",
+      "kind": "indicador",
+      "label": "Impulso relatado e execução informada em separado",
+      "definition": "Descrição situada de um impulso sentido para fazer algo e do que a pessoa efetivamente realizou, se já sabe.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição situada de um impulso sentido para fazer algo e do que a pessoa efetivamente realizou, se já sabe."
+    },
+    {
+      "id": "hirs123-apreensao-difusa-declarada-em-janela",
+      "kind": "indicador",
+      "label": "Apreensão difusa declarada em uma janela",
+      "definition": "Descrição voluntária da presença, ausência ou incerteza de apreensão em um período, com possibilidade de indicar um referente específico em outro campo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição voluntária da presença, ausência ou incerteza de apreensão em um período, com possibilidade de indicar um referente específico em outro campo."
+    },
+    {
+      "id": "hirs123-irritacao-difusa-e-evento-referidos",
+      "kind": "indicador",
+      "label": "Irritação difusa e eventual episódio referidos",
+      "definition": "Descrição voluntária de humor irritável no período, com identificação separada de um episódio específico quando houver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição voluntária de humor irritável no período, com identificação separada de um episódio específico quando houver."
+    },
+    {
+      "id": "hirs123-entusiasmo-difuso-e-ocasiao-referida",
+      "kind": "indicador",
+      "label": "Entusiasmo difuso descrito na janela",
+      "definition": "Registro voluntário de entusiasmo percebido de modo mais geral durante uma janela, indicando quando esteve restrito a uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registro voluntário de entusiasmo percebido de modo mais geral durante uma janela, indicando quando esteve restrito a uma ocasião."
+    },
+    {
+      "id": "hirs123-volume-da-propria-fala-em-relacao-a-referencia",
+      "kind": "indicador",
+      "label": "Volume relatado da própria fala em relação a uma referência",
+      "definition": "Comparação descritiva do volume percebido da própria fala entre duas ocasiões, com condições de ambiente e fonte da comparação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Comparação descritiva do volume percebido da própria fala entre duas ocasiões, com condições de ambiente e fonte da comparação."
+    },
+    {
+      "id": "hirs123-contorno-de-fala-referido-e-ocasiao",
+      "kind": "indicador",
+      "label": "Ritmo ou melodia da fala referidos numa ocasião",
+      "definition": "Descrição própria de mudança na cadência ou no contorno percebido da fala relativa a uma referência e ao contexto de uso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição própria de mudança na cadência ou no contorno percebido da fala relativa a uma referência e ao contexto de uso."
+    },
+    {
+      "id": "hirs123-direcao-de-movimento-corporal-referida",
+      "kind": "indicador",
+      "label": "Direção de movimento corporal descrita em contexto",
+      "definition": "Descrição voluntária de aproximação, afastamento, imobilidade ou trajetória indefinida em relação à situação, sem identificar outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrição voluntária de aproximação, afastamento, imobilidade ou trajetória indefinida em relação à situação, sem identificar outras pessoas."
+    },
+    {
+      "id": "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Tempo vivido e tempo cronometrado descritos em separado",
+      "definition": "Descrição da passagem do tempo numa ocasião e informação independente, quando disponível, sobre duração registrada externamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Descrição da passagem do tempo numa ocasião e informação independente, quando disponível, sobre duração registrada externamente."
+    },
+    {
+      "id": "hirs123-experiencia-da-posicao-do-corpo-e-referencia",
+      "kind": "indicador",
+      "label": "Presença corporal percebida em contexto descrito",
+      "definition": "Descrição facultativa de como a pessoa percebeu o próprio corpo situado numa ocasião e do que observou sobre sua posição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Descrição facultativa de como a pessoa percebeu o próprio corpo situado numa ocasião e do que observou sobre sua posição."
+    },
+    {
+      "id": "hirs123-som-percebido-e-controle-de-fonte-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Som percebido e condição da fonte em campos próprios",
+      "definition": "Relato de se percebeu um som em uma ocasião e proveniência do que se sabe sobre sua fonte ou existência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Relato de se percebeu um som em uma ocasião e proveniência do que se sabe sobre sua fonte ou existência."
     }
   ],
   "relations": [
@@ -83437,6 +84149,878 @@
       "source_ids": [
         "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026"
       ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-05",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000037",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000080",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000109",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000110",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000111",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000114",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000116",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000121",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000220",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000223",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000006",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000196",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000197",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000198",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000216",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000219",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000153",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000154",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000155",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000157",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000158",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000159",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000160",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000162",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000163",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000135",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000136",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000137",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000138",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000067",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000072",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000077",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000078",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000079",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000034",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000037",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000034",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mf-2025-07-08",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000035",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000037",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000035",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mf-2025-07-08",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000036",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000037",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000036",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-somatossensorial",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mf-2025-07-08",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000066",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000037",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000066",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-olfativa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mf-2025-07-08",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-necessidade-de-sono-relatada-e-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000080",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-energia-percebida-e-acao-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000109",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-controle-sentido-e-aspecto-da-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000110",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-limite-de-controle-sentido-na-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000116",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-alerta-percebido-e-janela-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000121",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-estado-imaginado-referido-como-desejado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000220",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-impulso-de-acao-relatado-e-execucao-separada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000223",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-apreensao-difusa-declarada-em-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000196",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-irritacao-difusa-e-evento-referidos",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000197",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-entusiasmo-difuso-e-ocasiao-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000219",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-volume-da-propria-fala-em-relacao-a-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000152",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-contorno-de-fala-referido-e-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000160",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-direcao-de-movimento-corporal-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000134",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000072",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-experiencia-da-posicao-do-corpo-e-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000078",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs123-som-percebido-e-controle-de-fonte-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000035",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
     }
   ],
   "sources": [
@@ -84410,6 +85994,18 @@
       "id": "nimh-rdoc-goal-selection-updating-representation-and-maintenance-behavior-2026",
       "citation": "National Institute of Mental Health. RDoC Matrix, Goal Selection, Updating, Representation and Maintenance, unidade Behavior. Exemplos da fonte e elaboração operacional própria do HIRS. Captura SHA-256 81ee5fd075a38a2d3eec00680d1b5a48e004877c0480dc75c8479677cc83a2af.",
       "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/goal-selection-updating-representation-and-maintenance#behavior_282",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "obo-mfoem-2025-07-31",
+      "citation": "Janna Hastings e colaboradores. Emotion Ontology, edição 2025-07-31, CC BY 3.0. Seleção e adaptação descritiva em português do HIRS. SHA-256 b3b5f3a74be326350df3fffd24992dee9b990af3da0690a9d302cc1de2940894.",
+      "locator": "https://purl.obolibrary.org/obo/mfoem.owl",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "obo-mf-2025-07-08",
+      "citation": "Janna Hastings e colaboradores. Mental Functioning Ontology, edição 2025-07-08, CC BY 3.0. Seleção e adaptação descritiva em português do HIRS. SHA-256 1c0166102ddfc57a5415b541b86a4894116e00a36f66d49fd2bafb647f67b587.",
+      "locator": "https://purl.obolibrary.org/obo/mf.owl",
       "accessed_on": "2026-12-13"
     }
   ]

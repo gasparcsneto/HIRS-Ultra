@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.122.0",
+  "ontology_release": "0.123.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5815,6 +5815,102 @@
       "context": "Tarefa própria ou estímulo autoral/permitido, sem registrar terceiros ou material identificável",
       "window": "Durante a execução sob a meta que se quer investigar",
       "limitation": "Uma ação alternativa pode ser uma mudança de objetivo apropriada. A descrição precisa de contexto antes de classificá-la como alheia à tarefa."
+    },
+    "hirs123-necessidade-de-sono-relatada-e-contexto": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Quando a pessoa percebe necessidade de sono ou recupera uma anotação identificada",
+      "limitation": "Esse relato não determina quantidade de sono, causa da sonolência ou um problema de saúde."
+    },
+    "hirs123-energia-percebida-e-acao-em-campos-proprios": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Na ocasião de interesse ou com origem retrospectiva declarada",
+      "limitation": "Energia percebida, disposição para agir e atividade realizada não são medidas equivalentes."
+    },
+    "hirs123-controle-sentido-e-aspecto-da-acao": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Ao agir ou ao registrar a percepção depois",
+      "limitation": "Sentir controle não confirma liberdade objetiva, acesso ou capacidade para executar a ação."
+    },
+    "hirs123-limite-de-controle-sentido-na-acao": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Em torno da ação escolhida pela pessoa",
+      "limitation": "O relato não fundamenta diagnóstico ou um padrão estável. Restrições externas precisam de descrição própria."
+    },
+    "hirs123-alerta-percebido-e-janela-referida": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "No momento escolhido, podendo indicar uma segunda janela",
+      "limitation": "O alerta percebido não substitui medidas de vigília, atenção ou latência de resposta."
+    },
+    "hirs123-estado-imaginado-referido-como-desejado": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Quando essa representação é percebida ou lembrada",
+      "limitation": "Desejo descrito pode divergir da prioridade declarada, do impulso de agir e da ação efetiva."
+    },
+    "hirs123-impulso-de-acao-relatado-e-execucao-separada": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "No momento do impulso ou em revisão posterior marcada",
+      "limitation": "O impulso relatado pode desaparecer ou coexistir com outros motivos. Sua descrição não indica que a ação ocorreu."
+    },
+    "hirs123-apreensao-difusa-declarada-em-janela": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Numa janela definida pela pessoa",
+      "limitation": "O relato não estabelece quadro clínico nem frequência fora da janela. Apreensão difusa e medo dirigido a um objeto podem coexistir."
+    },
+    "hirs123-irritacao-difusa-e-evento-referidos": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Numa janela definida, com data do relato identificada",
+      "limitation": "Um episódio de atrito pode ter outras causas e não caracteriza todo o período. A descrição permanece autorrelatada."
+    },
+    "hirs123-entusiasmo-difuso-e-ocasiao-referida": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Numa janela definida, com possibilidade de registrar mudanças internas",
+      "limitation": "A experiência pode variar na janela e não estabelece energia objetiva, desempenho ou condição clínica."
+    },
+    "hirs123-volume-da-propria-fala-em-relacao-a-referencia": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Durante a fala ou em revisão declarada, com referência da mesma pessoa",
+      "limitation": "Impressão de volume e intensidade acústica medida são diferentes. Ambiente, distância e método precisam ser comparáveis."
+    },
+    "hirs123-contorno-de-fala-referido-e-ocasiao": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Na ocasião ou ao cotejar registros próprios",
+      "limitation": "Alteração perceptiva de ritmo ou melodia não estabelece o estado afetivo de quem fala."
+    },
+    "hirs123-direcao-de-movimento-corporal-referida": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "No intervalo de movimento, com contexto e origem declarados",
+      "limitation": "Direção do movimento não comprova intenção, motivo, emoção ou disposição social."
+    },
+    "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Durante a ocasião ou em recuperação identificada depois",
+      "limitation": "A passagem subjetiva do tempo e a duração calculada são tipos diferentes de registro. A comparação exige condições descritas."
+    },
+    "hirs123-experiencia-da-posicao-do-corpo-e-referencia": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Numa condição de postura cotidiana escolhida",
+      "limitation": "Experiência de presença corporal não mede posição física, desempenho proprioceptivo ou condição neurológica."
+    },
+    "hirs123-som-percebido-e-controle-de-fonte-em-campos-proprios": {
+      "method": "registros descritivos e voluntários com a origem da informação indicada",
+      "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
+      "window": "Na ocasião auditiva ou em relato posterior identificado",
+      "limitation": "Percepção relatada e status físico da fonte exigem registros separados. A resposta não configura audiometria."
     }
   }
 }
