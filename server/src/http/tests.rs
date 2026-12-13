@@ -2726,6 +2726,13 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
     let observed = &dossier["atlas_evidence"]["observations"][0];
     assert_eq!(observed["activity_version"], "1.0.0");
     assert_eq!(observed["protocol_guide_version"], "1.0.0");
+    assert_eq!(
+        observed["recorded_protocol"],
+        json!({
+            "title":"Contrastar ação e interpretação de um episódio",
+            "method":"reflexao"
+        })
+    );
     let report_path = format!("{HMAA}?scope={scope}");
     let report_in_scope = || async {
         let (status, data) = local(&app, Method::GET, &report_path, Value::Null).await;
@@ -2757,6 +2764,7 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
     assert_eq!(hmaa_config(&app, 7, settings).await, StatusCode::NO_CONTENT);
     let (_, historical) = local(&app, Method::GET, route, Value::Null).await;
     let observed = &historical["atlas_evidence"]["observations"][0];
+    assert!(observed.get("recorded_protocol").is_none());
     let report = report_in_scope().await["report"]["provenance"][0].clone();
     for row in [observed, &report] {
         assert_eq!(row["link_id"], evidence_id);

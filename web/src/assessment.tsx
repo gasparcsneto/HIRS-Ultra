@@ -1,5 +1,5 @@
 import { lazy, useEffect, useState, type FormEvent } from 'react'
-import { api, send } from './api'
+import { api, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
   assessmentProtocolHref, assessmentReportHref, atlasHref, observationContext, observationDateOrigin, observationVersions,
   type RecordedProtocolVersions,
@@ -10,7 +10,6 @@ import { DeferredView } from './deferred'
 const CognitiveActivity = lazy(() => import('./cognitive-activity').then(({ CognitiveActivity }) => ({ default: CognitiveActivity })))
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
-type Method = 'reflexao' | 'observacao' | 'estudo'
 type ObservationContext = 'estudo' | 'trabalho' | 'cotidiano'
 type Temporality = { mode: 'pontual' | 'transcontextual' | 'multimetodo' } | { mode: 'longitudinal'; interval_days: number }
 type Settings = {
@@ -128,7 +127,6 @@ const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diári
 const reportDirections: Record<string, string> = {
   relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
 }
-export const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
 

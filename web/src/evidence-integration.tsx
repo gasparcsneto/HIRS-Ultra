@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react'
-import { api, latestOntologyNodes, send, type Foundation } from './api'
+import { api, latestOntologyNodes, planningMethods, send, type Foundation, type PlanningMethod } from './api'
 import { PersonalPlanner } from './personal-planner'
 
 type Node = Foundation['ontology']['nodes'][number]
@@ -48,6 +48,7 @@ export type RecordedProtocolVersions = {
 type AtlasObservation = RecordedProtocolVersions & {
   link_id: string; node: string; revision: number; method: string; direction: string
   context: string | null; observed_at: string; result_kind: string
+  recorded_protocol?: { title: string; method: PlanningMethod }
 }
 type Graph = {
   version: string; ontology_release: string; root: string; coverage: string[]; inference: string; evaluated_psychometrically: boolean
@@ -393,6 +394,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     <div className="observation-meta">{observationDateOrigin(entry.method)} <time dateTime={entry.observed_at.slice(0, 10)}>
       {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
       {' · '}{observationContext(entry.context)}</div>
+    {entry.recorded_protocol && <div className="observation-meta">
+      {entry.recorded_protocol.title} · Método previsto no roteiro {planningMethods[entry.recorded_protocol.method]}
+    </div>}
     {perspective === 'temporal' && <div className="observation-meta">{observationVersions(entry)}</div>}
   </li>
   const empty = <p>Sem vínculos vigentes nesta edição e nos indicadores diretamente associados.</p>

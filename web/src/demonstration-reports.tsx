@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import type { Foundation } from './api'
-import { planningMethods } from './assessment'
+import { planningMethods, type Foundation } from './api'
 import { atlasHref } from './evidence-integration'
 
 const examples = [

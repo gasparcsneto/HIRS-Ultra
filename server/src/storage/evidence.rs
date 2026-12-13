@@ -379,6 +379,12 @@ fn current_links<'a>(
 }
 
 #[derive(Serialize)]
+struct RecordedProtocol {
+    title: &'static str,
+    method: crate::research::hmaa::Method,
+}
+
+#[derive(Serialize)]
 struct AtlasObservation {
     link_id: String,
     node: String,
@@ -388,6 +394,8 @@ struct AtlasObservation {
     context: Option<String>,
     observed_at: String,
     result_kind: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    recorded_protocol: Option<RecordedProtocol>,
     #[serde(flatten)]
     saved_versions: SavedProtocolVersions,
 }
@@ -441,17 +449,32 @@ fn atlas_evidence(
                     .or_default()
                     .insert((observation.method.as_str(), observation.id.as_str()));
             }
+            let activity = (observation.method == "caderno")
+                .then(|| crate::research::hmaa::activity(&observation.evidence))
+                .flatten();
             let result_kind = match observation.method.as_str() {
                 "avaliacao_externa" => "resultado_externo_declarado",
                 "caderno"
-                    if crate::research::hmaa::activity(&observation.evidence).is_some_and(
-                        |activity| activity.eligibility == "experimento_original_descritivo",
-                    ) =>
+                    if activity
+                        .is_some_and(|a| a.eligibility == "experimento_original_descritivo") =>
                 {
                     "experimento_original"
                 }
                 _ => "observacao_descritiva",
             };
+            let recorded_protocol = activity.and_then(|activity| {
+                let protocol = activity.protocol.as_ref()?;
+                observation
+                    .matches_recorded_protocol(
+                        activity.id,
+                        activity.edition,
+                        protocol.execution.version,
+                    )
+                    .then_some(RecordedProtocol {
+                        title: activity.title,
+                        method: activity.method,
+                    })
+            });
             AtlasObservation {
                 link_id: link.id.clone(),
                 node: link.node_id.clone(),
@@ -461,6 +484,7 @@ fn atlas_evidence(
                 context: observation.context.clone(),
                 observed_at: observation.observed_at.clone(),
                 result_kind,
+                recorded_protocol,
                 saved_versions: observation.saved_versions.clone(),
             }
         })

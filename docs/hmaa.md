@@ -128,6 +128,13 @@ servem de referência cronológica enquanto continuarem autorizados.
 Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
+A cronologia do Atlas distingue a fonte do registro e o método previsto
+no roteiro. O título e o método do catálogo são exibidos quando a edição
+e a versão do roteiro coincidem com as salvas naquela observação. Quando
+a versão histórica está indisponível, a cronologia conserva os números
+gravados. Esse vínculo de proveniência permite localizar o procedimento
+sem revelar o texto das respostas ou demonstrar independência entre fontes.
+
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem
 retorno à mesma área com foco no título. A área consultada pode ser

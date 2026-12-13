@@ -1,5 +1,8 @@
 import type { Activity, Level } from './assessment'
 
+export const planningMethods = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
+export type PlanningMethod = keyof typeof planningMethods
+
 type CoverageCounts = { catalogued: number; operationalized: number; with_activity: number; with_experiment: number; with_automated_experiment: number; documented_psychometrics: number }
 
 export interface Foundation {
