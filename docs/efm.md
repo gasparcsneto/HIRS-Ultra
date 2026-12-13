@@ -172,6 +172,15 @@ as transições do DOM desde o início da tentativa e exige a sequência
 completa de posições, o intervalo e a regra na ordem prevista pelo
 protocolo.
 
+## Edição compartilhada entre Atlas e guias
+
+O preflight local de `6939134` encontrou guias com o marcador de edição
+0.190.0 depois de o Atlas passar para 0.191.0. A prova do erro foi mantida.
+O materializador de roteiros confere as edições dos guias e da
+classificação científica antes de escrever o catálogo HMAA. Um teste
+sintético com cada manifesto divergente confirmou a rejeição no início
+da operação. A verificação integral do Atlas continua no preflight.
+
 ### Dossiê e perspectiva durante navegação no Atlas
 
 O preflight local de `8d65912` executou 153 de 156 casos de navegador

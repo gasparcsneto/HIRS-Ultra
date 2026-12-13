@@ -72,11 +72,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Acrescenta variantes inéditas ao catálogo.")
     args = parser.parse_args()
+    ontology = read("catalog/ontology.json")
+    for manifest in ("catalog/ontology-observation-guides.json", "catalog/ontology-scientific-classes.json"):
+        declared = read(manifest)["ontology_release"]
+        if declared != ontology["release"]:
+            parser.error(f"{manifest} declara Atlas {declared}. Use a edição {ontology['release']}.")
     path = "catalog/hmaa-protocols.json"
     catalogue = read(path)
     existing = {item["id"]: item for item in catalogue["activities"]}
     missing = []
-    for item in materialize(catalogue, read("catalog/ontology.json"), read("catalog/hmaa-guide-family.json")):
+    for item in materialize(catalogue, ontology, read("catalog/hmaa-guide-family.json")):
         prior = existing.get(item["id"])
         if prior is None:
             missing.append(item)
