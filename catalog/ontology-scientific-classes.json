@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.157.0",
+  "ontology_release": "0.158.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3860,6 +3860,26 @@
     "ders-dificuldades-de-regulacao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "ders-estrutura-documental": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
     "ders-nao-aceitacao-de-afeto-negativo": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
-    "hirs157-acesso-percebido-e-uso-de-estrategia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs157-acesso-percebido-e-uso-de-estrategia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "gcos-orientacao-autonoma": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "gcos-orientacao-controlada": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "gcos-orientacao-impessoal": {"revision": 1, "class": "traco_latente", "basis": "ficha_de_curadoria"},
+    "gcos-orientacoes-causalidade": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs158-avanco-julgado-e-acoes-registradas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-desafio-e-interesse-diante-de-escolha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-exigencia-externa-e-consequencia-esperada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-inicio-procurado-ou-espontaneo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-resultado-desejado-e-influencia-percebida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-retomadas-de-um-assunto-na-janela": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-tarefa-concorrente-e-interferencia-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs158-tentativa-de-mudar-atividade-e-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "ptq-dificuldade-de-desvincular": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ptq-intrusividade": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ptq-ocupacao-mental-percebida": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ptq-pensamento-negativo-repetitivo": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ptq-pouco-produtivo-percebido": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "ptq-qualidades-centrais": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ptq-recorte-processual": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "ptq-repetitividade": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
   }
 }

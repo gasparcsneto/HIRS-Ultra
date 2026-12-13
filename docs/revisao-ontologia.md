@@ -911,3 +911,20 @@ resumos SHA-256 do catálogo publicado, do suplemento e da base 0.7.0.
 A reconstrução mantém os nós originais e os descritores ocupacionais em
 conjuntos rastreáveis, sem duplicar os registros no repositório.
 [Manifesto de reprodução](../catalog/sources/hio-0.8-legacy-onet-history.json) · [Publicação histórica](https://github.com/gasparcsneto/HIRS-Ultra/commit/cfa54dfa9c49c607268da30fada405ae294a590e)
+
+### Atlas 0.158.0. Orientações motivacionais e curso dos pensamentos repetitivos
+
+A GCOS propõe orientações autônoma, controlada e impessoal que podem coexistir.
+Os roteiros das três orientações documentam a informação que a pessoa
+considerou na escolha, uma exigência externa e uma ação percebida como
+disponível. As relações com outros modelos motivacionais são sobreposições
+candidatas. Uma ocasião isolada não informa a força de uma orientação.
+[Deci e Ryan](https://doi.org/10.1016/0092-6566(85)90023-6) · [Diretório institucional](https://selfdeterminationtheory.org/general-causality-orientations-scale/)
+
+A estrutura original do PTQ distingue um fator superior e três agrupamentos
+inferiores. A curadoria preserva repetitividade, aparecimento involuntário e
+dificuldade de se desvincular como qualidades do primeiro agrupamento. Cinco
+roteiros originais solicitam apenas condições genéricas ou categorias
+declaradas e dispensam o conteúdo dos pensamentos. Cada atividade tem
+consentimento próprio. Os relatos são situados, facultativos e descritivos.
+[Ehring et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/) · [Folha de curadoria](../catalog/sources/hio-orientacoes-motivacionais-e-perseveracao.tsv)

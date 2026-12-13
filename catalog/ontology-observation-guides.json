@@ -1,6 +1,6 @@
 {
-  "version": "1.63.0",
-  "ontology_release": "0.157.0",
+  "version": "1.64.0",
+  "ontology_release": "0.158.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7843,6 +7843,54 @@
       "context": "Uma situação fictícia ou de incômodo leve escolhida pelo participante.",
       "window": "Durante a situação conforme descrição posterior. A ordem pode ser desconhecida.",
       "limitation": "A disponibilidade e o uso são declarações sobre o episódio. Não estabelecem eficácia, dificuldade estável nem pontuação de instrumento."
+    },
+    "hirs158-desafio-e-interesse-diante-de-escolha": {
+      "method": "Distinguir informação disponível e razão declarada da escolha.",
+      "context": "Em uma situação cotidiana ou fictícia, duas atividades estão disponíveis. Uma nova informação esclarece o desafio de uma delas.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "Uma escolha situada pode ter mais de uma razão. O registro não mede orientação motivacional estável."
+    },
+    "hirs158-exigencia-externa-e-consequencia-esperada": {
+      "method": "Registrar separadamente exigência, consequência esperada e escolha relatada.",
+      "context": "Use uma situação simples e fictícia, como recolher materiais até determinado horário numa oficina.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "A atividade descreve justificativas numa situação. A importância de uma consequência pode variar com o contexto."
+    },
+    "hirs158-resultado-desejado-e-influencia-percebida": {
+      "method": "Registrar onde a pessoa espera ter influência e onde o desfecho depende de outra condição.",
+      "context": "Use uma cena fictícia em que a pessoa quer reservar uma sala, mas parte do processo depende da disponibilidade da sala.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "A descrição exprime expectativa em um cenário. Não indica impotência geral, competência ou influência causal real."
+    },
+    "hirs158-retomadas-de-um-assunto-na-janela": {
+      "method": "Identificar uma recorrência declarada em um intervalo escolhido.",
+      "context": "Escolha voluntariamente um intervalo breve e uma situação de incômodo leve. Registre apenas se houve retorno. Preserve o conteúdo do pensamento.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "O registro é retrospectivo e qualitativo. Não estima frequência diária nem indica condição clínica."
+    },
+    "hirs158-inicio-procurado-ou-espontaneo": {
+      "method": "Distinguir início intencional, espontâneo ou indeterminado segundo o relato.",
+      "context": "Se desejar, retome um momento cotidiano de baixo incômodo. Registre como percebeu o início, preservando o conteúdo.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "Uma recordação posterior pode deixar a origem incerta. O resultado não indica frequência nem intrusão clínica."
+    },
+    "hirs158-tentativa-de-mudar-atividade-e-retorno": {
+      "method": "Registrar a tentativa de mudança e sua sequência percebida.",
+      "context": "Use uma ocasião de baixo incômodo em que tentou mudar de atividade, se quiser. Preserve o conteúdo do que pensava.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "A sequência declarada admite obstáculos do ambiente e memória incompleta. Não estabelece déficit de controle."
+    },
+    "hirs158-avanco-julgado-e-acoes-registradas": {
+      "method": "Separar uma avaliação de progresso de uma decisão ou ação relatada.",
+      "context": "Escolha voluntariamente uma breve reflexão de baixo incômodo. Use apenas categorias genéricas, sem guardar o conteúdo.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "Uma decisão relatada e o progresso percebido podem ter a mesma fonte. A ausência de ação não estabelece falta de progresso."
+    },
+    "hirs158-tarefa-concorrente-e-interferencia-declarada": {
+      "method": "Descrever tarefa concorrente e interferência atribuída sem coletar o conteúdo do pensamento.",
+      "context": "Escolha, se desejar, uma tarefa cotidiana de baixo esforço e descreva apenas condições genéricas.",
+      "window": "Uma única ocasião ou cenário declarado. Registrar a ordem somente quando puder ser descrita.",
+      "limitation": "O relato guarda a atribuição de quem registra. Fadiga, interrupções e condições externas podem coexistir."
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -892,6 +892,14 @@
     "inst-gratz-roemer-ders": {
       "label": "Difficulties in Emotion Regulation Scale (DERS)",
       "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+    },
+    "inst-deci-ryan-gcos": {
+      "label": "General Causality Orientations Scale (GCOS)",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+    },
+    "inst-ehring-ptq": {
+      "label": "Perseverative Thinking Questionnaire (PTQ)",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
     }
   },
   "records": {
@@ -2474,6 +2482,25 @@
       "source": "https://doi.org/10.1590/2237-6089-2017-0128",
       "note": "O estudo relata replicação da estrutura de seis fatores e adequação de um modelo hierárquico em 377 participantes de conveniência. A correspondência do formulário com o estudo de Miguel permanece pendente.",
       "parent": "ders-36-en-gratz-2004"
+    },
+    "gcos-en-deci-ryan-1985": {
+      "canonical_id": "inst-deci-ryan-gcos",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação."
+    },
+    "ptq-de-ehring-2011": {
+      "canonical_id": "inst-ehring-ptq",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação."
+    },
+    "ptq-en-ehring-2011": {
+      "canonical_id": "inst-ehring-ptq",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação.",
+      "parent": "ptq-de-ehring-2011"
     }
   }
 }

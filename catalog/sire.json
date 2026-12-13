@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -2502,6 +2502,195 @@
           "title": "A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales",
           "url": "https://doi.org/10.1002/jclp.22404",
           "doi": "10.1002/jclp.22404"
+        }
+      ]
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "edition": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O acesso ao material no diretório institucional não confirma os termos de tradução, incorporação ou redistribuição no HIRS.",
+          "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A publicação original descreve construção e evidências da forma de 12 vinhetas. O diretório institucional distingue três orientações; falta avaliar a adequação ao uso individual pretendido.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir as amostras e estimativas da publicação original por subescala, edição e contexto.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar a equivalência das vinhetas, instruções e categorias de resposta na interface proposta.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The general causality orientations scale: Self-determination in personality",
+          "url": "https://doi.org/10.1016/0092-6566(85)90023-6",
+          "doi": "10.1016/0092-6566(85)90023-6"
+        }
+      ]
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "edition": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo em acesso aberto informa CC BY 3.0. A versão alemã exata e os termos aplicáveis ao formulário precisam de confirmação.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores comparam modelos fatoriais e relatam invariância parcial entre amostras. Essa evidência não estabelece invariância integral nem parâmetros para tradução brasileira.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo 1 informa resultados de consistência interna e reteste no contexto investigado.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar a forma alemã exata e evidência de equivalência para a aplicação digital pretendida.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking",
+          "url": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+          "doi": "10.1016/j.jbtep.2010.12.003"
+        }
+      ]
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "edition": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo em acesso aberto informa CC BY 3.0 e contém apêndice do PTQ. Verificar a abrangência da licença por artefato, edição e finalidade antes de incorporar o formulário.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores comparam modelos fatoriais e relatam invariância parcial entre amostras. Essa evidência não estabelece invariância integral nem parâmetros para tradução brasileira.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo 2 relata consistência interna em 494 participantes. A precisão por escore e a finalidade individual no HIRS permanecem em análise.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A forma em inglês foi utilizada em coleta web cifrada no estudo 2. Esse desenho não demonstra equivalência ao papel ou à apresentação no HIRS.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking",
+          "url": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+          "doi": "10.1016/j.jbtep.2010.12.003"
         }
       ]
     }

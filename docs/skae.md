@@ -309,3 +309,22 @@ permanecem vinculados aos respectivos desenhos. A licença do artigo
 brasileiro e os direitos sobre o formulário requerem verificação separada.
 As cinco entradas preservam o bloqueio de aplicação.
 [Comparação brasileira das formas](https://doi.org/10.1002/jclp.22404) · [Adaptação brasileira e licença do artigo](https://doi.org/10.1590/2237-6089-2017-0128)
+
+### GCOS e PTQ
+
+A GCOS tem três subescalas na publicação de 1985. A forma original de 12
+vinhetas é identificada no diretório institucional. O acesso a um formulário
+público não esclarece todos os direitos de tradução, apresentação no
+software e distribuição. A busca bibliográfica inicial por uma aplicação
+brasileira da edição exata foi inconclusiva.
+[Publicação primária](https://doi.org/10.1016/0092-6566(85)90023-6) · [Diretório institucional](https://selfdeterminationtheory.org/general-causality-orientations-scale/)
+
+As versões alemã e inglesa do PTQ permanecem separadas na mesma linhagem.
+O estudo 2 incluiu 494 pessoas e utilizou coleta web. Os autores relatam
+invariância parcial entre amostras. A edição inglesa foi traduzida e
+retrotraduzida no estudo. O artigo informa CC BY 3.0 e contém um apêndice
+com o PTQ. As condições para incorporar cada forma requerem verificação
+do artefato e da finalidade. Permanecem pendentes a confirmação de uma
+edição brasileira, a equivalência digital para o HIRS e a revisão profissional.
+As três entradas desta etapa permanecem bloqueadas para aplicação.
+[Estudo de desenvolvimento, métodos e apêndice](https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/) · [Licença do artigo](https://creativecommons.org/licenses/by/3.0/)

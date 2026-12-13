@@ -1,5 +1,5 @@
 {
-  "version": "1.15.0",
+  "version": "1.16.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1764,6 +1764,53 @@
         "ders-acesso-percebido-a-estrategias",
         "ders-dificuldade-de-consciencia",
         "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "title": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "language": "en",
+      "publication_year": 1985,
+      "kind": "instrumento",
+      "construct_ids": [
+        "gcos-orientacao-autonoma",
+        "gcos-orientacao-controlada",
+        "gcos-orientacao-impessoal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "title": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "language": "de",
+      "publication_year": 2011,
+      "kind": "instrumento",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "title": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "language": "en",
+      "publication_year": 2011,
+      "kind": "versao",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

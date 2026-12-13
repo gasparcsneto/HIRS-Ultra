@@ -736,6 +736,27 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(len(extra), 5)
         self.assertTrue(all(item["fields"]["application"]["status"] == "restrito" for item in extra))
 
+    def test_motivational_orientations_and_repetition_keep_levels_and_operations(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"
+        sources = review.load(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao-fontes.json")
+        batch = review.load(catalog / "ontology-motivational-orientations-and-repetition-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, operations = current_graph(release)
+        factors = {name for name, scopes in parents.items() if "ptq-pensamento-negativo-repetitivo" in scopes}
+        self.assertEqual(factors, {"ptq-qualidades-centrais", "ptq-pouco-produtivo-percebido", "ptq-ocupacao-mental-percebida"})
+        self.assertNotIn("ptq-pensamento-negativo-repetitivo", operations)
+        self.assertEqual(set(operations["ptq-intrusividade"]), {"hirs158-inicio-procurado-ou-espontaneo"})
+        self.assertEqual(set(operations["ptq-repetitividade"]), {"hirs158-retomadas-de-um-assunto-na-janela"})
+        orientations = {name for name, scopes in parents.items() if "gcos-orientacoes-causalidade" in scopes}
+        self.assertEqual(orientations, {"gcos-orientacao-autonoma", "gcos-orientacao-controlada", "gcos-orientacao-impessoal"})
+        entries = [x for x in review.load(catalog / "sire.json")["dossiers"] if x["id"].startswith(("gcos-", "ptq-"))]
+        self.assertEqual(len(entries), 3)
+        self.assertTrue(all(x["fields"]["application"]["status"] == "restrito" for x in entries))
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1898,6 +1919,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-ders-edicoes-e-episodios.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1,5 +1,5 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -243,6 +243,24 @@
         "10.1590/2237-6089-2017-0128",
         "10.1023/B:JOBA.0000007455.08539.94",
         "10.1002/jclp.22404"
+      ]
+    },
+    "gcos-en-deci-ryan-1985": {
+      "query": "\"The general causality orientations scale: Self-determination in personality\"",
+      "doi": [
+        "10.1016/0092-6566(85)90023-6"
+      ]
+    },
+    "ptq-de-ehring-2011": {
+      "query": "\"The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking\"",
+      "doi": [
+        "10.1016/j.jbtep.2010.12.003"
+      ]
+    },
+    "ptq-en-ehring-2011": {
+      "query": "\"The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking\"",
+      "doi": [
+        "10.1016/j.jbtep.2010.12.003"
       ]
     }
   }

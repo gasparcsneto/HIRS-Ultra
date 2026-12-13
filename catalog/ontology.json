@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.157.0",
+  "release": "0.158.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47426,6 +47426,254 @@
         "bjureberg-et-al-ders16-2016"
       ],
       "operationalization": "Em uma ocasião neutra ou de incômodo leve, registrar se alguma opção foi considerada viável na hora e, em campo separado, se algo foi feito ou permaneceu desconhecido."
+    },
+    {
+      "id": "gcos-orientacoes-causalidade",
+      "kind": "subdominio",
+      "label": "Orientações motivacionais na GCOS",
+      "definition": "Agrupamento editorial das três orientações concebidas na GCOS. As três podem coexistir e a estrutura não implica tipos mutuamente exclusivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "id": "gcos-orientacao-autonoma",
+      "kind": "construto",
+      "label": "Orientação para autonomia na GCOS",
+      "definition": "Orientação motivacional proposta para aspectos do ambiente que estimulam interesse, desafio apropriado e informação útil à própria ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "id": "gcos-orientacao-controlada",
+      "kind": "construto",
+      "label": "Orientação controlada na GCOS",
+      "definition": "Orientação motivacional proposta para incentivos, exigências, prazos, diretrizes de terceiros e outras pressões associadas à ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "id": "gcos-orientacao-impessoal",
+      "kind": "construto",
+      "label": "Orientação impessoal na GCOS",
+      "definition": "Orientação motivacional proposta em que a obtenção do resultado desejado é percebida como fora do alcance da própria ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "id": "ptq-recorte-processual",
+      "kind": "subdominio",
+      "label": "Pensamento negativo repetitivo no recorte do PTQ",
+      "definition": "Agrupamento editorial da descrição de pensamento repetitivo centrada em seu curso e seus efeitos percebidos, independentemente do conteúdo específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-pensamento-negativo-repetitivo",
+      "kind": "construto",
+      "label": "Pensamento negativo repetitivo no modelo do PTQ",
+      "definition": "Fator superior proposto para qualidades centrais da repetição, produtividade percebida e ocupação mental associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-qualidades-centrais",
+      "kind": "construto",
+      "label": "Qualidades centrais da repetição no PTQ",
+      "definition": "Agrupamento proposto das qualidades de repetição, intrusão e dificuldade de se desvincular da sequência de pensamentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-pouco-produtivo-percebido",
+      "kind": "construto",
+      "label": "Pouco avanço percebido na sequência de pensamentos (PTQ)",
+      "definition": "Avaliação da própria pessoa de que a sequência repetitiva de pensamentos não produziu progresso relevante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-ocupacao-mental-percebida",
+      "kind": "construto",
+      "label": "Ocupação mental percebida associada à repetição (PTQ)",
+      "definition": "Interferência ou ocupação mental que a própria pessoa associa à presença de pensamento negativo repetitivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-repetitividade",
+      "kind": "faceta",
+      "label": "Retorno repetido de pensamentos (PTQ)",
+      "definition": "Ocorrência reiterada de pensamentos relativos a uma mesma preocupação ou sequência descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-intrusividade",
+      "kind": "faceta",
+      "label": "Aparecimento involuntário percebido de pensamentos (PTQ)",
+      "definition": "Qualidade de aparecer ou voltar sem que a pessoa tenha intencionalmente retomado a sequência de pensamentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "ptq-dificuldade-de-desvincular",
+      "kind": "faceta",
+      "label": "Dificuldade de se desvincular da sequência (PTQ)",
+      "definition": "Dificuldade percebida ao tentar deixar uma sequência repetitiva de pensamentos para passar a outra atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "id": "hirs158-desafio-e-interesse-diante-de-escolha",
+      "kind": "indicador",
+      "label": "Informação nova sobre uma atividade e razão declarada para escolhê-la",
+      "definition": "Registro de informação adicional sobre desafio ou interesse numa atividade e da escolha que a pessoa relata após conhecê-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ],
+      "operationalization": "Distinguir qual informação sobre interesse ou desafio estava disponível antes e depois e se a pessoa declara tê-la usado como razão para a escolha."
+    },
+    {
+      "id": "hirs158-exigencia-externa-e-consequencia-esperada",
+      "kind": "indicador",
+      "label": "Exigência externa e consequência esperada na ocasião",
+      "definition": "Relato de uma exigência externa e da consequência imediata que a pessoa associou a segui-la ou recusá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ],
+      "operationalization": "Em episódio sem dados de terceiros, separar conteúdo genérico da exigência, consequência esperada e ação relatada."
+    },
+    {
+      "id": "hirs158-resultado-desejado-e-influencia-percebida",
+      "kind": "indicador",
+      "label": "Resultado desejado e influência percebida sobre o desfecho",
+      "definition": "Relato de resultado desejado e da possibilidade percebida de alterar esse resultado com as ações disponíveis na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ],
+      "operationalization": "Separar o resultado desejado, a ação acessível e a avaliação declarada de quanto ela poderia mudar o desfecho; registrar quando não for possível avaliar."
+    },
+    {
+      "id": "hirs158-retomadas-de-um-assunto-na-janela",
+      "kind": "indicador",
+      "label": "Retomadas declaradas na mesma janela de tempo",
+      "definition": "Ocorrência declarada de retorno de um assunto de baixo incômodo em uma única janela temporal, sem registrar seu conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ],
+      "operationalization": "Relatar se houve mais de um retorno do mesmo assunto em uma janela curta. Registrar ausência, incerteza ou recorrência sem estimar frequência diária."
+    },
+    {
+      "id": "hirs158-inicio-procurado-ou-espontaneo",
+      "kind": "indicador",
+      "label": "Início procurado ou espontâneo de uma retomada",
+      "definition": "Modo como a pessoa descreve o início de um retorno do assunto, com distinção entre o que buscou de propósito e o que percebeu surgir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ],
+      "operationalization": "Registrar se um retorno selecionado foi iniciado intencionalmente, percebido como espontâneo ou teve início indeterminado, sem guardar o conteúdo."
+    },
+    {
+      "id": "hirs158-tentativa-de-mudar-atividade-e-retorno",
+      "kind": "indicador",
+      "label": "Tentativa de mudar de atividade e retorno percebido",
+      "definition": "Sequência declarada entre tentar dirigir a atenção a outra atividade e perceber retorno ao assunto original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ],
+      "operationalization": "Registrar se houve mudança tentada, qual foi a próxima ação genérica e se ocorreu retorno percebido antes de completá-la."
+    },
+    {
+      "id": "hirs158-avanco-julgado-e-acoes-registradas",
+      "kind": "indicador",
+      "label": "Avanço percebido e ação relatada durante a reflexão",
+      "definition": "Relato que separa se a pessoa percebeu progresso e se pode indicar alguma decisão ou ação concreta durante ou depois do episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ],
+      "operationalization": "Registrar separadamente a avaliação de progresso e a presença, ausência ou desconhecimento de uma ação concreta, sem descrever pensamentos."
+    },
+    {
+      "id": "hirs158-tarefa-concorrente-e-interferencia-declarada",
+      "kind": "indicador",
+      "label": "Tarefa concorrente e interferência atribuída ao pensamento",
+      "definition": "Relato de tarefa que coexistiu com a retomada de um assunto e de eventual interferência que a pessoa atribui a essa coexistência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ],
+      "operationalization": "Registrar o comportamento da tarefa concorrente em termos genéricos e a interferência que a pessoa percebeu, sem estimar capacidade mental ou causalidade."
     }
   ],
   "relations": [
@@ -105839,6 +106087,346 @@
       "source_ids": [
         "bjureberg-et-al-ders16-2016"
       ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacoes-causalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-autonoma",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacoes-causalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-autonoma",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006302",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "deci-ryan-gcos-1985",
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-controlada",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacoes-causalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-controlada",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-externa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "deci-ryan-gcos-1985",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-impessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacoes-causalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "gcos-orientacao-impessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-amotivacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "deci-ryan-gcos-1985",
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-recorte-processual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-pensamento-negativo-repetitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-recorte-processual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-pensamento-negativo-repetitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ehring-et-al-ptq-2011",
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-qualidades-centrais",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-pensamento-negativo-repetitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-pouco-produtivo-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-pensamento-negativo-repetitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-ocupacao-mental-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-pensamento-negativo-repetitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-repetitividade",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-qualidades-centrais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-intrusividade",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-qualidades-centrais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "ptq-dificuldade-de-desvincular",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-qualidades-centrais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-desafio-e-interesse-diante-de-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacao-autonoma",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-exigencia-externa-e-consequencia-esperada",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacao-controlada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-resultado-desejado-e-influencia-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "gcos-orientacao-impessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "deci-ryan-gcos-1985"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-retomadas-de-um-assunto-na-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-repetitividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-inicio-procurado-ou-espontaneo",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-intrusividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-tentativa-de-mudar-atividade-e-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-dificuldade-de-desvincular",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-avanco-julgado-e-acoes-registradas",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-pouco-produtivo-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs158-tarefa-concorrente-e-interferencia-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "ptq-ocupacao-mental-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ehring-et-al-ptq-2011"
+      ]
     }
   ],
   "sources": [
@@ -106986,6 +107574,18 @@
       "id": "bjureberg-et-al-ders16-2016",
       "citation": "Bjureberg et al. (2016). Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16. J Psychopathol Behav Assess 38, 284–296. DOI 10.1007/s10862-015-9514-x. A descrição de métodos distingue seis domínios da DERS-36 e a cobertura de cinco na forma breve. O artigo descreve a ausência de consciência emocional na DERS-16.",
       "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4882111/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "deci-ryan-gcos-1985",
+      "citation": "Deci e Ryan (1985). The general causality orientations scale: Self-determination in personality. Journal of Research in Personality 19(2), 109–134. DOI 10.1016/0092-6566(85)90023-6. O diretório institucional descreve três orientações que podem coexistir numa mesma pessoa.",
+      "locator": "https://selfdeterminationtheory.org/general-causality-orientations-scale/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "ehring-et-al-ptq-2011",
+      "citation": "Ehring et al. (2011). The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking. J Behav Ther Exp Psychiatry 42(2), 225–232. DOI 10.1016/j.jbtep.2010.12.003. Modelo com um fator superior e três inferiores, dados das formas em alemão e inglês e invariância parcial entre amostras.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
       "accessed_on": "2026-12-13"
     }
   ]

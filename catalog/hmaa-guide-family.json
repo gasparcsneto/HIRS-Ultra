@@ -13890,6 +13890,318 @@
           "observable": "Ação realizada ou informação ausente"
         }
       ]
+    },
+    {
+      "id": "refletir_impacto_de_informacao_sobre_atividade",
+      "title": "Refletir sobre uma informação que pesou na escolha",
+      "instruction": "Em uma situação cotidiana ou fictícia, duas atividades estão disponíveis. Uma nova informação esclarece o desafio de uma delas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir informação disponível e razão declarada da escolha.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "gcos-orientacoes-causalidade",
+      "method": "reflexao",
+      "source": "deci-ryan-gcos-1985",
+      "limitation": "Uma escolha situada pode ter mais de uma razão. O registro não mede orientação motivacional estável.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-desafio-e-interesse-diante-de-escolha",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gcos-orientacao-autonoma",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Refletir sobre uma informação que pesou na escolha» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que informação era conhecida antes e que informação foi acrescentada?",
+          "observable": "Informação antes e depois"
+        },
+        {
+          "prompt": "A nova informação influenciou o interesse ou a escolha segundo a sua descrição?",
+          "observable": "Influência atribuída"
+        },
+        {
+          "prompt": "Que outras razões pesaram ou ficaram sem esclarecimento?",
+          "observable": "Razões simultâneas e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_exigencia_e_consequencia_prevista",
+      "title": "Separar uma exigência da consequência prevista",
+      "instruction": "Use uma situação simples e fictícia, como recolher materiais até determinado horário numa oficina. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Registrar separadamente exigência, consequência esperada e escolha relatada.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "gcos-orientacoes-causalidade",
+      "method": "reflexao",
+      "source": "deci-ryan-gcos-1985",
+      "limitation": "A atividade descreve justificativas numa situação. A importância de uma consequência pode variar com o contexto.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-exigencia-externa-e-consequencia-esperada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gcos-orientacao-controlada",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Separar uma exigência da consequência prevista» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que exigência genérica foi apresentada?",
+          "observable": "Exigência descrita"
+        },
+        {
+          "prompt": "Que consequência você esperava se ela fosse seguida ou recusada?",
+          "observable": "Consequência prevista"
+        },
+        {
+          "prompt": "Que ação foi escolhida e o que ainda dependia de informação posterior?",
+          "observable": "Escolha e informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "situar_resultado_e_acao_disponivel",
+      "title": "Situar um resultado e uma ação disponível",
+      "instruction": "Use uma cena fictícia em que a pessoa quer reservar uma sala, mas parte do processo depende da disponibilidade da sala. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Registrar onde a pessoa espera ter influência e onde o desfecho depende de outra condição.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "gcos-orientacoes-causalidade",
+      "method": "reflexao",
+      "source": "deci-ryan-gcos-1985",
+      "limitation": "A descrição exprime expectativa em um cenário. Não indica impotência geral, competência ou influência causal real.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-resultado-desejado-e-influencia-percebida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "gcos-orientacao-impessoal",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar um resultado e uma ação disponível» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual resultado a personagem deseja?",
+          "observable": "Resultado pretendido"
+        },
+        {
+          "prompt": "Que ação ela pode realizar e o que parece inacessível?",
+          "observable": "Ação disponível e limites declarados"
+        },
+        {
+          "prompt": "O que ainda precisaria saber para julgar se a ação afetaria o resultado?",
+          "observable": "Dependência e informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "registrar_retomadas_sem_mencionar_assunto",
+      "title": "Registrar se um assunto voltou na mesma janela",
+      "instruction": "Escolha voluntariamente um intervalo breve e uma situação de incômodo leve. Registre apenas se houve retorno. Preserve o conteúdo do pensamento. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Identificar uma recorrência declarada em um intervalo escolhido.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "ptq-recorte-processual",
+      "method": "reflexao",
+      "source": "ehring-et-al-ptq-2011",
+      "limitation": "O registro é retrospectivo e qualitativo. Não estima frequência diária nem indica condição clínica.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-retomadas-de-um-assunto-na-janela",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ptq-repetitividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Registrar se um assunto voltou na mesma janela» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual intervalo aproximado você escolheu?",
+          "observable": "Janela declarada"
+        },
+        {
+          "prompt": "Um mesmo assunto voltou mais de uma vez, permaneceu presente ou isso ficou incerto?",
+          "observable": "Retorno ou permanência declarada"
+        },
+        {
+          "prompt": "Foi possível distinguir início e fim do intervalo?",
+          "observable": "Incerteza temporal"
+        }
+      ]
+    },
+    {
+      "id": "qualificar_inicio_de_retomada_sem_conteudo",
+      "title": "Qualificar o início de uma retomada",
+      "instruction": "Se desejar, retome um momento cotidiano de baixo incômodo. Registre como percebeu o início, preservando o conteúdo. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir início intencional, espontâneo ou indeterminado segundo o relato.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "ptq-recorte-processual",
+      "method": "reflexao",
+      "source": "ehring-et-al-ptq-2011",
+      "limitation": "Uma recordação posterior pode deixar a origem incerta. O resultado não indica frequência nem intrusão clínica.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-inicio-procurado-ou-espontaneo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ptq-intrusividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Qualificar o início de uma retomada» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que parte do dia você escolheu como referência?",
+          "observable": "Ocasião declarada"
+        },
+        {
+          "prompt": "A retomada foi procurada, percebida de forma espontânea ou teve início incerto?",
+          "observable": "Origem percebida"
+        },
+        {
+          "prompt": "Que informação faltou para distinguir essas possibilidades?",
+          "observable": "Limite do relato"
+        }
+      ]
+    },
+    {
+      "id": "registrar_tentativa_de_mudar_de_atividade",
+      "title": "Registrar uma mudança tentada de atividade",
+      "instruction": "Use uma ocasião de baixo incômodo em que tentou mudar de atividade, se quiser. Preserve o conteúdo do que pensava. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Registrar a tentativa de mudança e sua sequência percebida.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "ptq-recorte-processual",
+      "method": "reflexao",
+      "source": "ehring-et-al-ptq-2011",
+      "limitation": "A sequência declarada admite obstáculos do ambiente e memória incompleta. Não estabelece déficit de controle.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-tentativa-de-mudar-atividade-e-retorno",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ptq-dificuldade-de-desvincular",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Registrar uma mudança tentada de atividade» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Foi possível notar uma tentativa de mudar de atividade?",
+          "observable": "Tentativa percebida"
+        },
+        {
+          "prompt": "Você chegou a realizar a próxima ação antes de perceber algum retorno do assunto?",
+          "observable": "Sequência declarada"
+        },
+        {
+          "prompt": "Há condições externas ou um trecho cuja ordem você não sabe informar?",
+          "observable": "Restrições e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_avanco_percebido_e_acao",
+      "title": "Distinguir avanço percebido e ação realizada",
+      "instruction": "Escolha voluntariamente uma breve reflexão de baixo incômodo. Use apenas categorias genéricas, sem guardar o conteúdo. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Separar uma avaliação de progresso de uma decisão ou ação relatada.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "ptq-recorte-processual",
+      "method": "reflexao",
+      "source": "ehring-et-al-ptq-2011",
+      "limitation": "Uma decisão relatada e o progresso percebido podem ter a mesma fonte. A ausência de ação não estabelece falta de progresso.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-avanco-julgado-e-acoes-registradas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ptq-pouco-produtivo-percebido",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Distinguir avanço percebido e ação realizada» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Você percebeu algum avanço nesse momento?",
+          "observable": "Avaliação de progresso"
+        },
+        {
+          "prompt": "Houve uma decisão ou ação concreta que possa indicar sem descrever o assunto?",
+          "observable": "Presença declarada de ação"
+        },
+        {
+          "prompt": "Que parte ficou incerta ou sem registro?",
+          "observable": "Limites da observação"
+        }
+      ]
+    },
+    {
+      "id": "situar_interferencia_percebida_em_tarefa",
+      "title": "Situar uma interferência percebida durante tarefa",
+      "instruction": "Escolha, se desejar, uma tarefa cotidiana de baixo esforço e descreva apenas condições genéricas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Descrever tarefa concorrente e interferência atribuída sem coletar o conteúdo do pensamento.",
+      "completion": "Guardar apenas as categorias disponíveis e registrar omissão ou incerteza quando aplicáveis.",
+      "edition": "1.0.0",
+      "scope": "ptq-recorte-processual",
+      "method": "reflexao",
+      "source": "ehring-et-al-ptq-2011",
+      "limitation": "O relato guarda a atribuição de quem registra. Fadiga, interrupções e condições externas podem coexistir.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs158-tarefa-concorrente-e-interferencia-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ptq-ocupacao-mental-percebida",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar uma interferência percebida durante tarefa» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de tarefa estava em andamento?",
+          "observable": "Tarefa descrita de forma genérica"
+        },
+        {
+          "prompt": "Você percebeu alguma pausa ou alteração enquanto o assunto retornava?",
+          "observable": "Interferência percebida"
+        },
+        {
+          "prompt": "Havia outra interrupção ou condição e o que permaneceu desconhecido?",
+          "observable": "Condições concorrentes e limites"
+        }
+      ]
     }
   ]
 }

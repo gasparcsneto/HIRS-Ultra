@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -706,6 +706,59 @@
         "ders-dificuldade-de-clareza"
       ],
       "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "name": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "rights_source": "https://selfdeterminationtheory.org/general-causality-orientations-scale/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "gcos-orientacao-autonoma",
+        "gcos-orientacao-controlada",
+        "gcos-orientacao-impessoal"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "name": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "name": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
     }
   ]
 }
