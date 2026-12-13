@@ -3055,6 +3055,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "rdoc-percepcao-modalidades",
             "localizar_alvo_em_duas_linhas",
         ),
+        ("rdoc-percepcao-modalidades", "classificar_contorno_sonoro"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3106,7 +3107,9 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                     && !(length_comparison && index < 3);
                 let recognition = kind == "reconhecimento_arranjos";
                 let preview = fixtures[kind]["preview_step_ms"].as_u64().map(|step| {
-                    step * stimulus["preview"].as_array().unwrap().len() as u64
+                    let frames = stimulus["preview"].as_array().or_else(|| stimulus["audio_frequencies"].as_array())
+                        .unwrap().len();
+                    step * frames as u64
                 });
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
@@ -3219,6 +3222,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "detectar_alvo_em_duas_series"
                 | "reconhecer_arranjo_apos_exposicoes"
                 | "localizar_alvo_em_duas_linhas"
+                | "classificar_contorno_sonoro"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];

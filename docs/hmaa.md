@@ -1092,3 +1092,20 @@ urgência e prazer associado a uma atividade.
 Cada coleta possui finalidade e consentimento próprios, admite
 abstenção e conserva informações de terceiros fora do registro.
 [Revisão das fontes e dos indicadores](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo)
+
+### Classificação de dois tons
+
+O catálogo 1.41.0 propõe oito tentativas de classificação auditiva
+com dois pares de tons. As frequências são geradas no navegador. Cada
+tom tem 220 ms programados, seguidos de 130 ms de silêncio. A consulta
+visual começa após o término informado pelo navegador e uma pausa
+programada de 500 ms. A pessoa escolhe se a altura subiu ou desceu.
+A direção tem a mesma frequência em cada par, com ordem fixa.
+
+O registro da execução inclui a duração de software da reprodução e
+os tempos da consulta, com omissão, interrupção e confiança facultativa.
+Se a reprodução falhar, a tentativa é interrompida. A aplicação gera
+seus próprios sinais sem captar áudio. Equipamento, volume, ruído e
+audibilidade podem influenciar as respostas. A latência da consulta é
+medida por software; precisão física e comparabilidade entre aparelhos
+continuam em aberto. [Percepção auditiva, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203)

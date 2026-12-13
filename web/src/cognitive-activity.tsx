@@ -64,11 +64,32 @@ type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
+    audio_frequencies?: [number, number];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
     length_case?: LengthCase; directional_cue?: DirectionalCue }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
+
+function tonePair(context: AudioContext, frequencies: [number, number], windowMs: number) {
+  const frames = Math.round(context.sampleRate * windowMs / 1000)
+  const buffer = context.createBuffer(1, frequencies.length * frames, context.sampleRate)
+  const samples = buffer.getChannelData(0)
+  const toneSeconds = 0.22
+  const fadeSeconds = 0.01
+  frequencies.forEach((frequency, tone) => {
+    const count = Math.min(frames, Math.floor(context.sampleRate * toneSeconds))
+    for (let index = 0; index < count; index++) {
+      const time = index / context.sampleRate
+      const envelope = Math.min(1, time / fadeSeconds, (toneSeconds - time) / fadeSeconds)
+      samples[tone * frames + index] = 0.06 * envelope * Math.sin(2 * Math.PI * frequency * time)
+    }
+  })
+  const player = context.createBufferSource()
+  player.buffer = buffer
+  player.connect(context.destination)
+  return player
+}
 
 function DirectionalCueBoard({ cue }: { cue: DirectionalCue }) {
   return <div role="img" aria-label="Pista visual de direção" className="cognitive-directional-cue"
@@ -315,6 +336,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const [basis, setBasis] = useState<InformationBasis | ''>('')
   const work = useRef<HTMLDivElement>(null)
   const timer = useRef<number | null>(null)
+  const activeAudio = useRef<AudioContext | null>(null)
   const cycle = useRef(0)
   const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null })
   const running = useRef(false)
@@ -347,6 +369,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     cycle.current += 1
     if (timer.current !== null) window.clearTimeout(timer.current)
     timer.current = null
+    const audio = activeAudio.current
+    activeAudio.current = null
+    if (audio) void audio.close().catch(() => undefined)
   }
 
   function interrupt(reason: Interruption['reason'] = 'manual') {
@@ -489,7 +514,39 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       })
       const preview = fixed?.preview
       const step = design?.preview_step_ms
-      if (preview?.length && step) {
+      const frequencies = fixed?.audio_frequencies
+      if (frequencies && step) {
+        const failAudio = () => {
+          if (cycle.current !== token) return
+          interrupt()
+          setMessage('Áudio indisponível para esta tentativa. Confira a saída de som antes de tentar novamente.')
+        }
+        try {
+          const audio = new AudioContext()
+          activeAudio.current = audio
+          const player = tonePair(audio, frequencies, step)
+          schedule(3500, failAudio)
+          void audio.resume().then(() => {
+            if (cycle.current !== token) return
+            if (audio.state !== 'running') return failAudio()
+            const began = performance.now()
+            player.onended = () => {
+              if (cycle.current !== token) return
+              const elapsed = Math.round(performance.now() - began)
+              const nominal = step * frequencies.length
+              if (elapsed < nominal - 100 || elapsed > nominal + 800) return failAudio()
+              if (timer.current !== null) window.clearTimeout(timer.current)
+              timer.current = null
+              timing.current.preview = elapsed
+              setScreen({ view: 'aguarde' })
+              presentQuestion()
+            }
+            player.start()
+          }).catch(failAudio)
+        } catch {
+          failAudio()
+        }
+      } else if (preview?.length && step) {
         schedule(400, () => {
           const began = performance.now()
           const show = (index: number) => {

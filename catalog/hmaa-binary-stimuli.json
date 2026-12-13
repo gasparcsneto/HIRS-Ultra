@@ -4977,5 +4977,93 @@
         "expected": true
       }
     ]
+  },
+  "classificar_contorno_sonoro": {
+    "indicator": "hirs124-identificacao-auditiva-classe",
+    "labels": [
+      "Par de 330 e 495 Hz",
+      "Par de 440 e 660 Hz"
+    ],
+    "legend": "Classificação original de dois tons",
+    "prompt": "O segundo tom foi mais agudo ou mais grave?",
+    "yes": "Mais agudo",
+    "no": "Mais grave",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      }
+    ]
   }
 }

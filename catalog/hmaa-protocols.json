@@ -1,5 +1,5 @@
 {
-  "version": "1.40.0",
+  "version": "1.41.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -15775,6 +15775,36 @@
               "observable": "Experiência facultativa"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "classificar_contorno_sonoro",
+      "title": "Comparar a altura de dois tons",
+      "scope": "rdoc-percepcao-modalidades",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um volume confortável. Ao iniciar uma tentativa, escute os dois tons. Indique se o segundo pareceu mais agudo ou mais grave. Se não ouvir bem, pode pausar ou encerrar.",
+      "protocol": {
+        "purpose": "Descrever como a pessoa classifica a direção de mudança de altura em duas condições sonoras autorais.",
+        "completion": "Guardar escolhas, omissões, confiança facultativa, interrupções e marcas do início da consulta no navegador.",
+        "limitation": "A reprodução pode variar com o equipamento, ambiente e audição. A latência de software pertence à consulta visual, e o experimento não mede limiar auditivo, audição clínica ou latência física.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas de software nesta atividade auditiva. A tarefa não grava o ambiente.",
+        "atlas_node": "hirs124-identificacao-auditiva-classe",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "classificar_contorno_sonoro",
+          "reason": "Tons sintéticos autorais em dois pares de frequências. A unidade Behavior da percepção auditiva no RDoC orienta a descrição de classe apresentada e escolhida."
         }
       }
     }

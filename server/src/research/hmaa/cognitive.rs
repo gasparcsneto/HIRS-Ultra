@@ -39,6 +39,7 @@ struct BinaryStimulus {
     object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
+    audio_frequencies: Option<[u16; 2]>,
     contour: Option<[[u8; 4]; 5]>,
     segments: Option<Vec<[u8; 4]>>,
     transform: Option<GridTransform>,
@@ -334,7 +335,32 @@ impl GridTransform {
 }
 
 impl BinaryStimulus {
+    fn preview_frames(&self) -> usize {
+        self.audio_frequencies
+            .as_ref()
+            .map_or(self.preview.len(), |tones| tones.len())
+    }
+
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ClassificarContornoSonoro {
+            let pair = match self.condition {
+                0 => [330, 495],
+                1 => [440, 660],
+                _ => return None,
+            };
+            let [first, second] = self.audio_frequencies?;
+            let higher = first < second;
+            let ordered = if higher {
+                [first, second]
+            } else {
+                [second, first]
+            };
+            return (ordered == pair
+                && self.expected == higher
+                && self.display.is_empty()
+                && self.preview.is_empty())
+            .then_some(higher);
+        }
         if kind == Kind::LocalizarAlvoEmDuasLinhas {
             let (upper, lower) = self.display.split_once(" │ ")?;
             let width = match self.condition {
@@ -592,6 +618,7 @@ pub enum Kind {
     DetectarAlvoEmDuasSeries,
     ReconhecerArranjoAposExposicoes,
     LocalizarAlvoEmDuasLinhas,
+    ClassificarContornoSonoro,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -893,6 +920,7 @@ pub enum Block {
     DetectarAlvoEmDuasSeries { trials: Vec<Detection> },
     ReconhecerArranjoAposExposicoes { trials: Vec<Detection> },
     LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
+    ClassificarContornoSonoro { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1181,6 +1209,7 @@ impl Block {
                 (trials, Kind::ReconhecerArranjoAposExposicoes)
             }
             Self::LocalizarAlvoEmDuasLinhas { trials } => (trials, Kind::LocalizarAlvoEmDuasLinhas),
+            Self::ClassificarContornoSonoro { trials } => (trials, Kind::ClassificarContornoSonoro),
 
             _ => return None,
         };
@@ -1285,11 +1314,12 @@ impl Detection {
     }
 
     fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
+        let frames = stimulus.preview_frames();
         match (design.preview_step_ms, self.preview_ms) {
-            (None, None) => stimulus.preview.is_empty(),
+            (None, None) => frames == 0,
             (Some(step), Some(ms)) => {
-                let nominal = step * stimulus.preview.len() as u32;
-                !stimulus.preview.is_empty()
+                let nominal = step * frames as u32;
+                frames > 0
                     && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
                     && ms < self.onset_ms
                     && design
@@ -1604,7 +1634,8 @@ impl Submission {
             | Block::DetectarAlvoComDistrator { .. }
             | Block::DetectarAlvoEmDuasSeries { .. }
             | Block::ReconhecerArranjoAposExposicoes { .. }
-            | Block::LocalizarAlvoEmDuasLinhas { .. } => {
+            | Block::LocalizarAlvoEmDuasLinhas { .. }
+            | Block::ClassificarContornoSonoro { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
@@ -1815,6 +1846,10 @@ mod tests {
     #[test]
     fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
         for (kind, code) in [
+            (
+                Kind::ClassificarContornoSonoro,
+                "classificar_contorno_sonoro",
+            ),
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
@@ -1831,7 +1866,7 @@ mod tests {
         ] {
             let d = &BINARY_DESIGNS[&kind];
             let trial = &d.trials[0];
-            let nominal = d.preview_step_ms.unwrap() * trial.preview.len() as u32;
+            let nominal = d.preview_step_ms.unwrap() * trial.preview_frames() as u32;
             let record = json!({"device":"celular","interruptions":0,"duration_ms":7000,
                 "block":{"kind":code,"trials":[{"signal_present":trial.expected,"response":null,
                     "onset_ms":nominal+700,"response_ms":null,"frame_ms":16,"input":null,"confidence":null}]}});

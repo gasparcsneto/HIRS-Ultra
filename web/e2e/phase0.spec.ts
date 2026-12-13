@@ -2751,3 +2751,40 @@ test('localização visual conserva duas linhas e salva a escolha em tela estrei
   await page.reload()
   await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
 })
+
+test('classificação de tons espera a reprodução e mantém o rascunho', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc-percepcao-modalidades&protocolo=classificar_contorno_sonoro&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar a altura de dois tons/ }).click()
+  const task = page.getByRole('group', { name: 'Classificação original de dois tons', exact: true })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const answer = task.getByRole('button', { name: 'Mais agudo', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(answer).not.toBeVisible()
+  await answer.click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('classificar_contorno_sonoro')
+  expect(block.trials).toHaveLength(1)
+  const trial = block.trials[0]
+  expect(trial).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(trial.preview_ms).toBeGreaterThanOrEqual(600)
+  expect(trial.onset_ms - trial.preview_ms).toBeGreaterThanOrEqual(500)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+})
