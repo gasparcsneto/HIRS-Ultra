@@ -224,3 +224,48 @@ e a retenção. Validade e aplicação individuais seguem em revisão.
 ```sh
 python3 scripts/compare_multimethod_calibration.py --curvature-study --output /tmp/hirs-curvatura.json
 ```
+
+### Erro compartilhado entre a referência e um método
+
+A auditoria marginal pode verificar localização e escala da referência
+e ainda deixar indeterminada a covariância de seus erros com os do
+método. Em pares sintéticos, a referência conserva seu próprio desvio
+padrão de erro (0,20). O ensaio varia a correlação desse erro com o do
+primeiro método entre −0,60, zero e +0,60. Usa pontes com desvio do
+estado conhecido de 0,60 e 1, 64 ou 128 pares e sementes separadas de
+desenvolvimento e validação. O alvo fora da amostra continua na escala
+original.
+
+A inclinação do ajuste afim usa a covariância amostral entre referência
+e método projetado, deduzida da covariância dos erros, e divide pelo
+sinal estimado da referência. Com os mesmos pares, um braço assume
+covariância zero e outro recebe a covariância geradora. O segundo é um
+comparador que dispõe de informação indisponível numa aplicação real.
+O cálculo foi conferido também pelas equações de estimação resolvidas
+com SciPy. A saída anterior de transferência afim foi reproduzida byte
+a byte e os braços coincidiram exatamente no controle de correlação zero.
+
+Na validação da ponte mais estreita com 128 pares, a auditoria marginal
+reteve 2.040 de 2.048 réplicas em cada braço. A cobertura dos intervalos
+nominais de 90% entre as retidas foi a seguinte.
+
+| Correlação geradora | Hipótese sobre os erros | Viés na inclinação | Cobertura marginal | Cauda inferior | Cauda superior | Largura média | RMSE |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| −0,60 | Independência | −0,068 | 87,3% | 82,5% | 87,2% | 0,799 | 0,266 |
+| −0,60 | Covariância conhecida | +0,004 | 88,8% | 88,1% | 85,1% | 0,741 | 0,235 |
+| 0 | Ambos os ajustes | +0,003 | 88,5% | 90,2% | 83,7% | 0,727 | 0,231 |
+| +0,60 | Independência | +0,073 | 87,0% | 81,8% | 80,1% | 0,667 | 0,222 |
+| +0,60 | Covariância conhecida | +0,001 | 88,1% | 90,2% | 83,7% | 0,714 | 0,226 |
+
+Com correlação positiva, assumir independência reduziu o RMSE marginal
+nesse recorte, junto com intervalos mais estreitos e pior cobertura nas
+duas extremidades. Mesmo com a covariância geradora, a cobertura ficou
+abaixo da nominal na cauda superior. A aprovação marginal da referência
+não justifica a fusão se a origem conjunta dos erros for desconhecida.
+Na aplicação, mantenha a abstenção para essa fusão até que a dependência
+seja defensavelmente limitada ou avaliada em uma calibração pareada
+independente. Nenhuma estimativa individual usa este ensaio.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-dependence --output /tmp/hirs-dependencia-referencia.json
+```

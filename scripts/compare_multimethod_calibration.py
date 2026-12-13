@@ -32,6 +32,7 @@ MIN_REFERENCE_SIGNAL = .10
 MIN_TRANSFER_SLOPE = .25
 CURVATURE_SEEDS = {"development": (11909, 11939), "validation": (13001, 13003, 13007, 13009)}
 REFERENCE_KNOTS = (-2., -1., 0., 1., 2.)
+REFERENCE_DEPENDENCE_SEEDS = {"development": (14009, 14011), "validation": (15013, 15017, 15031, 15053)}
 
 
 def fit_measurement(theta, y):
@@ -206,8 +207,8 @@ def anchor_equivalence(truth, observed):
             & (np.abs(load[..., 0] - 1) + critical * load_se <= SCALE_MARGIN))
 
 
-def affine_transfer(reference, method, target, target_variance, error_variance):
-    """Fit an inverse affine transfer with known reference-error variance."""
+def affine_transfer(reference, method, target, target_variance, error_variance, *, error_covariance=0.):
+    """Fit an inverse affine transfer with fixed reference-error moments."""
     n = reference.shape[-1]
     r_mean = reference.mean(axis=-1)
     m_mean = method.mean(axis=-1)
@@ -219,7 +220,7 @@ def affine_transfer(reference, method, target, target_variance, error_variance):
     signal = sample_variance - error_variance
     supported = signal > MIN_REFERENCE_SIGNAL
     denominator = np.where(supported, signal, 1.)
-    slope = sample_covariance / denominator
+    slope = (sample_covariance - error_covariance) / denominator
     estimable = supported & (slope > MIN_TRANSFER_SLOPE)
     safe_slope = np.where(estimable, slope, 1.)
     difference = target - m_mean
@@ -373,15 +374,83 @@ def curvature_study():
                 equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, designs=designs, results=results)
 
 
+def reference_dependence_study():
+    """Evaluate a marginally aligned reference with a correlated-in-pair error."""
+    reference_example = np.linspace(-1.5, 1.5, num=16)
+    method_example = .4 + 1.2 * reference_example + .03 * np.cos(reference_example)
+    error_covariance = .025
+    error_variance = .04
+
+    def estimating_equations(params):
+        residuals = method_example - params[0] - params[1] * reference_example
+        return [
+            residuals.mean(),
+            reference_example @ residuals / (len(reference_example) - 1)
+            + error_variance * params[1] - error_covariance,
+        ]
+
+    alternate = root(estimating_equations, [0., 1.])
+    np.testing.assert_(alternate.success)
+    estimate, _, slope, valid = affine_transfer(
+        reference_example, method_example, 1., .04, error_variance, error_covariance=error_covariance,
+    )
+    np.testing.assert_(valid)
+    np.testing.assert_allclose(
+        [slope, estimate], [alternate.x[1], (1. - alternate.x[0]) / alternate.x[1]], atol=1e-12, rtol=0,
+    )
+
+    bridge_spreads = (.6, 1.)
+    reference_correlations = (-.6, 0., .6)
+    paired_sizes = (64, 128)
+    reference_variance = SCALE_REFERENCE_SD**2
+    covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    results = []
+    for phase, seeds in REFERENCE_DEPENDENCE_SEEDS.items():
+        (anchor, operator, variance, paired, method_noise, independent_noise,
+         truth, target_noise, audit_truth, audit_noise) = [
+            np.concatenate(column) for column in zip(*scale_draws(seeds))]
+        audit_passes = anchor_equivalence(audit_truth, audit_truth + audit_noise)
+        target = np.sum(operator * (truth[:, None] * LOADS + INTERCEPTS + target_noise - anchor), axis=-1)
+        for spread in bridge_spreads:
+            bridge = spread * paired
+            methods = bridge[..., None] * LOADS + INTERCEPTS + method_noise
+            projected = np.sum(operator[:, None, :] * (methods - anchor[:, None, :]), axis=-1)
+            for correlation in reference_correlations:
+                shared = correlation * SCALE_REFERENCE_SD / METHOD_SD[0]
+                reference = bridge + shared * method_noise[..., 0] + np.sqrt(1 - correlation**2) * independent_noise
+                known_covariance = shared * (operator @ covariance[:, 0])
+                for n in paired_sizes:
+                    r, m = reference[:, :n], projected[:, :n]
+                    for model, correction in (("independence_assumed", 0.), ("oracle_covariance", known_covariance)):
+                        estimate, forecast_variance, slope, estimable = affine_transfer(
+                            r, m, target, variance, reference_variance, error_covariance=correction,
+                        )
+                        results.append(dict(
+                            phase=phase, bridge_spread=spread, pairs=n, reference_error_rho=correlation,
+                            model=model, marginal_audit_passes=int(audit_passes.sum()),
+                            slope_bias=float(np.mean(slope[estimable] - 1)) if estimable.any() else None,
+                            statistics=statistics(truth, estimate, critical * np.sqrt(forecast_variance),
+                                                  audit_passes, estimable),
+                        ))
+    return dict(nominal=NOMINAL, seeds=REFERENCE_DEPENDENCE_SEEDS, bridge_spreads=bridge_spreads,
+                paired_sizes=paired_sizes, reference_correlations=reference_correlations,
+                replicates_per_seed=REPLICATES, calibration_n=CALIBRATION_N, correlation=SCALE_CORRELATION,
+                equivalence_margin=SCALE_MARGIN, gate_alpha=GATE_ALPHA, tail=TAIL, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     study_group = parser.add_mutually_exclusive_group()
     study_group.add_argument("--scale-study", action="store_true", help="experimento de viés de escala e erro na referência")
     study_group.add_argument("--curvature-study", action="store_true", help="auditoria sintética de curvatura da referência")
+    study_group.add_argument("--reference-dependence", action="store_true", help="simula o erro da referência dependente do método")
     args = parser.parse_args()
     start = perf_counter()
-    if args.curvature_study:
+    if args.reference_dependence:
+        results = reference_dependence_study()
+    elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:
         results = scale_study()
