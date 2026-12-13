@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.162.0",
+  "release": "0.163.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47971,6 +47971,136 @@
         "cogatlas-tarefas-2026-12-13"
       ],
       "operationalization": "Em oito tentativas originais, registrar espera programada, marca de apresentação, acionamento e limite da janela. Distinguir acionamentos precoces, omissões e interrupções. Informar dispositivo e forma de entrada."
+    },
+    {
+      "id": "hirs163-unidade-conservada-em-calculo",
+      "kind": "indicador",
+      "label": "Operação aplicada e unidade em cálculo curto",
+      "definition": "Registrar uma operação aritmética usada em uma situação original com unidade conhecida. Distinguir seleção da operação, resultado e conferência de unidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Escreva o cálculo para descobrir quantos cartões faltam para completar 12 com 7 já disponíveis. Guarde a operação usada, a unidade do resultado e uma verificação independente."
+    },
+    {
+      "id": "hirs163-interpretacao-de-notacao-antes-de-calcular",
+      "kind": "indicador",
+      "label": "Convenção matemática identificada antes do cálculo",
+      "definition": "Registrar a leitura de igualdade e desigualdade e a relação descrita entre duas quantidades, sem realizar operações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Compare as escritas 4 = 4 e 4 ≤ 6. Explique que relação cada sinal comunica ou declare que o significado ficou indeterminado. Distinga explicação própria de definição consultada."
+    },
+    {
+      "id": "hirs163-pistas-de-separacao-sonora",
+      "kind": "indicador",
+      "label": "Pistas referidas para separar componentes sonoros simultâneos",
+      "definition": "Registrar se componentes sonoros momentaneamente simultâneos foram percebidos juntos, separados ou ficaram indeterminados, conservando a pista citada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Se houver um lugar tranquilo com dois sons cotidianos simultâneos, descreva em palavras próprias o que eles pareciam ter de diferente ou semelhante. Registre somente as marcas descritivas, sem anexar áudio."
+    },
+    {
+      "id": "hirs163-criterio-definido-entre-objetivos",
+      "kind": "indicador",
+      "label": "Critério escolhido entre dois objetivos incompatíveis",
+      "definition": "Registrar qual objetivo foi escolhido e o critério observável de conclusão, antes de escolher procedimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Imagine que uma atividade permite enviar um texto completo amanhã ou um resumo hoje. Escolha e registre um critério de conclusão para o objetivo que adotaria, antes de pensar na execução."
+    },
+    {
+      "id": "hirs163-licao-reutilizada-com-condicao",
+      "kind": "indicador",
+      "label": "Lição retomada diante de um problema diferente",
+      "definition": "Registrar uma lição formulada após um problema e a condição que sustentaria, ou impediria, sua transferência a outro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Pense em dois problemas simples e sem dados pessoais. No segundo, explique em que condição você tentaria a estratégia que extraiu do primeiro e quando a evitaria."
+    },
+    {
+      "id": "hirs163-conhecimento-anterior-identificado",
+      "kind": "indicador",
+      "label": "Conhecimento anterior recuperado para representar um problema",
+      "definition": "Distinguir fato ou regra já conhecido, informação apresentada no enunciado e consulta adicional necessária.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Imagine que quatro pessoas planejam reunir quatro cartões de cores variadas com apenas duas cores disponíveis. Descreva uma regra que você já conhecia e usou para entender o problema, ou marque que precisaria consultar algo."
+    },
+    {
+      "id": "hirs163-acao-visivel-separada-de-intencao",
+      "kind": "indicador",
+      "label": "Movimento observado separado da interpretação social",
+      "definition": "Registrar a ordem de uma ação visível e a interpretação proposta em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ],
+      "operationalization": "Imagine alguém virando um cartão e apontando uma linha enquanto outra pessoa olha. Indique primeiro o que foi descrito, depois uma interpretação possível ou deixe-a em aberto."
+    },
+    {
+      "id": "hirs163-atribuicao-propria-com-exemplo",
+      "kind": "indicador",
+      "label": "Atribuição sobre si acompanhada de uma observação situada",
+      "definition": "Registrar uma descrição atribuída a si, a ação a que ela se refere e o que ficou sem confirmação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ],
+      "operationalization": "Escolha uma tarefa simples que você fez neste laboratório. Se quiser, diga algo sobre sua forma de lidar com a tarefa, indicando qual observação dessa execução sustenta a descrição."
+    },
+    {
+      "id": "hirs163-hipoteses-mentais-com-pista-discriminante",
+      "kind": "indicador",
+      "label": "Interpretações alternativas de um estado mental e pista que as distinguiria",
+      "definition": "Registrar duas interpretações possíveis de um evento social e a informação ainda ausente que ajudaria a distingui-las.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ],
+      "operationalization": "Imagine duas pessoas organizando cartões. Uma delas parou de falar quando mudou o assunto. Se possível, formule duas explicações para o estado dessa pessoa e uma informação que permitiria comparar as explicações, sem escolher uma como fato."
+    },
+    {
+      "id": "hirs163-expressao-vocal-propria-com-ocorrencia",
+      "kind": "indicador",
+      "label": "Produção vocal própria em uma oportunidade definida",
+      "definition": "Registrar se uma expressão vocal neutra foi produzida, tentada parcialmente ou deliberadamente omitida, sem reter som ou transcrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Se desejar, diga uma palavra neutra inventada por você mesmo em ambiente privado. Registre só a ocorrência da tentativa e a presença de interrupção ou impossibilidade. A palavra pode ficar fora do registro."
     }
   ],
   "relations": [
@@ -107045,6 +107175,146 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "cogatlas-tarefas-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-unidade-conservada-em-calculo",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gq-a3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-interpretacao-de-notacao-antes-de-calcular",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gq-km",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-pistas-de-separacao-sonora",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09aca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-criterio-definido-entre-objetivos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-meta-delimitada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-licao-reutilizada-com-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-reflexao-entre-instancias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-conhecimento-anterior-identificado",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-recuperacao-de-conhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-acao-visivel-separada-de-intencao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-atribuicao-propria-com-exemplo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-autoconhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-hipoteses-mentais-com-pista-discriminante",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-mentalizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs163-expressao-vocal-propria-com-ocorrencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000052",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
       ]
     }
   ],

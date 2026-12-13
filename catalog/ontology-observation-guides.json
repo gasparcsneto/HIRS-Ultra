@@ -1,6 +1,6 @@
 {
-  "version": "1.68.0",
-  "ontology_release": "0.162.0",
+  "version": "1.69.0",
+  "ontology_release": "0.163.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8017,6 +8017,66 @@
       "context": "Execução em navegador com condições locais declaradas, modo de entrada preservado e sem identificação do dispositivo.",
       "window": "Da abertura da tentativa à ação ou término do prazo, com marca de apresentação separada.",
       "limitation": "A emissão física e a latência do monitor e do controle são desconhecidas. Antecipações, quadros demorados, interrupções e omissões ficam registradas separadamente."
+    },
+    "hirs163-unidade-conservada-em-calculo": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Uma situação de contagem com meta e total já disponíveis.",
+      "window": "Da leitura dos dois números à conferência.",
+      "limitation": "O registro diferencia cálculo e unidade no problema apresentado, com desempenho dependente de conhecimento, leitura e revisão. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-interpretacao-de-notacao-antes-de-calcular": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Duas expressões numéricas originais contendo convenções de leitura.",
+      "window": "Da apresentação à leitura ou consulta declarada.",
+      "limitation": "Conhecimento da notação observado em dois casos. Familiaridade escolar e consulta podem contribuir. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-pistas-de-separacao-sonora": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Dois sons cotidianos neutros percebidos localmente.",
+      "window": "Trecho breve em que os sons coexistam.",
+      "limitation": "Fonte física, qualidade auditiva e separação percebida podem divergir. A atividade não avalia audição. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-criterio-definido-entre-objetivos": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Cenário original com duas finalidades concorrentes.",
+      "window": "Antes da seleção de um procedimento.",
+      "limitation": "A escolha descreve a meta naquele cenário. Preferência, restrição de prazo e conhecimento do contexto ficam separados. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-licao-reutilizada-com-condicao": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Dois problemas de baixo risco com procedimentos parcialmente comparáveis.",
+      "window": "Após o primeiro problema e antes da próxima tentativa.",
+      "limitation": "O registro descreve a transferência proposta. A estratégia ainda pode falhar quando a condição não estiver presente. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-conhecimento-anterior-identificado": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Problema inventado com materiais e objetivos simples.",
+      "window": "Da primeira leitura à representação do problema.",
+      "limitation": "O relato de recuperação não permite determinar quando a regra foi aprendida nem verificar sozinho a sua correção. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-acao-visivel-separada-de-intencao": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Cenário original breve com comportamento explicitamente descrito.",
+      "window": "Da leitura da sequência à interpretação facultativa.",
+      "limitation": "A atribuição de uma intenção não confirma o estado mental da pessoa, mesmo quando a descrição do movimento está completa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-atribuicao-propria-com-exemplo": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Autorrelato opcional sobre uma atividade neutra do laboratório.",
+      "window": "Depois da execução e antes da consulta a outras fontes.",
+      "limitation": "Uma atribuição situada expressa autopercepção contextual. Não estabelece traço estável nem validade da interpretação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-hipoteses-mentais-com-pista-discriminante": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Cenário social original, com estado mental não declarado.",
+      "window": "Após ler o evento e antes de receber informação complementar.",
+      "limitation": "As interpretações são hipóteses relativas ao cenário. A atividade não avalia a capacidade individual de mentalização. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs163-expressao-vocal-propria-com-ocorrencia": {
+      "method": "Registro orientado de investigação individual com campos distintos para ocorrência e limites.",
+      "context": "Produção vocal própria e voluntária, sem gravação.",
+      "window": "Do início da oportunidade à tentativa ou recusa.",
+      "limitation": "O resultado descreve uma ocorrência autoobservada. Língua, condições de voz e acesso de quem participa limitam comparações. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

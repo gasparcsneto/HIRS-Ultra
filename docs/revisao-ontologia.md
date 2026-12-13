@@ -977,3 +977,19 @@ Variações de renderização, acionamento, antecipação e condições de visã
 permitem descrever a execução local. A verificação da tela e do controle
 em relação ao tempo físico exige instrumentação independente.
 [Folha de curadoria](../catalog/sources/hio-observavel-sinal-visual-unico.tsv) · [Registros de tarefas do Cognitive Atlas](https://www.cognitiveatlas.org/api/v-alpha/task)
+
+### Atlas 0.163.0. Operações cognitivas situadas
+
+Dez construtos e facetas existentes recebem um primeiro indicador
+direto em sete macrodomínios. Os registros distinguem leitura de
+notação, aplicação e verificação de uma operação, separação sonora
+percebida, meta definida, condição de transferência, conhecimento
+recordado, ação social descrita, autodescrição, hipóteses sobre estados
+mentais e tentativa de expressão vocal. A folha de cada indicador
+aponta para sua referência, seu contexto, janela e limitação.
+[Folha de curadoria](../catalog/sources/hio-observaveis-cognitivos-situados.tsv)
+
+Os roteiros são originais do HIRS e cada coleta exige consentimento
+próprio. Os relatos sustentam descrições das situações escolhidas.
+O laboratório oferece indeterminação e ausência de observação e
+preserva a diferença entre ação descrita e hipótese.

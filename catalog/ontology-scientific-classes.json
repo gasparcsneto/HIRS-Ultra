@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.162.0",
+  "ontology_release": "0.163.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3903,6 +3903,16 @@
     "hirs161-sorriso-visivel-e-fronteiras-do-trecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs161-transicao-abrupta-em-movimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs161-trecho-audivel-sem-enunciado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs162-sinal-unico-acionamento-e-tempo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs162-sinal-unico-acionamento-e-tempo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-acao-visivel-separada-de-intencao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-atribuicao-propria-com-exemplo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-conhecimento-anterior-identificado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-criterio-definido-entre-objetivos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-expressao-vocal-propria-com-ocorrencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-hipoteses-mentais-com-pista-discriminante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-interpretacao-de-notacao-antes-de-calcular": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-licao-reutilizada-com-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-pistas-de-separacao-sonora": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs163-unidade-conservada-em-calculo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.78.0",
+  "version": "1.79.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -23320,6 +23320,456 @@
           "reason": "Tarefa original com um estímulo esperado, uma resposta e espera programada variável.",
           "steps": [],
           "experiment": "sinal_visual_unico"
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "conferir_operacao_e_unidade",
+      "title": "Conferir operação e unidade de um cálculo",
+      "instruction": "Escreva o cálculo para descobrir quantos cartões faltam para completar 12 com 7 já disponíveis. Guarde a operação usada, a unidade do resultado e uma verificação independente. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-gq",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma operação aritmética usada em uma situação original com unidade conhecida. Distinguir seleção da operação, resultado e conferência de unidade.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "O registro diferencia cálculo e unidade no problema apresentado, com desempenho dependente de conhecimento, leitura e revisão.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Conferir operação e unidade de um cálculo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-unidade-conservada-em-calculo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs163-unidade-conservada-em-calculo, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual era a quantidade disponível e a meta?",
+              "observable": "Quantidades e unidades declaradas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que operação você usou e que quantidade encontrou?",
+              "observable": "Operação utilizada e quantidade calculada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como você conferiu o cálculo e a unidade?",
+              "observable": "Verificação da operação e unidade"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "explicar_sentido_de_dois_sinais",
+      "title": "Explicar a relação entre números escritos",
+      "instruction": "Compare as escritas 4 = 4 e 4 ≤ 6. Explique que relação cada sinal comunica ou declare que o significado ficou indeterminado. Distinga explicação própria de definição consultada. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "chc21-gq",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a leitura de igualdade e desigualdade e a relação descrita entre duas quantidades, sem realizar operações.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "Conhecimento da notação observado em dois casos. Familiaridade escolar e consulta podem contribuir.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Explicar a relação entre números escritos». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-interpretacao-de-notacao-antes-de-calcular",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs163-interpretacao-de-notacao-antes-de-calcular, revisão 1. Fonte mcgrew-chc-codebook-2014. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual significado você atribuiu ao sinal da primeira escrita?",
+              "observable": "Relação atribuída a ="
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que relação você reconheceu no sinal da segunda escrita?",
+              "observable": "Relação atribuída a ≤"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você consultou uma fonte ou ficou em dúvida em alguma escrita?",
+              "observable": "Consulta ou incerteza registrada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_separacao_de_sons_concomitantes",
+      "title": "Descrever se dois sons pareciam separados",
+      "instruction": "Se houver um lugar tranquilo com dois sons cotidianos simultâneos, descreva em palavras próprias o que eles pareciam ter de diferente ou semelhante. Registre somente as marcas descritivas, sem anexar áudio. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-organizacao-de-informacao-sensorial",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar se componentes sonoros momentaneamente simultâneos foram percebidos juntos, separados ou ficaram indeterminados, conservando a pista citada.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "Fonte física, qualidade auditiva e separação percebida podem divergir. A atividade não avalia audição.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever se dois sons pareciam separados». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-pistas-de-separacao-sonora",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de pratica_com_som, edição 1.0.0. Indicador hirs163-pistas-de-separacao-sonora, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais sons ou partes de som estavam presentes no mesmo trecho?",
+              "observable": "Componentes sonoros e coexistência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Eles pareciam separados, juntos ou você ficou em dúvida? O que orientou a percepção?",
+              "observable": "Agrupamento percebido e pista declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que ruído, distância ou outra condição dificultou a escuta?",
+              "observable": "Condições e limites da escuta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "declarar_criterio_antes_de_escolher_procedimento",
+      "title": "Definir como reconhecer a conclusão de um objetivo",
+      "instruction": "Imagine que uma atividade permite enviar um texto completo amanhã ou um resumo hoje. Escolha e registre um critério de conclusão para o objetivo que adotaria, antes de pensar na execução. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-metacognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar qual objetivo foi escolhido e o critério observável de conclusão, antes de escolher procedimentos.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "A escolha descreve a meta naquele cenário. Preferência, restrição de prazo e conhecimento do contexto ficam separados.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Definir como reconhecer a conclusão de um objetivo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-criterio-definido-entre-objetivos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs163-criterio-definido-entre-objetivos, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais objetivos eram possíveis no cenário?",
+              "observable": "Finalidades possíveis e restrição"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual objetivo você adotaria e como reconheceria sua conclusão?",
+              "observable": "Finalidade escolhida e critério explícito"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma condição teria de mudar para você redefinir o objetivo?",
+              "observable": "Condição declarada de revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "identificar_condicao_para_reutilizar_licao",
+      "title": "Identificar quando uma lição poderia servir de novo",
+      "instruction": "Pense em dois problemas simples e sem dados pessoais. No segundo, explique em que condição você tentaria a estratégia que extraiu do primeiro e quando a evitaria. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-metacognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma lição formulada após um problema e a condição que sustentaria, ou impediria, sua transferência a outro.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "O registro descreve a transferência proposta. A estratégia ainda pode falhar quando a condição não estiver presente.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar quando uma lição poderia servir de novo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-licao-reutilizada-com-condicao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs163-licao-reutilizada-com-condicao, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais eram os problemas e que lição você tirou do primeiro?",
+              "observable": "Contextos e lição formulada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em que condição você tentaria usar essa lição no segundo?",
+              "observable": "Condição necessária para a tentativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que diferença entre os problemas faria você evitar a mesma estratégia?",
+              "observable": "Limite da transferência proposta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "separar_regra_anterior_da_informacao_dada",
+      "title": "Separar uma regra conhecida da informação recebida",
+      "instruction": "Imagine que quatro pessoas planejam reunir quatro cartões de cores variadas com apenas duas cores disponíveis. Descreva uma regra que você já conhecia e usou para entender o problema, ou marque que precisaria consultar algo. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-problema",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir fato ou regra já conhecido, informação apresentada no enunciado e consulta adicional necessária.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "O relato de recuperação não permite determinar quando a regra foi aprendida nem verificar sozinho a sua correção.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar uma regra conhecida da informação recebida». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-conhecimento-anterior-identificado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs163-conhecimento-anterior-identificado, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que informações o enunciado oferecia diretamente?",
+              "observable": "Informações expressas no enunciado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que regra ou conhecimento prévio usou para entender o problema, se usou algum?",
+              "observable": "Referente anterior recuperado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte dependeria de uma consulta ou verificação adicional?",
+              "observable": "Informação cuja origem permanece aberta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_acao_antes_de_interpretar",
+      "title": "Descrever uma ação antes de sugerir sua intenção",
+      "instruction": "Imagine alguém virando um cartão e apontando uma linha enquanto outra pessoa olha. Indique primeiro o que foi descrito, depois uma interpretação possível ou deixe-a em aberto. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc23-percepcao-social",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a ordem de uma ação visível e a interpretação proposta em campos distintos.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "A atribuição de uma intenção não confirma o estado mental da pessoa, mesmo quando a descrição do movimento está completa.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma ação antes de sugerir sua intenção». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-acao-visivel-separada-de-intencao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs163-acao-visivel-separada-de-intencao, revisão 1. Fonte nimh-rdoc-matriz-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que movimentos o cenário descreve e em que ordem?",
+              "observable": "Sequência de ações explicitadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que interpretação das ações você consideraria, se houver alguma?",
+              "observable": "Interpretação facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da interpretação não aparece na descrição do movimento?",
+              "observable": "Limite da atribuição de intenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "apoiar_autodescricao_em_uma_ocorrencia",
+      "title": "Ligar uma autodescrição a uma observação situada",
+      "instruction": "Escolha uma tarefa simples que você fez neste laboratório. Se quiser, diga algo sobre sua forma de lidar com a tarefa, indicando qual observação dessa execução sustenta a descrição. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc23-autopercepcao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar uma descrição atribuída a si, a ação a que ela se refere e o que ficou sem confirmação.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "Uma atribuição situada expressa autopercepção contextual. Não estabelece traço estável nem validade da interpretação.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ligar uma autodescrição a uma observação situada». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-atribuicao-propria-com-exemplo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs163-atribuicao-propria-com-exemplo, revisão 1. Fonte nimh-rdoc-matriz-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual atividade neutra você escolheu para considerar?",
+              "observable": "Contexto específico da execução"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que descrição sobre si faria e que ação naquele momento a sustenta?",
+              "observable": "Autodescrição e ocorrência relatada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte fica sem confirmação ou pode depender da situação?",
+              "observable": "Incerteza e dependência contextual"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "distinguir_duas_hipoteses_mentais",
+      "title": "Distinguir duas hipóteses sobre o mesmo acontecimento",
+      "instruction": "Imagine duas pessoas organizando cartões. Uma delas parou de falar quando mudou o assunto. Se possível, formule duas explicações para o estado dessa pessoa e uma informação que permitiria comparar as explicações, sem escolher uma como fato. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc23-percepcao-social",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar duas interpretações possíveis de um evento social e a informação ainda ausente que ajudaria a distingui-las.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "As interpretações são hipóteses relativas ao cenário. A atividade não avalia a capacidade individual de mentalização.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir duas hipóteses sobre o mesmo acontecimento». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-hipoteses-mentais-com-pista-discriminante",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs163-hipoteses-mentais-com-pista-discriminante, revisão 1. Fonte nimh-rdoc-matriz-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual acontecimento apareceu no cenário?",
+              "observable": "Acontecimento explicitamente apresentado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais estados mentais diferentes poderiam acompanhar o mesmo acontecimento?",
+              "observable": "Hipóteses alternativas de estado mental"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual informação nova ajudaria a distinguir essas hipóteses?",
+              "observable": "Pista ainda ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_producao_vocal_voluntaria",
+      "title": "Registrar se uma expressão vocal foi tentada",
+      "instruction": "Se desejar, diga uma palavra neutra inventada por você mesmo em ambiente privado. Registre só a ocorrência da tentativa e a presença de interrupção ou impossibilidade. A palavra pode ficar fora do registro. Você pode declarar informação insuficiente ou não responder.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mf-0000050",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar se uma expressão vocal neutra foi produzida, tentada parcialmente ou deliberadamente omitida, sem reter som ou transcrição.",
+        "completion": "Guardar os campos que decidiu responder e identificar o que ficou indeterminado.",
+        "limitation": "O resultado descreve uma ocorrência autoobservada. Língua, condições de voz e acesso de quem participa limitam comparações.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar se uma expressão vocal foi tentada». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs163-expressao-vocal-propria-com-ocorrencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs163-expressao-vocal-propria-com-ocorrencia, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O ambiente permitia uma tentativa privada, se você quisesse?",
+              "observable": "Condição e oportunidade declaradas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você tentou, completou, omitiu ou preferiu não responder? Não registre a palavra.",
+              "observable": "Ocorrência declarada, sem conteúdo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que afetou a observação da tentativa, caso algo tenha interferido?",
+              "observable": "Interrupção ou limite de observação"
+            }
+          ]
         }
       }
     }

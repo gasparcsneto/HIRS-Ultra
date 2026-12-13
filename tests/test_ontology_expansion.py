@@ -2796,6 +2796,15 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({key: links[key] for key in old_links}, old_links)
         self.assertEqual(links["chc21-gt-r1"], {indicator: {"cogatlas-tarefas-2026-12-13"}})
 
+    def test_situated_cognitive_methods_add_first_direct_links_to_seven_domains(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-cognitive-methods-batch.json",
+            "hio-observaveis-cognitivos-situados.tsv", 10,
+            {"macro-12", "macro-14", "macro-16", "macro-20", "macro-21", "macro-24", "macro-26"},
+            {"cogatlas-concepts-2026-12-13", "mcgrew-chc-codebook-2014", "nimh-rdoc-matriz-2026",
+             "obo-mf-2025-07-08", "ocde-piaac-c2-2021-problema"},
+        )
+
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-motivated-reasoning-operations-batch.json")
