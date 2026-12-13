@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.123.0",
+  "release": "0.124.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -38344,6 +38344,206 @@
         "obo-mf-2025-07-08"
       ],
       "operationalization": "Relato de se percebeu um som em uma ocasião e proveniência do que se sabe sobre sua fonte ou existência."
+    },
+    {
+      "id": "rdoc-localizacao-visual-resposta",
+      "kind": "faceta",
+      "label": "Localização de um alvo visual em apresentação delimitada",
+      "definition": "Seleção da posição de um alvo visual sob posições e referência espacial explícitas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-localizacao-visual-resposta",
+      "kind": "indicador",
+      "label": "Posição programada e região visual selecionada",
+      "definition": "Registrar a região selecionada em grade própria, a posição programada e a ausência de resposta. Descrever escala da grade, contraste e tipo de entrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar a região selecionada em grade própria, a posição programada e a ausência de resposta. Descrever escala da grade, contraste e tipo de entrada."
+    },
+    {
+      "id": "rdoc-aprendizagem-perceptiva-visual-em-blocos",
+      "kind": "faceta",
+      "label": "Mudança de discriminação visual em blocos de prática",
+      "definition": "Diferença observável na discriminação de estímulos visuais com a experiência em séries de tarefas comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-aprendizagem-perceptiva-visual-em-blocos",
+      "kind": "indicador",
+      "label": "Respostas a contrastes visuais por bloco de prática",
+      "definition": "Registrar as escolhas diante de contrastes autorais de igual regra em ao menos dois blocos. Anotar conjuntos, repetições, feedback, omissões e condições de visualização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar as escolhas diante de contrastes autorais de igual regra em ao menos dois blocos. Anotar conjuntos, repetições, feedback, omissões e condições de visualização."
+    },
+    {
+      "id": "rdoc-priming-visual-com-controle",
+      "kind": "faceta",
+      "label": "Resposta visual após apresentação relacionada ou de controle",
+      "definition": "Diferença de resposta a estímulo visual entre condições de apresentação prévia relacionadas e de controle.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-priming-visual-com-controle",
+      "kind": "indicador",
+      "label": "Resposta visual e condição de apresentação prévia",
+      "definition": "Registrar resposta à mesma classe de alvo visual após uma apresentação prévia relacionada ou de controle, incluindo intervalo, ordem, posição, omissões e tempos de software.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar resposta à mesma classe de alvo visual após uma apresentação prévia relacionada ou de controle, incluindo intervalo, ordem, posição, omissões e tempos de software."
+    },
+    {
+      "id": "rdoc-deteccao-visual-em-condicoes-de-visibilidade",
+      "kind": "faceta",
+      "label": "Detecção visual com condição de visibilidade documentada",
+      "definition": "Registro de alvo percebido quando sua presença e suas condições de apresentação são conhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-deteccao-visual-em-condicoes-de-visibilidade",
+      "kind": "indicador",
+      "label": "Presença programada e resposta em condição visual documentada",
+      "definition": "Separar alvos presentes e ausentes, resposta e omissão, com iluminação, contraste, distância e tipo de entrada descritos. Usar somente estímulos visuais próprios ou permitidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ],
+      "operationalization": "Separar alvos presentes e ausentes, resposta e omissão, com iluminação, contraste, distância e tipo de entrada descritos. Usar somente estímulos visuais próprios ou permitidos."
+    },
+    {
+      "id": "rdoc-identificacao-auditiva-classe",
+      "kind": "faceta",
+      "label": "Identificação auditiva em classes explicitadas",
+      "definition": "Correspondência da resposta com uma classe de som conhecida em uma apresentação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-identificacao-auditiva-classe",
+      "kind": "indicador",
+      "label": "Classe de som apresentada e classe escolhida",
+      "definition": "Registrar classe prevista de um clipe próprio, classe escolhida e casos sem resposta. Indicar condições de reprodução, presença de ruído e alternativas oferecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar classe prevista de um clipe próprio, classe escolhida e casos sem resposta. Indicar condições de reprodução, presença de ruído e alternativas oferecidas."
+    },
+    {
+      "id": "rdoc-aprendizagem-perceptiva-auditiva-em-blocos",
+      "kind": "faceta",
+      "label": "Mudança de discriminação auditiva em blocos de prática",
+      "definition": "Diferença de respostas após exposições em séries de discriminação auditiva com condições descritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-aprendizagem-perceptiva-auditiva-em-blocos",
+      "kind": "indicador",
+      "label": "Escolhas a contrastes sonoros por bloco de prática",
+      "definition": "Registrar escolhas por bloco para contrastes sonoros produzidos ou permitidos. Conservar regra, equipamento, volume, ruído, feedback, séries e tentativas omitidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar escolhas por bloco para contrastes sonoros produzidos ou permitidos. Conservar regra, equipamento, volume, ruído, feedback, séries e tentativas omitidas."
+    },
+    {
+      "id": "rdoc-localizacao-auditiva-com-regiao-programada",
+      "kind": "faceta",
+      "label": "Localização de uma fonte sonora em regiões explicitadas",
+      "definition": "Resposta de direção ou região em relação a uma apresentação sonora com posição de origem conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-localizacao-auditiva-com-regiao-programada",
+      "kind": "indicador",
+      "label": "Origem do som e direção ou região declarada",
+      "definition": "Registrar a região programada, a direção relatada ou ausência, a disposição dos emissores e se o som foi produzido fisicamente ou apenas lateralizado por software.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar a região programada, a direção relatada ou ausência, a disposição dos emissores e se o som foi produzido fisicamente ou apenas lateralizado por software."
+    },
+    {
+      "id": "rdoc-resposta-a-presenca-auditiva",
+      "kind": "faceta",
+      "label": "Detecção de um som com presença programada",
+      "definition": "Resposta à ocorrência de um som conforme um roteiro que inclui intervalos sem o alvo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "id": "hirs124-resposta-a-presenca-auditiva",
+      "kind": "indicador",
+      "label": "Som presente ou ausente e resposta em janela definida",
+      "definition": "Registrar a presença programada, a resposta e a omissão em condições com e sem som. Descrever o ruído, a reprodução e o volume preferido, sem guardar gravações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ],
+      "operationalization": "Registrar a presença programada, a resposta e a omissão em condições com e sem som. Descrever o ruído, a reprodução e o volume preferido, sem guardar gravações."
     }
   ],
   "relations": [
@@ -85021,6 +85221,230 @@
       "source_ids": [
         "obo-mf-2025-07-08"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-localizacao-visual-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-localizacao-visual-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-localizacao-visual-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-perceptiva-visual-em-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-aprendizagem-perceptiva-visual-em-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-perceptiva-visual-em-blocos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-priming-visual-com-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-priming-visual-com-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-priming-visual-com-controle",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-deteccao-visual-em-condicoes-de-visibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-deteccao-visual-em-condicoes-de-visibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-deteccao-visual-em-condicoes-de-visibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-visual-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-identificacao-auditiva-classe",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-identificacao-auditiva-classe",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-identificacao-auditiva-classe",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-perceptiva-auditiva-em-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-aprendizagem-perceptiva-auditiva-em-blocos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-perceptiva-auditiva-em-blocos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-localizacao-auditiva-com-regiao-programada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-localizacao-auditiva-com-regiao-programada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-localizacao-auditiva-com-regiao-programada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-resposta-a-presenca-auditiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs124-resposta-a-presenca-auditiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-resposta-a-presenca-auditiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026"
+      ]
     }
   ],
   "sources": [
@@ -86006,6 +86430,18 @@
       "id": "obo-mf-2025-07-08",
       "citation": "Janna Hastings e colaboradores. Mental Functioning Ontology, edição 2025-07-08, CC BY 3.0. Seleção e adaptação descritiva em português do HIRS. SHA-256 1c0166102ddfc57a5415b541b86a4894116e00a36f66d49fd2bafb647f67b587.",
       "locator": "https://purl.obolibrary.org/obo/mf.owl",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-visual-perception-behavior-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Visual Perception, unidade Behavior. Operacionalizações autorais do HIRS a partir de exemplos. Captura SHA-256 819164055c954bdac936748318ad03c1373e36703a0851aa791d6bc3db5e7755.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-auditory-perception-behavior-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Auditory Perception, unidade Behavior. Operacionalizações autorais do HIRS a partir de exemplos. Captura SHA-256 36c99196f1af1943afd31b14a36ff1acca531457a8874fb6fbe34db7ccd9fb76.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203",
       "accessed_on": "2026-12-13"
     }
   ]

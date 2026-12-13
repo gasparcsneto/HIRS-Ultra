@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.123.0",
+  "ontology_release": "0.124.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5911,6 +5911,54 @@
       "context": "Ocasião própria e de baixo risco, com dados de terceiros excluídos e condições de observação descritas",
       "window": "Na ocasião auditiva ou em relato posterior identificado",
       "limitation": "Percepção relatada e status físico da fonte exigem registros separados. A resposta não configura audiometria."
+    },
+    "hirs124-localizacao-visual-resposta": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Na janela especificada de uma consulta após apresentação.",
+      "limitation": "Distinguir localização de identidade do alvo. O acerto também depende da visualização e do modo de responder."
+    },
+    "hirs124-aprendizagem-perceptiva-visual-em-blocos": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Por bloco com quantidade conhecida de apresentações.",
+      "limitation": "A ordem, a familiaridade com o controle e a dificuldade dos conjuntos podem explicar diferenças."
+    },
+    "hirs124-priming-visual-com-controle": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Par de condições com intervalo prévio declarado.",
+      "limitation": "Mudanças podem refletir previsibilidade, repetição ou diferenças físicas. O registro não discrimina mecanismos."
+    },
+    "hirs124-deteccao-visual-em-condicoes-de-visibilidade": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Consulta delimitada por estímulo em cada condição.",
+      "limitation": "Brilho, escala, distância e ambiente não calibrados limitam comparações, inclusive entre dispositivos."
+    },
+    "hirs124-identificacao-auditiva-classe": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Uma escolha por clipe, em janela declarada.",
+      "limitation": "Familiaridade, ambiguidade da classe, ruído e reprodução podem influenciar a resposta. Sem aferição clínica."
+    },
+    "hirs124-aprendizagem-perceptiva-auditiva-em-blocos": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Dois ou mais blocos com mesmo tipo de consulta.",
+      "limitation": "Habituação, prática motora, ruído e fadiga também podem mudar o desempenho."
+    },
+    "hirs124-localizacao-auditiva-com-regiao-programada": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Uma resposta após o início documentado de cada apresentação.",
+      "limitation": "Lateralização de canal e localização física diferem. Posição, reverberação e equipamento condicionam o resultado."
+    },
+    "hirs124-resposta-a-presenca-auditiva": {
+      "method": "observação delimitada em apresentação própria ou autorizada",
+      "context": "Estímulos, cenário, dispositivo e alternativa de resposta descritos. Uso voluntário.",
+      "window": "Janela de resposta por apresentação descrita.",
+      "limitation": "Ruído, diferença de volume e antecipação limitam o contraste. O desenho não estima um limiar auditivo clínico."
     }
   }
 }

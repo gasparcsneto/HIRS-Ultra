@@ -1,5 +1,5 @@
 {
-  "version": "1.35.0",
+  "version": "1.36.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -14395,6 +14395,186 @@
           "steps": [],
           "experiment": "reconhecer_arranjo_apos_exposicoes",
           "reason": "Arranjos autorais. A unidade Behavior de memória declarativa do RDoC orienta a descrição de exposições e consulta. A resposta é de reconhecimento por escolha."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_resposta_a_posicao_visual",
+      "title": "Descrever uma resposta à posição visual",
+      "instruction": "Escolha uma ocasião em que procurou um alvo em regiões conhecidas de um arranjo próprio. Registre a região que indicou e a posição de referência, se estiver disponível.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-percepcao-modalidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar lugar de referência, lugar indicado e condições de visualização.",
+        "completion": "Guardar condições, resposta e referência, ou a informação que faltou.",
+        "limitation": "Procurar e identificar o alvo são operações diferentes. Distância, tamanho da região e contraste limitam comparações.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma resposta à posição visual». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs124-localizacao-visual-resposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs124-localizacao-visual-resposta, revisão 1. Fonte nimh-rdoc-visual-perception-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que alvo e regiões estavam definidos? Descreva escala, contraste e dispositivo em termos gerais.",
+              "observable": "Alvo, regiões e condições de apresentação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual região você indicou? Qual era a posição de referência, se foi confirmada?",
+              "observable": "Resposta e referência ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você respondeu por toque, cursor, teclado ou outro modo? Algo dificultou visualizar ou responder?",
+              "observable": "Entrada e limite de visualização"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_registros_de_discriminacao_visual",
+      "title": "Comparar registros de discriminação visual",
+      "instruction": "Consulte dois blocos já disponíveis de uma tarefa própria de discriminação visual. Descreva cada bloco separadamente e compare apenas quando a regra e as condições forem comparáveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-percepcao-modalidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar escolhas e condições por bloco antes de interpretar possíveis mudanças.",
+        "completion": "Guardar condições, registros das respostas e disponibilidade de contraste.",
+        "limitation": "A mudança pode refletir ordem, dificuldade ou familiaridade com o controle. O roteiro não estima ganho de uma capacidade individual.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar registros de discriminação visual». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs124-aprendizagem-perceptiva-visual-em-blocos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs124-aprendizagem-perceptiva-visual-em-blocos, revisão 1. Fonte nimh-rdoc-visual-perception-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que contrastes foram usados? Descreva regra, ordem e número de apresentações em cada bloco.",
+              "observable": "Regra e apresentação por bloco"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais respostas e omissões ficaram registradas em cada bloco? Houve retorno após as tentativas?",
+              "observable": "Respostas, omissões e retorno"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que mudou entre os blocos? Indique se alguma diferença inviabiliza o cotejo.",
+              "observable": "Condições e abstenção de cotejo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_classificacao_de_um_som",
+      "title": "Registrar a classificação de um som",
+      "instruction": "Use uma ocasião conhecida com um som próprio ou autorizado, alternativas de classe explícitas e resposta já registrada. Descreva a situação sem enviar a gravação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-percepcao-modalidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar classe de referência, classe selecionada e condições de reprodução.",
+        "completion": "Guardar os campos de referência e resposta ou registrar sua indisponibilidade.",
+        "limitation": "As classes podem ser ambíguas. Ruído e reprodução influenciam a descrição e ela não informa capacidade auditiva clínica.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar a classificação de um som». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs124-identificacao-auditiva-classe",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs124-identificacao-auditiva-classe, revisão 1. Fonte nimh-rdoc-auditory-perception-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quais classes eram possíveis? Que reprodução e ambiente foram usados?",
+              "observable": "Classes, reprodução e ruído"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual classe foi indicada e qual classe de referência ficou registrada?",
+              "observable": "Resposta e referência em campos próprios"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Havia ambiguidade, falta de resposta ou informação indisponível? Descreva em termos gerais.",
+              "observable": "Ausência ou limite da classificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_direcao_de_som_com_referencia",
+      "title": "Descrever uma direção sonora com referência",
+      "instruction": "Escolha uma ocasião com origem sonora conhecida ou lateralização configurada. Descreva como a direção foi indicada, sem registrar som ou pessoas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-percepcao-modalidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Relacionar descrição de direção à origem ou ao canal programado, distinguindo as duas referências.",
+        "completion": "Guardar referência, direção declarada, modo de reprodução e condições, ou suas ausências.",
+        "limitation": "Um canal de fone não representa a posição de uma fonte física. Ambiente e equipamento podem alterar a resposta.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever uma direção sonora com referência». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs124-localizacao-auditiva-com-regiao-programada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs124-localizacao-auditiva-com-regiao-programada, revisão 1. Fonte nimh-rdoc-auditory-perception-behavior-2026. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Era uma fonte física ou uma lateralização por software? Descreva posições ou canais.",
+              "observable": "Tipo de origem e referência espacial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que direção ou região indicou? Houve omissão ou incerteza?",
+              "observable": "Direção declarada, omissão ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que limitações do ambiente ou do dispositivo afetam a interpretação?",
+              "observable": "Condições de reprodução e condicionantes"
+            }
+          ]
         }
       }
     }

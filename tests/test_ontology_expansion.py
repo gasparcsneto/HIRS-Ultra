@@ -291,6 +291,29 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(set(observations[record]), {f"hirs123-{observable}"})
         self.assertEqual(set(observations["obo-mfoem-000152"]), {"hirs123-volume-da-propria-fala-em-relacao-a-referencia"})
 
+    def test_rdoc_perception_sources_preserve_modality_and_behavioral_evidence(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"
+        sources = review.load(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior-fontes.json")
+        batch = review.load(catalog / "ontology-rdoc-perception-behavior-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        source_map = {source["id"]: source for source in sources}
+        self.assertEqual({source["locator"].split("#")[1] for source in sources}, {"behavior_202", "behavior_203"})
+        classifications = classes.overrides(sheet)
+        _, parents, observations = current_graph(release)
+        for node in batch["nodes"]:
+            if node["kind"] != "faceta":
+                continue
+            source_id, = node["source_ids"]
+            modality = "visual" if "visual-perception" in source_map[source_id]["locator"] else "auditiva"
+            self.assertEqual(parents[node["id"]], {f"rdoc-percepcao-{modality}"})
+            self.assertEqual(classifications[node["id"]], (1, "comportamento"))
+            self.assertEqual(set(observations[node["id"]]), {node["id"].replace("rdoc-", "hirs124-", 1)})
+        self.assertEqual(sum(node["kind"] == "indicador" for node in batch["nodes"]), 8)
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1248,6 +1271,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "nimh-rdoc-visual-perception-behavior-2026",
+    "citation": "National Institute of Mental Health. RDoC Matrix, Visual Perception, unidade Behavior. Operacionalizações autorais do HIRS a partir de exemplos. Captura SHA-256 819164055c954bdac936748318ad03c1373e36703a0851aa791d6bc3db5e7755.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "nimh-rdoc-auditory-perception-behavior-2026",
+    "citation": "National Institute of Mental Health. RDoC Matrix, Auditory Perception, unidade Behavior. Operacionalizações autorais do HIRS a partir de exemplos. Captura SHA-256 36c99196f1af1943afd31b14a36ff1acca531457a8874fb6fbe34db7ccd9fb76.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203",
+    "accessed_on": "2026-12-13"
+  }
+]

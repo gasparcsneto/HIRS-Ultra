@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 337)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 287)
+        self.assertEqual(len({row["id"] for row in protocols}), 341)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 291)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 145, 3: 107, 4: 37, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 148, 3: 107, 4: 38, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -316,6 +316,8 @@ class CatalogTest(unittest.TestCase):
             "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
             "hirs34-coordenacao-ato-declarado", "hirs97-manutencao-de-arranjo-depois-do-uso",
             "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+            "hirs124-localizacao-visual-resposta", "hirs124-aprendizagem-perceptiva-visual-em-blocos",
+            "hirs124-identificacao-auditiva-classe", "hirs124-localizacao-auditiva-com-regiao-programada",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

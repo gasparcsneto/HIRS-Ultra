@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.123.0",
+  "ontology_release": "0.124.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3130,6 +3130,22 @@
     "zimmerman-srl-planejar-estrategia": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "zimmerman-srl-reagir-resultado": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
     "zimmerman-srl-realizacao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
-    "zimmerman-srl-regular-envolvimento": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
+    "zimmerman-srl-regular-envolvimento": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "rdoc-localizacao-visual-resposta": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-localizacao-visual-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-aprendizagem-perceptiva-visual-em-blocos": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-aprendizagem-perceptiva-visual-em-blocos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-priming-visual-com-controle": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-priming-visual-com-controle": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-deteccao-visual-em-condicoes-de-visibilidade": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-deteccao-visual-em-condicoes-de-visibilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-identificacao-auditiva-classe": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-identificacao-auditiva-classe": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-aprendizagem-perceptiva-auditiva-em-blocos": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-aprendizagem-perceptiva-auditiva-em-blocos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-localizacao-auditiva-com-regiao-programada": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-localizacao-auditiva-com-regiao-programada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-resposta-a-presenca-auditiva": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs124-resposta-a-presenca-auditiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

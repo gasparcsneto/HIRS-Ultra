@@ -374,3 +374,20 @@ clínicas e atribuição de emoções a partir de voz ou movimento
 ficam fora do uso dessas fichas.
 [Fichas de origem](../catalog/sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv) ·
 [Lote versionado](../catalog/ontology-obo-affect-and-experience-batch.json)
+
+### Percepção visual e auditiva no RDoC
+
+O lote Atlas 0.124.0 acrescenta oito facetas candidatas com classificação
+transversal de comportamento e oito indicadores vinculados diretamente.
+Os exemplos da unidade Behavior orientam as formulações autorais sob as
+modalidades visual e auditiva já catalogadas. A captura de cada página,
+sua âncora e o SHA-256 do HTML foram registrados no manifesto do lote.
+O digest aplicado na base 0.123.0 foi
+`e1d2e7c41d103a7c364b60d19820bcc778ec7929fc91c35432707adc7bf0f3fe`.
+
+Os registros mantêm separadas apresentação, referência, resposta,
+omissão, equipamento e condições de observação. Localização espacial
+com uma fonte física e lateralização em canais são observações
+com condições diferentes. Diferenças entre blocos ou estímulos podem
+refletir dificuldade, ordem, familiaridade ou condições do equipamento.
+[Percepção visual, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202) · [Percepção auditiva, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203)

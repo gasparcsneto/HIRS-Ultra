@@ -1031,3 +1031,14 @@ fixa e as diferenças entre arranjos limitam o contraste entre condições.
 As marcas de software descrevem a execução que as produziu. O vínculo
 no Atlas documenta reconhecimento com exposição e consulta descritas.
 [Unidade Behavior da memória declarativa no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/declarative-memory)
+
+### Ocasiões de percepção visual e auditiva
+
+O catálogo 1.36.0 disponibiliza quatro registros voluntários no Standard
+e no Deep. Eles separam posição visual de identificação, permitem
+cotejar dois blocos de discriminação sob condições descritas e registram
+categoria ou direção sonora. Cada roteiro tem consentimento próprio.
+A apresentação, a resposta e a referência são campos separados. A
+pessoa pode declarar contexto, comparação indisponível ou recusa.
+Os roteiros auditivos descrevem observações existentes sem anexar sons.
+[Proveniência e limites no Atlas](revisao-ontologia.md#percepção-visual-e-auditiva-no-rdoc)
