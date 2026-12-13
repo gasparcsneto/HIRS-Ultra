@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.189.0",
+  "release": "0.190.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -53989,6 +53989,240 @@
         "miyake-executivas-2000"
       ],
       "operationalization": "Nas trocas com chaves diferentes, contar respostas previstas pela chave anterior. Manter as trocas com mesmas chaves em denominador próprio."
+    },
+    {
+      "id": "hirs190-acao-suspensa-com-cenario-de-consequencia",
+      "kind": "indicador",
+      "label": "Suspensão de ação diante de possível consequência em cena fictícia",
+      "definition": "Decisão expressa de suspender um passo disponível quando uma consequência adversa passa a ser mencionada em uma vinheta de baixo impacto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ],
+      "operationalization": "Guardar a opção inicial, o aviso hipotético e a decisão posterior com o motivo informado. Admitir manter, adiar ou deixar em aberto."
+    },
+    {
+      "id": "hirs190-alternativa-nova-com-beneficio-descrito",
+      "kind": "indicador",
+      "label": "Exploração declarada de alternativa nova com benefício explicitado",
+      "definition": "Escolha de explorar alternativa inédita num contexto em que a vantagem possível está indicada separadamente da experiência de novidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ],
+      "operationalization": "Apresentar duas alternativas fictícias igualmente acessíveis com retorno descrito. Registrar qual delas é considerada nova e o que a pessoa diz que a motivou."
+    },
+    {
+      "id": "hirs190-afeto-referido-antes-e-apos-retorno-breve",
+      "kind": "indicador",
+      "label": "Afeto referido antes e depois de retorno favorável",
+      "definition": "Descrição antes de uma expectativa de retorno e após um desfecho favorável explicitado no mesmo cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "carver-white-1994"
+      ],
+      "operationalization": "Conservar as duas descrições e a indicação de quando a pessoa recebeu ou soube do retorno. Registrar se havia expectativa confirmada ou incerta."
+    },
+    {
+      "id": "hirs190-sequencia-de-escolhas-e-retornos-observados",
+      "kind": "indicador",
+      "label": "Escolhas subsequentes a retornos registrados em tarefa original",
+      "definition": "Sequência ordenada de respostas e retornos para comparar a distribuição de escolhas antes e depois de resultados conhecidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em tarefa original com retorno nominal predefinido, conservar escolha, retorno, bloco, inconclusões e denominadores. Comparar escolhas entre oportunidades com a mesma disponibilidade."
+    },
+    {
+      "id": "hirs190-acao-e-afeto-na-antecipacao-e-no-retorno",
+      "kind": "indicador",
+      "label": "Ação referida na antecipação e afeto relatado ao receber retorno",
+      "definition": "Registros distintos da ação durante expectativa de retorno e da experiência relatada quando o resultado se torna conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar atividade fictícia de baixa intensidade com consequência simples. Separar ação antecipatória, expectativa declarada e afeto após o resultado."
+    },
+    {
+      "id": "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+      "kind": "indicador",
+      "label": "Preferência declarada com esforço e espera identificados",
+      "definition": "Preferência entre opções cujo retorno é conhecido em uma vinheta, com esforço, demora ou probabilidade informados como condições distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em duas opções hipotéticas simples, variar um critério de cada vez ou guardar os critérios combinados. Registrar a escolha, a razão e o parâmetro alterado."
+    },
+    {
+      "id": "hirs190-preferencia-apos-repeticao-de-estimulo-neutro",
+      "kind": "indicador",
+      "label": "Preferência declarada após repetição de estímulo antes escolhido",
+      "definition": "Mudança, manutenção ou ausência de informação em preferências declaradas após repetir um estímulo leve inicialmente escolhido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Escolher sons ou ilustrações próprias de baixa intensidade com interrupção livre. Quando a pessoa desejar, registrar preferência inicial, número de exposições e avaliação posterior."
+    },
+    {
+      "id": "hirs190-acao-defensiva-descrita-com-ameaca-imediata-na-vinheta",
+      "kind": "indicador",
+      "label": "Ação defensiva situada em vinheta de perigo imediato",
+      "definition": "Ação defensiva descrita para uma personagem na presença de perigo explicitamente imediato em ficção com nível de intensidade ajustável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Anotar a informação de perigo imediato, a ação descrita e o início conforme a sequência da narrativa. Oferecer alternativa neutra para quem preferir."
+    },
+    {
+      "id": "hirs190-vigilancia-descrita-antes-de-desfecho-incerto",
+      "kind": "indicador",
+      "label": "Busca de informação antes de um desfecho adverso incerto",
+      "definition": "Busca ou monitoramento de pistas descrito enquanto uma consequência negativa permanece possível e incerta em cena leve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em exemplo fictício de atividade que pode atrasar, preservar probabilidade como incerta, a ação de verificar sinais e a informação do desfecho quando disponível."
+    },
+    {
+      "id": "hirs190-mudanca-descrita-depois-de-cessar-condicao-aversiva",
+      "kind": "indicador",
+      "label": "Persistência narrada depois de cessar uma condição aversiva",
+      "definition": "Estado ou ação que a personagem afirma persistir depois de desaparecer uma condição descrita como prolongada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em narrativa fictícia sem indução, identificar fim da condição, observação posterior e aspectos que permaneceram ou se alteraram. Registrar quando a ordem ou duração não está disponível."
+    },
+    {
+      "id": "hirs190-apoio-familiar-disponivel-em-tarefa-identificada",
+      "kind": "indicador",
+      "label": "Apoio familiar oferecido em tarefa identificada",
+      "definition": "Forma de apoio da família próxima descrita como disponível ou prestada numa tarefa delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em cena fictícia ou voluntária sem nomes, registrar tarefa, apoio oferecido, recepção e possível falta de informação sobre o uso."
+    },
+    {
+      "id": "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+      "kind": "indicador",
+      "label": "Oferta e uso relatado de apoio de pares em atividade",
+      "definition": "Descrição da disponibilidade de ajuda de pares ou conhecidos e do uso efetivamente informado em uma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "No relato autorizado ou fictício, registrar ajuda, momento, condição de acesso e uso. Tratar a ausência de contato como informação em aberto quando couber."
+    },
+    {
+      "id": "hirs190-orientacao-profissional-disponivel-e-condicao-de-acesso",
+      "kind": "indicador",
+      "label": "Orientação de profissional de saúde e acesso descrito",
+      "definition": "Orientação ligada a profissional de saúde, com condições externas de acesso explicitadas em caso voluntário ou fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Usar exemplo sem identidade e sem conteúdos clínicos. Registrar quem ofereceu acesso como categoria, o momento e o canal de acesso à orientação, quando conhecidos."
+    },
+    {
+      "id": "hirs190-apoio-de-profissional-correlato-em-atividade-situada",
+      "kind": "indicador",
+      "label": "Apoio de profissional de área relacionada em atividade situada",
+      "definition": "Recurso oferecido por profissional de área relacionada, descrito conforme sua função de apoio em uma situação específica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em exemplo fictício de serviço, registrar função declarada, recurso, onde e quando esteve disponível e para qual atividade."
+    },
+    {
+      "id": "hirs190-tarefa-familiar-compartilhada-e-papeis-descritos",
+      "kind": "indicador",
+      "label": "Tarefa compartilhada e papéis informados em relação familiar",
+      "definition": "Descrição de uma atividade familiar delimitada com participação e responsabilidades voluntariamente referidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em cena fictícia ou caso de baixo impacto anonimizado, anotar tarefa, papéis declarados e condição para distribuir a participação. Permitir deixar em branco aspectos privados."
+    },
+    {
+      "id": "hirs190-acordo-descrito-em-vinculo-proximo-ficticio",
+      "kind": "indicador",
+      "label": "Acordo descrito numa interação de vínculo íntimo fictício",
+      "definition": "Acordo relatado numa cena fictícia de convivência entre pessoas com vínculo íntimo, com condições e possibilidade de revisão explicitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Usar exemplo de organização de horário ou divisão de tarefas domésticas. Registrar acordo, duração prevista e condição de rever a combinação. Omitir situações sensíveis."
+    },
+    {
+      "id": "hirs190-etapa-de-insercao-ou-saida-registrada",
+      "kind": "indicador",
+      "label": "Etapa descrita de entrada, manutenção ou saída de trabalho",
+      "definition": "Fase da trajetória de trabalho que a pessoa identifica em uma situação delimitada, com requisito e apoio relatados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ],
+      "operationalization": "Permitir cena fictícia ou observação voluntária. Registrar fase, período aproximado, requisito e apoio sem nome de empregador ou credencial."
+    },
+    {
+      "id": "hirs190-pistas-de-tempo-e-lugar-apontadas-em-cena",
+      "kind": "indicador",
+      "label": "Pistas apontadas para situar dia e lugar em cena esquemática",
+      "definition": "Pistas explícitas que sustentam a identificação de momento e local em uma cena fictícia com materiais originais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ],
+      "operationalization": "Apresentar descrição breve em que parte das pistas de tempo e lugar esteja disponível. Registrar pistas utilizadas e lacunas separadamente, sem reproduzir teste."
     }
   ],
   "relations": [
@@ -119632,6 +119866,258 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-acao-suspensa-com-cenario-de-consequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "cw-inibicao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-alternativa-nova-com-beneficio-descrito",
+        "version": 1
+      },
+      "to": {
+        "id": "cw-novas-recompensas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-afeto-referido-antes-e-apos-retorno-breve",
+        "version": 1
+      },
+      "to": {
+        "id": "cw-responsividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "carver-white-1994"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-sequencia-de-escolhas-e-retornos-observados",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-acao-e-afeto-na-antecipacao-e-no-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-responsividade-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-preferencia-apos-repeticao-de-estimulo-neutro",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-saciedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-acao-defensiva-descrita-com-ameaca-imediata-na-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-vigilancia-descrita-antes-de-desfecho-incerto",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-mudanca-descrita-depois-de-cessar-condicao-aversiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada-persistencia-apos-ausencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-apoio-familiar-disponivel-em-tarefa-identificada",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e310",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e325",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-orientacao-profissional-disponivel-e-condicao-de-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e355",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-apoio-de-profissional-correlato-em-atividade-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e360",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-tarefa-familiar-compartilhada-e-papeis-descritos",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d760",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-acordo-descrito-em-vinculo-proximo-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d770",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-etapa-de-insercao-ou-saida-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d845",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs190-pistas-de-tempo-e-lugar-apontadas-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-b114",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-checklist-2003"
       ]
     }
   ],

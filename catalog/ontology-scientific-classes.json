@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.189.0",
+  "ontology_release": "0.190.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4369,6 +4369,24 @@
     "hirs189-rejeicao-de-arranjo-apresentado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs189-rejeicao-de-arranjo-nao-apresentado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs189-resposta-de-acordo-apenas-com-regra-anterior": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs189-resposta-de-acordo-apenas-com-regra-atual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs189-resposta-de-acordo-apenas-com-regra-atual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-acao-defensiva-descrita-com-ameaca-imediata-na-vinheta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-acao-e-afeto-na-antecipacao-e-no-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-acao-suspensa-com-cenario-de-consequencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-acordo-descrito-em-vinculo-proximo-ficticio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-afeto-referido-antes-e-apos-retorno-breve": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-alternativa-nova-com-beneficio-descrito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-apoio-de-pares-oferecido-e-usado-separadamente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-apoio-de-profissional-correlato-em-atividade-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-apoio-familiar-disponivel-em-tarefa-identificada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-etapa-de-insercao-ou-saida-registrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-mudanca-descrita-depois-de-cessar-condicao-aversiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-orientacao-profissional-disponivel-e-condicao-de-acesso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-pistas-de-tempo-e-lugar-apontadas-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-preferencia-apos-repeticao-de-estimulo-neutro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-preferencia-declarada-com-esforco-e-espera-anotados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-sequencia-de-escolhas-e-retornos-observados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-tarefa-familiar-compartilhada-e-papeis-descritos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs190-vigilancia-descrita-antes-de-desfecho-incerto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

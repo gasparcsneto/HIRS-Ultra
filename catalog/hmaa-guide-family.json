@@ -19467,6 +19467,123 @@
           "observable": "Execução e sequência ou lacuna"
         }
       ]
+    },
+    {
+      "id": "comparar_espera_e_esforco_de_opcoes",
+      "title": "Comparar espera e esforço em duas opções",
+      "instruction": "Imagine duas formas simples de obter o mesmo resultado em um jogo de papel. Faça uma comparação em que apenas espera ou esforço varie e permita deixar a escolha em aberto.",
+      "purpose": "Registrar a preferência declarada e a condição que motivou a escolha em um cenário de baixo impacto.",
+      "completion": "Concluir após guardar as opções e a razão voluntária ou declarar que faltou informação para escolher.",
+      "edition": "1.0.0",
+      "scope": "rdoc-valencia-positiva",
+      "method": "observacao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "A escolha informa uma ordenação entre as opções apresentadas. Estimativas de utilidade exigem desenho adequado e repetições.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as opções fictícias e a justificativa que desejar registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que resultado é oferecido nas duas opções?",
+          "observable": "Resultado compartilhado"
+        },
+        {
+          "prompt": "Qual condição muda entre as opções e qual se conserva?",
+          "observable": "Condição variável e condição fixa"
+        },
+        {
+          "prompt": "O que escolheria, se quiser escolher? Registre a justificativa ou a informação que falta.",
+          "observable": "Preferência, razão ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "registrar_oferta_e_uso_de_apoio",
+      "title": "Registrar oferta e uso de apoio de pares",
+      "instruction": "Use uma situação fictícia ou uma tarefa cotidiana leve. A descrição pode usar papéis genéricos, omitindo nomes, lugares precisos e conteúdos privados.",
+      "purpose": "Distinguir oportunidade de apoio e uso referido na mesma atividade.",
+      "completion": "Concluir após guardar o contexto e indicar se o uso foi conhecido, voluntariamente omitido ou ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "cif-e3-apoio",
+      "method": "observacao",
+      "source": "oms-cif-lista-2-1a",
+      "limitation": "A disponibilidade é contextual. O uso relatado tem fonte diferente da confirmação por outra pessoa.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cif-e325",
+        "version": 1
+      },
+      "consent": "Autorizo guardar somente o contexto e a descrição geral do apoio de pares que eu indicar no laboratório cifrado. Posso pausar, omitir ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa está em foco e quando o apoio ficou disponível, se ficou?",
+          "observable": "Tarefa e disponibilidade"
+        },
+        {
+          "prompt": "Que tipo de ajuda foi oferecida e qual condição facilitava o acesso?",
+          "observable": "Tipo de apoio e condição de acesso"
+        },
+        {
+          "prompt": "A ajuda chegou a ser usada? Indique o que sabe ou deixe em aberto.",
+          "observable": "Uso relatado ou informação em aberto"
+        }
+      ]
+    },
+    {
+      "id": "descrever_etapa_de_trajetoria_de_trabalho",
+      "title": "Descrever uma etapa da trajetória de trabalho",
+      "instruction": "Escolha uma cena fictícia ou um período que você queira descrever. Omitir nomes de pessoas, empregadores e dados de identificação.",
+      "purpose": "Registrar etapa, período aproximado e apoios ou requisitos referentes a uma atividade de trabalho.",
+      "completion": "Concluir após guardar etapa e condição referida ou indicar o que ficou em aberto.",
+      "edition": "1.0.0",
+      "scope": "cif-participacao-trabalho",
+      "method": "observacao",
+      "source": "oms-cif-capitulo-d8",
+      "limitation": "A categoria resume o relato e seu momento. Condições de empregabilidade ou qualidade profissional precisam de evidências próprias.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs190-etapa-de-insercao-ou-saida-registrada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cif-d845",
+        "version": 1
+      },
+      "consent": "Autorizo guardar a etapa e os fatores da trajetória que desejar descrever no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual período você escolheu documentar e em qual etapa do trabalho ele ocorreu?",
+          "observable": "Período e etapa"
+        },
+        {
+          "prompt": "Qual requisito ou apoio estava presente, se houver informação?",
+          "observable": "Requisito ou apoio referido"
+        },
+        {
+          "prompt": "Que parte do relato é lembrança, documentação disponível ou situação fictícia?",
+          "observable": "Procedência informada"
+        }
+      ]
     }
   ]
 }

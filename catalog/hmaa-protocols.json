@@ -1,5 +1,5 @@
 {
-  "version": "1.103.0",
+  "version": "1.104.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28855,6 +28855,141 @@
               "id": "qualificar",
               "prompt": "A execução foi registrada? Se sim, o que se sabe de sua ordem em relação à mudança?",
               "observable": "Execução e sequência ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_espera_e_esforco_de_opcoes",
+      "title": "Comparar espera e esforço em duas opções",
+      "instruction": "Imagine duas formas simples de obter o mesmo resultado em um jogo de papel. Faça uma comparação em que apenas espera ou esforço varie e permita deixar a escolha em aberto.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-valencia-positiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a preferência declarada e a condição que motivou a escolha em um cenário de baixo impacto.",
+        "completion": "Concluir após guardar as opções e a razão voluntária ou declarar que faltou informação para escolher.",
+        "limitation": "A escolha informa uma ordenação entre as opções apresentadas. Estimativas de utilidade exigem desenho adequado e repetições.",
+        "consent": "Autorizo guardar as opções fictícias e a justificativa que desejar registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs190-preferencia-declarada-com-esforco-e-espera-anotados, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que resultado é oferecido nas duas opções?",
+              "observable": "Resultado compartilhado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual condição muda entre as opções e qual se conserva?",
+              "observable": "Condição variável e condição fixa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que escolheria, se quiser escolher? Registre a justificativa ou a informação que falta.",
+              "observable": "Preferência, razão ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_oferta_e_uso_de_apoio",
+      "title": "Registrar oferta e uso de apoio de pares",
+      "instruction": "Use uma situação fictícia ou uma tarefa cotidiana leve. A descrição pode usar papéis genéricos, omitindo nomes, lugares precisos e conteúdos privados.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cif-e3-apoio",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir oportunidade de apoio e uso referido na mesma atividade.",
+        "completion": "Concluir após guardar o contexto e indicar se o uso foi conhecido, voluntariamente omitido ou ficou em aberto.",
+        "limitation": "A disponibilidade é contextual. O uso relatado tem fonte diferente da confirmação por outra pessoa.",
+        "consent": "Autorizo guardar somente o contexto e a descrição geral do apoio de pares que eu indicar no laboratório cifrado. Posso pausar, omitir ou excluir.",
+        "atlas_node": "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs190-apoio-de-pares-oferecido-e-usado-separadamente, revisão 1. Fonte oms-cif-lista-2-1a. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa está em foco e quando o apoio ficou disponível, se ficou?",
+              "observable": "Tarefa e disponibilidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que tipo de ajuda foi oferecida e qual condição facilitava o acesso?",
+              "observable": "Tipo de apoio e condição de acesso"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A ajuda chegou a ser usada? Indique o que sabe ou deixe em aberto.",
+              "observable": "Uso relatado ou informação em aberto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_etapa_de_trajetoria_de_trabalho",
+      "title": "Descrever uma etapa da trajetória de trabalho",
+      "instruction": "Escolha uma cena fictícia ou um período que você queira descrever. Omitir nomes de pessoas, empregadores e dados de identificação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cif-participacao-trabalho",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar etapa, período aproximado e apoios ou requisitos referentes a uma atividade de trabalho.",
+        "completion": "Concluir após guardar etapa e condição referida ou indicar o que ficou em aberto.",
+        "limitation": "A categoria resume o relato e seu momento. Condições de empregabilidade ou qualidade profissional precisam de evidências próprias.",
+        "consent": "Autorizo guardar a etapa e os fatores da trajetória que desejar descrever no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs190-etapa-de-insercao-ou-saida-registrada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs190-etapa-de-insercao-ou-saida-registrada, revisão 1. Fonte oms-cif-capitulo-d8. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual período você escolheu documentar e em qual etapa do trabalho ele ocorreu?",
+              "observable": "Período e etapa"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual requisito ou apoio estava presente, se houver informação?",
+              "observable": "Requisito ou apoio referido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte do relato é lembrança, documentação disponível ou situação fictícia?",
+              "observable": "Procedência informada"
             }
           ]
         }

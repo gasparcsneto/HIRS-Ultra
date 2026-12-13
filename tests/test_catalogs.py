@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 658)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 594)
+        self.assertEqual(len({row["id"] for row in protocols}), 661)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 597)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 326, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 329, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -368,6 +368,9 @@ class CatalogTest(unittest.TestCase):
             "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados",
             "hirs188-par-de-situacoes-e-respostas-descritas",
             "hirs188-apoio-social-alterado-fora-da-pratica",
+            "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+            "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+            "hirs190-etapa-de-insercao-ou-saida-registrada",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

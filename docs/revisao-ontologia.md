@@ -1370,3 +1370,18 @@ do mesmo experimento podem compartilhar origem e entram no Atlas
 pessoal por vínculo autorizado. Os registros descrevem a tarefa.
 A medição de características psicológicas exige validação própria.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-desfechos-secundarios-por-condicao.tsv)
+
+### Atlas 0.190.0. Condições de apoio e retorno
+
+Dezoito primeiros observáveis tratam de condições de recompensa,
+reação descrita em ficção, apoio social, participação no trabalho e
+orientação em cenas esquemáticas. As fichas distinguem escolha e
+retorno, oportunidade e uso de apoio, resposta e condição narrativa.
+As observações de âmbito funcional mantêm o contexto da CIF. Avaliar
+funções ou características exige procedimentos e evidências próprios.
+
+Três roteiros permitem comparar espera ou esforço em uma vinheta,
+registrar a oferta e o uso de apoio de pares e situar uma etapa de
+trabalho. O relato preserva contexto, proveniência, consentimento
+e opção de omitir detalhes pessoais.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-condicoes-de-apoio-e-recompensa.tsv)

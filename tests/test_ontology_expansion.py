@@ -2943,6 +2943,15 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_support_and_reward_conditions_preserve_distinct_opportunities(self):
+        self.assert_new_direct_observations(
+            "ontology-support-and-reward-conditions-batch.json",
+            "hio-condicoes-de-apoio-e-recompensa.tsv", 18,
+            {"macro-02", "macro-03", "macro-06", "macro-16", "macro-28", "macro-46"},
+            {"carver-white-1994", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes",
+             "oms-cif-lista-2-1a", "oms-cif-capitulo-d8", "oms-cif-checklist-2003"},
+        )
+
     def test_situated_values_and_responses_preserve_distinct_conditions(self):
         self.assert_new_direct_observations(
             "ontology-situated-values-and-response-batch.json",
