@@ -246,10 +246,19 @@ O SIRE registra a declaração e preserva a distinção entre direitos dessa
 edição, condições de traduções e elegibilidade no HIRS. O CFA da metade
 confirmatória da amostra de visitantes de museu teve índices RMSEA e
 SRMR aceitáveis segundo o estudo. CFI e TLI ficaram aquém dos critérios
-de ajuste. A edição brasileira, a equivalência digital, a pontuação e
-o enquadramento da finalidade ainda exigem revisão. A consulta ao portal
-institucional retornou HTTP 403. A aplicação segue bloqueada.
-[Artigo primário e resultados confirmatórios](https://doi.org/10.1371/journal.pone.0208034)
+de ajuste. A consulta ao portal institucional retornou HTTP 403. O
+suplemento oficial da PLOS identifica o formulário original com seis
+categorias de 0 a 5 e as oito médias separadas. A conferência do DOCX
+encontrou 37 posições únicas distribuídas em grupos de 4, 6, 5, 7, 5,
+4, 3 e 3, com nove inversões. O SHA-256 do arquivo consultado é
+`07bee278c611112f0e5b2b889db8bc5360a7989920ac96d5872c8dcd316c4c98`.
+O suplemento examinado não fornece tratamento para faltantes. O estudo
+original descreve questionários em tablets preenchidos por visitantes
+do museu que compreendiam inglês. A equivalência digital com a
+interface HIRS, a versão brasileira, a interpretação individual e o
+enquadramento da finalidade ainda exigem revisão. A aplicação segue
+bloqueada.
+[Artigo primário e resultados confirmatórios](https://doi.org/10.1371/journal.pone.0208034) · [Formulário e instruções originais S1](https://doi.org/10.1371/journal.pone.0208034.s001)
 
 ## CSIP, edição original e adaptação brasileira
 

@@ -1783,8 +1783,8 @@
         },
         "scoring": {
           "status": "pendente",
-          "detail": "O artigo distingue oito subescalas e menciona itens invertidos. A incorporação requer conferir a chave da edição exata, tratamento de respostas ausentes e regras de interpretação.",
-          "source": "https://doi.org/10.1371/journal.pone.0208034"
+          "detail": "O suplemento S1 da edição original confirma seis categorias de 0 a 5, médias separadas para oito subescalas e nove inversões conforme a chave publicada. O suplemento consultado não estabelece regra para respostas ausentes. Permanecem pendentes a interpretação para uso individual, a correspondência com eventual formulário brasileiro e a regra operacional de faltantes.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034.s001"
         },
         "validity": {
           "status": "pendente",
@@ -1813,7 +1813,7 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "Revisar a coleta eletrônica do estudo e comparar apresentação, instruções, idioma e contexto com o fluxo pretendido.",
+          "detail": "O estudo original descreve questionários respondidos em tablets por visitantes do museu capazes de compreender inglês. A modalidade observada não estabelece equivalência da interface HIRS nem transferência à redação brasileira ou à finalidade descritiva individual.",
           "source": "https://doi.org/10.1371/journal.pone.0208034"
         },
         "psychologist": {
@@ -1827,6 +1827,11 @@
           "title": "The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)",
           "url": "https://doi.org/10.1371/journal.pone.0208034",
           "doi": "10.1371/journal.pone.0208034"
+        },
+        {
+          "title": "S1 Questionnaire. MAIA-2 questionnaire",
+          "url": "https://doi.org/10.1371/journal.pone.0208034.s001",
+          "doi": "10.1371/journal.pone.0208034.s001"
         }
       ]
     },
