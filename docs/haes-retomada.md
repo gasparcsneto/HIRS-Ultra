@@ -51,6 +51,12 @@ concorrentes ao mesmo predecessor devolvem o mesmo sucessor. Uma
 reserva em aberto, pausa ou decisão pendente impede a rotação até
 que o motivo seja tratado.
 
+Quando acrescentar `.proximo` ultrapassaria o limite de bytes do nome
+de diretório, o sucessor usa o número do lote e um resumo criptográfico
+do nome do predecessor. Isso conserva os caminhos dos lotes existentes.
+O marcador de origem e a trava de transição continuam valendo para
+retomadas repetidas e chamadas concorrentes.
+
 O arquivo privado `origem-lote.json` identifica o predecessor, o
 número do lote e se o Strategic Review Agent deve fazer a revisão
 ampla ao encerrá-lo. Na primeira rotação de um histórico antigo, passe

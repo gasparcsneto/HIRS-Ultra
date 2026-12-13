@@ -39,6 +39,16 @@ portabilidade da criação privada. A verificação Gitleaks compara
 diretamente o SHA256 dos bytes ao digest fixado. A etapa de varredura
 continua obrigatória em ambos os eventos.
 
+## Limite de tamanho do nome do lote HAES
+
+Uma fila sintética em diretório próximo ao limite POSIX de nome de
+arquivo reproduziu `ENAMETOOLONG` ao acrescentar `.proximo` na rotação.
+Esse limite depende do sistema de arquivos. No caso reproduzido, a
+fila ainda continha um SHA em verificação. O teste de regressão usa
+duas chamadas concorrentes e verifica que ambas retornam o mesmo
+diretório privado, com o SHA, a fase e o predecessor preservados.
+Essa verificação preventiva foi realizada sem alterar o estado ativo.
+
 ## Verificação local da migração 0008
 
 O primeiro preflight do HMAA detectou uma asserção desatualizada na

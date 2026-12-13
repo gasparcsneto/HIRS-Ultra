@@ -1,5 +1,6 @@
 from contextlib import closing
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -74,6 +75,31 @@ class NextLotTest(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=2) as workers:
             paths = list(workers.map(lambda _: next_lot(self.state, clock=lambda: self.now), range(2)))
         self.assertEqual(paths, [self.state.with_name(self.state.name + ".proximo")] * 2)
+
+    def test_lot_continues_when_the_original_suffix_would_exceed_the_filename_limit(self):
+        limit = os.pathconf(self.state.parent, "PC_NAME_MAX")
+        source = self.state.with_name("h" * (limit - 2))
+        supervisor = haes.Supervisor(source, clock=lambda: self.now)
+        with closing(supervisor.db):
+            supervisor.enroll(specification("work-in-progress", "a"))
+            supervisor.enroll(specification("work-next", "b"))
+            action = supervisor.claim()
+            supervisor.finish(action["lease"], "ci", {"sha": "f" * 40, "risk": "advanced"})
+        self.now += 5400
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            paths = list(workers.map(lambda _: next_lot(source, ordinal=153, clock=lambda: self.now), range(2)))
+        target, repeated = paths
+        self.assertEqual(target, repeated)
+        self.assertEqual(target.parent, source.parent)
+        self.assertLessEqual(len(os.fsencode(target.name)), limit)
+        self.assertEqual(target.stat().st_mode & 0o777, 0o700)
+        marker = json.loads((target / "origem-lote.json").read_text())
+        self.assertEqual((marker["anterior"], marker["lote"]), (str(source), 154))
+        resumed = haes.Supervisor(target, clock=lambda: self.now)
+        with closing(resumed.db):
+            task = resumed.claim()
+            self.assertEqual((task["phase"], task["task"]["id"], task["sha"]),
+                             ("ci", "work-in-progress", "f" * 40))
 
 
 if __name__ == "__main__":
