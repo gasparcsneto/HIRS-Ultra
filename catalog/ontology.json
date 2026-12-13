@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.192.0",
+  "release": "0.193.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -54827,6 +54827,19 @@
         "tversky-kahneman-1974"
       ],
       "operationalization": "Apresentar grupos de figuras originais com frequências informadas e pistas controladas. Registrar resposta, menção à base e menção à semelhança em campos distintos."
+    },
+    {
+      "id": "hirs193-direcao-auditiva-com-tonalidade-final-pareada",
+      "kind": "indicador",
+      "label": "Direção de mudança com tom final pareado",
+      "definition": "Escolha de direção da mudança de altura para pares em que o mesmo tom final é precedido por um tom inferior e por um superior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ],
+      "operationalization": "Reproduzir pares próprios com frequência final nominal presente nas duas direções. Registrar escolhas, omissões, condições, confiança opcional e interrupções."
     }
   ],
   "relations": [
@@ -121380,6 +121393,20 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "tversky-kahneman-1974"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs193-direcao-auditiva-com-tonalidade-final-pareada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
       ]
     }
   ],

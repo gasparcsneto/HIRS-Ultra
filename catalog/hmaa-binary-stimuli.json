@@ -7034,5 +7034,165 @@
         }
       }
     ]
+  },
+  "comparar_direcao_com_final_pareado": {
+    "indicator": "hirs193-direcao-auditiva-com-tonalidade-final-pareada",
+    "labels": [
+      "Faixa final de 292 a 413 Hz",
+      "Faixa final de 463 a 655 Hz"
+    ],
+    "legend": "Direção de altura com tons finais pareados",
+    "prompt": "Comparado ao primeiro, como pareceu o segundo tom?",
+    "yes": "Mais agudo",
+    "no": "Mais grave",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          260,
+          292
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          655,
+          584
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          368,
+          328
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          463,
+          520
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          463,
+          413
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          584,
+          655
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          328,
+          368
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          520,
+          463
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          584,
+          520
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          368,
+          413
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          413,
+          463
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          413,
+          368
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          520,
+          584
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          328,
+          292
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          735,
+          655
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          292,
+          328
+        ],
+        "expected": true
+      }
+    ]
   }
 }

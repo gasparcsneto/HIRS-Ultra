@@ -692,6 +692,19 @@ impl BinaryStimulus {
             return (self.condition < 3 && self.expected == circle && self.display.is_empty())
                 .then_some(circle);
         }
+        if kind == Kind::CompararDirecaoComFinalPareado {
+            let tones = [260, 292, 328, 368, 413, 463, 520, 584, 655, 735];
+            let [first, second] = self.audio_frequencies?;
+            let pair = tones.windows(3).position(|window| {
+                second == window[1] && (first == window[0] || first == window[2])
+            })?;
+            let choice = first < second;
+            return (self.condition == pair / 4
+                && self.expected == choice
+                && self.display.is_empty()
+                && self.preview.is_empty())
+            .then_some(choice);
+        }
         if matches!(
             kind,
             Kind::ClassificarContornoSonoro | Kind::CompararSeAAlturaSonoraMudou
@@ -978,6 +991,7 @@ pub enum Kind {
     LocalizarAlvoEmDuasLinhas,
     ClassificarContornoSonoro,
     CompararSeAAlturaSonoraMudou,
+    CompararDirecaoComFinalPareado,
     PreverSimbolosEmTresTrechos,
     ConferirOrdemDeFormas,
     CompararMedidasDeRegua,
@@ -1350,6 +1364,7 @@ pub enum Block {
     LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
     ClassificarContornoSonoro { trials: Vec<Detection> },
     CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
+    CompararDirecaoComFinalPareado { trials: Vec<Detection> },
     PreverSimbolosEmTresTrechos { trials: Vec<Detection> },
     ConferirOrdemDeFormas { trials: Vec<Detection> },
     CompararMedidasDeRegua { trials: Vec<Detection> },
@@ -1687,6 +1702,9 @@ impl Block {
             Self::ClassificarContornoSonoro { trials } => (trials, Kind::ClassificarContornoSonoro),
             Self::CompararSeAAlturaSonoraMudou { trials } => {
                 (trials, Kind::CompararSeAAlturaSonoraMudou)
+            }
+            Self::CompararDirecaoComFinalPareado { trials } => {
+                (trials, Kind::CompararDirecaoComFinalPareado)
             }
             Self::PreverSimbolosEmTresTrechos { trials } => {
                 (trials, Kind::PreverSimbolosEmTresTrechos)
@@ -2190,6 +2208,7 @@ impl Submission {
             | Block::LocalizarAlvoEmDuasLinhas { .. }
             | Block::ClassificarContornoSonoro { .. }
             | Block::CompararSeAAlturaSonoraMudou { .. }
+            | Block::CompararDirecaoComFinalPareado { .. }
             | Block::PreverSimbolosEmTresTrechos { .. }
             | Block::ConferirOrdemDeFormas { .. }
             | Block::CompararMedidasDeRegua { .. }
@@ -2455,6 +2474,10 @@ mod tests {
             (
                 Kind::CompararSeAAlturaSonoraMudou,
                 "comparar_se_a_altura_sonora_mudou",
+            ),
+            (
+                Kind::CompararDirecaoComFinalPareado,
+                "comparar_direcao_com_final_pareado",
             ),
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),

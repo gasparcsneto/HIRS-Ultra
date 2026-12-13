@@ -3754,6 +3754,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("rdoc-percepcao-modalidades", "classificar_contorno_sonoro"),
         (
             "rdoc-percepcao-modalidades",
+            "comparar_direcao_com_final_pareado",
+        ),
+        (
+            "rdoc-percepcao-modalidades",
             "comparar_se_a_altura_sonora_mudou",
         ),
         ("rdoc-valencia-positiva", "prever_simbolos_em_tres_trechos"),
@@ -3952,6 +3956,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "reconhecer_arranjo_apos_exposicoes"
                 | "localizar_alvo_em_duas_linhas"
                 | "classificar_contorno_sonoro"
+                | "comparar_direcao_com_final_pareado"
                 | "comparar_se_a_altura_sonora_mudou"
                 | "prever_simbolos_em_tres_trechos"
                 | "conferir_ordem_de_formas"

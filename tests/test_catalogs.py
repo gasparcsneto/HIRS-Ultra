@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 667)
+        self.assertEqual(len({row["id"] for row in protocols}), 668)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 603)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 335, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 335, 3: 183, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -1228,7 +1228,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
                                     "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
                                     "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
-                                    "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
+                                    "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou", "comparar_direcao_com_final_pareado",
                                     "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
                                     "comparar_medidas_de_regua", "julgar_rota_apos_aviso",
                                     "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos",
@@ -1566,6 +1566,29 @@ class CatalogTest(unittest.TestCase):
                                          if row["expected"] == (block == 1)), 9)
                 self.assertNotEqual([row["expected"] for row in trials[:8]],
                                     [row["expected"] for row in trials[-8:]])
+            elif name == "comparar_direcao_com_final_pareado":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (350, 500))
+                tones = [260, 292, 328, 368, 413, 463, 520, 584, 655, 735]
+                self.assertEqual(len(trials), 16)
+                final_classes, initial_classes, ordinal_sums = Counter(), Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    first, final = row["audio_frequencies"]
+                    index = tones.index(final)
+                    self.assertIn(index, range(1, 9))
+                    self.assertIn(first, (tones[index - 1], tones[index + 1]))
+                    self.assertEqual(row["condition"], (index - 1) // 4)
+                    self.assertEqual(row["expected"], first < final)
+                    self.assertFalse(row["display"] or row.get("preview"))
+                    initial_classes[first, row["expected"]] += 1
+                    final_classes[final, row["expected"]] += 1
+                    ordinal_sums[row["condition"], row["expected"]] += position
+                self.assertEqual(final_classes, {(tone, label): 1 for tone in tones[1:-1] for label in (True, False)})
+                self.assertEqual(sum(max(initial_classes[tone, label] for label in (True, False)) for tone in tones), 10)
+                self.assertEqual(set(ordinal_sums.values()), {34})
+                for part in (trials[:8], trials[8:]):
+                    self.assertEqual(Counter(row["condition"] for row in part), {0: 4, 1: 4})
+                    self.assertEqual(Counter(row["expected"] for row in part), {True: 4, False: 4})
+                    self.assertEqual({row["audio_frequencies"][1] for row in part}, set(tones[1:-1]))
             elif name in {"classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou"}:
                 self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (350, 500))
                 pairs = [[330, 495], [440, 660]]

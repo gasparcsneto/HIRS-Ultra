@@ -1,5 +1,5 @@
 {
-  "version": "1.106.0",
+  "version": "1.107.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -29262,6 +29262,36 @@
               "observable": "Informação invocada e limite"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "comparar_direcao_com_final_pareado",
+      "title": "Comparar se o segundo tom subiu ou desceu",
+      "scope": "rdoc-percepcao-modalidades",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 8,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Escolha um volume confortável. Escute os dois tons e indique como o segundo lhe parece em relação ao primeiro. Se a reprodução for desconfortável ou insuficiente, pause, pule a rodada ou encerre.",
+      "protocol": {
+        "purpose": "Descrever a escolha de direção da mudança de altura em pares com a mesma frequência final nas duas direções.",
+        "completion": "Conservar escolhas, omissões, contexto, confiança facultativa e marcas de software da apresentação e da resposta.",
+        "limitation": "A frequência final, sozinha, tem a mesma distribuição nas duas classes. Há pistas possíveis no tom inicial e a ordem é fixa dentro de cada seção. Equipamento e audição podem alterar a experiência. O resultado descreve a tarefa sem interpretação clínica.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa e condições da reprodução de tons pareados. Posso pular, pausar ou excluir.",
+        "atlas_node": "hirs193-direcao-auditiva-com-tonalidade-final-pareada",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_direcao_com_final_pareado",
+          "reason": "Tarefa original controlada com pares programados, frequência final cruzada e resposta registrada após a reprodução dos dois tons."
         }
       }
     }

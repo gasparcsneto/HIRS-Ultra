@@ -19,6 +19,24 @@ As medições físicas do dispositivo dependem de instrumentação própria.
 
 O intervalo observado inclui espera de agendamento e atrasos desconhecidos de vídeo, teclado, mouse ou toque. A marca de quadro do navegador não indica a chegada da luz à tela. A rotina de entrada não indica o instante físico de acionamento. Nenhuma dessas medidas separa, por si só, o processo cognitivo dos atrasos do dispositivo. O ensaio automatizado exercita mudanças de visibilidade, expiração, eventos fora de ordem, consistência dos intervalos e persistência com relógios de software. [W3C High Resolution Time Level 3](https://www.w3.org/TR/hr-time-3/)
 
+### Comparação de altura com tom final pareado
+
+O protocolo original acrescenta 16 tentativas. Cada uma das oito
+frequências finais nominais aparece uma vez depois de um tom mais
+grave e uma vez depois de um tom mais agudo. As direções e faixas
+finais têm a mesma distribuição em duas seções com ordem definida.
+Nessa programação, uma regra que use apenas o tom final acerta no
+máximo 8 de 16 chaves. Uma regra que use apenas o inicial alcança
+10 de 16, pois alguns valores iniciais são exclusivos de uma direção.
+
+A tarefa registra classificação, omissão, confiança facultativa,
+interrupção e marcas de software. Altera a distribuição dos estímulos
+em relação ao primeiro protocolo, cuja edição continua disponível
+no histórico. As respostas descrevem o desempenho no material usado.
+A estratégia de escuta e a precisão física ficam em aberto. A
+interpretação de resultados em escuta exige avaliação específica.
+[Ficha de operacionalização](../catalog/sources/hio-tons-finais-pareados.tsv)
+
 ### Procedimento de calibração física
 
 1. Use uma instalação privada com perfil sintético. Registre modelo, navegador, sistema, taxa de atualização, fonte de alimentação, zoom e modalidade de entrada por rodada.

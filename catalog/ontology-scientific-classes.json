@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.192.0",
+  "ontology_release": "0.193.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4434,6 +4434,7 @@
     "hirs192-origem-interna-reconsiderada-apos-pista-de-contexto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs192-resposta-compativel-com-pista-concorrente-em-conflito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs193-direcao-auditiva-com-tonalidade-final-pareada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

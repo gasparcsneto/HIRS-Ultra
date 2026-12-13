@@ -1,6 +1,6 @@
 {
-  "version": "1.98.0",
-  "ontology_release": "0.192.0",
+  "version": "1.99.0",
+  "ontology_release": "0.193.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10921,6 +10921,12 @@
       "context": "Oportunidades delimitadas, com condições, origem, dispositivos e dados em aberto descritos quando aplicável.",
       "window": "Uma estimativa por contraste com informações de frequência e pistas disponíveis.",
       "limitation": "O contraste descreve uso aparente de informação sob o enunciado. Estratégias, compreensão e ordem podem explicar padrões semelhantes. A recusa fica como observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs193-direcao-auditiva-com-tonalidade-final-pareada": {
+      "method": "Experimento sonoro original com a mesma frequência final por direção e duas faixas de apresentação.",
+      "context": "Reprodução em volume confortável, em local escolhido pela pessoa. Conservar modalidade de entrada e interrupções.",
+      "window": "Duas seções consecutivas de oito tentativas, com quatro de cada direção em cada seção.",
+      "limitation": "Frequências são nominais. O primeiro tom ainda pode oferecer pistas em parte dos pares. As duas seções compartilham origem e a recusa preserva a oportunidade em aberto. A latência pertence ao software."
     }
   }
 }

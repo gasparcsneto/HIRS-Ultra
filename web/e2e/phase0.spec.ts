@@ -3141,6 +3141,8 @@ for (const audio of [
     legend: 'Classificação original de dois tons', answer: 'Mais agudo', expected: true },
   { protocol: 'comparar_se_a_altura_sonora_mudou', title: 'Distinguir tons de altura igual ou diferente',
     legend: 'Comparação original de igualdade de altura', answer: 'Mesma altura', expected: false },
+  { protocol: 'comparar_direcao_com_final_pareado', title: 'Comparar se o segundo tom subiu ou desceu',
+    legend: 'Direção de altura com tons finais pareados', answer: 'Mais agudo', expected: true, trials: 16 },
 ]) {
   test(`comparação sonora ${audio.protocol} mantém rascunho e interrupção`, async ({ page, request, baseURL }) => {
     const headers = { Origin: baseURL! }
@@ -3185,9 +3187,10 @@ for (const audio of [
     })
     await start.click()
     await expect(task.getByRole('status')).toContainText('Áudio indisponível para esta tentativa.')
-    await expect(task.getByText(/1 de 8 tentativas registradas/)).toBeVisible()
+    const savedTrials = `1 de ${audio.trials ?? 8} tentativas`
+    await expect(task.getByText(`${savedTrials} registradas`, { exact: false })).toBeVisible()
     await page.reload()
-    await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+    await expect(task.getByText(savedTrials, { exact: false })).toBeVisible()
   })
 }
 
