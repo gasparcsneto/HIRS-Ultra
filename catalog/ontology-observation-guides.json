@@ -1,6 +1,6 @@
 {
-  "version": "1.36.0",
-  "ontology_release": "0.130.0",
+  "version": "1.37.0",
+  "ontology_release": "0.131.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6451,6 +6451,60 @@
       "context": "Sequência autoral sem efeito da resposta sobre o retorno, com condições programadas de frequência.",
       "window": "Vinte e quatro tentativas em três trechos consecutivos, com início a pedido da pessoa.",
       "limitation": "Ordem, prática, fadiga e consciência da distribuição podem afetar as respostas. O registro não mede aprendizagem geral nem identifica uma taxa individual."
+    },
+    "hirs131-mudanca-social-esperada-de-uma-acao": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Não identifica a reação real de outras pessoas nem a frequência de um desfecho."
+    },
+    "hirs131-intervalo-esperado-ate-consequencia": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Estimativa temporal declarada, sem inferência sobre latência real ou impaciência."
+    },
+    "hirs131-emocao-esperada-apos-uma-acao": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Expectativa situada, sem inferir estado afetivo atual ou mensurar intensidade."
+    },
+    "hirs131-plausibilidade-de-mudanca-emocional-fixada": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Plausibilidade verbal não representa probabilidade estatística, intensidade ou emoção observada."
+    },
+    "hirs131-plausibilidade-de-mudanca-social-fixada": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Justificativa e expectativa verbal não demonstram calibração nem consenso social."
+    },
+    "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Capacidade declarada em situação específica é distinta de intenção, oportunidade e desempenho registrado."
+    },
+    "hirs131-capacidade-declarada-para-continuar-um-padrao": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Não infere estabilidade da prática nem inclui frequência, motivação ou sucesso como substitutos da crença."
+    },
+    "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "Uma expectativa após interrupção não demonstra retomada ou capacidade em contextos diferentes."
+    },
+    "hirs131-capacidade-declarada-para-uma-acao-durante-rotina": {
+      "method": "Reflexão voluntária sobre uma ação e as condições declaradas no episódio.",
+      "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
+      "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
+      "limitation": "A crença situada não estima automaticidade, força do hábito ou manutenção futura."
     }
   }
 }

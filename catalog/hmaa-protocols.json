@@ -1,5 +1,5 @@
 {
-  "version": "1.46.0",
+  "version": "1.47.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -17215,6 +17215,186 @@
           "steps": [],
           "experiment": "prever_simbolos_em_tres_trechos",
           "reason": "Sequência simbólica autoral de retorno exógeno com frequência recorrente. A unidade Paradigms de aprendizagem probabilística no RDoC situa a tarefa."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "delimitar_prazo_de_consequencia_esperada",
+      "title": "Delimitar quando se espera uma consequência",
+      "instruction": "Escolha uma ação cotidiana sem risco ou um cenário fictício. Considere um único desfecho. Guarde a expectativa de quando ele ocorreria, sem realizar a ação para o registro.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006019",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o intervalo esperado entre ação e desfecho em condições declaradas.",
+        "completion": "Guardar ação, desfecho, janela estimada ou indeterminação e base da estimativa.",
+        "limitation": "A atividade descreve uma previsão verbal de prazo. Não mede duração real nem velocidade de decisão.",
+        "consent": "Autorizo guardar no laboratório cifrado as minhas respostas voluntárias da atividade «Delimitar quando se espera uma consequência». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs131-intervalo-esperado-ate-consequencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_previsao_de_evento, edição 1.0.0. Indicador hirs131-intervalo-esperado-ate-consequencia, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação e que desfecho estão em foco?",
+              "observable": "Ação e desfecho esperado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois de quanto tempo você esperaria esse desfecho? Se não sabe, indique.",
+              "observable": "Horizonte esperado ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A estimativa veio de uma experiência, uma informação disponível ou uma hipótese?",
+              "observable": "Origem declarada da estimativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "explicar_plausibilidade_de_desfecho_social",
+      "title": "Explicar a plausibilidade de um desfecho social",
+      "instruction": "Imagine uma ação simples em um grupo fictício e escolha uma reação específica que poderia ocorrer. Não inclua nomes ou trechos de conversas reais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006024",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar qual reação foi imaginada da plausibilidade que a pessoa lhe atribui.",
+        "completion": "Guardar a ação, o desfecho fixado, a plausibilidade verbal e uma informação que poderia mudar a expectativa.",
+        "limitation": "O exercício não estima probabilidades, concordância de outras pessoas nem desempenho interpessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado as minhas respostas voluntárias da atividade «Explicar a plausibilidade de um desfecho social». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs131-plausibilidade-de-mudanca-social-fixada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registrar_previsao_de_evento, edição 1.0.0. Indicador hirs131-plausibilidade-de-mudanca-social-fixada, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação e desfecho social você escolheu?",
+              "observable": "Ação e desfecho fixado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Nas condições descritas, o desfecho parece plausível, improvável ou indeterminado? Use suas palavras.",
+              "observable": "Plausibilidade verbal"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação poderia mudar a sua expectativa?",
+              "observable": "Condição informativa para revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "delimitar_capacidade_com_um_apoio_ou_barreira",
+      "title": "Descrever capacidade percebida com uma barreira ou apoio",
+      "instruction": "Escolha uma ação cotidiana simples e identifique uma barreira ou um apoio relevante. Descreva apenas o que você acredita conseguir fazer nessa situação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006154",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar uma crença de capacidade em relação a uma condição delimitada.",
+        "completion": "Guardar a situação, a condição e a expectativa de capacidade, com a justificativa ou omissão.",
+        "limitation": "Crença de capacidade, disponibilidade de apoio e ação realizada têm significados distintos. Não há indução de barreira ou obrigação de testar a ação.",
+        "consent": "Autorizo guardar no laboratório cifrado as minhas respostas voluntárias da atividade «Descrever capacidade percebida com uma barreira ou apoio». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_eficacia_previa, edição 1.0.0. Indicador hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação cotidiana está em foco e qual condição você considerou?",
+              "observable": "Ação e condição escolhida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Nessa condição, que parte você acredita conseguir executar?",
+              "observable": "Capacidade atribuída na situação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que experiência ou informação fundamenta a sua expectativa? Você pode deixar em aberto.",
+              "observable": "Base declarada ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_capacidade_de_retomar_depois_de_lacuna",
+      "title": "Descrever capacidade percebida de retomar uma prática",
+      "instruction": "Escolha uma prática cotidiana sem risco que ficou interrompida, ou imagine uma situação equivalente. Registre sua expectativa sobre uma primeira etapa de retomada. A atividade não exige mudar a rotina.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006154",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o que a pessoa acredita conseguir fazer após uma lacuna de uma retomada efetivamente observada.",
+        "completion": "Guardar prática, ocorrência ou cenário de interrupção, etapa inicial imaginada e condição da expectativa.",
+        "limitation": "Registro voluntário de uma expectativa situada. Não infere desempenho, adesão ou força de hábito.",
+        "consent": "Autorizo guardar no laboratório cifrado as minhas respostas voluntárias da atividade «Descrever capacidade percebida de retomar uma prática». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_eficacia_previa, edição 1.0.0. Indicador hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que prática foi interrompida ou ficou ausente no cenário escolhido?",
+              "observable": "Prática e lacuna situada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte da primeira etapa você acredita que conseguiria executar agora?",
+              "observable": "Capacidade declarada para a etapa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição facilitaria ou dificultaria a retomada? Se estiver em dúvida, indique.",
+              "observable": "Condição associada ou indeterminação"
+            }
+          ]
         }
       }
     }

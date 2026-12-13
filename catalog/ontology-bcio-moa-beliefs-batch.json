@@ -1,0 +1,743 @@
+{
+  "base_release": "0.130.0",
+  "release": "0.131.0",
+  "nodes": [
+    {
+      "id": "bcio-moa-006019",
+      "kind": "subdominio",
+      "label": "Consequências percebidas de um comportamento no BCIO",
+      "definition": "Crenças sobre o que resultaria ou se seguiria à execução de um comportamento definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006024",
+      "kind": "subdominio",
+      "label": "Plausibilidade percebida de consequências no BCIO",
+      "definition": "Crenças sobre a probabilidade de um comportamento produzir um desfecho específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006154",
+      "kind": "subdominio",
+      "label": "Autoeficácia para executar um comportamento no BCIO",
+      "definition": "Crença na própria capacidade de organizar e executar um comportamento definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006020",
+      "kind": "faceta",
+      "label": "Consequência social antecipada de uma ação",
+      "definition": "Crença sobre impacto que uma ação teria no ambiente social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-mudanca-social-esperada-de-uma-acao",
+      "kind": "indicador",
+      "label": "Mudança social esperada de uma ação",
+      "definition": "Registrar uma ação delimitada e a mudança social que o participante espera, se houver. Identificar se o cenário é vivido ou imaginado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar uma ação delimitada e a mudança social que o participante espera, se houver. Identificar se o cenário é vivido ou imaginado."
+    },
+    {
+      "id": "bcio-moa-006033",
+      "kind": "faceta",
+      "label": "Intervalo antecipado até uma consequência da ação",
+      "definition": "Crença sobre quanto tempo separaria a execução do comportamento de uma consequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-intervalo-esperado-ate-consequencia",
+      "kind": "indicador",
+      "label": "Intervalo esperado até uma consequência",
+      "definition": "Registrar ação, desfecho definido e quando ele seria esperado, incluindo a possibilidade de prazo indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar ação, desfecho definido e quando ele seria esperado, incluindo a possibilidade de prazo indeterminado."
+    },
+    {
+      "id": "bcio-moa-050218",
+      "kind": "faceta",
+      "label": "Consequência emocional antecipada de uma ação",
+      "definition": "Crença sobre a emoção que resultaria da execução de um comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-emocao-esperada-apos-uma-acao",
+      "kind": "indicador",
+      "label": "Emoção esperada após uma ação",
+      "definition": "Registrar emoção esperada depois de uma ação definida, incluindo nenhuma mudança ou indeterminação. Separar expectativa de experiência posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar emoção esperada depois de uma ação definida, incluindo nenhuma mudança ou indeterminação. Separar expectativa de experiência posterior."
+    },
+    {
+      "id": "bcio-moa-050219",
+      "kind": "faceta",
+      "label": "Consequência para a saúde ou bem-estar antecipada de uma ação",
+      "definition": "Crença sobre efeitos de uma ação para a saúde ou o bem-estar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050604",
+      "kind": "faceta",
+      "label": "Consequência financeira antecipada de uma ação",
+      "definition": "Crença sobre efeitos financeiros decorrentes da execução de uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006025",
+      "kind": "faceta",
+      "label": "Plausibilidade percebida de consequência para a saúde",
+      "definition": "Crença sobre a probabilidade de uma ação produzir mudança para a saúde ou o bem-estar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050220",
+      "kind": "faceta",
+      "label": "Plausibilidade percebida de consequência emocional",
+      "definition": "Crença sobre a probabilidade de uma ação produzir mudança emocional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-plausibilidade-de-mudanca-emocional-fixada",
+      "kind": "indicador",
+      "label": "Plausibilidade de mudança emocional definida",
+      "definition": "Fixar a ação e a emoção esperada. Registrar, nas palavras do participante, quão plausível ele considera o desfecho em uma condição especificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Fixar a ação e a emoção esperada. Registrar, nas palavras do participante, quão plausível ele considera o desfecho em uma condição especificada."
+    },
+    {
+      "id": "bcio-moa-050221",
+      "kind": "faceta",
+      "label": "Plausibilidade percebida de consequência social",
+      "definition": "Crença sobre a probabilidade de uma ação produzir mudança social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-plausibilidade-de-mudanca-social-fixada",
+      "kind": "indicador",
+      "label": "Plausibilidade de mudança social definida",
+      "definition": "Fixar uma ação e um desfecho social. Registrar se o participante o considera plausível nas condições descritas e qual informação faria rever a expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Fixar uma ação e um desfecho social. Registrar se o participante o considera plausível nas condições descritas e qual informação faria rever a expectativa."
+    },
+    {
+      "id": "bcio-moa-050594",
+      "kind": "faceta",
+      "label": "Plausibilidade percebida de consequência financeira",
+      "definition": "Crença sobre a probabilidade de uma ação produzir mudança financeira.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006044",
+      "kind": "faceta",
+      "label": "Autoeficácia para agir diante de uma condição",
+      "definition": "Crença na própria capacidade de executar um comportamento ao encontrar barreira ou facilitador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio",
+      "kind": "indicador",
+      "label": "Capacidade declarada diante de barreira ou apoio",
+      "definition": "Fixar uma ação própria e uma barreira ou um facilitador. Registrar se a pessoa espera conseguir executá-la nessa condição e em que baseia a expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Fixar uma ação própria e uma barreira ou um facilitador. Registrar se a pessoa espera conseguir executá-la nessa condição e em que baseia a expectativa."
+    },
+    {
+      "id": "bcio-moa-050576",
+      "kind": "faceta",
+      "label": "Autoeficácia para manter um comportamento",
+      "definition": "Crença na própria capacidade de dar continuidade a um padrão de comportamento existente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-capacidade-declarada-para-continuar-um-padrao",
+      "kind": "indicador",
+      "label": "Capacidade declarada para continuar um padrão",
+      "definition": "Registrar prática em curso, intervalo escolhido e se a pessoa espera conseguir mantê-la. Indicar o que seria condição para a continuidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar prática em curso, intervalo escolhido e se a pessoa espera conseguir mantê-la. Indicar o que seria condição para a continuidade."
+    },
+    {
+      "id": "bcio-moa-050584",
+      "kind": "faceta",
+      "label": "Autoeficácia para retomar após lapso comportamental",
+      "definition": "Crença na própria capacidade de voltar a executar um comportamento após uma interrupção em sua prática.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna",
+      "kind": "indicador",
+      "label": "Capacidade declarada para retomar após uma lacuna",
+      "definition": "Registrar uma lacuna em prática escolhida e o que a pessoa acredita conseguir fazer para retomar, sem pedir retomada efetiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar uma lacuna em prática escolhida e o que a pessoa acredita conseguir fazer para retomar, sem pedir retomada efetiva."
+    },
+    {
+      "id": "bcio-moa-050762",
+      "kind": "faceta",
+      "label": "Autoeficácia para agir durante uma rotina",
+      "definition": "Crença na própria capacidade de executar um comportamento inserido em atividades rotineiras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs131-capacidade-declarada-para-uma-acao-durante-rotina",
+      "kind": "indicador",
+      "label": "Capacidade declarada para uma ação durante a rotina",
+      "definition": "Registrar ação pretendida, etapa da rotina e condição na qual a pessoa considera possível executá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar ação pretendida, etapa da rotina e condição na qual a pessoa considera possível executá-la."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006154",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-13",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006020",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006020",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-distincao-resultado",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-mudanca-social-esperada-de-uma-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006020",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006033",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-intervalo-esperado-ate-consequencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006033",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050218",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-emocao-esperada-apos-uma-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050218",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050219",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050604",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006025",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050220",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-plausibilidade-de-mudanca-emocional-fixada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050220",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050221",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-plausibilidade-de-mudanca-social-fixada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050221",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050594",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006044",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006154",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006044",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006044",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050576",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006154",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050576",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-capacidade-declarada-para-continuar-um-padrao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050576",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050584",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006154",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050584",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050584",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050762",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006154",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050762",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-capacidade-prevista",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "bandura-autoeficacia-1977"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs131-capacidade-declarada-para-uma-acao-durante-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050762",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    }
+  ],
+  "sources": []
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.130.0",
+  "ontology_release": "0.131.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3323,6 +3323,31 @@
     "hirs129-limite-escolhido-e-resposta-diante-de-alternativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs129-ritmo-declarado-e-pressao-externa-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs129-categorias-afetivas-referidas-em-dois-momentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs130-previsao-de-simbolos-em-trechos-recorrentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs130-previsao-de-simbolos-em-trechos-recorrentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006019": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006020": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006024": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006025": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006033": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006044": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-006154": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050218": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050219": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050220": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050221": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050576": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050584": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050594": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050604": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "bcio-moa-050762": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-capacidade-declarada-para-continuar-um-padrao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-capacidade-declarada-para-uma-acao-durante-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-emocao-esperada-apos-uma-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-intervalo-esperado-ate-consequencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-mudanca-social-esperada-de-uma-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-plausibilidade-de-mudanca-emocional-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs131-plausibilidade-de-mudanca-social-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

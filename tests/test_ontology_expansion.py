@@ -245,6 +245,32 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(operational[node], {f"hirs121-{indicator}": {sources[0]["id"]}})
         self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
 
+    def test_bcio_moa_beliefs_keep_consequence_plausibility_and_capability_distinct(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv"
+        batch = review.load(catalog / "ontology-bcio-moa-beliefs-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, observations = current_graph(release)
+        mapping = classes.overrides(sheet)
+        source = "bcio-moa-hbcp-2026-11-10"
+        for code, group, suffix in (
+            ("006020", "006019", "mudanca-social-esperada-de-uma-acao"),
+            ("006033", "006019", "intervalo-esperado-ate-consequencia"),
+            ("050221", "006024", "plausibilidade-de-mudanca-social-fixada"),
+            ("006044", "006154", "capacidade-declarada-na-presenca-de-barreira-ou-apoio"),
+            ("050584", "006154", "capacidade-declarada-para-retomar-apos-uma-lacuna"),
+        ):
+            node = f"bcio-moa-{code}"
+            self.assertEqual(mapping[node], (1, "crenca"))
+            self.assertEqual(parents[node], {f"bcio-moa-{group}"})
+            self.assertEqual(observations[node], {f"hirs131-{suffix}": {source}})
+        for code in ("050219", "050604", "006025", "050594"):
+            self.assertFalse(observations.get(f"bcio-moa-{code}"))
+        self.assertTrue({edge["predicate"] for edge in batch["relations"]} <= {"parte_de", "operacionaliza", "sobrepoe"})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1380,6 +1406,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-discriminacao-auditiva-pareada-rdoc.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-fatores-e-observaveis-spi27.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-previsao-de-simbolos-com-retorno.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1170,3 +1170,12 @@ A ordem fixa, a experiência acumulada e o conhecimento incidental
 podem influenciar a resposta. O registro situa previsões e retornos
 sem atribuir taxa de aprendizagem ou característica individual.
 [Paradigmas de aprendizagem probabilística no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474)
+
+#### Crenças situadas sobre consequências e capacidade
+
+Quatro roteiros originais vinculam ao Atlas expectativas de prazo, plausibilidade
+de uma reação fictícia, capacidade diante de barreira ou apoio e capacidade de
+retomar uma prática. Cada roteiro tem consentimento próprio. A ficha de observação distingue
+expectativa prospectiva de reconstrução retrospectiva. A pessoa pode indicar
+incerteza e omitir detalhes. O registro descreve a crença declarada e as
+condições escolhidas.

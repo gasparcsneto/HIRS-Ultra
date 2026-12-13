@@ -489,3 +489,21 @@ separa a previsão da figura exibida, com omissões e condições da
 execução. O digest da revisão aditiva na base 0.129.0 foi
 `2ea4684aeb10ad3a5eca1306af246faf103125fdf383bc62e6ddc68daca94555`.
 [Proveniência RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474)
+
+### Atlas 0.131.0. Crenças sobre capacidade, consequência e plausibilidade
+
+O segundo recorte da ontologia BCIO de mecanismos de ação usa a mesma edição
+2026-11-10 sob CC BY 4.0. A [folha de curadoria](../catalog/sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv)
+retém as IRIs e a filiação primária. Os três agrupamentos vertem a distinção
+entre o desfecho esperado de uma ação, a plausibilidade que lhe é atribuída
+e a crença na capacidade de executar a ação. Os 13 descritores são crenças
+candidatas. O vínculo de sobreposição com conceitos do HIRS permanece em
+revisão e não implica equivalência.
+
+Nove indicadores originais registram crenças em situações voluntárias de baixo
+risco. Eles separam o conteúdo da expectativa, sua plausibilidade verbal, seu
+horizonte temporal e a capacidade declarada. Quatro características sobre consequências
+de saúde e finanças permanecem apenas catalogadas. Os roteiros usam relatos
+ou cenários fictícios, preservam a natureza da fonte da expectativa e dispensam
+intervenções, dados sensíveis e registros de terceiros. A declaração de
+plausibilidade não constitui probabilidade calibrada.
