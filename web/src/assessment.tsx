@@ -307,6 +307,7 @@ export function ModularAssessment() {
                 <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
               </select><small>Escolha uma área para incluir os protocolos originais ligados a ela.</small></label>
               <label>Temporalidade<select value={draft.temporality.mode}
+                aria-describedby={draft.temporality.mode === 'multimetodo' ? 'hmaa-multimethod-help' : undefined}
                 onChange={(event) => {
                   const mode = event.target.value as Temporality['mode']
                   update({ temporality: mode === 'longitudinal' ? { mode, interval_days: 7 } : { mode },
@@ -315,6 +316,10 @@ export function ModularAssessment() {
                 <option value="pontual">Investigação pontual</option><option value="longitudinal">Acompanhamento longitudinal</option>
                 <option value="transcontextual">Investigação transcontextual</option><option value="multimetodo">Investigação multimétodo</option>
               </select></label>
+              {draft.temporality.mode === 'multimetodo' && <small id="hmaa-multimethod-help">
+                A partir do Standard, use Revisar observação contextual para comparar diário e fonte digital autorizados,
+                vinculados à mesma característica ou indicador no mesmo contexto. Os roteiros guiados registram suas próprias respostas no diário.
+              </small>}
               {draft.temporality.mode === 'longitudinal' && <label>Intervalo mínimo em dias<input type="number" min={1} max={90} required
                 value={draft.temporality.interval_days} onChange={(event) => update({ temporality: { mode: 'longitudinal', interval_days: event.currentTarget.valueAsNumber } })} /></label>}
               <label>Contexto da observação<select value={draft.context ?? ''} disabled={draft.temporality.mode === 'transcontextual'}
