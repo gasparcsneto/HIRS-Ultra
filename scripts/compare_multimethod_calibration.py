@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import binomtest, norm, t
+from scipy.stats import binomtest, chi2, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -658,11 +658,12 @@ def target_distribution_study():
     )
 
 
-def target_quality_study():
+def target_quality_study(*, include_scale_bound=False):
     """Compare variance calibration with a label available at prediction time."""
     seeds_by_phase = {"development": (27011, 27031), "validation": (28001, 28019, 28031, 28051)}
     calibration_sizes = (32, 256)
     group_minimum = 12
+    scale_bound_level = .90
     probability_tail = 2 * norm.sf(TAIL)
     probability_high = .20 + .55 * probability_tail
     covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
@@ -718,12 +719,20 @@ def target_quality_study():
                 selected = np.divide((same_label * errors).sum(axis=-1), np.maximum(count, 1))
                 context_supported = count >= group_minimum
                 model_results = []
-                for method, error_variance, eligible in (
+                strategies = [
                     ("nominal", variance, audit_passes),
                     ("pooled_independent_calibration", pooled, audit_passes),
                     ("observed_label_calibration", np.where(context_supported, selected, pooled),
                      audit_passes & context_supported),
-                ):
+                ]
+                if include_scale_bound:
+                    # Exact for independent zero-mean Gaussian residuals in this label.
+                    # In the incomplete-label arm the residuals are a mixture.
+                    degrees = np.maximum(count, 1)
+                    upper = selected * degrees / chi2.ppf(1 - scale_bound_level, degrees)
+                    strategies.append(("observed_label_scale_upper_bound", np.where(context_supported, upper, pooled),
+                                       audit_passes & context_supported))
+                for method, error_variance, eligible in strategies:
                     point, radius, estimable = reference_covariance_envelope(
                         reference[:, :128], projected[:, :128], observed, error_variance,
                         reference_variance, bound * covariance_per_correlation, critical, polynomial=True,
@@ -739,10 +748,13 @@ def target_quality_study():
                 for point, _, estimable in model_results[1:]:
                     np.testing.assert_array_equal(point, first_point)
                     np.testing.assert_array_equal(estimable, first_supported)
-    return dict(nominal=NOMINAL, tail=TAIL, seeds=seeds_by_phase, replicates_per_seed=REPLICATES,
-                pairs=128, correlation=correlation, correlation_bound=bound, calibration_sizes=calibration_sizes,
-                label_minimum=group_minimum, high_label_probability_under_tail=.75,
-                high_label_probability_under_center=.20, results=results)
+    result = dict(nominal=NOMINAL, tail=TAIL, seeds=seeds_by_phase, replicates_per_seed=REPLICATES,
+                  pairs=128, correlation=correlation, correlation_bound=bound, calibration_sizes=calibration_sizes,
+                  label_minimum=group_minimum, high_label_probability_under_tail=.75,
+                  high_label_probability_under_center=.20, results=results)
+    if include_scale_bound:
+        result["scale_bound_level"] = scale_bound_level
+    return result
 
 
 def main():
@@ -756,6 +768,8 @@ def main():
     study_group.add_argument("--reference-bernstein", action="store_true", help="valida um limite polinomial para a dependência")
     study_group.add_argument("--reference-target-variance", action="store_true", help="testa distribuição de erros e variância no alvo sintético")
     study_group.add_argument("--reference-target-quality", action="store_true", help="compara calibração sintética por informação conhecida na previsão")
+    study_group.add_argument("--reference-target-quality-with-scale-bound", action="store_true",
+                             help="investiga um limite para incerteza da variância de calibração")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -763,8 +777,8 @@ def main():
                                              include_polynomial_envelope=args.reference_bernstein)
     elif args.reference_target_variance:
         results = target_distribution_study()
-    elif args.reference_target_quality:
-        results = target_quality_study()
+    elif args.reference_target_quality or args.reference_target_quality_with_scale_bound:
+        results = target_quality_study(include_scale_bound=args.reference_target_quality_with_scale_bound)
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

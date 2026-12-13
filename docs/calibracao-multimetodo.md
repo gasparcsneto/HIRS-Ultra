@@ -432,3 +432,25 @@ informativa limitam a transferência para aplicações reais.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-target-quality --output /tmp/hirs-qualidade-alvo.json
 ```
+
+Um braço suplementar usa o limite unilateral superior de 90% da
+variância estimada no grupo. Sob erro normal independente de média
+zero, com `n` resíduos disponíveis, o limite é a soma dos quadrados
+dividida pelo quantil 0,10 de uma qui-quadrado com `n` graus de liberdade.
+O cenário de condição incompleta tem uma mistura de escalas. Nele o
+mesmo cálculo serve à análise de sensibilidade. A cobertura do limite
+de variância e a cobertura preditiva são propriedades distintas.
+
+Na validação com 256 registros, a largura média aumentou de 0,718
+para 0,782 na condição suficiente e de 0,749 para 0,812 na incompleta.
+A cobertura das caudas passou para 95,4% e 95,1% na condição suficiente.
+Na incompleta chegou a 78,9% nas duas caudas, abaixo dos 90% nominais.
+Usar 32 registros manteve 76,7% dos alvos e ampliou a largura média
+na condição incompleta de 0,678 para 0,838. O aumento de largura
+mantém o mesmo conjunto de alvos, o mesmo viés e a mesma RMSE
+nos braços pareados. A incompatibilidade com a finalidade continua
+critério de abstenção na eventual transferência individual.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --reference-target-quality-with-scale-bound --output /tmp/hirs-limite-variancia.json
+```
