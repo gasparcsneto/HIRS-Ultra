@@ -437,8 +437,21 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     {perspective === 'processual' && <>
       {study.protocols.length ? <LinkedProtocols protocols={study.protocols} />
         : <p>Sem protocolos ligados diretamente a este registro.</p>}
-      {study.indicators.map((item) => <p key={item.id}><a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a> · {item.operation}
-        {item.guide && <> · {item.guide.method}. {item.guide.limitation}</>}</p>)}
+      {study.indicators.length > 0 && <ul className="observation-list">
+        {study.indicators.map((item) => <li key={item.id}>
+          <a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a>
+          {item.operation && <p>{item.operation}</p>}
+          {item.guide && <details>
+            <summary>Condições de observação</summary>
+            <dl>
+              <dt>Método</dt><dd>{item.guide.method}</dd>
+              <dt>Contexto</dt><dd>{item.guide.context}</dd>
+              <dt>Janela de observação</dt><dd>{item.guide.window}</dd>
+              <dt>Limitações</dt><dd>{item.guide.limitation}</dd>
+            </dl>
+          </details>}
+        </li>)}
+      </ul>}
     </>}
     {perspective === 'comportamental' && <>
       <p>Registros autorizados por tipo de resultado. A existência de um registro não estabelece precisão psicométrica.</p>

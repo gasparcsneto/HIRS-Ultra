@@ -1589,7 +1589,8 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.reload()
       await expect(perspective).toHaveValue('estrutural')
       const operationPath = '/api/personal/evidence/' + operation
-      const operationNode = (await (await request.get(operationPath)).json()).node
+      const operationDossier = await (await request.get(operationPath)).json()
+      const operationNode = operationDossier.node
       expect((await request.post('/api/personal/evidence', { headers, data: {
         node_id: operation, node_version: operationNode.version, source_id: source, method: 'dpe',
         direction: 'relacionada', accepted: true,
@@ -1609,8 +1610,20 @@ for (const [index, journey] of participantJourneys.entries()) {
       expect(sharedLink).toBeTruthy()
       expect((await request.delete('/api/personal/evidence/links/' + sharedLink.id, { headers })).status()).toBe(204)
       await perspective.selectOption('processual')
-      const indicatorLink = page.getByRole('region', { name: 'Processual', exact: true })
-        .getByRole('link', { name: characteristic.label, exact: true })
+      const process = page.getByRole('region', { name: 'Processual', exact: true })
+      const indicatorLink = process.getByRole('link', { name: characteristic.label, exact: true })
+      const indicator = process.getByRole('listitem').filter({
+        has: page.getByRole('link', { name: characteristic.label, exact: true }),
+      })
+      const guide = operationDossier.study.indicators.find(({ id }: { id: string }) => id === journey.node).guide
+      for (const field of ['method', 'context', 'window', 'limitation']) expect(guide[field]).toBeTruthy()
+      const conditions = indicator.getByText('Condições de observação', { exact: true })
+      await expect(indicator.getByText(guide.window, { exact: true })).toBeHidden()
+      await conditions.focus()
+      await conditions.press('Enter')
+      for (const field of ['method', 'context', 'window', 'limitation']) {
+        await expect(indicator.getByText(guide[field], { exact: true })).toBeVisible()
+      }
       await indicatorLink.click()
       await expect(page).toHaveURL(atlasPath(journey.node, 'processual'))
       await expect(page.getByRole('heading', { level: 3, name: characteristic.label, exact: true })).toBeVisible()
